@@ -2,7 +2,7 @@
 
 # Type 1 Diabetes in Czechia: Open Data
 
-An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czechia**, compiled from four public authorities (**ÚZIS ČR**, **CZSO**, **VZP ČR**, and **SÚKL**) into **42 processed tables** (1994–2026; **223 checksummed output files**). No patient-level personal data is published, and every figure traces back to its primary file via `SHA-256`.
+An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czechia**, compiled from four public authorities (**ÚZIS ČR**, **CZSO**, **VZP ČR**, and **SÚKL**) into **42 processed tables** (1994–2026; **223 checksummed output files**). No patient-level personal data is published, and every figure traces back to its primary file via `SHA-256`. It also serves as the public data source for the companion guide and simulator [Life with type 1 (`sjednickou.cz/en`)](https://sjednickou.cz/en).
 
 | Estimated T1D in Czechia    | Youth 0–19 with sensor      | Published scope                | Source volume                                             |
 | --------------------------- | --------------------------- | ------------------------------ | --------------------------------------------------------- |
@@ -11,7 +11,7 @@ An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czech
 
 _Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
 
-[Web explorer](https://data.sjednickou.cz/docs/en/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [42 tables](./data/CATALOG.md) · [MCP / AI](#ai-assistants-and-mcp) · [Methodology](./METHODOLOGY.md) · [Citation](#license-and-citation)
+[Web explorer](https://data.sjednickou.cz/docs/en/) · [Life with type 1](https://sjednickou.cz/en) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [42 tables](./data/CATALOG.md) · [MCP / AI](#ai-assistants-and-mcp) · [Methodology](./METHODOLOGY.md) · [Citation](#license-and-citation)
 
 ## Start by role
 

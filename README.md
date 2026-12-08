@@ -2,7 +2,7 @@
 
 # Diabetes 1. typu v Česku: otevřená data
 
-Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Česku ze čtyř veřejných institucí (**ÚZIS ČR**, **ČSÚ**, **VZP ČR**, **SÚKL**) ve **42 tabulkách** (1994–2026; **223 kontrolovaných souborů**). Bez osobních údajů pacientů, s kryptografickou vazbou na primární zdroje přes `SHA-256`.
+Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Česku ze čtyř veřejných institucí (**ÚZIS ČR**, **ČSÚ**, **VZP ČR**, **SÚKL**) ve **42 tabulkách** (1994–2026; **223 kontrolovaných souborů**). Bez osobních údajů pacientů, s kryptografickou vazbou na primární zdroje přes `SHA-256`. Sada slouží také jako veřejný datový podklad pro průvodce a simulátor [Život s jedničkou (`sjednickou.cz`)](https://sjednickou.cz/).
 
 | Odhad T1D v ČR               | Mládež 0–19 se senzorem       | Rozsah publikace               | Zdrojová data                               |
 | ---------------------------- | ----------------------------- | ------------------------------ | ------------------------------------------- |
@@ -11,7 +11,7 @@ Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Če
 
 _Snímek: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL · Data a grafy: [CC BY 4.0](./data/LICENSE.md) · Kód: [MIT](./LICENSE)_
 
-[Webový portál](https://data.sjednickou.cz/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [42 tabulek](./data/CATALOG.md) · [MCP / AI](#ai-asistenti-a-mcp) · [Metodika](./METHODOLOGY.md) · [Citace](#licence-a-citace)
+[Webový portál](https://data.sjednickou.cz/) · [Život s jedničkou](https://sjednickou.cz/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [42 tabulek](./data/CATALOG.md) · [MCP / AI](#ai-asistenti-a-mcp) · [Metodika](./METHODOLOGY.md) · [Citace](#licence-a-citace)
 
 ## Začněte podle toho, kdo jste
 
