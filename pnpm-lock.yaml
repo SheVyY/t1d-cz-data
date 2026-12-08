@@ -186,8 +186,8 @@ importers:
         specifier: ^26.6.11
         version: 26.6.11
       hyparquet:
-        specifier: ^1.33.2
-        version: 1.33.2
+        specifier: ^1.34.0
+        version: 1.34.0
       prettier:
         specifier: ^3.7.4
         version: 3.10.1
@@ -466,6 +466,9 @@ packages:
 
   hyparquet@1.33.2:
     resolution: {integrity: sha512-ShBSTCzDKG+ruyf2LpZ8DkNjYSmMA/VoBiFBQKi3lpQbste0NFGQfrAobgtnqLA+k+WU9dnXYM0wtIxmuid5Cg==}
+
+  hyparquet@1.34.0:
+    resolution: {integrity: sha512-2LZjPgPbv4/rsqbGbhOzFKDSwM2SnvV9gBF99tmTU60wAp51vgq4V2tuUJvFFtUGp4z7zTVctX1i/Cw/2OsJaw==}
 
   iconv-lite@0.6.3:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
@@ -847,6 +850,8 @@ snapshots:
       hyparquet: 1.33.2
 
   hyparquet@1.33.2: {}
+
+  hyparquet@1.34.0: {}
 
   iconv-lite@0.6.3:
     dependencies:
