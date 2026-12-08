@@ -1,0 +1,229 @@
+year,procedure_code,procedure_label,is_key_diabetology,suppression_flag,total_points,total_czk,quantity,unique_patients,contacts
+2025,09543,Signální výkon klinického vyšetření,false,none,9734600,,194692,66418,193750
+2025,97111,Separace séra nebo plazmy (laboratorní zpracování),false,none,3233800,,140600,54347,107970
+2025,81449,Glykovaný hemoglobin (HbA1c),false,none,23655780,,111060,52740,111030
+2025,13022,Cílené vyšetření diabetologem,true,none,68831640,,124695,50666,124688
+2025,81499,Kreatinin (v séru nebo moči),false,none,2050520,,102526,46462,70057
+2025,81439,Glukóza kvantitativní stanovení,false,none,1665320,,97960,45587,86223
+2025,09119,Odběr krve ze žíly u dospělého nebo dítěte nad 10 let,false,none,4655092,,89521,44708,89254
+2025,13051,Cílená edukace diabetika,true,none,58257864,,99078,43733,99056
+2025,81471,Cholesterol celkový,false,none,1466868,,56418,40972,56397
+2025,81611,Triacylglyceroly,false,none,1744587,,56277,40890,56230
+2025,81473,Cholesterol HDL,false,none,2969514,,54991,40079,54979
+2025,81621,Urea (močovina v séru nebo moči),false,none,1187151,,56531,39499,55701
+2025,09511,Minimální kontakt lékaře s pacientem,false,none,6433590,,112870,37673,112613
+2025,81337,ALT (alaninaminotransferáza v séru),false,none,1007328,,47968,36593,47938
+2025,81357,AST (aspartátaminotransferáza v séru),false,none,983745,,46845,35922,46815
+2025,81523,Kyselina močová (v séru nebo moči),false,none,1129925,,45197,33686,44997
+2025,81393,Draslík (stanovení v séru / moči),false,none,1254204,,46452,33661,45742
+2025,81675,UACR (poměr albumin/kreatinin v moči),false,none,5361961,,40931,32408,40930
+2025,81527,Cholesterol LDL,false,none,2798120,,43048,31949,43039
+2025,93195,Tyreotropin (TSH),false,none,8103228,,41343,31882,41290
+2025,13077,Opakované kontinuální monitorování glykémie pomocí senzoru,true,none,53286068,,65462,25749,65460
+2025,13023,Kontrolní vyšetření diabetologem,true,none,10172532,,36857,17687,36857
+2025,01445,Stanovení glykovaného hemoglobinu (HbA1c) v ordinaci (POCT),false,none,3104136,,18477,9913,18461
+2025,13083,Nastavení bolusového kalkulátoru pro flexibilní dávkování inzulínu,true,none,6771934,,18707,8904,18692
+2025,13024,Vyšetření rizika syndromu diabetické nohy,true,none,2733753,,7531,7527,7531
+2025,13026,Vyhodnocení glykemických profilů z glukometru pomocí počítače,true,none,2631016,,14536,7177,13293
+2025,13082,Vyšetření pacienta s rizikem poruchy rozpoznávání hypoglykémie,true,none,3761488,,13829,6820,13799
+2025,13081,Optimalizace nastavení inzulinové pumpy,true,none,3925504,,14432,6601,14404
+2025,13114,(VZP) Signální výkon pro hodnotu HbA1c od 60 mmol/mol,true,none,0,0,7250,4537,7250
+2025,13111,(VZP) Signální výkon pro hodnotu HbA1c nižší než 53 mmol/mol,true,none,0,0,6786,4293,6784
+2025,13118,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – negativní,true,none,2154339,,4167,4148,4157
+2025,06145,Reedukace pacienta s diabetem mellitem a jemu blízkých osob (odb. 911),true,none,3370444,,7766,4014,7649
+2025,13021,Komplexní vyšetření diabetologem,true,none,3409830,,3114,2968,3114
+2025,13075,Profesionální kontinuální monitorace pomocí glukózového senzoru,true,none,11941762,,3598,2540,3563
+2025,13112,(VZP) Signální výkon pro hodnotu HbA1c od 53 do 56 mmol/mol,true,none,0,0,2446,1905,2446
+2025,13113,(VZP) Signální výkon pro hodnotu HbA1c od 56 do 60 mmol/mol,true,none,0,0,2006,1676,2006
+2025,13055,Ošetření pacienta se syndromem diabetické nohy lékařem,true,none,1383200,,3040,732,2797
+2025,13117,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – pozitivní,true,none,313302,,606,605,605
+2025,06130,Ošetření hyperkeratóz a preulcerativních lézí u diabetiků (odb. 911),true,none,248200,,730,339,729
+2025,13065,"Měření transkutánního tlaku kyslíku (TcPO2, na jedné končetině)",true,none,564686,,662,339,418
+2025,13119,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – nehodnotitelný,true,none,75999,,147,147,147
+2025,13053,Týmová strukturovaná skupinová edukace diabetiků,true,none,164034,,234,146,234
+2025,06131,Speciální ošetření diabetické ulcerace (odb. 911),true,none,41448,,132,63,127
+2025,13073,Zhotovení speciálních kontaktních fixací a dlah u syndromu diabetické nohy,true,none,25959,,17,13,17
+2025,13067,Ošetření a převaz rány s aplikací amniové membrány,true,none,10524,,12,10,12
+2025,13025,Transplantace Langerhansových ostrůvků,true,none,1119474,,6,6,6
+2025,13078,Implantace podkožního glukózového senzoru,true,primary,,,,,
+2024,09543,Signální výkon klinického vyšetření,false,none,10092250,,201845,68083,200845
+2024,97111,Separace séra nebo plazmy (laboratorní zpracování),false,none,3141201,,149581,57365,114736
+2024,81449,Glykovaný hemoglobin (HbA1c),false,none,24362940,,116014,55235,115959
+2024,13022,Cílené vyšetření diabetologem,true,none,61880491,,124009,50367,124007
+2024,81439,Glukóza kvantitativní stanovení,false,none,1816705,,106865,48573,92229
+2024,81499,Kreatinin (v séru nebo moči),false,none,1921603,,101137,46822,69799
+2024,09119,Odběr krve ze žíly u dospělého nebo dítěte nad 10 let,false,none,4396368,,91591,45703,91318
+2024,13051,Cílená edukace diabetika,true,none,52027472,,97796,43389,97769
+2024,81471,Cholesterol celkový,false,none,1467250,,58690,42522,58681
+2024,81611,Triacylglyceroly,false,none,1812725,,58475,42354,58436
+2024,81473,Cholesterol HDL,false,none,3025240,,57080,41431,57075
+2024,81621,Urea (močovina v séru nebo moči),false,none,1169320,,58466,41336,57551
+2024,09511,Minimální kontakt lékaře s pacientem,false,none,5666388,,108969,38372,108779
+2024,81337,ALT (alaninaminotransferáza v séru),false,none,1027173,,48913,37431,48881
+2024,81357,AST (aspartátaminotransferáza v séru),false,none,1003170,,47770,36781,47744
+2024,81523,Kyselina močová (v séru nebo moči),false,none,1121088,,46712,34967,46468
+2024,81393,Draslík (stanovení v séru / moči),false,none,1173300,,46932,34360,46187
+2024,81527,Cholesterol LDL,false,none,2835584,,44306,32767,44302
+2024,81593,Sodík (stanovení v séru / moči),false,none,1005836,,43732,32243,42932
+2024,93195,Tyreotropin (TSH),false,none,7934400,,41760,32119,41712
+2024,81675,UACR (poměr albumin/kreatinin v moči),false,none,4913350,,37795,29864,37792
+2024,13077,Opakované kontinuální monitorování glykémie pomocí senzoru,true,none,42240512,,57392,22682,57389
+2024,13023,Kontrolní vyšetření diabetologem,true,none,10268250,,41073,19380,41071
+2024,01445,Stanovení glykovaného hemoglobinu (HbA1c) v ordinaci (POCT),false,none,2933796,,17889,9492,17873
+2024,13026,Vyhodnocení glykemických profilů z glukometru pomocí počítače,true,none,2599564,,15851,7725,14236
+2024,13024,Vyšetření rizika syndromu diabetické nohy,true,none,2279272,,6949,6938,6949
+2024,13083,Nastavení bolusového kalkulátoru pro flexibilní dávkování inzulínu,true,none,4682640,,14320,6699,14307
+2024,13081,Optimalizace nastavení inzulinové pumpy,true,none,2929860,,11910,5414,11884
+2024,13082,Vyšetření pacienta s rizikem poruchy rozpoznávání hypoglykémie,true,none,2460738,,10003,5160,9981
+2024,13111,(VZP) Signální výkon pro hodnotu HbA1c nižší než 53 mmol/mol,true,none,0,0,6409,4196,6406
+2024,13114,(VZP) Signální výkon pro hodnotu HbA1c od 60 mmol/mol,true,none,0,0,6416,4054,6415
+2024,06145,Reedukace pacienta s diabetem mellitem a jemu blízkých osob (odb. 911),true,none,2723490,,6930,3554,6734
+2024,13118,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – negativní,true,none,1725746,,3338,3335,3338
+2024,13021,Komplexní vyšetření diabetologem,true,none,2682900,,2710,2581,2709
+2024,13075,Profesionální kontinuální monitorace pomocí glukózového senzoru,true,none,10763205,,3405,2443,3353
+2024,13112,(VZP) Signální výkon pro hodnotu HbA1c od 53 do 56 mmol/mol,true,none,0,0,2245,1738,2244
+2024,13113,(VZP) Signální výkon pro hodnotu HbA1c od 56 do 60 mmol/mol,true,none,0,0,1846,1548,1845
+2024,13055,Ošetření pacienta se syndromem diabetické nohy lékařem,true,none,1427580,,3399,808,3132
+2024,13117,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – pozitivní,true,none,388267,,751,749,750
+2024,06130,Ošetření hyperkeratóz a preulcerativních lézí u diabetiků (odb. 911),true,none,253582,,826,372,824
+2024,13065,"Měření transkutánního tlaku kyslíku (TcPO2, na jedné končetině)",true,none,569080,,694,364,434
+2024,13053,Týmová strukturovaná skupinová edukace diabetiků,true,none,239274,,378,211,378
+2024,13119,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – nehodnotitelný,true,none,59455,,115,113,113
+2024,06131,Speciální ošetření diabetické ulcerace (odb. 911),true,none,71520,,240,72,200
+2024,13073,Zhotovení speciálních kontaktních fixací a dlah u syndromu diabetické nohy,true,none,22304,,16,14,16
+2024,13067,Ošetření a převaz rány s aplikací amniové membrány,true,none,10712,,13,8,13
+2024,13025,Transplantace Langerhansových ostrůvků,true,primary,,,,,
+2023,09543,Signální výkon klinického vyšetření,false,none,6442471,3907211,211218,71464,210139
+2023,97111,Separace séra nebo plazmy (laboratorní zpracování),false,none,3123030,,164370,61054,124475
+2023,81449,Glykovaný hemoglobin (HbA1c),false,none,25649104,,123313,58557,123301
+2023,81439,Glukóza kvantitativní stanovení,false,none,1864320,,116520,52238,100182
+2023,13022,Cílené vyšetření diabetologem,true,none,54165765,,124519,50309,124515
+2023,81499,Kreatinin (v séru nebo moči),false,none,1837332,,102074,48095,71952
+2023,09119,Odběr krve ze žíly u dospělého nebo dítěte nad 10 let,false,none,4099921,,95347,47448,94967
+2023,81471,Cholesterol celkový,false,none,1485624,,61901,44064,61898
+2023,81611,Triacylglyceroly,false,none,1851600,,61720,43938,61662
+2023,13051,Cílená edukace diabetika,true,none,45683946,,98883,43442,98856
+2023,81473,Cholesterol HDL,false,none,3115320,,59910,42893,59908
+2023,81621,Urea (močovina v séru nebo moči),false,none,1154896,,60784,42576,59698
+2023,81337,ALT (alaninaminotransferáza v séru),false,none,998020,,49901,37973,49858
+2023,81357,AST (aspartátaminotransferáza v séru),false,none,972600,,48630,37135,48594
+2023,09511,Minimální kontakt lékaře s pacientem,false,none,4546890,,101042,36984,100912
+2023,81523,Kyselina močová (v séru nebo moči),false,none,1112119,,48353,35662,48064
+2023,81393,Draslík (stanovení v séru / moči),false,none,1152936,,48039,34746,47182
+2023,81527,Cholesterol LDL,false,none,2847536,,45928,33457,45928
+2023,81593,Sodík (stanovení v séru / moči),false,none,992486,,45113,32869,44172
+2023,93195,Tyreotropin (TSH),false,none,7601820,,41540,32287,41485
+2023,81675,UACR (poměr albumin/kreatinin v moči),false,none,4689280,,36635,28694,36631
+2023,13023,Kontrolní vyšetření diabetologem,true,none,10137155,,46715,20785,46714
+2023,13077,Opakované kontinuální monitorování glykémie pomocí senzoru,true,none,31260519,,48921,19506,48921
+2023,01445,Stanovení glykovaného hemoglobinu (HbA1c) v ordinaci (POCT),false,none,2788160,,17426,9204,17423
+2023,13026,Vyhodnocení glykemických profilů z glukometru pomocí počítače,true,none,2504738,,17639,8459,16118
+2023,13024,Vyšetření rizika syndromu diabetické nohy,true,none,1828275,,6415,6409,6415
+2023,13083,Nastavení bolusového kalkulátoru pro flexibilní dávkování inzulínu,true,none,2310495,,8107,4342,8089
+2023,13081,Optimalizace nastavení inzulinové pumpy,true,none,1806240,,8480,4024,8440
+2023,13082,Vyšetření pacienta s rizikem poruchy rozpoznávání hypoglykémie,true,none,1308246,,6142,3554,6132
+2023,06145,Reedukace pacienta s diabetem mellitem a jemu blízkých osob (odb. 911),true,none,1860480,,5440,2899,5170
+2023,13114,(VZP) Signální výkon pro hodnotu HbA1c od 60 mmol/mol,true,none,0,0,4340,2725,4340
+2023,13021,Komplexní vyšetření diabetologem,true,none,2403256,,2788,2667,2788
+2023,13111,(VZP) Signální výkon pro hodnotu HbA1c nižší než 53 mmol/mol,true,none,0,0,3747,2564,3747
+2023,13075,Profesionální kontinuální monitorace pomocí glukózového senzoru,true,none,8354920,,2815,1984,2755
+2023,13118,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – negativní,true,none,579557,,1121,1117,1121
+2023,13112,(VZP) Signální výkon pro hodnotu HbA1c od 53 do 56 mmol/mol,true,none,0,0,1396,1101,1396
+2023,13113,(VZP) Signální výkon pro hodnotu HbA1c od 56 do 60 mmol/mol,true,none,0,0,1117,958,1117
+2023,13055,Ošetření pacienta se syndromem diabetické nohy lékařem,true,none,1499706,,3978,902,3627
+2023,06130,Ošetření hyperkeratóz a preulcerativních lézí u diabetiků (odb. 911),true,none,249378,,934,377,929
+2023,13065,"Měření transkutánního tlaku kyslíku (TcPO2, na jedné končetině)",true,none,519480,,666,315,419
+2023,13117,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – pozitivní,true,none,154066,,298,298,298
+2023,13053,Týmová strukturovaná skupinová edukace diabetiků,true,none,128700,,234,126,234
+2023,06131,Speciální ošetření diabetické ulcerace (odb. 911),true,none,126035,,455,101,386
+2023,13119,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – nehodnotitelný,true,none,31020,,60,60,60
+2023,13067,Ošetření a převaz rány s aplikací amniové membrány,true,none,16720,,22,14,22
+2023,13073,Zhotovení speciálních kontaktních fixací a dlah u syndromu diabetické nohy,true,none,17220,,14,12,14
+2022,09543,Signální výkon klinického vyšetření,false,none,5803896,3622752,224742,75852,223405
+2022,97111,Separace séra nebo plazmy (laboratorní zpracování),false,none,3460176,,192232,67509,143618
+2022,81449,Glykovaný hemoglobin (HbA1c),false,none,27237060,,131580,62494,131571
+2022,81439,Glukóza kvantitativní stanovení,false,none,2087056,,130441,56467,110606
+2022,13022,Cílené vyšetření diabetologem,true,none,51973179,,124041,50956,124038
+2022,81499,Kreatinin (v séru nebo moči),false,none,1904742,,105819,50759,76920
+2022,09119,Odběr krve ze žíly u dospělého nebo dítěte nad 10 let,false,none,4130952,,98356,49552,98149
+2022,81471,Cholesterol celkový,false,none,1583640,,65985,46456,65982
+2022,81611,Triacylglyceroly,false,none,1907678,,65782,46350,65745
+2022,81473,Cholesterol HDL,false,none,3238245,,63495,44918,63493
+2022,81621,Urea (močovina v séru nebo moči),false,none,1223600,,64400,44467,63053
+2022,13051,Cílená edukace diabetika,true,none,43205940,,97092,43368,97063
+2022,81337,ALT (alaninaminotransferáza v séru),false,none,1010952,,53208,39566,53173
+2022,81357,AST (aspartátaminotransferáza v séru),false,none,982737,,51723,38618,51694
+2022,09511,Minimální kontakt lékaře s pacientem,false,none,4096309,,95263,37451,95100
+2022,81523,Kyselina močová (v séru nebo moči),false,none,1165433,,50671,37046,50379
+2022,81393,Draslík (stanovení v séru / moči),false,none,1222896,,50954,36024,49755
+2022,81593,Sodík (stanovení v séru / moči),false,none,1062248,,48284,34055,46880
+2022,81527,Cholesterol LDL,false,none,2895834,,46707,33814,46707
+2022,93195,Tyreotropin (TSH),false,none,7807254,,43134,33267,43091
+2022,81675,UACR (poměr albumin/kreatinin v moči),false,none,4595200,,35900,28214,35898
+2022,13023,Kontrolní vyšetření diabetologem,true,none,10891440,,51864,22769,51861
+2022,13077,Opakované kontinuální monitorování glykémie pomocí senzoru,true,none,23810864,,38654,15782,38651
+2022,13026,Vyhodnocení glykemických profilů z glukometru pomocí počítače,true,none,2475590,,18070,9067,16825
+2022,01445,Stanovení glykovaného hemoglobinu (HbA1c) v ordinaci (POCT),false,none,2629701,,16539,9012,16535
+2022,13024,Vyšetření rizika syndromu diabetické nohy,true,none,1614408,,5892,5884,5892
+2022,13021,Komplexní vyšetření diabetologem,true,none,2673430,,3221,3076,3221
+2022,06145,Reedukace pacienta s diabetem mellitem a jemu blízkých osob (odb. 911),true,none,1746030,,5291,2993,5077
+2022,13114,(VZP) Signální výkon pro hodnotu HbA1c od 60 mmol/mol,true,none,0,0,4435,2702,4422
+2022,13081,Optimalizace nastavení inzulinové pumpy,true,none,1000954,,4859,2456,4853
+2022,13111,(VZP) Signální výkon pro hodnotu HbA1c nižší než 53 mmol/mol,true,none,0,0,3265,2240,3263
+2022,13083,Nastavení bolusového kalkulátoru pro flexibilní dávkování inzulínu,true,none,1075450,,3925,2216,3921
+2022,13082,Vyšetření pacienta s rizikem poruchy rozpoznávání hypoglykémie,true,none,492546,,2391,1524,2387
+2022,13075,Profesionální kontinuální monitorace pomocí glukózového senzoru,true,none,6598539,,2259,1505,2210
+2022,13112,(VZP) Signální výkon pro hodnotu HbA1c od 53 do 56 mmol/mol,true,none,0,0,1541,1191,1540
+2022,13113,(VZP) Signální výkon pro hodnotu HbA1c od 56 do 60 mmol/mol,true,none,0,0,1197,978,1197
+2022,13055,Ošetření pacienta se syndromem diabetické nohy lékařem,true,none,1692384,,4624,960,4189
+2022,06130,Ošetření hyperkeratóz a preulcerativních lézí u diabetiků (odb. 911),true,none,236328,,916,367,911
+2022,13065,"Měření transkutánního tlaku kyslíku (TcPO2, na jedné končetině)",true,none,488180,,634,274,398
+2022,13053,Týmová strukturovaná skupinová edukace diabetiků,true,none,156350,,295,145,295
+2022,06131,Speciální ošetření diabetické ulcerace (odb. 911),true,none,199017,,729,123,567
+2022,13067,Ošetření a převaz rány s aplikací amniové membrány,true,none,46128,,62,28,62
+2022,13073,Zhotovení speciálních kontaktních fixací a dlah u syndromu diabetické nohy,true,none,26180,,22,20,22
+2022,13025,Transplantace Langerhansových ostrůvků,true,primary,,,,,
+2021,09543,Signální výkon klinického vyšetření,false,none,5101390,3120740,238813,80333,237505
+2021,97111,Separace séra nebo plazmy (laboratorní zpracování),false,none,4100428,,215812,72104,160132
+2021,81449,Glykovaný hemoglobin (HbA1c),false,none,27876744,,135324,64576,135307
+2021,81439,Glukóza kvantitativní stanovení,false,none,2147625,,143175,60522,118908
+2021,13022,Cílené vyšetření diabetologem,true,none,49880504,,128558,53697,128554
+2021,81499,Kreatinin (v séru nebo moči),false,none,1797189,,105717,51792,78075
+2021,09119,Odběr krve ze žíly u dospělého nebo dítěte nad 10 let,false,none,3839472,,98448,49747,98248
+2021,81471,Cholesterol celkový,false,none,1543507,,67109,47440,67105
+2021,81611,Triacylglyceroly,false,none,1942971,,66999,47366,66902
+2021,81473,Cholesterol HDL,false,none,3269151,,64101,45721,64098
+2021,13051,Cílená edukace diabetika,true,none,40694542,,98534,45652,98508
+2021,81621,Urea (močovina v séru nebo moči),false,none,1159938,,64441,44395,62903
+2021,81337,ALT (alaninaminotransferáza v séru),false,none,1018552,,53608,39942,53531
+2021,09511,Minimální kontakt lékaře s pacientem,false,none,3941640,,98541,39715,98422
+2021,81357,AST (aspartátaminotransferáza v séru),false,none,987601,,51979,38845,51904
+2021,81523,Kyselina močová (v séru nebo moči),false,none,1126906,,51223,37484,50831
+2021,81393,Draslík (stanovení v séru / moči),false,none,1184615,,51505,36071,49988
+2021,81527,Cholesterol LDL,false,none,2885418,,46539,34097,46539
+2021,81593,Sodík (stanovení v séru / moči),false,none,1026564,,48884,33889,46881
+2021,81435,GMT (gamaglutamyltransferáza v séru),false,none,918162,,43722,32871,43719
+2021,81675,UACR (poměr albumin/kreatinin v moči),false,none,4475520,,34965,27490,34964
+2021,13023,Kontrolní vyšetření diabetologem,true,none,11065760,,57040,24948,57040
+2021,13077,Opakované kontinuální monitorování glykémie pomocí senzoru,true,none,15909036,,27813,11946,27807
+2021,13026,Vyhodnocení glykemických profilů z glukometru pomocí počítače,true,none,2288921,,18023,9552,17555
+2021,01445,Stanovení glykovaného hemoglobinu (HbA1c) v ordinaci (POCT),false,none,2536806,,16158,9077,16144
+2021,13024,Vyšetření rizika syndromu diabetické nohy,true,none,1407668,,5542,5535,5542
+2021,13021,Komplexní vyšetření diabetologem,true,none,2553600,,3325,3214,3325
+2021,06145,Reedukace pacienta s diabetem mellitem a jemu blízkých osob (odb. 911),true,none,1563100,,5075,2986,4935
+2021,13114,(VZP) Signální výkon pro hodnotu HbA1c od 60 mmol/mol,true,none,0,0,4736,2941,4729
+2021,13111,(VZP) Signální výkon pro hodnotu HbA1c nižší než 53 mmol/mol,true,none,0,0,2770,1983,2761
+2021,13075,Profesionální kontinuální monitorace pomocí glukózového senzoru,true,none,7152310,,2530,1724,2457
+2021,13112,(VZP) Signální výkon pro hodnotu HbA1c od 53 do 56 mmol/mol,true,none,0,0,1618,1296,1618
+2021,13055,Ošetření pacienta se syndromem diabetické nohy lékařem,true,none,1799200,,5200,1107,4811
+2021,13081,Optimalizace nastavení inzulinové pumpy,true,none,266950,,1405,1033,1403
+2021,13113,(VZP) Signální výkon pro hodnotu HbA1c od 56 do 60 mmol/mol,true,none,0,0,1054,887,1054
+2021,13083,Nastavení bolusového kalkulátoru pro flexibilní dávkování inzulínu,true,none,299212,,1178,870,1178
+2021,13082,Vyšetření pacienta s rizikem poruchy rozpoznávání hypoglykémie,true,none,204440,,1076,808,1076
+2021,13065,"Měření transkutánního tlaku kyslíku (TcPO2, na jedné končetině)",true,none,487944,,648,289,406
+2021,06130,Ošetření hyperkeratóz a preulcerativních lézí u diabetiků (odb. 911),true,none,148215,,615,252,604
+2021,06131,Speciální ošetření diabetické ulcerace (odb. 911),true,none,147048,,557,95,456
+2021,13053,Týmová strukturovaná skupinová edukace diabetiků,true,none,47726,,98,85,98
+2021,13073,Zhotovení speciálních kontaktních fixací a dlah u syndromu diabetické nohy,true,none,17728,,16,16,16
+2021,13067,Ošetření a převaz rány s aplikací amniové membrány,true,none,29233,,41,14,40
+2021,13025,Transplantace Langerhansových ostrůvků,true,primary,,,,,

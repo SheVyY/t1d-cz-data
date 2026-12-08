@@ -1,0 +1,20 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+  categories:
+    - title: Nové zdroje a datové sady
+      labels:
+        - new-source
+        - data-refresh
+    - title: Metodika, biostatistika a soukromí (SDC)
+      labels:
+        - methodology
+        - privacy-sdc
+    - title: Vizualizace, grafy a webový prohlížeč
+      labels:
+        - visualizations
+        - web
+    - title: Ostatní změny a údržba
+      labels:
+        - "*"

@@ -1,0 +1,35 @@
+name: Návrh nového českého otevřeného zdroje
+description: Navrhněte oficiální českou veřejnou datovou sadu (ÚZIS, VZP, SÚKL, ČSÚ, NKOD), která doplní obraz T1D v ČR.
+title: "[source]: "
+type: "Feature"
+labels: ["enhancement", "new-source"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Oficiální HTTPS adresa zdroje
+      placeholder: "https://datanzis.uzis.gov.cz/..."
+    validations:
+      required: true
+  - type: input
+    id: publisher
+    attributes:
+      label: Správce a podmínky užití
+      placeholder: "ÚZIS ČR (volný přístup / CC BY 4.0)"
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Co nového zdroj přinese pro pacienty, lékaře nebo výzkum?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Základní ověření
+      options:
+        - label: Zdroj neobsahuje přímé osobní údaje (GDPR)
+          required: true
+        - label: Podmínky užití umožňují veřejné zpracování a sdílení (např. volný přístup / CC BY 4.0)
+          required: true

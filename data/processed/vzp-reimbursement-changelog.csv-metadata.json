@@ -1,0 +1,204 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "vzp-reimbursement-changelog.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05)",
+  "dc:description": "Idempotentní append-only historie nově zařazených, vyřazených a upravených diabetologických pomůcek skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety, proužky, pera, jehly, lancety i glukometry) v Úhradovém katalogu VZP ČR, včetně preskripčního omezení, souhlasu revizního lékaře a velikosti balení. Každý řádek zachycuje jednu změnu mezi dvěma po sobě jdoucími verzemi číselníku VZP PZT (např. v1150 -> v1151). U typů added a removed má sloupec changed_field hodnotu 'record'; u typu changed obsahuje název konkrétního sledovaného pole a hodnoty před/po změně.",
+  "dc:source": [
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1151p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat VZP ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "previous_version",
+      "current_version",
+      "change_type",
+      "vzp_code",
+      "changed_field"
+    ],
+    "columns": [
+      {
+        "name": "previous_version",
+        "titles": "previous_version",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Předchozí číslo verze číselníku VZP PZT (např. 1150)"
+      },
+      {
+        "name": "current_version",
+        "titles": "current_version",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Nové číslo verze číselníku VZP PZT (např. 1151)"
+      },
+      {
+        "name": "effective_date",
+        "titles": "effective_date",
+        "datatype": "date",
+        "required": false,
+        "dc:description": "Datum účinnosti položky v číselníku VZP (ISO YYYY-MM-DD)"
+      },
+      {
+        "name": "change_type",
+        "titles": "change_type",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Typ změny z číselníku vzp_change_type: added, removed nebo changed"
+      },
+      {
+        "name": "vzp_code",
+        "titles": "vzp_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Sedmimístný kód zdravotnického prostředku VZP"
+      },
+      {
+        "name": "category",
+        "titles": "category",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Standardizovaná kategorie sledované T1D pomůcky (device_category)"
+      },
+      {
+        "name": "reimbursement_group",
+        "titles": "reimbursement_group",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "4úrovňový kód úhradové skupiny VZP (UHS)"
+      },
+      {
+        "name": "name",
+        "titles": "name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Obchodní název zdravotnického prostředku dle VZP"
+      },
+      {
+        "name": "manufacturer_name",
+        "titles": "manufacturer_name",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Čitelný název výrobce / značky (převod kódu VYR, případně distributor)"
+      },
+      {
+        "name": "changed_field",
+        "titles": "changed_field",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Změněné pole (u added/removed hodnota 'record', u changed název změněného pole)"
+      },
+      {
+        "name": "before_value",
+        "titles": "before_value",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Původní hodnota před změnou (vyplněno u typu changed)"
+      },
+      {
+        "name": "after_value",
+        "titles": "after_value",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Nová hodnota po změně (vyplněno u typu changed)"
+      },
+      {
+        "name": "reimbursement_czk",
+        "titles": "reimbursement_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Úhrada VZP za balení v Kč vč. 12 % DPH (u added/changed nová, u removed původní)"
+      },
+      {
+        "name": "max_copay_czk",
+        "titles": "max_copay_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Maximální zákonný doplatek za balení v Kč vč. 12 % DPH (u added/changed nový, u removed původní)"
+      },
+      {
+        "name": "supplement",
+        "titles": "supplement",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Doplněk názvu z číselníku VZP (např. délka nošení, rozměry, ks v balení)"
+      },
+      {
+        "name": "prescription_limit",
+        "titles": "prescription_limit",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Odbornost oprávněná k preskripci (např. DIA, INT, PRL, J4)"
+      },
+      {
+        "name": "approval_flag",
+        "titles": "approval_flag",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Příznak povinného schválení revizním lékařem pojišťovny (LIM1 = Z)"
+      },
+      {
+        "name": "pack_size",
+        "titles": "pack_size",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Počet měrných jednotek v jednom balení (MJD)"
+      },
+      {
+        "name": "unit",
+        "titles": "unit",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Měrná jednotka balení dle číselníku VZP (např. ks, set, bal)"
+      },
+      {
+        "name": "quantity_limit",
+        "titles": "quantity_limit",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Množstevní limit úhrady za užitnou dobu (UDOKS)"
+      },
+      {
+        "name": "period_months",
+        "titles": "period_months",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Užitná doba v měsících pro obnovu nebo množstevní limit (UDO)"
+      },
+      {
+        "name": "annual_uhs_limit_czk",
+        "titles": "annual_uhs_limit_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Zákonný roční finanční limit úhradové skupiny ÚHS v Kč vč. 12 % DPH"
+      }
+    ]
+  }
+}

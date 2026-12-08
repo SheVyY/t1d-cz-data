@@ -1,0 +1,114 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
+  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-quarterly.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NR-04-82: Čtvrtletní vývoj CGM senzorů, pump a zásobníků podle věku (2024 Q1–2026 Q2)",
+    "en": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2)"
+  },
+  "popis": {
+    "cs": "Čtvrtletní počty unikátních pojištěnců (rok_ctvrtleti_kod_vek) pro moderní diabetologické technologie (CGM/FGM senzory, vysílače, inzulinové pumpy a sety/zásobníky) po 10letých věkových skupinách pro čisté meziroční srovnání stejných čtvrtletí. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč čtvrtletími (čtvrtletní součet > roční unikátní pacienti v t1d-devices-by-age) ani napříč kódy VZP. Slouží k čistému srovnání srovnatelných 3měsíčních období (např. 2025 Q2 vs. 2026 Q2) bez zkreslení neúplným rokem.",
+    "en": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2). Pre-aggregated Czech open dataset derived from UZIS CR and VZP CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+  },
+  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2024-01-01",
+    "konec": "2026-06-30"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "VZP"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "VZP"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/QUARTERLY",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "distribuce": [
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-quarterly.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-82: Čtvrtletní vývoj CGM senzorů, pump a zásobníků podle věku (2024 Q1–2026 Q2) (CSV UTF-8)",
+        "en": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2) (CSV UTF-8)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-quarterly.csv",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-quarterly.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-quarterly.csv-metadata.json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-quarterly.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-82: Čtvrtletní vývoj CGM senzorů, pump a zásobníků podle věku (2024 Q1–2026 Q2) (Apache Parquet)",
+        "en": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2) (Apache Parquet)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-devices-quarterly.parquet",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-devices-quarterly.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-quarterly.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-82: Čtvrtletní vývoj CGM senzorů, pump a zásobníků podle věku (2024 Q1–2026 Q2) (JSON)",
+        "en": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2) (JSON)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-quarterly.json",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-quarterly.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

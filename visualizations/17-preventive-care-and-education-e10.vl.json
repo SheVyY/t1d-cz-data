@@ -1,0 +1,209 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Preventivní screening a edukace u diagnózy E10 (2021–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-77) · Unikátní pacienti u výkonu (nesčítat) · CC BY 4.0",
+      "Nahoře: kontroly, edukace a UACR · Dole: noha, hypoglykémie a (VZP) AI sítnice"
+    ],
+    "anchor": "start"
+  },
+  "description": "Pětiletý vývoj unikátních pacientů s hlavní diagnózou E10 u vybraných preventivních a edukačních výkonů v ČR (2021–2025, ÚZIS NR-04-77): nahoře cílené vyšetření 13022 (50 666 v 2025), cílená edukace 13051 (43 733) a laboratorní screening ledvin UACR 81675 (nárůst z 27 490 na 32 408); dole vyšetření rizika syndromu diabetické nohy 13024 (5 535 na 7 527), porucha rozpoznávání hypoglykémie 13082 (808 na 6 820), VZP AI screening retinopatie 13118 (1 117 v 2023 na 4 148 v 2025) a ošetření defektů nohy 13055 (pokles z 1 107 na 732).",
+  "data": {
+    "url": "../data/processed/t1d-procedures-e10.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "unique_patients": "number",
+        "contacts": "number",
+        "total_points": "number"
+      }
+    }
+  },
+  "spacing": 16,
+  "resolve": {
+    "scale": { "color": "independent", "strokeDash": "independent" },
+    "legend": { "color": "independent", "strokeDash": "independent" }
+  },
+  "vconcat": [
+    {
+      "width": "container",
+      "height": 190,
+      "transform": [
+        {
+          "filter": "datum.procedure_code === '13022' || datum.procedure_code === '13051' || datum.procedure_code === '81675'"
+        },
+        {
+          "calculate": "datum.procedure_code === '13022' ? '13022 Cílená kontrola' : datum.procedure_code === '13051' ? '13051 Cílená edukace' : '81675 Screening ledvin (UACR)'",
+          "as": "vykon_serie"
+        }
+      ],
+      "mark": { "type": "line", "point": { "filled": true, "size": 46 }, "strokeWidth": 2.4 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "scale": { "domain": [2021, 2022, 2023, 2024, 2025] },
+          "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+        },
+        "y": {
+          "field": "unique_patients",
+          "type": "quantitative",
+          "title": "Unikátní pacienti (základní péče)",
+          "scale": { "zero": true, "domain": [0, 60000] },
+          "axis": { "tickCount": 4 }
+        },
+        "color": {
+          "field": "vykon_serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "13022 Cílená kontrola",
+              "13051 Cílená edukace",
+              "81675 Screening ledvin (UACR)"
+            ],
+            "range": ["#0072B2", "#0F766E", "#B45309"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "vykon_serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "13022 Cílená kontrola",
+              "13051 Cílená edukace",
+              "81675 Screening ledvin (UACR)"
+            ],
+            "range": [
+              [1, 0],
+              [6, 3],
+              [2, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          { "field": "vykon_serie", "type": "nominal", "title": "Výkon" },
+          {
+            "field": "unique_patients",
+            "type": "quantitative",
+            "title": "Unikátní pacienti",
+            "format": ",.0f"
+          },
+          { "field": "contacts", "type": "quantitative", "title": "Kontakty", "format": ",.0f" }
+        ]
+      }
+    },
+    {
+      "width": "container",
+      "height": 200,
+      "transform": [
+        {
+          "filter": "datum.procedure_code === '13024' || datum.procedure_code === '13082' || datum.procedure_code === '13118' || datum.procedure_code === '13055'"
+        },
+        {
+          "calculate": "datum.procedure_code === '13024' ? '13024 Screening nohy' : datum.procedure_code === '13082' ? '13082 Riziko hypoglykémie' : datum.procedure_code === '13118' ? '13118 (VZP) AI sítnice neg.' : '13055 Ošetření defektu nohy'",
+          "as": "screening_serie"
+        }
+      ],
+      "mark": { "type": "line", "point": { "filled": true, "size": 46 }, "strokeWidth": 2.4 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": "Kalendářní rok",
+          "scale": { "domain": [2021, 2022, 2023, 2024, 2025] },
+          "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+        },
+        "y": {
+          "field": "unique_patients",
+          "type": "quantitative",
+          "title": "Unikátní pacienti (spec. screening)",
+          "scale": { "zero": true, "domain": [0, 8500] },
+          "axis": { "tickCount": 4 }
+        },
+        "color": {
+          "field": "screening_serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "13024 Screening nohy",
+              "13082 Riziko hypoglykémie",
+              "13118 (VZP) AI sítnice neg.",
+              "13055 Ošetření defektu nohy"
+            ],
+            "range": ["#0072B2", "#7C3AED", "#0F766E", "#C2410C"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "screening_serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "13024 Screening nohy",
+              "13082 Riziko hypoglykémie",
+              "13118 (VZP) AI sítnice neg.",
+              "13055 Ošetření defektu nohy"
+            ],
+            "range": [
+              [1, 0],
+              [1, 0],
+              [6, 3],
+              [2, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          { "field": "screening_serie", "type": "nominal", "title": "Výkon" },
+          {
+            "field": "unique_patients",
+            "type": "quantitative",
+            "title": "Unikátní pacienti",
+            "format": ",.0f"
+          },
+          { "field": "contacts", "type": "quantitative", "title": "Kontakty", "format": ",.0f" }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

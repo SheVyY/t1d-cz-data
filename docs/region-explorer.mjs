@@ -1,0 +1,1035 @@
+// Interactive OWID-style Czech Region Explorer (Line | Map | Table) + 4-step intro story strip
+// and inline glossary popovers for data.sjednickou.cz (#283). Strict CSP-safe (zero unsafe-eval).
+import { serializeSafeCsv } from "./explorer-logic.mjs";
+import {
+  buildCzMapPaths,
+  buildMetricSeries,
+  buildRegionTableRows,
+  DEFAULT_SELECTED_REGIONS,
+  EXPLORER_METRICS,
+  filterRegionsByQuery,
+  formatBenchmarkDiff,
+  formatMetricValue,
+  REGION_ABBR_CS,
+  REGION_ABBR_EN,
+  REGION_SERIES_COLORS,
+  resolveDirectLabelY,
+  resolveMapFill,
+} from "./region-explorer-logic.mjs";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const MAX_SELECTED = 6;
+
+const GLOSSARY_COPY = {
+  cs: {
+    strict: {
+      term: "Přísná kohorta (čistě na inzulinu)",
+      body: "Pacienti v registru ÚZIS NDR s vykázanou léčbou inzulinem (ATC A10A) bez neinzulinových antidiabetik (A10B včetně GLP-1 RA A10BJ) a bez fixních kombinací A10AE5*. U mládeže 0–19 let jde o spolehlivou proxy DM1; u všech věků dává 15 let předchozí historie (2010–2025) 34 294 osob.",
+    },
+    esp2013: {
+      term: "ESP 2013 (věková standardizace)",
+      body: "Přímá standardizace na Evropskou standardní populaci 2013. Odstraňuje vliv různého věkového složení krajů (např. mladší Praha vs. starší Morava), aby šlo srovnávat míry na 100 000 obyvatel férově.",
+    },
+    sdc: {
+      term: "SDC < 5 (ochrana soukromí)",
+      body: "Statistická ochrana důvěrnosti: jakákoli buňka s 1 až 4 osobami (a doplňkové buňky, ze kterých by šla dopočítat) je skryta jako null. Grafy a tabulky tyto buňky nikdy nenahrazují nulou ani nedopočítávají.",
+    },
+  },
+  en: {
+    strict: {
+      term: "Strict insulin-only cohort",
+      body: "Patients in the ÚZIS NDR register receiving insulin (ATC A10A) without non-insulin antidiabetics (A10B, including GLP-1 RAs A10BJ) and without fixed combinations (A10AE5*). In youth aged 0–19 this closely tracks T1D; across all ages, 15 years of prior therapy history (2010–2025) yields 34,294 people.",
+    },
+    esp2013: {
+      term: "ESP 2013 (age standardization)",
+      body: "Direct standardization to the European Standard Population 2013. Removes regional age-structure differences (such as younger Prague vs. older regions) so rates per 100,000 inhabitants compare fairly.",
+    },
+    sdc: {
+      term: "SDC < 5 (disclosure control)",
+      body: "Statistical disclosure control: any cell with 1 to 4 people (plus complementary cells) is published as null. Charts and tables never substitute zero or impute suppressed cells.",
+    },
+  },
+};
+
+function svgEl(tag, attrs = {}, text = null) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== null && v !== undefined) el.setAttribute(k, String(v));
+  }
+  if (text !== null) el.textContent = text;
+  return el;
+}
+
+export function initIntroStoryStepper({ onJumpToChart } = {}) {
+  const root = document.getElementById("uvod-pribeh");
+  if (!root) return;
+  const tabs = [...root.querySelectorAll(".story-step-btn[data-step]")];
+  const panels = [...root.querySelectorAll(".story-panel[data-step]")];
+  const prevBtn = root.querySelector("#story-prev");
+  const nextBtn = root.querySelector("#story-next");
+  const counterEl = root.querySelector("#story-counter");
+  if (tabs.length === 0 || panels.length === 0) return;
+
+  let activeIdx = 0;
+
+  function renderStep(nextIdx, focusTab = false) {
+    activeIdx = Math.max(0, Math.min(tabs.length - 1, nextIdx));
+    tabs.forEach((btn, i) => {
+      const sel = i === activeIdx;
+      btn.setAttribute("aria-selected", sel ? "true" : "false");
+      btn.setAttribute("tabindex", sel ? "0" : "-1");
+      if (sel && focusTab) btn.focus();
+    });
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== activeIdx;
+    });
+    if (prevBtn) prevBtn.disabled = activeIdx === 0;
+    if (nextBtn) nextBtn.disabled = activeIdx === tabs.length - 1;
+    if (counterEl) counterEl.textContent = `${activeIdx + 1} / ${tabs.length}`;
+  }
+
+  tabs.forEach((btn, idx) => {
+    btn.addEventListener("click", () => renderStep(idx));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        renderStep((idx + 1) % tabs.length, true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        renderStep((idx - 1 + tabs.length) % tabs.length, true);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        renderStep(0, true);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        renderStep(tabs.length - 1, true);
+      }
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener("click", () => renderStep(activeIdx - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => renderStep(activeIdx + 1));
+
+  for (const link of root.querySelectorAll("a[data-jump-group]")) {
+    link.addEventListener("click", () => {
+      const grp = link.getAttribute("data-jump-group");
+      if (grp && typeof onJumpToChart === "function") onJumpToChart(grp);
+    });
+  }
+
+  renderStep(0);
+}
+
+export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus = () => {} }) {
+  const root = document.getElementById("srovnavac-kraju");
+  if (!root) return;
+  const isEn = locale === "en";
+  const abbrMap = isEn ? REGION_ABBR_EN : REGION_ABBR_CS;
+
+  const metricSelect = root.querySelector("#rex-metric");
+  const viewTabs = [...root.querySelectorAll(".rex-view-tab[data-view]")];
+  const stageEl = root.querySelector("#rex-stage");
+  const readoutEl = root.querySelector("#rex-readout");
+  const searchInput = root.querySelector("#rex-search");
+  const pickerList = root.querySelector("#rex-picker-list");
+  const resetBtn = root.querySelector("#rex-reset");
+  const yearWrap = root.querySelector("#rex-year-wrap");
+  const yearSlider = root.querySelector("#rex-year");
+  const yearValEl = root.querySelector("#rex-year-val");
+  const metricNoteEl = root.querySelector("#rex-metric-note");
+  const glossaryPanel = root.querySelector("#rex-glossary-panel");
+  const glossaryBtns = [...root.querySelectorAll(".glossary-term[data-glossary-key]")];
+
+  if (!metricSelect || !stageEl || !pickerList) return;
+
+  // Wire inline dashed-underline glossary popovers (přísná kohorta, ESP 2013, SDC < 5).
+  let openGlossaryKey = null;
+  function renderGlossary(key) {
+    openGlossaryKey = key;
+    glossaryBtns.forEach((b) => {
+      b.setAttribute(
+        "aria-expanded",
+        b.getAttribute("data-glossary-key") === key ? "true" : "false"
+      );
+    });
+    if (!glossaryPanel) return;
+    if (!key || !GLOSSARY_COPY[locale]?.[key]) {
+      glossaryPanel.hidden = true;
+      glossaryPanel.replaceChildren();
+      return;
+    }
+    const item = GLOSSARY_COPY[locale][key];
+    glossaryPanel.hidden = false;
+    glossaryPanel.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "rex-glossary-head";
+    const strong = document.createElement("strong");
+    strong.textContent = item.term;
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "rex-glossary-close";
+    closeBtn.textContent = isEn ? "Close" : "Zavřít";
+    closeBtn.addEventListener("click", () => renderGlossary(null));
+    head.append(strong, closeBtn);
+    const p = document.createElement("p");
+    p.textContent = item.body;
+    glossaryPanel.append(head, p);
+  }
+  glossaryBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.getAttribute("data-glossary-key");
+      renderGlossary(openGlossaryKey === k ? null : k);
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && openGlossaryKey) renderGlossary(null);
+  });
+
+  // Populate metric selector cleanly.
+  metricSelect.replaceChildren();
+  for (const m of EXPLORER_METRICS) {
+    const opt = document.createElement("option");
+    opt.value = m.id;
+    opt.textContent = isEn ? m.labelEn : m.labelCs;
+    metricSelect.appendChild(opt);
+  }
+
+  const state = {
+    metricId: "youth_pump",
+    view: "line",
+    selected: [...DEFAULT_SELECTED_REGIONS],
+    year: 2025,
+    focusYear: 2025,
+    hoverRegion: null,
+    search: "",
+    tableSort: { key: "value", dir: "desc" },
+    raw: null,
+    mapPaths: null,
+  };
+  metricSelect.value = state.metricId;
+
+  function colorForRegion(code) {
+    const idx = state.selected.indexOf(code);
+    return idx >= 0 ? REGION_SERIES_COLORS[idx % REGION_SERIES_COLORS.length] : "#94a3b8";
+  }
+
+  function getSeries() {
+    if (!state.raw) return null;
+    return buildMetricSeries(state.metricId, { ...state.raw, locale });
+  }
+
+  function toggleRegion(code, sourceCheckbox = null) {
+    const idx = state.selected.indexOf(code);
+    if (idx >= 0) {
+      if (state.selected.length <= 1) {
+        if (sourceCheckbox) sourceCheckbox.checked = true;
+        announceStatus(
+          isEn
+            ? "At least one region must remain selected."
+            : "Alespoň jeden kraj musí zůstat vybraný."
+        );
+        return;
+      }
+      state.selected = state.selected.filter((c) => c !== code);
+    } else {
+      if (state.selected.length >= MAX_SELECTED) {
+        state.selected = [...state.selected.slice(1), code];
+      } else {
+        state.selected = [...state.selected, code];
+      }
+    }
+    renderAll();
+  }
+
+  function benchmarkLabel(series, short = false) {
+    const isWeighted = series.benchmarkMode === "weighted_regional_mean";
+    if (short) {
+      if (isWeighted) return isEn ? "14-reg. mean" : "Váž. průměr";
+      return isEn ? "CZ avg" : "ČR";
+    }
+    if (isWeighted) return isEn ? "Weighted 14-region mean" : "Vážený průměr 14 krajů";
+    return isEn ? "CZ average" : "Průměr ČR";
+  }
+
+  function renderReadout(series) {
+    if (!readoutEl) return;
+    readoutEl.replaceChildren();
+    const yr = state.view === "line" ? state.focusYear : state.year;
+    const czVal = series.czByYear.get(yr) ?? null;
+    const vsLabel =
+      series.benchmarkMode === "weighted_regional_mean"
+        ? isEn
+          ? "vs. 14-reg. mean"
+          : "oproti průměru krajů"
+        : isEn
+          ? "vs. CZ avg"
+          : "oproti ČR";
+
+    if (state.view === "map" && state.hoverRegion) {
+      const reg = series.byRegion.get(state.hoverRegion);
+      const pt = reg?.points.get(yr);
+      const valTxt = formatMetricValue(pt ? pt.value : null, series.metric.unit, locale);
+      const diffTxt = formatBenchmarkDiff(pt ? pt.value : null, czVal, series.metric.unit, locale);
+      const ciTxt =
+        pt && pt.ciLow !== null && pt.ciHigh !== null
+          ? ` (95% CI: ${formatMetricValue(pt.ciLow, series.metric.unit, locale)}–${formatMetricValue(pt.ciHigh, series.metric.unit, locale)})`
+          : "";
+      const summary = document.createElement("span");
+      summary.textContent = `${reg ? reg.name : state.hoverRegion} (${yr}): ${valTxt}${ciTxt} · ${vsLabel}: ${diffTxt}`;
+      readoutEl.appendChild(summary);
+      return;
+    }
+
+    const head = document.createElement("span");
+    head.className = "rex-readout-year";
+    head.textContent = `${yr} · ${benchmarkLabel(series)}: ${formatMetricValue(czVal, series.metric.unit, locale)}`;
+    readoutEl.appendChild(head);
+
+    for (const code of state.selected) {
+      const reg = series.byRegion.get(code);
+      if (!reg) continue;
+      const pt = reg.points.get(yr);
+      const chip = document.createElement("span");
+      chip.className = "rex-readout-item";
+      const dot = document.createElement("span");
+      dot.className = "rex-swatch";
+      dot.style.backgroundColor = colorForRegion(code);
+      const txt = document.createElement("span");
+      txt.textContent = `${reg.name}: ${formatMetricValue(pt ? pt.value : null, series.metric.unit, locale)}`;
+      chip.append(dot, txt);
+      readoutEl.appendChild(chip);
+    }
+  }
+
+  function renderLineView(series) {
+    const W = 680;
+    const H = 340;
+    const padL = 52;
+    const padR = 148;
+    const padT = 18;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const years = series.years;
+    const [yMin, yMax] = series.metric.domain;
+
+    const xForYear = (yr) => {
+      const i = years.indexOf(yr);
+      if (years.length <= 1) return padL + plotW / 2;
+      return padL + (i / (years.length - 1)) * plotW;
+    };
+    const yForVal = (val) => padT + plotH - ((val - yMin) / Math.max(1e-9, yMax - yMin)) * plotH;
+
+    const svg = svgEl("svg", {
+      class: "explorer-svg",
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": isEn ? series.metric.labelEn : series.metric.labelCs,
+    });
+
+    // Subtle dotted horizontal gridlines (OWID / Economist style, zero vertical Y-axis line).
+    const tickCount = 4;
+    for (let i = 0; i <= tickCount; i++) {
+      const v = yMin + ((yMax - yMin) * i) / tickCount;
+      const y = Math.round(yForVal(v) * 10) / 10;
+      svg.appendChild(
+        svgEl("line", {
+          x1: padL,
+          x2: W - padR,
+          y1: y,
+          y2: y,
+          stroke: i === 0 ? "#b8b4a8" : "#e2dfd6",
+          "stroke-width": i === 0 ? 1 : 1,
+          "stroke-dasharray": i === 0 ? null : "2 3",
+        })
+      );
+      const tickLabel =
+        series.metric.unit === "pct"
+          ? isEn
+            ? `${Math.round(v)}%`
+            : `${Math.round(v)} %`
+          : String(Math.round(v));
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: padL - 8,
+            y: y + 4,
+            "text-anchor": "end",
+            fill: "#4b5563",
+            "font-size": 11,
+          },
+          tickLabel
+        )
+      );
+    }
+
+    // X-axis year labels (skip penultimate year when dense so final year never crowds).
+    years.forEach((yr, idx) => {
+      if (
+        years.length > 10 &&
+        idx !== years.length - 1 &&
+        (idx % 2 === 1 || idx === years.length - 2)
+      ) {
+        return;
+      }
+      const x = Math.round(xForYear(yr) * 10) / 10;
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x,
+            y: H - 10,
+            "text-anchor": "middle",
+            fill: "#4b5563",
+            "font-size": 11,
+          },
+          String(yr)
+        )
+      );
+    });
+
+    // Focus-year subtle vertical hairline.
+    const focusX = Math.round(xForYear(state.focusYear) * 10) / 10;
+    svg.appendChild(
+      svgEl("line", {
+        x1: focusX,
+        x2: focusX,
+        y1: padT,
+        y2: padT + plotH,
+        stroke: "#cbd5e1",
+        "stroke-width": 1,
+        "stroke-dasharray": "3 3",
+      })
+    );
+
+    // Helper to split polyline into clean contiguous segments (never bridges null < 5 SDC gaps).
+    function drawSeriesPath(getVal, stroke, dash, widthPx) {
+      const segs = [];
+      let cur = [];
+      for (const yr of years) {
+        const val = getVal(yr);
+        if (val === null || val === undefined) {
+          if (cur.length > 0) {
+            segs.push(cur);
+            cur = [];
+          }
+        } else {
+          cur.push([Math.round(xForYear(yr) * 10) / 10, Math.round(yForVal(val) * 10) / 10]);
+        }
+      }
+      if (cur.length > 0) segs.push(cur);
+      for (const seg of segs) {
+        if (seg.length === 1) {
+          svg.appendChild(svgEl("circle", { cx: seg[0][0], cy: seg[0][1], r: 3, fill: stroke }));
+          continue;
+        }
+        const d = seg.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x},${y}`).join(" ");
+        svg.appendChild(
+          svgEl("path", {
+            d,
+            fill: "none",
+            stroke,
+            "stroke-width": widthPx,
+            "stroke-dasharray": dash || null,
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round",
+          })
+        );
+      }
+    }
+
+    // Official CZ national average benchmark (dashed charcoal).
+    drawSeriesPath((yr) => series.czByYear.get(yr) ?? null, "#334155", "5 4", 1.8);
+
+    // Selected regions + collect right-end direct labels.
+    const endLabelInputs = [];
+    const czLast = series.czByYear.get(series.latestYear);
+    if (czLast !== null && czLast !== undefined) {
+      endLabelInputs.push({
+        id: "CZ",
+        targetY: yForVal(czLast),
+        color: "#334155",
+        text: `${benchmarkLabel(series, true)}: ${formatMetricValue(czLast, series.metric.unit, locale)}`,
+        isBenchmark: true,
+      });
+    }
+
+    for (const code of state.selected) {
+      const reg = series.byRegion.get(code);
+      if (!reg) continue;
+      const color = colorForRegion(code);
+      drawSeriesPath((yr) => reg.points.get(yr)?.value ?? null, color, null, 2.5);
+      // Draw focus-year point marker.
+      const fPt = reg.points.get(state.focusYear);
+      if (fPt && fPt.value !== null) {
+        svg.appendChild(
+          svgEl("circle", {
+            cx: focusX,
+            cy: Math.round(yForVal(fPt.value) * 10) / 10,
+            r: 4,
+            fill: color,
+            stroke: "#ffffff",
+            "stroke-width": 1.5,
+          })
+        );
+      }
+      // Find latest non-null point for direct right-end label.
+      let lastPt = null;
+      for (let i = years.length - 1; i >= 0; i--) {
+        const pt = reg.points.get(years[i]);
+        if (pt && pt.value !== null) {
+          lastPt = pt;
+          break;
+        }
+      }
+      if (lastPt) {
+        const latestIsHidden = reg.points.get(series.latestYear)?.value === null;
+        const shortName = abbrMap[code] || reg.name;
+        const valText = latestIsHidden
+          ? `${shortName} (${lastPt.year}: ${formatMetricValue(lastPt.value, series.metric.unit, locale)})`
+          : `${shortName}: ${formatMetricValue(lastPt.value, series.metric.unit, locale)}`;
+        endLabelInputs.push({
+          id: code,
+          targetY: yForVal(lastPt.value),
+          anchorX: xForYear(lastPt.year),
+          color,
+          text: valText,
+          isBenchmark: false,
+        });
+      }
+    }
+
+    // Non-overlapping right-end direct labels + subtle leader connectors.
+    const resolvedLabels = resolveDirectLabelY(endLabelInputs, {
+      minY: padT + 4,
+      maxY: padT + plotH - 4,
+      minGap: 16,
+    });
+    const labelStartX = W - padR + 10;
+    for (const lbl of resolvedLabels) {
+      const startX = lbl.anchorX ?? W - padR;
+      if (lbl.shifted || startX < W - padR - 2) {
+        svg.appendChild(
+          svgEl("path", {
+            d: `M${Math.round(startX) + 3},${Math.round(lbl.targetY * 10) / 10} L${labelStartX - 3},${lbl.labelY}`,
+            fill: "none",
+            stroke: lbl.color,
+            "stroke-opacity": 0.45,
+            "stroke-width": 1,
+          })
+        );
+      }
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: labelStartX,
+            y: lbl.labelY + 4,
+            fill: lbl.color,
+            "font-size": lbl.isBenchmark ? 11 : 11.5,
+            "font-weight": lbl.isBenchmark ? 600 : 700,
+          },
+          lbl.text
+        )
+      );
+    }
+
+    // Transparent hover/click columns per year for smooth inspection.
+    const colW = years.length > 1 ? plotW / (years.length - 1) : plotW;
+    years.forEach((yr) => {
+      const cx = xForYear(yr);
+      const hit = svgEl("rect", {
+        x: Math.max(padL, cx - colW / 2),
+        y: padT,
+        width: colW,
+        height: plotH,
+        fill: "transparent",
+        style: "cursor:crosshair",
+      });
+      hit.addEventListener("mouseenter", () => {
+        if (state.focusYear !== yr) {
+          state.focusYear = yr;
+          renderLineView(series);
+          renderReadout(series);
+        }
+      });
+      hit.addEventListener("click", () => {
+        state.focusYear = yr;
+        renderLineView(series);
+        renderReadout(series);
+      });
+      svg.appendChild(hit);
+    });
+
+    stageEl.replaceChildren(svg);
+  }
+
+  function renderMapView(series) {
+    if (!state.mapPaths) return;
+    const W = 640;
+    const H = 374;
+    const yr = state.year;
+    const czVal = series.czByYear.get(yr) ?? null;
+
+    const svg = svgEl("svg", {
+      class: "explorer-svg explorer-map-svg",
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": `${isEn ? series.metric.labelEn : series.metric.labelCs} (${yr})`,
+    });
+
+    const pragueInfo = state.mapPaths.find((p) => p.code === "CZ010");
+
+    for (const item of state.mapPaths) {
+      const reg = series.byRegion.get(item.code);
+      const pt = reg?.points.get(yr);
+      const val = pt ? pt.value : null;
+      const { fill, ink, suppressed } = resolveMapFill(val, czVal, series.metric);
+      const isSelected = state.selected.includes(item.code);
+
+      const g = svgEl("g", {
+        class: "rex-map-region",
+        tabindex: "0",
+        role: "button",
+        "aria-pressed": isSelected ? "true" : "false",
+        "aria-label": `${isEn ? item.nameEn : item.nameCs}: ${formatMetricValue(val, series.metric.unit, locale)}`,
+      });
+      g.appendChild(
+        svgEl("path", {
+          d: item.d,
+          fill,
+          stroke: isSelected ? "#111827" : "#ffffff",
+          "stroke-width": isSelected ? 2.2 : 1.3,
+        })
+      );
+
+      if (item.code !== "CZ010") {
+        const shortVal = suppressed
+          ? "< 5"
+          : series.metric.unit === "pct"
+            ? isEn
+              ? `${Math.round(val)}%`
+              : `${Math.round(val)} %`
+            : String(Math.round(val));
+        g.appendChild(
+          svgEl(
+            "text",
+            {
+              x: item.labelX,
+              y: item.labelY + 3,
+              "text-anchor": "middle",
+              fill: ink,
+              "font-size": 10,
+              "font-weight": 700,
+              "pointer-events": "none",
+            },
+            `${abbrMap[item.code] || item.code} ${shortVal}`
+          )
+        );
+      }
+
+      const setHover = () => {
+        state.hoverRegion = item.code;
+        renderReadout(series);
+      };
+      g.addEventListener("mouseenter", setHover);
+      g.addEventListener("focus", setHover);
+      g.addEventListener("click", () => toggleRegion(item.code));
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleRegion(item.code);
+        }
+      });
+      svg.appendChild(g);
+    }
+
+    // Interactive Prague callout leader line outside NW border (mirrors Chart 14) so Prague is
+    // easy to select even though its map polygon is small.
+    if (pragueInfo) {
+      const pt = series.byRegion.get("CZ010")?.points.get(yr);
+      const val = pt ? pt.value : null;
+      const isSelected = state.selected.includes("CZ010");
+      const prgVal =
+        val === null
+          ? "< 5"
+          : series.metric.unit === "pct"
+            ? isEn
+              ? `${Math.round(val)}%`
+              : `${Math.round(val)} %`
+            : String(Math.round(val));
+      svg.appendChild(
+        svgEl("line", {
+          x1: pragueInfo.labelX,
+          y1: pragueInfo.labelY,
+          x2: pragueInfo.calloutX,
+          y2: pragueInfo.calloutY,
+          stroke: "#475569",
+          "stroke-width": 1,
+          "pointer-events": "none",
+        })
+      );
+      const calloutG = svgEl("g", {
+        class: "rex-map-region rex-map-callout",
+        tabindex: "0",
+        role: "button",
+        "aria-pressed": isSelected ? "true" : "false",
+        "aria-label": `${isEn ? pragueInfo.nameEn : pragueInfo.nameCs}: ${formatMetricValue(val, series.metric.unit, locale)}`,
+        style: "cursor:pointer",
+      });
+      calloutG.appendChild(
+        svgEl("rect", {
+          x: pragueInfo.calloutX - 42,
+          y: pragueInfo.calloutY - 19,
+          width: 84,
+          height: 18,
+          rx: 4,
+          fill: isSelected ? "#f1f5f9" : "transparent",
+          stroke: isSelected ? "#111827" : "none",
+          "stroke-width": isSelected ? 1.2 : 0,
+        })
+      );
+      calloutG.appendChild(
+        svgEl(
+          "text",
+          {
+            x: pragueInfo.calloutX,
+            y: pragueInfo.calloutY - 6,
+            "text-anchor": "middle",
+            fill: "#0f172a",
+            "font-size": 10.5,
+            "font-weight": 700,
+          },
+          `${isEn ? "Prague" : "Praha"} ${prgVal}`
+        )
+      );
+      const setPragueHover = () => {
+        state.hoverRegion = "CZ010";
+        renderReadout(series);
+      };
+      calloutG.addEventListener("mouseenter", setPragueHover);
+      calloutG.addEventListener("focus", setPragueHover);
+      calloutG.addEventListener("click", () => toggleRegion("CZ010"));
+      calloutG.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleRegion("CZ010");
+        }
+      });
+      svg.appendChild(calloutG);
+    }
+
+    // Minimal bottom legend bar cleanly below the southern map border.
+    const legendY = H - 10;
+    const legendLabel =
+      series.metric.scaleMode === "diverging"
+        ? isEn
+          ? "Teal = below CZ avg · Amber = above CZ avg · Gray = suppressed (< 5 SDC)"
+          : "Zelenomodrá = pod průměrem ČR · Oranžová = nad průměrem ČR · Šedá = skryto (< 5 SDC)"
+        : isEn
+          ? "Lighter = lower share · Darker teal = higher share · Gray = suppressed (< 5 SDC)"
+          : "Světlejší = nižší podíl · Tmavší = vyšší podíl · Šedá = skryto (< 5 SDC)";
+    svg.appendChild(
+      svgEl(
+        "text",
+        {
+          x: 16,
+          y: legendY,
+          fill: "#5d6470",
+          "font-size": 10.5,
+        },
+        legendLabel
+      )
+    );
+
+    stageEl.replaceChildren(svg);
+  }
+
+  function renderTableView(series) {
+    const yr = state.year;
+    const czVal = series.czByYear.get(yr) ?? null;
+    const rows = buildRegionTableRows(series, yr, state.tableSort, locale);
+
+    const wrap = document.createElement("div");
+    wrap.className = "rex-table-shell";
+
+    const bar = document.createElement("div");
+    bar.className = "rex-table-toolbar";
+    const info = document.createElement("span");
+    info.className = "rex-table-meta";
+    info.textContent = `${yr} · ${benchmarkLabel(series)}: ${formatMetricValue(czVal, series.metric.unit, locale)}`;
+    const dlBtn = document.createElement("button");
+    dlBtn.type = "button";
+    dlBtn.className = "export-csv-btn";
+    dlBtn.textContent = isEn ? "Download CSV" : "Stáhnout CSV";
+    dlBtn.addEventListener("click", () => {
+      const cols = [
+        { key: "year", label: "year" },
+        { key: "code", label: "region_code" },
+        { key: "name", label: isEn ? "region" : "kraj" },
+        { key: "value", label: series.metric.field },
+        { key: "ciLow", label: series.metric.ciLow },
+        { key: "ciHigh", label: series.metric.ciHigh },
+        {
+          key: "diff",
+          label:
+            series.benchmarkMode === "weighted_regional_mean"
+              ? "diff_vs_weighted_regional_mean"
+              : "diff_vs_cz",
+        },
+        { key: "patients", label: "patients" },
+      ];
+      const csv = serializeSafeCsv(cols, rows);
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `t1d-regions-${series.metric.id}-${yr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      announceStatus(
+        isEn ? "Regional table downloaded as CSV." : "Tabulka krajů byla stažena jako CSV."
+      );
+    });
+    bar.append(info, dlBtn);
+
+    const tableWrap = document.createElement("div");
+    tableWrap.className = "table-wrap";
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    const headers = [
+      { key: "name", label: isEn ? "Region" : "Kraj", num: false, sortable: true },
+      { key: "year", label: isEn ? "Year" : "Rok", num: true, sortable: false },
+      { key: "value", label: isEn ? "Value" : "Hodnota", num: true, sortable: true },
+      { key: "ci", label: "95% CI", num: true, sortable: false },
+      {
+        key: "diff",
+        label:
+          series.benchmarkMode === "weighted_regional_mean"
+            ? isEn
+              ? "vs. 14-reg. mean"
+              : "Oproti průměru krajů"
+            : isEn
+              ? "vs. CZ avg"
+              : "Oproti ČR",
+        num: true,
+        sortable: true,
+      },
+      { key: "patients", label: isEn ? "Patients (n)" : "Pacienti (n)", num: true, sortable: true },
+    ];
+    for (const h of headers) {
+      const th = document.createElement("th");
+      th.setAttribute("scope", "col");
+      if (h.num) th.className = "num";
+      if (!h.sortable) {
+        th.textContent = h.label;
+        headRow.appendChild(th);
+        continue;
+      }
+      th.setAttribute(
+        "aria-sort",
+        state.tableSort.key === h.key
+          ? state.tableSort.dir === "asc"
+            ? "ascending"
+            : "descending"
+          : "none"
+      );
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sort-btn";
+      btn.textContent = h.label;
+      if (state.tableSort.key === h.key) btn.setAttribute("data-dir", state.tableSort.dir);
+      btn.addEventListener("click", () => {
+        if (state.tableSort.key === h.key) {
+          state.tableSort.dir = state.tableSort.dir === "desc" ? "asc" : "desc";
+        } else {
+          state.tableSort = { key: h.key, dir: h.key === "name" ? "asc" : "desc" };
+        }
+        renderTableView(series);
+      });
+      th.appendChild(btn);
+      headRow.appendChild(th);
+    }
+    thead.appendChild(headRow);
+
+    const tbody = document.createElement("tbody");
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      const tdName = document.createElement("td");
+      tdName.textContent = r.name;
+      const tdYear = document.createElement("td");
+      tdYear.className = "num";
+      tdYear.textContent = String(r.year);
+      const tdVal = document.createElement("td");
+      tdVal.className = "num";
+      tdVal.textContent = formatMetricValue(r.value, series.metric.unit, locale);
+      const tdCi = document.createElement("td");
+      tdCi.className = "num";
+      tdCi.textContent =
+        r.ciLow !== null && r.ciHigh !== null
+          ? `${formatMetricValue(r.ciLow, series.metric.unit, locale)}–${formatMetricValue(r.ciHigh, series.metric.unit, locale)}`
+          : "-";
+      const tdDiff = document.createElement("td");
+      tdDiff.className = "num";
+      tdDiff.textContent = formatBenchmarkDiff(r.value, czVal, series.metric.unit, locale);
+      const tdPat = document.createElement("td");
+      tdPat.className = "num";
+      tdPat.textContent =
+        r.patients === null
+          ? isEn
+            ? "suppressed (privacy)"
+            : "skryto (ochrana soukromí)"
+          : Number(r.patients).toLocaleString(isEn ? "en-US" : "cs-CZ");
+      tr.append(tdName, tdYear, tdVal, tdCi, tdDiff, tdPat);
+      tbody.appendChild(tr);
+    }
+    table.append(thead, tbody);
+    tableWrap.appendChild(table);
+    wrap.append(bar, tableWrap);
+    stageEl.replaceChildren(wrap);
+  }
+
+  function renderPicker(series) {
+    const filtered = filterRegionsByQuery(series.regions, state.search);
+    const refYear = state.view === "line" ? series.latestYear : state.year;
+    pickerList.replaceChildren();
+    for (const reg of filtered) {
+      const pt = reg.points.get(refYear);
+      const val = pt ? pt.value : null;
+      const isSelected = state.selected.includes(reg.code);
+      const row = document.createElement("label");
+      row.className = isSelected ? "rex-picker-row is-selected" : "rex-picker-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = isSelected;
+      cb.addEventListener("change", () => toggleRegion(reg.code, cb));
+      const sw = document.createElement("span");
+      sw.className = "rex-swatch";
+      sw.style.backgroundColor = isSelected ? colorForRegion(reg.code) : "transparent";
+      sw.style.borderColor = isSelected ? colorForRegion(reg.code) : "#cbd5e1";
+      const name = document.createElement("span");
+      name.className = "rex-picker-name";
+      name.textContent = reg.name;
+      const valEl = document.createElement("span");
+      valEl.className = val === null ? "rex-picker-val is-sdc" : "rex-picker-val";
+      valEl.textContent = formatMetricValue(val, series.metric.unit, locale);
+      row.append(cb, sw, name, valEl);
+      pickerList.appendChild(row);
+    }
+  }
+
+  function renderAll() {
+    const series = getSeries();
+    if (!series) return;
+    if (!series.years.includes(state.year)) state.year = series.latestYear;
+    if (!series.years.includes(state.focusYear)) state.focusYear = series.latestYear;
+
+    if (yearSlider && yearWrap) {
+      yearWrap.hidden = state.view === "line";
+      yearSlider.min = String(series.years[0] ?? 2010);
+      yearSlider.max = String(series.latestYear);
+      yearSlider.value = String(state.year);
+      if (yearValEl) yearValEl.textContent = String(state.year);
+    }
+    if (metricNoteEl) {
+      metricNoteEl.textContent = isEn ? series.metric.unitLabelEn : series.metric.unitLabelCs;
+    }
+    viewTabs.forEach((tab) => {
+      const sel = tab.getAttribute("data-view") === state.view;
+      tab.setAttribute("aria-selected", sel ? "true" : "false");
+      tab.setAttribute("tabindex", sel ? "0" : "-1");
+      if (sel && tab.id) stageEl.setAttribute("aria-labelledby", tab.id);
+    });
+
+    if (state.view === "line") renderLineView(series);
+    else if (state.view === "map") renderMapView(series);
+    else renderTableView(series);
+
+    renderReadout(series);
+    renderPicker(series);
+  }
+
+  // Wire controls.
+  metricSelect.addEventListener("change", () => {
+    state.metricId = metricSelect.value;
+    state.hoverRegion = null;
+    renderAll();
+  });
+
+  viewTabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => {
+      state.view = tab.getAttribute("data-view") || "line";
+      state.hoverRegion = null;
+      renderAll();
+    });
+    tab.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % viewTabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + viewTabs.length) % viewTabs.length;
+      if (next === null) return;
+      e.preventDefault();
+      state.view = viewTabs[next].getAttribute("data-view") || "line";
+      state.hoverRegion = null;
+      viewTabs[next].focus();
+      renderAll();
+    });
+  });
+
+  if (yearSlider) {
+    yearSlider.addEventListener("input", () => {
+      state.year = Number(yearSlider.value);
+      state.hoverRegion = null;
+      renderAll();
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+      const series = getSeries();
+      if (series) renderPicker(series);
+    });
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      state.selected = [...DEFAULT_SELECTED_REGIONS];
+      state.search = "";
+      if (searchInput) searchInput.value = "";
+      renderAll();
+    });
+  }
+
+  // Load local processed JSONs and GeoJSON (zero external network calls).
+  Promise.all([
+    fetch(`${rootPrefix}/data/processed/t1d-ndr-by-region.json`).then((r) => r.json()),
+    fetch(`${rootPrefix}/data/processed/t1d-ndr-trends.json`).then((r) => r.json()),
+    fetch(`${rootPrefix}/data/processed/t1d-regional-rates-esp2013.json`).then((r) => r.json()),
+    fetch(`${rootPrefix}/visualizations/geo/cz-regions-nuts3.geo.json`).then((r) => r.json()),
+  ])
+    .then(([regJson, trJson, rateJson, geoJson]) => {
+      state.raw = {
+        regionRows: Array.isArray(regJson?.rows) ? regJson.rows : [],
+        trendRows: Array.isArray(trJson?.rows) ? trJson.rows : [],
+        rateRows: Array.isArray(rateJson?.rows) ? rateJson.rows : [],
+      };
+      state.mapPaths = buildCzMapPaths(
+        Array.isArray(geoJson?.features) ? geoJson.features : [],
+        640,
+        344,
+        22
+      );
+      renderAll();
+    })
+    .catch((err) => {
+      console.error(err);
+      const errP = document.createElement("p");
+      errP.className = "editorial-note";
+      errP.textContent = isEn
+        ? "Could not load regional data tables."
+        : "Krajské datové tabulky se nepodařilo načíst.";
+      stageEl.replaceChildren(errP);
+    });
+}

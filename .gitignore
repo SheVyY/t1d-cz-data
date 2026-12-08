@@ -1,0 +1,18 @@
+# Local raw downloads (tens of MB of UZIS .csv.gz) and local SQLite workspace
+.local/
+
+# Dependencies & caches
+node_modules/
+.pnpm-store/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS, editor & Python bytecode artifacts
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.pyc

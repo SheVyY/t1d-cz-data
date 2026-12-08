@@ -1,0 +1,200 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-regional-rates-esp2013.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS + ČSÚ OBY02D: Krajské míry na 100 000 obyvatel a věková standardizace ESP 2013 (2010–2025)",
+  "dc:description": "Přepočty krajských kohort NDR (mládež 0–19 let, 0–39 let a všichni čistě na inzulinu), hospitalizací E10 (NR-05-01) a pracovišť diabetologie (NR-01-06) na 100 000 obyvatel podle středního stavu obyvatelstva ČSÚ OBY02D k 1. 7., včetně přímé věkové standardizace dle European Standard Population 2013 (18 pětiletých pásem) a 95% intervalů spolehlivosti (Byar / Fay-Feuer). ČSÚ OBY02D (IndicatorType 9379, střední stav k 1. 7.). Všechny počty dědí < 5 SDC ochranu z NDR/NRHOSP; ASR ESP 2013 je publikováno pouze při neskrytém krajském součtu (>= 20 osob). Pracoviště na 100 tis. jsou přiřazena k poslednímu uzavřenému ročníku NDR.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    },
+    {
+      "@id": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+    },
+    {
+      "@id": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a ČSÚ)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) a NR-05-01 (Davidová H. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "region_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok (2010–2025)"
+      },
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje (CZ010–CZ080)"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje"
+      },
+      {
+        "name": "pop_total",
+        "titles": "pop_total",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Střední stav obyvatel kraje k 1. 7. (ČSÚ OBY02D)"
+      },
+      {
+        "name": "pop_0_19",
+        "titles": "pop_0_19",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Střední stav obyvatel 0–19 let v kraji k 1. 7. (ČSÚ OBY02D)"
+      },
+      {
+        "name": "pop_0_39",
+        "titles": "pop_0_39",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Střední stav obyvatel 0–39 let v kraji k 1. 7. (ČSÚ OBY02D)"
+      },
+      {
+        "name": "youth_0_19_patients",
+        "titles": "youth_0_19_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Děti a dospívající 0–19 let čistě na inzulinu v NDR (< 5 SDC)"
+      },
+      {
+        "name": "youth_0_19_per_100k",
+        "titles": "youth_0_19_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Prevalence čistě inzulinové kohorty 0–19 let na 100 000 obyvatel 0–19 let"
+      },
+      {
+        "name": "youth_0_19_per_100k_ci_low",
+        "titles": "youth_0_19_per_100k_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Dolní mez 95% Poissonova/Byarova CI na 100 000 obyvatel 0–19 let"
+      },
+      {
+        "name": "youth_0_19_per_100k_ci_high",
+        "titles": "youth_0_19_per_100k_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Horní mez 95% Poissonova/Byarova CI na 100 000 obyvatel 0–19 let"
+      },
+      {
+        "name": "insulin_only_0_39_patients",
+        "titles": "insulin_only_0_39_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti 0–39 let čistě na inzulinu v NDR (< 5 SDC)"
+      },
+      {
+        "name": "insulin_only_0_39_per_100k",
+        "titles": "insulin_only_0_39_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Hrubá prevalence kohorty 0–39 let na 100 000 obyvatel 0–39 let"
+      },
+      {
+        "name": "insulin_only_all_patients",
+        "titles": "insulin_only_all_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Všichni pacienti čistě na inzulinu v NDR (< 5 SDC)"
+      },
+      {
+        "name": "insulin_only_all_crude_per_100k",
+        "titles": "insulin_only_all_crude_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Hrubá prevalence kohorty všech věků na 100 000 obyvatel"
+      },
+      {
+        "name": "insulin_only_all_asr_esp2013",
+        "titles": "insulin_only_all_asr_esp2013",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Přímo věkově standardizovaná míra (ESP 2013, 18 pětiletých pásem) na 100 000 obyvatel"
+      },
+      {
+        "name": "asr_esp2013_ci_low",
+        "titles": "asr_esp2013_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Dolní mez 95% Fay-Feuer gama CI pro ASR ESP 2013"
+      },
+      {
+        "name": "asr_esp2013_ci_high",
+        "titles": "asr_esp2013_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Horní mez 95% Fay-Feuer gama CI pro ASR ESP 2013"
+      },
+      {
+        "name": "hosp_e10_per_100k",
+        "titles": "hosp_e10_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Hospitalizace E10 (NR-05-01) na 100 000 obyvatel kraje"
+      },
+      {
+        "name": "clinics_per_100k",
+        "titles": "clinics_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Registrovaná diabetologická pracoviště (NRPZS) na 100 000 obyvatel (jen poslední ročník)"
+      },
+      {
+        "name": "paediatric_clinics_per_100k_youth",
+        "titles": "paediatric_clinics_per_100k_youth",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Pracoviště s oborem dětská endokrinologie a diabetologie na 100 000 obyvatel 0–19 let (jen poslední ročník)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+      }
+    ]
+  }
+}

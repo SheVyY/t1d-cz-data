@@ -1,0 +1,37 @@
+# Enforce consistent LF line endings across platforms (RFC 4180 CSV, JSON, code, docs)
+* text=auto eol=lf
+
+*.csv text eol=lf
+*.json text eol=lf
+*.jsonld text eol=lf
+*.md text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cff text eol=lf
+*.svg text eol=lf
+*.sh text eol=lf
+*.sql text eol=lf
+*.py text eol=lf
+*.R text eol=lf
+.githooks/* text eol=lf
+
+# Binary open-data artifacts
+*.parquet binary
+*.xlsx binary
+*.gz binary
+
+# Generated artifacts (keep GitHub language statistics accurate and diffs readable)
+visualizations/svg/*.svg linguist-generated=true
+# English charts are rendered from the Czech specs by scripts/render-charts.ts.
+visualizations/en/** linguist-generated=true
+visualizations/svg/en/** linguist-generated=true
+data/processed/** linguist-generated=true
+data/dcat/** linguist-generated=true
+data/datapackage.json linguist-generated=true
+data/catalog.dcat.jsonld linguist-generated=true
+data/SHA256SUMS linguist-generated=true
+pnpm-lock.yaml linguist-generated=true

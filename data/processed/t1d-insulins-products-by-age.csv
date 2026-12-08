@@ -1,0 +1,1112 @@
+year,max_quarter,provisional,atc,substance_name,product_class,medicine_name,age_group_code,age_group,unique_patients_name_year
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66020029,20-29,3
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66030039,30-39,18
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66040049,40-49,89
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66050059,50-59,349
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66060069,60-69,708
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66070079,70-79,1123
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66080089,80-89,471
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66090999,90+,21
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66010019,10-19,1
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66020029,20-29,28
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66030039,30-39,131
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66040049,40-49,686
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66050059,50-59,2329
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66060069,60-69,4399
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66070079,70-79,6340
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66080089,80-89,2471
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66090999,90+,123
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66010019,10-19,2
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66020029,20-29,14
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66030039,30-39,32
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66040049,40-49,104
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66050059,50-59,253
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66060069,60-69,513
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66070079,70-79,929
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66080089,80-89,477
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66090999,90+,65
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66000009,0-9,129
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66010019,10-19,276
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66020029,20-29,26
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66030039,30-39,15
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66040049,40-49,15
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66050059,50-59,33
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66060069,60-69,45
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66070079,70-79,73
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66080089,80-89,32
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66090999,90+,3
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66000009,0-9,21
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66010019,10-19,280
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66020029,20-29,364
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66030039,30-39,719
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66040049,40-49,1144
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66050059,50-59,2255
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66060069,60-69,3692
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66070079,70-79,6215
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66080089,80-89,3613
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66090999,90+,503
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66000009,0-9,2
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66010019,10-19,8
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66020029,20-29,17
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66030039,30-39,60
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66040049,40-49,83
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66050059,50-59,253
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66060069,60-69,454
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66070079,70-79,919
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66080089,80-89,588
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66090999,90+,73
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66000009,0-9,19
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66010019,10-19,33
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66020029,20-29,6
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66030039,30-39,12
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66040049,40-49,28
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66050059,50-59,58
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66060069,60-69,125
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66070079,70-79,213
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66080089,80-89,111
+2026,2,true,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66090999,90+,23
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66020029,20-29,9
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66030039,30-39,23
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66040049,40-49,62
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66050059,50-59,230
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66060069,60-69,315
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66070079,70-79,502
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66080089,80-89,276
+2026,2,true,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66090999,90+,19
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66000009,0-9,289
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66010019,10-19,887
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66020029,20-29,478
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66030039,30-39,386
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66040049,40-49,292
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66050059,50-59,301
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66060069,60-69,193
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66070079,70-79,185
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66080089,80-89,116
+2026,2,true,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66090999,90+,23
+2026,2,true,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66000009,0-9,69
+2026,2,true,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66010019,10-19,93
+2026,2,true,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66020029,20-29,12
+2026,2,true,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66030039,30-39,8
+2026,2,true,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66040049,40-49,5
+2026,2,true,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66050059,50-59,3
+2026,2,true,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66070079,70-79,3
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66000009,0-9,62
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66010019,10-19,246
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66020029,20-29,62
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66030039,30-39,26
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66040049,40-49,41
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66050059,50-59,89
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66060069,60-69,155
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66070079,70-79,354
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66080089,80-89,225
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66090999,90+,32
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66040049,40-49,4
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66050059,50-59,9
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66060069,60-69,27
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66070079,70-79,100
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66080089,80-89,88
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66090999,90+,11
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66020029,20-29,1
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66030039,30-39,12
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66040049,40-49,28
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66050059,50-59,132
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66060069,60-69,355
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66070079,70-79,805
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66080089,80-89,676
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66090999,90+,135
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66030039,30-39,2
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66040049,40-49,2
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66050059,50-59,6
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66060069,60-69,40
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66070079,70-79,119
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66080089,80-89,85
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66090999,90+,11
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66020029,20-29,1
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66030039,30-39,9
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66040049,40-49,27
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66050059,50-59,139
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66060069,60-69,387
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66070079,70-79,843
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66080089,80-89,710
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66090999,90+,119
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66020029,20-29,1
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66050059,50-59,10
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66060069,60-69,21
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66070079,70-79,83
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66080089,80-89,104
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66090999,90+,24
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66030039,30-39,2
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66040049,40-49,5
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66050059,50-59,24
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66060069,60-69,79
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66070079,70-79,193
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66080089,80-89,180
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66090999,90+,38
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66030039,30-39,2
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66040049,40-49,11
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66050059,50-59,38
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66060069,60-69,61
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66070079,70-79,222
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66080089,80-89,155
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66090999,90+,21
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66020029,20-29,1
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66030039,30-39,12
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66040049,40-49,25
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66050059,50-59,101
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66060069,60-69,236
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66070079,70-79,482
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66080089,80-89,290
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66090999,90+,35
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66000009,0-9,6
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66010019,10-19,17
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66020029,20-29,2
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66030039,30-39,6
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66040049,40-49,22
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66050059,50-59,66
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66060069,60-69,141
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66070079,70-79,404
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66080089,80-89,281
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66090999,90+,45
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66000009,0-9,3
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66010019,10-19,45
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66020029,20-29,37
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66030039,30-39,45
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66040049,40-49,144
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66050059,50-59,355
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66060069,60-69,795
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66070079,70-79,1465
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66080089,80-89,988
+2026,2,true,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66090999,90+,142
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66050059,50-59,1
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66080089,80-89,2
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66080089,80-89,1
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66050059,50-59,2
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66060069,60-69,4
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66070079,70-79,17
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66080089,80-89,16
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66090999,90+,4
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66050059,50-59,2
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66070079,70-79,6
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66080089,80-89,5
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66090999,90+,1
+2026,2,true,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66020029,20-29,20
+2026,2,true,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66030039,30-39,85
+2026,2,true,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66040049,40-49,377
+2026,2,true,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66050059,50-59,1295
+2026,2,true,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66060069,60-69,3206
+2026,2,true,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66070079,70-79,6771
+2026,2,true,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66080089,80-89,5467
+2026,2,true,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66090999,90+,860
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66000009,0-9,3
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66010019,10-19,105
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66020029,20-29,911
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66030039,30-39,2040
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66040049,40-49,4142
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66050059,50-59,9870
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66060069,60-69,15525
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66070079,70-79,21722
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66080089,80-89,10272
+2026,2,true,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66090999,90+,996
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66000009,0-9,213
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66010019,10-19,1245
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66020029,20-29,1744
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66030039,30-39,2327
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66040049,40-49,4259
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66050059,50-59,8450
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66060069,60-69,12146
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66070079,70-79,15086
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66080089,80-89,6231
+2026,2,true,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66090999,90+,501
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66000009,0-9,1
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66010019,10-19,13
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66020029,20-29,106
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66030039,30-39,299
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66040049,40-49,554
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66050059,50-59,1240
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66060069,60-69,2136
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66070079,70-79,3429
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66080089,80-89,1793
+2026,2,true,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66090999,90+,153
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66000009,0-9,37
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66010019,10-19,90
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66020029,20-29,76
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66030039,30-39,150
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66040049,40-49,230
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66050059,50-59,249
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66060069,60-69,267
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66070079,70-79,430
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66080089,80-89,201
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66090999,90+,11
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66000009,0-9,47
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66010019,10-19,131
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66020029,20-29,13
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66030039,30-39,18
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66040049,40-49,17
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66050059,50-59,16
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66060069,60-69,21
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66070079,70-79,19
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66080089,80-89,7
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66090999,90+,1
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66010019,10-19,25
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66020029,20-29,113
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66030039,30-39,280
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66040049,40-49,642
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66050059,50-59,1460
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66060069,60-69,2599
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66070079,70-79,4267
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66080089,80-89,2127
+2026,2,true,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66090999,90+,192
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66000009,0-9,302
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66010019,10-19,908
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66020029,20-29,499
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66030039,30-39,450
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66040049,40-49,430
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66050059,50-59,363
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66060069,60-69,273
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66070079,70-79,176
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66080089,80-89,35
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66090999,90+,3
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66000009,0-9,19
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66010019,10-19,250
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66020029,20-29,499
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66030039,30-39,785
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66040049,40-49,1307
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66050059,50-59,2621
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66060069,60-69,4229
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66070079,70-79,6688
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66080089,80-89,3673
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66090999,90+,411
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66000009,0-9,296
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66010019,10-19,888
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66020029,20-29,201
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66030039,30-39,134
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66040049,40-49,256
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66050059,50-59,387
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66060069,60-69,598
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66070079,70-79,1147
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66080089,80-89,608
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66090999,90+,58
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66000009,0-9,118
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66010019,10-19,363
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66020029,20-29,119
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66030039,30-39,116
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66040049,40-49,120
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66050059,50-59,127
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66060069,60-69,56
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66070079,70-79,51
+2026,2,true,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66080089,80-89,9
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66000009,0-9,144
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66010019,10-19,518
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66020029,20-29,624
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66030039,30-39,621
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66040049,40-49,589
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66050059,50-59,461
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66060069,60-69,220
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66070079,70-79,135
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66080089,80-89,25
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66000009,0-9,3
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66010019,10-19,227
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66020029,20-29,1156
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66030039,30-39,1955
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66040049,40-49,3183
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66050059,50-59,5648
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66060069,60-69,7619
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66070079,70-79,9533
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66080089,80-89,3971
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66090999,90+,309
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66000009,0-9,138
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66010019,10-19,672
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66020029,20-29,581
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66030039,30-39,510
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66040049,40-49,632
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66050059,50-59,833
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66060069,60-69,794
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66070079,70-79,795
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66080089,80-89,269
+2026,2,true,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66090999,90+,12
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66000009,0-9,106
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66010019,10-19,694
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66020029,20-29,881
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66030039,30-39,889
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66040049,40-49,728
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66050059,50-59,529
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66060069,60-69,243
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66070079,70-79,109
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66080089,80-89,16
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66000009,0-9,6
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66010019,10-19,126
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66020029,20-29,580
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66030039,30-39,781
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66040049,40-49,1078
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66050059,50-59,1831
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66060069,60-69,2336
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66070079,70-79,2584
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66080089,80-89,861
+2026,2,true,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66090999,90+,61
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66020029,20-29,7
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66030039,30-39,29
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66040049,40-49,126
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66050059,50-59,487
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66060069,60-69,911
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66070079,70-79,1292
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66080089,80-89,444
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66090999,90+,25
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66010019,10-19,2
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66020029,20-29,39
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66030039,30-39,189
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66040049,40-49,924
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66050059,50-59,2931
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66060069,60-69,5343
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66070079,70-79,7066
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66080089,80-89,2307
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66090999,90+,120
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66010019,10-19,12
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66020029,20-29,21
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66030039,30-39,44
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66040049,40-49,153
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66050059,50-59,369
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66060069,60-69,735
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66070079,70-79,1246
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66080089,80-89,579
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66090999,90+,88
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66000009,0-9,207
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66010019,10-19,405
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66020029,20-29,32
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66030039,30-39,25
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66040049,40-49,28
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66050059,50-59,53
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66060069,60-69,84
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66070079,70-79,144
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66080089,80-89,69
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66090999,90+,12
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66000009,0-9,39
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66010019,10-19,453
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66020029,20-29,553
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66030039,30-39,1147
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66040049,40-49,1642
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66050059,50-59,3105
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66060069,60-69,5151
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66070079,70-79,8316
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66080089,80-89,4494
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66090999,90+,627
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66000009,0-9,4
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66010019,10-19,10
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66020029,20-29,46
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66030039,30-39,175
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66040049,40-49,225
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66050059,50-59,515
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66060069,60-69,975
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66070079,70-79,1895
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66080089,80-89,1042
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66090999,90+,128
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66000009,0-9,65
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66010019,10-19,57
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66020029,20-29,14
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66030039,30-39,22
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66040049,40-49,63
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66050059,50-59,112
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66060069,60-69,230
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66070079,70-79,432
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66080089,80-89,228
+2025,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66090999,90+,32
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66010019,10-19,1
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66020029,20-29,1
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66030039,30-39,6
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66040049,40-49,25
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66050059,50-59,50
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66060069,60-69,120
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66070079,70-79,160
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66080089,80-89,79
+2025,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66090999,90+,8
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66000009,0-9,509
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66010019,10-19,1387
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66020029,20-29,701
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66030039,30-39,616
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66040049,40-49,562
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66050059,50-59,446
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66060069,60-69,323
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66070079,70-79,314
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66080089,80-89,128
+2025,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66090999,90+,27
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66000009,0-9,108
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66010019,10-19,138
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66020029,20-29,17
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66030039,30-39,10
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66040049,40-49,8
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66050059,50-59,3
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66060069,60-69,4
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66070079,70-79,6
+2025,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66080089,80-89,1
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66000009,0-9,206
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66010019,10-19,621
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66020029,20-29,107
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66030039,30-39,54
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66040049,40-49,104
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66050059,50-59,189
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66060069,60-69,419
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66070079,70-79,873
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66080089,80-89,526
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66090999,90+,63
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66030039,30-39,1
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66040049,40-49,7
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66050059,50-59,14
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66060069,60-69,47
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66070079,70-79,139
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66080089,80-89,119
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66090999,90+,18
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66030039,30-39,11
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66040049,40-49,45
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66050059,50-59,185
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66060069,60-69,445
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66070079,70-79,974
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66080089,80-89,774
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66090999,90+,126
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66030039,30-39,1
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66040049,40-49,4
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66050059,50-59,18
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66060069,60-69,73
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66070079,70-79,170
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66080089,80-89,125
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66090999,90+,20
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66020029,20-29,4
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66030039,30-39,13
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66040049,40-49,33
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66050059,50-59,179
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66060069,60-69,489
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66070079,70-79,1051
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66080089,80-89,770
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66090999,90+,143
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66020029,20-29,2
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66030039,30-39,1
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66040049,40-49,1
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66050059,50-59,17
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66060069,60-69,34
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66070079,70-79,146
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66080089,80-89,166
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66090999,90+,32
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66030039,30-39,2
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66040049,40-49,8
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66050059,50-59,34
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66060069,60-69,109
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66070079,70-79,281
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66080089,80-89,252
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66090999,90+,41
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66030039,30-39,3
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66040049,40-49,14
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66050059,50-59,63
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66060069,60-69,91
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66070079,70-79,349
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66080089,80-89,193
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66090999,90+,29
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66010019,10-19,1
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66020029,20-29,7
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66030039,30-39,22
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66040049,40-49,46
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66050059,50-59,147
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66060069,60-69,335
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66070079,70-79,671
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66080089,80-89,363
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66090999,90+,54
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66000009,0-9,9
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66010019,10-19,12
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66020029,20-29,3
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66030039,30-39,8
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66040049,40-49,34
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66050059,50-59,101
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66060069,60-69,233
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66070079,70-79,632
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66080089,80-89,369
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66090999,90+,65
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66000009,0-9,1
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66010019,10-19,31
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66020029,20-29,33
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66030039,30-39,79
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66040049,40-49,205
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66050059,50-59,525
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66060069,60-69,1060
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66070079,70-79,1946
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66080089,80-89,1154
+2025,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66090999,90+,164
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66010019,10-19,2
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66020029,20-29,1
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66030039,30-39,4
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66040049,40-49,13
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66050059,50-59,33
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66060069,60-69,93
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66070079,70-79,210
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66080089,80-89,164
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66090999,90+,21
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66040049,40-49,2
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66050059,50-59,16
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66060069,60-69,46
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66070079,70-79,83
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66080089,80-89,95
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66090999,90+,15
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66010019,10-19,2
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66020029,20-29,4
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66030039,30-39,10
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66040049,40-49,20
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66050059,50-59,86
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66060069,60-69,297
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66070079,70-79,661
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66080089,80-89,567
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66090999,90+,135
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66030039,30-39,2
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66040049,40-49,6
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66050059,50-59,19
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66060069,60-69,64
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66070079,70-79,217
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66080089,80-89,190
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66090999,90+,27
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66010019,10-19,1
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66020029,20-29,38
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66030039,30-39,104
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66040049,40-49,474
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66050059,50-59,1557
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66060069,60-69,3719
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66070079,70-79,7596
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66080089,80-89,5607
+2025,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66090999,90+,874
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66000009,0-9,3
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66010019,10-19,153
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66020029,20-29,1150
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66030039,30-39,2377
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66040049,40-49,4859
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66050059,50-59,10814
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66060069,60-69,17040
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66070079,70-79,23320
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66080089,80-89,10048
+2025,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66090999,90+,1009
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66000009,0-9,297
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66010019,10-19,1687
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66020029,20-29,1969
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66030039,30-39,2796
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66040049,40-49,5087
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66050059,50-59,9307
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66060069,60-69,13510
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66070079,70-79,16385
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66080089,80-89,6036
+2025,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66090999,90+,519
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA,66050059,50-59,1
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66000009,0-9,1
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66010019,10-19,19
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66020029,20-29,160
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66030039,30-39,376
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66040049,40-49,723
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66050059,50-59,1450
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66060069,60-69,2533
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66070079,70-79,3940
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66080089,80-89,1822
+2025,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66090999,90+,171
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66000009,0-9,43
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66010019,10-19,117
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66020029,20-29,109
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66030039,30-39,189
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66040049,40-49,280
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66050059,50-59,288
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66060069,60-69,338
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66070079,70-79,544
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66080089,80-89,251
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66090999,90+,16
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66000009,0-9,72
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66010019,10-19,214
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66020029,20-29,12
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66030039,30-39,23
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66040049,40-49,21
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66050059,50-59,19
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66060069,60-69,22
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66070079,70-79,22
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66080089,80-89,6
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66090999,90+,2
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66010019,10-19,33
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66020029,20-29,166
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66030039,30-39,368
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66040049,40-49,831
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66050059,50-59,1779
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66060069,60-69,3142
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66070079,70-79,5173
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66080089,80-89,2276
+2025,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66090999,90+,207
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66000009,0-9,351
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66010019,10-19,956
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66020029,20-29,575
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66030039,30-39,507
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66040049,40-49,516
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66050059,50-59,394
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66060069,60-69,299
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66070079,70-79,200
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66080089,80-89,29
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66090999,90+,4
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66000009,0-9,37
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66010019,10-19,367
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66020029,20-29,627
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66030039,30-39,1025
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66040049,40-49,1683
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66050059,50-59,3100
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66060069,60-69,5029
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66070079,70-79,7824
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66080089,80-89,3851
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66090999,90+,481
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66000009,0-9,458
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66010019,10-19,1239
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66020029,20-29,224
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66030039,30-39,190
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66040049,40-49,344
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66050059,50-59,493
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66060069,60-69,795
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66070079,70-79,1482
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66080089,80-89,683
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66090999,90+,57
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66000009,0-9,123
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66010019,10-19,323
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66020029,20-29,122
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66030039,30-39,134
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66040049,40-49,144
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66050059,50-59,132
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66060069,60-69,71
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66070079,70-79,51
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66080089,80-89,9
+2025,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66090999,90+,1
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66000009,0-9,150
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66010019,10-19,508
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66020029,20-29,617
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66030039,30-39,619
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66040049,40-49,584
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66050059,50-59,396
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66060069,60-69,208
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66070079,70-79,136
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66080089,80-89,24
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66090999,90+,2
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66000009,0-9,11
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66010019,10-19,390
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66020029,20-29,1413
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66030039,30-39,2302
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66040049,40-49,3722
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66050059,50-59,6169
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66060069,60-69,8409
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66070079,70-79,10079
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66080089,80-89,3718
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66090999,90+,301
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66000009,0-9,182
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66010019,10-19,846
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66020029,20-29,631
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66030039,30-39,603
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66040049,40-49,769
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66050059,50-59,880
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66060069,60-69,912
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66070079,70-79,883
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66080089,80-89,247
+2025,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66090999,90+,19
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66000009,0-9,131
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66010019,10-19,699
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66020029,20-29,875
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66030039,30-39,869
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66040049,40-49,754
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66050059,50-59,470
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66060069,60-69,255
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66070079,70-79,105
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66080089,80-89,12
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66000009,0-9,8
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66010019,10-19,166
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66020029,20-29,799
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66030039,30-39,939
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66040049,40-49,1335
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66050059,50-59,2185
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66060069,60-69,2815
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66070079,70-79,2967
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66080089,80-89,857
+2025,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66090999,90+,59
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66020029,20-29,7
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66030039,30-39,28
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66040049,40-49,148
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66050059,50-59,499
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66060069,60-69,964
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66070079,70-79,1262
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66080089,80-89,382
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,66090999,90+,18
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66010019,10-19,1
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66020029,20-29,36
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66030039,30-39,188
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66040049,40-49,1039
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66050059,50-59,3078
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66060069,60-69,5585
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66070079,70-79,6897
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66080089,80-89,1943
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,66090999,90+,108
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66000009,0-9,1
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66010019,10-19,18
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66020029,20-29,25
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66030039,30-39,56
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66040049,40-49,156
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66050059,50-59,416
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66060069,60-69,802
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66070079,70-79,1391
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66080089,80-89,604
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,ABASAGLAR,66090999,90+,77
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66000009,0-9,198
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66010019,10-19,462
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66020029,20-29,31
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66030039,30-39,19
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66040049,40-49,47
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66050059,50-59,55
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66060069,60-69,108
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66070079,70-79,139
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66080089,80-89,79
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS,66090999,90+,12
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66000009,0-9,40
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66010019,10-19,524
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66020029,20-29,580
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66030039,30-39,1236
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66040049,40-49,1721
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66050059,50-59,2906
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66060069,60-69,5123
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66070079,70-79,8095
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66080089,80-89,4198
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,LANTUS SOLOSTAR,66090999,90+,580
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66000009,0-9,9
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66010019,10-19,23
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66020029,20-29,75
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66030039,30-39,265
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66040049,40-49,305
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66050059,50-59,635
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66060069,60-69,1264
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66070079,70-79,2201
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66080089,80-89,1215
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR FLEXPEN,66090999,90+,161
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66000009,0-9,107
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66010019,10-19,84
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66020029,20-29,20
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66030039,30-39,44
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66040049,40-49,81
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66050059,50-59,161
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66060069,60-69,307
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66070079,70-79,589
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66080089,80-89,267
+2024,4,false,A10AE05,inzulin detemir,first_gen_basal,LEVEMIR PENFILL,66090999,90+,35
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66010019,10-19,4
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66020029,20-29,40
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66030039,30-39,139
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66040049,40-49,328
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66050059,50-59,877
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66060069,60-69,1615
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66070079,70-79,2270
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66080089,80-89,1082
+2024,4,false,A10AE04,inzulin glargin,first_gen_basal,SEMGLEE,66090999,90+,102
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66000009,0-9,534
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66010019,10-19,1478
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66020029,20-29,705
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66030039,30-39,582
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66040049,40-49,546
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66050059,50-59,445
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66060069,60-69,347
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66070079,70-79,299
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66080089,80-89,131
+2024,4,false,H04AA01,glukagon,glucagon_injectable,GLUCAGEN HYPOKIT,66090999,90+,27
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66000009,0-9,80
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66010019,10-19,118
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66020029,20-29,11
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66030039,30-39,13
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66040049,40-49,5
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66050059,50-59,3
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66060069,60-69,4
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66070079,70-79,3
+2024,4,false,H04AA01,glukagon,glucagon_nasal,BAQSIMI,66080089,80-89,1
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66000009,0-9,311
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66010019,10-19,854
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66020029,20-29,119
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66030039,30-39,78
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66040049,40-49,143
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66050059,50-59,276
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66060069,60-69,609
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66070079,70-79,1282
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66080089,80-89,702
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,ACTRAPID PENFILL,66090999,90+,86
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66040049,40-49,6
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66050059,50-59,17
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66060069,60-69,70
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66070079,70-79,165
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66080089,80-89,128
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25,66090999,90+,23
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66020029,20-29,3
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66030039,30-39,11
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66040049,40-49,52
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66050059,50-59,175
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66060069,60-69,386
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66070079,70-79,843
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66080089,80-89,630
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX25 KWIKPEN,66090999,90+,116
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66030039,30-39,1
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66040049,40-49,3
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66050059,50-59,22
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66060069,60-69,95
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66070079,70-79,232
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66080089,80-89,141
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50,66090999,90+,22
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66010019,10-19,1
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66020029,20-29,2
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66030039,30-39,10
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66040049,40-49,38
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66050059,50-59,183
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66060069,60-69,559
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66070079,70-79,1108
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66080089,80-89,758
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),human_or_premix,HUMALOG MIX50 KWIKPEN,66090999,90+,156
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66030039,30-39,1
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66040049,40-49,3
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66050059,50-59,14
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66060069,60-69,52
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66070079,70-79,193
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66080089,80-89,176
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) CARTRIDGE,66090999,90+,43
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66030039,30-39,1
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66040049,40-49,14
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66050059,50-59,28
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66060069,60-69,109
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66070079,70-79,273
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66080089,80-89,204
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,HUMULIN M3 (30/70) KWIKPEN,66090999,90+,46
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66030039,30-39,3
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66040049,40-49,21
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66050059,50-59,62
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66060069,60-69,157
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66070079,70-79,458
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66080089,80-89,256
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) CARTRIDGE,66090999,90+,44
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66010019,10-19,1
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66020029,20-29,10
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66030039,30-39,22
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66040049,40-49,65
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66050059,50-59,165
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66060069,60-69,387
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66070079,70-79,662
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66080089,80-89,381
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,HUMULIN N (NPH) KWIKPEN,66090999,90+,47
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66000009,0-9,2
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66010019,10-19,10
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66020029,20-29,5
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66030039,30-39,11
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66040049,40-49,46
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66050059,50-59,131
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66060069,60-69,342
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66070079,70-79,868
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66080089,80-89,507
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R CARTRIDGE,66090999,90+,86
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66000009,0-9,1
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66010019,10-19,22
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66020029,20-29,40
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66030039,30-39,88
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66040049,40-49,234
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66050059,50-59,551
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66060069,60-69,1189
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66070079,70-79,2006
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66080089,80-89,1202
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,HUMULIN R KWIKPEN,66090999,90+,156
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66010019,10-19,3
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66020029,20-29,4
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66030039,30-39,10
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66040049,40-49,26
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66050059,50-59,72
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66060069,60-69,192
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66070079,70-79,431
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66080089,80-89,271
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSULATARD PENFILL,66090999,90+,35
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL,66070079,70-79,1
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL,66080089,80-89,1
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL SOLOSTAR,66030039,30-39,1
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL SOLOSTAR,66040049,40-49,3
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL SOLOSTAR,66050059,50-59,11
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL SOLOSTAR,66060069,60-69,17
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL SOLOSTAR,66070079,70-79,24
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL SOLOSTAR,66080089,80-89,13
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),human_or_premix,INSUMAN BASAL SOLOSTAR,66090999,90+,1
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,INSUMAN COMB 25 SOLOSTAR,66060069,60-69,2
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,INSUMAN COMB 25 SOLOSTAR,66070079,70-79,1
+2024,4,false,A10AB01,inzulin humánní (rychle působící),human_or_premix,INSUMAN RAPID,66070079,70-79,1
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66020029,20-29,2
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66030039,30-39,1
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66040049,40-49,9
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66050059,50-59,23
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66060069,60-69,87
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66070079,70-79,191
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66080089,80-89,166
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),human_or_premix,MIXTARD 30 PENFILL,66090999,90+,29
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66010019,10-19,1
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66020029,20-29,9
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66030039,30-39,17
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66040049,40-49,57
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66050059,50-59,231
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66060069,60-69,708
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66070079,70-79,1464
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66080089,80-89,1166
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 FLEXPEN,66090999,90+,241
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66010019,10-19,3
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66020029,20-29,1
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66030039,30-39,3
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66040049,40-49,7
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66050059,50-59,48
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66060069,60-69,145
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66070079,70-79,484
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66080089,80-89,376
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),human_or_premix,NOVOMIX 30 PENFILL,66090999,90+,64
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66010019,10-19,1
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66020029,20-29,28
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66030039,30-39,96
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66040049,40-49,472
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66050059,50-59,1421
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66060069,60-69,3237
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66070079,70-79,6476
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66080089,80-89,4412
+2024,4,false,A10AD06,inzulin degludek + aspart,human_or_premix,RYZODEG,66090999,90+,668
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66000009,0-9,4
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66010019,10-19,166
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66020029,20-29,1078
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66030039,30-39,2262
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66040049,40-49,4619
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66050059,50-59,9776
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66060069,60-69,15711
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66070079,70-79,21096
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66080089,80-89,8368
+2024,4,false,A10AE04,inzulin glargin,second_gen_basal,TOUJEO,66090999,90+,797
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66000009,0-9,307
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66010019,10-19,1696
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66020029,20-29,1930
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66030039,30-39,2753
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66040049,40-49,5124
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66050059,50-59,9050
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66060069,60-69,13173
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66070079,70-79,15460
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66080089,80-89,5230
+2024,4,false,A10AE06,inzulin degludek,second_gen_basal,TRESIBA,66090999,90+,449
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA,66010019,10-19,2
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA,66020029,20-29,1
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA,66030039,30-39,1
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA,66060069,60-69,1
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA,66070079,70-79,2
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA,66080089,80-89,1
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66000009,0-9,2
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66010019,10-19,37
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66020029,20-29,164
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66030039,30-39,401
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66040049,40-49,830
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66050059,50-59,1531
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66060069,60-69,2796
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66070079,70-79,4081
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66080089,80-89,1745
+2024,4,false,A10AB06,inzulin glulisin,standard_rapid_bolus,APIDRA SOLOSTAR,66090999,90+,169
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66000009,0-9,44
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66010019,10-19,118
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66020029,20-29,122
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66030039,30-39,214
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66040049,40-49,337
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66050059,50-59,337
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66060069,60-69,419
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66070079,70-79,666
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66080089,80-89,271
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG,66090999,90+,33
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66000009,0-9,92
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66010019,10-19,263
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66020029,20-29,17
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66030039,30-39,21
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66040049,40-49,18
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66050059,50-59,20
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66060069,60-69,18
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66070079,70-79,23
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66080089,80-89,2
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG JUNIOR KWIKPEN,66090999,90+,2
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66000009,0-9,2
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66010019,10-19,36
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66020029,20-29,176
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66030039,30-39,420
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66040049,40-49,960
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66050059,50-59,1927
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66060069,60-69,3511
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66070079,70-79,5594
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66080089,80-89,2200
+2024,4,false,A10AB04,inzulin lispro,standard_rapid_bolus,HUMALOG KWIKPEN,66090999,90+,201
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66000009,0-9,301
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66010019,10-19,835
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66020029,20-29,532
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66030039,30-39,507
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66040049,40-49,547
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66050059,50-59,401
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66060069,60-69,262
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66070079,70-79,198
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66080089,80-89,33
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID,66090999,90+,2
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66000009,0-9,45
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66010019,10-19,432
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66020029,20-29,636
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66030039,30-39,1097
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66040049,40-49,1744
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66050059,50-59,3099
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66060069,60-69,5163
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66070079,70-79,7813
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66080089,80-89,3713
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID FLEXPEN,66090999,90+,460
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66000009,0-9,467
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66010019,10-19,1280
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66020029,20-29,240
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66030039,30-39,239
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66040049,40-49,392
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66050059,50-59,597
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66060069,60-69,1000
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66070079,70-79,1825
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66080089,80-89,733
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PENFILL,66090999,90+,67
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66000009,0-9,100
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66010019,10-19,273
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66020029,20-29,129
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66030039,30-39,169
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66040049,40-49,179
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66050059,50-59,157
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66060069,60-69,86
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66070079,70-79,62
+2024,4,false,A10AB05,inzulin aspart,standard_rapid_bolus,NOVORAPID PUMPCART,66080089,80-89,9
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66000009,0-9,144
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66010019,10-19,453
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66020029,20-29,513
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66030039,30-39,529
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66040049,40-49,524
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66050059,50-59,318
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66060069,60-69,181
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66070079,70-79,100
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP,66080089,80-89,14
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66000009,0-9,11
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66010019,10-19,385
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66020029,20-29,1356
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66030039,30-39,2213
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66040049,40-49,3590
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66050059,50-59,5645
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66060069,60-69,7721
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66070079,70-79,8965
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66080089,80-89,3084
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP FLEXTOUCH,66090999,90+,244
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66000009,0-9,174
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66010019,10-19,792
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66020029,20-29,587
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66030039,30-39,572
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66040049,40-49,744
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66050059,50-59,774
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66060069,60-69,888
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66070079,70-79,860
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66080089,80-89,221
+2024,4,false,A10AB05,inzulin aspart,ultrarapid_bolus,FIASP PENFILL,66090999,90+,18
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66000009,0-9,111
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66010019,10-19,610
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66020029,20-29,731
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66030039,30-39,736
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66040049,40-49,654
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66050059,50-59,378
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66060069,60-69,208
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66070079,70-79,87
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV,66080089,80-89,12
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66000009,0-9,8
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66010019,10-19,181
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66020029,20-29,784
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66030039,30-39,943
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66040049,40-49,1428
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66050059,50-59,2221
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66060069,60-69,2820
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66070079,70-79,2857
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66080089,80-89,796
+2024,4,false,A10AB04,inzulin lispro,ultrarapid_bolus,LYUMJEV KWIKPEN,66090999,90+,44

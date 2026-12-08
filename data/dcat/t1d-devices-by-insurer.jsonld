@@ -1,0 +1,126 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
+  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-insurer.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025)",
+    "en": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025)"
+  },
+  "popis": {
+    "cs": "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro zdravotnické prostředky skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety/zásobníky, proužky, glukometry, jehly/pera) rozdělená podle všech 7 českých veřejných zdravotních pojišťoven (111 VZP ČR, 201 VoZP, 205 ČPZP, 207 OZP, 209 ZPŠ, 211 ZPMV ČR, 213 RBP) v letech 2021–2025. METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a 0-Kč signální kódy jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami.",
+    "en": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025). Annual nominal CZK reimbursements and package counts across all 7 Czech public health insurers derived from UZIS CR and VZP CR (covers all Group 05 claims including T2D strips, meters, and part of CGM; unlike unique patients, CZK totals and packages are additive)."
+  },
+  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2021-01-01",
+    "konec": "2025-12-31"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "VZP"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "VZP"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "distribuce": [
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-insurer.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025) (CSV UTF-8)",
+        "en": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025) (CSV UTF-8)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-insurer.csv",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-insurer.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-insurer.csv-metadata.json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Vysoudil M. a kol. (ÚZIS ČR, NR-04-30, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Vysoudil M. et al. (UZIS CR, NR-04-30, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-insurer.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025) (Apache Parquet)",
+        "en": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025) (Apache Parquet)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-devices-by-insurer.parquet",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-devices-by-insurer.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Vysoudil M. a kol. (ÚZIS ČR, NR-04-30, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Vysoudil M. et al. (UZIS CR, NR-04-30, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-insurer.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025) (JSON)",
+        "en": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025) (JSON)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-insurer.json",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-insurer.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Vysoudil M. a kol. (ÚZIS ČR, NR-04-30, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Vysoudil M. et al. (UZIS CR, NR-04-30, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

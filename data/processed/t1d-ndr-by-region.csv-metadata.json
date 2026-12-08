@@ -1,0 +1,157 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-by-region.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Krajské využívání CGM/FGM a pump v ČR (2010–2025)",
+  "dc:description": "Podíly pacientů se senzory CGM/FGM a inzulinovými pumpami napříč 14 kraji ČR pro mládež 0–19 let a čistě inzulinové kohorty. Kraj odpovídá kraji bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno / mimo ČR).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "region_code",
+      "cohort"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Hodnocený rok"
+      },
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje bydliště"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje"
+      },
+      {
+        "name": "cohort",
+        "titles": "cohort",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu"
+      },
+      {
+        "name": "patients",
+        "titles": "patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet pacientů v kraji a kohortě (prázdné při <5)"
+      },
+      {
+        "name": "with_pump",
+        "titles": "with_pump",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s pumpou (prázdné při <5)"
+      },
+      {
+        "name": "with_cgm",
+        "titles": "with_cgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s CGM (prázdné při <5)"
+      },
+      {
+        "name": "with_fgm",
+        "titles": "with_fgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s FGM (prázdné při <5)"
+      },
+      {
+        "name": "with_any_sensor",
+        "titles": "with_any_sensor",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s CGM nebo FGM (prázdné při <5)"
+      },
+      {
+        "name": "pct_pump",
+        "titles": "pct_pump",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů s pumpou (%)"
+      },
+      {
+        "name": "pct_any_sensor",
+        "titles": "pct_any_sensor",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů se senzorem (%)"
+      },
+      {
+        "name": "pct_pump_ci_low",
+        "titles": "pct_pump_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%)"
+      },
+      {
+        "name": "pct_pump_ci_high",
+        "titles": "pct_pump_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%)"
+      },
+      {
+        "name": "cgm_share_ci_low",
+        "titles": "cgm_share_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)"
+      },
+      {
+        "name": "cgm_share_ci_high",
+        "titles": "cgm_share_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)"
+      }
+    ]
+  }
+}

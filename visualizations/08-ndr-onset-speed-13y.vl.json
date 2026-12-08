@@ -1,0 +1,246 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Nasazení senzoru a pumpy v roce prvního záznamu (0–19 let, 2013–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01, 1. záznam 0–19 let čistě na inzulinu, očistné 2010–2012) · CC BY 4.0",
+      "Plná: Y0 (všichni noví) · Přerušovaná: Y+1 (sledovaní v dalším roce; 2025 bez Y+1)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Vývoj rychlosti nasazení glukózového senzoru (CGM/FGM) a inzulinové pumpy u nově zachycených dětí a dospívajících 0–19 let čistě na inzulinu (ÚZIS NDR NR-18-01, 2013–2025): podíl se senzorem už v kalendářním roce prvního záznamu (Y0) vzrostl z 0,0 % v roce 2013 a 1,7 % v roce 2015 na 95,0 % v roce 2025 (98,5 % v následujícím kalendářním roce po záchytu u ročníku 2024); podíl s inzulinovou pumpou už v roce prvního záznamu vzrostl z 1,2 % v roce 2013 na 25,9 % v roce 2025 (24,4 % rovnou s rtCGM / proxy AID) a v následujícím kalendářním roce na 41,6 % u ročníku 2024.",
+  "width": "container",
+  "height": 300,
+  "data": {
+    "url": "../data/processed/t1d-ndr-onset-adoption.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "new_patients": "number",
+        "observed_y1": "number",
+        "pct_sensor_y0": "number",
+        "pct_pump_y0": "number",
+        "pct_sensor_y1": "number",
+        "pct_pump_y1": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": { "values": [{ "year": 2019 }, { "year": 2022 }] },
+      "mark": { "type": "rule", "strokeDash": [4, 4], "strokeWidth": 1.3, "color": "#64748b" },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [{ "year": 2019, "y": 99, "label": "Úhrady CGM (2019)" }]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -6,
+        "fontSize": 10,
+        "color": "#475569"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          }
+        },
+        "y": { "field": "y", "type": "quantitative" },
+        "text": { "field": "label", "type": "nominal" }
+      }
+    },
+    {
+      "data": {
+        "values": [{ "year": 2022, "y": 64, "label": ["2022 (n = 754,", "vč. UA dětí)"] }]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "lineHeight": 12,
+        "fontSize": 10,
+        "color": "#475569"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          }
+        },
+        "y": { "field": "y", "type": "quantitative" },
+        "text": { "field": "label", "type": "nominal" }
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
+          "as": ["ukazatel", "procenta"]
+        },
+        { "filter": "isValid(datum.procenta)" },
+        {
+          "calculate": "datum.ukazatel === 'pct_sensor_y0' ? 'Senzor v roce 1. záznamu (Y0)' : datum.ukazatel === 'pct_sensor_y1' ? 'Senzor v dalším roce (Y+1)' : datum.ukazatel === 'pct_pump_y0' ? 'Pumpa v roce 1. záznamu (Y0)' : 'Pumpa v dalším roce (Y+1)'",
+          "as": "serie"
+        }
+      ],
+      "mark": { "type": "line", "strokeWidth": 2.4 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": "Rok prvního záznamu v NDR (Y0)",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          },
+          "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+        },
+        "y": {
+          "field": "procenta",
+          "type": "quantitative",
+          "title": "Podíl osob 0–19 let s prvním záznamem (%)",
+          "scale": { "domain": [0, 102] },
+          "axis": { "values": [0, 25, 50, 75, 100] }
+        },
+        "color": {
+          "field": "serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Senzor v roce 1. záznamu (Y0)",
+              "Senzor v dalším roce (Y+1)",
+              "Pumpa v roce 1. záznamu (Y0)",
+              "Pumpa v dalším roce (Y+1)"
+            ],
+            "range": ["#0072B2", "#0072B2", "#009E73", "#009E73"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 300,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Senzor v roce 1. záznamu (Y0)",
+              "Senzor v dalším roce (Y+1)",
+              "Pumpa v roce 1. záznamu (Y0)",
+              "Pumpa v dalším roce (Y+1)"
+            ],
+            "range": [
+              [1, 0],
+              [6, 3],
+              [1, 0],
+              [6, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 300,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok 1. záznamu" },
+          { "field": "serie", "type": "nominal", "title": "Ukazatel" },
+          { "field": "procenta", "type": "quantitative", "title": "Podíl (%)", "format": ".2f" },
+          {
+            "field": "new_patients",
+            "type": "quantitative",
+            "title": "Osoby 0–19 let s 1. záznamem (Y0)",
+            "format": ","
+          },
+          {
+            "field": "observed_y1",
+            "type": "quantitative",
+            "title": "Sledováno v Y+1",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
+          "as": ["ukazatel", "procenta"]
+        },
+        { "filter": "isValid(datum.procenta)" },
+        {
+          "calculate": "datum.ukazatel === 'pct_sensor_y0' ? 'Senzor v roce 1. záznamu (Y0)' : datum.ukazatel === 'pct_sensor_y1' ? 'Senzor v dalším roce (Y+1)' : datum.ukazatel === 'pct_pump_y0' ? 'Pumpa v roce 1. záznamu (Y0)' : 'Pumpa v dalším roce (Y+1)'",
+          "as": "serie"
+        },
+        {
+          "calculate": "indexof(datum.ukazatel, 'sensor') >= 0 ? 'Senzor' : 'Pumpa'",
+          "as": "skupina"
+        }
+      ],
+      "mark": { "type": "point", "filled": true, "stroke": null, "size": 46 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          }
+        },
+        "y": { "field": "procenta", "type": "quantitative" },
+        "fill": {
+          "field": "skupina",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Senzor", "Pumpa"],
+            "range": ["#0072B2", "#009E73"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok 1. záznamu" },
+          { "field": "serie", "type": "nominal", "title": "Ukazatel" },
+          { "field": "procenta", "type": "quantitative", "title": "Podíl (%)", "format": ".2f" },
+          {
+            "field": "new_patients",
+            "type": "quantitative",
+            "title": "Osoby 0–19 let s 1. záznamem (Y0)",
+            "format": ","
+          },
+          {
+            "field": "observed_y1",
+            "type": "quantitative",
+            "title": "Sledováno v Y+1",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

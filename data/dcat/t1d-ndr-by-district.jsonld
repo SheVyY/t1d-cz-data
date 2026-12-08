@@ -1,0 +1,128 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
+  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-by-district.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1)",
+    "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression"
+  },
+  "popis": {
+    "cs": "Podíly senzorů a inzulinových pump v 77 okresech ČR (LAU-1 kódy CZ0100–CZ0806) za poslední uzavřený rok NDR se statistickou ochranou malých buněk (< 5). OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i komplementární/sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny neprůhledným příznakem suppression_flag (none / partial / primary).",
+    "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression. Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+  },
+  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2025-01-01",
+    "konec": "2025-12-31"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "NDR",
+      "CGM"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "CGM",
+      "insulin pump"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "distribuce": [
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-by-district.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1) (CSV UTF-8)",
+        "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression (CSV UTF-8)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-by-district.csv",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-by-district.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-by-district.csv-metadata.json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-by-district.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1) (Apache Parquet)",
+        "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression (Apache Parquet)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-by-district.parquet",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-by-district.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-by-district.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1) (JSON)",
+        "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression (JSON)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-by-district.json",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-by-district.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

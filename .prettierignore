@@ -1,0 +1,11 @@
+node_modules/
+.local/
+pnpm-lock.yaml
+data/processed/*.csv
+data/processed/*.json
+data/parquet/
+data/excel/
+data/datapackage.json
+data/catalog.dcat.jsonld
+data/SHA256SUMS
+visualizations/svg/

@@ -1,0 +1,297 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Regional differences in pediatric insulin pump share, ages 0–19 (2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01) · Insulin-only youth (Czechia n = 5,193) · Bars: 95% Wilson CI",
+      "Karlovy Vary and CZ099 suppressed (< 5 SDC) · Region = patient residence · CC BY 4.0"
+    ],
+    "anchor": "start"
+  },
+  "description": "Share of insulin-only youth aged 0–19 using an insulin pump across 13 published Czech regions in 2025 (from 40.0% in South Bohemia to 69.8% in Ústí nad Labem; national weighted average 55.7%, n = 5,193; Karlovy Vary and CZ099 suppressed under < 5 SDC).",
+  "width": "container",
+  "height": 380,
+  "data": {
+    "url": "../../data/processed/t1d-ndr-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "with_pump": "number",
+        "pct_pump": "number",
+        "pct_pump_ci_low": "number",
+        "pct_pump_ci_high": "number",
+        "pct_any_sensor": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.cohort === 'youth_0_19_insulin_only' && datum.region_code !== 'CZ099' && isValid(datum.pct_pump) && datum.pct_pump > 0"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "with_pump",
+              "as": "vis_pump"
+            },
+            {
+              "op": "sum",
+              "field": "patients",
+              "as": "vis_pat"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.pct_pump >= (datum.vis_pump / datum.vis_pat * 100) ? '≥ National average' : '< National average'",
+          "as": "pasmo"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name_en",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "pct_pump",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "labelLimit": 220
+          }
+        },
+        "x": {
+          "field": "pct_pump",
+          "type": "quantitative",
+          "title": "Youth aged 0–19 with an insulin pump (%)",
+          "scale": {
+            "domain": [0, 82],
+            "zero": true
+          },
+          "axis": {
+            "values": [0, 20, 40, 60, 80],
+            "labelExpr": "datum.value + '%'"
+          }
+        },
+        "color": {
+          "field": "pasmo",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["≥ National average", "< National average"],
+            "range": ["#0072B2", "#B45309"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 300
+          }
+        },
+        "tooltip": [
+          {
+            "field": "region_name_en",
+            "type": "nominal",
+            "title": "Region of residence"
+          },
+          {
+            "field": "pct_pump",
+            "type": "quantitative",
+            "title": "Pump share (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_pump_ci_low",
+            "type": "quantitative",
+            "title": "95% Wilson CI low (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_pump_ci_high",
+            "type": "quantitative",
+            "title": "95% Wilson CI high (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "patients",
+            "type": "quantitative",
+            "title": "Insulin-only youth 0–19 (n)",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.cohort === 'youth_0_19_insulin_only' && datum.region_code !== 'CZ099' && isValid(datum.pct_pump_ci_low) && isValid(datum.pct_pump_ci_high)"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name_en",
+          "type": "nominal",
+          "sort": {
+            "field": "pct_pump",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "pct_pump_ci_low",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "pct_pump_ci_high"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../../data/processed/t1d-ndr-trends.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "pct_pump": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.cohort === 'youth_0_19_insulin_only'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [5, 4],
+        "strokeWidth": 1.6,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": {
+          "field": "pct_pump",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../../data/processed/t1d-ndr-trends.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "pct_pump": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.cohort === 'youth_0_19_insulin_only'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year"
+        },
+        {
+          "calculate": "'CZ avg: ' + format(datum.pct_pump, '.1f') + '%'",
+          "as": "avg_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "dy": 148,
+        "fontSize": 10.5,
+        "fontWeight": 600,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": {
+          "field": "pct_pump",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "avg_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.region_name === 'Hlavní město Praha' ? 'Prague' : datum.region_name === 'Středočeský kraj' ? 'Central Bohemia' : datum.region_name === 'Jihočeský kraj' ? 'South Bohemia' : datum.region_name === 'Plzeňský kraj' ? 'Plzeň' : datum.region_name === 'Karlovarský kraj' ? 'Karlovy Vary' : datum.region_name === 'Ústecký kraj' ? 'Ústí nad Labem' : datum.region_name === 'Liberecký kraj' ? 'Liberec' : datum.region_name === 'Královéhradecký kraj' ? 'Hradec Králové' : datum.region_name === 'Pardubický kraj' ? 'Pardubice' : datum.region_name === 'Kraj Vysočina' ? 'Vysočina' : datum.region_name === 'Jihomoravský kraj' ? 'South Moravia' : datum.region_name === 'Olomoucký kraj' ? 'Olomouc' : datum.region_name === 'Zlínský kraj' ? 'Zlín' : datum.region_name === 'Moravskoslezský kraj' ? 'Moravian-Silesian' : datum.region_name",
+      "as": "region_name_en"
+    }
+  ]
+}

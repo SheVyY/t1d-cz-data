@@ -1,0 +1,130 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-devices-by-insurer.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025)",
+  "dc:description": "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro zdravotnické prostředky skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety/zásobníky, proužky, glukometry, jehly/pera) rozdělená podle všech 7 českých veřejných zdravotních pojišťoven (111 VZP ČR, 201 VoZP, 205 ČPZP, 207 OZP, 209 ZPŠ, 211 ZPMV ČR, 213 RBP) v letech 2021–2025. METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a 0-Kč signální kódy jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1086p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a VZP ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-04-30 (Vysoudil M. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "insurer_code",
+      "category"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok vykázání"
+      },
+      {
+        "name": "max_month",
+        "titles": "max_month",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Nejvyšší uzavřený měsíc v daném roce (1–12)"
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "True, pokud rok nemá uzavřeno všech 12 měsíců"
+      },
+      {
+        "name": "insurer_code",
+        "titles": "insurer_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Trojmístný kód české zdravotní pojišťovny (111, 201, 205, 207, 209, 211, 213)"
+      },
+      {
+        "name": "insurer_name",
+        "titles": "insurer_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Zkrácený název zdravotní pojišťovny (VZP ČR, VoZP, ČPZP, OZP, ZPŠ, ZPMV ČR, RBP)"
+      },
+      {
+        "name": "category",
+        "titles": "category",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Standardizovaná kategorie diabetologického prostředku VZP sk. 05"
+      },
+      {
+        "name": "category_label_cs",
+        "titles": "category_label_cs",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Český název kategorie prostředku"
+      },
+      {
+        "name": "packages",
+        "titles": "packages",
+        "datatype": "number",
+        "required": true,
+        "dc:description": "Celkový počet vykázaných balení za rok (lze sčítat)"
+      },
+      {
+        "name": "reimbursement_czk",
+        "titles": "reimbursement_czk",
+        "datatype": "number",
+        "required": true,
+        "dc:description": "Celková úhrada zdravotní pojišťovny v Kč za rok včetně DPH platné v daném roce (uhrada_ZP; lze sčítat)"
+      },
+      {
+        "name": "insurer_share_of_category_czk_pct",
+        "titles": "insurer_share_of_category_czk_pct",
+        "datatype": "number",
+        "required": true,
+        "dc:description": "Podíl dané pojišťovny na celostátní roční úhradě dané kategorie prostředků (%)"
+      }
+    ]
+  }
+}

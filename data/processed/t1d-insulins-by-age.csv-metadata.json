@@ -1,0 +1,111 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-insulins-by-age.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon podle ATC a věkových skupin (2024–2026)",
+  "dc:description": "Celostátní počty unikátních pojištěnců podle ATC skupiny inzulinu / glukagonu a věkové skupiny bez omezení na vyplnění diagnózy. METODIKA ÚZIS: Jeden pacient často kombinuje bazální (A10AE) a bolusový (A10AB) inzulin, proto hodnoty nesčítejte napříč ATC skupinami.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Archiv/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "atc",
+      "age_group_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok"
+      },
+      {
+        "name": "max_quarter",
+        "titles": "max_quarter",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Nejvyšší uzavřené čtvrtletí (1–4)"
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Předběžný neúplný rok"
+      },
+      {
+        "name": "atc",
+        "titles": "atc",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "ATC kód"
+      },
+      {
+        "name": "substance_name",
+        "titles": "substance_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Účinná látka dle WHO ATC / SÚKL (např. inzulin aspart, glukagon)"
+      },
+      {
+        "name": "insulin_group",
+        "titles": "insulin_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Skupina inzulinu / glukagonu"
+      },
+      {
+        "name": "age_group_code",
+        "titles": "age_group_code",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "8místný kód věkové skupiny NZIS"
+      },
+      {
+        "name": "age_group",
+        "titles": "age_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Čitelný štítek věkové skupiny"
+      },
+      {
+        "name": "unique_patients_atc_year",
+        "titles": "unique_patients_atc_year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní pacienti v roce pro ATC a věk (nesčítat!)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-devices-by-age.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026)",
+  "dc:description": "Celostátní počty unikátních pojištěnců podle kódu VZP diabetologických položek skupiny 05 a 10leté věkové skupiny NZIS bez omezení na vyplnění diagnózy. Neobsahuje neinzulinové infuzní pumpy a jejich příslušenství (UHS 05.03.04.* a 05.03.05.08–12, tj. CADD/imunoglobuliny a PAH), které do skupiny 05 patří, ale s cukrovkou nesouvisejí. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč kódy. V dětských skupinách (0–9, 10–19) dominuje T1D; u dospělých zahrnuje i T2D.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Archiv/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a VZP ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "vzp_code",
+      "age_group_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok vykázání"
+      },
+      {
+        "name": "max_quarter",
+        "titles": "max_quarter",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Nejvyšší uzavřené čtvrtletí (1–4)"
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Předběžný neúplný rok"
+      },
+      {
+        "name": "vzp_code",
+        "titles": "vzp_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Sedmimístný kód VZP"
+      },
+      {
+        "name": "category",
+        "titles": "category",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Kategorie pomůcky"
+      },
+      {
+        "name": "active_in_current_vzp",
+        "titles": "active_in_current_vzp",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Zda je kód aktivní v aktuálním číselníku VZP"
+      },
+      {
+        "name": "vzp_name",
+        "titles": "vzp_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název prostředku"
+      },
+      {
+        "name": "manufacturer",
+        "titles": "manufacturer",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)"
+      },
+      {
+        "name": "age_group_code",
+        "titles": "age_group_code",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "8místný kód věkové skupiny NZIS (66000009 = 0–9 let)"
+      },
+      {
+        "name": "age_group",
+        "titles": "age_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Čitelný štítek věkové skupiny (0-9, 10-19, ...)"
+      },
+      {
+        "name": "unique_patients_year",
+        "titles": "unique_patients_year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní pacienti v roce pro daný kód a věk (nesčítat!)"
+      }
+    ]
+  }
+}

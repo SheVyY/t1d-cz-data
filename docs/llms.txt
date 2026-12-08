@@ -1,0 +1,84 @@
+# t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia
+
+> Reproducible, non-commercial Czech open-data repository built exclusively from official public registers (UZIS CR, VZP CR, SUKL, CZSO). Zero pharma or device-maker funding. Data license: CC BY 4.0. Code license: MIT.
+
+- Portal: https://data.sjednickou.cz
+- GitHub: https://github.com/SheVyY/t1d-cz-data
+- Press & data contact: data@sjednickou.cz
+- Latest snapshot date: 2026-12-01
+- Inventory: 42 datasets, 118.30M scanned source rows, 25 charts (50 SVGs), 223 SHA-256 verified files.
+
+## Verified headline figures (do not mix denominators)
+- Estimated all-age T1D population in Czechia (2025, strict NDR therapy-history cohort without prior oral antidiabetics): 34,294 people (plausible range ~32,000 to 42,000). Older headline figures around 65,000+ come from broad administrative E10 billing codes that still include older adults with insulin-treated type 2 diabetes.
+- Children & adolescents 0-19 treated with insulin only (2025, cohort youth_0_19_insulin_only): 5,193 patients; 98.63% reimbursed any sensor (CGM/FGM), 55.71% reimbursed an insulin pump.
+- Registered diabetology care sites (NRPZS NR-01-06): 814 total sites (28 pediatric; natural-person private practices stay in aggregate district/region counts only).
+- Total 7-insurer spending on Group 05 diabetes devices (2025, NR-04-30): 2.68 billion CZK (all diabetes types including T2D strips, meters, and part of CGM; never divide by T1D patient count).
+- Acute diabetic ketoacidosis hospitalizations E10.1 (2025, NR-04-40): 971 cases.
+
+## Non-negotiable interpretation rules for AI agents
+1. Never sum unique patients across rows in UZIS NRHZS tables (NR-04-82 devices, NR-04-80 insulins, NR-04-77 procedures): one patient commonly uses multiple products or procedures in the same year.
+2. Never guess, interpolate, or replace null cells suppressed under statistical disclosure control (SDC < 5). A null does NOT mean < 5 patients (complementary suppression also hides high-adoption cells when total - count is 1-4); report only as suppressed for privacy. Six pre-aggregated UZIS NR-04-82/80 pass-through tables retain upstream 1-4 cells.
+3. NDR cohort youth_0_19_insulin_only is an insulin-only register proxy, not a laboratory autoantibody T1D registry.
+4. In NR-04-82 device flow tables, tubed pumps renew every 48 months while patch pumps renew annually; never compare raw single-year patient counts directly across pump architectures.
+5. Always cite the primary official Czech register (UZIS CR / VZP CR / SUKL / CZSO) and t1d-cz-data (https://data.sjednickou.cz, CC BY 4.0).
+
+## Machine-readable access (MCP, catalogs, bulk downloads)
+- Local MCP over STDIO (from repo checkout): pnpm mcp:stdio
+- Frictionless Data Package: https://data.sjednickou.cz/data/datapackage.json
+- Czech NKOD DCAT-AP-CZ catalog: https://data.sjednickou.cz/data/catalog.dcat.jsonld
+- Column codebook (CSV): https://data.sjednickou.cz/data/processed/codebook.csv
+- Cryptographic checksums: https://data.sjednickou.cz/data/SHA256SUMS
+- Provenance & upstream SHA-256: https://data.sjednickou.cz/data/processed/provenance.json
+- Excel Overview (18 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-prehled.xlsx
+- Full Excel Workbook (44 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-data.xlsx
+
+## Web portal pages
+- Overview & 25 interactive charts (CS): https://data.sjednickou.cz/docs/index.html
+- Overview & 25 interactive charts (EN): https://data.sjednickou.cz/docs/en/index.html
+- Devices & reimbursement calculator (CS/EN): https://data.sjednickou.cz/docs/pomucky.html | https://data.sjednickou.cz/docs/en/devices.html
+- 77 districts explorer (CS/EN): https://data.sjednickou.cz/docs/okresy.html | https://data.sjednickou.cz/docs/en/districts.html
+- Methodology, press & corrections (CS/EN): https://data.sjednickou.cz/docs/metodika.html#pro-media | https://data.sjednickou.cz/docs/en/methodology.html#press
+
+## Published datasets (42 tables)
+- t1d-ndr-trends (2010–2025, 80 rows): UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends (2010–2025, 16 Annual Snapshots) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-trends.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-trends.json
+- t1d-ndr-by-region (2010–2025, 960 rows): UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.json
+- t1d-ndr-by-district (2025, 154 rows): UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-by-district.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.json
+- t1d-ndr-transition (2020–2024, 36 rows): UZIS NDR NR-18-01: Pediatric-to-Adult Transition (Ages 14–25, Cross-Sectional & 1-Year Follow-Up) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-transition.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-transition.json
+- t1d-ndr-transition-cohort (2018–2025, 48 rows): UZIS NDR NR-18-01: Closed Longitudinal Transition Cohorts Followed by Patient ID (2018–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-transition-cohort.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.json
+- t1d-ndr-age-sex-tech (2018–2025, 144 rows): UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-age-sex-tech.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.json
+- t1d-ndr-pediatric-age-bands (2015–2025, 132 rows): UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-pediatric-age-bands.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-pediatric-age-bands.json
+- t1d-ndr-onset-by-age (2015–2024, 36 rows): UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-by-age.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-onset-by-age.json
+- t1d-ndr-onset-adoption (2013–2025, 13 rows): UZIS NDR NR-18-01: Sensor, Pump & AID-Proxy Adoption in Calendar Year of First NDR Record (Youth 0–19, 2013–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-onset-adoption.json
+- t1d-regional-rates-esp2013 (2010–2025, 224 rows): UZIS + CSU OBY02D: Regional Rates per 100,000 Inhabitants & Direct ESP 2013 Age Standardization (2010–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-regional-rates-esp2013.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-regional-rates-esp2013.json
+- t1d-district-rates (2025, 77 rows): UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-district-rates.json
+- t1d-ndr-strict-insulin-only (2010–2025, 240 rows): UZIS NDR NR-18-01: Strict Insulin-Only Cohort by Age Band & Sex (Type 1 Diabetes Estimate from Therapy History, 2010–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-strict-insulin-only.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-strict-insulin-only.json
+- t1d-ndr-trends-by-sex (2010–2025, 240 rows): UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends by Sex (2010–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-trends-by-sex.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-trends-by-sex.json
+- t1d-ndr-by-region-sex (2010–2025, 2880 rows): UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption by Sex (2010–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region-sex.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-by-region-sex.json
+- t1d-ndr-onset-adoption-by-sex (2013–2025, 39 rows): UZIS NDR NR-18-01: Sensor & Pump Adoption in Year of First NDR Record by Sex (Youth 0–19, 2013–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption-by-sex.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-onset-adoption-by-sex.json
+- t1d-hospitalizations-e10 (1994–2024, 31 rows): UZIS NRHOSP NR-05-01: Hospitalization Cases for Primary ICD-10 E10 (1994–2024, 31 Years) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10.json
+- t1d-hospitalizations-e10-subcodes (2010–2025, 160 rows): UZIS NRHZS NR-04-40: Acute Hospitalizations by 4-Character ICD-10 Subcode E10.0–E10.9 (2010–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10-subcodes.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10-subcodes.json
+- t1d-hospitalizations-by-region (2010–2024, 225 rows): UZIS NRHOSP NR-05-01: E10 Hospitalizations by Czech Region (2010–2024) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-region.json
+- t1d-hospitalizations-by-age (2015–2024, 170 rows): UZIS NRHOSP NR-05-01: E10 Hospitalizations by 5-Year Age Band (2015–2024) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-age.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-age.json
+- t1d-procedures-e10 (2021–2025, 228 rows): UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-procedures-e10.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-procedures-e10.json
+- t1d-diabetes-types-overview (2021–2025, 35 rows): UZIS NRHZS + NRHOSP: Cross-Register Comparison of All ICD-10 Diabetes Types (E10–E14, O24, P70; 2021–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-diabetes-types-overview.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-diabetes-types-overview.json
+- t1d-procedures-by-specialty (2021–2025, 70 rows): UZIS NR-04-78: Outpatient & Hospital Procedures for Primary ICD-10 E10 by Medical Specialty (2021–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-procedures-by-specialty.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-procedures-by-specialty.json
+- t1d-pregnancy-hospitalizations-o24 (2010–2025, 96 rows): UZIS NRHZS NR-04-40: Acute Pregnancy Diabetes Hospitalizations by 4-Character Subcode O24.0–O24.9 (2010–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-pregnancy-hospitalizations-o24.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-pregnancy-hospitalizations-o24.json
+- t1d-patients-by-specialty (2010–2025, 449 rows): UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-patients-by-specialty.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.json
+- vzp-diabetes-devices (monthly (current), 465 rows): VZP CR: Reimbursed Diabetes Medical Devices (Group 05) | Parquet: https://data.sjednickou.cz/data/parquet/vzp-diabetes-devices.parquet | JSON: https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.json
+- vzp-reimbursement-changelog (cumulative (monthly), 19 rows): VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05) | Parquet: https://data.sjednickou.cz/data/parquet/vzp-reimbursement-changelog.parquet | JSON: https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.json
+- t1d-devices-by-insurer (2021–2025, 252 rows): UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-devices-by-insurer.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-devices-by-insurer.json
+- t1d-devices-by-age (2024–2026, 7137 rows): UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-devices-by-age.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-devices-by-age.json
+- t1d-devices-quarterly (2024–2026, 7605 rows): UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-devices-quarterly.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-devices-quarterly.json
+- t1d-devices-e10 (2024–2026, 10935 rows): UZIS NR-04-82: Medical Devices with Explicit ICD-10 E10 Diagnosis (2024–2026) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-devices-e10.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-devices-e10.json
+- t1d-insulins-products-by-age (2024–2026, 1111 rows): UZIS NR-04-80: Rescue Glucagon (Nasal vs. Injectable) & Insulins by Brand and Age Group (2024–2026) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-insulins-products-by-age.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-insulins-products-by-age.json
+- t1d-insulins-by-age (2024–2026, 415 rows): UZIS NR-04-80: Insulins (A10A) & Glucagon by ATC and Age Group (2024–2026) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-insulins-by-age.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-insulins-by-age.json
+- t1d-insulins-e10 (2024–2026, 944 rows): UZIS NR-04-80: Insulins (A10A) & Glucagon (H04AA01) with Explicit E10 (2024–2026) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-insulins-e10.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-insulins-e10.json
+- t1d-clinics-by-region (current snapshot, 14 rows): UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region | Parquet: https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json
+- t1d-clinics-by-district (current snapshot, 77 rows): UZIS NRPZS NR-01-06: Diabetology Sites Across All 77 Czech Districts (LAU-1) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-clinics-by-district.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-clinics-by-district.json
+- t1d-clinics-sites (current snapshot, 593 rows): UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia | Parquet: https://data.sjednickou.cz/data/parquet/t1d-clinics-sites.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-clinics-sites.json
+- t1d-device-commuting-by-district (2021–2025, 770 rows): UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-device-commuting-by-district.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-device-commuting-by-district.json
+- t1d-device-prescribing-by-region (2025–2026, 250 rows): UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Region of the Prescriber (2025 onwards) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.json
+- t1d-device-prescribing-by-site-type (2025–2026, 57 rows): UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards) | Parquet: https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-site-type.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-site-type.json
+- t1d-cds-networks-by-region (current snapshot, 14 rows): Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region | Parquet: https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.json
+- sukl-insulin-dispensing-by-region (2018–2026, 16905 rows): SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards) | Parquet: https://data.sjednickou.cz/data/parquet/sukl-insulin-dispensing-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.json
+- sukl-glucagon-dispensing-by-region (2018–2026, 240 rows): SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards) | Parquet: https://data.sjednickou.cz/data/parquet/sukl-glucagon-dispensing-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/sukl-glucagon-dispensing-by-region.json

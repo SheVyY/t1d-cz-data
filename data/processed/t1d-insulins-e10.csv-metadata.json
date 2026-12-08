@@ -1,0 +1,127 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-insulins-e10.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon (H04AA01) s diagnózou E10 (2024–2026)",
+  "dc:description": "Unikátní pojištěnci s explicitní diagnózou E10 podle názvu léčivého přípravku, ATC skupiny a typu dokladu. METODIKA ÚZIS: Na receptech (doklad 10) často chybí diagnóza. Nikdy nesčítejte unikátní pacienty napříč přípravky ani ATC skupinami.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Archiv/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "atc",
+      "medicine_name",
+      "document_type",
+      "icd10"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok"
+      },
+      {
+        "name": "max_quarter",
+        "titles": "max_quarter",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Nejvyšší uzavřené čtvrtletí (1–4)"
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Předběžný neúplný rok"
+      },
+      {
+        "name": "atc",
+        "titles": "atc",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "ATC kód léčiva (A10A* nebo H04AA01)"
+      },
+      {
+        "name": "substance_name",
+        "titles": "substance_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Účinná látka dle WHO ATC / SÚKL (např. inzulin aspart, glukagon)"
+      },
+      {
+        "name": "insulin_group",
+        "titles": "insulin_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Klasifikovaná skupina (fast_bolus, long_basal, glucagon, ...)"
+      },
+      {
+        "name": "medicine_name",
+        "titles": "medicine_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název léčivého přípravku dle SÚKL/ÚZIS"
+      },
+      {
+        "name": "document_type",
+        "titles": "document_type",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Typ dokladu (10 = recept)"
+      },
+      {
+        "name": "icd10",
+        "titles": "icd10",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Diagnóza MKN-10 (E10 / E100–E109)"
+      },
+      {
+        "name": "unique_patients_name_year",
+        "titles": "unique_patients_name_year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní pacienti pro název přípravku (nesčítat!)"
+      },
+      {
+        "name": "unique_patients_atc_year",
+        "titles": "unique_patients_atc_year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní pacienti pro ATC skupinu a doklad (nesčítat!)"
+      }
+    ]
+  }
+}

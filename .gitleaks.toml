@@ -1,0 +1,11 @@
+title = "t1d-cz-data Gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "github-app-stateless-token"
+description = "GitHub App / Actions stateless JWT installation token (ghs_/ghu_)"
+regex = '''\b(?:ghs|ghu)_[A-Za-z0-9._-]{36,}'''
+keywords = ["ghs_", "ghu_"]
+entropy = 3.0

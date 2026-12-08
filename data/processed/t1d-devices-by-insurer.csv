@@ -1,0 +1,253 @@
+year,max_month,provisional,insurer_code,insurer_name,category,category_label_cs,packages,reimbursement_czk,insurer_share_of_category_czk_pct
+2021,12,false,111,VZP ČR,cgm_sensor,CGM / FGM senzory glukózy,342791.84,501089323.73,62.34
+2021,12,false,201,VoZP,cgm_sensor,CGM / FGM senzory glukózy,31620,46795641.31,5.82
+2021,12,false,205,ČPZP,cgm_sensor,CGM / FGM senzory glukózy,51517,77885920.92,9.69
+2021,12,false,207,OZP,cgm_sensor,CGM / FGM senzory glukózy,33151,48786469.96,6.07
+2021,12,false,209,ZPŠ,cgm_sensor,CGM / FGM senzory glukózy,7952,11793724.32,1.47
+2021,12,false,211,ZPMV ČR,cgm_sensor,CGM / FGM senzory glukózy,61666,92672077.34,11.53
+2021,12,false,213,RBP,cgm_sensor,CGM / FGM senzory glukózy,16234,24797250.86,3.08
+2021,12,false,111,VZP ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,11529.08,38781049.09,66.43
+2021,12,false,201,VoZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,961,3134048.57,5.37
+2021,12,false,205,ČPZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1552,4699420.19,8.05
+2021,12,false,207,OZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1224,4159806.29,7.13
+2021,12,false,209,ZPŠ,cgm_transmitter_receiver,Vysílače a přijímače CGM,256,811714.03,1.39
+2021,12,false,211,ZPMV ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,1787,5606977.54,9.6
+2021,12,false,213,RBP,cgm_transmitter_receiver,Vysílače a přijímače CGM,420,1184213.26,2.03
+2021,12,false,111,VZP ČR,glucometer,Glukometry,8941,4887229.48,61.47
+2021,12,false,201,VoZP,glucometer,Glukometry,849,470360.29,5.92
+2021,12,false,205,ČPZP,glucometer,Glukometry,1326,748413.48,9.41
+2021,12,false,207,OZP,glucometer,Glukometry,961,520824.31,6.55
+2021,12,false,209,ZPŠ,glucometer,Glukometry,362,182560.41,2.3
+2021,12,false,211,ZPMV ČR,glucometer,Glukometry,1722,952680.44,11.98
+2021,12,false,213,RBP,glucometer,Glukometry,367,188021.17,2.37
+2021,12,false,111,VZP ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),1274,113054936.79,65.53
+2021,12,false,201,VoZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),118,10467953.1,6.07
+2021,12,false,205,ČPZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),159,14154925.76,8.2
+2021,12,false,207,OZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),135,11963440.32,6.93
+2021,12,false,209,ZPŠ,insulin_pump,Inzulinové pumpy (včetně náplasťových),31,2780987.26,1.61
+2021,12,false,211,ZPMV ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),180,16017925.06,9.28
+2021,12,false,213,RBP,insulin_pump,Inzulinové pumpy (včetně náplasťových),46,4089979.55,2.37
+2021,12,false,111,VZP ČR,other_diabetes,Ostatní diabetologické pomůcky (sk. 05),9126.5,39522796.91,65.68
+2021,12,false,201,VoZP,other_diabetes,Ostatní diabetologické pomůcky (sk. 05),737,3594210.25,5.97
+2021,12,false,205,ČPZP,other_diabetes,Ostatní diabetologické pomůcky (sk. 05),1070,4689943.72,7.79
+2021,12,false,207,OZP,other_diabetes,Ostatní diabetologické pomůcky (sk. 05),838,3385074,5.63
+2021,12,false,209,ZPŠ,other_diabetes,Ostatní diabetologické pomůcky (sk. 05),162,757092.75,1.26
+2021,12,false,211,ZPMV ČR,other_diabetes,Ostatní diabetologické pomůcky (sk. 05),1431,6609268.25,10.98
+2021,12,false,213,RBP,other_diabetes,Ostatní diabetologické pomůcky (sk. 05),437,1615242.71,2.68
+2021,12,false,111,VZP ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",141762,28778066.37,62.05
+2021,12,false,201,VoZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",14360.98,2924360.59,6.31
+2021,12,false,205,ČPZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",22516,4548779.93,9.81
+2021,12,false,207,OZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",11870,2334378.36,5.03
+2021,12,false,209,ZPŠ,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",2106,438976.59,0.95
+2021,12,false,211,ZPMV ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",27589.92,5580996.56,12.03
+2021,12,false,213,RBP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",8775.99,1775139.88,3.83
+2021,12,false,111,VZP ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",78050,113862299.71,66.24
+2021,12,false,201,VoZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",6693,9649757.92,5.61
+2021,12,false,205,ČPZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",10609,15584070.82,9.07
+2021,12,false,207,OZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",6977,10165517.6,5.91
+2021,12,false,209,ZPŠ,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",1505,2204744.1,1.28
+2021,12,false,211,ZPMV ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",11470,16376909.68,9.53
+2021,12,false,213,RBP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",2673,4054527.2,2.36
+2021,12,false,111,VZP ČR,test_strips,Diagnostické proužky (glukóza / ketony),987020,299767347.33,61.37
+2021,12,false,201,VoZP,test_strips,Diagnostické proužky (glukóza / ketony),100077,30372654.76,6.22
+2021,12,false,205,ČPZP,test_strips,Diagnostické proužky (glukóza / ketony),166535,50300003.53,10.3
+2021,12,false,207,OZP,test_strips,Diagnostické proužky (glukóza / ketony),83830,25423130.55,5.2
+2021,12,false,209,ZPŠ,test_strips,Diagnostické proužky (glukóza / ketony),19411,6162465.14,1.26
+2021,12,false,211,ZPMV ČR,test_strips,Diagnostické proužky (glukóza / ketony),192540,58345446.48,11.94
+2021,12,false,213,RBP,test_strips,Diagnostické proužky (glukóza / ketony),60274,18112042.36,3.71
+2022,12,false,111,VZP ČR,cgm_sensor,CGM / FGM senzory glukózy,432129.02,625120599.49,62.01
+2022,12,false,201,VoZP,cgm_sensor,CGM / FGM senzory glukózy,39898,58357056.12,5.79
+2022,12,false,205,ČPZP,cgm_sensor,CGM / FGM senzory glukózy,67437,100052999.57,9.93
+2022,12,false,207,OZP,cgm_sensor,CGM / FGM senzory glukózy,42598,61799889.12,6.13
+2022,12,false,209,ZPŠ,cgm_sensor,CGM / FGM senzory glukózy,10380,15087281.93,1.5
+2022,12,false,211,ZPMV ČR,cgm_sensor,CGM / FGM senzory glukózy,78153.99,115596045.03,11.47
+2022,12,false,213,RBP,cgm_sensor,CGM / FGM senzory glukózy,20972,32055741.55,3.18
+2022,12,false,111,VZP ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,15483.81,27309218.33,64.63
+2022,12,false,201,VoZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1245,2147233.98,5.08
+2022,12,false,205,ČPZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,2187,3806413.26,9.01
+2022,12,false,207,OZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1684,2816422.13,6.67
+2022,12,false,209,ZPŠ,cgm_transmitter_receiver,Vysílače a přijímače CGM,341,588808.92,1.39
+2022,12,false,211,ZPMV ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,2511,4327223.84,10.24
+2022,12,false,213,RBP,cgm_transmitter_receiver,Vysílače a přijímače CGM,685,1260548.32,2.98
+2022,12,false,111,VZP ČR,glucometer,Glukometry,13142,6936597.23,58.89
+2022,12,false,201,VoZP,glucometer,Glukometry,1304,692235.99,5.88
+2022,12,false,205,ČPZP,glucometer,Glukometry,2822,1486986.96,12.62
+2022,12,false,207,OZP,glucometer,Glukometry,1275,660896.09,5.61
+2022,12,false,209,ZPŠ,glucometer,Glukometry,341,171560.85,1.46
+2022,12,false,211,ZPMV ČR,glucometer,Glukometry,2560,1348859.86,11.45
+2022,12,false,213,RBP,glucometer,Glukometry,967,482297.16,4.09
+2022,12,false,111,VZP ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),1392,124597364.2,63.65
+2022,12,false,201,VoZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),107,9578953.61,4.89
+2022,12,false,205,ČPZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),219,19514904.8,9.97
+2022,12,false,207,OZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),135,12134939.12,6.2
+2022,12,false,209,ZPŠ,insulin_pump,Inzulinové pumpy (včetně náplasťových),31,2775983.64,1.42
+2022,12,false,211,ZPMV ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),240,21399393.01,10.93
+2022,12,false,213,RBP,insulin_pump,Inzulinové pumpy (včetně náplasťových),64,5758968.13,2.94
+2022,12,false,111,VZP ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",141379.45,29569970.51,61.62
+2022,12,false,201,VoZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",14791.99,3086549.61,6.43
+2022,12,false,205,ČPZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",22810.97,4823117.96,10.05
+2022,12,false,207,OZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",12147,2498283.11,5.21
+2022,12,false,209,ZPŠ,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",2278,488095.81,1.02
+2022,12,false,211,ZPMV ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",28054.7,5761620.94,12.01
+2022,12,false,213,RBP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",8385,1758542.83,3.66
+2022,12,false,111,VZP ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",101142,169990164.86,65.56
+2022,12,false,201,VoZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",8437,14119458.27,5.45
+2022,12,false,205,ČPZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",13591,22618071.71,8.72
+2022,12,false,207,OZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",9228,15596204.56,6.02
+2022,12,false,209,ZPŠ,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",2036,3455519,1.33
+2022,12,false,211,ZPMV ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",15978,26835948.47,10.35
+2022,12,false,213,RBP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",3754,6664151.79,2.57
+2022,12,false,111,VZP ČR,test_strips,Diagnostické proužky (glukóza / ketony),944204.1,286577262.61,61
+2022,12,false,201,VoZP,test_strips,Diagnostické proužky (glukóza / ketony),97133,29456076.82,6.27
+2022,12,false,205,ČPZP,test_strips,Diagnostické proužky (glukóza / ketony),163349,49330195.05,10.5
+2022,12,false,207,OZP,test_strips,Diagnostické proužky (glukóza / ketony),80747,24443904.27,5.2
+2022,12,false,209,ZPŠ,test_strips,Diagnostické proužky (glukóza / ketony),19407,6202740.41,1.32
+2022,12,false,211,ZPMV ČR,test_strips,Diagnostické proužky (glukóza / ketony),185639,56186463.04,11.96
+2022,12,false,213,RBP,test_strips,Diagnostické proužky (glukóza / ketony),58679,17625435.9,3.75
+2023,12,false,111,VZP ČR,cgm_sensor,CGM / FGM senzory glukózy,513031.04,737315353.7,61.98
+2023,12,false,201,VoZP,cgm_sensor,CGM / FGM senzory glukózy,47199,68484550.68,5.76
+2023,12,false,205,ČPZP,cgm_sensor,CGM / FGM senzory glukózy,79653,117004952.73,9.84
+2023,12,false,207,OZP,cgm_sensor,CGM / FGM senzory glukózy,51864,74910881.95,6.3
+2023,12,false,209,ZPŠ,cgm_sensor,CGM / FGM senzory glukózy,12200,17628458.17,1.48
+2023,12,false,211,ZPMV ČR,cgm_sensor,CGM / FGM senzory glukózy,92955.42,136347414.62,11.46
+2023,12,false,213,RBP,cgm_sensor,CGM / FGM senzory glukózy,24995,37936230.94,3.19
+2023,12,false,111,VZP ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,20511.71,33765563.93,63.56
+2023,12,false,201,VoZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1660,2835818.24,5.34
+2023,12,false,205,ČPZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,2778,4589673.85,8.64
+2023,12,false,207,OZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,2390,3919398.2,7.38
+2023,12,false,209,ZPŠ,cgm_transmitter_receiver,Vysílače a přijímače CGM,449,703051,1.32
+2023,12,false,211,ZPMV ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,3487,5779392.66,10.88
+2023,12,false,213,RBP,cgm_transmitter_receiver,Vysílače a přijímače CGM,884,1533225.77,2.89
+2023,12,false,111,VZP ČR,glucometer,Glukometry,12833,6789918.07,61.18
+2023,12,false,201,VoZP,glucometer,Glukometry,1281,674943.17,6.08
+2023,12,false,205,ČPZP,glucometer,Glukometry,2240,1210649.61,10.91
+2023,12,false,207,OZP,glucometer,Glukometry,1249,652943.36,5.88
+2023,12,false,209,ZPŠ,glucometer,Glukometry,282,145542.04,1.31
+2023,12,false,211,ZPMV ČR,glucometer,Glukometry,2452,1291054.42,11.63
+2023,12,false,213,RBP,glucometer,Glukometry,663,333316.56,3
+2023,12,false,111,VZP ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),1741,156469754.39,64.23
+2023,12,false,201,VoZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),148,13220043.83,5.43
+2023,12,false,205,ČPZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),262,23575215.77,9.68
+2023,12,false,207,OZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),179,16134690.04,6.62
+2023,12,false,209,ZPŠ,insulin_pump,Inzulinové pumpy (včetně náplasťových),29,2602237.8,1.07
+2023,12,false,211,ZPMV ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),271,24168137.78,9.92
+2023,12,false,213,RBP,insulin_pump,Inzulinové pumpy (včetně náplasťových),82,7422211.77,3.05
+2023,12,false,111,VZP ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",142996.88,31710460.46,61.05
+2023,12,false,201,VoZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",15267,3400029.6,6.55
+2023,12,false,205,ČPZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",23588,5192607.21,10
+2023,12,false,207,OZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",12570,2883703.2,5.55
+2023,12,false,209,ZPŠ,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",2679,585102.72,1.13
+2023,12,false,211,ZPMV ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",28643,6379644.65,12.28
+2023,12,false,213,RBP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",8231.95,1786628.24,3.44
+2023,12,false,111,VZP ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",120212.1,204186089.22,65.42
+2023,12,false,201,VoZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",10049,16826865.25,5.39
+2023,12,false,205,ČPZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",16209,27318536.47,8.75
+2023,12,false,207,OZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",11147,19240348.26,6.16
+2023,12,false,209,ZPŠ,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",2419,4106220.17,1.32
+2023,12,false,211,ZPMV ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",18739,31977073.16,10.25
+2023,12,false,213,RBP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",4650,8438366.23,2.7
+2023,12,false,111,VZP ČR,test_strips,Diagnostické proužky (glukóza / ketony),923606.24,279795472.7,60.49
+2023,12,false,201,VoZP,test_strips,Diagnostické proužky (glukóza / ketony),96874.74,29344296.91,6.34
+2023,12,false,205,ČPZP,test_strips,Diagnostické proužky (glukóza / ketony),163725.44,49423531.85,10.69
+2023,12,false,207,OZP,test_strips,Diagnostické proužky (glukóza / ketony),80293.22,24271457.43,5.25
+2023,12,false,209,ZPŠ,test_strips,Diagnostické proužky (glukóza / ketony),19285,6081558.62,1.31
+2023,12,false,211,ZPMV ČR,test_strips,Diagnostické proužky (glukóza / ketony),185570,56131857.15,12.14
+2023,12,false,213,RBP,test_strips,Diagnostické proužky (glukóza / ketony),58224.02,17485869.2,3.78
+2024,12,false,111,VZP ČR,cgm_sensor,CGM / FGM senzory glukózy,589319.55,830835029.29,62.05
+2024,12,false,201,VoZP,cgm_sensor,CGM / FGM senzory glukózy,54188,76633798.34,5.72
+2024,12,false,205,ČPZP,cgm_sensor,CGM / FGM senzory glukózy,90900,130852082.59,9.77
+2024,12,false,207,OZP,cgm_sensor,CGM / FGM senzory glukózy,59900,85321007.19,6.37
+2024,12,false,209,ZPŠ,cgm_sensor,CGM / FGM senzory glukózy,14068,20136971.33,1.5
+2024,12,false,211,ZPMV ČR,cgm_sensor,CGM / FGM senzory glukózy,106621,153268520.31,11.45
+2024,12,false,213,RBP,cgm_sensor,CGM / FGM senzory glukózy,28359,41843186.24,3.13
+2024,12,false,111,VZP ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,13280.34,24589423.38,64.48
+2024,12,false,201,VoZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1058,2092475.61,5.49
+2024,12,false,205,ČPZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1798,3318660.35,8.7
+2024,12,false,207,OZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1502,2648453.85,6.94
+2024,12,false,209,ZPŠ,cgm_transmitter_receiver,Vysílače a přijímače CGM,300,501432.96,1.31
+2024,12,false,211,ZPMV ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,2150,3970188.01,10.41
+2024,12,false,213,RBP,cgm_transmitter_receiver,Vysílače a přijímače CGM,539,1015623.46,2.66
+2024,12,false,111,VZP ČR,glucometer,Glukometry,11756,6122521.15,62.12
+2024,12,false,201,VoZP,glucometer,Glukometry,1197,629541.23,6.39
+2024,12,false,205,ČPZP,glucometer,Glukometry,1731,917753.27,9.31
+2024,12,false,207,OZP,glucometer,Glukometry,1225,632481.61,6.42
+2024,12,false,209,ZPŠ,glucometer,Glukometry,219,109510.96,1.11
+2024,12,false,211,ZPMV ČR,glucometer,Glukometry,2344,1204853.31,12.22
+2024,12,false,213,RBP,glucometer,Glukometry,471,239317.92,2.43
+2024,12,false,111,VZP ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),1885,164222245.48,64.52
+2024,12,false,201,VoZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),168,14654389.92,5.76
+2024,12,false,205,ČPZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),256,22337549.76,8.78
+2024,12,false,207,OZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),188,16354824.4,6.43
+2024,12,false,209,ZPŠ,insulin_pump,Inzulinové pumpy (včetně náplasťových),41,3538207.14,1.39
+2024,12,false,211,ZPMV ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),295,25689736.8,10.09
+2024,12,false,213,RBP,insulin_pump,Inzulinové pumpy (včetně náplasťových),90,7740930.45,3.04
+2024,12,false,111,VZP ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",140282.5,29871445.04,60.83
+2024,12,false,201,VoZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",14821,3174307.3,6.46
+2024,12,false,205,ČPZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",23582,5039074.35,10.26
+2024,12,false,207,OZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",12738,2742724.53,5.59
+2024,12,false,209,ZPŠ,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",2412,517066.34,1.05
+2024,12,false,211,ZPMV ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",28128.65,6001098.2,12.22
+2024,12,false,213,RBP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",8296,1760525.45,3.59
+2024,12,false,111,VZP ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",135106,223326683.42,65.4
+2024,12,false,201,VoZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",10952,17823335.24,5.22
+2024,12,false,205,ČPZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",18428,30198629.27,8.84
+2024,12,false,207,OZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",12803,21453325.79,6.28
+2024,12,false,209,ZPŠ,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",2717,4501691.2,1.32
+2024,12,false,211,ZPMV ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",20894,34743098.02,10.17
+2024,12,false,213,RBP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",5431,9431482.15,2.76
+2024,12,false,111,VZP ČR,test_strips,Diagnostické proužky (glukóza / ketony),903979,266476504.56,60.27
+2024,12,false,201,VoZP,test_strips,Diagnostické proužky (glukóza / ketony),94462,27791423.61,6.29
+2024,12,false,205,ČPZP,test_strips,Diagnostické proužky (glukóza / ketony),162895,47857773.56,10.82
+2024,12,false,207,OZP,test_strips,Diagnostické proužky (glukóza / ketony),78346,23039539.7,5.21
+2024,12,false,209,ZPŠ,test_strips,Diagnostické proužky (glukóza / ketony),18409,5655598.65,1.28
+2024,12,false,211,ZPMV ČR,test_strips,Diagnostické proužky (glukóza / ketony),184236,54202672.8,12.26
+2024,12,false,213,RBP,test_strips,Diagnostické proužky (glukóza / ketony),58543,17117701.07,3.87
+2025,12,false,111,VZP ČR,cgm_sensor,CGM / FGM senzory glukózy,641406.88,917301978.75,62.17
+2025,12,false,201,VoZP,cgm_sensor,CGM / FGM senzory glukózy,58019,82867193.81,5.62
+2025,12,false,205,ČPZP,cgm_sensor,CGM / FGM senzory glukózy,100311,145904157.6,9.89
+2025,12,false,207,OZP,cgm_sensor,CGM / FGM senzory glukózy,64158,92656978.26,6.28
+2025,12,false,209,ZPŠ,cgm_sensor,CGM / FGM senzory glukózy,14499,21326734.14,1.45
+2025,12,false,211,ZPMV ČR,cgm_sensor,CGM / FGM senzory glukózy,116806,169524246.49,11.49
+2025,12,false,213,RBP,cgm_sensor,CGM / FGM senzory glukózy,30990,45934628.87,3.11
+2025,12,false,111,VZP ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,11200.36,22465555.66,64.08
+2025,12,false,201,VoZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,838,1869643.63,5.33
+2025,12,false,205,ČPZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1581,3187625.21,9.09
+2025,12,false,207,OZP,cgm_transmitter_receiver,Vysílače a přijímače CGM,1253,2398900.72,6.84
+2025,12,false,209,ZPŠ,cgm_transmitter_receiver,Vysílače a přijímače CGM,261,494115.79,1.41
+2025,12,false,211,ZPMV ČR,cgm_transmitter_receiver,Vysílače a přijímače CGM,1837,3711297.64,10.59
+2025,12,false,213,RBP,cgm_transmitter_receiver,Vysílače a přijímače CGM,478,933377.72,2.66
+2025,12,false,111,VZP ČR,glucometer,Glukometry,12531,6503817.5,60.94
+2025,12,false,201,VoZP,glucometer,Glukometry,1292,672305.43,6.3
+2025,12,false,205,ČPZP,glucometer,Glukometry,2088,1096669.05,10.28
+2025,12,false,207,OZP,glucometer,Glukometry,1278,661712.54,6.2
+2025,12,false,209,ZPŠ,glucometer,Glukometry,308,153095.12,1.43
+2025,12,false,211,ZPMV ČR,glucometer,Glukometry,2377,1244222.3,11.66
+2025,12,false,213,RBP,glucometer,Glukometry,695,339877.18,3.18
+2025,12,false,111,VZP ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),2369,203682984.4,65
+2025,12,false,201,VoZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),210,18180907.76,5.8
+2025,12,false,205,ČPZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),322,27844013.34,8.89
+2025,12,false,207,OZP,insulin_pump,Inzulinové pumpy (včetně náplasťových),237,20297203.77,6.48
+2025,12,false,209,ZPŠ,insulin_pump,Inzulinové pumpy (včetně náplasťových),55,4647481.6,1.48
+2025,12,false,211,ZPMV ČR,insulin_pump,Inzulinové pumpy (včetně náplasťových),370,31772756.87,10.14
+2025,12,false,213,RBP,insulin_pump,Inzulinové pumpy (včetně náplasťových),80,6943961.77,2.22
+2025,12,false,111,VZP ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",138244.91,29204675.25,60.94
+2025,12,false,201,VoZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",14237,2983186.27,6.23
+2025,12,false,205,ČPZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",23318.8,4981875.37,10.4
+2025,12,false,207,OZP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",12322,2625833.8,5.48
+2025,12,false,209,ZPŠ,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",2607,520168.36,1.09
+2025,12,false,211,ZPMV ČR,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",27711.95,5837873.1,12.18
+2025,12,false,213,RBP,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety",8226.95,1767947.23,3.69
+2025,12,false,111,VZP ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",147880,245034158.67,65.77
+2025,12,false,201,VoZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",11798,19522946.87,5.24
+2025,12,false,205,ČPZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",19711,32409729.52,8.7
+2025,12,false,207,OZP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",13765,23179912.67,6.22
+2025,12,false,209,ZPŠ,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",2821,4787552.46,1.28
+2025,12,false,211,ZPMV ČR,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",22701,37700892.79,10.12
+2025,12,false,213,RBP,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám",5720,9955062.94,2.67
+2025,12,false,111,VZP ČR,test_strips,Diagnostické proužky (glukóza / ketony),878101,258616204.59,60.39
+2025,12,false,201,VoZP,test_strips,Diagnostické proužky (glukóza / ketony),90221,26540480.03,6.2
+2025,12,false,205,ČPZP,test_strips,Diagnostické proužky (glukóza / ketony),159282,46731818.97,10.91
+2025,12,false,207,OZP,test_strips,Diagnostické proužky (glukóza / ketony),74792,21963208.65,5.13
+2025,12,false,209,ZPŠ,test_strips,Diagnostické proužky (glukóza / ketony),17913,5455192.84,1.27
+2025,12,false,211,ZPMV ČR,test_strips,Diagnostické proužky (glukóza / ketony),177951,52298213.71,12.21
+2025,12,false,213,RBP,test_strips,Diagnostické proužky (glukóza / ketony),56929,16641569.8,3.89

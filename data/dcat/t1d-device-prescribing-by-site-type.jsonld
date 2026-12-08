@@ -1,0 +1,114 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
+  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-prescribing-by-site-type.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025)",
+    "en": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards)"
+  },
+  "popis": {
+    "cs": "Celostátní pojištěnec-měsíce, množství a úhrada pump a CGM u diagnózy E10 podle typu pracoviště: poskytovatelé center ČDS, ostatní diabetologie, ostatní dětské lékařství a ostatní odbornosti. cds_centre znamená pracoviště poskytovatele, který provozuje některé z 27 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-02, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+    "en": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards). Aggregated Czech public health open dataset derived from UZIS CR and VZP CR. No directly identifiable personal data is published."
+  },
+  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2025-01-01",
+    "konec": "2026-06-30"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "VZP"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "VZP"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/MONTHLY",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "distribuce": [
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-prescribing-by-site-type.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025) (CSV UTF-8)",
+        "en": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards) (CSV UTF-8)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-prescribing-by-site-type.csv",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-prescribing-by-site-type.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-prescribing-by-site-type.csv-metadata.json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-prescribing-by-site-type.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025) (Apache Parquet)",
+        "en": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards) (Apache Parquet)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-device-prescribing-by-site-type.parquet",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-device-prescribing-by-site-type.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-prescribing-by-site-type.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025) (JSON)",
+        "en": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards) (JSON)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-prescribing-by-site-type.json",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-prescribing-by-site-type.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

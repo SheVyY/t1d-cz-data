@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "source": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
+  "totalSites": 814,
+  "adultSites": 806,
+  "paediatricSites": 28,
+  "bothSites": 20,
+  "rows": [
+    {
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "total_sites": 157,
+      "adult_diabetology_sites": 157,
+      "paediatric_diabetology_sites": 4,
+      "both_diabetology_sites": 4,
+      "clinics_per_1000_ndr": 25.64
+    },
+    {
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "total_sites": 94,
+      "adult_diabetology_sites": 94,
+      "paediatric_diabetology_sites": 3,
+      "both_diabetology_sites": 3,
+      "clinics_per_1000_ndr": 10.56
+    },
+    {
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "total_sites": 89,
+      "adult_diabetology_sites": 86,
+      "paediatric_diabetology_sites": 3,
+      "both_diabetology_sites": 0,
+      "clinics_per_1000_ndr": 11.64
+    },
+    {
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "total_sites": 77,
+      "adult_diabetology_sites": 75,
+      "paediatric_diabetology_sites": 4,
+      "both_diabetology_sites": 2,
+      "clinics_per_1000_ndr": 10.62
+    },
+    {
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "total_sites": 62,
+      "adult_diabetology_sites": 62,
+      "paediatric_diabetology_sites": 2,
+      "both_diabetology_sites": 2,
+      "clinics_per_1000_ndr": 10.83
+    },
+    {
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "total_sites": 57,
+      "adult_diabetology_sites": 57,
+      "paediatric_diabetology_sites": 2,
+      "both_diabetology_sites": 2,
+      "clinics_per_1000_ndr": 12.8
+    },
+    {
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "total_sites": 46,
+      "adult_diabetology_sites": 45,
+      "paediatric_diabetology_sites": 3,
+      "both_diabetology_sites": 2,
+      "clinics_per_1000_ndr": 9.28
+    },
+    {
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "total_sites": 42,
+      "adult_diabetology_sites": 42,
+      "paediatric_diabetology_sites": 1,
+      "both_diabetology_sites": 1,
+      "clinics_per_1000_ndr": 10.37
+    },
+    {
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "total_sites": 40,
+      "adult_diabetology_sites": 39,
+      "paediatric_diabetology_sites": 2,
+      "both_diabetology_sites": 1,
+      "clinics_per_1000_ndr": 11.71
+    },
+    {
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "total_sites": 36,
+      "adult_diabetology_sites": 36,
+      "paediatric_diabetology_sites": 1,
+      "both_diabetology_sites": 1,
+      "clinics_per_1000_ndr": 10.36
+    },
+    {
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "total_sites": 36,
+      "adult_diabetology_sites": 36,
+      "paediatric_diabetology_sites": 0,
+      "both_diabetology_sites": 0,
+      "clinics_per_1000_ndr": 10.1
+    },
+    {
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "total_sites": 35,
+      "adult_diabetology_sites": 35,
+      "paediatric_diabetology_sites": 0,
+      "both_diabetology_sites": 0,
+      "clinics_per_1000_ndr": 7.95
+    },
+    {
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "total_sites": 23,
+      "adult_diabetology_sites": 22,
+      "paediatric_diabetology_sites": 3,
+      "both_diabetology_sites": 2,
+      "clinics_per_1000_ndr": 9.12
+    },
+    {
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "total_sites": 20,
+      "adult_diabetology_sites": 20,
+      "paediatric_diabetology_sites": 0,
+      "both_diabetology_sites": 0,
+      "clinics_per_1000_ndr": 14.94
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Insulin pump issuances by model: ages 10–19 vs. 40–49 (2024–2026)",
+    "subtitle": [
+      "ÚZIS NR-04-82 + VZP 2024–2026 · All insured · CC BY 4.0",
+      "Tubed pumps: 1×/48 mo. (new & 4-yr renewals only) · 2026 Q1–Q2 only",
+      "*Medtrum A8 Nano: billed annually under 1 code via UHR1/2 (do not compare 1:1)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Unique insured patients in Czechia for the top 5 actively reimbursed insulin pump models in 2024, 2025, and provisional 2026 (Q1–Q2), shown separately for ages 10–19 and 40–49. Never sum across codes or compare 48-month tubed pumps 1:1 with annually billed Medtrum A8 Nano.",
+  "data": {
+    "url": "../../data/processed/t1d-devices-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "max_quarter": "number",
+        "age_group_code": "number",
+        "unique_patients_year": "number",
+        "vzp_code": "string",
+        "provisional": "boolean"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.category === 'insulin_pump' && indexof(['5006276','5013079','5015109','5014079','5014469'], datum.vzp_code) >= 0"
+    },
+    {
+      "calculate": "datum.vzp_code === '5006276' ? 'Tandem t:slim X2' : datum.vzp_code === '5013079' ? 'MiniMed 780G' : datum.vzp_code === '5015109' ? 'YpsoPump CamAPS FX' : datum.vzp_code === '5014079' ? 'Diabecare DANA-i' : 'Medtrum A8 Nano (yr*)'",
+      "as": "pumpa"
+    },
+    {
+      "calculate": "(datum.provisional === true || datum.provisional === 'true') ? datum.year + ' (prov. Q1–Q' + datum.max_quarter + ')' : '' + datum.year",
+      "as": "rok_label"
+    }
+  ],
+  "vconcat": [
+    {
+      "title": {
+        "text": "Adolescents ages 10–19",
+        "anchor": "start",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#1f2937"
+      },
+      "width": "container",
+      "height": 220,
+      "transform": [
+        {
+          "filter": "datum.age_group_code === 66010019"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "pumpa",
+          "type": "nominal",
+          "title": null,
+          "axis": {
+            "labelLimit": 220
+          },
+          "sort": [
+            "Tandem t:slim X2",
+            "MiniMed 780G",
+            "YpsoPump CamAPS FX",
+            "Diabecare DANA-i",
+            "Medtrum A8 Nano (yr*)"
+          ]
+        },
+        "yOffset": {
+          "field": "rok_label",
+          "sort": ["2024", "2025", "2026 (prov. Q1–Q2)"]
+        },
+        "x": {
+          "field": "unique_patients_year",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [0, 300]
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "color": {
+          "field": "rok_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["2024", "2025", "2026 (prov. Q1–Q2)"],
+            "range": ["#475569", "#0072B2", "#B45309"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 260
+          }
+        },
+        "tooltip": [
+          {
+            "field": "pumpa",
+            "type": "nominal",
+            "title": "Pump model"
+          },
+          {
+            "field": "vzp_code",
+            "type": "nominal",
+            "title": "VZP code"
+          },
+          {
+            "field": "age_group",
+            "type": "nominal",
+            "title": "Age band"
+          },
+          {
+            "field": "rok_label",
+            "type": "nominal",
+            "title": "Period"
+          },
+          {
+            "field": "unique_patients_year",
+            "type": "quantitative",
+            "title": "Unique patients",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "text": "Adults ages 40–49",
+        "anchor": "start",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#1f2937"
+      },
+      "width": "container",
+      "height": 220,
+      "transform": [
+        {
+          "filter": "datum.age_group_code === 66040049"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "pumpa",
+          "type": "nominal",
+          "title": null,
+          "axis": {
+            "labelLimit": 220
+          },
+          "sort": [
+            "Tandem t:slim X2",
+            "MiniMed 780G",
+            "YpsoPump CamAPS FX",
+            "Diabecare DANA-i",
+            "Medtrum A8 Nano (yr*)"
+          ]
+        },
+        "yOffset": {
+          "field": "rok_label",
+          "sort": ["2024", "2025", "2026 (prov. Q1–Q2)"]
+        },
+        "x": {
+          "field": "unique_patients_year",
+          "type": "quantitative",
+          "title": "Unique insured per year (each code separately; never sum)",
+          "scale": {
+            "domain": [0, 300]
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "color": {
+          "field": "rok_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["2024", "2025", "2026 (prov. Q1–Q2)"],
+            "range": ["#475569", "#0072B2", "#B45309"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 260
+          }
+        },
+        "tooltip": [
+          {
+            "field": "pumpa",
+            "type": "nominal",
+            "title": "Pump model"
+          },
+          {
+            "field": "vzp_code",
+            "type": "nominal",
+            "title": "VZP code"
+          },
+          {
+            "field": "age_group",
+            "type": "nominal",
+            "title": "Age band"
+          },
+          {
+            "field": "rok_label",
+            "type": "nominal",
+            "title": "Period"
+          },
+          {
+            "field": "unique_patients_year",
+            "type": "quantitative",
+            "title": "Unique patients",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ],
+  "spacing": 22,
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

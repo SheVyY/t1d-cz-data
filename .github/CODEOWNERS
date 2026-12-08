@@ -1,0 +1,20 @@
+# Mandatory code, data, and governance review owners (enforced via branch ruleset on `main`)
+* @SheVyY
+/.github/ @SheVyY
+/.agents/ @SheVyY
+/sources.json @SheVyY
+/src/ @SheVyY
+/scripts/ @SheVyY
+/data/ @SheVyY
+/visualizations/ @SheVyY
+/docs/ @SheVyY
+/package.json @SheVyY
+/pnpm-lock.yaml @SheVyY
+/LEGAL.md @SheVyY
+/METHODOLOGY.md @SheVyY
+/DATA_CARD.md @SheVyY
+/SECURITY.md @SheVyY
+/CONTRIBUTING.md @SheVyY
+/CITATION.cff @SheVyY
+/LICENSE @SheVyY
+/data/LICENSE.md @SheVyY

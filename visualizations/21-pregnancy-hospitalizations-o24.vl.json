@@ -1,0 +1,254 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Hospitalizace v těhotenství: pregestační T1D (O24.0) vs. GDM (O24.4)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-40, 2010–2025) · Hlavní diagnóza O24 · CC BY 4.0",
+      "Pokles O24.4 (1 017 → 223) odráží přesun GDM do ambulancí · Op. 2011/24: SDC < 5"
+    ],
+    "anchor": "start"
+  },
+  "description": "Šestnáctiletý vývoj akutních hospitalizací v těhotenství, za porodu a v šestinedělí s hlavní 4znakovou diagnózou v ČR (2010–2025, ÚZIS NR-04-40): nahoře pregestační diabetes 1. typu O24.0 (pokles z maxima 57 případů v roce 2016 na 19 v roce 2025, z toho 8 s operačním výkonem); dole gestační diabetes O24.4 (pokles z 1 017 v roce 2010 na 223 v roce 2025 po přesunu péče do ambulancí).",
+  "data": {
+    "url": "../data/processed/t1d-pregnancy-hospitalizations-o24.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "total_cases": "number",
+        "under_30_cases": "number",
+        "age_30_plus_cases": "number",
+        "with_surgery_cases": "number",
+        "pct_surgery": "number"
+      }
+    }
+  },
+  "spacing": 16,
+  "resolve": {
+    "scale": { "color": "independent", "strokeDash": "independent" },
+    "legend": { "color": "independent", "strokeDash": "independent" }
+  },
+  "vconcat": [
+    {
+      "width": "container",
+      "height": 190,
+      "layer": [
+        {
+          "transform": [
+            { "filter": "datum.icd10_code === 'O24.0'" },
+            { "fold": ["total_cases", "with_surgery_cases"], "as": ["pole", "pripady"] },
+            { "filter": "isValid(datum.pripady)" },
+            {
+              "calculate": "datum.pole === 'total_cases' ? 'O24.0 T1D v těhotenství celkem' : 'O24.0 Z toho s operací'",
+              "as": "o240_serie"
+            }
+          ],
+          "mark": { "type": "line", "point": { "filled": true, "size": 44 }, "strokeWidth": 2.4 },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022,
+                  2023, 2024, 2025
+                ]
+              },
+              "axis": {
+                "labelAngle": 0,
+                "labelAlign": "center",
+                "labelPadding": 6,
+                "values": [2010, 2013, 2016, 2019, 2022, 2025]
+              }
+            },
+            "y": {
+              "field": "pripady",
+              "type": "quantitative",
+              "title": "Případy O24.0 (T1D)",
+              "scale": { "zero": true, "domain": [0, 65] },
+              "axis": { "tickCount": 4 }
+            },
+            "color": {
+              "field": "o240_serie",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["O24.0 T1D v těhotenství celkem", "O24.0 Z toho s operací"],
+                "range": ["#B8336A", "#64748B"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 320,
+                "symbolType": "stroke"
+              }
+            },
+            "strokeDash": {
+              "field": "o240_serie",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["O24.0 T1D v těhotenství celkem", "O24.0 Z toho s operací"],
+                "range": [
+                  [1, 0],
+                  [6, 3]
+                ]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 320,
+                "symbolType": "stroke"
+              }
+            },
+            "tooltip": [
+              { "field": "year", "type": "ordinal", "title": "Rok" },
+              { "field": "o240_serie", "type": "nominal", "title": "Ukazatel" },
+              {
+                "field": "pripady",
+                "type": "quantitative",
+                "title": "Počet případů",
+                "format": ",.0f"
+              },
+              {
+                "field": "under_30_cases",
+                "type": "quantitative",
+                "title": "Věk matky do 29 let",
+                "format": ",.0f"
+              },
+              {
+                "field": "age_30_plus_cases",
+                "type": "quantitative",
+                "title": "Věk matky 30+ let",
+                "format": ",.0f"
+              }
+            ]
+          }
+        },
+        {
+          "data": {
+            "values": [
+              { "year": 2011, "y": 5, "label": "SDC < 5" },
+              { "year": 2024, "y": 5, "label": "SDC < 5" }
+            ]
+          },
+          "mark": { "type": "text", "fontSize": 9.5, "color": "#64748b" },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "scale": {
+                "domain": [
+                  2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022,
+                  2023, 2024, 2025
+                ]
+              }
+            },
+            "y": { "field": "y", "type": "quantitative" },
+            "text": { "field": "label", "type": "nominal" }
+          }
+        }
+      ]
+    },
+    {
+      "width": "container",
+      "height": 190,
+      "transform": [
+        { "filter": "datum.icd10_code === 'O24.4'" },
+        { "fold": ["total_cases", "with_surgery_cases"], "as": ["pole", "pripady"] },
+        {
+          "calculate": "datum.pole === 'total_cases' ? 'O24.4 Gestační DM celkem' : 'O24.4 Z toho s operací'",
+          "as": "o244_serie"
+        }
+      ],
+      "mark": { "type": "line", "point": { "filled": true, "size": 44 }, "strokeWidth": 2.4 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": "Rok propuštění",
+          "scale": {
+            "domain": [
+              2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+              2024, 2025
+            ]
+          },
+          "axis": {
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 6,
+            "values": [2010, 2013, 2016, 2019, 2022, 2025]
+          }
+        },
+        "y": {
+          "field": "pripady",
+          "type": "quantitative",
+          "title": "Případy O24.4 (GDM)",
+          "scale": { "zero": true, "domain": [0, 1100] },
+          "axis": { "tickCount": 4 }
+        },
+        "color": {
+          "field": "o244_serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["O24.4 Gestační DM celkem", "O24.4 Z toho s operací"],
+            "range": ["#0072B2", "#64748B"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "o244_serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["O24.4 Gestační DM celkem", "O24.4 Z toho s operací"],
+            "range": [
+              [1, 0],
+              [6, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          { "field": "o244_serie", "type": "nominal", "title": "Ukazatel" },
+          {
+            "field": "pripady",
+            "type": "quantitative",
+            "title": "Počet případů",
+            "format": ",.0f"
+          },
+          {
+            "field": "under_30_cases",
+            "type": "quantitative",
+            "title": "Věk matky do 29 let",
+            "format": ",.0f"
+          },
+          {
+            "field": "age_30_plus_cases",
+            "type": "quantitative",
+            "title": "Věk matky 30+ let",
+            "format": ",.0f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

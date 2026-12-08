@@ -1,0 +1,145 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Věk při prvním záchytu čistě na inzulinu: děti i dospělí (2015–2024)",
+    "subtitle": [
+      "ÚZIS NDR (NR-18-01, očistné 2010–2014, trvalí Y0+Y+1 bez přechodného GDM) · CC BY 4.0",
+      "Průměr osob/rok · 0–39 let: 60 % děti 0–19, 40 % dospělí 20–39 · Od 40 let roste T2D/LADA"
+    ],
+    "anchor": "start"
+  },
+  "description": "Průměrný roční počet nově evidovaných pacientů čistě na inzulinu v ČR (ÚZIS NR-18-01, sloučené 10leté okno 2015–2024 po 5letém očistném období 2010–2014), kteří zůstali čistě na inzulinu i v roce Y+1 (odfiltruje ~80 % nových ženských záznamů ve věku 20–39 let, převážně přechodného GDM), rozdělený po 5letých věkových pásmech 0–4 až 55–59 let a podle pohlaví (muži modrá #0072B2, ženy malinová #B8336A). Záchyty 20–39 let tvoří 40,0 % všech záchytů do 39 let.",
+  "width": "container",
+  "height": 300,
+  "data": {
+    "url": "../data/processed/t1d-ndr-onset-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "new_patients_y0": "number",
+        "persistent_y0_y1": "number",
+        "annual_avg_persistent": "number",
+        "share_of_0_39_persistent_pct": "number"
+      }
+    }
+  },
+  "transform": [
+    { "filter": "datum.sex !== 'all'" },
+    {
+      "calculate": "datum.sex === 'female' ? 'Ženy (trvalí Y0+Y+1)' : 'Muži (trvalí Y0+Y+1)'",
+      "as": "pohlavi_label"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusTopLeft": 2,
+        "cornerRadiusTopRight": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "age_band",
+          "type": "ordinal",
+          "title": "Věk při prvním záznamu v NDR (roky)",
+          "scale": {
+            "domain": [
+              "0-4",
+              "5-9",
+              "10-14",
+              "15-19",
+              "20-24",
+              "25-29",
+              "30-34",
+              "35-39",
+              "40-44",
+              "45-49",
+              "50-54",
+              "55-59"
+            ]
+          },
+          "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+        },
+        "xOffset": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "scale": { "domain": ["Ženy (trvalí Y0+Y+1)", "Muži (trvalí Y0+Y+1)"] }
+        },
+        "y": {
+          "field": "annual_avg_persistent",
+          "type": "quantitative",
+          "title": "Nově zachycení za rok (průměr 2015–2024)",
+          "scale": { "domain": [0, 115], "zero": true },
+          "axis": { "tickCount": 6 }
+        },
+        "color": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Ženy (trvalí Y0+Y+1)", "Muži (trvalí Y0+Y+1)"],
+            "range": ["#B8336A", "#0072B2"]
+          },
+          "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 260 }
+        },
+        "tooltip": [
+          { "field": "age_band", "type": "ordinal", "title": "Věk při záchytu" },
+          { "field": "pohlavi_label", "type": "nominal", "title": "Skupina" },
+          {
+            "field": "annual_avg_persistent",
+            "type": "quantitative",
+            "title": "Průměr/rok (trvalí Y0+Y+1)",
+            "format": ".1f"
+          },
+          {
+            "field": "persistent_y0_y1",
+            "type": "quantitative",
+            "title": "Celkem za 10 let (2015–2024)",
+            "format": ","
+          },
+          {
+            "field": "new_patients_y0",
+            "type": "quantitative",
+            "title": "Všichni v Y0 (vč. přechodného GDM)",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [{ "age_band": "40-44", "y": 106, "label": "Od 40 let přibývá T2D / LADA" }]
+      },
+      "mark": { "type": "text", "align": "left", "dx": -4, "fontSize": 10, "color": "#64748b" },
+      "encoding": {
+        "x": {
+          "field": "age_band",
+          "type": "ordinal",
+          "scale": {
+            "domain": [
+              "0-4",
+              "5-9",
+              "10-14",
+              "15-19",
+              "20-24",
+              "25-29",
+              "30-34",
+              "35-39",
+              "40-44",
+              "45-49",
+              "50-54",
+              "55-59"
+            ]
+          }
+        },
+        "y": { "field": "y", "type": "quantitative" },
+        "text": { "field": "label", "type": "nominal" }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "16 years of multidisciplinary E10 care by specialty (2010–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-79) · Deduplicated patients per specialty & year (never sum) · CC BY 4.0",
+      "Top: complications & pediatrics · Bottom: emergency, pharmacy, nutrition, OB/GYN & psychology"
+    ],
+    "anchor": "start"
+  },
+  "description": "Sixteen-year trend of deduplicated unique patients billed with primary ICD-10 diagnosis E10 by contracted medical specialty in Czechia (2010–2025, ÚZIS NRHZS NR-04-79; excluding top fields 103 diabetology 53,353 and 705 ophthalmology 15,484 in 2025): top panel shows surgery 501 (4,961 to 1,900), neurology 209 (4,480 to 1,572), stable outpatient pediatrics 301 (1,229 to 1,234), angiology 102 (614 to 611), and nephrology 108 (1,192 to 418); bottom panel shows emergency departments 719 (374 in 2025), clinical pharmacy 006 (88 in 2020 to 220), dietitians 916 (6 in 2011 to 91), gynecology 603 (33 to 84), and clinical psychology 901 (26 patients under primary E10).",
+  "data": {
+    "url": "../../data/processed/t1d-patients-by-specialty.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "unique_patients": "number"
+      }
+    }
+  },
+  "spacing": 18,
+  "resolve": {
+    "scale": {
+      "color": "independent",
+      "strokeDash": "independent"
+    },
+    "legend": {
+      "color": "independent",
+      "strokeDash": "independent"
+    }
+  },
+  "vconcat": [
+    {
+      "width": "container",
+      "height": 195,
+      "transform": [
+        {
+          "filter": "indexof(['501','209','301','108','102'], datum.specialty_code) >= 0 && isValid(datum.unique_patients)"
+        },
+        {
+          "calculate": "datum.specialty_code === '501' ? '501 Surgery' : datum.specialty_code === '209' ? '209 Neurology' : datum.specialty_code === '301' ? '301 Pediatrics (outp.)' : datum.specialty_code === '108' ? '108 Nephrology' : '102 Angiology'",
+          "as": "obor_horni"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "point": {
+          "filled": true,
+          "size": 42
+        },
+        "strokeWidth": 2.3
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [2010, 2025],
+            "nice": false
+          },
+          "axis": {
+            "format": "d",
+            "values": [2010, 2013, 2016, 2019, 2022, 2025]
+          }
+        },
+        "y": {
+          "field": "unique_patients",
+          "type": "quantitative",
+          "title": "Unique patients (complications & ped.)",
+          "scale": {
+            "zero": true,
+            "domain": [0, 5500]
+          },
+          "axis": {
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "obor_horni",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "501 Surgery",
+              "209 Neurology",
+              "301 Pediatrics (outp.)",
+              "108 Nephrology",
+              "102 Angiology"
+            ],
+            "range": ["#B45309", "#6D28D9", "#0072B2", "#0F766E", "#334155"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "obor_horni",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "501 Surgery",
+              "209 Neurology",
+              "301 Pediatrics (outp.)",
+              "108 Nephrology",
+              "102 Angiology"
+            ],
+            "range": [
+              [1, 0],
+              [6, 3],
+              [1, 0],
+              [2, 2],
+              [8, 3, 2, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "quantitative",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "obor_horni",
+            "type": "nominal",
+            "title": "Specialty"
+          },
+          {
+            "field": "unique_patients",
+            "type": "quantitative",
+            "title": "Unique patients",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "width": "container",
+      "height": 195,
+      "transform": [
+        {
+          "filter": "indexof(['719','006','916','603','901'], datum.specialty_code) >= 0 && isValid(datum.unique_patients)"
+        },
+        {
+          "calculate": "datum.specialty_code === '719' ? '719 Emergency dept.' : datum.specialty_code === '006' ? '006 Clinical pharmacy' : datum.specialty_code === '916' ? '916 Dietitian' : datum.specialty_code === '603' ? '603 Gynecology' : '901 Clinical psychology'",
+          "as": "obor_dolni"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "point": {
+          "filled": true,
+          "size": 42
+        },
+        "strokeWidth": 2.3
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": "Calendar year",
+          "scale": {
+            "domain": [2010, 2025],
+            "nice": false
+          },
+          "axis": {
+            "format": "d",
+            "values": [2010, 2013, 2016, 2019, 2022, 2025]
+          }
+        },
+        "y": {
+          "field": "unique_patients",
+          "type": "quantitative",
+          "title": "Unique patients (team & emergency)",
+          "scale": {
+            "zero": true,
+            "domain": [0, 420]
+          },
+          "axis": {
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "obor_dolni",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "719 Emergency dept.",
+              "006 Clinical pharmacy",
+              "916 Dietitian",
+              "603 Gynecology",
+              "901 Clinical psychology"
+            ],
+            "range": ["#991B1B", "#0072B2", "#0F766E", "#6D28D9", "#C26A00"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "obor_dolni",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "719 Emergency dept.",
+              "006 Clinical pharmacy",
+              "916 Dietitian",
+              "603 Gynecology",
+              "901 Clinical psychology"
+            ],
+            "range": [
+              [1, 0],
+              [6, 3],
+              [2, 2],
+              [8, 3, 2, 3],
+              [3, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "quantitative",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "obor_dolni",
+            "type": "nominal",
+            "title": "Specialty"
+          },
+          {
+            "field": "unique_patients",
+            "type": "quantitative",
+            "title": "Unique patients",
+            "format": ",.0f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

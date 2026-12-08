@@ -1,0 +1,45 @@
+name: Web QA & A11y (Playwright)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "visualizations/**"
+      - "scripts/audit-web.ts"
+      - ".github/workflows/web-qa.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Runs automatically on public repos when docs/visualizations change (or on manual dispatch),
+  # keeping private Actions minute consumption at zero (#152, #33).
+  playwright-audit:
+    name: Playwright vizuální a a11y kontrola (docs/)
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-node-pnpm
+
+      - name: Instalace Playwright Chromium v izolovaném adresáři (/tmp/pw)
+        run: |
+          mkdir -p /tmp/pw
+          npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.52.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Spuštění vizuálního, funkčního a a11y auditu docs/
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright
+        run: pnpm audit:web

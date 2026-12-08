@@ -1,0 +1,108 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-strict-insulin-only.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Přísná kohorta jen na inzulinu podle věku a pohlaví (odhad diabetu 1. typu z historie léčby, 2010–2025)",
+  "dc:description": "Počet osob v Národním diabetologickém registru, které mají v daném roce vykázaný jen inzulin (ATC A10A bez A10B a bez fixních kombinací A10AE5*), v žádném roce souboru nemají vykázané neinzulinové antidiabetikum a inzulin dostaly nejpozději rok po prvním záznamu. Rozpad na 4 věková pásma (0–19, 20–39, 40–59, 60+) a pohlaví, vždy se součtovým řádkem all. Pro srovnání obsahuje i širší kohortu jen na inzulinu (insulin_only_patients) a všechny osoby s diabetem v daném roce (all_dm_patients). Registr nerozlišuje diabetes 1. a 2. typu, proto jde o odhad z historie léčby, ne o diagnózu. Podmínky pro rok Y: (1) v roce Y jen inzulin, tedy aspoň jeden kód A10A a žádný kód A10B ani A10AE5* (fixní kombinace inzulinu s GLP-1, léčba diabetu 2. typu); (2) žádné neinzulinové antidiabetikum v žádném roce od 2010 do posledního roku souboru, takže se s každým vydáním přepočítávají i starší roky; (3) první rok s inzulinem je nejvýše o 1 rok později než první záznam v registru. Věk je věk k 31. 12. daného roku, pohlaví je pohlaví uvedené v záznamu daného roku. Kohorta nezachytí lidi s diabetem 1. typu, kteří k inzulinu brali nebo berou další lék (LADA, metformin, SGLT2, GLP-1): v roce 2025 mimo ni zůstává 17,2 % lidí s inzulinovou pumpou a inzulinem (1 963 z 11 402; u 0–19 jen 2,8 %, u 20–39 15,8 %, u 40–59 25,4 %, u 60+ 34,4 %). Naopak zahrnuje jednorázový těhotenský diabetes na inzulinu v posledním roce (odhadem 300 až 370 žen v roce 2025; z ročníku 2024 zmizelo v dalším roce 63,7 % nově zachycených žen 15–49 let oproti 14,8 % mužů) a část neinzulinově neevidovaných případů 60+ (2 759 osob s prvním záznamem od roku 2011 má jen 1,7 % pump; 7 626 osob vstoupilo už v roce 2010 bez předchozí lékové historie). Obě chyby působí opačným směrem a celostátně se částečně vyrovnávají. Roky blízko roku 2010 jsou nadsazené (sloupec prior_history_years): pokles 2010–2023 je artefakt délky historie, ne úbytek prevalence. Hodnoty 1–4, rozdíly 1–4 mezi vnořenými počty a buňky, které by šly dopočítat z věkových pásem nebo pohlaví, jsou skryté (< 5 SDC).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "age_band",
+      "sex"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok (2010–2025)"
+      },
+      {
+        "name": "age_band",
+        "titles": "age_band",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Věkové pásmo podle věku k 31. 12. (all = všechny věky, 0-19, 20-39, 40-59, 60+)"
+      },
+      {
+        "name": "sex",
+        "titles": "sex",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Pohlaví (all = celkem, male = muži, female = ženy)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytý srovnávací počet nebo podíl, primary = skrytý počet přísné kohorty"
+      },
+      {
+        "name": "patients",
+        "titles": "patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Osoby v přísné kohortě: v daném roce jen inzulin, v žádném roce souboru neinzulinové antidiabetikum a inzulin nejpozději rok po prvním záznamu"
+      },
+      {
+        "name": "all_dm_patients",
+        "titles": "all_dm_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Všechny osoby se záznamem v NDR v daném roce, věkovém pásmu a pohlaví (jmenovatel podílu)"
+      },
+      {
+        "name": "share_of_all_dm_pct",
+        "titles": "share_of_all_dm_pct",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl přísné kohorty ze všech osob se záznamem v NDR ve stejném roce, věkovém pásmu a pohlaví (%, patients / all_dm_patients)"
+      },
+      {
+        "name": "insulin_only_patients",
+        "titles": "insulin_only_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Širší kohorta pro srovnání: osoby, které mají v daném roce jen inzulin, bez ohledu na ostatní roky (pro all/all shodné s kohortou insulin_only_all v t1d-ndr-trends)"
+      },
+      {
+        "name": "prior_history_years",
+        "titles": "prior_history_years",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Počet let registru před daným rokem (2010 = 0). Při krátké historii projde podmínkami i část lidí, kteří neinzulinový lék brali před rokem 2010, proto jsou první roky nadsazené"
+      }
+    ]
+  }
+}

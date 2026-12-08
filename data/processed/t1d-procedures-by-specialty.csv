@@ -1,0 +1,71 @@
+year,specialty_code,specialty_name_cs,specialty_name_en,distinct_procedure_codes,total_quantity,total_contacts,total_points,max_unique_patients_single_code,top_procedure_code
+2025,801,Klinická biochemie,Clinical biochemistry,403,1638967,1511970,110203229,52687,97111
+2025,103,Diabetologie,Diabetology,135,888398,883279,253775193,51671,09543
+2025,705,Oftalmologie (oční),Ophthalmology,100,260807,176206,44284205,19538,75161
+2025,818,Hematologická laboratoř,Hematology laboratory,89,59986,59122,3938305,12730,96163
+2025,001,Všeobecné praktické lékařství,General practice (adults),130,31404,30712,3637325,5679,01543
+2025,101,Vnitřní lékařství,Internal medicine,129,45387,44645,8217961,4575,09119
+2025,925,Domácí zdravotní péče,Home nursing care,32,569361,388838,99218687,2243,06313
+2025,501,Chirurgie,Surgery,116,31599,31537,5156245,1795,09543
+2025,209,Neurologie,Neurology,55,11357,7678,2670161,1425,09543
+2025,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),68,29961,29784,8497549,1371,31022
+2025,104,Endokrinologie,Endocrinology,55,16657,16606,4852524,951,09511
+2025,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),13,2204,2194,1063463,629,31022
+2025,108,Nefrologie,Nephrology,41,4429,3988,1854921,497,09543
+2025,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),47,1531,1494,204550,189,09557
+2024,801,Klinická biochemie,Clinical biochemistry,410,1675495,1547352,113886061,55957,97111
+2024,103,Diabetologie,Diabetology,137,855954,850420,220363541,51929,09543
+2024,705,Oftalmologie (oční),Ophthalmology,112,267082,179365,41834079,20821,75161
+2024,818,Hematologická laboratoř,Hematology laboratory,106,60461,59487,3734362,12780,96163
+2024,001,Všeobecné praktické lékařství,General practice (adults),137,34874,33631,3882173,4809,01543
+2024,101,Vnitřní lékařství,Internal medicine,134,47240,46487,8077124,4537,09119
+2024,925,Domácí zdravotní péče,Home nursing care,33,637380,436460,102589730,2452,06313
+2024,501,Chirurgie,Surgery,107,36168,36103,5381046,1875,09543
+2024,209,Neurologie,Neurology,57,12663,8718,2704100,1501,09543
+2024,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),67,29863,29687,7908100,1436,31022
+2024,104,Endokrinologie,Endocrinology,56,16384,16347,4257339,1009,09511
+2024,108,Nefrologie,Nephrology,46,4644,4226,1703127,561,18022
+2024,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),15,1804,1799,805092,557,31022
+2024,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),48,1337,1315,170656,167,09557
+2023,801,Klinická biochemie,Clinical biochemistry,413,1762452,1623572,116437360,59811,97111
+2023,103,Diabetologie,Diabetology,121,823882,818537,179880693,52439,09543
+2023,705,Oftalmologie (oční),Ophthalmology,101,282050,187194,38389318,23486,75161
+2023,818,Hematologická laboratoř,Hematology laboratory,108,62829,61391,3583709,12268,96163
+2023,001,Všeobecné praktické lékařství,General practice (adults),128,37221,36169,3738102,5244,01543
+2023,101,Vnitřní lékařství,Internal medicine,134,52784,52049,8266125,4663,09119
+2023,925,Domácí zdravotní péče,Home nursing care,30,718643,485610,102580130,2793,06313
+2023,501,Chirurgie,Surgery,112,35930,35837,4679226,1965,09543
+2023,209,Neurologie,Neurology,69,13723,9527,2585796,1646,09543
+2023,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),57,23966,23899,6159651,1473,31022
+2023,104,Endokrinologie,Endocrinology,57,13993,13954,3359923,979,09511
+2023,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),14,1717,1691,691008,572,31022
+2023,108,Nefrologie,Nephrology,40,4026,3894,892170,561,18022
+2023,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),43,1487,1475,144010,368,01543
+2022,801,Klinická biochemie,Clinical biochemistry,422,1900014,1741979,122379887,66356,97111
+2022,103,Diabetologie,Diabetology,129,806238,801029,162492925,55120,09543
+2022,705,Oftalmologie (oční),Ophthalmology,98,292678,194937,38727057,24972,75161
+2022,818,Hematologická laboratoř,Hematology laboratory,102,66475,65317,3772665,12391,96163
+2022,001,Všeobecné praktické lékařství,General practice (adults),141,37432,36617,3638571,5374,01543
+2022,101,Vnitřní lékařství,Internal medicine,132,54332,53627,8272346,5081,09119
+2022,925,Domácí zdravotní péče,Home nursing care,29,837321,567121,114146391,3183,06313
+2022,501,Chirurgie,Surgery,110,40966,40858,5333757,2209,09543
+2022,209,Neurologie,Neurology,51,12698,8970,2317365,1615,09543
+2022,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),59,24880,24777,5755559,1471,31022
+2022,104,Endokrinologie,Endocrinology,60,13428,13397,2964065,995,09511
+2022,108,Nefrologie,Nephrology,46,4637,4625,750130,642,18022
+2022,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),11,1420,1411,587362,523,31022
+2022,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),48,1550,1540,156921,404,01543
+2021,801,Klinická biochemie,Clinical biochemistry,439,1930628,1764789,119152404,70704,97111
+2021,103,Diabetologie,Diabetology,125,817173,812790,148854484,58686,09543
+2021,705,Oftalmologie (oční),Ophthalmology,103,295077,198131,37210641,25340,09543
+2021,818,Hematologická laboratoř,Hematology laboratory,105,62668,61314,3640806,12486,96163
+2021,001,Všeobecné praktické lékařství,General practice (adults),137,40322,39936,3936463,5868,01543
+2021,101,Vnitřní lékařství,Internal medicine,136,57397,56719,7972896,5279,09119
+2021,925,Domácí zdravotní péče,Home nursing care,31,968949,636571,123332526,3535,06313
+2021,501,Chirurgie,Surgery,122,44576,44479,5431033,2431,09543
+2021,209,Neurologie,Neurology,60,13129,9385,2238989,1723,09543
+2021,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),67,23413,23355,4752799,1335,31022
+2021,104,Endokrinologie,Endocrinology,55,13567,13545,2827484,916,09511
+2021,108,Nefrologie,Nephrology,52,4880,4868,726028,679,18022
+2021,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),12,1104,1097,428514,442,31022
+2021,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),42,1566,1558,149775,377,01543

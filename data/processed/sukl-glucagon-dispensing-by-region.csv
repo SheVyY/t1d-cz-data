@@ -1,0 +1,241 @@
+year,form,months_covered,region_code,region_name,packages,suppression_flag
+2018,injection,12,CZ,Česko,5001,none
+2018,injection,12,CZ010,Hlavní město Praha,1205,none
+2018,injection,12,CZ020,Středočeský kraj,336,none
+2018,injection,12,CZ031,Jihočeský kraj,190,none
+2018,injection,12,CZ032,Plzeňský kraj,292,none
+2018,injection,12,CZ041,Karlovarský kraj,42,none
+2018,injection,12,CZ042,Ústecký kraj,273,none
+2018,injection,12,CZ051,Liberecký kraj,102,none
+2018,injection,12,CZ052,Královéhradecký kraj,342,none
+2018,injection,12,CZ053,Pardubický kraj,238,none
+2018,injection,12,CZ063,Kraj Vysočina,179,none
+2018,injection,12,CZ064,Jihomoravský kraj,675,none
+2018,injection,12,CZ071,Olomoucký kraj,333,none
+2018,injection,12,CZ072,Zlínský kraj,315,none
+2018,injection,12,CZ080,Moravskoslezský kraj,479,none
+2019,injection,12,CZ,Česko,6506,none
+2019,injection,12,CZ010,Hlavní město Praha,1739,none
+2019,injection,12,CZ020,Středočeský kraj,376,none
+2019,injection,12,CZ031,Jihočeský kraj,256,none
+2019,injection,12,CZ032,Plzeňský kraj,276,none
+2019,injection,12,CZ041,Karlovarský kraj,78,none
+2019,injection,12,CZ042,Ústecký kraj,379,none
+2019,injection,12,CZ051,Liberecký kraj,145,none
+2019,injection,12,CZ052,Královéhradecký kraj,491,none
+2019,injection,12,CZ053,Pardubický kraj,295,none
+2019,injection,12,CZ063,Kraj Vysočina,252,none
+2019,injection,12,CZ064,Jihomoravský kraj,818,none
+2019,injection,12,CZ071,Olomoucký kraj,362,none
+2019,injection,12,CZ072,Zlínský kraj,433,none
+2019,injection,12,CZ080,Moravskoslezský kraj,606,none
+2020,injection,12,CZ,Česko,5669,none
+2020,injection,12,CZ010,Hlavní město Praha,1312,none
+2020,injection,12,CZ020,Středočeský kraj,420,none
+2020,injection,12,CZ031,Jihočeský kraj,233,none
+2020,injection,12,CZ032,Plzeňský kraj,225,none
+2020,injection,12,CZ041,Karlovarský kraj,60,none
+2020,injection,12,CZ042,Ústecký kraj,328,none
+2020,injection,12,CZ051,Liberecký kraj,122,none
+2020,injection,12,CZ052,Královéhradecký kraj,343,none
+2020,injection,12,CZ053,Pardubický kraj,291,none
+2020,injection,12,CZ063,Kraj Vysočina,227,none
+2020,injection,12,CZ064,Jihomoravský kraj,674,none
+2020,injection,12,CZ071,Olomoucký kraj,384,none
+2020,injection,12,CZ072,Zlínský kraj,520,none
+2020,injection,12,CZ080,Moravskoslezský kraj,530,none
+2020,nasal,12,CZ,Česko,69,none
+2020,nasal,12,CZ010,Hlavní město Praha,25,none
+2020,nasal,12,CZ020,Středočeský kraj,5,none
+2020,nasal,12,CZ031,Jihočeský kraj,,primary
+2020,nasal,12,CZ032,Plzeňský kraj,0,none
+2020,nasal,12,CZ041,Karlovarský kraj,0,none
+2020,nasal,12,CZ042,Ústecký kraj,8,none
+2020,nasal,12,CZ051,Liberecký kraj,,primary
+2020,nasal,12,CZ052,Královéhradecký kraj,,primary
+2020,nasal,12,CZ053,Pardubický kraj,,primary
+2020,nasal,12,CZ063,Kraj Vysočina,5,none
+2020,nasal,12,CZ064,Jihomoravský kraj,,primary
+2020,nasal,12,CZ071,Olomoucký kraj,,primary
+2020,nasal,12,CZ072,Zlínský kraj,6,none
+2020,nasal,12,CZ080,Moravskoslezský kraj,8,none
+2021,injection,12,CZ,Česko,5535,none
+2021,injection,12,CZ010,Hlavní město Praha,1436,none
+2021,injection,12,CZ020,Středočeský kraj,364,none
+2021,injection,12,CZ031,Jihočeský kraj,225,none
+2021,injection,12,CZ032,Plzeňský kraj,237,none
+2021,injection,12,CZ041,Karlovarský kraj,58,none
+2021,injection,12,CZ042,Ústecký kraj,308,none
+2021,injection,12,CZ051,Liberecký kraj,150,none
+2021,injection,12,CZ052,Královéhradecký kraj,332,none
+2021,injection,12,CZ053,Pardubický kraj,270,none
+2021,injection,12,CZ063,Kraj Vysočina,207,none
+2021,injection,12,CZ064,Jihomoravský kraj,650,none
+2021,injection,12,CZ071,Olomoucký kraj,401,none
+2021,injection,12,CZ072,Zlínský kraj,389,none
+2021,injection,12,CZ080,Moravskoslezský kraj,508,none
+2021,nasal,12,CZ,Česko,276,none
+2021,nasal,12,CZ010,Hlavní město Praha,70,none
+2021,nasal,12,CZ020,Středočeský kraj,34,none
+2021,nasal,12,CZ031,Jihočeský kraj,6,none
+2021,nasal,12,CZ032,Plzeňský kraj,,primary
+2021,nasal,12,CZ041,Karlovarský kraj,6,none
+2021,nasal,12,CZ042,Ústecký kraj,19,none
+2021,nasal,12,CZ051,Liberecký kraj,18,none
+2021,nasal,12,CZ052,Královéhradecký kraj,29,none
+2021,nasal,12,CZ053,Pardubický kraj,20,none
+2021,nasal,12,CZ063,Kraj Vysočina,,primary
+2021,nasal,12,CZ064,Jihomoravský kraj,17,none
+2021,nasal,12,CZ071,Olomoucký kraj,15,none
+2021,nasal,12,CZ072,Zlínský kraj,16,none
+2021,nasal,12,CZ080,Moravskoslezský kraj,19,none
+2022,injection,12,CZ,Česko,6641,none
+2022,injection,12,CZ010,Hlavní město Praha,1617,none
+2022,injection,12,CZ020,Středočeský kraj,382,none
+2022,injection,12,CZ031,Jihočeský kraj,364,none
+2022,injection,12,CZ032,Plzeňský kraj,292,none
+2022,injection,12,CZ041,Karlovarský kraj,73,none
+2022,injection,12,CZ042,Ústecký kraj,345,none
+2022,injection,12,CZ051,Liberecký kraj,177,none
+2022,injection,12,CZ052,Královéhradecký kraj,421,none
+2022,injection,12,CZ053,Pardubický kraj,301,none
+2022,injection,12,CZ063,Kraj Vysočina,223,none
+2022,injection,12,CZ064,Jihomoravský kraj,884,none
+2022,injection,12,CZ071,Olomoucký kraj,469,none
+2022,injection,12,CZ072,Zlínský kraj,465,none
+2022,injection,12,CZ080,Moravskoslezský kraj,628,none
+2022,nasal,12,CZ,Česko,274,none
+2022,nasal,12,CZ010,Hlavní město Praha,89,none
+2022,nasal,12,CZ020,Středočeský kraj,27,none
+2022,nasal,12,CZ031,Jihočeský kraj,12,none
+2022,nasal,12,CZ032,Plzeňský kraj,,primary
+2022,nasal,12,CZ041,Karlovarský kraj,,primary
+2022,nasal,12,CZ042,Ústecký kraj,23,none
+2022,nasal,12,CZ051,Liberecký kraj,,primary
+2022,nasal,12,CZ052,Královéhradecký kraj,24,none
+2022,nasal,12,CZ053,Pardubický kraj,20,none
+2022,nasal,12,CZ063,Kraj Vysočina,7,none
+2022,nasal,12,CZ064,Jihomoravský kraj,16,none
+2022,nasal,12,CZ071,Olomoucký kraj,8,none
+2022,nasal,12,CZ072,Zlínský kraj,15,none
+2022,nasal,12,CZ080,Moravskoslezský kraj,23,none
+2023,injection,12,CZ,Česko,5890,none
+2023,injection,12,CZ010,Hlavní město Praha,1472,none
+2023,injection,12,CZ020,Středočeský kraj,384,none
+2023,injection,12,CZ031,Jihočeský kraj,342,none
+2023,injection,12,CZ032,Plzeňský kraj,274,none
+2023,injection,12,CZ041,Karlovarský kraj,59,none
+2023,injection,12,CZ042,Ústecký kraj,272,none
+2023,injection,12,CZ051,Liberecký kraj,195,none
+2023,injection,12,CZ052,Královéhradecký kraj,423,none
+2023,injection,12,CZ053,Pardubický kraj,269,none
+2023,injection,12,CZ063,Kraj Vysočina,176,none
+2023,injection,12,CZ064,Jihomoravský kraj,747,none
+2023,injection,12,CZ071,Olomoucký kraj,359,none
+2023,injection,12,CZ072,Zlínský kraj,434,none
+2023,injection,12,CZ080,Moravskoslezský kraj,484,none
+2023,nasal,12,CZ,Česko,345,none
+2023,nasal,12,CZ010,Hlavní město Praha,97,none
+2023,nasal,12,CZ020,Středočeský kraj,43,none
+2023,nasal,12,CZ031,Jihočeský kraj,13,none
+2023,nasal,12,CZ032,Plzeňský kraj,,primary
+2023,nasal,12,CZ041,Karlovarský kraj,,primary
+2023,nasal,12,CZ042,Ústecký kraj,21,none
+2023,nasal,12,CZ051,Liberecký kraj,7,none
+2023,nasal,12,CZ052,Královéhradecký kraj,26,none
+2023,nasal,12,CZ053,Pardubický kraj,14,none
+2023,nasal,12,CZ063,Kraj Vysočina,13,none
+2023,nasal,12,CZ064,Jihomoravský kraj,42,none
+2023,nasal,12,CZ071,Olomoucký kraj,12,none
+2023,nasal,12,CZ072,Zlínský kraj,16,none
+2023,nasal,12,CZ080,Moravskoslezský kraj,33,none
+2024,injection,12,CZ,Česko,6326,none
+2024,injection,12,CZ010,Hlavní město Praha,1630,none
+2024,injection,12,CZ020,Středočeský kraj,329,none
+2024,injection,12,CZ031,Jihočeský kraj,372,none
+2024,injection,12,CZ032,Plzeňský kraj,230,none
+2024,injection,12,CZ041,Karlovarský kraj,70,none
+2024,injection,12,CZ042,Ústecký kraj,307,none
+2024,injection,12,CZ051,Liberecký kraj,207,none
+2024,injection,12,CZ052,Královéhradecký kraj,453,none
+2024,injection,12,CZ053,Pardubický kraj,313,none
+2024,injection,12,CZ063,Kraj Vysočina,206,none
+2024,injection,12,CZ064,Jihomoravský kraj,836,none
+2024,injection,12,CZ071,Olomoucký kraj,416,none
+2024,injection,12,CZ072,Zlínský kraj,386,none
+2024,injection,12,CZ080,Moravskoslezský kraj,571,none
+2024,nasal,12,CZ,Česko,250,none
+2024,nasal,12,CZ010,Hlavní město Praha,76,none
+2024,nasal,12,CZ020,Středočeský kraj,23,none
+2024,nasal,12,CZ031,Jihočeský kraj,17,none
+2024,nasal,12,CZ032,Plzeňský kraj,7,none
+2024,nasal,12,CZ041,Karlovarský kraj,,primary
+2024,nasal,12,CZ042,Ústecký kraj,12,none
+2024,nasal,12,CZ051,Liberecký kraj,12,none
+2024,nasal,12,CZ052,Královéhradecký kraj,12,none
+2024,nasal,12,CZ053,Pardubický kraj,13,none
+2024,nasal,12,CZ063,Kraj Vysočina,,primary
+2024,nasal,12,CZ064,Jihomoravský kraj,32,none
+2024,nasal,12,CZ071,Olomoucký kraj,10,none
+2024,nasal,12,CZ072,Zlínský kraj,11,none
+2024,nasal,12,CZ080,Moravskoslezský kraj,19,none
+2025,injection,12,CZ,Česko,6105,none
+2025,injection,12,CZ010,Hlavní město Praha,1634,none
+2025,injection,12,CZ020,Středočeský kraj,358,none
+2025,injection,12,CZ031,Jihočeský kraj,327,none
+2025,injection,12,CZ032,Plzeňský kraj,199,none
+2025,injection,12,CZ041,Karlovarský kraj,55,none
+2025,injection,12,CZ042,Ústecký kraj,287,none
+2025,injection,12,CZ051,Liberecký kraj,139,none
+2025,injection,12,CZ052,Královéhradecký kraj,448,none
+2025,injection,12,CZ053,Pardubický kraj,282,none
+2025,injection,12,CZ063,Kraj Vysočina,180,none
+2025,injection,12,CZ064,Jihomoravský kraj,869,none
+2025,injection,12,CZ071,Olomoucký kraj,410,none
+2025,injection,12,CZ072,Zlínský kraj,379,none
+2025,injection,12,CZ080,Moravskoslezský kraj,538,none
+2025,nasal,12,CZ,Česko,324,none
+2025,nasal,12,CZ010,Hlavní město Praha,116,none
+2025,nasal,12,CZ020,Středočeský kraj,30,none
+2025,nasal,12,CZ031,Jihočeský kraj,15,none
+2025,nasal,12,CZ032,Plzeňský kraj,,primary
+2025,nasal,12,CZ041,Karlovarský kraj,6,none
+2025,nasal,12,CZ042,Ústecký kraj,22,none
+2025,nasal,12,CZ051,Liberecký kraj,12,none
+2025,nasal,12,CZ052,Královéhradecký kraj,13,none
+2025,nasal,12,CZ053,Pardubický kraj,14,none
+2025,nasal,12,CZ063,Kraj Vysočina,,primary
+2025,nasal,12,CZ064,Jihomoravský kraj,34,none
+2025,nasal,12,CZ071,Olomoucký kraj,17,none
+2025,nasal,12,CZ072,Zlínský kraj,15,none
+2025,nasal,12,CZ080,Moravskoslezský kraj,20,none
+2026,injection,10,CZ,Česko,5936,none
+2026,injection,10,CZ010,Hlavní město Praha,1560,none
+2026,injection,10,CZ020,Středočeský kraj,353,none
+2026,injection,10,CZ031,Jihočeský kraj,303,none
+2026,injection,10,CZ032,Plzeňský kraj,218,none
+2026,injection,10,CZ041,Karlovarský kraj,65,none
+2026,injection,10,CZ042,Ústecký kraj,311,none
+2026,injection,10,CZ051,Liberecký kraj,152,none
+2026,injection,10,CZ052,Královéhradecký kraj,424,none
+2026,injection,10,CZ053,Pardubický kraj,257,none
+2026,injection,10,CZ063,Kraj Vysočina,211,none
+2026,injection,10,CZ064,Jihomoravský kraj,876,none
+2026,injection,10,CZ071,Olomoucký kraj,373,none
+2026,injection,10,CZ072,Zlínský kraj,368,none
+2026,injection,10,CZ080,Moravskoslezský kraj,465,none
+2026,nasal,10,CZ,Česko,342,none
+2026,nasal,10,CZ010,Hlavní město Praha,122,none
+2026,nasal,10,CZ020,Středočeský kraj,27,none
+2026,nasal,10,CZ031,Jihočeský kraj,15,none
+2026,nasal,10,CZ032,Plzeňský kraj,,primary
+2026,nasal,10,CZ041,Karlovarský kraj,,primary
+2026,nasal,10,CZ042,Ústecký kraj,22,none
+2026,nasal,10,CZ051,Liberecký kraj,12,none
+2026,nasal,10,CZ052,Královéhradecký kraj,22,none
+2026,nasal,10,CZ053,Pardubický kraj,12,none
+2026,nasal,10,CZ063,Kraj Vysočina,8,none
+2026,nasal,10,CZ064,Jihomoravský kraj,47,none
+2026,nasal,10,CZ071,Olomoucký kraj,18,none
+2026,nasal,10,CZ072,Zlínský kraj,10,none
+2026,nasal,10,CZ080,Moravskoslezský kraj,20,none

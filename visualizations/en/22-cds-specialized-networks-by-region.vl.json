@@ -1,0 +1,184 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Matrix of all six guaranteed care networks of the Czech Diabetes Society (ČDS ČLS JEP) across the 14 regions of Czechia matched to NRPZS (NR-01-06): adult Diabetes Centers (21), pediatric VSPC centers (6, 0 in 8 regions), podiatry clinics (45), educational workplaces (46), psychological anchor points (29, 0 in South Bohemia, Karlovy Vary, and Pardubice), and expanded clinics with a nutrition therapist (11, 0 in 8 of 14 regions).",
+  "title": {
+    "text": "Guaranteed ČDS care networks across 14 regions: team-care gaps",
+    "subtitle": [
+      "Czech Diabetes Society (diab.cz) + ÚZIS NRPZS (NR-01-06), verified Dec 5, 2026 · CC BY 4.0",
+      "Sites per region (0 = warm gray cell: no guaranteed ČDS workplace in that region)"
+    ],
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 390,
+  "data": {
+    "url": "../../data/processed/t1d-cds-networks-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "adult_centres": "number",
+        "paediatric_centres": "number",
+        "total_centres": "number",
+        "podiatry_sites": "number",
+        "education_sites": "number",
+        "psychology_sites": "number",
+        "psychology_paediatric_sites": "number",
+        "nutrition_sites": "number",
+        "institutional_network_sites": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.region_name === 'Hlavní město Praha' ? 'Prague' : datum.region_name === 'Středočeský kraj' ? 'Central Bohemia' : datum.region_name === 'Jihočeský kraj' ? 'South Bohemia' : datum.region_name === 'Plzeňský kraj' ? 'Plzeň' : datum.region_name === 'Karlovarský kraj' ? 'Karlovy Vary' : datum.region_name === 'Ústecký kraj' ? 'Ústí nad Labem' : datum.region_name === 'Liberecký kraj' ? 'Liberec' : datum.region_name === 'Královéhradecký kraj' ? 'Hradec Králové' : datum.region_name === 'Pardubický kraj' ? 'Pardubice' : datum.region_name === 'Kraj Vysočina' ? 'Vysočina' : datum.region_name === 'Jihomoravský kraj' ? 'South Moravia' : datum.region_name === 'Olomoucký kraj' ? 'Olomouc' : datum.region_name === 'Zlínský kraj' ? 'Zlín' : datum.region_name === 'Moravskoslezský kraj' ? 'Moravian-Silesian' : datum.region_name",
+      "as": "region_name_en"
+    },
+    {
+      "fold": [
+        "adult_centres",
+        "paediatric_centres",
+        "podiatry_sites",
+        "education_sites",
+        "psychology_sites",
+        "nutrition_sites"
+      ],
+      "as": ["network_key", "sites_count"]
+    },
+    {
+      "calculate": "datum.network_key == 'adult_centres' ? 'Adult centers' : datum.network_key == 'paediatric_centres' ? 'Ped. centers' : datum.network_key == 'podiatry_sites' ? 'Podiatry' : datum.network_key == 'education_sites' ? 'Education' : datum.network_key == 'psychology_sites' ? 'Psychology' : 'Nutrition'",
+      "as": "network_label"
+    },
+    {
+      "calculate": "datum.sites_count == 0 ? '0 (absent in region)' : datum.sites_count <= 2 ? '1–2 sites' : '3+ sites'",
+      "as": "coverage_tier"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#faf9f6",
+        "strokeWidth": 2.5,
+        "cornerRadius": 4
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name_en",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "region_code",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelLimit": 210
+          }
+        },
+        "x": {
+          "field": "network_label",
+          "type": "nominal",
+          "title": "Guaranteed ČDS care network",
+          "sort": [
+            "Adult centers",
+            "Ped. centers",
+            "Podiatry",
+            "Education",
+            "Psychology",
+            "Nutrition"
+          ],
+          "axis": {
+            "labelAngle": 0,
+            "orient": "top",
+            "titlePadding": 10,
+            "labelPadding": 6
+          }
+        },
+        "color": {
+          "field": "coverage_tier",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0 (absent in region)", "1–2 sites", "3+ sites"],
+            "range": ["#e7e5e0", "#3898d4", "#0072B2"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 3
+          }
+        },
+        "tooltip": [
+          {
+            "field": "region_name_en",
+            "type": "nominal",
+            "title": "Region"
+          },
+          {
+            "field": "network_label",
+            "type": "nominal",
+            "title": "ČDS network"
+          },
+          {
+            "field": "sites_count",
+            "type": "quantitative",
+            "title": "Sites in region"
+          },
+          {
+            "field": "institutional_network_sites",
+            "type": "quantitative",
+            "title": "Distinct institutional NRPZS sites in region"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 11.5,
+        "fontWeight": 700,
+        "baseline": "middle"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name_en",
+          "type": "nominal",
+          "sort": {
+            "field": "region_code",
+            "op": "min",
+            "order": "ascending"
+          }
+        },
+        "x": {
+          "field": "network_label",
+          "type": "nominal",
+          "sort": [
+            "Adult centers",
+            "Ped. centers",
+            "Podiatry",
+            "Education",
+            "Psychology",
+            "Nutrition"
+          ]
+        },
+        "text": {
+          "field": "sites_count",
+          "type": "quantitative",
+          "format": ".0f"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.sites_count >= 3",
+            "value": "#ffffff"
+          },
+          "value": "#111827"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

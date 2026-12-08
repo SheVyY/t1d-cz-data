@@ -1,0 +1,226 @@
+year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_cases,youth_0_19_cases,hosp_per_1000_ndr
+2024,CZ010,Hlavní město Praha,none,405,170,201,207,64.83
+2024,CZ020,Středočeský kraj,none,482,254,179,232,60.7
+2024,CZ031,Jihočeský kraj,none,213,125,61,80,46.57
+2024,CZ032,Plzeňský kraj,none,198,115,75,66,48.25
+2024,CZ041,Karlovarský kraj,none,79,32,19,37,55.91
+2024,CZ042,Ústecký kraj,none,309,161,97,136,50.89
+2024,CZ051,Liberecký kraj,none,138,88,33,74,51.88
+2024,CZ052,Královéhradecký kraj,none,194,100,76,67,54.01
+2024,CZ053,Pardubický kraj,none,194,48,87,77,54.3
+2024,CZ063,Kraj Vysočina,none,156,67,39,70,41.92
+2024,CZ064,Jihomoravský kraj,none,331,149,128,165,44.32
+2024,CZ071,Olomoucký kraj,none,332,102,158,115,64.07
+2024,CZ072,Zlínský kraj,none,148,62,44,60,32.02
+2024,CZ080,Moravskoslezský kraj,none,412,211,95,157,43.87
+2024,CZ099,Neuvedeno / mimo ČR,none,82,41,33,32,224.04
+2023,CZ010,Hlavní město Praha,none,400,167,201,184,62.39
+2023,CZ020,Středočeský kraj,none,531,245,238,272,64.06
+2023,CZ031,Jihočeský kraj,none,201,103,59,91,41.07
+2023,CZ032,Plzeňský kraj,none,223,123,89,70,51.26
+2023,CZ041,Karlovarský kraj,none,91,40,25,53,61.24
+2023,CZ042,Ústecký kraj,none,326,141,129,120,50.19
+2023,CZ051,Liberecký kraj,none,152,90,44,86,53.63
+2023,CZ052,Královéhradecký kraj,none,205,95,78,70,53.71
+2023,CZ053,Pardubický kraj,none,203,90,80,71,53.85
+2023,CZ063,Kraj Vysočina,none,169,66,28,82,41.47
+2023,CZ064,Jihomoravský kraj,none,426,213,153,215,55.36
+2023,CZ071,Olomoucký kraj,none,293,79,141,111,54.31
+2023,CZ072,Zlínský kraj,none,176,59,42,66,36.12
+2023,CZ080,Moravskoslezský kraj,none,428,238,109,161,42.41
+2023,CZ099,Neuvedeno / mimo ČR,none,55,33,17,21,114.11
+2022,CZ010,Hlavní město Praha,none,432,176,207,186,63.13
+2022,CZ020,Středočeský kraj,none,545,272,214,250,62.29
+2022,CZ031,Jihočeský kraj,none,228,124,68,96,44.21
+2022,CZ032,Plzeňský kraj,none,200,107,76,74,42.76
+2022,CZ041,Karlovarský kraj,none,96,44,32,49,61.78
+2022,CZ042,Ústecký kraj,none,313,154,95,115,45.5
+2022,CZ051,Liberecký kraj,none,147,93,46,71,47.33
+2022,CZ052,Královéhradecký kraj,none,201,86,76,75,50.28
+2022,CZ053,Pardubický kraj,none,169,71,60,53,42.35
+2022,CZ063,Kraj Vysočina,none,154,63,39,67,35.16
+2022,CZ064,Jihomoravský kraj,none,395,216,95,151,49.16
+2022,CZ071,Olomoucký kraj,none,286,75,140,77,51.18
+2022,CZ072,Zlínský kraj,none,164,73,40,75,31.81
+2022,CZ080,Moravskoslezský kraj,none,410,213,89,165,38.06
+2022,CZ099,Neuvedeno / mimo ČR,none,62,35,15,15,137.78
+2021,CZ010,Hlavní město Praha,none,378,160,170,157,56.16
+2021,CZ020,Středočeský kraj,none,488,244,199,268,54.41
+2021,CZ031,Jihočeský kraj,none,199,103,64,83,36.28
+2021,CZ032,Plzeňský kraj,none,131,85,21,60,27.22
+2021,CZ041,Karlovarský kraj,none,87,36,26,42,52.35
+2021,CZ042,Ústecký kraj,none,282,139,80,110,39.67
+2021,CZ051,Liberecký kraj,none,151,80,49,71,46.4
+2021,CZ052,Královéhradecký kraj,none,165,71,61,50,40.5
+2021,CZ053,Pardubický kraj,none,157,64,44,51,38.7
+2021,CZ063,Kraj Vysočina,none,176,63,35,70,39.35
+2021,CZ064,Jihomoravský kraj,none,348,209,80,152,42.72
+2021,CZ071,Olomoucký kraj,none,296,80,138,86,51.37
+2021,CZ072,Zlínský kraj,none,156,63,22,52,28.82
+2021,CZ080,Moravskoslezský kraj,none,407,198,81,155,35.88
+2021,CZ099,Neuvedeno / mimo ČR,none,35,20,5,13,79.73
+2020,CZ010,Hlavní město Praha,none,348,147,170,145,51.06
+2020,CZ020,Středočeský kraj,none,514,279,184,209,56.3
+2020,CZ031,Jihočeský kraj,none,227,120,52,75,40.75
+2020,CZ032,Plzeňský kraj,none,223,126,66,72,44.93
+2020,CZ041,Karlovarský kraj,partial,99,51,,31,54.58
+2020,CZ042,Ústecký kraj,none,356,179,97,107,49.52
+2020,CZ051,Liberecký kraj,none,158,107,42,48,46.02
+2020,CZ052,Královéhradecký kraj,none,230,91,101,57,54.93
+2020,CZ053,Pardubický kraj,none,190,65,74,41,44.89
+2020,CZ063,Kraj Vysočina,none,340,152,53,59,74.56
+2020,CZ064,Jihomoravský kraj,none,363,192,89,126,44.35
+2020,CZ071,Olomoucký kraj,none,362,89,185,81,61.54
+2020,CZ072,Zlínský kraj,none,172,61,47,60,30.7
+2020,CZ080,Moravskoslezský kraj,none,499,253,119,153,42.69
+2020,CZ099,Neuvedeno / mimo ČR,partial,36,24,,8,61.12
+2019,CZ010,Hlavní město Praha,none,439,162,224,152,64.4
+2019,CZ020,Středočeský kraj,none,880,498,284,234,95.78
+2019,CZ031,Jihočeský kraj,none,334,140,87,67,58.81
+2019,CZ032,Plzeňský kraj,none,282,142,87,81,57.41
+2019,CZ041,Karlovarský kraj,partial,136,59,,33,72.03
+2019,CZ042,Ústecký kraj,none,467,249,124,99,65.96
+2019,CZ051,Liberecký kraj,none,223,104,61,71,64.68
+2019,CZ052,Královéhradecký kraj,none,320,117,132,51,76.98
+2019,CZ053,Pardubický kraj,none,297,103,101,58,70.06
+2019,CZ063,Kraj Vysočina,none,506,209,111,86,114.2
+2019,CZ064,Jihomoravský kraj,none,504,252,120,149,61.17
+2019,CZ071,Olomoucký kraj,none,533,85,308,78,90.57
+2019,CZ072,Zlínský kraj,none,302,85,71,58,54.2
+2019,CZ080,Moravskoslezský kraj,none,788,382,190,165,67.37
+2019,CZ099,Neuvedeno / mimo ČR,partial,34,28,,9,35.45
+2018,CZ010,Hlavní město Praha,none,472,210,207,152,68.18
+2018,CZ020,Středočeský kraj,none,863,493,262,175,93.07
+2018,CZ031,Jihočeský kraj,none,347,160,94,56,59.3
+2018,CZ032,Plzeňský kraj,none,281,182,68,77,55.81
+2018,CZ041,Karlovarský kraj,partial,149,65,45,,77.28
+2018,CZ042,Ústecký kraj,none,485,248,116,118,67.98
+2018,CZ051,Liberecký kraj,none,274,126,80,56,79.03
+2018,CZ052,Královéhradecký kraj,none,344,120,149,58,82.24
+2018,CZ053,Pardubický kraj,none,373,142,131,54,86.56
+2018,CZ063,Kraj Vysočina,none,479,192,122,67,108.52
+2018,CZ064,Jihomoravský kraj,none,592,291,145,170,71.24
+2018,CZ071,Olomoucký kraj,none,614,134,350,82,103.75
+2018,CZ072,Zlínský kraj,none,324,108,88,55,57.62
+2018,CZ080,Moravskoslezský kraj,none,924,348,224,141,78.3
+2018,CZ099,Neuvedeno / mimo ČR,partial,35,22,7,,28.88
+2017,CZ010,Hlavní město Praha,none,566,234,280,196,81.92
+2017,CZ020,Středočeský kraj,none,1015,546,294,205,108.3
+2017,CZ031,Jihočeský kraj,none,416,167,130,71,70.56
+2017,CZ032,Plzeňský kraj,none,282,171,87,59,54.52
+2017,CZ041,Karlovarský kraj,partial,180,85,47,,90
+2017,CZ042,Ústecký kraj,none,467,243,123,91,65.37
+2017,CZ051,Liberecký kraj,none,269,148,72,54,75.37
+2017,CZ052,Královéhradecký kraj,none,362,125,146,62,84.96
+2017,CZ053,Pardubický kraj,none,322,129,99,47,74.57
+2017,CZ063,Kraj Vysočina,none,492,200,133,64,111.59
+2017,CZ064,Jihomoravský kraj,none,565,277,131,125,68.39
+2017,CZ071,Olomoucký kraj,none,895,244,476,81,150.12
+2017,CZ072,Zlínský kraj,none,448,156,138,66,78.6
+2017,CZ080,Moravskoslezský kraj,none,929,358,246,128,78.6
+2017,CZ099,Neuvedeno / mimo ČR,partial,38,20,13,,22.04
+2016,CZ010,Hlavní město Praha,none,670,255,329,214,96.22
+2016,CZ020,Středočeský kraj,none,1104,578,323,224,116.16
+2016,CZ031,Jihočeský kraj,none,399,175,126,71,68.23
+2016,CZ032,Plzeňský kraj,none,299,181,100,80,57.42
+2016,CZ041,Karlovarský kraj,partial,184,82,,41,88.97
+2016,CZ042,Ústecký kraj,none,538,256,157,129,74.67
+2016,CZ051,Liberecký kraj,none,263,125,74,51,73.48
+2016,CZ052,Královéhradecký kraj,none,416,135,183,63,96.83
+2016,CZ053,Pardubický kraj,none,360,110,127,33,82.02
+2016,CZ063,Kraj Vysočina,none,533,202,128,72,121.38
+2016,CZ064,Jihomoravský kraj,none,644,278,197,119,78.76
+2016,CZ071,Olomoucký kraj,none,895,229,495,60,150.29
+2016,CZ072,Zlínský kraj,none,523,136,167,62,90.03
+2016,CZ080,Moravskoslezský kraj,none,1007,361,305,114,85.01
+2016,CZ099,Neuvedeno / mimo ČR,partial,37,24,,5,18.18
+2015,CZ010,Hlavní město Praha,none,725,269,368,216,103.47
+2015,CZ020,Středočeský kraj,none,1180,572,366,203,125.08
+2015,CZ031,Jihočeský kraj,none,550,236,168,80,96.2
+2015,CZ032,Plzeňský kraj,none,321,196,103,58,63.11
+2015,CZ041,Karlovarský kraj,none,160,65,54,38,75.26
+2015,CZ042,Ústecký kraj,none,656,308,207,113,91.14
+2015,CZ051,Liberecký kraj,none,299,153,86,50,82.62
+2015,CZ052,Královéhradecký kraj,none,498,163,203,81,115.12
+2015,CZ053,Pardubický kraj,none,374,122,133,39,85.37
+2015,CZ063,Kraj Vysočina,none,481,154,142,85,111.06
+2015,CZ064,Jihomoravský kraj,none,666,273,174,137,82.33
+2015,CZ071,Olomoucký kraj,none,999,314,504,69,164.2
+2015,CZ072,Zlínský kraj,none,651,195,202,65,114.67
+2015,CZ080,Moravskoslezský kraj,none,1181,451,322,125,100.33
+2015,CZ099,Neuvedeno / mimo ČR,none,39,23,8,12,16.5
+2014,CZ010,Hlavní město Praha,none,822,327,427,155,112.77
+2014,CZ020,Středočeský kraj,none,1295,623,394,221,135.39
+2014,CZ031,Jihočeský kraj,none,602,253,236,69,103.95
+2014,CZ032,Plzeňský kraj,none,369,223,115,59,72.91
+2014,CZ041,Karlovarský kraj,partial,189,86,,,81.5
+2014,CZ042,Ústecký kraj,none,773,356,261,94,106.24
+2014,CZ051,Liberecký kraj,none,496,234,148,62,133.76
+2014,CZ052,Královéhradecký kraj,none,436,140,194,50,99.95
+2014,CZ053,Pardubický kraj,none,470,133,188,43,106.6
+2014,CZ063,Kraj Vysočina,none,553,196,146,60,126.57
+2014,CZ064,Jihomoravský kraj,none,942,322,230,147,115.34
+2014,CZ071,Olomoucký kraj,none,1078,318,505,59,174.49
+2014,CZ072,Zlínský kraj,none,733,215,212,52,129.14
+2014,CZ080,Moravskoslezský kraj,none,1258,532,361,126,105.41
+2014,CZ099,Neuvedeno / mimo ČR,partial,45,27,,,17.96
+2013,CZ010,Hlavní město Praha,none,969,357,505,182,133.64
+2013,CZ020,Středočeský kraj,none,1371,606,449,214,143.46
+2013,CZ031,Jihočeský kraj,none,696,291,245,78,118.51
+2013,CZ032,Plzeňský kraj,none,431,270,126,55,87.69
+2013,CZ041,Karlovarský kraj,none,202,92,53,41,85.41
+2013,CZ042,Ústecký kraj,none,821,386,268,86,112.56
+2013,CZ051,Liberecký kraj,none,658,373,175,48,180.27
+2013,CZ052,Královéhradecký kraj,none,536,195,222,60,123.19
+2013,CZ053,Pardubický kraj,none,437,135,181,31,99.45
+2013,CZ063,Kraj Vysočina,none,614,225,144,68,142.66
+2013,CZ064,Jihomoravský kraj,none,1053,359,246,151,129.28
+2013,CZ071,Olomoucký kraj,none,932,339,370,65,150.96
+2013,CZ072,Zlínský kraj,none,839,264,246,55,151.5
+2013,CZ080,Moravskoslezský kraj,none,1374,640,416,103,116.34
+2013,CZ099,Neuvedeno / mimo ČR,none,53,40,6,12,19.31
+2012,CZ010,Hlavní město Praha,none,1049,363,553,151,145.57
+2012,CZ020,Středočeský kraj,none,1313,531,461,195,140.88
+2012,CZ031,Jihočeský kraj,none,749,303,289,63,129.63
+2012,CZ032,Plzeňský kraj,none,379,208,126,47,79.39
+2012,CZ041,Karlovarský kraj,partial,201,88,59,,86.41
+2012,CZ042,Ústecký kraj,none,943,451,307,100,131.1
+2012,CZ051,Liberecký kraj,none,666,319,165,67,182.72
+2012,CZ052,Královéhradecký kraj,none,483,183,208,51,109.75
+2012,CZ053,Pardubický kraj,none,544,186,212,47,124.2
+2012,CZ063,Kraj Vysočina,none,607,136,189,66,145.35
+2012,CZ064,Jihomoravský kraj,none,1073,345,255,153,135.22
+2012,CZ071,Olomoucký kraj,none,965,318,416,66,155.52
+2012,CZ072,Zlínský kraj,none,853,259,288,72,152.76
+2012,CZ080,Moravskoslezský kraj,none,1485,707,433,144,129.94
+2012,CZ099,Neuvedeno / mimo ČR,partial,34,18,11,,10.87
+2011,CZ010,Hlavní město Praha,none,1249,434,600,161,174.13
+2011,CZ020,Středočeský kraj,none,1406,620,469,198,153.14
+2011,CZ031,Jihočeský kraj,none,791,321,327,62,137.4
+2011,CZ032,Plzeňský kraj,none,479,286,147,79,104.15
+2011,CZ041,Karlovarský kraj,partial,257,92,,,109.69
+2011,CZ042,Ústecký kraj,none,959,452,357,125,134.35
+2011,CZ051,Liberecký kraj,none,800,316,190,72,219.42
+2011,CZ052,Královéhradecký kraj,none,532,204,202,57,119.69
+2011,CZ053,Pardubický kraj,none,606,219,251,55,141.49
+2011,CZ063,Kraj Vysočina,none,707,164,188,68,173.45
+2011,CZ064,Jihomoravský kraj,none,1040,310,344,131,136.77
+2011,CZ071,Olomoucký kraj,none,1033,349,428,69,169.07
+2011,CZ072,Zlínský kraj,none,874,215,332,57,157.73
+2011,CZ080,Moravskoslezský kraj,none,1354,615,399,133,121.99
+2011,CZ099,Neuvedeno / mimo ČR,partial,19,14,,,5.59
+2010,CZ010,Hlavní město Praha,none,1294,460,674,179,182.36
+2010,CZ020,Středočeský kraj,none,1606,746,573,207,178.98
+2010,CZ031,Jihočeský kraj,none,871,336,345,57,156.46
+2010,CZ032,Plzeňský kraj,none,489,307,124,81,108.31
+2010,CZ041,Karlovarský kraj,partial,334,126,106,,144.46
+2010,CZ042,Ústecký kraj,none,1161,514,473,112,166.14
+2010,CZ051,Liberecký kraj,none,753,313,202,68,210.87
+2010,CZ052,Královéhradecký kraj,none,584,213,214,65,133.21
+2010,CZ053,Pardubický kraj,none,619,191,263,44,148.02
+2010,CZ063,Kraj Vysočina,none,770,201,230,59,190.97
+2010,CZ064,Jihomoravský kraj,none,1130,422,360,142,148.26
+2010,CZ071,Olomoucký kraj,none,1132,377,462,88,187.39
+2010,CZ072,Zlínský kraj,none,849,233,290,45,155.47
+2010,CZ080,Moravskoslezský kraj,none,1578,608,509,146,144.85
+2010,CZ099,Neuvedeno / mimo ČR,partial,29,16,6,,8.03

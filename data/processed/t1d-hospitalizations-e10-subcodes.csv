@@ -1,0 +1,161 @@
+year,icd10_code,subcode_label_cs,subcode_label_en,suppression_flag,total_cases,share_of_year_pct,youth_0_19_cases,young_adult_20_39_cases,adult_40_59_cases,senior_60_plus_cases,male_cases,female_cases,with_surgery_cases
+2010,E10.0,Kóma,Coma,none,867,7.11,206,114,144,403,410,457,5
+2010,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),partial,771,6.33,354,220,118,79,390,381,
+2010,E10.2,Ledvinné komplikace,Renal complications,partial,189,1.55,,,42,109,95,94,10
+2010,E10.3,Oční komplikace,Ophthalmic complications,partial,319,2.62,,,72,222,163,156,0
+2010,E10.4,Neurologické komplikace,Neurological complications,none,387,3.18,13,42,104,228,201,186,8
+2010,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,2562,21.02,,,,,1804,758,1528
+2010,E10.6,Jiné určené komplikace,Other specified complications,none,772,6.33,147,85,137,403,395,377,61
+2010,E10.7,Mnohočetné komplikace,Multiple complications,none,2757,22.62,10,267,737,1743,1436,1321,249
+2010,E10.8,Neurčené komplikace,Unspecified complications,none,1997,16.38,87,278,486,1146,1003,994,55
+2010,E10.9,Bez komplikací,Without complications,none,1567,12.86,471,298,309,489,811,756,30
+2011,E10.0,Kóma,Coma,none,681,6.16,70,98,123,390,358,323,6
+2011,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,834,7.54,390,238,128,78,451,383,8
+2011,E10.2,Ledvinné komplikace,Renal complications,partial,155,1.4,,,36,93,76,79,7
+2011,E10.3,Oční komplikace,Ophthalmic complications,partial,330,2.98,,,79,208,178,152,0
+2011,E10.4,Neurologické komplikace,Neurological complications,none,356,3.22,8,38,92,218,177,179,12
+2011,E10.5,Komplikace periferních cév,Peripheral circulatory complications,none,2135,19.3,0,42,467,1626,1549,586,1320
+2011,E10.6,Jiné určené komplikace,Other specified complications,none,655,5.92,183,82,103,287,327,328,45
+2011,E10.7,Mnohočetné komplikace,Multiple complications,none,2293,20.73,18,228,574,1473,1177,1116,258
+2011,E10.8,Neurčené komplikace,Unspecified complications,none,1850,16.72,94,236,454,1066,913,937,44
+2011,E10.9,Bez komplikací,Without complications,none,1773,16.03,544,338,345,546,895,878,30
+2012,E10.0,Kóma,Coma,none,786,7.35,102,90,154,440,387,399,5
+2012,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),partial,846,7.91,355,284,119,88,476,370,
+2012,E10.2,Ledvinné komplikace,Renal complications,none,160,1.5,0,16,35,109,80,80,7
+2012,E10.3,Oční komplikace,Ophthalmic complications,none,305,2.85,0,23,71,211,163,142,0
+2012,E10.4,Neurologické komplikace,Neurological complications,none,415,3.88,6,49,107,253,195,220,12
+2012,E10.5,Komplikace periferních cév,Peripheral circulatory complications,none,2097,19.62,0,38,509,1550,1525,572,1284
+2012,E10.6,Jiné určené komplikace,Other specified complications,none,683,6.39,212,67,99,305,355,328,97
+2012,E10.7,Mnohočetné komplikace,Multiple complications,none,2066,19.33,11,239,513,1303,1048,1018,212
+2012,E10.8,Neurčené komplikace,Unspecified complications,none,1698,15.88,98,234,391,975,848,850,35
+2012,E10.9,Bez komplikací,Without complications,none,1634,15.29,475,342,297,520,853,781,16
+2013,E10.0,Kóma,Coma,none,762,7.46,117,85,146,414,381,381,8
+2013,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,955,9.35,343,340,151,121,541,414,12
+2013,E10.2,Ledvinné komplikace,Renal complications,partial,141,1.38,,,21,108,74,67,12
+2013,E10.3,Oční komplikace,Ophthalmic complications,none,230,2.25,5,39,58,128,124,106,0
+2013,E10.4,Neurologické komplikace,Neurological complications,none,327,3.2,8,33,93,193,169,158,7
+2013,E10.5,Komplikace periferních cév,Peripheral circulatory complications,none,1932,18.92,0,43,465,1424,1425,507,1216
+2013,E10.6,Jiné určené komplikace,Other specified complications,none,698,6.84,230,78,117,273,364,334,80
+2013,E10.7,Mnohočetné komplikace,Multiple complications,none,1963,19.22,7,187,459,1310,1019,944,206
+2013,E10.8,Neurčené komplikace,Unspecified complications,none,1752,17.16,64,233,416,1039,843,909,45
+2013,E10.9,Bez komplikací,Without complications,none,1451,14.21,430,281,281,459,723,728,12
+2014,E10.0,Kóma,Coma,none,555,5.85,47,89,110,309,276,279,6
+2014,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,889,9.37,324,311,158,96,486,403,6
+2014,E10.2,Ledvinné komplikace,Renal complications,partial,142,1.5,5,8,30,99,73,69,
+2014,E10.3,Oční komplikace,Ophthalmic complications,partial,192,2.02,,,48,106,85,107,0
+2014,E10.4,Neurologické komplikace,Neurological complications,none,351,3.7,12,17,123,199,194,157,7
+2014,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,1706,17.99,,,401,1266,1257,449,1100
+2014,E10.6,Jiné určené komplikace,Other specified complications,none,653,6.89,236,73,109,235,325,328,54
+2014,E10.7,Mnohočetné komplikace,Multiple complications,none,1720,18.14,6,195,391,1128,891,829,151
+2014,E10.8,Neurčené komplikace,Unspecified complications,none,1681,17.72,80,217,378,1006,863,818,25
+2014,E10.9,Bez komplikací,Without complications,none,1595,16.82,518,326,266,485,842,753,11
+2015,E10.0,Kóma,Coma,none,445,5.46,44,77,100,224,238,207,6
+2015,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),partial,952,11.69,341,347,157,107,538,414,
+2015,E10.2,Ledvinné komplikace,Renal complications,partial,95,1.17,,,15,69,36,59,
+2015,E10.3,Oční komplikace,Ophthalmic complications,partial,122,1.5,,28,,68,56,66,
+2015,E10.4,Neurologické komplikace,Neurological complications,partial,219,2.69,13,33,63,110,103,116,
+2015,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,1578,19.38,,,381,1158,1157,421,1053
+2015,E10.6,Jiné určené komplikace,Other specified complications,none,577,7.09,296,50,71,160,269,308,54
+2015,E10.7,Mnohočetné komplikace,Multiple complications,partial,1279,15.71,,,362,763,668,611,119
+2015,E10.8,Neurčené komplikace,Unspecified complications,none,1351,16.59,68,233,311,739,680,671,16
+2015,E10.9,Bez komplikací,Without complications,none,1525,18.73,563,306,259,397,789,736,13
+2016,E10.0,Kóma,Coma,partial,412,5.63,37,72,98,205,213,199,
+2016,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,964,13.17,348,352,164,100,520,444,9
+2016,E10.2,Ledvinné komplikace,Renal complications,partial,83,1.13,,,11,62,33,50,
+2016,E10.3,Oční komplikace,Ophthalmic complications,partial,131,1.79,,,41,58,67,64,0
+2016,E10.4,Neurologické komplikace,Neurological complications,partial,193,2.64,10,39,59,85,87,106,
+2016,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,1261,17.22,,,313,921,934,327,859
+2016,E10.6,Jiné určené komplikace,Other specified complications,none,550,7.51,304,56,49,141,256,294,49
+2016,E10.7,Mnohočetné komplikace,Multiple complications,partial,1088,14.86,,,281,686,543,545,108
+2016,E10.8,Neurčené komplikace,Unspecified complications,none,1201,16.4,63,189,317,632,636,565,15
+2016,E10.9,Bez komplikací,Without complications,none,1439,19.65,585,291,241,322,719,720,8
+2017,E10.0,Kóma,Coma,partial,364,5.33,32,51,83,198,181,183,
+2017,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,921,13.5,322,335,173,91,512,409,5
+2017,E10.2,Ledvinné komplikace,Renal complications,partial,70,1.03,,,,57,35,35,0
+2017,E10.3,Oční komplikace,Ophthalmic complications,partial,132,1.93,,,47,55,68,64,
+2017,E10.4,Neurologické komplikace,Neurological complications,none,204,2.99,14,25,60,105,105,99,18
+2017,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,1106,16.21,,,248,827,827,279,767
+2017,E10.6,Jiné určené komplikace,Other specified complications,none,517,7.58,282,50,59,126,252,265,42
+2017,E10.7,Mnohočetné komplikace,Multiple complications,none,1039,15.23,5,126,284,624,552,487,110
+2017,E10.8,Neurčené komplikace,Unspecified complications,none,1122,16.44,77,191,291,563,594,528,17
+2017,E10.9,Bez komplikací,Without complications,partial,1349,19.77,530,297,231,291,685,664,
+2018,E10.0,Kóma,Coma,partial,291,4.72,34,53,59,145,149,142,
+2018,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,995,16.14,364,355,193,83,525,470,7
+2018,E10.2,Ledvinné komplikace,Renal complications,partial,49,0.8,,,9,31,26,23,0
+2018,E10.3,Oční komplikace,Ophthalmic complications,partial,99,1.61,,32,,36,54,45,0
+2018,E10.4,Neurologické komplikace,Neurological complications,none,195,3.16,5,22,67,101,102,93,13
+2018,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,979,15.89,,,223,738,765,214,686
+2018,E10.6,Jiné určené komplikace,Other specified complications,none,496,8.05,266,54,59,117,250,246,41
+2018,E10.7,Mnohočetné komplikace,Multiple complications,partial,872,14.15,,,232,525,481,391,102
+2018,E10.8,Neurčené komplikace,Unspecified complications,none,918,14.9,63,184,225,446,478,440,20
+2018,E10.9,Bez komplikací,Without complications,none,1269,20.59,554,218,193,304,673,596,5
+2019,E10.0,Kóma,Coma,partial,285,5.01,35,54,79,117,160,125,
+2019,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,905,15.91,341,312,184,68,531,374,6
+2019,E10.2,Ledvinné komplikace,Renal complications,partial,57,1,,,11,38,34,23,
+2019,E10.3,Oční komplikace,Ophthalmic complications,partial,97,1.71,,42,,32,38,59,
+2019,E10.4,Neurologické komplikace,Neurological complications,partial,154,2.71,5,25,42,82,83,71,
+2019,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,844,14.84,,,188,626,623,221,573
+2019,E10.6,Jiné určené komplikace,Other specified complications,none,466,8.19,292,54,45,75,235,231,10
+2019,E10.7,Mnohočetné komplikace,Multiple complications,none,781,13.73,9,110,202,460,443,338,119
+2019,E10.8,Neurčené komplikace,Unspecified complications,none,767,13.48,65,166,214,322,406,361,12
+2019,E10.9,Bez komplikací,Without complications,partial,1332,23.42,648,281,166,237,709,623,
+2020,E10.0,Kóma,Coma,partial,176,4.41,25,40,55,56,95,81,
+2020,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,930,23.31,399,309,161,61,539,391,5
+2020,E10.2,Ledvinné komplikace,Renal complications,partial,34,0.85,,,9,18,22,12,
+2020,E10.3,Oční komplikace,Ophthalmic complications,partial,72,1.8,,30,26,,44,28,0
+2020,E10.4,Neurologické komplikace,Neurological complications,partial,90,2.26,5,11,31,43,41,49,
+2020,E10.5,Komplikace periferních cév,Peripheral circulatory complications,none,466,11.68,0,16,120,330,340,126,330
+2020,E10.6,Jiné určené komplikace,Other specified complications,none,361,9.05,239,47,30,45,197,164,18
+2020,E10.7,Mnohočetné komplikace,Multiple complications,partial,423,10.6,,,144,208,245,178,63
+2020,E10.8,Neurčené komplikace,Unspecified complications,partial,446,11.18,46,151,104,145,237,209,
+2020,E10.9,Bez komplikací,Without complications,partial,992,24.86,576,161,115,140,542,450,
+2021,E10.0,Kóma,Coma,partial,181,5.35,29,41,57,54,88,93,
+2021,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),partial,949,28.04,432,301,158,58,550,399,
+2021,E10.2,Ledvinné komplikace,Renal complications,partial,17,0.5,,,,7,11,6,0
+2021,E10.3,Oční komplikace,Ophthalmic complications,none,37,1.09,0,24,6,7,22,15,0
+2021,E10.4,Neurologické komplikace,Neurological complications,none,87,2.57,8,14,32,33,45,42,0
+2021,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,72,2.13,0,,,46,47,25,30
+2021,E10.6,Jiné určené komplikace,Other specified complications,partial,435,12.85,326,40,30,39,253,182,
+2021,E10.7,Mnohočetné komplikace,Multiple complications,partial,302,8.92,,,99,126,155,147,14
+2021,E10.8,Neurčené komplikace,Unspecified complications,partial,355,10.49,49,126,100,80,216,139,
+2021,E10.9,Bez komplikací,Without complications,partial,949,28.04,633,161,85,70,493,456,
+2022,E10.0,Kóma,Coma,partial,173,4.67,29,43,52,49,110,63,
+2022,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),partial,998,26.92,385,361,179,73,537,461,
+2022,E10.2,Ledvinné komplikace,Renal complications,partial,16,0.43,,7,,,9,7,0
+2022,E10.3,Oční komplikace,Ophthalmic complications,partial,34,0.92,0,19,,,22,12,0
+2022,E10.4,Neurologické komplikace,Neurological complications,partial,73,1.97,,,34,22,36,37,0
+2022,E10.5,Komplikace periferních cév,Peripheral circulatory complications,none,45,1.21,0,5,9,31,31,14,17
+2022,E10.6,Jiné určené komplikace,Other specified complications,none,446,12.03,314,51,29,52,227,219,0
+2022,E10.7,Mnohočetné komplikace,Multiple complications,partial,378,10.2,,,120,145,215,163,12
+2022,E10.8,Neurčené komplikace,Unspecified complications,none,371,10.01,45,129,107,90,228,143,0
+2022,E10.9,Bez komplikací,Without complications,none,1173,31.64,806,206,95,66,618,555,0
+2023,E10.0,Kóma,Coma,partial,146,3.87,22,29,38,57,78,68,
+2023,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),none,996,26.38,383,384,162,67,607,389,0
+2023,E10.2,Ledvinné komplikace,Renal complications,partial,22,0.58,,,7,8,13,9,0
+2023,E10.3,Oční komplikace,Ophthalmic complications,partial,52,1.38,,23,20,,28,24,0
+2023,E10.4,Neurologické komplikace,Neurological complications,none,76,2.01,8,18,23,27,45,31,0
+2023,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,30,0.79,0,,,20,22,8,10
+2023,E10.6,Jiné určené komplikace,Other specified complications,partial,434,11.5,308,58,27,41,227,207,
+2023,E10.7,Mnohočetné komplikace,Multiple complications,none,322,8.53,6,92,107,117,162,160,11
+2023,E10.8,Neurčené komplikace,Unspecified complications,partial,402,10.65,78,139,101,84,231,171,
+2023,E10.9,Bez komplikací,Without complications,none,1295,34.3,897,211,125,62,665,630,0
+2024,E10.0,Kóma,Coma,none,107,2.98,11,28,31,37,60,47,0
+2024,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),partial,967,26.94,368,344,196,59,573,394,
+2024,E10.2,Ledvinné komplikace,Renal complications,partial,21,0.58,,,,8,13,8,0
+2024,E10.3,Oční komplikace,Ophthalmic complications,partial,53,1.48,,20,18,,28,25,
+2024,E10.4,Neurologické komplikace,Neurological complications,none,81,2.26,6,16,25,34,51,30,0
+2024,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,12,0.33,0,,,6,7,5,
+2024,E10.6,Jiné určené komplikace,Other specified complications,partial,467,13.01,320,71,37,39,261,206,
+2024,E10.7,Mnohočetné komplikace,Multiple complications,none,330,9.19,9,78,125,118,171,159,9
+2024,E10.8,Neurčené komplikace,Unspecified complications,none,361,10.06,65,137,93,66,192,169,0
+2024,E10.9,Bez komplikací,Without complications,none,1191,33.18,836,186,105,64,651,540,0
+2025,E10.0,Kóma,Coma,partial,118,3.38,17,33,31,37,69,49,
+2025,E10.1,Ketoacidóza (DKA),Ketoacidosis (DKA),partial,971,27.79,395,348,160,68,557,414,
+2025,E10.2,Ledvinné komplikace,Renal complications,partial,15,0.43,0,,,9,5,10,0
+2025,E10.3,Oční komplikace,Ophthalmic complications,partial,24,0.69,,13,,,10,14,0
+2025,E10.4,Neurologické komplikace,Neurological complications,partial,84,2.4,,,30,38,42,42,0
+2025,E10.5,Komplikace periferních cév,Peripheral circulatory complications,partial,18,0.52,0,,,10,,,7
+2025,E10.6,Jiné určené komplikace,Other specified complications,none,381,10.9,265,64,28,24,217,164,0
+2025,E10.7,Mnohočetné komplikace,Multiple complications,partial,280,8.01,,,94,100,156,124,7
+2025,E10.8,Neurčené komplikace,Unspecified complications,none,374,10.7,80,140,80,74,216,158,0
+2025,E10.9,Bez komplikací,Without complications,partial,1229,35.17,926,153,91,59,616,613,

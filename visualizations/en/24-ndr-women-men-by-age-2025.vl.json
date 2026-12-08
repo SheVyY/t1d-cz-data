@@ -1,0 +1,146 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Women and men with type 1 diabetes by age (estimate, 2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01, 2025, strict insulin-only cohort, n = 34,294) · CC BY 4.0",
+      "Men 19,363 (56%), women 14,931 (44%) · estimate from therapy history, not a diagnosis",
+      "Women 20–39 incl. some gestational diabetes · misses people on another drug with insulin"
+    ],
+    "anchor": "start"
+  },
+  "description": "Bar chart of women and men in the strict insulin-only cohort (type 1 diabetes estimate from therapy history, ÚZIS NDR NR-18-01) in 4 age bands in 2025: 34,294 people in total, 19,363 men (56%) and 14,931 women (44%). Men outnumber women at 0–19 (2,787 vs. 2,313), 20–39 (5,203 vs. 3,827) and most at 40–59 (6,021 vs. 3,758); at 60+ the counts are close (5,352 vs. 5,033). The band of women aged 20–39 also includes some gestational diabetes treated with insulin.",
+  "data": {
+    "url": "../../data/processed/t1d-ndr-strict-insulin-only.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "all_dm_patients": "number",
+        "insulin_only_patients": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year && datum.age_band !== 'all'"
+    },
+    {
+      "filter": "datum.sex !== 'all'"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "patients",
+          "as": "band_total"
+        }
+      ],
+      "groupby": ["age_band"]
+    },
+    {
+      "calculate": "datum.patients / datum.band_total * 100",
+      "as": "share_in_band"
+    },
+    {
+      "calculate": "datum.sex === 'female' ? 'Women' : 'Men'",
+      "as": "pohlavi_label"
+    }
+  ],
+  "width": "container",
+  "height": 260,
+  "mark": {
+    "type": "bar",
+    "cornerRadiusTopLeft": 3,
+    "cornerRadiusTopRight": 3
+  },
+  "encoding": {
+    "x": {
+      "field": "age_band",
+      "type": "ordinal",
+      "title": "Age band (years)",
+      "scale": {
+        "domain": ["0-19", "20-39", "40-59", "60+"]
+      },
+      "axis": {
+        "labelAngle": 0,
+        "labelAlign": "center",
+        "labelPadding": 6
+      }
+    },
+    "xOffset": {
+      "field": "pohlavi_label",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Women", "Men"],
+        "paddingInner": 0.04
+      }
+    },
+    "y": {
+      "field": "patients",
+      "type": "quantitative",
+      "title": "People",
+      "axis": {
+        "format": ",.0f"
+      }
+    },
+    "color": {
+      "field": "pohlavi_label",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "domain": ["Women", "Men"],
+        "range": ["#B8336A", "#0072B2"]
+      },
+      "legend": {
+        "orient": "top",
+        "direction": "horizontal"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "age_band",
+        "type": "ordinal",
+        "title": "Age band (years)"
+      },
+      {
+        "field": "pohlavi_label",
+        "type": "nominal",
+        "title": "Sex"
+      },
+      {
+        "field": "patients",
+        "type": "quantitative",
+        "title": "People",
+        "format": ",.0f"
+      },
+      {
+        "field": "share_in_band",
+        "type": "quantitative",
+        "title": "Share within age band (%)",
+        "format": ".1f"
+      }
+    ]
+  },
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

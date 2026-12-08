@@ -1,0 +1,76 @@
+name: OpenSSF Scorecard
+
+on:
+  branch_protection_rule:
+  schedule:
+    - cron: "41 5 * * 1"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: scorecard-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Separate visibility check so the Scorecard job contains ONLY `uses:` steps (required by
+  # the Scorecard publish API once the repository becomes public, #120). While private, skip
+  # push/branch_protection_rule runs to conserve Actions minutes (#152); schedule & public runs stay active.
+  detect:
+    name: Detect repository visibility
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      is_public: ${{ steps.repo.outputs.is_public }}
+    steps:
+      - name: Detect repository visibility
+        id: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          IS_PRIVATE=$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.private')
+          if [ "$IS_PRIVATE" = "false" ]; then
+            echo "is_public=true" >> "$GITHUB_OUTPUT"
+          elif [ "$IS_PRIVATE" = "true" ]; then
+            echo "is_public=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nepodařilo se zjistit viditelnost repozitáře." >&2
+            exit 1
+          fi
+
+  analysis:
+    name: OpenSSF Scorecard
+    needs: detect
+    if: needs.detect.outputs.is_public == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      security-events: write
+      id-token: write
+      contents: read
+      actions: read
+      checks: read
+      statuses: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: ${{ needs.detect.outputs.is_public }}
+
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        if: needs.detect.outputs.is_public == 'true'
+        with:
+          sarif_file: results.sarif

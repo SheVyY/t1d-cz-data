@@ -1,0 +1,114 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-procedures-e10.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025)",
+  "dc:description": "Klíčové diabetologické výkony odbornosti 103 a sesterské výkony odbornosti 911 dle vyhl. č. 134/1998 Sb., VZP-specifické kódy HbA1c a AI screeningu retinopatie (13111–13119, pouze VZP ČR) a 20 nejčastějších laboratorních a klinických výkonů za rok u hlavní diagnózy E10. METODIKA ÚZIS: Unikátní pacienty (unique_patients) nikdy nesčítejte napříč různými kódy výkonů. Výkony označené (VZP) pokrývají pouze pojištěnce VZP ČR (~60 % populace). Bodové výkony mají total_czk = null (úhrada se stanovuje přes úhradovou vyhlášku / PURO). OCHRANA SOUKROMÍ (SDC): u výkonů s 1–4 pacienty v roce jsou všechny počty řádku null a suppression_flag = primary.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Otevrena-data-NR-04-77-vykony-diagnoza.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "procedure_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Rok vykázání výkonu"
+      },
+      {
+        "name": "procedure_code",
+        "titles": "procedure_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "5místný kód výkonu dle Seznamu zdravotních výkonů MZČR / VZP"
+      },
+      {
+        "name": "procedure_label",
+        "titles": "procedure_label",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Oficiální název výkonu"
+      },
+      {
+        "name": "is_key_diabetology",
+        "titles": "is_key_diabetology",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Zda jde o klíčový diabetologický / sesterský / VZP diabetologický výkon"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany malých buněk (<5 pacientů): none, nebo primary (skryty všechny počty řádku, protože množství, kontakty i body by počet pacientů prozradily)"
+      },
+      {
+        "name": "total_points",
+        "titles": "total_points",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Celková suma vykázaných bodů (null u řádků pod 5 pacientů)"
+      },
+      {
+        "name": "total_czk",
+        "titles": "total_czk",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Celková přímá úhrada v Kč (prázdné/null u bodových výkonů, kde zdrojové pole KC není vyplněno)"
+      },
+      {
+        "name": "quantity",
+        "titles": "quantity",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Celkové množství vykázaných výkonů (null u řádků pod 5 pacientů)"
+      },
+      {
+        "name": "unique_patients",
+        "titles": "unique_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Unikátní pacienti s daným výkonem v roce (nesčítat napříč výkony!; null, pokud jich bylo 1–4)"
+      },
+      {
+        "name": "contacts",
+        "titles": "contacts",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet kontaktů pacienta se systémem (null u řádků pod 5 pacientů)"
+      }
+    ]
+  }
+}

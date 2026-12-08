@@ -1,0 +1,945 @@
+year,max_quarter,provisional,atc,substance_name,insulin_group,medicine_name,document_type,icd10,unique_patients_name_year,unique_patients_atc_year
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E109,1663,1663
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E109,861,3540
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E109,842,1373
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E109,659,3540
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E109,646,1317
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E109,619,3540
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E109,594,3540
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E109,581,3540
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E109,570,605
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E108,493,493
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E108,477,631
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E108,436,956
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E109,428,3540
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E106,402,402
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E109,392,1317
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E109,370,1373
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E107,318,443
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E107,293,293
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E109,271,3540
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E106,260,358
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E106,237,720
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E107,220,579
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E109,206,1317
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E108,187,956
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E106,185,720
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E104,184,236
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS,10,E109,163,1373
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E109,140,211
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E108,136,392
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E108,135,392
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E107,132,579
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E107,128,331
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E108,127,631
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E108,121,956
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E109,120,1317
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E104,118,229
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E106,115,252
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E106,113,720
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E109,111,111
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E108,106,956
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E107,105,443
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E103,101,101
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E104,101,101
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E107,98,331
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E106,97,720
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E106,94,358
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E106,91,93
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E108,90,392
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E109,89,89
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E103,88,110
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E107,85,85
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E103,81,162
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E107,78,579
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E107,76,331
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E108,69,956
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E107,67,579
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E106,62,252
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E108,62,62
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E106,61,720
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E108,60,956
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E108,58,58
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E107,57,57
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E102,57,67
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E109,57,1317
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E109,56,211
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E106,56,720
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E104,55,100
+2026,2,true,H04AA01,glukagon,glucagon,BAQSIMI,10,E109,54,605
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E107,52,579
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E104,52,236
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E107,49,49
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E101,48,48
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E106,47,252
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E108,45,46
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E105,44,44
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E105,43,56
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E109,43,57
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E106,41,252
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E107,40,331
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E104,39,229
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E106,38,38
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E109,38,38
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E103,34,105
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E101,34,102
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E107,34,579
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E107,34,35
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E103,33,105
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E108,32,32
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E104,32,229
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E108,32,392
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E105,32,39
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E106,30,720
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E102,29,29
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E105,29,64
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E105,28,64
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E103,28,162
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E101,28,29
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E103,26,105
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E102,26,63
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E108,26,26
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E104,24,100
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E108,24,29
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E108,23,956
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E107,22,37
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E101,21,102
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E109,21,211
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E106,21,21
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E107,20,579
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E101,20,102
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E102,20,63
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E103,20,162
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E103,19,162
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E108,19,41
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E109,19,57
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E103,18,110
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E103,18,18
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E104,17,17
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E106,17,17
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E107,17,19
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E104,17,17
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E102,16,16
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E105,16,35
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E104,16,100
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E103,15,105
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E104,15,229
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E104,15,229
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E101,15,34
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E101,14,34
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E107,14,14
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E104,14,14
+2026,2,true,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E109,13,1373
+2026,2,true,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E108,13,631
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E104,13,229
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E108,13,41
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E105,13,35
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E109,13,23
+2026,2,true,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E107,12,443
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E102,12,35
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E101,12,102
+2026,2,true,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E108,12,631
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E103,12,162
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E104,12,13
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E105,11,11
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E108,11,19
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E104,11,12
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E101,11,102
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E105,11,56
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E107,11,18
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E102,10,35
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E102,10,35
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E108,10,41
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E103,10,162
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E101,9,102
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS,10,E108,9,631
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E109,9,23
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E108,8,19
+2026,2,true,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E107,8,443
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E107,8,37
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E102,8,67
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E105,8,8
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E107,8,18
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E108,8,10
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E104,7,7
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E105,7,7
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E102,7,7
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E107,7,37
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E104,7,100
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E105,7,39
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E102,6,63
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E109,6,6
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E101,6,23
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E101,6,23
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS,10,E101,6,34
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E106,6,9
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E104,6,7
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E103,6,6
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E103,5,5
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E109,5,9
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E107,5,7
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E108,5,392
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E101,5,23
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E101,5,23
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E102,5,35
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS,10,E106,5,358
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E108,5,29
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E103,4,162
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E104,4,229
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E100,4,5
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E109,4,9
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E105,4,35
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E106,4,7
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E102,4,63
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E102,4,4
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E102,4,4
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E105,4,4
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E103,4,6
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E103,4,6
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E102,4,4
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E101,3,3
+2026,2,true,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E100,3,3
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E101,3,102
+2026,2,true,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E103,3,110
+2026,2,true,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E10,3,7
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E105,3,64
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E105,3,64
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E102,3,63
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) KWIKPEN,10,E108,3,3
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E104,3,3
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E103,3,6
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E105,3,6
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E102,3,4
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E100,3,7
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E100,3,7
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E101,3,4
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E102,3,63
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E10,3,7
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E101,3,3
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E106,3,9
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E108,3,10
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E100,3,3
+2026,2,true,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E105,2,56
+2026,2,true,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E102,2,67
+2026,2,true,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E103,2,2
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E100,2,6
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E107,2,7
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E103,2,4
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E103,2,4
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E105,2,3
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E106,2,7
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E103,2,6
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E102,2,2
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E104,2,2
+2026,2,true,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E106,2,2
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E106,2,252
+2026,2,true,H04AA01,glukagon,glucagon,BAQSIMI,10,E106,2,93
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E105,2,35
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E104,2,12
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E105,2,6
+2026,2,true,A10AE04,inzulin glargin,long_basal,LANTUS,10,E107,2,443
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E101,2,23
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E102,2,3
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E105,2,2
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E100,1,6
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E102,1,63
+2026,2,true,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E100,1,5
+2026,2,true,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E10,1,7
+2026,2,true,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E10,1,1
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E100,1,6
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) CARTRIDGE,10,E109,1,2
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E105,1,3
+2026,2,true,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E102,1,1
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E101,1,4
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E105,1,6
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E102,1,4
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E10,1,2
+2026,2,true,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) KWIKPEN,10,E109,1,2
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E106,1,7
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E100,1,1
+2026,2,true,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E109,1,1373
+2026,2,true,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E103,1,110
+2026,2,true,H04AA01,glukagon,glucagon,BAQSIMI,10,E108,1,46
+2026,2,true,H04AA01,glukagon,glucagon,BAQSIMI,10,E101,1,29
+2026,2,true,H04AA01,glukagon,glucagon,BAQSIMI,10,E104,1,17
+2026,2,true,H04AA01,glukagon,glucagon,BAQSIMI,10,E107,1,35
+2026,2,true,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E100,1,7
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E109,1,23
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E107,1,19
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25,10,E105,1,39
+2026,2,true,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E103,1,6
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E109,1,1
+2026,2,true,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E108,1,1
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,03,E101,1,1
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E105,1,64
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E100,1,6
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E100,1,6
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E100,1,1
+2026,2,true,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E10,1,1
+2026,2,true,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E104,1,13
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E107,1,19
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E102,1,3
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E106,1,2
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E104,1,7
+2026,2,true,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E10,1,2
+2026,2,true,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E106,1,2
+2026,2,true,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,99,E100,1,1
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E109,2027,2027
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E109,1045,3890
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E109,997,1761
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E109,925,3890
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E109,853,915
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E109,695,3890
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E109,671,3890
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E109,659,1502
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E108,627,832
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E108,613,613
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E109,564,3890
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E108,543,1147
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E109,533,3890
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E109,523,1761
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E109,504,1502
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E106,461,461
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E107,430,591
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E109,393,473
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E107,381,381
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E106,345,512
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E106,283,879
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E109,270,1761
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E109,266,3890
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E106,265,879
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E109,262,1502
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E107,246,664
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E108,244,1147
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E104,220,279
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E108,186,832
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E108,172,465
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E107,169,664
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E106,168,512
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E109,165,1502
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E107,152,591
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E106,152,154
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E107,151,405
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E108,150,465
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E106,146,308
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E104,143,143
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E104,132,262
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E109,132,132
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E107,131,405
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E103,125,125
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E108,122,1147
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E108,120,465
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E106,118,879
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E106,115,879
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E108,112,1147
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E107,112,112
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E109,109,109
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E107,107,405
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E103,105,128
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E108,101,1147
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E103,99,195
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E106,97,879
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E106,93,879
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E108,86,1147
+2025,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E109,85,915
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E107,84,664
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E109,84,1502
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E107,82,664
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E108,80,80
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E109,75,112
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E107,74,75
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E104,70,139
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E101,70,70
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E108,69,69
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E106,68,308
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E109,67,473
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E106,66,308
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E109,64,64
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E108,64,64
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E107,62,664
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E104,59,279
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E107,58,58
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E106,55,308
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E107,55,664
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E105,55,55
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E104,53,262
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E103,49,130
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E102,48,62
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E107,48,405
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E106,48,48
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E105,47,63
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E101,46,49
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E107,45,45
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E108,44,55
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E107,44,53
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E108,44,44
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E101,43,121
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E105,41,46
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E106,40,879
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E105,39,66
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E104,38,139
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E108,38,465
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E109,37,112
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E103,36,130
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E108,35,1147
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E107,33,70
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E102,32,69
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E103,32,130
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E108,31,31
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E103,30,195
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E104,30,262
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E108,30,65
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E103,30,195
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E107,29,70
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E101,27,121
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E102,27,27
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E109,26,473
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E106,26,26
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E103,23,195
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E104,23,23
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E104,23,23
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E105,22,66
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E103,22,128
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E109,22,1761
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E108,21,65
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E101,21,22
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E101,20,121
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E107,20,20
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E104,20,139
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E104,20,262
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E101,20,49
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E102,20,20
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E104,19,26
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E104,19,262
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E103,19,195
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E105,19,43
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E104,19,19
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E108,19,832
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E106,19,19
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E105,18,43
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E102,18,69
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E107,18,664
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E104,17,262
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E103,17,130
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E101,17,121
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E103,16,16
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E106,16,26
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E101,16,49
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E108,15,65
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E101,15,121
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E104,15,16
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E103,15,15
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E107,15,591
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E108,14,32
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E102,14,33
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E104,14,139
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E109,14,15
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E101,14,49
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E108,14,832
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E105,14,63
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E109,14,26
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E107,14,18
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E109,13,13
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E103,13,195
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E102,13,62
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E108,12,32
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E101,12,36
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E108,12,55
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E106,11,23
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E103,11,11
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E101,10,36
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E106,10,26
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E108,10,17
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E109,10,26
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E105,10,10
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E101,9,121
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E109,9,16
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E105,9,9
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E107,9,53
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E105,9,10
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E105,9,46
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E107,8,70
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E101,8,36
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E105,8,10
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E107,8,9
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E102,8,33
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E106,7,23
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E102,7,10
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E101,7,36
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E108,7,32
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E102,7,7
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E100,7,7
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E102,6,69
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E109,6,16
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E102,6,33
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E102,6,33
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E108,6,10
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E102,6,69
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E104,6,9
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E103,6,7
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E108,6,17
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E102,6,7
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E105,6,6
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E104,6,6
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E104,5,6
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E106,5,23
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E108,5,465
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E103,5,5
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E107,5,12
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E104,5,26
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E108,5,10
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E102,5,69
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E106,5,512
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E103,5,6
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E104,5,262
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E102,4,69
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) KWIKPEN,10,E108,4,4
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E107,4,12
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E103,4,10
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E105,4,10
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E105,4,10
+2025,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E101,4,49
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E105,4,43
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E103,4,10
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E104,4,4
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E102,4,4
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E102,4,5
+2025,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E102,4,4
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E100,3,8
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E105,3,66
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) KWIKPEN,10,E109,3,5
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E107,3,12
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E104,3,26
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E106,3,308
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E100,3,5
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E105,3,43
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E100,3,7
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E105,3,10
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E100,3,8
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E101,3,36
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E100,3,7
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E103,3,7
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E100,3,3
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E103,3,195
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E105,3,63
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E104,3,279
+2025,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E10,3,6
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E101,3,121
+2025,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E108,3,832
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) CARTRIDGE,10,E109,2,5
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E103,2,5
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E105,2,4
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E105,2,4
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E103,2,5
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E102,2,10
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E103,2,10
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E104,2,2
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E102,2,2
+2025,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E106,2,2
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E107,2,18
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E109,2,26
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25,10,E108,2,17
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E109,2,16
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,MIXTARD 30 PENFILL,10,E107,2,2
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E105,2,10
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E106,2,3
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E105,2,66
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E106,2,3
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E107,2,18
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E104,2,9
+2025,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E106,2,154
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E10,2,6
+2025,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E10,2,2
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E102,2,62
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E103,2,128
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E106,2,2
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E105,1,66
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E102,1,1
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E104,1,139
+2025,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E107,1,75
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E108,1,17
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E103,1,7
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25,10,E103,1,7
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E103,1,5
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E100,1,1
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E102,1,10
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E106,1,3
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E107,1,9
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E109,1,15
+2025,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E102,1,1
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E10,1,2
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E105,1,66
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E107,1,591
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E100,1,1
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E101,1,1
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E101,1,2
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E103,1,6
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E101,1,2
+2025,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E100,1,7
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E104,1,9
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E100,1,8
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E10,1,2
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E104,1,16
+2025,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E105,1,10
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E102,1,5
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25,10,E105,1,46
+2025,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E106,1,3
+2025,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E100,1,5
+2025,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E10,1,1
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E10,1,1
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E100,1,8
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E102,1,69
+2025,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E105,1,1
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E106,1,512
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E10,1,6
+2025,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E100,1,8
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) CARTRIDGE,10,E108,1,4
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) CARTRIDGE,10,E102,1,2
+2025,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) KWIKPEN,10,E102,1,2
+2025,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E104,1,6
+2025,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E101,1,22
+2025,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E109,1,1761
+2025,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E102,1,7
+2025,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E101,1,1
+2025,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E100,1,5
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E109,2034,2034
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E109,1053,3939
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E109,1011,1894
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E109,1007,3939
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E109,912,965
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E109,659,3939
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E109,658,3939
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E109,642,3939
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E109,586,1500
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E109,571,1894
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E108,571,571
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E108,545,789
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E109,531,608
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E109,484,1500
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E106,484,484
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E108,455,1030
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E109,442,3939
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E107,429,606
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E107,375,375
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E106,365,556
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E109,312,1894
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E106,289,905
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E109,285,1500
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E106,263,905
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E109,255,3939
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E108,246,1030
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E107,246,674
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E104,216,289
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E108,201,789
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E109,181,1500
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E107,177,674
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E106,177,556
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E108,164,460
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E106,159,326
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E106,154,157
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E107,149,606
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E109,148,148
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E104,145,145
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E107,140,426
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E108,137,460
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E107,135,426
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E108,135,460
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E103,131,131
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E104,126,261
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E106,123,905
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E106,118,905
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E109,117,117
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E107,114,426
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E108,114,1030
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E107,112,112
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E106,111,905
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E109,107,1500
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E103,105,140
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E108,103,1030
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E109,93,151
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E103,89,193
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E108,88,1030
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E106,88,905
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E108,84,84
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E108,83,1030
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E107,79,674
+2024,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E109,78,965
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E104,78,146
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E107,78,78
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E108,76,78
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E107,70,674
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E106,69,326
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E106,68,326
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E104,68,261
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E107,67,674
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E109,67,67
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E104,65,289
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E106,63,326
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E107,63,674
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E109,60,151
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E107,58,426
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E105,58,58
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E105,57,75
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E107,53,53
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E108,53,53
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E109,52,608
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E101,51,51
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E107,49,93
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E107,48,57
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E106,47,905
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E108,46,460
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E107,46,46
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E102,45,62
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E103,44,131
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E108,44,52
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E108,44,44
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E101,43,110
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E104,42,146
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E101,41,43
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E105,39,78
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E103,39,131
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E105,37,42
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E108,36,1030
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E107,36,93
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E101,35,36
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E103,35,193
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E103,34,131
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E106,34,34
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E108,33,78
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E101,32,63
+2024,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E109,32,1894
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E104,30,30
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E103,29,140
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E104,29,29
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E105,29,78
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E105,28,31
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E106,28,28
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E109,27,1894
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E107,26,30
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E102,26,26
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E103,26,193
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E108,26,78
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E105,25,52
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E106,25,36
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E107,25,674
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E104,25,261
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E109,25,608
+2024,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E108,24,789
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E109,22,23
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E105,22,52
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E108,22,789
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E101,22,110
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E102,22,61
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E103,22,193
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E104,21,146
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E103,21,131
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E101,21,110
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E104,20,261
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E104,20,20
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E108,20,78
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E106,19,38
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E108,19,26
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E103,19,193
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E102,19,61
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E102,19,19
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E108,19,37
+2024,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E107,19,606
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E104,18,261
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E103,18,18
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E102,18,43
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E106,18,18
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E104,18,29
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E101,18,41
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E101,17,110
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E104,17,19
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E109,17,36
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E107,17,17
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E107,16,22
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E101,16,63
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E108,16,16
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E103,15,193
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E101,15,63
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E108,15,789
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E105,15,75
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E109,15,36
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E103,15,15
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E107,15,606
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E102,14,43
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E102,13,62
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E104,13,261
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E106,13,38
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E109,13,13
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E107,12,21
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E105,12,12
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E108,12,52
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E106,12,36
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E105,12,13
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E109,12,28
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E101,11,41
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E108,11,22
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E104,11,261
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E101,11,110
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E104,10,146
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E108,10,37
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E107,10,57
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E108,10,37
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E102,9,10
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E105,9,42
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E104,9,9
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E107,9,93
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E101,8,41
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E109,8,28
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E104,8,29
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E104,8,8
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E108,8,22
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E103,8,8
+2024,4,false,A10AE06,inzulin degludek,long_basal,TRESIBA,10,E100,8,8
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E103,8,8
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E102,8,8
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E105,8,8
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E109,8,28
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E106,8,38
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E102,8,12
+2024,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E106,8,556
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E102,7,43
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E102,7,43
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E102,7,61
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E102,7,61
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E106,7,556
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E103,7,10
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E108,7,26
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E106,7,556
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E101,7,110
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E106,7,326
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E105,6,52
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E102,6,6
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E105,6,6
+2024,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E103,6,140
+2024,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E108,5,78
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E107,5,30
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E101,5,41
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E103,5,9
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E102,5,61
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E107,5,21
+2024,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E106,5,157
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E107,4,22
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E109,4,36
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E105,4,11
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,MIXTARD 30 PENFILL,10,E107,4,5
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E106,4,7
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E105,4,78
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E102,4,4
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E102,4,5
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E100,4,4
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,10,E105,4,4
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E103,4,193
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E102,4,61
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E105,4,75
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E104,4,289
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E10,4,7
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E102,4,61
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E105,4,78
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) KWIKPEN,10,E109,4,6
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E107,4,21
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E104,4,7
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E103,4,10
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E105,4,11
+2024,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E104,4,289
+2024,4,false,H04AA01,glukagon,glucagon,BAQSIMI,10,E101,4,43
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV KWIKPEN,10,E100,3,7
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E101,3,41
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E108,3,22
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E103,3,9
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E103,3,10
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E106,3,7
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E109,3,23
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E105,3,31
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E101,3,3
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E103,3,10
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E100,3,7
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E103,3,9
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E104,3,7
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E104,3,7
+2024,4,false,A10AE04,inzulin glargin,long_basal,TOUJEO,10,E100,3,4
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP FLEXTOUCH,10,E100,3,8
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E104,3,29
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E103,3,10
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R KWIKPEN,10,E105,3,11
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E106,3,3
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E108,3,460
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25,10,E108,2,22
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E104,2,7
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E103,2,4
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E105,2,6
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E102,2,12
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E105,2,78
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS SOLOSTAR,10,E10,2,7
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E101,2,3
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E104,2,19
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E107,2,22
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E101,2,110
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E103,2,140
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E102,2,62
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) CARTRIDGE,10,E109,2,6
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) CARTRIDGE,10,E108,2,4
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E105,2,6
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E103,2,4
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E105,2,6
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E102,2,12
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E107,2,426
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) KWIKPEN,10,E108,2,4
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E102,2,3
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E104,2,2
+2024,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E102,2,62
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSUMAN BASAL SOLOSTAR,10,E104,1,7
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E100,1,7
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E104,1,7
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E106,1,4
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25,10,E106,1,4
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25,10,E103,1,9
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25,10,E109,1,36
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,MIXTARD 30 PENFILL,10,E106,1,1
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 PENFILL,10,E102,1,2
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E103,1,1
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID FLEXPEN,10,E100,1,8
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E102,1,62
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E107,1,606
+2024,4,false,A10AB06,inzulin glulisin,fast_bolus,APIDRA SOLOSTAR,10,E100,1,1
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E105,1,13
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR FLEXPEN,10,E101,1,3
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG KWIKPEN,10,E10,1,1
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50 KWIKPEN,10,E106,1,4
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG,10,E100,1,7
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID,10,E10,1,1
+2024,4,false,A10AE04,inzulin glargin,long_basal,LANTUS,10,E103,1,140
+2024,4,false,A10AE05,inzulin detemir,long_basal,LEVEMIR PENFILL,10,E102,1,10
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,99,E100,1,1
+2024,4,false,H04AA01,glukagon,glucagon,GLUCAGEN HYPOKIT,99,E108,1,1
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX50,10,E102,1,5
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,INSULATARD PENFILL,10,E106,1,3
+2024,4,false,A10AD05,inzulin aspart (kombinovaný / premix),premix,NOVOMIX 30 FLEXPEN,10,E102,1,2
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E106,1,4
+2024,4,false,A10AD04,inzulin lispro (kombinovaný / premix),premix,HUMALOG MIX25 KWIKPEN,10,E102,1,5
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,ACTRAPID PENFILL,10,E100,1,1
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PENFILL,10,E100,1,8
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,NOVORAPID PUMPCART,10,E100,1,8
+2024,4,false,A10AE56,inzulin degludek + liraglutid (T2D kombinace),basal_glp1_combo,XULTOPHY,10,E101,1,1
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E105,1,78
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP PENFILL,10,E100,1,8
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) CARTRIDGE,10,E107,1,5
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) CARTRIDGE,10,E102,1,2
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) CARTRIDGE,10,E106,1,3
+2024,4,false,A10AB01,inzulin humánní (rychle působící),fast_bolus,HUMULIN R CARTRIDGE,10,E101,1,36
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E102,1,1
+2024,4,false,A10AE04,inzulin glargin,long_basal,SEMGLEE,10,E105,1,75
+2024,4,false,A10AD06,inzulin degludek + aspart,premix,RYZODEG,10,E10,1,1
+2024,4,false,A10AB05,inzulin aspart,fast_bolus,FIASP,10,E100,1,8
+2024,4,false,A10AD01,inzulin humánní (kombinovaný / premix),premix,HUMULIN M3 (30/70) KWIKPEN,10,E102,1,2
+2024,4,false,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),basal_glp1_combo,SULIQUA,10,E103,1,1
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E10,1,7
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E106,1,3
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,HUMALOG JUNIOR KWIKPEN,10,E104,1,146
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E101,1,63
+2024,4,false,A10AE04,inzulin glargin,long_basal,ABASAGLAR,10,E100,1,4
+2024,4,false,A10AB04,inzulin lispro,fast_bolus,LYUMJEV,10,E105,1,52
+2024,4,false,A10AC01,inzulin humánní (střednědobý NPH),intermediate,HUMULIN N (NPH) KWIKPEN,10,E102,1,3

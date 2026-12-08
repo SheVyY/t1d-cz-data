@@ -1,0 +1,135 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-devices-e10.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-82: Zdravotnické prostředky s explicitní diagnózou E10 (2024–2026)",
+  "dc:description": "Roční počty unikátních pojištěnců s explicitně vykázanou diagnózou E10 podle kódu VZP a druhu dokladu, s historickým překladem vyřazených kódů. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč kódy ani podkódy MKN-10 (E100–E109, E1074). Na poukazech sk. 05 (doklad 13) je diagnóza vyplněna v 99,999 % záznamů; roky s max_quarter < 4 jsou předběžné.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Archiv/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a VZP ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "vzp_code",
+      "document_type",
+      "icd10"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok vykázání"
+      },
+      {
+        "name": "max_quarter",
+        "titles": "max_quarter",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Nejvyšší uzavřené čtvrtletí v daném roce (1–4)"
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "True, pokud rok nemá uzavřena všechna 4 čtvrtletí"
+      },
+      {
+        "name": "vzp_code",
+        "titles": "vzp_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Sedmimístný kód VZP"
+      },
+      {
+        "name": "category",
+        "titles": "category",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Kategorie pomůcky"
+      },
+      {
+        "name": "active_in_current_vzp",
+        "titles": "active_in_current_vzp",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Zda je kód aktivní v aktuálním číselníku VZP"
+      },
+      {
+        "name": "vzp_name",
+        "titles": "vzp_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název prostředku (vč. historického překladu 2024–2025)"
+      },
+      {
+        "name": "manufacturer",
+        "titles": "manufacturer",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR; prázdné u nezařazených položek)"
+      },
+      {
+        "name": "document_type",
+        "titles": "document_type",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Typ dokladu (např. 13 = poukaz, 03 = ZUM/ZULP)"
+      },
+      {
+        "name": "icd10",
+        "titles": "icd10",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Diagnóza MKN-10 (E10, E100–E109, případně 5znakové E1074)"
+      },
+      {
+        "name": "unique_patients_year",
+        "titles": "unique_patients_year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Počet unikátních pacientů v roce (nesčítat napříč kódy!)"
+      }
+    ]
+  }
+}

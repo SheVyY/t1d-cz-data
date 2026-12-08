@@ -1,0 +1,4071 @@
+{
+  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "source": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Otevrena-data-NR-04-79-diagnozy-odbornost.csv",
+  "sources": [
+    "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Otevrena-data-NR-04-79-diagnozy-odbornost.csv",
+    "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Archiv/Otevrena-data-NR-04-79-diagnozy-odbornost-2020.csv.gz",
+    "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Archiv/Otevrena-data-NR-04-79-diagnozy-odbornost-2010-2019.csv.gz"
+  ],
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "note": "Deduplikované počty unikátních pacientů s hlavní diagnózou E10 podle smluvní lékařské odbornosti a roku (ÚZIS NR-04-79, 2010–2025, ochrana malých buněk < 5 SDC). Nikdy nesčítejte pacienty napříč odbornostmi (tentýž pacient navštíví více oborů v jednom roce).",
+  "rows": [
+    {
+      "year": 2025,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 53353
+    },
+    {
+      "year": 2025,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 18986
+    },
+    {
+      "year": 2025,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 15484
+    },
+    {
+      "year": 2025,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 10539
+    },
+    {
+      "year": 2025,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 6997
+    },
+    {
+      "year": 2025,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 2202
+    },
+    {
+      "year": 2025,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1900
+    },
+    {
+      "year": 2025,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1572
+    },
+    {
+      "year": 2025,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1234
+    },
+    {
+      "year": 2025,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 749
+    },
+    {
+      "year": 2025,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 611
+    },
+    {
+      "year": 2025,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 563
+    },
+    {
+      "year": 2025,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 508
+    },
+    {
+      "year": 2025,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 487
+    },
+    {
+      "year": 2025,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 418
+    },
+    {
+      "year": 2025,
+      "specialty_code": "719",
+      "specialty_name_cs": "Urgentní příjem",
+      "specialty_name_en": "Emergency department",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 374
+    },
+    {
+      "year": 2025,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 343
+    },
+    {
+      "year": 2025,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 273
+    },
+    {
+      "year": 2025,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 259
+    },
+    {
+      "year": 2025,
+      "specialty_code": "006",
+      "specialty_name_cs": "Klinická farmacie",
+      "specialty_name_en": "Clinical pharmacy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 220
+    },
+    {
+      "year": 2025,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 174
+    },
+    {
+      "year": 2025,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 174
+    },
+    {
+      "year": 2025,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 141
+    },
+    {
+      "year": 2025,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 103
+    },
+    {
+      "year": 2025,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 91
+    },
+    {
+      "year": 2025,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 84
+    },
+    {
+      "year": 2025,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 67
+    },
+    {
+      "year": 2025,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 36
+    },
+    {
+      "year": 2025,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 26
+    },
+    {
+      "year": 2024,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 53762
+    },
+    {
+      "year": 2024,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 20481
+    },
+    {
+      "year": 2024,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 16586
+    },
+    {
+      "year": 2024,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 10753
+    },
+    {
+      "year": 2024,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 6325
+    },
+    {
+      "year": 2024,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 2578
+    },
+    {
+      "year": 2024,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1995
+    },
+    {
+      "year": 2024,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1661
+    },
+    {
+      "year": 2024,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1285
+    },
+    {
+      "year": 2024,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 746
+    },
+    {
+      "year": 2024,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 651
+    },
+    {
+      "year": 2024,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 504
+    },
+    {
+      "year": 2024,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 487
+    },
+    {
+      "year": 2024,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 487
+    },
+    {
+      "year": 2024,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 453
+    },
+    {
+      "year": 2024,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 449
+    },
+    {
+      "year": 2024,
+      "specialty_code": "719",
+      "specialty_name_cs": "Urgentní příjem",
+      "specialty_name_en": "Emergency department",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 389
+    },
+    {
+      "year": 2024,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 314
+    },
+    {
+      "year": 2024,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 311
+    },
+    {
+      "year": 2024,
+      "specialty_code": "006",
+      "specialty_name_cs": "Klinická farmacie",
+      "specialty_name_en": "Clinical pharmacy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 186
+    },
+    {
+      "year": 2024,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 139
+    },
+    {
+      "year": 2024,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 119
+    },
+    {
+      "year": 2024,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 112
+    },
+    {
+      "year": 2024,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 105
+    },
+    {
+      "year": 2024,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 92
+    },
+    {
+      "year": 2024,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 60
+    },
+    {
+      "year": 2024,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 45
+    },
+    {
+      "year": 2024,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 33
+    },
+    {
+      "year": 2024,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 20
+    },
+    {
+      "year": 2023,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 54119
+    },
+    {
+      "year": 2023,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 24615
+    },
+    {
+      "year": 2023,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 19144
+    },
+    {
+      "year": 2023,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 11561
+    },
+    {
+      "year": 2023,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 7058
+    },
+    {
+      "year": 2023,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 2852
+    },
+    {
+      "year": 2023,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 2093
+    },
+    {
+      "year": 2023,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1820
+    },
+    {
+      "year": 2023,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1282
+    },
+    {
+      "year": 2023,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 824
+    },
+    {
+      "year": 2023,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 637
+    },
+    {
+      "year": 2023,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 576
+    },
+    {
+      "year": 2023,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 567
+    },
+    {
+      "year": 2023,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 552
+    },
+    {
+      "year": 2023,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 515
+    },
+    {
+      "year": 2023,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 495
+    },
+    {
+      "year": 2023,
+      "specialty_code": "719",
+      "specialty_name_cs": "Urgentní příjem",
+      "specialty_name_en": "Emergency department",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 361
+    },
+    {
+      "year": 2023,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 310
+    },
+    {
+      "year": 2023,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 296
+    },
+    {
+      "year": 2023,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 159
+    },
+    {
+      "year": 2023,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 148
+    },
+    {
+      "year": 2023,
+      "specialty_code": "006",
+      "specialty_name_cs": "Klinická farmacie",
+      "specialty_name_en": "Clinical pharmacy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 129
+    },
+    {
+      "year": 2023,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 126
+    },
+    {
+      "year": 2023,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 115
+    },
+    {
+      "year": 2023,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 76
+    },
+    {
+      "year": 2023,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 63
+    },
+    {
+      "year": 2023,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 56
+    },
+    {
+      "year": 2023,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 40
+    },
+    {
+      "year": 2023,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 24
+    },
+    {
+      "year": 2022,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 57564
+    },
+    {
+      "year": 2022,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 29780
+    },
+    {
+      "year": 2022,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 20877
+    },
+    {
+      "year": 2022,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 12101
+    },
+    {
+      "year": 2022,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 7545
+    },
+    {
+      "year": 2022,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 3340
+    },
+    {
+      "year": 2022,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 2320
+    },
+    {
+      "year": 2022,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1849
+    },
+    {
+      "year": 2022,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1331
+    },
+    {
+      "year": 2022,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 857
+    },
+    {
+      "year": 2022,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 707
+    },
+    {
+      "year": 2022,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 604
+    },
+    {
+      "year": 2022,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 582
+    },
+    {
+      "year": 2022,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 576
+    },
+    {
+      "year": 2022,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 564
+    },
+    {
+      "year": 2022,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 515
+    },
+    {
+      "year": 2022,
+      "specialty_code": "719",
+      "specialty_name_cs": "Urgentní příjem",
+      "specialty_name_en": "Emergency department",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 384
+    },
+    {
+      "year": 2022,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 313
+    },
+    {
+      "year": 2022,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 306
+    },
+    {
+      "year": 2022,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 195
+    },
+    {
+      "year": 2022,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 137
+    },
+    {
+      "year": 2022,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 131
+    },
+    {
+      "year": 2022,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 117
+    },
+    {
+      "year": 2022,
+      "specialty_code": "006",
+      "specialty_name_cs": "Klinická farmacie",
+      "specialty_name_en": "Clinical pharmacy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 109
+    },
+    {
+      "year": 2022,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 69
+    },
+    {
+      "year": 2022,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 59
+    },
+    {
+      "year": 2022,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 42
+    },
+    {
+      "year": 2022,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 37
+    },
+    {
+      "year": 2022,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 23
+    },
+    {
+      "year": 2021,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 60869
+    },
+    {
+      "year": 2021,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 35441
+    },
+    {
+      "year": 2021,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 21544
+    },
+    {
+      "year": 2021,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 12531
+    },
+    {
+      "year": 2021,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 8657
+    },
+    {
+      "year": 2021,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 3794
+    },
+    {
+      "year": 2021,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 2548
+    },
+    {
+      "year": 2021,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1956
+    },
+    {
+      "year": 2021,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1242
+    },
+    {
+      "year": 2021,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 865
+    },
+    {
+      "year": 2021,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 822
+    },
+    {
+      "year": 2021,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 623
+    },
+    {
+      "year": 2021,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 604
+    },
+    {
+      "year": 2021,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 566
+    },
+    {
+      "year": 2021,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 548
+    },
+    {
+      "year": 2021,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 483
+    },
+    {
+      "year": 2021,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 337
+    },
+    {
+      "year": 2021,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 326
+    },
+    {
+      "year": 2021,
+      "specialty_code": "719",
+      "specialty_name_cs": "Urgentní příjem",
+      "specialty_name_en": "Emergency department",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 320
+    },
+    {
+      "year": 2021,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 289
+    },
+    {
+      "year": 2021,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 206
+    },
+    {
+      "year": 2021,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 152
+    },
+    {
+      "year": 2021,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 118
+    },
+    {
+      "year": 2021,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 116
+    },
+    {
+      "year": 2021,
+      "specialty_code": "006",
+      "specialty_name_cs": "Klinická farmacie",
+      "specialty_name_en": "Clinical pharmacy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 90
+    },
+    {
+      "year": 2021,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 54
+    },
+    {
+      "year": 2021,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 41
+    },
+    {
+      "year": 2021,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 22
+    },
+    {
+      "year": 2021,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 18
+    },
+    {
+      "year": 2020,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 72053
+    },
+    {
+      "year": 2020,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 40362
+    },
+    {
+      "year": 2020,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 21951
+    },
+    {
+      "year": 2020,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 14677
+    },
+    {
+      "year": 2020,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 9828
+    },
+    {
+      "year": 2020,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4082
+    },
+    {
+      "year": 2020,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 2906
+    },
+    {
+      "year": 2020,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 2209
+    },
+    {
+      "year": 2020,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1229
+    },
+    {
+      "year": 2020,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1197
+    },
+    {
+      "year": 2020,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 905
+    },
+    {
+      "year": 2020,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 711
+    },
+    {
+      "year": 2020,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 683
+    },
+    {
+      "year": 2020,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 651
+    },
+    {
+      "year": 2020,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 525
+    },
+    {
+      "year": 2020,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 516
+    },
+    {
+      "year": 2020,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 336
+    },
+    {
+      "year": 2020,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 326
+    },
+    {
+      "year": 2020,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 314
+    },
+    {
+      "year": 2020,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 271
+    },
+    {
+      "year": 2020,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 146
+    },
+    {
+      "year": 2020,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 106
+    },
+    {
+      "year": 2020,
+      "specialty_code": "006",
+      "specialty_name_cs": "Klinická farmacie",
+      "specialty_name_en": "Clinical pharmacy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 88
+    },
+    {
+      "year": 2020,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 83
+    },
+    {
+      "year": 2020,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 66
+    },
+    {
+      "year": 2020,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 46
+    },
+    {
+      "year": 2020,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 32
+    },
+    {
+      "year": 2020,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 23
+    },
+    {
+      "year": 2019,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 81848
+    },
+    {
+      "year": 2019,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 44215
+    },
+    {
+      "year": 2019,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 24876
+    },
+    {
+      "year": 2019,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 16756
+    },
+    {
+      "year": 2019,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 10202
+    },
+    {
+      "year": 2019,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 3896
+    },
+    {
+      "year": 2019,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 3518
+    },
+    {
+      "year": 2019,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 2580
+    },
+    {
+      "year": 2019,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1591
+    },
+    {
+      "year": 2019,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 1209
+    },
+    {
+      "year": 2019,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1164
+    },
+    {
+      "year": 2019,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 899
+    },
+    {
+      "year": 2019,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 778
+    },
+    {
+      "year": 2019,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 745
+    },
+    {
+      "year": 2019,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 675
+    },
+    {
+      "year": 2019,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 413
+    },
+    {
+      "year": 2019,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 372
+    },
+    {
+      "year": 2019,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 359
+    },
+    {
+      "year": 2019,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 322
+    },
+    {
+      "year": 2019,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 247
+    },
+    {
+      "year": 2019,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 154
+    },
+    {
+      "year": 2019,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 99
+    },
+    {
+      "year": 2019,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 94
+    },
+    {
+      "year": 2019,
+      "specialty_code": "006",
+      "specialty_name_cs": "Klinická farmacie",
+      "specialty_name_en": "Clinical pharmacy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 77
+    },
+    {
+      "year": 2019,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 71
+    },
+    {
+      "year": 2019,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 66
+    },
+    {
+      "year": 2019,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 44
+    },
+    {
+      "year": 2019,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 32
+    },
+    {
+      "year": 2018,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 85934
+    },
+    {
+      "year": 2018,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 47949
+    },
+    {
+      "year": 2018,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 25758
+    },
+    {
+      "year": 2018,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 17136
+    },
+    {
+      "year": 2018,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 10969
+    },
+    {
+      "year": 2018,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4109
+    },
+    {
+      "year": 2018,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 3929
+    },
+    {
+      "year": 2018,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 2904
+    },
+    {
+      "year": 2018,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1559
+    },
+    {
+      "year": 2018,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 1465
+    },
+    {
+      "year": 2018,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1117
+    },
+    {
+      "year": 2018,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 878
+    },
+    {
+      "year": 2018,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 831
+    },
+    {
+      "year": 2018,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 817
+    },
+    {
+      "year": 2018,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 710
+    },
+    {
+      "year": 2018,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 480
+    },
+    {
+      "year": 2018,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 386
+    },
+    {
+      "year": 2018,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 351
+    },
+    {
+      "year": 2018,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 293
+    },
+    {
+      "year": 2018,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 229
+    },
+    {
+      "year": 2018,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 145
+    },
+    {
+      "year": 2018,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 98
+    },
+    {
+      "year": 2018,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 94
+    },
+    {
+      "year": 2018,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 80
+    },
+    {
+      "year": 2018,
+      "specialty_code": "006",
+      "specialty_name_cs": "Klinická farmacie",
+      "specialty_name_en": "Clinical pharmacy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 61
+    },
+    {
+      "year": 2018,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 48
+    },
+    {
+      "year": 2018,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 39
+    },
+    {
+      "year": 2018,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 30
+    },
+    {
+      "year": 2017,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 88489
+    },
+    {
+      "year": 2017,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 50253
+    },
+    {
+      "year": 2017,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 26662
+    },
+    {
+      "year": 2017,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 17052
+    },
+    {
+      "year": 2017,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 11901
+    },
+    {
+      "year": 2017,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4325
+    },
+    {
+      "year": 2017,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4036
+    },
+    {
+      "year": 2017,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 3136
+    },
+    {
+      "year": 2017,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 1661
+    },
+    {
+      "year": 2017,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1574
+    },
+    {
+      "year": 2017,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1110
+    },
+    {
+      "year": 2017,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 935
+    },
+    {
+      "year": 2017,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 879
+    },
+    {
+      "year": 2017,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 864
+    },
+    {
+      "year": 2017,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 788
+    },
+    {
+      "year": 2017,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 533
+    },
+    {
+      "year": 2017,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 437
+    },
+    {
+      "year": 2017,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 421
+    },
+    {
+      "year": 2017,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 309
+    },
+    {
+      "year": 2017,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 210
+    },
+    {
+      "year": 2017,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 155
+    },
+    {
+      "year": 2017,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 89
+    },
+    {
+      "year": 2017,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 83
+    },
+    {
+      "year": 2017,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 76
+    },
+    {
+      "year": 2017,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 45
+    },
+    {
+      "year": 2017,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 40
+    },
+    {
+      "year": 2017,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 26
+    },
+    {
+      "year": 2016,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 88904
+    },
+    {
+      "year": 2016,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 54088
+    },
+    {
+      "year": 2016,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 27119
+    },
+    {
+      "year": 2016,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 17956
+    },
+    {
+      "year": 2016,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 12606
+    },
+    {
+      "year": 2016,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4268
+    },
+    {
+      "year": 2016,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4257
+    },
+    {
+      "year": 2016,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 3343
+    },
+    {
+      "year": 2016,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 1847
+    },
+    {
+      "year": 2016,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1563
+    },
+    {
+      "year": 2016,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1099
+    },
+    {
+      "year": 2016,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 943
+    },
+    {
+      "year": 2016,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 905
+    },
+    {
+      "year": 2016,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 700
+    },
+    {
+      "year": 2016,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 698
+    },
+    {
+      "year": 2016,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 546
+    },
+    {
+      "year": 2016,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 426
+    },
+    {
+      "year": 2016,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 390
+    },
+    {
+      "year": 2016,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 323
+    },
+    {
+      "year": 2016,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 223
+    },
+    {
+      "year": 2016,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 143
+    },
+    {
+      "year": 2016,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 97
+    },
+    {
+      "year": 2016,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 88
+    },
+    {
+      "year": 2016,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 80
+    },
+    {
+      "year": 2016,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 48
+    },
+    {
+      "year": 2016,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 30
+    },
+    {
+      "year": 2016,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 29
+    },
+    {
+      "year": 2015,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 90155
+    },
+    {
+      "year": 2015,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 54808
+    },
+    {
+      "year": 2015,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 27534
+    },
+    {
+      "year": 2015,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 19210
+    },
+    {
+      "year": 2015,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 12826
+    },
+    {
+      "year": 2015,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4630
+    },
+    {
+      "year": 2015,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4377
+    },
+    {
+      "year": 2015,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 3630
+    },
+    {
+      "year": 2015,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 2110
+    },
+    {
+      "year": 2015,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1600
+    },
+    {
+      "year": 2015,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1124
+    },
+    {
+      "year": 2015,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1008
+    },
+    {
+      "year": 2015,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 913
+    },
+    {
+      "year": 2015,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 640
+    },
+    {
+      "year": 2015,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 585
+    },
+    {
+      "year": 2015,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 567
+    },
+    {
+      "year": 2015,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 455
+    },
+    {
+      "year": 2015,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 452
+    },
+    {
+      "year": 2015,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 393
+    },
+    {
+      "year": 2015,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 285
+    },
+    {
+      "year": 2015,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 149
+    },
+    {
+      "year": 2015,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 113
+    },
+    {
+      "year": 2015,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 110
+    },
+    {
+      "year": 2015,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 106
+    },
+    {
+      "year": 2015,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 40
+    },
+    {
+      "year": 2015,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 37
+    },
+    {
+      "year": 2015,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 21
+    },
+    {
+      "year": 2014,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 92159
+    },
+    {
+      "year": 2014,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 58911
+    },
+    {
+      "year": 2014,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 28303
+    },
+    {
+      "year": 2014,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 20452
+    },
+    {
+      "year": 2014,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 11404
+    },
+    {
+      "year": 2014,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 5017
+    },
+    {
+      "year": 2014,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4403
+    },
+    {
+      "year": 2014,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4003
+    },
+    {
+      "year": 2014,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 2608
+    },
+    {
+      "year": 2014,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1511
+    },
+    {
+      "year": 2014,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1059
+    },
+    {
+      "year": 2014,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1057
+    },
+    {
+      "year": 2014,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1051
+    },
+    {
+      "year": 2014,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 881
+    },
+    {
+      "year": 2014,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 668
+    },
+    {
+      "year": 2014,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 590
+    },
+    {
+      "year": 2014,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 466
+    },
+    {
+      "year": 2014,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 407
+    },
+    {
+      "year": 2014,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 395
+    },
+    {
+      "year": 2014,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 362
+    },
+    {
+      "year": 2014,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 155
+    },
+    {
+      "year": 2014,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 118
+    },
+    {
+      "year": 2014,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 115
+    },
+    {
+      "year": 2014,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 82
+    },
+    {
+      "year": 2014,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 42
+    },
+    {
+      "year": 2014,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 41
+    },
+    {
+      "year": 2014,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 34
+    },
+    {
+      "year": 2014,
+      "specialty_code": "911",
+      "specialty_name_cs": "Všeobecná a podiatrická sestra (samostatná odb. 911)",
+      "specialty_name_en": "General and podiatry nurse (standalone code 911)",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "primary",
+      "unique_patients": null
+    },
+    {
+      "year": 2013,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 92022
+    },
+    {
+      "year": 2013,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 61789
+    },
+    {
+      "year": 2013,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 27963
+    },
+    {
+      "year": 2013,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 21744
+    },
+    {
+      "year": 2013,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 11477
+    },
+    {
+      "year": 2013,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 5033
+    },
+    {
+      "year": 2013,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4402
+    },
+    {
+      "year": 2013,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4050
+    },
+    {
+      "year": 2013,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 2963
+    },
+    {
+      "year": 2013,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1573
+    },
+    {
+      "year": 2013,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1298
+    },
+    {
+      "year": 2013,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1226
+    },
+    {
+      "year": 2013,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1103
+    },
+    {
+      "year": 2013,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 915
+    },
+    {
+      "year": 2013,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 770
+    },
+    {
+      "year": 2013,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 694
+    },
+    {
+      "year": 2013,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 412
+    },
+    {
+      "year": 2013,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 391
+    },
+    {
+      "year": 2013,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 359
+    },
+    {
+      "year": 2013,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 344
+    },
+    {
+      "year": 2013,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 163
+    },
+    {
+      "year": 2013,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 152
+    },
+    {
+      "year": 2013,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 107
+    },
+    {
+      "year": 2013,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 102
+    },
+    {
+      "year": 2013,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 47
+    },
+    {
+      "year": 2013,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 26
+    },
+    {
+      "year": 2013,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 20
+    },
+    {
+      "year": 2013,
+      "specialty_code": "911",
+      "specialty_name_cs": "Všeobecná a podiatrická sestra (samostatná odb. 911)",
+      "specialty_name_en": "General and podiatry nurse (standalone code 911)",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "primary",
+      "unique_patients": null
+    },
+    {
+      "year": 2012,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 92006
+    },
+    {
+      "year": 2012,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 66550
+    },
+    {
+      "year": 2012,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 27914
+    },
+    {
+      "year": 2012,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 19573
+    },
+    {
+      "year": 2012,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 11358
+    },
+    {
+      "year": 2012,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4969
+    },
+    {
+      "year": 2012,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4537
+    },
+    {
+      "year": 2012,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4119
+    },
+    {
+      "year": 2012,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 2918
+    },
+    {
+      "year": 2012,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1577
+    },
+    {
+      "year": 2012,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1482
+    },
+    {
+      "year": 2012,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1299
+    },
+    {
+      "year": 2012,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1256
+    },
+    {
+      "year": 2012,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 952
+    },
+    {
+      "year": 2012,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 820
+    },
+    {
+      "year": 2012,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 645
+    },
+    {
+      "year": 2012,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 542
+    },
+    {
+      "year": 2012,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 461
+    },
+    {
+      "year": 2012,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 403
+    },
+    {
+      "year": 2012,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 334
+    },
+    {
+      "year": 2012,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 168
+    },
+    {
+      "year": 2012,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 154
+    },
+    {
+      "year": 2012,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 149
+    },
+    {
+      "year": 2012,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 147
+    },
+    {
+      "year": 2012,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 53
+    },
+    {
+      "year": 2012,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 37
+    },
+    {
+      "year": 2012,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 16
+    },
+    {
+      "year": 2012,
+      "specialty_code": "911",
+      "specialty_name_cs": "Všeobecná a podiatrická sestra (samostatná odb. 911)",
+      "specialty_name_en": "General and podiatry nurse (standalone code 911)",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "primary",
+      "unique_patients": null
+    },
+    {
+      "year": 2011,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 90099
+    },
+    {
+      "year": 2011,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 68961
+    },
+    {
+      "year": 2011,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 28526
+    },
+    {
+      "year": 2011,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 19576
+    },
+    {
+      "year": 2011,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 11822
+    },
+    {
+      "year": 2011,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 5071
+    },
+    {
+      "year": 2011,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4548
+    },
+    {
+      "year": 2011,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4237
+    },
+    {
+      "year": 2011,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 2998
+    },
+    {
+      "year": 2011,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1556
+    },
+    {
+      "year": 2011,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1468
+    },
+    {
+      "year": 2011,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1363
+    },
+    {
+      "year": 2011,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1246
+    },
+    {
+      "year": 2011,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 932
+    },
+    {
+      "year": 2011,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 784
+    },
+    {
+      "year": 2011,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 748
+    },
+    {
+      "year": 2011,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 546
+    },
+    {
+      "year": 2011,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 530
+    },
+    {
+      "year": 2011,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 405
+    },
+    {
+      "year": 2011,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 333
+    },
+    {
+      "year": 2011,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 206
+    },
+    {
+      "year": 2011,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 160
+    },
+    {
+      "year": 2011,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 150
+    },
+    {
+      "year": 2011,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 138
+    },
+    {
+      "year": 2011,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 39
+    },
+    {
+      "year": 2011,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 39
+    },
+    {
+      "year": 2011,
+      "specialty_code": "916",
+      "specialty_name_cs": "Nutriční terapeut",
+      "specialty_name_en": "Dietitian (nutrition therapy)",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 6
+    },
+    {
+      "year": 2011,
+      "specialty_code": "911",
+      "specialty_name_cs": "Všeobecná a podiatrická sestra (samostatná odb. 911)",
+      "specialty_name_en": "General and podiatry nurse (standalone code 911)",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "primary",
+      "unique_patients": null
+    },
+    {
+      "year": 2010,
+      "specialty_code": "103",
+      "specialty_name_cs": "Diabetologie",
+      "specialty_name_en": "Diabetology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 86033
+    },
+    {
+      "year": 2010,
+      "specialty_code": "801",
+      "specialty_name_cs": "Klinická biochemie",
+      "specialty_name_en": "Clinical biochemistry",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 72935
+    },
+    {
+      "year": 2010,
+      "specialty_code": "705",
+      "specialty_name_cs": "Oftalmologie (oční)",
+      "specialty_name_en": "Ophthalmology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 27974
+    },
+    {
+      "year": 2010,
+      "specialty_code": "101",
+      "specialty_name_cs": "Vnitřní lékařství",
+      "specialty_name_en": "Internal medicine",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 19876
+    },
+    {
+      "year": 2010,
+      "specialty_code": "001",
+      "specialty_name_cs": "Všeobecné praktické lékařství",
+      "specialty_name_en": "General practice (adults)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 12861
+    },
+    {
+      "year": 2010,
+      "specialty_code": "501",
+      "specialty_name_cs": "Chirurgie",
+      "specialty_name_en": "Surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4961
+    },
+    {
+      "year": 2010,
+      "specialty_code": "925",
+      "specialty_name_cs": "Domácí zdravotní péče",
+      "specialty_name_en": "Home nursing care",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 4733
+    },
+    {
+      "year": 2010,
+      "specialty_code": "209",
+      "specialty_name_cs": "Neurologie",
+      "specialty_name_en": "Neurology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 4480
+    },
+    {
+      "year": 2010,
+      "specialty_code": "1H1",
+      "specialty_name_cs": "Vnitřní lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Internal medicine (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 3259
+    },
+    {
+      "year": 2010,
+      "specialty_code": "913",
+      "specialty_name_cs": "Ošetřovatelská péče v sociálních službách",
+      "specialty_name_en": "Nursing care in social services",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1635
+    },
+    {
+      "year": 2010,
+      "specialty_code": "809",
+      "specialty_name_cs": "Radiodiagnostika",
+      "specialty_name_en": "Radiology and imaging",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 1485
+    },
+    {
+      "year": 2010,
+      "specialty_code": "301",
+      "specialty_name_cs": "Dětské lékařství (ambulantní)",
+      "specialty_name_en": "Pediatrics (outpatient)",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 1229
+    },
+    {
+      "year": 2010,
+      "specialty_code": "108",
+      "specialty_name_cs": "Nefrologie",
+      "specialty_name_en": "Nephrology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 1192
+    },
+    {
+      "year": 2010,
+      "specialty_code": "1F1",
+      "specialty_name_cs": "Vnitřní lékařství (standardní lůžka F typu)",
+      "specialty_name_en": "Internal medicine (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 1086
+    },
+    {
+      "year": 2010,
+      "specialty_code": "104",
+      "specialty_name_cs": "Endokrinologie",
+      "specialty_name_en": "Endocrinology",
+      "specialty_group": "core_diabetes",
+      "suppression_flag": "none",
+      "unique_patients": 784
+    },
+    {
+      "year": 2010,
+      "specialty_code": "102",
+      "specialty_name_cs": "Angiologie",
+      "specialty_name_en": "Angiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 614
+    },
+    {
+      "year": 2010,
+      "specialty_code": "818",
+      "specialty_name_cs": "Hematologická laboratoř",
+      "specialty_name_en": "Hematology laboratory",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "none",
+      "unique_patients": 574
+    },
+    {
+      "year": 2010,
+      "specialty_code": "107",
+      "specialty_name_cs": "Kardiologie",
+      "specialty_name_en": "Cardiology",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 507
+    },
+    {
+      "year": 2010,
+      "specialty_code": "002",
+      "specialty_name_cs": "Praktické lékařství pro děti a dorost",
+      "specialty_name_en": "General pediatrics (PLDD)",
+      "specialty_group": "primary_care",
+      "suppression_flag": "none",
+      "unique_patients": 362
+    },
+    {
+      "year": 2010,
+      "specialty_code": "504",
+      "specialty_name_cs": "Cévní chirurgie",
+      "specialty_name_en": "Vascular surgery",
+      "specialty_group": "screening_complications",
+      "suppression_flag": "none",
+      "unique_patients": 336
+    },
+    {
+      "year": 2010,
+      "specialty_code": "3F1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče)",
+      "specialty_name_en": "Pediatrics (inpatient/hospital)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 202
+    },
+    {
+      "year": 2010,
+      "specialty_code": "1F3",
+      "specialty_name_cs": "Diabetologie (standardní lůžka F typu)",
+      "specialty_name_en": "Diabetology (standard inpatient)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 182
+    },
+    {
+      "year": 2010,
+      "specialty_code": "902",
+      "specialty_name_cs": "Fyzioterapie",
+      "specialty_name_en": "Physiotherapy",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 170
+    },
+    {
+      "year": 2010,
+      "specialty_code": "3H1",
+      "specialty_name_cs": "Dětské lékařství (lůžková péče H typu)",
+      "specialty_name_en": "Pediatrics (inpatient H-type)",
+      "specialty_group": "inpatient_acute",
+      "suppression_flag": "none",
+      "unique_patients": 169
+    },
+    {
+      "year": 2010,
+      "specialty_code": "901",
+      "specialty_name_cs": "Klinická psychologie",
+      "specialty_name_en": "Clinical psychology",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 50
+    },
+    {
+      "year": 2010,
+      "specialty_code": "603",
+      "specialty_name_cs": "Gynekologie a porodnictví",
+      "specialty_name_en": "Gynecology and obstetrics",
+      "specialty_group": "multidisciplinary",
+      "suppression_flag": "none",
+      "unique_patients": 33
+    },
+    {
+      "year": 2010,
+      "specialty_code": "911",
+      "specialty_name_cs": "Všeobecná a podiatrická sestra (samostatná odb. 911)",
+      "specialty_name_en": "General and podiatry nurse (standalone code 911)",
+      "specialty_group": "diagnostics_nursing",
+      "suppression_flag": "primary",
+      "unique_patients": null
+    }
+  ]
+}

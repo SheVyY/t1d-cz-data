@@ -1,0 +1,119 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-insulins-products-by-age.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-80: Záchranný glukagon (nosní vs. injekční) a inzuliny podle přípravku a věku (2024–2026)",
+  "dc:description": "Celopopulační roční počty unikátních pojištěnců podle přesného názvu přípravku a 10leté věkové skupiny (sloupec rok_nazev_vek, bez zkreslení 84,5 % chybějících diagnóz na eReceptech): rozlišuje nosní glukagon (Baqsimi) vs. injekční (GlucaGen), ultra-rychlá prandiální analoga (Fiasp, Lyumjev) a 2. generaci bazálů (Toujeo, Tresiba). METODIKA ÚZIS: Jeden pacient může během roku přejít mezi přípravky nebo kombinovat bazální a bolusový inzulin; hodnoty unique_patients_name_year NIKDY nesčítejte napříč přípravky ani řádky. Roky s max_quarter < 4 (2026 Q1–Q2) jsou předběžné a zejména u glukagonu (preskripce po 1–2 letech) nelze půlrok přímo srovnávat s celým rokem.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Archiv/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "atc",
+      "medicine_name",
+      "age_group_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok"
+      },
+      {
+        "name": "max_quarter",
+        "titles": "max_quarter",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Nejvyšší uzavřené čtvrtletí (1–4)"
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Předběžný neúplný rok"
+      },
+      {
+        "name": "atc",
+        "titles": "atc",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "ATC kód (A10A* nebo H04AA01)"
+      },
+      {
+        "name": "substance_name",
+        "titles": "substance_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Účinná látka dle WHO ATC / SÚKL"
+      },
+      {
+        "name": "product_class",
+        "titles": "product_class",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Klinická třída přípravku (glucagon_nasal, glucagon_injectable, ultrarapid_bolus, standard_rapid_bolus, second_gen_basal, first_gen_basal, human_or_premix, basal_glp1_combo)"
+      },
+      {
+        "name": "medicine_name",
+        "titles": "medicine_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název léčivého přípravku dle SÚKL / ÚZIS (např. BAQSIMI, GLUCAGEN HYPOKIT, FIASP FLEXTOUCH)"
+      },
+      {
+        "name": "age_group_code",
+        "titles": "age_group_code",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "8místný kód věkové skupiny NZIS"
+      },
+      {
+        "name": "age_group",
+        "titles": "age_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Čitelný štítek 10leté věkové skupiny"
+      },
+      {
+        "name": "unique_patients_name_year",
+        "titles": "unique_patients_name_year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní pacienti v roce pro daný název přípravku a věk (rok_nazev_vek; nesčítat!)"
+      }
+    ]
+  }
+}

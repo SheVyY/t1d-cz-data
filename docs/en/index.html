@@ -1,0 +1,3342 @@
+<!doctype html>
+<html lang="en" data-root-prefix="../..">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>t1d-cz-data: Open Data on Type 1 Diabetes in Czechia</title>
+    <link rel="canonical" href="https://data.sjednickou.cz/docs/en/" />
+    <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/" />
+    <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta
+      name="description"
+      content="Open, reproducible public health dataset on type 1 diabetes (ICD-10 E10) in Czechia from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="t1d-cz-data" />
+    <meta
+      property="og:title"
+      content="Type 1 Diabetes in Czechia: Open Data (ÚZIS ČR, CZSO, VZP ČR &amp; SÚKL)"
+    />
+    <meta
+      property="og:description"
+      content="42 processed tables from 118.30M public register rows (ÚZIS ČR, CZSO, VZP ČR, SÚKL, 1994–2026): 98.6% CGM/FGM in youth 0–19, 4-character E10.1 DKA series, 7-insurer device reimbursements (2.68B CZK), live 2026 VZP copay explorer & 77 Czech districts. CC BY 4.0."
+    />
+    <meta property="og:url" content="https://data.sjednickou.cz/docs/en/" />
+    <meta property="og:image" content="https://data.sjednickou.cz/docs/en/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR & SUKL, CC BY 4.0)"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Type 1 Diabetes in Czechia: Open Data (UZIS CR, CZSO, VZP CR & SUKL)"
+    />
+    <meta
+      name="twitter:description"
+      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 25 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
+    />
+    <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title="t1d-cz-data: Monthly VZP Reimbursement Changes (Atom feed)"
+      href="../vzp-feed.xml"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org/",
+        "@type": "Dataset",
+        "name": "t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)",
+        "alternateName": "Otevřená data o diabetu 1. typu v České republice (ÚZIS ČR + ČSÚ + VZP ČR + SÚKL)",
+        "description": "Reproducible, anonymized open public-health datasets on type 1 diabetes (ICD-10 E10) in Czechia from 12 official datasets across 4 UZIS CR registers (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/30, NRHOSP NR-05-01, NRPZS NR-01-06), CZSO DataStat OBY02D, SUKL eRecept/DLP, and the VZP CR Group 05 reimbursement catalog. No direct patient PII.",
+        "url": "https://github.com/SheVyY/t1d-cz-data",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "cs"],
+        "temporalCoverage": "1994/2026",
+        "spatialCoverage": {
+          "@type": "Place",
+          "name": "Czech Republic"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Sebastian Hozák",
+          "url": "https://github.com/SheVyY"
+        },
+        "isBasedOn": [
+          "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz",
+          "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Otevrena-data-NR-04-77-vykony-diagnoza.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Otevrena-data-NR-04-79-diagnozy-odbornost.csv",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/Otevrena-data-NR-04-46-poukazy-zdravotnicke-prostredky-okres-predepsani-vydej-bydliste.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/Otevrena-data-NR-04-40-hospitalizacni-pripady-akutni-pece-dg4znaky.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz",
+          "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
+          "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
+          "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky",
+          "https://opendata.sukl.gov.cz/katalog-otevrenych-dat",
+          "https://opendata.sukl.gov.cz/katalog-otevrenych-dat/databaze-lecivych-pripravku-dlp"
+        ],
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "name": "Excel Overview (18 sheets)",
+            "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "contentUrl": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "Full Excel Workbook (44 sheets)",
+            "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "contentUrl": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/datapackage.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/ld+json",
+            "contentUrl": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/catalog.dcat.jsonld"
+          }
+        ]
+      }
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/vega@6.4.0/build/vega.min.js"
+      integrity="sha384-VKdcJr3ZaBIJMbVcopTAI/JEuUkSY6qnwVu9iLuw0DnQ9gQ1JjsfZJhXFQAgNi43"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/vega-interpreter@1.2.1/build/vega-interpreter.min.js"
+      integrity="sha384-4378an+z4dV5Q/Q5N11pn5Ciqbz3pQNJgStRyHWBwVQEIkV3q4vQEyda7OkUJoMQ"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/build/vega-lite.min.js"
+      integrity="sha384-pV2l7nzmyxZh02knvUH7N8zvtyCYsYiGt+SsE/emG/dFiBI6G0YJZFZ2FzEX72P3"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/vega-embed@7.4.0/build/vega-embed.min.js"
+      integrity="sha384-hiU6oY6F3PF7YveRvOwKIAv7+mSYoOwrAFmJrfrlAyNOwvhqFts9SMptMsznvGz8"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script type="module" src="../app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="sr-only" aria-live="polite" id="live-status"></div>
+    <div class="top-bar">
+      <div class="wrap">
+        <nav aria-label="Main navigation">
+          <a class="brand" href="./index.html">t1d-cz-data</a>
+          <div class="nav-links">
+            <a href="./index.html" aria-current="page">Overview &amp; Charts</a>
+            <a href="./devices.html">Devices &amp; Cap</a>
+            <a href="./districts.html">77 Districts</a>
+            <a href="./methodology.html">Methodology &amp; Data</a>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <a href="../index.html" lang="cs" hreflang="cs" aria-label="Přepnout do české verze">
+              <svg
+                class="nav-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.25" />
+                <ellipse cx="8" cy="8" rx="2.8" ry="6.25" />
+                <path d="M2 8h12M2.8 5h10.4M2.8 11h10.4" />
+              </svg>
+              <span>Česky</span>
+            </a>
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Source repository on GitHub"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <header>
+      <div class="wrap">
+        <h1>Open Data on Type 1 Diabetes in Czechia</h1>
+        <p class="lead">
+          An independent public overview of type 1 diabetes (ICD-10 E10) care in Czechia from
+          official ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers: 25 interactive charts, a 2026 device
+          copay calculator, and all 77 Czech districts.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="../../data/excel/t1d-cz-prehled.xlsx" download>
+            Download Excel Overview (18 sheets)
+          </a>
+          <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download>
+            Full Excel Workbook (44 sheets)
+          </a>
+        </div>
+        <p class="meta-strip">
+          <span id="meta-date"
+            >Updated from official ÚZIS ČR, CZSO, VZP ČR &amp; SÚKL registers</span
+          >
+          · 118.30M source rows · 42 tables · No patient-level personal data ·
+          <a href="./methodology.html#press">Press</a> ·
+          <a href="./methodology.html#glossary">Glossary</a> · License:
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY 4.0</a
+          >
+        </p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="findings-section" aria-labelledby="findings-heading">
+        <h2 id="findings-heading" class="findings-heading">Key findings at a glance</h2>
+        <ul class="findings-list">
+          <li>
+            <span class="finding-kicker">Sensors in youth &amp; under 40</span>
+            <span class="finding-num">98.6% / 87.2%</span>
+            <span class="finding-text"
+              >Insulin-only youth 0–19 (11.6% in 2015) and the broader 0–39 group with a CGM/FGM
+              sensor in 2025.</span
+            >
+            <a class="finding-jump" href="#sekce-trendy">View chart ↓</a>
+          </li>
+          <li>
+            <span class="finding-kicker">Pediatric pumps by region</span>
+            <span class="finding-num">40–70%</span>
+            <span class="finding-text"
+              >Range across 13 published Czech regions. Reflects center distribution and family
+              choice, not care quality.</span
+            >
+            <a class="finding-jump" href="#sekce-kraje">View chart ↓</a>
+          </li>
+          <li>
+            <span class="finding-kicker">Childhood vs. adult onset</span>
+            <span class="finding-num">60.0% vs. 40.0%</span>
+            <span class="finding-text"
+              >Persistent new insulin-only records under age 40 (2015–2024): ages 0–19 vs. young
+              adults 20–39.</span
+            >
+            <a class="finding-jump" href="#sekce-zachyt">View chart ↓</a>
+          </li>
+          <li>
+            <span class="finding-kicker">Individual vs. group education</span>
+            <span class="finding-num">43,733 vs. 146</span>
+            <span class="finding-text"
+              >Patients billed for individual education under E10 in 2025 vs. contracted team group
+              education (50,666 had a targeted visit).</span
+            >
+            <a class="finding-jump" href="#sekce-prevence">View chart ↓</a>
+          </li>
+          <li>
+            <span class="finding-kicker">Acute ketoacidosis (DKA)</span>
+            <span class="finding-num">971 cases/yr</span>
+            <span class="finding-text"
+              >Inpatient E10.1 episodes in 2025 (395 in youth 0–19); diabetic coma (E10.0) dropped
+              7.3× over 16 years.</span
+            >
+            <a class="finding-jump" href="#sekce-dka">View chart ↓</a>
+          </li>
+          <li>
+            <span class="finding-kicker">Annual 7-insurer device spend</span>
+            <span class="finding-num">2.68B CZK</span>
+            <span class="finding-text"
+              >Nominal 2025 spend on Group 05 diabetes devices (+48% over 4 years, 2021–2025, incl.
+              T2D; sensors 55%).</span
+            >
+            <a class="finding-jump" href="#sekce-pomucky">View chart ↓</a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="uvod-pribeh" class="story-section" aria-labelledby="story-heading">
+        <div class="story-head">
+          <div>
+            <h2 id="story-heading">Four key findings</h2>
+            <p class="story-sub">
+              A step-by-step briefing across ÚZIS, CZSO, and VZP registers. Navigate by clicking or
+              using the keyboard arrow keys.
+            </p>
+          </div>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 25 charts ↓</a>
+        </div>
+        <div class="story-tabs" role="tablist" aria-label="Four-step overview briefing">
+          <button
+            type="button"
+            class="story-step-btn"
+            role="tab"
+            id="story-tab-1"
+            aria-selected="true"
+            aria-controls="story-panel-1"
+            tabindex="0"
+            data-step="1"
+          >
+            <span class="story-step-num">1</span>
+            <span>66k vs. 34k people</span>
+          </button>
+          <button
+            type="button"
+            class="story-step-btn"
+            role="tab"
+            id="story-tab-2"
+            aria-selected="false"
+            aria-controls="story-panel-2"
+            tabindex="-1"
+            data-step="2"
+          >
+            <span class="story-step-num">2</span>
+            <span>Post-2019 sensor surge</span>
+          </button>
+          <button
+            type="button"
+            class="story-step-btn"
+            role="tab"
+            id="story-tab-3"
+            aria-selected="false"
+            aria-controls="story-panel-3"
+            tabindex="-1"
+            data-step="3"
+          >
+            <span class="story-step-num">3</span>
+            <span>Age 14–25 transition</span>
+          </button>
+          <button
+            type="button"
+            class="story-step-btn"
+            role="tab"
+            id="story-tab-4"
+            aria-selected="false"
+            aria-controls="story-panel-4"
+            tabindex="-1"
+            data-step="4"
+          >
+            <span class="story-step-num">4</span>
+            <span>Regional patterns</span>
+          </button>
+        </div>
+        <div class="story-stage">
+          <div
+            class="story-panel"
+            id="story-panel-1"
+            role="tabpanel"
+            aria-labelledby="story-tab-1"
+            data-step="1"
+          >
+            <div class="story-stat">34,294 vs. 66,418</div>
+            <div class="story-copy">
+              <h3>Why Czech T1D counts differ nearly twofold across public sources</h3>
+              <p>
+                Billing code <code>E10</code> also captures insulin-treated type 2 diabetes: per
+                official ÚZIS summary OIS-14-41, 53.7% of diabetology patients billed under E10 also
+                carry an E11 diagnosis. A strict 15-year insulin-only NDR cohort without A10B yields
+                <strong>34,294</strong> people (including 5,100 youth aged 0–19), pointing to a
+                plausible range of 32k–42k.
+              </p>
+              <a class="finding-jump" href="#sekce-prevalence">Open definitions chart ↓</a>
+            </div>
+          </div>
+          <div
+            class="story-panel"
+            id="story-panel-2"
+            role="tabpanel"
+            aria-labelledby="story-tab-2"
+            data-step="2"
+            hidden
+          >
+            <div class="story-stat">11.6% → 98.6%</div>
+            <div class="story-copy">
+              <h3>Full 2019 CGM coverage brought youth uptake close to universal</h3>
+              <p>
+                CGM/FGM uptake in insulin-only youth aged 0–19 climbed from 11.6% in 2015 to
+                <strong>98.6%</strong> in 2025. Total 7-insurer device spending rose 48% nominally
+                to 2.68B CZK, yet in constant 2025 CZK (adjusted by CZSO CPI) real growth was only
+                <strong>+11%</strong>.
+              </p>
+              <a class="finding-jump" href="#sekce-trendy">Open 16-year trend ↓</a>
+            </div>
+          </div>
+          <div
+            class="story-panel"
+            id="story-panel-3"
+            role="tabpanel"
+            aria-labelledby="story-tab-3"
+            data-step="3"
+            hidden
+          >
+            <div class="story-stat">94.7% and 85.6%</div>
+            <div class="story-copy">
+              <h3>
+                In the closed cohort, 94.7% of women and 85.6% of men still hold a sensor at age 21
+              </h3>
+              <p>
+                Cross-sectional sensor shares appear to fall to 72% in young adult men because new
+                adult-onset patients dilute the denominator. Following the same closed cohort (<code
+                  >n = 325</code
+                >
+                from age 14 to 21) shows <strong>94.7% of women and 85.6% of men</strong> keep their
+                sensors at age 21 while pump use keeps climbing.
+              </p>
+              <a class="finding-jump" href="#prechod">Open transition chart ↓</a>
+            </div>
+          </div>
+          <div
+            class="story-panel"
+            id="story-panel-4"
+            role="tabpanel"
+            aria-labelledby="story-tab-4"
+            data-step="4"
+            hidden
+          >
+            <div class="story-stat">40% to 70%</div>
+            <div class="story-copy">
+              <h3>Childhood prevalence is flat nationwide; pump adoption varies widely</h3>
+              <p>
+                Youth 0–19 prevalence stays tightly clustered between 204 and 251 per 100k (all 14
+                regions within ±11% of the national mean). Regional differences concentrate in
+                pediatric pump adoption (40% in South Bohemia vs. 70% in Ústí nad Labem) and
+                cross-district prescribing travel.
+              </p>
+              <a class="finding-jump" href="#srovnavac-kraju">Compare Czech regions ↓</a>
+            </div>
+          </div>
+        </div>
+        <div class="story-nav">
+          <button type="button" id="story-prev" class="rex-btn" disabled>← Previous</button>
+          <span id="story-counter" class="story-counter">1 / 4</span>
+          <button type="button" id="story-next" class="rex-btn">Next step →</button>
+        </div>
+      </section>
+
+      <section id="srovnavac-kraju" class="rex-section" aria-labelledby="rex-heading">
+        <div class="rex-header">
+          <h2 id="rex-heading">Interactive Czech Region Explorer (2010–2025)</h2>
+          <p class="rex-sub">
+            Compare any Czech NUTS-3 regions against the national average as a time series,
+            equal-area map, or sortable table. Sources: ÚZIS NDR (NR-18-01) and CZSO OBY02D. Key
+            terms:
+            <button
+              type="button"
+              class="glossary-term"
+              data-glossary-key="strict"
+              aria-expanded="false"
+              aria-controls="rex-glossary-panel"
+            >
+              strict cohort</button
+            >,
+            <button
+              type="button"
+              class="glossary-term"
+              data-glossary-key="esp2013"
+              aria-expanded="false"
+              aria-controls="rex-glossary-panel"
+            >
+              ESP 2013</button
+            >,
+            <button
+              type="button"
+              class="glossary-term"
+              data-glossary-key="sdc"
+              aria-expanded="false"
+              aria-controls="rex-glossary-panel"
+            >
+              SDC &lt; 5</button
+            >.
+          </p>
+          <div id="rex-glossary-panel" class="rex-glossary-panel" hidden></div>
+        </div>
+
+        <div class="rex-toolbar">
+          <div class="rex-metric-wrap">
+            <label for="rex-metric" class="rex-field-label">Metric</label>
+            <select id="rex-metric" class="rex-select"></select>
+          </div>
+          <div class="rex-view-tabs" role="tablist" aria-label="Explorer view switcher">
+            <button
+              type="button"
+              id="rex-tab-line"
+              class="rex-view-tab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="rex-stage"
+              tabindex="0"
+              data-view="line"
+            >
+              Line
+            </button>
+            <button
+              type="button"
+              id="rex-tab-map"
+              class="rex-view-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="rex-stage"
+              tabindex="-1"
+              data-view="map"
+            >
+              Map
+            </button>
+            <button
+              type="button"
+              id="rex-tab-table"
+              class="rex-view-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="rex-stage"
+              tabindex="-1"
+              data-view="table"
+            >
+              Table
+            </button>
+          </div>
+        </div>
+
+        <div class="rex-grid">
+          <div class="rex-main-card">
+            <div class="rex-stage-head">
+              <p id="rex-metric-note" class="rex-metric-note">
+                Share of insulin-only youth aged 0–19 with pump (%)
+              </p>
+              <div id="rex-year-wrap" class="rex-year-wrap" hidden>
+                <label for="rex-year" class="rex-year-label"
+                  >Year: <strong id="rex-year-val">2025</strong></label
+                >
+                <input id="rex-year" type="range" min="2010" max="2025" value="2025" />
+              </div>
+            </div>
+            <div id="rex-readout" class="rex-readout" aria-live="polite"></div>
+            <div id="rex-stage" class="rex-stage" role="tabpanel" aria-labelledby="rex-tab-line">
+              <p class="rex-loading">Loading regional tables…</p>
+            </div>
+          </div>
+
+          <aside class="rex-picker" aria-label="Select regions to compare">
+            <div class="rex-picker-head">
+              <label for="rex-search" class="rex-field-label">Compare regions (max 6)</label>
+              <button type="button" id="rex-reset" class="reset-filter-btn">Reset</button>
+            </div>
+            <input
+              id="rex-search"
+              type="search"
+              class="filter-input rex-search-input"
+              placeholder="Filter region (e.g. Prague, South Moravia)…"
+            />
+            <div id="rex-picker-list" class="rex-picker-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="grafy" class="charts-intro-section">
+        <h2>Interactive charts by topic</h2>
+        <div class="chart-tabs" role="tablist" aria-label="Filter charts by topic">
+          <button
+            type="button"
+            class="chart-tab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="charts-panel"
+            tabindex="0"
+            data-chart-group="featured"
+          >
+            Key findings (6)
+          </button>
+          <button
+            type="button"
+            class="chart-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="charts-panel"
+            tabindex="-1"
+            data-chart-group="all"
+          >
+            All (25)
+          </button>
+          <button
+            type="button"
+            class="chart-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="charts-panel"
+            tabindex="-1"
+            data-chart-group="ndr"
+          >
+            Sensors, Pumps &amp; Age (11)
+          </button>
+          <button
+            type="button"
+            class="chart-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="charts-panel"
+            tabindex="-1"
+            data-chart-group="pomucky"
+          >
+            7-Insurer Spend &amp; Devices (4)
+          </button>
+          <button
+            type="button"
+            class="chart-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="charts-panel"
+            tabindex="-1"
+            data-chart-group="hospitalizace"
+          >
+            Hospitalizations, DKA &amp; Prevention (4)
+          </button>
+          <button
+            type="button"
+            class="chart-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="charts-panel"
+            tabindex="-1"
+            data-chart-group="pracoviste"
+          >
+            Care Sites, Specialties &amp; Commuting (6)
+          </button>
+        </div>
+      </section>
+
+      <div id="charts-panel" role="tabpanel" aria-label="Interactive charts">
+        <section
+          id="sekce-prevalence"
+          class="chart-section"
+          data-chart-group="ndr"
+          data-featured="true"
+        >
+          <article class="chart-article">
+            <h2>66k or 34k? How many people live with type 1 diabetes in Czechia</h2>
+            <p class="chart-deck">
+              Figures over 60,000 are widely repeated in Czech media, yet official ÚZIS summary
+              <code>OIS-14-41</code> shows 53.7% of patients billed under <code>E10</code> at
+              diabetology clinics also carry an <code>E11</code> (type 2 diabetes) diagnosis. A
+              strict 15-year NDR therapy-history cohort points to roughly 35,000 people.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Strict T1D estimate (NDR, 2025)</span>
+                <span class="chart-stat-val">34,294</span>
+                <span class="chart-stat-label"
+                  >15 years insulin-only without A10B (2.96% of all DM)</span
+                >
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Diabetologist E10 visit (13022)</span>
+                <span class="chart-stat-val">50,666</span>
+                <span class="chart-stat-label">includes insulin-treated T2D (53.7% also E11)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Adult 18+ E10 visit signal (09543)</span>
+                <span class="chart-stat-val">66,418</span>
+                <span class="chart-stat-label">inflated administrative upper bound (ages 18+)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-25">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/25-t1d-prevalence-definitions-2025.svg"
+                  alt="Comparison of five Czech type 1 diabetes and E10 patient count definitions in 2025: 68,109 down to 34,294"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                +
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NRHZS NR-04-77</a
+                >
+                (CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-25"
+                  data-png-name="25-t1d-prevalence-definitions-2025.png"
+                  aria-label="Download PNG: Czech T1D prevalence definitions comparison"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/25-t1d-prevalence-definitions-2025.svg"
+                  download
+                  aria-label="Download SVG: Czech T1D prevalence definitions comparison"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/25-t1d-prevalence-definitions-2025.vl.json"
+                  aria-label="Vega-Lite spec: Czech T1D prevalence definitions comparison"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-strict-insulin-only.csv"
+                  aria-label="CSV data: Strict NDR cohort"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-strict-insulin-only.parquet"
+                  aria-label="Parquet data: Strict NDR cohort"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Czech T1D prevalence definitions comparison"
+                  data-cite="Chart: 66k or 34k? Why Czech type 1 diabetes counts differ nearly twofold (2025), t1d-cz-data (ÚZIS ČR NR-18-01 & NR-04-77), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology &amp; why never to add these bars together</summary>
+              <div class="method-note-body">
+                <p>
+                  <strong>Never add pediatric counts (5,100 strict; 5,193 single-year)</strong> on
+                  top of 34,294 or 50,666: children are already included inside both totals.
+                </p>
+                <p>
+                  <strong>Limits of the strict cohort (34,294):</strong> requires insulin
+                  monotherapy since 2010 with zero <code>A10B</code> or fixed-ratio
+                  <code>A10AE5*</code> fills. It omits people with T1D/LADA on add-on metformin or
+                  GLP-1 RA (17.2% of pump users fall outside it), while slightly overcounting ages
+                  60+ and single-year 2025 GDM. A plausible national range is roughly 32,000 to
+                  42,000 people.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section
+          id="sekce-trendy"
+          class="chart-section"
+          data-chart-group="ndr"
+          data-featured="true"
+        >
+          <article class="chart-article">
+            <h2>16 years of glucose sensors and insulin pumps</h2>
+            <p class="chart-deck">
+              Following the 2019 Czech reimbursement expansion, CGM/FGM sensors became nearly
+              universal in insulin-only youth and insulin pump uptake more than doubled.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Sensors in youth (0–19)</span>
+                <span class="chart-stat-val">98.6%</span>
+                <span class="chart-stat-label">in 2025 (up from 11.6% in 2015)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Pumps in youth (0–19)</span>
+                <span class="chart-stat-val">55.7%</span>
+                <span class="chart-stat-label">in 2025 (up from 24.3% in 2015)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Broader 0–39 group (15,980 people)</span>
+                <span class="chart-stat-val">87.2% / 41.7%</span>
+                <span class="chart-stat-label">sensor / insulin pump in 2025</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-1">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/01-ndr-tech-adoption-15y.svg"
+                  alt="CGM/FGM sensor and insulin pump uptake in Czech insulin-only youth aged 0–19 (2010–2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-1"
+                  data-png-name="01-ndr-tech-adoption-15y.png"
+                  aria-label="Download PNG: 16 years of sensors and pumps"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/01-ndr-tech-adoption-15y.svg"
+                  download
+                  aria-label="Download SVG: 16 years of sensors and pumps"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/01-ndr-tech-adoption-15y.vl.json"
+                  aria-label="Vega-Lite spec: 16 years of sensors and pumps"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-trends.csv"
+                  aria-label="CSV data: 16 years of sensors and pumps"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-trends.parquet"
+                  aria-label="Parquet data: 16 years of sensors and pumps"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: 16 years of sensors and pumps"
+                  data-cite="Chart: CGM/FGM sensor and insulin pump use in Czech youth aged 0–19 (2010–2025), t1d-cz-data (derived from UZIS CR NR-18-01, Benesova K. et al.), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology &amp; caveats</summary>
+              <div class="method-note-body">
+                A sensor or pump flag in <code>NR-18-01</code> means at least
+                <strong>one reimbursed voucher</strong> in the calendar year (not confirmation of
+                365-day continuous wear). The 0–39 cohort (15,980 people;
+                <code>ATC A10A</code> without <code>A10B</code> or fixed combinations
+                <code>A10AE5*</code>) includes youth 0–19, insulin-only GDM, and early T2D while
+                excluding T1D with add-on metformin (adults 20–39 alone: 81.7% sensor, 35.0% pump).
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="prechod" class="chart-section" data-chart-group="ndr" data-featured="true">
+          <article class="chart-article">
+            <h2>Pediatric-to-adult transition (ages 14–25, women &amp; men)</h2>
+            <p class="chart-deck">
+              Transfer to adult diabetology around ages 18–19 coincides with higher next-year sensor
+              discontinuation in young men, even though public sensor coverage continues
+              uninterrupted past age 18.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Male sensor share (age 14 vs. 25)</span>
+                <span class="chart-stat-val">95.1% → 71.9%</span>
+                <span class="chart-stat-label">pooled 2020–2024 patient-years</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Next-year sensor discontinuation (men)</span>
+                <span class="chart-stat-val">0.58% → 4.38%</span>
+                <span class="chart-stat-label">age 14 vs. 25 (age 18: 2.57%)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Men aged 20–29 in 2025</span>
+                <span class="chart-stat-val">87.8%</span>
+                <span class="chart-stat-label">current sensor share in 2025 alone</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-6">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/06-transition-14-25.svg"
+                  alt="Pediatric-to-adult transition ages 14–25 for insulin-only women and men (2020–2024)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2020–2024)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-6"
+                  data-png-name="06-transition-14-25.png"
+                  aria-label="Download PNG: Pediatric-to-adult transition"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/06-transition-14-25.svg"
+                  download
+                  aria-label="Download SVG: Pediatric-to-adult transition"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/06-transition-14-25.vl.json"
+                  aria-label="Vega-Lite spec: Pediatric-to-adult transition"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-transition.csv"
+                  aria-label="CSV data: Pediatric-to-adult transition"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-transition.parquet"
+                  aria-label="Parquet data: Pediatric-to-adult transition"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Pediatric-to-adult transition"
+                  data-cite="Chart: Pediatric-to-adult transition ages 14–25 in Czechia (2020–2024), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Sex differences, cross-section vs. closed cohort</summary>
+              <div class="method-note-body">
+                <p>
+                  <strong>Sex differences:</strong> Women show higher pump shares (34.2–40.2% vs.
+                  26.4–32.2% in men) and lower adult sensor discontinuation (1.86–3.17%); higher
+                  overall NDR exit around ages 23–25 likely reflects post-delivery GDM resolution.
+                </p>
+                <p>
+                  <strong>Cross-section vs. longitudinal cohort:</strong> Pooled 2020–2024
+                  patient-years compare different birth cohorts during rapid CGM rollout (0.58% at
+                  age 14 represents ~6 boys). Next-year retention is checked across the entire NDR
+                  (excluding deaths; add-on metformin is not counted as exit). Fixed 2018 cohorts
+                  tracked by <code>id_pacient</code> through 2025 live in
+                  <code>t1d-ndr-transition-cohort.csv</code> (age 14→21 ITT sensor share: 89.8%).
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="prechod-kohorta" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Closed transition cohort: same youth aged 14 to 21 (2018–2025)</h2>
+            <p class="chart-deck">
+              Tracking a fixed cohort of 325 individuals by anonymized patient ID from age 14
+              through age 21 removes adult-onset and gestational diabetes dilution. Pump uptake
+              grows steadily past age 18, while young men show slightly lower sensor retention at
+              age 21 than young women.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Sensor share at age 21 (ITT, 2025)</span>
+                <span class="chart-stat-val">94.7% vs. 85.6%</span>
+                <span class="chart-stat-label">women (n = 151) vs. men (n = 174)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Insulin pump share age 14 → 21</span>
+                <span class="chart-stat-val">26.2% → 47.4%</span>
+                <span class="chart-stat-label">women 53.0%, men 42.5% at age 21</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-19">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/19-ndr-transition-closed-cohort.svg"
+                  alt="Closed longitudinal transition cohort followed from age 14 to 21 (2018–2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2018–2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-19"
+                  data-png-name="19-ndr-transition-closed-cohort.png"
+                  aria-label="Download PNG: Closed transition cohort age 14 to 21"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/19-ndr-transition-closed-cohort.svg"
+                  download
+                  aria-label="Download SVG: Closed transition cohort age 14 to 21"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/19-ndr-transition-closed-cohort.vl.json"
+                  aria-label="Vega-Lite spec: Closed transition cohort age 14 to 21"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-transition-cohort.csv"
+                  aria-label="CSV data: Closed transition cohort"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-transition-cohort.parquet"
+                  aria-label="Parquet data: Closed transition cohort"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Closed transition cohort age 14 to 21"
+                  data-cite="Chart: Closed transition cohort aged 14 to 21 in Czechia (2018–2025), t1d-cz-data (UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Fixed ITT denominator &amp; age 16→23 companion cohort</summary>
+              <div class="method-note-body">
+                Shares use the fixed 2018 <code>baseline_patients</code> intention-to-treat
+                denominator so suppressed 1–4 deaths or NDR exits cannot be back-calculated (&lt; 5
+                SDC). A second closed cohort (<code>cohort_2018_age16</code>, ages 16 to 23, n =
+                338) is published in <code>t1d-ndr-transition-cohort.csv</code>.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="zeny-muzi" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Women and men with type 1 diabetes by age</h2>
+            <p class="chart-deck">
+              An estimate from therapy history gives about 34,300 people with type 1 diabetes in
+              2025. There are more men in every age band, most of all at 40–59. At 60+ the counts
+              are close.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Men and women (2025)</span>
+                <span class="chart-stat-val">56% / 44%</span>
+                <span class="chart-stat-label">19,363 men and 14,931 women</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Largest gap (40–59)</span>
+                <span class="chart-stat-val">6,021 vs. 3,758</span>
+                <span class="chart-stat-label">men vs. women</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Age 60+</span>
+                <span class="chart-stat-val">5,352 vs. 5,033</span>
+                <span class="chart-stat-label">men vs. women, close counts</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-24">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/24-ndr-women-men-by-age-2025.svg"
+                  alt="Number of women and men with type 1 diabetes (estimate) in 4 age bands in 2025"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-24"
+                  data-png-name="24-ndr-women-men-by-age-2025.png"
+                  aria-label="Download PNG: Women and men with type 1 diabetes by age"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/24-ndr-women-men-by-age-2025.svg"
+                  download
+                  aria-label="Download SVG: Women and men with type 1 diabetes by age"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/24-ndr-women-men-by-age-2025.vl.json"
+                  aria-label="Vega-Lite spec: Women and men with type 1 diabetes by age"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-strict-insulin-only.csv"
+                  aria-label="CSV data: Women and men with type 1 diabetes by age"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-strict-insulin-only.parquet"
+                  aria-label="Parquet data: Women and men with type 1 diabetes by age"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Women and men with type 1 diabetes by age"
+                  data-cite="Chart: Women and men with type 1 diabetes by age (estimate, 2025), t1d-cz-data (derived from UZIS CR NR-18-01, strict insulin-only cohort, n = 34,294), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>How the estimate works and where it can be wrong</summary>
+              <div class="method-note-body">
+                <p>
+                  <strong>Strict cohort:</strong> insulin only in 2025 (<code>A10A</code> without
+                  <code>A10B</code> or <code>A10AE5*</code>), no other diabetes drug in any year
+                  since 2010, and first insulin no more than one year after the first NDR record. It
+                  is an estimate from therapy history, not a diagnosis. Chart 07 uses the wider
+                  insulin-only cohort (n = 68,109), which also holds many people with type 2
+                  diabetes.
+                </p>
+                <p>
+                  <strong>Limits:</strong> The band of women aged 20–39 includes some gestational
+                  diabetes treated with insulin (an estimated 300 to 370 women). The 60+ band
+                  includes people with another type of diabetes who started on insulin directly.
+                  People with type 1 diabetes who take another drug with insulin are missing (17% of
+                  pump users). Details are in <code>METHODOLOGY.md</code>.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="aid-vek-pohlavi" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>AID proxy (pump + rtCGM), FGM vs. rtCGM &amp; sex gap (2025)</h2>
+            <p class="chart-deck">
+              In youth (0–19), a majority already use real-time CGM and pump + rtCGM (54.4% AID
+              proxy), compared with 38.7% in young adults (20–29). Women use pump + rtCGM more often
+              than men in every age band under 60 (in part reflecting pregnancy planning and
+              pregnancy at ages 20–39).
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">AID proxy (pump + rtCGM)</span>
+                <span class="chart-stat-val">54.4% / 38.7%</span>
+                <span class="chart-stat-label">youth 0–19 vs. young adults 20–29</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Sex gap at ages 20–29</span>
+                <span class="chart-stat-val">45.2% vs. 33.4%</span>
+                <span class="chart-stat-label">pump + rtCGM in women vs. men</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Sensor crossover at ages 30–39</span>
+                <span class="chart-stat-val">40.9% vs. 38.7%</span>
+                <span class="chart-stat-label">FGM overtakes rtCGM</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-7">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/07-ndr-age-sex-aid-2025.svg"
+                  alt="rtCGM, FGM, and Pump + rtCGM AID proxy by age band and sex in 2025"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-7"
+                  data-png-name="07-ndr-age-sex-aid-2025.png"
+                  aria-label="Download PNG: AID proxy and FGM vs rtCGM by age and sex"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/07-ndr-age-sex-aid-2025.svg"
+                  download
+                  aria-label="Download SVG: AID proxy and FGM vs rtCGM by age and sex"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/07-ndr-age-sex-aid-2025.vl.json"
+                  aria-label="Vega-Lite spec: AID proxy and FGM vs rtCGM by age and sex"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-age-sex-tech.csv"
+                  aria-label="CSV data: AID proxy and FGM vs rtCGM by age and sex"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-age-sex-tech.parquet"
+                  aria-label="Parquet data: AID proxy and FGM vs rtCGM by age and sex"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: AID proxy and FGM vs rtCGM"
+                  data-cite="Chart: rtCGM, FGM, and Pump + rtCGM (AID proxy) by age band and sex (2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology, AID proxy caveats &amp; overlap note</summary>
+              <div class="method-note-body">
+                In youth 0–19, 97.7% of pump users also have rtCGM; mid-year switches push rtCGM
+                (68.2%) + FGM (37.5%) above 100%. The pump + rtCGM AID proxy has two-sided bias: it
+                includes non-integrated pairings while omitting
+                <code>FreeStyle Libre 2 Plus</code> loops classified under <code>FGM</code>. Above
+                age 40, a larger male share of insulin-only T2D lowers male percentages.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="rychlost-zachyt" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Speed of sensor &amp; pump onboarding at first record (2013–2025)</h2>
+            <p class="chart-deck">
+              Almost every newly recorded child receives a glucose sensor within their first
+              calendar year, and one in four receives an insulin pump during that same first
+              calendar year.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Sensor in year of first record (Y0)</span>
+                <span class="chart-stat-val">95.0%</span>
+                <span class="chart-stat-label">in 2025 (up from 1.7% in 2015)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Pump in year of first record (Y0)</span>
+                <span class="chart-stat-val">25.9%</span>
+                <span class="chart-stat-label">incl. 24.4% paired with rtCGM (2025 ITT)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">One year after onset (2024 cohort, Y+1)</span>
+                <span class="chart-stat-val">98.5% / 41.6%</span>
+                <span class="chart-stat-label">sensor / insulin pump (per-protocol)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-8">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/08-ndr-onset-speed-13y.svg"
+                  alt="First-year sensor and pump adoption speed in newly recorded youth 0–19 (2013–2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2013–2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-8"
+                  data-png-name="08-ndr-onset-speed-13y.png"
+                  aria-label="Download PNG: First-year onboarding speed"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/08-ndr-onset-speed-13y.svg"
+                  download
+                  aria-label="Download SVG: First-year onboarding speed"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/08-ndr-onset-speed-13y.vl.json"
+                  aria-label="Vega-Lite spec: First-year onboarding speed"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-onset-adoption.csv"
+                  aria-label="CSV data: First-year onboarding speed"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-onset-adoption.parquet"
+                  aria-label="Parquet data: First-year onboarding speed"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: First-year onboarding speed"
+                  data-cite="Chart: First-year sensor and pump onboarding speed in Czech youth 0–19 (2013–2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology &amp; 2022 cohort note</summary>
+              <div class="method-note-body">
+                First-ever <code>NR-18-01</code> record in insulin-only youth (0–19) after a 3-year
+                2010–2012 washout. The 2022 jump (<code>n = 754</code> vs. 525–606 in neighboring
+                years) includes Ukrainian refugee children with pre-existing T1D entering Czech
+                public health insurance.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-zachyt" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Age at first insulin-only record across the life course (2015–2024)</h2>
+            <p class="chart-deck">
+              Among persistent new insulin-only records under age 40, four in ten appear in young
+              adults. Above age 40, the register cannot separate T1D/LADA from T2D without islet
+              autoantibody data; in the full population, more than half of all T1D cases begin in
+              adulthood.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Childhood onset (ages 0–19)</span>
+                <span class="chart-stat-val">60.0%</span>
+                <span class="chart-stat-label">of 0–39 persistent onset (10–14 peak: 177/yr)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Young adult onset (ages 20–39)</span>
+                <span class="chart-stat-val">40.0%</span>
+                <span class="chart-stat-label">of 0–39 persistent onset (25–29: 88/yr)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-10">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/10-onset-age-distribution.svg"
+                  alt="Age distribution at first persistent insulin-only record (2015–2024, ages 0–59)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2015–2024)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-10"
+                  data-png-name="10-onset-age-distribution.png"
+                  aria-label="Download PNG: Age at first insulin-only record"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/10-onset-age-distribution.svg"
+                  download
+                  aria-label="Download SVG: Age at first insulin-only record"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/10-onset-age-distribution.vl.json"
+                  aria-label="Vega-Lite spec: Age at first insulin-only record"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-onset-by-age.csv"
+                  aria-label="CSV data: Age at first insulin-only record"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-onset-by-age.parquet"
+                  aria-label="Parquet data: Age at first insulin-only record"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Age at first insulin-only record"
+                  data-cite="Chart: Age at first persistent insulin-only record in Czechia (2015–2024), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology &amp; ages 40+ caveat</summary>
+              <div class="method-note-body">
+                Pooled 10-year window 2015–2024 after a 5-year washout (2010–2014). Requiring
+                insulin-only therapy in both <code>Y0</code> and <code>Y+1</code> removes ~80% of
+                new female records in ages 20–39 (chiefly transient gestational diabetes). Shares
+                are crude counts without age standardization. Five-year pediatric pump bands (73.7%
+                in 0–4 down to 50.5% in 15–19) live in <code>t1d-ndr-pediatric-age-bands.csv</code>.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="detska-pasma" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Pediatric 5-year age bands: preschoolers lead in pumps (2015–2025)</h2>
+            <p class="chart-deck">
+              In 2015, preschoolers aged 0–4 had half the insulin pump share of teenagers. With
+              hybrid closed-loop systems, the gradient inverted: nearly three quarters of
+              preschoolers now use a pump compared with half of 15–19-year-olds.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Preschoolers 0–4 yrs (2025)</span>
+                <span class="chart-stat-val">73.7% / 78.0%</span>
+                <span class="chart-stat-label">insulin pump / rtCGM (n = 209)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Adolescents 15–19 yrs (2025)</span>
+                <span class="chart-stat-val">50.5% / 64.4%</span>
+                <span class="chart-stat-label">insulin pump / rtCGM (n = 2,409)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-18">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/18-ndr-pediatric-5y-bands.svg"
+                  alt="Pediatric 5-year age bands 0–4, 5–9, 10–14, and 15–19: insulin pumps and rtCGM (2015–2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2015–2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-18"
+                  data-png-name="18-ndr-pediatric-5y-bands.png"
+                  aria-label="Download PNG: Pediatric 5-year age bands"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/18-ndr-pediatric-5y-bands.svg"
+                  download
+                  aria-label="Download SVG: Pediatric 5-year age bands"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/18-ndr-pediatric-5y-bands.vl.json"
+                  aria-label="Vega-Lite spec: Pediatric 5-year age bands"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-pediatric-age-bands.csv"
+                  aria-label="CSV data: Pediatric 5-year age bands"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-pediatric-age-bands.parquet"
+                  aria-label="Parquet data: Pediatric 5-year age bands"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Pediatric 5-year age bands"
+                  data-cite="Chart: Pediatric 5-year age bands 0–4 to 15–19 in Czechia (2015–2025), t1d-cz-data (UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>5-year band methodology &amp; small-cell suppression</summary>
+              <div class="method-note-body">
+                Splits the primary <code>youth_0_19_insulin_only</code> cohort into four 5-year
+                bands. In 2018 and 2019, <code>rtCGM</code> cells in ages 0–4 and 5–9 are suppressed
+                under cross-table small-cell disclosure control (&lt; 5 SDC against
+                <code>FGM</code> and the 0–19 national total).
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-kraje" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Regional differences in pediatric insulin pump share (2025)</h2>
+            <p class="chart-deck">
+              While youth sensor coverage is 98.6% nationwide, regional insulin pump shares span
+              nearly 30 percentage points across the 13 published Czech regions.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Lowest published region (South Bohemia)</span>
+                <span class="chart-stat-val">40.0%</span>
+                <span class="chart-stat-label">youth 0–19 on an insulin pump (2025)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">National youth average</span>
+                <span class="chart-stat-val">55.7%</span>
+                <span class="chart-stat-label">all of Czechia (n = 5,193)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Highest published regions</span>
+                <span class="chart-stat-val">69.8% / 66.8%</span>
+                <span class="chart-stat-label">Ústí nad Labem / Prague</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-2">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/02-ndr-regional-equity-2025.svg"
+                  alt="Regional differences in insulin pump share among Czech youth 0–19 (2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-2"
+                  data-png-name="02-ndr-regional-equity-2025.png"
+                  aria-label="Download PNG: Regional pump differences"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/02-ndr-regional-equity-2025.svg"
+                  download
+                  aria-label="Download SVG: Regional pump differences"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/02-ndr-regional-equity-2025.vl.json"
+                  aria-label="Vega-Lite spec: Regional pump differences"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-ndr-by-region.csv"
+                  aria-label="CSV data: Regional pump differences"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-ndr-by-region.parquet"
+                  aria-label="Parquet data: Regional pump differences"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Regional pump differences"
+                  data-cite="Chart: Regional differences in insulin pump share among Czech youth 0–19 (2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Privacy (SDC) &amp; district-level view</summary>
+              <div class="method-note-body">
+                Error bars show 95% Wilson CIs. Regions reflect patient residence (not center
+                location). Karlovy Vary and records with unspecified region (CZ099) are suppressed
+                under &lt; 5 statistical disclosure control (primary or secondary). Explore all 77
+                LAU-1 districts in the <a href="./districts.html">77 Districts tool</a>.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section
+          id="section-map-esp2013"
+          class="chart-section"
+          data-chart-group="ndr"
+          data-featured="true"
+        >
+          <article class="chart-article">
+            <h2>14-region Czech map: youth 0–19 prevalence vs. ESP 2013 standardization</h2>
+            <p class="chart-deck">
+              Normalized to CZSO mid-year population denominators (OBY02D, July 1, 2025),
+              insulin-only prevalence in youth aged 0–19 (T1D proxy) is uniform across all 14 Czech
+              regions at
+              <strong>204 to 251 per 100,000 inhabitants</strong> (roughly 1 in 440 children and By
+              contrast, all-age insulin-only prevalence retains a pronounced west-to-east gradient
+              (Prague 441 vs. Olomouc 755 per 100,000) even after removing age-structure differences
+              via direct
+              <strong>European Standard Population 2013</strong>
+              standardization; this adult gradient is driven primarily by insulin-treated type 2
+              diabetes, not T1D.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Youth 0–19 (T1D proxy)</span>
+                <span class="chart-stat-val">204–251 / 100k</span>
+                <span class="chart-stat-label">uniform across all 14 Czech regions</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Lowest ESP 2013 ASR</span>
+                <span class="chart-stat-val">441 / 447</span>
+                <span class="chart-stat-label">Prague / Karlovy Vary (per 100k)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Highest ESP 2013 ASR</span>
+                <span class="chart-stat-val">755 / 728</span>
+                <span class="chart-stat-label">Olomouc / Zlín (per 100k)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-14">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/14-cz-map-youth-prevalence.svg"
+                  alt="Czechia 14-region choropleth map: youth 0–19 (T1D proxy) vs. ESP 2013 age-standardized rate (2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                +
+                <a
+                  href="https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CZSO DataStat OBY02D</a
+                >
+                (2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-14"
+                  data-png-name="14-cz-map-youth-prevalence.png"
+                  aria-label="Download PNG: Czechia 14-region ESP 2013 map"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/14-cz-map-youth-prevalence.svg"
+                  download
+                  aria-label="Download SVG: Czechia 14-region ESP 2013 map"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/14-cz-map-youth-prevalence.vl.json"
+                  aria-label="Vega-Lite spec: Czechia 14-region ESP 2013 map"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-regional-rates-esp2013.csv"
+                  aria-label="CSV data: Regional ESP 2013 rates"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-regional-rates-esp2013.parquet"
+                  aria-label="Parquet data: Regional ESP 2013 rates"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Czechia 14-region ESP 2013 map"
+                  data-cite="Chart: Czechia 14-region map: youth 0–19 (T1D) vs. ESP 2013 ASR (2025), t1d-cz-data (UZIS CR NR-18-01 + CZSO OBY02D), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>ESP 2013 direct standardization and confidence intervals</summary>
+              <div class="method-note-body">
+                Denominators come from CZSO DataStat OBY02D mid-year (July 1) population counts
+                across 18 five-year age bands (0–4 through 85+). Crude rates report 95% Byar Poisson
+                confidence intervals; direct European Standard Population 2013 rates report 95%
+                Fay-Feuer gamma confidence intervals. The persistent west-to-east gradient in
+                all-age insulin-only prevalence (441–755 per 100k) is driven by ages 40+ (including
+                insulin-treated T2D without concurrent OADs). Regional polygons: Eurostat GISCO 2024
+                (NUTS-3, 1:3M).
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section
+          id="sekce-pomucky"
+          class="chart-section"
+          data-chart-group="pomucky"
+          data-featured="true"
+        >
+          <article class="chart-article">
+            <h2>Annual reimbursements across all 7 Czech health insurers (2021–2025)</h2>
+            <p class="chart-deck">
+              Nominal Czech public spending on Group 05 diabetes medical devices (covering all
+              diagnoses including T2D for strips, meters, and part of CGM) rose nearly 50% over 4
+              years (2021–2025), driven by CGM sensors and pump consumables.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Total 7-insurer spend (2025)</span>
+                <span class="chart-stat-val">2.68B CZK</span>
+                <span class="chart-stat-label">+48.3% nominal from 1.81B CZK in 2021</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">CGM/FGM sensors</span>
+                <span class="chart-stat-val">1.48B CZK</span>
+                <span class="chart-stat-label">55.0% of Group 05 spend (+83.6%)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Pump consumables / pumps</span>
+                <span class="chart-stat-val">372.6M / 313.4M CZK</span>
+                <span class="chart-stat-label">3,643 pump claims; strips −12.3%</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-13">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/13-insurers-device-spend-5y.svg"
+                  alt="Annual CZK reimbursements across all 7 Czech health insurers for Group 05 diabetes devices (2021–2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/clanek/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-30</a
+                >
+                + VZP PZT
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-13"
+                  data-png-name="13-insurers-device-spend-5y.png"
+                  aria-label="Download PNG: 7-insurer CZK reimbursements for diabetes devices"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/13-insurers-device-spend-5y.svg"
+                  download
+                  aria-label="Download SVG: 7-insurer CZK reimbursements for diabetes devices"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/13-insurers-device-spend-5y.vl.json"
+                  aria-label="Vega-Lite spec: 7-insurer CZK reimbursements for diabetes devices"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-devices-by-insurer.csv"
+                  aria-label="CSV data: 7-insurer CZK reimbursements for diabetes devices"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-devices-by-insurer.parquet"
+                  aria-label="Parquet data: 7-insurer CZK reimbursements for diabetes devices"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: 7-insurer CZK reimbursements for diabetes devices"
+                  data-cite="Chart: Annual CZK reimbursements across all 7 Czech health insurers for Group 05 diabetes devices (2021–2025), t1d-cz-data (derived from UZIS NRHZS NR-04-30, Vysoudil M. et al., and VZP PZT), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>2025 insurer shares &amp; NR-04-30 methodology</summary>
+              <div class="method-note-body">
+                <p>
+                  <strong>2025 shares across all 7 insurers:</strong> VZP ČR (111) 62.7%, ZPMV ČR
+                  (211) 11.3%, ČPZP (205) 9.8%, OZP (207) 6.1%, VoZP (201) 5.7%, RBP (213) 3.1%, and
+                  ZPŠ (209) 1.4%. Blood glucose strips declined from 488.5M to 428.2M CZK.
+                </p>
+                <p>
+                  <strong>Methodology:</strong> <code>NR-04-30</code> (2.63M rows) covers all Group
+                  05 claims across diagnoses (including T2D for strips, meters, and part of CGM;
+                  non-insulin pumps and 0-CZK signal codes excluded). Unlike unique patients, CZK
+                  totals and packages are additive.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>CGM sensor generation migration in adolescents (2024–2026; 2026 H1 only)</h2>
+            <p class="chart-deck">
+              Adolescents aged 10–19 shifted rapidly from retired FreeStyle Libre 2 to Libre 2 Plus
+              and 3 Plus, from Dexcom G6 to G7, and onto Medtrum A8 Nano (2026 covers Q1–Q2 only).
+            </p>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-3">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/03-cgm-migration-youth.svg"
+                  alt="CGM sensor generation migration in Czech adolescents aged 10–19 (2024–2026)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NR-04-82</a
+                >
+                + VZP PZT
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-3"
+                  data-png-name="03-cgm-migration-youth.png"
+                  aria-label="Download PNG: CGM sensor generation migration"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/03-cgm-migration-youth.svg"
+                  download
+                  aria-label="Download SVG: CGM sensor generation migration"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/03-cgm-migration-youth.vl.json"
+                  aria-label="Vega-Lite spec: CGM sensor generation migration"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-devices-by-age.csv"
+                  aria-label="CSV data: CGM sensor generation migration"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-devices-by-age.parquet"
+                  aria-label="Parquet data: CGM sensor generation migration"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: CGM sensor generation migration"
+                  data-cite="Chart: CGM sensor generation migration in ages 10–19 (2024–2026), t1d-cz-data (derived from UZIS NR-04-82 and VZP PZT), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology &amp; provisional 2026 note</summary>
+              <div class="method-note-body">
+                2026 covers Q1–Q2 only. For clean like-for-like 3-month comparisons (2025-Q2 vs.
+                2026-Q2), see <code>t1d-devices-quarterly.csv</code>. Never sum unique patients
+                across VZP codes.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Annual insulin pump issuances by age group (2024–2026; 2026 H1 only)</h2>
+            <p class="chart-deck">
+              Tubed pump bars show annual new/4-year-renewal issuances only (not total active users;
+              patch pump Medtrum A8 Nano bills annually, and 2026 covers Q1–Q2 only). Tandem t:slim
+              X2 leads in ages 10–19, while MiniMed 780G leads in ages 40–49.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Adolescents 10–19 (2025 issuances)</span>
+                <span class="chart-stat-val">284 / 180 / 110</span>
+                <span class="chart-stat-label">Tandem t:slim X2 / MiniMed 780G / YpsoPump</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Adults 40–49 (2025 issuances)</span>
+                <span class="chart-stat-val">205 vs. 164</span>
+                <span class="chart-stat-label">MiniMed 780G vs. Tandem t:slim X2</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-9">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/09-insulin-pumps-by-age.svg"
+                  alt="Insulin pump models in ages 10–19 vs. 40–49 (2024–2026)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NR-04-82</a
+                >
+                + VZP PZT
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-9"
+                  data-png-name="09-insulin-pumps-by-age.png"
+                  aria-label="Download PNG: Insulin pump models by age"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/09-insulin-pumps-by-age.svg"
+                  download
+                  aria-label="Download SVG: Insulin pump models by age"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/09-insulin-pumps-by-age.vl.json"
+                  aria-label="Vega-Lite spec: Insulin pump models by age"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-devices-by-age.csv"
+                  aria-label="CSV data: Insulin pump models by age"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-devices-by-age.parquet"
+                  aria-label="Parquet data: Insulin pump models by age"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Insulin pump models by age"
+                  data-cite="Chart: Insulin pump models by age in Czechia (2024–2026), t1d-cz-data (derived from UZIS NR-04-82 and VZP PZT), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Billing cycle caveat (tubed vs. patch pumps)</summary>
+              <div class="method-note-body">
+                Tubed pumps are billed once every 48 months (annual counts reflect new and renewed
+                devices only), whereas the patch pump Medtrum A8 Nano (<code>05.03.03.04</code>)
+                bills annually under a single code (new + continuing users) and cannot be compared
+                1:1 with tubed pump bodies. 2026 covers Q1–Q2 only.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Modern insulins and reimbursed rescue glucagon by age (2025)</h2>
+            <p class="chart-deck">
+              Second-generation basal insulins are led by Tresiba and Toujeo (ePrescription claims
+              do not separate T1D from T2D). In reimbursed rescue glucagon, injectable GlucaGen
+              HypoKit outnumbers nasal Baqsimi (out-of-pocket Baqsimi purchases are absent from
+              insurer data).
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Leading basal insulins (2025)</span>
+                <span class="chart-stat-val">1,687 / 2,796</span>
+                <span class="chart-stat-label">Tresiba (10–19 / 30–39); Toujeo 2,377 (30–39)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Reimbursed rescue glucagon (10–19)</span>
+                <span class="chart-stat-val">1,387 vs. 138</span>
+                <span class="chart-stat-label">injectable GlucaGen vs. nasal Baqsimi</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-11">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/11-insulins-and-glucagon-by-age.svg"
+                  alt="Modern basal/bolus insulins and reimbursed rescue glucagon by age group (0–39, 2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NR-04-80</a
+                >
+                (2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-11"
+                  data-png-name="11-insulins-and-glucagon-by-age.png"
+                  aria-label="Download PNG: Modern insulins and rescue glucagon"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/11-insulins-and-glucagon-by-age.svg"
+                  download
+                  aria-label="Download SVG: Modern insulins and rescue glucagon"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/11-insulins-and-glucagon-by-age.vl.json"
+                  aria-label="Vega-Lite spec: Modern insulins and rescue glucagon"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-insulins-products-by-age.csv"
+                  aria-label="CSV data: Modern insulins and rescue glucagon"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-insulins-products-by-age.parquet"
+                  aria-label="Parquet data: Modern insulins and rescue glucagon"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Modern insulins and rescue glucagon"
+                  data-cite="Chart: Modern insulins and reimbursed rescue glucagon by age in Czechia (2025), t1d-cz-data (derived from UZIS NR-04-80), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Reimbursement scope &amp; out-of-pocket Baqsimi note</summary>
+              <div class="method-note-body">
+                Ultra-rapid bolus insulins Fiasp and Lyumjev are growing alongside NovoRapid. Uses
+                <code>rok_nazev_vek</code> (avoiding 84.5% missing ePrescription diagnoses) for
+                public-insurance claims only. In Czechia, public SÚKL reimbursement for nasal
+                Baqsimi is limited to ages <strong>4–18</strong> (SmPC label 4+), so adults 18+ pay
+                out of pocket except rare <code>§ 16</code> approvals and do not appear in ÚZIS
+                claims. Never sum across products.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-hospitalizace" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>31 years of primary ICD-10 E10 hospitalizations (1994–2024)</h2>
+            <p class="chart-deck">
+              Total primary E10 hospitalizations fell from 13,199 in 2010 to 3,673 in 2024 largely
+              due to cleaner recoding of older T2D patients (60+) to E11 and the CZ-DRG transition.
+              Youth episodes (0–19) have not declined, with ~40% being planned admissions (e.g. pump
+              starts).
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Youth 0–19 episodes (2024)</span>
+                <span class="chart-stat-val">1,575</span>
+                <span class="chart-stat-label">hospitalizations (up from 1,272 in 2020)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Admission type in youth 0–19 (2024)</span>
+                <span class="chart-stat-val">42.0% / 39.8%</span>
+                <span class="chart-stat-label">emergency / planned (18.2% other)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-4">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/04-hospitalizations-e10-30y.svg"
+                  alt="31-year trend of primary ICD-10 E10 hospitalization episodes in Czechia (1994–2024)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/2521-hospitalizacni-pripady-dlouhodoba-casova-rada-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHOSP NR-05-01</a
+                >
+                (CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-4"
+                  data-png-name="04-hospitalizations-e10-30y.png"
+                  aria-label="Download PNG: 31 years of E10 hospitalizations"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/04-hospitalizations-e10-30y.svg"
+                  download
+                  aria-label="Download SVG: 31 years of E10 hospitalizations"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/04-hospitalizations-e10-30y.vl.json"
+                  aria-label="Vega-Lite spec: 31 years of E10 hospitalizations"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-hospitalizations-e10.csv"
+                  aria-label="CSV data: 31 years of E10 hospitalizations"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-hospitalizations-e10.parquet"
+                  aria-label="Parquet data: 31 years of E10 hospitalizations"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: 31 years of E10 hospitalizations"
+                  data-cite="Chart: 31-year trend of primary ICD-10 E10 hospitalizations in Czechia (1994–2024), t1d-cz-data (derived from UZIS NRHOSP NR-05-01, Davidova H. et al.), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology &amp; coding-shift caveats</summary>
+              <div class="method-note-body">
+                The post-2010 decline reflects cleaner recoding of insulin-treated T2D in seniors
+                60+ from E10 to E11 plus the 2020–2021 COVID-19 and CZ-DRG transition.
+                <code>NR-05-01</code> counts discharged episodes with primary <code>E10</code> (not
+                unique individuals or secondary diagnoses; inter-hospital transfers count as 2
+                episodes), truncated to 3 ICD-10 characters for privacy protection (GDPR).
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section
+          id="sekce-dka"
+          class="chart-section"
+          data-chart-group="hospitalizace"
+          data-featured="true"
+        >
+          <article class="chart-article">
+            <h2>Detailed acute E10 hospitalizations: DKA (E10.1) vs. coma (2010–2025)</h2>
+            <p class="chart-deck">
+              Inpatient episodes for diabetic coma (E10.0, incl. hypoglycemic coma) and multiple
+              complications (E10.7) fell steeply over 16 years partly due to recoding seniors 60+ to
+              E11. Acute ketoacidosis (E10.1 DKA) remains steady at ~1,000 episodes/year (often at
+              initial pediatric T1D onset).
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Acute DKA E10.1 (2025)</span>
+                <span class="chart-stat-val">971 episodes</span>
+                <span class="chart-stat-label">27.8% of all acute E10 admissions</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">DKA in youth &amp; young adults</span>
+                <span class="chart-stat-val">395 + 348</span>
+                <span class="chart-stat-label">ages 0–19 + 20–39 (76.5% under age 40)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Diabetic coma E10.0 (2010 → 2025)</span>
+                <span class="chart-stat-val">867 → 118</span>
+                <span class="chart-stat-label">7.3× drop; complications E10.7: 2,757 → 280</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-12">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/12-dka-and-complications-16y.svg"
+                  alt="16-year trend of 4-character acute E10 hospitalizations in Czechia (2010–2025): DKA E10.1, coma E10.0, multiple complications E10.7, and uncomplicated E10.9"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-40</a
+                >
+                (CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-12"
+                  data-png-name="12-dka-and-complications-16y.png"
+                  aria-label="Download PNG: 4-character acute E10 hospitalizations (DKA)"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/12-dka-and-complications-16y.svg"
+                  download
+                  aria-label="Download SVG: 4-character acute E10 hospitalizations (DKA)"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/12-dka-and-complications-16y.vl.json"
+                  aria-label="Vega-Lite spec: 4-character acute E10 hospitalizations (DKA)"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-hospitalizations-e10-subcodes.csv"
+                  aria-label="CSV data: 4-character acute E10 hospitalizations (DKA)"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-hospitalizations-e10-subcodes.parquet"
+                  aria-label="Parquet data: 4-character acute E10 hospitalizations (DKA)"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: 4-character acute E10 hospitalizations (DKA)"
+                  data-cite="Chart: 16-year trend of 4-character acute E10.0–E10.9 hospitalizations (DKA E10.1, coma E10.0) in Czechia (2010–2025), t1d-cz-data (derived from UZIS NRHZS NR-04-40, Kyselova A., Mensikova K. et al.), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology, 60+ recoding shift &amp; missing patient ID</summary>
+              <div class="method-note-body">
+                Compiled from ÚZIS <code>NR-04-40</code> (6.90M acute inpatient episodes, not unique
+                patients; inter-hospital transfers count as 2 episodes). In 2010, adults 60+
+                represented 46.5% of <code>E10.0</code> and 63.2% of <code>E10.7</code>, so part of
+                the decline reflects T2D recoding to <code>E11</code> and CZ-DRG. Without a patient
+                identifier, open claims cannot separate DKA at initial onset from recurrent DKA.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-tehotenstvi" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>Pregnancy hospitalizations: pre-existing T1D (O24.0) vs. GDM (O24.4)</h2>
+            <p class="chart-deck">
+              Czechia's open maternal register does not distinguish diabetes subtypes.
+              Four-character acute inpatient claims reveal a steep shift of gestational diabetes
+              (O24.4) titration to outpatient clinics alongside declining primary diabetes
+              hospitalizations in pregnant women with T1D (O24.0).
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Pre-existing T1D O24.0 (2016 → 2025)</span>
+                <span class="chart-stat-val">57 → 19</span>
+                <span class="chart-stat-label">episodes (8 with surgery in 2025)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Gestational DM O24.4 (2010 → 2025)</span>
+                <span class="chart-stat-val">1,017 → 223</span>
+                <span class="chart-stat-label">4.6× drop as titration moved outpatient</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-21">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/21-pregnancy-hospitalizations-o24.svg"
+                  alt="Acute pregnancy hospitalizations: pre-existing T1D O24.0 vs. gestational diabetes O24.4 (2010–2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-40</a
+                >
+                (CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-21"
+                  data-png-name="21-pregnancy-hospitalizations-o24.png"
+                  aria-label="Download PNG: Pregnancy hospitalizations O24.0 vs O24.4"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/21-pregnancy-hospitalizations-o24.svg"
+                  download
+                  aria-label="Download SVG: Pregnancy hospitalizations O24.0 vs O24.4"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/21-pregnancy-hospitalizations-o24.vl.json"
+                  aria-label="Vega-Lite spec: Pregnancy hospitalizations O24.0 vs O24.4"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-pregnancy-hospitalizations-o24.csv"
+                  aria-label="CSV data: Pregnancy hospitalizations O24"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-pregnancy-hospitalizations-o24.parquet"
+                  aria-label="Parquet data: Pregnancy hospitalizations O24"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Pregnancy hospitalizations O24"
+                  data-cite="Chart: Pregnancy hospitalizations O24.0 vs. O24.4 in Czechia (2010–2025), t1d-cz-data (UZIS NRHZS NR-04-40), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Why primary diagnosis O24.0 does not equal total T1D births</summary>
+              <div class="method-note-body">
+                <code>NR-04-40</code> records discharged inpatient episodes by primary diagnosis
+                (<code>zdg</code>). At delivery itself, maternity wards frequently code an obstetric
+                delivery code (<code>O80–O84</code>) as primary and diabetes as secondary. Thus
+                <code>t1d-pregnancy-hospitalizations-o24.csv</code> captures admissions billed
+                primarily for diabetes in pregnancy, protected under &lt; 5 SDC.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-prevence" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>Preventive complication screening and education in primary E10 (2021–2025)</h2>
+            <p class="chart-deck">
+              Between 2021 and 2025, renal UACR screening, diabetic foot risk exams, point-of-care
+              AI retinopathy screening, and hypoglycemia unawareness evaluations all expanded under
+              primary E10, while physician treatment of active diabetic foot ulcers declined by a
+              third.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Renal UACR screening (81675)</span>
+                <span class="chart-stat-val">27,490 → 32,408</span>
+                <span class="chart-stat-label">unique E10 patients (+17.9% over 4 yrs)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Diabetic foot: screening vs. ulcers</span>
+                <span class="chart-stat-val">7,527 vs. 732</span>
+                <span class="chart-stat-label">screening +36%, ulcer treatment −34%</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Hypoglycemia risk / (VZP) AI retina</span>
+                <span class="chart-stat-val">6,820 / 4,148</span>
+                <span class="chart-stat-label">code 13082 (8.4×) / negative AI 13118</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-17">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/17-preventive-care-and-education-e10.svg"
+                  alt="Preventive complication screening and education in primary E10 (2021–2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-77</a
+                >
+                (2021–2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-17"
+                  data-png-name="17-preventive-care-and-education-e10.png"
+                  aria-label="Download PNG: Preventive screening and education in E10"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/17-preventive-care-and-education-e10.svg"
+                  download
+                  aria-label="Download SVG: Preventive screening and education in E10"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/17-preventive-care-and-education-e10.vl.json"
+                  aria-label="Vega-Lite spec: Preventive screening and education in E10"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-procedures-e10.csv"
+                  aria-label="CSV data: Healthcare procedures in E10"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-procedures-e10.parquet"
+                  aria-label="Parquet data: Healthcare procedures in E10"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Preventive screening and education in E10"
+                  data-cite="Chart: Preventive screening and education in primary E10 in Czechia (2021–2025), t1d-cz-data (UZIS CR NR-04-77), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Non-additive unique patients &amp; VZP bonus code scope</summary>
+              <div class="method-note-body">
+                Each line reports unique patients billed for that single procedure code with primary
+                diagnosis <code>E10</code> in the calendar year (never sum patients across codes).
+                Codes <code>13117–13119</code> (AI fundus camera analysis, including 605 positive
+                findings under <code>13117</code> in 2025) covered VZP ČR enrollees at contracted
+                clinics in 2023–2025. Structured team group education (<code>13053</code>) reached
+                146 patients in 2025.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-pracoviste" class="chart-section" data-chart-group="pracoviste">
+          <article class="chart-article">
+            <h2>Registered diabetology care sites by region</h2>
+            <p class="chart-deck">
+              The National Register of Health Care Providers lists 814 diabetology sites (without
+              FTE staffing or open-slot capacity), including 28 registered specifically under
+              pediatric diabetology. Insulin pumps are initiated by insurer-contracted adult and
+              pediatric Diabetes Centers (reference ČDS network: 21 adult + 6 tertiary pediatric
+              centers).
+            </p>
+            <ul class="chart-stats" aria-label="Key care-site figures">
+              <li>
+                <span class="chart-stat-kicker">Registered diabetology sites</span>
+                <span class="chart-stat-val">814</span>
+                <span class="chart-stat-label">nationwide in NRPZS (excl. GPs &amp; labs)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Adult vs. pediatric specialty</span>
+                <span class="chart-stat-val">806 / 28</span>
+                <span class="chart-stat-label">including 20 hospital sites serving both</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-5">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/05-clinics-by-region.svg"
+                  alt="Registered adult and pediatric diabetology care sites across Czech regions"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRPZS NR-01-06</a
+                >
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-5"
+                  data-png-name="05-clinics-by-region.png"
+                  aria-label="Download PNG: Diabetology care sites by region"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/05-clinics-by-region.svg"
+                  download
+                  aria-label="Download SVG: Diabetology care sites by region"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/05-clinics-by-region.vl.json"
+                  aria-label="Vega-Lite spec: Diabetology care sites by region"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-clinics-by-region.csv"
+                  aria-label="CSV data: Diabetology care sites by region"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-clinics-by-region.parquet"
+                  aria-label="Parquet data: Diabetology care sites by region"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Diabetology care sites by region"
+                  data-cite="Chart: Registered diabetology care sites by Czech region, t1d-cz-data (derived from UZIS NRPZS NR-01-06), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Capacity caveat &amp; accredited pump centers</summary>
+              <div class="method-note-body">
+                A count of zero pediatric-specialty sites does not imply absent care, as many
+                clinics register under general pediatrics. Site counts exclude FTE staffing and wait
+                times. Insulin pumps in Czechia are initiated by insurer-contracted adult and
+                pediatric Diabetes Centers (the reference
+                <a
+                  href="https://www.diab.cz/diabetologicka-centra/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Czech Diabetes Society</a
+                >
+                list covers 21 adult centers and 6 tertiary pediatric centers; regional pediatric
+                centers among the 48 clinics in
+                <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
+                  >ČENDA</a
+                >
+                also initiate pumps). District counts are in
+                <a href="./districts.html">77 Districts</a>.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-odbornosti" class="chart-section" data-chart-group="pracoviste">
+          <article class="chart-article">
+            <h2>Clinical specialties caring for primary diagnosis E10 (2025)</h2>
+            <p class="chart-deck">
+              Type 1 diabetes care spans multiple specialties: alongside diabetology and pediatrics,
+              ophthalmology, adult general practice, internal medicine, home nursing care, surgery,
+              neurology, and nephrology carry substantial E10 caseloads.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Diabetology / Ophthalmology (2025)</span>
+                <span class="chart-stat-val">51,671 / 19,538</span>
+                <span class="chart-stat-label">max patients on 1 code (spec. 103 / 705)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Home nursing / Outpatient pediatrics</span>
+                <span class="chart-stat-val">2,243 / 1,371</span>
+                <span class="chart-stat-label">spec. 925 (388k contacts) / spec. 301</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-20">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/20-procedures-by-specialty-e10.svg"
+                  alt="Clinical specialties caring for primary diagnosis E10 in Czechia in 2025"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-78</a
+                >
+                (2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-20"
+                  data-png-name="20-procedures-by-specialty-e10.png"
+                  aria-label="Download PNG: Clinical specialties for E10"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/20-procedures-by-specialty-e10.svg"
+                  download
+                  aria-label="Download SVG: Clinical specialties for E10"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/20-procedures-by-specialty-e10.vl.json"
+                  aria-label="Vega-Lite spec: Clinical specialties for E10"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-procedures-by-specialty.csv"
+                  aria-label="CSV data: Procedures by specialty for E10"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-procedures-by-specialty.parquet"
+                  aria-label="Parquet data: Procedures by specialty for E10"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Clinical specialties for E10"
+                  data-cite="Chart: Clinical specialties caring for primary diagnosis E10 in Czechia (2025), t1d-cz-data (UZIS CR NR-04-78), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Single-code lower bound &amp; laboratory specialties</summary>
+              <div class="method-note-body">
+                Because <code>NR-04-78</code> reports unique patients per individual procedure code,
+                bars display the highest single-code patient count in each specialty (a strict lower
+                bound; never sum across specialties). Pure laboratory specialties
+                <code>801</code> (clinical biochemistry: 52,687) and <code>818</code> (hematology:
+                12,730) are omitted for visual scale and remain in
+                <code>t1d-procedures-by-specialty.csv</code>.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section
+          id="section-patients-by-specialty"
+          class="chart-section"
+          data-chart-group="pracoviste"
+        >
+          <article class="chart-article">
+            <h2>16 years of multidisciplinary E10 care by specialty (2010–2025)</h2>
+            <p class="chart-deck">
+              Whereas procedure dataset <code>NR-04-78</code> only gives a single-code lower bound,
+              <code>NR-04-79</code> is deduplicated upstream by ÚZIS ČR to exact unique patients per
+              specialty and calendar year. Across 2010–2025 it reveals steady outpatient pediatric
+              care (1,229 → 1,234 patients), rapid expansion of clinical pharmacy (220 in 2025) and
+              dietitians (6 in 2011 → 91 in 2025), alongside a persistent bottleneck in clinical
+              psychology billed under primary <code>E10</code> (26 patients nationwide).
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Diabetology / Ophthalmology (2025)</span>
+                <span class="chart-stat-val">53,353 / 15,484</span>
+                <span class="chart-stat-label">deduplicated patients in spec. 103 &amp; 705</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Clinical pharmacy / Dietitians (2025)</span>
+                <span class="chart-stat-val">220 / 91</span>
+                <span class="chart-stat-label">spec. 006 (+150% since 2020) / spec. 916</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Gynecology / Clinical psychology</span>
+                <span class="chart-stat-val">84 / 26</span>
+                <span class="chart-stat-label">spec. 603 / spec. 901 under primary E10</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-23">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/23-e10-patients-by-specialty.svg"
+                  alt="16 years of multidisciplinary E10 care by medical specialty in Czechia (2010–2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-79</a
+                >
+                (2010–2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-23"
+                  data-png-name="23-e10-patients-by-specialty.png"
+                  aria-label="Download PNG: 16 years of multidisciplinary E10 care"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/23-e10-patients-by-specialty.svg"
+                  download
+                  aria-label="Download SVG: 16 years of multidisciplinary E10 care"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/23-e10-patients-by-specialty.vl.json"
+                  aria-label="Vega-Lite spec: 16 years of multidisciplinary E10 care"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-patients-by-specialty.csv"
+                  aria-label="CSV data: Unique E10 patients by specialty"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-patients-by-specialty.parquet"
+                  aria-label="Parquet data: Unique E10 patients by specialty"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: 16 years of multidisciplinary E10 care"
+                  data-cite="Chart: 16 years of multidisciplinary E10 care by specialty (2010–2025), t1d-cz-data (UZIS CR NR-04-79), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>
+                Non-additivity across specialties, E10/E11 recoding &amp; billing scope
+              </summary>
+              <div class="method-note-body">
+                Counts in <code>t1d-patients-by-specialty.csv</code> are deduplicated per specialty
+                and calendar year and must never be summed across specialties (one patient sees both
+                a diabetologist and an ophthalmologist in the same year). Post-2010 declines in
+                surgery (501), neurology (209), and nephrology (108) reflect both fewer severe
+                complications and progressive recoding of insulin-treated T2D in seniors from
+                <code>E10</code> to <code>E11</code> (diabetology 103 fell from 86,033 to 53,353).
+                Clinical psychologists often bill under <code>F43/F54</code>, while extended clinic
+                nutrition care is billed under specialty <code>103</code>.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="section-commuting" class="chart-section" data-chart-group="pracoviste">
+          <article class="chart-article">
+            <h2>Cross-district commuting for CGM &amp; pump prescriptions (77 districts)</h2>
+            <p class="chart-deck">
+              In 2025, <strong>40.3% of reimbursed CGM/FGM sensor packages</strong> and
+              <strong>54.9% of insulin pumps</strong> nationwide were prescribed in a different
+              Czech district than the patient's district of residence. In commuter belts surrounding
+              major tertiary centers (Prague-West 95.8%, Rokycany 93.1%, Plzeň-North 92.7%,
+              Prague-East 91.7%, Brno-venkov 88.1%) and smaller districts without an accredited pump
+              center, out-of-district commuting reaches up to 100% of reimbursed insulin pump
+              packages.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">CGM outside district (CZ avg)</span>
+                <span class="chart-stat-val">40.3%</span>
+                <span class="chart-stat-label"
+                  >of reimbursed packages prescribed elsewhere (2025)</span
+                >
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Pumps outside district (CZ avg)</span>
+                <span class="chart-stat-val">54.9%</span>
+                <span class="chart-stat-label">concentrated in accredited Diabetes Centers</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Most self-sufficient hubs</span>
+                <span class="chart-stat-val">Prague / Olomouc</span>
+                <span class="chart-stat-label">only 3.4% / 4.4% CGM prescribed elsewhere</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-15">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/15-device-commuting-by-district.svg"
+                  alt="Cross-district commuting for CGM sensor and insulin pump prescriptions (top 15 Czech districts, 2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-46</a
+                >
+                + VZP PZT (2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-15"
+                  data-png-name="15-device-commuting-by-district.png"
+                  aria-label="Download PNG: Cross-district commuting for CGM and pumps"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/15-device-commuting-by-district.svg"
+                  download
+                  aria-label="Download SVG: Cross-district commuting for CGM and pumps"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/15-device-commuting-by-district.vl.json"
+                  aria-label="Vega-Lite spec: Cross-district commuting for CGM and pumps"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-device-commuting-by-district.csv"
+                  aria-label="CSV data: Cross-district commuting (77 districts)"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-device-commuting-by-district.parquet"
+                  aria-label="Parquet data: Cross-district commuting (77 districts)"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Cross-district commuting for CGM and pumps"
+                  data-cite="Chart: Cross-district commuting for CGM & pump prescriptions (2025), t1d-cz-data (UZIS CR NR-04-46 + VZP PZT), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Prescribing district vs. centralized mail-order dispensing</summary>
+              <div class="method-note-body">
+                All shares use strictly additive reimbursed package counts (<code>mnozstvi</code> in
+                <code>NR-04-46</code>) comparing the patient's residence district against the
+                prescribing clinic's district (not the dispensing pharmacy district, which is
+                heavily centralized in Prague/Brno distributors). Covers all 77 Czech LAU-1
+                districts across 2021–2025. Shares that rest on 1 to 4 packages are suppressed and
+                not drawn.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="section-prescribers" class="chart-section" data-chart-group="pracoviste">
+          <article class="chart-article">
+            <h2>Who prescribes sensors and pumps (2025)</h2>
+            <p class="chart-deck">
+              In 2025, <strong>80% of person-months with a CGM sensor in children 0–19</strong> came
+              from sites of a provider running a ČDS center, and <strong>91%</strong> for children's
+              insulin pumps. For adults 20+, <strong>42%</strong> of sensors came from such sites
+              and another <strong>58%</strong> from other diabetology. Adult pumps and some small
+              groups are suppressed (&lt; 5), so they are not in the chart.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">CGM sensors, children 0–19</span>
+                <span class="chart-stat-val">80%</span>
+                <span class="chart-stat-label"
+                  >of person-months from sites with a ČDS center (2025)</span
+                >
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Insulin pumps, children 0–19</span>
+                <span class="chart-stat-val">91%</span>
+                <span class="chart-stat-label"
+                  >of person-months from sites with a ČDS center (2025)</span
+                >
+              </li>
+              <li>
+                <span class="chart-stat-kicker">CGM sensors, adults 20+</span>
+                <span class="chart-stat-val">42% / 58%</span>
+                <span class="chart-stat-label">ČDS center / other diabetology (2025)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-16">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/16-device-prescribers-by-site-type.svg"
+                  alt="Who prescribes sensors and pumps: share of person-months by type of prescribing site, children 0–19 and adults 20+ (2025)"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-68</a
+                >
+                (2025)
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-16"
+                  data-png-name="16-device-prescribers-by-site-type.png"
+                  aria-label="Download PNG: Who prescribes sensors and pumps"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/16-device-prescribers-by-site-type.svg"
+                  download
+                  aria-label="Download SVG: Who prescribes sensors and pumps"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/16-device-prescribers-by-site-type.vl.json"
+                  aria-label="Vega-Lite spec: Who prescribes sensors and pumps"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-device-prescribing-by-site-type.csv"
+                  aria-label="CSV data: Prescribing by site type"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-device-prescribing-by-site-type.parquet"
+                  aria-label="Parquet data: Prescribing by site type"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Who prescribes sensors and pumps"
+                  data-cite="Chart: Who prescribes sensors and pumps (2025), t1d-cz-data (UZIS CR NR-04-68), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Method: person-months and site type</summary>
+              <div class="method-note-body">
+                The unit is the person-month: an insured person counts in every month with a
+                prescription, and more than once when they get several codes (such as pump
+                consumables). Totals are therefore not counts of people. “Provider running a ČDS
+                center” means a site of a provider that runs a ČDS center; it is the prescriber's
+                site, not where the patient lives. Suppressed cells (&lt; 5) are neither imputed nor
+                shown. Adult pumps are left out entirely and for adult sensors pediatrics and other
+                are missing, so shares are of the sites shown.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="section-cds-networks" class="chart-section" data-chart-group="pracoviste">
+          <article class="chart-article">
+            <h2>Guaranteed ČDS care networks across 14 regions: team-care coverage &amp; gaps</h2>
+            <p class="chart-deck">
+              While accredited podiatry clinics (45) and educational workplaces (46) operate in all
+              14 Czech regions, ČDS psychological anchor points (29) are absent in 3 regions and
+              expanded clinics with an embedded nutrition therapist (11) are still absent in 8 of 14
+              regions.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">ČDS podiatry &amp; education</span>
+                <span class="chart-stat-val">45 / 46</span>
+                <span class="chart-stat-label">workplaces across all 14 Czech regions</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Psychological anchor points</span>
+                <span class="chart-stat-val">29 (11 of 14 regions)</span>
+                <span class="chart-stat-label"
+                  >0 in South Bohemia, Karlovy Vary &amp; Pardubice</span
+                >
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Nutrition therapy in diabetology</span>
+                <span class="chart-stat-val">11 (6 of 14 regions)</span>
+                <span class="chart-stat-label">joint ČDS &amp; VZP ČR program</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-22">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/22-cds-specialized-networks-by-region.svg"
+                  alt="Matrix of all six guaranteed care networks of the Czech Diabetes Society across the 14 regions of Czechia"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.diab.cz/diabetologicka-centra/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ČDS ČLS JEP (diab.cz)</a
+                >
+                +
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRPZS NR-01-06</a
+                >
+              </span>
+              <span class="chart-actions">
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-22"
+                  data-png-name="22-cds-specialized-networks-by-region.png"
+                  aria-label="Download PNG: Guaranteed ČDS care networks by region"
+                >
+                  PNG
+                </button>
+                ·
+                <a
+                  href="../../visualizations/svg/en/22-cds-specialized-networks-by-region.svg"
+                  download
+                  aria-label="Download SVG: Guaranteed ČDS care networks by region"
+                  >SVG</a
+                >
+                ·
+                <a
+                  href="../../visualizations/en/22-cds-specialized-networks-by-region.vl.json"
+                  aria-label="Vega-Lite spec: Guaranteed ČDS care networks by region"
+                  >Vega-Lite</a
+                >
+                ·
+                <a
+                  href="../../data/processed/t1d-cds-networks-by-region.csv"
+                  aria-label="CSV data: Guaranteed ČDS care networks by region"
+                  >CSV</a
+                >
+                ·
+                <a
+                  href="../../data/parquet/t1d-cds-networks-by-region.parquet"
+                  aria-label="Parquet data: Guaranteed ČDS care networks by region"
+                  >Parquet</a
+                >
+                ·
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Guaranteed ČDS care networks by region"
+                  data-cite="Chart: Guaranteed ČDS care networks across 14 Czech regions, t1d-cz-data (Czech Diabetes Society diab.cz + UZIS NRPZS NR-01-06), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>NRPZS matching methodology &amp; privacy safeguards</summary>
+              <div class="method-note-body">
+                All five public ČDS directories on <code>diab.cz</code> (verified Dec 5, 2026 and
+                guarded via <code>pnpm verify:sources</code>) are matched to
+                <code>NR-01-06</code> without build-time scraping and without natural-person names
+                or emails. Two literal duplicate cards on <code>diab.cz</code> (Jihlava in education
+                and Ústí nad Labem in psychology) are deduplicated. Alongside the 6 pediatric VSPC
+                centers, pediatric T1D care is also provided across 48 regional pediatric clinics in
+                the ČENDA network.
+              </div>
+            </details>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <strong>t1d-cz-data</strong> · Independent open-data project by Sebastian Hozák · Data:
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY 4.0</a
+          >
+          · Code: MIT · Not medical or reimbursement advice ·
+          <a href="./devices.html">Devices &amp; Cap</a> ·
+          <a href="./districts.html">77 Districts</a> ·
+          <a href="./methodology.html">Methodology &amp; Data</a> ·
+          <a href="./methodology.html#press">Press</a> ·
+          <a href="./methodology.html#glossary">Glossary</a> ·
+          <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
+            >Life with T1D (interactive game)</a
+          >
+          ·
+          <a href="../index.html" lang="cs" hreflang="cs">Česká verze</a>
+        </p>
+      </div>
+    </footer>
+    <a id="back-to-top" class="back-to-top" href="#top" hidden>↑ Top</a>
+  </body>
+</html>

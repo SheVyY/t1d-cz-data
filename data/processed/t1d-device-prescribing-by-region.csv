@@ -1,0 +1,251 @@
+year,provisional,months_covered,region_code,region_name,device_category,age_group,suppression_flag,prescribing_sites,person_months,mean_monthly_persons,quantity,reimbursement_czk
+2025,false,12,CZ010,Hlavní město Praha,insulin_pump,0-19,none,5,342,28.5,342,29510371
+2025,false,12,CZ010,Hlavní město Praha,insulin_pump,20+,none,31,864,72,864,74506834
+2025,false,12,CZ010,Hlavní město Praha,pump_consumables,0-19,none,7,4950,412.5,20216,33527967
+2025,false,12,CZ010,Hlavní město Praha,pump_consumables,20+,none,35,12791,1065.9,55383,93775050
+2025,false,12,CZ010,Hlavní město Praha,cgm_sensor,0-19,none,15,5594,466.2,47817,67641480
+2025,false,12,CZ010,Hlavní město Praha,cgm_sensor,20+,none,67,23889,1990.8,208557,290747018
+2025,false,12,CZ010,Hlavní město Praha,cgm_transmitter_receiver,0-19,none,7,1635,136.3,1657,2938951
+2025,false,12,CZ010,Hlavní město Praha,cgm_transmitter_receiver,20+,none,40,4140,345,4372,8810071
+2025,false,12,CZ020,Středočeský kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ020,Středočeský kraj,insulin_pump,20+,none,17,76,6.3,76,6301177
+2025,false,12,CZ020,Středočeský kraj,pump_consumables,0-19,none,5,392,32.7,1342,2275212
+2025,false,12,CZ020,Středočeský kraj,pump_consumables,20+,none,23,895,74.6,3407,6205918
+2025,false,12,CZ020,Středočeský kraj,cgm_sensor,0-19,none,12,584,48.7,4686,7004597
+2025,false,12,CZ020,Středočeský kraj,cgm_sensor,20+,none,53,5095,424.6,34578,53374552
+2025,false,12,CZ020,Středočeský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2025,false,12,CZ020,Středočeský kraj,cgm_transmitter_receiver,20+,none,26,411,34.3,421,758300
+2025,false,12,CZ031,Jihočeský kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ031,Jihočeský kraj,insulin_pump,20+,none,5,89,7.4,89,7713350
+2025,false,12,CZ031,Jihočeský kraj,pump_consumables,0-19,none,3,542,45.2,1931,3168787
+2025,false,12,CZ031,Jihočeský kraj,pump_consumables,20+,none,8,1755,146.3,6538,11349610
+2025,false,12,CZ031,Jihočeský kraj,cgm_sensor,0-19,none,8,1037,86.4,8075,12320580
+2025,false,12,CZ031,Jihočeský kraj,cgm_sensor,20+,none,27,4586,382.2,35999,52994497
+2025,false,12,CZ031,Jihočeský kraj,cgm_transmitter_receiver,0-19,none,5,254,21.2,257,413325
+2025,false,12,CZ031,Jihočeský kraj,cgm_transmitter_receiver,20+,none,18,495,41.3,502,948566
+2025,false,12,CZ032,Plzeňský kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ032,Plzeňský kraj,insulin_pump,20+,none,5,144,12,145,12441667
+2025,false,12,CZ032,Plzeňský kraj,pump_consumables,0-19,none,3,946,78.8,3106,4211858
+2025,false,12,CZ032,Plzeňský kraj,pump_consumables,20+,none,8,2418,201.5,10855,16803198
+2025,false,12,CZ032,Plzeňský kraj,cgm_sensor,0-19,none,6,1142,95.2,9954,12755433
+2025,false,12,CZ032,Plzeňský kraj,cgm_sensor,20+,none,26,5921,493.4,49055,66161598
+2025,false,12,CZ032,Plzeňský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2025,false,12,CZ032,Plzeňský kraj,cgm_transmitter_receiver,20+,none,15,661,55.1,662,1584274
+2025,false,12,CZ041,Karlovarský kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ041,Karlovarský kraj,insulin_pump,20+,primary,,,,,
+2025,false,12,CZ041,Karlovarský kraj,pump_consumables,0-19,primary,,,,,
+2025,false,12,CZ041,Karlovarský kraj,pump_consumables,20+,none,7,1059,88.3,3317,5187529
+2025,false,12,CZ041,Karlovarský kraj,cgm_sensor,0-19,none,6,528,44,4271,5734956
+2025,false,12,CZ041,Karlovarský kraj,cgm_sensor,20+,none,12,2488,207.3,19504,26700769
+2025,false,12,CZ041,Karlovarský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2025,false,12,CZ041,Karlovarský kraj,cgm_transmitter_receiver,20+,primary,,,,,
+2025,false,12,CZ042,Ústecký kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ042,Ústecký kraj,insulin_pump,20+,none,5,130,10.8,130,11320700
+2025,false,12,CZ042,Ústecký kraj,pump_consumables,0-19,primary,,,,,
+2025,false,12,CZ042,Ústecký kraj,pump_consumables,20+,none,8,1863,155.3,9233,16333694
+2025,false,12,CZ042,Ústecký kraj,cgm_sensor,0-19,none,11,1145,95.4,9974,13257564
+2025,false,12,CZ042,Ústecký kraj,cgm_sensor,20+,none,33,5404,450.3,39936,59269156
+2025,false,12,CZ042,Ústecký kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2025,false,12,CZ042,Ústecký kraj,cgm_transmitter_receiver,20+,none,20,646,53.8,684,1126200
+2025,false,12,CZ051,Liberecký kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ051,Liberecký kraj,insulin_pump,20+,none,6,67,5.6,67,5689566
+2025,false,12,CZ051,Liberecký kraj,pump_consumables,0-19,none,4,663,55.3,2707,4378207
+2025,false,12,CZ051,Liberecký kraj,pump_consumables,20+,none,8,861,71.8,4292,6584528
+2025,false,12,CZ051,Liberecký kraj,cgm_sensor,0-19,none,6,770,64.2,6369,9599615
+2025,false,12,CZ051,Liberecký kraj,cgm_sensor,20+,none,16,3121,260.1,22518,31806707
+2025,false,12,CZ051,Liberecký kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2025,false,12,CZ051,Liberecký kraj,cgm_transmitter_receiver,20+,none,12,255,21.3,257,603465
+2025,false,12,CZ052,Královéhradecký kraj,insulin_pump,0-19,none,3,64,5.3,64,5542505
+2025,false,12,CZ052,Královéhradecký kraj,insulin_pump,20+,none,11,142,11.8,142,12267336
+2025,false,12,CZ052,Královéhradecký kraj,pump_consumables,0-19,none,8,687,57.3,2400,3851549
+2025,false,12,CZ052,Královéhradecký kraj,pump_consumables,20+,none,13,1969,164.1,8847,14248279
+2025,false,12,CZ052,Královéhradecký kraj,cgm_sensor,0-19,none,7,1115,92.9,9540,13144861
+2025,false,12,CZ052,Královéhradecký kraj,cgm_sensor,20+,none,29,6333,527.8,48222,66627551
+2025,false,12,CZ052,Královéhradecký kraj,cgm_transmitter_receiver,0-19,none,5,231,19.3,235,465408
+2025,false,12,CZ052,Královéhradecký kraj,cgm_transmitter_receiver,20+,none,23,611,50.9,622,1525912
+2025,false,12,CZ053,Pardubický kraj,insulin_pump,0-19,none,5,43,3.6,43,3564497
+2025,false,12,CZ053,Pardubický kraj,insulin_pump,20+,none,11,76,6.3,77,6231054
+2025,false,12,CZ053,Pardubický kraj,pump_consumables,0-19,primary,,,,,
+2025,false,12,CZ053,Pardubický kraj,pump_consumables,20+,primary,,,,,
+2025,false,12,CZ053,Pardubický kraj,cgm_sensor,0-19,none,12,806,67.2,6035,9294817
+2025,false,12,CZ053,Pardubický kraj,cgm_sensor,20+,none,27,4022,335.2,27383,42569058
+2025,false,12,CZ053,Pardubický kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2025,false,12,CZ053,Pardubický kraj,cgm_transmitter_receiver,20+,none,22,268,22.3,279,569772
+2025,false,12,CZ063,Kraj Vysočina,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ063,Kraj Vysočina,insulin_pump,20+,none,9,85,7.1,85,7123155
+2025,false,12,CZ063,Kraj Vysočina,pump_consumables,0-19,none,3,438,36.5,2383,3926923
+2025,false,12,CZ063,Kraj Vysočina,pump_consumables,20+,none,9,798,66.5,3843,5673102
+2025,false,12,CZ063,Kraj Vysočina,cgm_sensor,0-19,none,11,922,76.8,7297,9802325
+2025,false,12,CZ063,Kraj Vysočina,cgm_sensor,20+,none,29,3813,317.8,27228,39865961
+2025,false,12,CZ063,Kraj Vysočina,cgm_transmitter_receiver,0-19,none,5,114,9.5,116,267977
+2025,false,12,CZ063,Kraj Vysočina,cgm_transmitter_receiver,20+,none,15,258,21.5,269,632886
+2025,false,12,CZ064,Jihomoravský kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ064,Jihomoravský kraj,insulin_pump,20+,none,6,204,17,204,17792320
+2025,false,12,CZ064,Jihomoravský kraj,pump_consumables,0-19,none,5,1991,165.9,6061,10616968
+2025,false,12,CZ064,Jihomoravský kraj,pump_consumables,20+,none,14,3688,307.3,13022,22199934
+2025,false,12,CZ064,Jihomoravský kraj,cgm_sensor,0-19,none,24,2364,197,19225,27822897
+2025,false,12,CZ064,Jihomoravský kraj,cgm_sensor,20+,none,50,12141,1011.8,84847,125051090
+2025,false,12,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,0-19,none,7,770,64.2,776,1192963
+2025,false,12,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,20+,none,29,826,68.8,852,1711646
+2025,false,12,CZ071,Olomoucký kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ071,Olomoucký kraj,insulin_pump,20+,none,6,203,16.9,203,17574164
+2025,false,12,CZ071,Olomoucký kraj,pump_consumables,0-19,none,4,742,61.8,3319,5804592
+2025,false,12,CZ071,Olomoucký kraj,pump_consumables,20+,none,8,3844,320.3,14754,23434007
+2025,false,12,CZ071,Olomoucký kraj,cgm_sensor,0-19,none,9,1106,92.2,9422,14270147
+2025,false,12,CZ071,Olomoucký kraj,cgm_sensor,20+,none,29,6326,527.2,50380,69822660
+2025,false,12,CZ071,Olomoucký kraj,cgm_transmitter_receiver,0-19,none,5,306,25.5,327,482903
+2025,false,12,CZ071,Olomoucký kraj,cgm_transmitter_receiver,20+,none,17,779,64.9,790,2112455
+2025,false,12,CZ072,Zlínský kraj,insulin_pump,0-19,primary,,,,,
+2025,false,12,CZ072,Zlínský kraj,insulin_pump,20+,none,3,57,4.8,57,4996147
+2025,false,12,CZ072,Zlínský kraj,pump_consumables,0-19,none,4,517,43.1,2074,3655388
+2025,false,12,CZ072,Zlínský kraj,pump_consumables,20+,none,6,870,72.5,3963,6526845
+2025,false,12,CZ072,Zlínský kraj,cgm_sensor,0-19,none,11,832,69.3,6954,9990311
+2025,false,12,CZ072,Zlínský kraj,cgm_sensor,20+,none,34,4446,370.5,31813,46516911
+2025,false,12,CZ072,Zlínský kraj,cgm_transmitter_receiver,0-19,none,6,153,12.8,162,318101
+2025,false,12,CZ072,Zlínský kraj,cgm_transmitter_receiver,20+,none,16,301,25.1,305,749456
+2025,false,12,CZ080,Moravskoslezský kraj,insulin_pump,0-19,none,7,88,7.3,88,7555575
+2025,false,12,CZ080,Moravskoslezský kraj,insulin_pump,20+,none,29,209,17.4,209,18285118
+2025,false,12,CZ080,Moravskoslezský kraj,pump_consumables,0-19,none,12,1947,162.3,5860,9873136
+2025,false,12,CZ080,Moravskoslezský kraj,pump_consumables,20+,none,34,4162,346.8,13874,24021028
+2025,false,12,CZ080,Moravskoslezský kraj,cgm_sensor,0-19,none,24,2206,183.8,17156,24718706
+2025,false,12,CZ080,Moravskoslezský kraj,cgm_sensor,20+,none,65,9875,822.9,73762,107925492
+2025,false,12,CZ080,Moravskoslezský kraj,cgm_transmitter_receiver,0-19,none,10,510,42.5,545,860120
+2025,false,12,CZ080,Moravskoslezský kraj,cgm_transmitter_receiver,20+,none,40,1026,85.5,1074,2197827
+2025,false,12,multi,Poskytovatel s pracovišti ve více krajích,insulin_pump,0-19,primary,,,,,
+2025,false,12,multi,Poskytovatel s pracovišti ve více krajích,insulin_pump,20+,none,10,52,4.3,52,4363102
+2025,false,12,multi,Poskytovatel s pracovišti ve více krajích,pump_consumables,0-19,primary,,,,,
+2025,false,12,multi,Poskytovatel s pracovišti ve více krajích,pump_consumables,20+,none,13,761,63.4,2823,4900076
+2025,false,12,multi,Poskytovatel s pracovišti ve více krajích,cgm_sensor,0-19,primary,,,,,
+2025,false,12,multi,Poskytovatel s pracovišti ve více krajích,cgm_sensor,20+,none,26,2604,217,19100,28610242
+2025,false,12,multi,Poskytovatel s pracovišti ve více krajích,cgm_transmitter_receiver,0-19,primary,,,,,
+2025,false,12,multi,Poskytovatel s pracovišti ve více krajích,cgm_transmitter_receiver,20+,none,15,227,18.9,238,449379
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,insulin_pump,0-19,primary,,,,,
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,insulin_pump,20+,primary,,,,,
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,pump_consumables,0-19,primary,,,,,
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,pump_consumables,20+,primary,,,,,
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_sensor,0-19,primary,,,,,
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_sensor,20+,none,8,188,15.7,1349,2067582
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_transmitter_receiver,0-19,primary,,,,,
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_transmitter_receiver,20+,primary,,,,,
+2026,true,6,CZ010,Hlavní město Praha,insulin_pump,0-19,none,5,153,25.5,153,12948097
+2026,true,6,CZ010,Hlavní město Praha,insulin_pump,20+,none,30,524,87.3,524,44523141
+2026,true,6,CZ010,Hlavní město Praha,pump_consumables,0-19,none,7,2803,467.2,11000,18876412
+2026,true,6,CZ010,Hlavní město Praha,pump_consumables,20+,none,34,7447,1241.2,25076,43612422
+2026,true,6,CZ010,Hlavní město Praha,cgm_sensor,0-19,none,12,2958,493,27203,37572581
+2026,true,6,CZ010,Hlavní město Praha,cgm_sensor,20+,none,57,14143,2357.2,113775,154386939
+2026,true,6,CZ010,Hlavní město Praha,cgm_transmitter_receiver,0-19,none,6,581,96.8,637,1072706
+2026,true,6,CZ010,Hlavní město Praha,cgm_transmitter_receiver,20+,none,34,1913,318.8,1952,3796841
+2026,true,6,CZ020,Středočeský kraj,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ020,Středočeský kraj,insulin_pump,20+,none,16,71,11.8,71,5854154
+2026,true,6,CZ020,Středočeský kraj,pump_consumables,0-19,none,3,201,33.5,677,1180373
+2026,true,6,CZ020,Středočeský kraj,pump_consumables,20+,none,23,525,87.5,1892,3432374
+2026,true,6,CZ020,Středočeský kraj,cgm_sensor,0-19,none,10,324,54,2480,3660721
+2026,true,6,CZ020,Středočeský kraj,cgm_sensor,20+,none,52,3053,508.8,19936,29614263
+2026,true,6,CZ020,Středočeský kraj,cgm_transmitter_receiver,0-19,none,3,60,10,70,117469
+2026,true,6,CZ020,Středočeský kraj,cgm_transmitter_receiver,20+,none,28,252,42,253,565344
+2026,true,6,CZ031,Jihočeský kraj,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ031,Jihočeský kraj,insulin_pump,20+,none,6,55,9.2,55,4730269
+2026,true,6,CZ031,Jihočeský kraj,pump_consumables,0-19,none,4,363,60.5,1171,1943667
+2026,true,6,CZ031,Jihočeský kraj,pump_consumables,20+,none,9,892,148.7,3507,6222231
+2026,true,6,CZ031,Jihočeský kraj,cgm_sensor,0-19,none,8,641,106.8,4825,7169179
+2026,true,6,CZ031,Jihočeský kraj,cgm_sensor,20+,none,24,2562,427,20196,28691311
+2026,true,6,CZ031,Jihočeský kraj,cgm_transmitter_receiver,0-19,none,3,115,19.2,115,215963
+2026,true,6,CZ031,Jihočeský kraj,cgm_transmitter_receiver,20+,none,20,233,38.8,237,459406
+2026,true,6,CZ032,Plzeňský kraj,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ032,Plzeňský kraj,insulin_pump,20+,none,3,85,14.2,85,7184510
+2026,true,6,CZ032,Plzeňský kraj,pump_consumables,0-19,primary,,,,,
+2026,true,6,CZ032,Plzeňský kraj,pump_consumables,20+,none,7,1142,190.3,5511,8526458
+2026,true,6,CZ032,Plzeňský kraj,cgm_sensor,0-19,none,4,609,101.5,4689,6468966
+2026,true,6,CZ032,Plzeňský kraj,cgm_sensor,20+,none,27,3452,575.3,26578,35714090
+2026,true,6,CZ032,Plzeňský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2026,true,6,CZ032,Plzeňský kraj,cgm_transmitter_receiver,20+,none,12,277,46.2,277,790270
+2026,true,6,CZ041,Karlovarský kraj,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ041,Karlovarský kraj,insulin_pump,20+,primary,,,,,
+2026,true,6,CZ041,Karlovarský kraj,pump_consumables,0-19,primary,,,,,
+2026,true,6,CZ041,Karlovarský kraj,pump_consumables,20+,none,7,567,94.5,1722,2726181
+2026,true,6,CZ041,Karlovarský kraj,cgm_sensor,0-19,primary,,,,,
+2026,true,6,CZ041,Karlovarský kraj,cgm_sensor,20+,none,12,1424,237.3,10857,14613256
+2026,true,6,CZ041,Karlovarský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2026,true,6,CZ041,Karlovarský kraj,cgm_transmitter_receiver,20+,primary,,,,,
+2026,true,6,CZ042,Ústecký kraj,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ042,Ústecký kraj,insulin_pump,20+,none,4,71,11.8,71,6048347
+2026,true,6,CZ042,Ústecký kraj,pump_consumables,0-19,primary,,,,,
+2026,true,6,CZ042,Ústecký kraj,pump_consumables,20+,none,7,1100,183.3,4414,7854377
+2026,true,6,CZ042,Ústecký kraj,cgm_sensor,0-19,none,6,659,109.8,5530,7225869
+2026,true,6,CZ042,Ústecký kraj,cgm_sensor,20+,none,31,3265,544.2,23633,33731299
+2026,true,6,CZ042,Ústecký kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2026,true,6,CZ042,Ústecký kraj,cgm_transmitter_receiver,20+,none,15,341,56.8,356,568447
+2026,true,6,CZ051,Liberecký kraj,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ051,Liberecký kraj,insulin_pump,20+,none,7,48,8,48,3993018
+2026,true,6,CZ051,Liberecký kraj,pump_consumables,0-19,none,4,413,68.8,1578,2653208
+2026,true,6,CZ051,Liberecký kraj,pump_consumables,20+,none,7,454,75.7,2205,3513963
+2026,true,6,CZ051,Liberecký kraj,cgm_sensor,0-19,none,5,505,84.2,3973,5768962
+2026,true,6,CZ051,Liberecký kraj,cgm_sensor,20+,none,16,1858,309.7,12687,17931408
+2026,true,6,CZ051,Liberecký kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2026,true,6,CZ051,Liberecký kraj,cgm_transmitter_receiver,20+,none,10,129,21.5,130,384625
+2026,true,6,CZ052,Královéhradecký kraj,insulin_pump,0-19,none,3,40,6.7,40,3356081
+2026,true,6,CZ052,Královéhradecký kraj,insulin_pump,20+,none,14,96,16,96,8114592
+2026,true,6,CZ052,Královéhradecký kraj,pump_consumables,0-19,none,4,410,68.3,1606,2572645
+2026,true,6,CZ052,Královéhradecký kraj,pump_consumables,20+,none,15,1143,190.5,5297,8473594
+2026,true,6,CZ052,Královéhradecký kraj,cgm_sensor,0-19,none,7,676,112.7,5440,7532203
+2026,true,6,CZ052,Královéhradecký kraj,cgm_sensor,20+,none,26,3633,605.5,26008,35698742
+2026,true,6,CZ052,Královéhradecký kraj,cgm_transmitter_receiver,0-19,none,4,110,18.3,110,323179
+2026,true,6,CZ052,Královéhradecký kraj,cgm_transmitter_receiver,20+,none,20,340,56.7,342,997186
+2026,true,6,CZ053,Pardubický kraj,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ053,Pardubický kraj,insulin_pump,20+,none,8,54,9,54,4292982
+2026,true,6,CZ053,Pardubický kraj,pump_consumables,0-19,primary,,,,,
+2026,true,6,CZ053,Pardubický kraj,pump_consumables,20+,primary,,,,,
+2026,true,6,CZ053,Pardubický kraj,cgm_sensor,0-19,none,8,459,76.5,3175,5071253
+2026,true,6,CZ053,Pardubický kraj,cgm_sensor,20+,none,26,2417,402.8,16001,24117628
+2026,true,6,CZ053,Pardubický kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2026,true,6,CZ053,Pardubický kraj,cgm_transmitter_receiver,20+,none,15,137,22.8,141,329832
+2026,true,6,CZ063,Kraj Vysočina,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ063,Kraj Vysočina,insulin_pump,20+,none,9,43,7.2,43,3485612
+2026,true,6,CZ063,Kraj Vysočina,pump_consumables,0-19,none,4,261,43.5,1471,2447521
+2026,true,6,CZ063,Kraj Vysočina,pump_consumables,20+,none,10,387,64.5,1787,2713665
+2026,true,6,CZ063,Kraj Vysočina,cgm_sensor,0-19,none,12,500,83.3,3792,4959655
+2026,true,6,CZ063,Kraj Vysočina,cgm_sensor,20+,none,26,2147,357.8,14487,21053524
+2026,true,6,CZ063,Kraj Vysočina,cgm_transmitter_receiver,0-19,none,3,58,9.7,58,167688
+2026,true,6,CZ063,Kraj Vysočina,cgm_transmitter_receiver,20+,none,12,112,18.7,112,287810
+2026,true,6,CZ064,Jihomoravský kraj,insulin_pump,0-19,none,3,66,11,66,5546401
+2026,true,6,CZ064,Jihomoravský kraj,insulin_pump,20+,none,6,83,13.8,83,7073491
+2026,true,6,CZ064,Jihomoravský kraj,pump_consumables,0-19,none,4,1181,196.8,3673,6608180
+2026,true,6,CZ064,Jihomoravský kraj,pump_consumables,20+,none,15,1953,325.5,6774,11635370
+2026,true,6,CZ064,Jihomoravský kraj,cgm_sensor,0-19,none,17,1472,245.3,11279,16103133
+2026,true,6,CZ064,Jihomoravský kraj,cgm_sensor,20+,none,50,7055,1175.8,49255,69895837
+2026,true,6,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,0-19,none,4,412,68.7,417,626261
+2026,true,6,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,20+,none,25,425,70.8,445,830068
+2026,true,6,CZ071,Olomoucký kraj,insulin_pump,0-19,primary,,,,,
+2026,true,6,CZ071,Olomoucký kraj,insulin_pump,20+,none,6,127,21.2,127,10881464
+2026,true,6,CZ071,Olomoucký kraj,pump_consumables,0-19,none,4,476,79.3,2323,4110435
+2026,true,6,CZ071,Olomoucký kraj,pump_consumables,20+,none,7,1636,272.7,6900,11916701
+2026,true,6,CZ071,Olomoucký kraj,cgm_sensor,0-19,none,9,696,116,5952,8514567
+2026,true,6,CZ071,Olomoucký kraj,cgm_sensor,20+,none,30,3652,608.7,29640,39825737
+2026,true,6,CZ071,Olomoucký kraj,cgm_transmitter_receiver,0-19,primary,,,,,
+2026,true,6,CZ071,Olomoucký kraj,cgm_transmitter_receiver,20+,none,9,254,42.3,270,603440
+2026,true,6,CZ072,Zlínský kraj,insulin_pump,0-19,none,3,18,3,18,1503713
+2026,true,6,CZ072,Zlínský kraj,insulin_pump,20+,none,4,24,4,24,2053970
+2026,true,6,CZ072,Zlínský kraj,pump_consumables,0-19,none,5,262,43.7,1069,1876262
+2026,true,6,CZ072,Zlínský kraj,pump_consumables,20+,none,6,525,87.5,1731,2907973
+2026,true,6,CZ072,Zlínský kraj,cgm_sensor,0-19,none,9,529,88.2,4181,6071317
+2026,true,6,CZ072,Zlínský kraj,cgm_sensor,20+,none,31,2607,434.5,17212,24332155
+2026,true,6,CZ072,Zlínský kraj,cgm_transmitter_receiver,0-19,none,3,60,10,66,141782
+2026,true,6,CZ072,Zlínský kraj,cgm_transmitter_receiver,20+,none,15,110,18.3,111,244233
+2026,true,6,CZ080,Moravskoslezský kraj,insulin_pump,0-19,none,7,60,10,60,5145152
+2026,true,6,CZ080,Moravskoslezský kraj,insulin_pump,20+,none,22,129,21.5,129,11194093
+2026,true,6,CZ080,Moravskoslezský kraj,pump_consumables,0-19,none,15,1089,181.5,3186,5536513
+2026,true,6,CZ080,Moravskoslezský kraj,pump_consumables,20+,none,30,2171,361.8,6910,12040626
+2026,true,6,CZ080,Moravskoslezský kraj,cgm_sensor,0-19,none,20,1333,222.2,9922,13930690
+2026,true,6,CZ080,Moravskoslezský kraj,cgm_sensor,20+,none,60,5839,973.2,41886,58776771
+2026,true,6,CZ080,Moravskoslezský kraj,cgm_transmitter_receiver,0-19,none,7,208,34.7,218,357353
+2026,true,6,CZ080,Moravskoslezský kraj,cgm_transmitter_receiver,20+,none,35,413,68.8,421,832660
+2026,true,6,multi,Poskytovatel s pracovišti ve více krajích,insulin_pump,0-19,primary,,,,,
+2026,true,6,multi,Poskytovatel s pracovišti ve více krajích,insulin_pump,20+,none,9,43,7.2,43,3627803
+2026,true,6,multi,Poskytovatel s pracovišti ve více krajích,pump_consumables,20+,none,11,443,73.8,1562,2775320
+2026,true,6,multi,Poskytovatel s pracovišti ve více krajích,cgm_sensor,0-19,primary,,,,,
+2026,true,6,multi,Poskytovatel s pracovišti ve více krajích,cgm_sensor,20+,none,18,1548,258,10845,15849563
+2026,true,6,multi,Poskytovatel s pracovišti ve více krajích,cgm_transmitter_receiver,20+,none,10,115,19.2,116,280370
+2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,insulin_pump,20+,primary,,,,,
+2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,pump_consumables,20+,primary,,,,,
+2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,cgm_sensor,20+,none,5,66,11,404,591300
+2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,cgm_transmitter_receiver,20+,primary,,,,,

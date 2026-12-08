@@ -1,0 +1,106 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-clinics-by-district.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště po 77 okresech ČR (LAU-1)",
+  "dc:description": "Všech 77 oficiálních českých okresů (LAU-1) s počty registrovaných míst poskytování dospělé a dětské diabetologie z NRPZS (NR-01-06), připojitelné 1:1 přes district_code na t1d-ndr-by-district. Hodnota 0 u paediatric_diabetology_sites (has_registered_paediatric_specialty = false) neznamená absenci dětské péče: část reálných dětských center je v NRPZS zapsána pod obecným dětským lékařstvím + diabetologií a rodiny dojíždějí do krajských/fakultních center.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "district_code"
+    ],
+    "columns": [
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje (CZ010–CZ080)"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje"
+      },
+      {
+        "name": "district_code",
+        "titles": "district_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "LAU-1 kód okresu (CZ0100–CZ0806)"
+      },
+      {
+        "name": "district_name",
+        "titles": "district_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Oficiální název okresu ČR"
+      },
+      {
+        "name": "total_sites",
+        "titles": "total_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Celkem unikátních registrovaných míst s oborem diabetologie v okrese"
+      },
+      {
+        "name": "adult_diabetology_sites",
+        "titles": "adult_diabetology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Místa s oborem endokrinologie a diabetologie v okrese"
+      },
+      {
+        "name": "paediatric_diabetology_sites",
+        "titles": "paediatric_diabetology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Místa s přesným oborem dětská endokrinologie a diabetologie v okrese"
+      },
+      {
+        "name": "both_diabetology_sites",
+        "titles": "both_diabetology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Smíšená místa s oběma obory současně"
+      },
+      {
+        "name": "has_registered_paediatric_specialty",
+        "titles": "has_registered_paediatric_specialty",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Zda má okres alespoň 1 zápis přesného oboru dětské diabetologie v NRPZS"
+      }
+    ]
+  }
+}

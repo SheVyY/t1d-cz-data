@@ -1,0 +1,112 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Klinické odbornosti pečující o hlavní diagnózu E10 (2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-78) · Max. pacientů u 1 výkonu v oboru · CC BY 4.0",
+      "Bez laboratorních odb. 801/818 · Řádky nesčítejte (více oborů na pacienta)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Mezioborové rozložení péče vykázané na hlavní diagnózu MKN-10 E10 napříč 12 klinickými a ošetřovatelskými odbornostmi v ČR v roce 2025 (ÚZIS NR-04-78, dolní mez unikátních osob max_unique_patients_single_code, bez laboratorních odborností 801 a 818): diabetologie 51 671, oftalmologie 19 538, všeobecné praktické lékařství 5 679, vnitřní lékařství 4 575 a domácí zdravotní péče 2 243.",
+  "width": "container",
+  "height": 340,
+  "data": {
+    "url": "../data/processed/t1d-procedures-by-specialty.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "max_unique_patients_single_code": "number",
+        "total_contacts": "number",
+        "total_points": "number",
+        "distinct_procedure_codes": "number"
+      }
+    }
+  },
+  "transform": [
+    { "filter": "datum.specialty_code !== '801' && datum.specialty_code !== '818'" },
+    { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+    { "filter": "datum.year == datum.latest_year" },
+    {
+      "calculate": "(datum.specialty_code === '103' || datum.specialty_code === '104') ? 'Diabetologie a endokr.' : (datum.specialty_code === '301' || datum.specialty_code === '3F1' || datum.specialty_code === '002') ? 'Dětská péče' : 'Oční, interní a ostatní'",
+      "as": "skupina_oboru"
+    }
+  ],
+  "layer": [
+    {
+      "mark": { "type": "bar", "cornerRadiusEnd": 2 },
+      "encoding": {
+        "y": {
+          "field": "specialty_name_cs",
+          "type": "nominal",
+          "title": null,
+          "axis": { "labelLimit": 350 },
+          "sort": { "field": "max_unique_patients_single_code", "op": "max", "order": "descending" }
+        },
+        "x": {
+          "field": "max_unique_patients_single_code",
+          "type": "quantitative",
+          "title": "Unikátní pacienti u nejčastějšího výkonu oboru (dolní mez)",
+          "scale": { "zero": true, "nice": true, "padding": 24 },
+          "axis": { "tickCount": 5 }
+        },
+        "color": {
+          "field": "skupina_oboru",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Diabetologie a endokr.", "Dětská péče", "Oční, interní a ostatní"],
+            "range": ["#0072B2", "#0F766E", "#B45309"]
+          },
+          "legend": { "orient": "top", "direction": "horizontal", "columns": 2, "labelLimit": 280 }
+        },
+        "tooltip": [
+          { "field": "specialty_name_cs", "type": "nominal", "title": "Odbornost" },
+          { "field": "specialty_code", "type": "nominal", "title": "Kód odbornosti" },
+          {
+            "field": "max_unique_patients_single_code",
+            "type": "quantitative",
+            "title": "Max. pacientů u 1 výkonu",
+            "format": ",.0f"
+          },
+          {
+            "field": "total_contacts",
+            "type": "quantitative",
+            "title": "Kontakty celkem",
+            "format": ",.0f"
+          },
+          {
+            "field": "distinct_procedure_codes",
+            "type": "quantitative",
+            "title": "Různých kódů výkonů",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "format(datum.max_unique_patients_single_code, ',.0f')",
+          "as": "pocet_label"
+        }
+      ],
+      "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 10.5, "color": "#1f2937" },
+      "encoding": {
+        "y": {
+          "field": "specialty_name_cs",
+          "type": "nominal",
+          "sort": { "field": "max_unique_patients_single_code", "op": "max", "order": "descending" }
+        },
+        "x": { "field": "max_unique_patients_single_code", "type": "quantitative" },
+        "text": { "field": "pocet_label", "type": "nominal" }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

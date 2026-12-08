@@ -1,0 +1,20 @@
+previous_version,current_version,effective_date,change_type,vzp_code,category,reimbursement_group,name,manufacturer_name,changed_field,before_value,after_value,reimbursement_czk,max_copay_czk,supplement,prescription_limit,approval_flag,pack_size,unit,quantity_limit,period_months,annual_uhs_limit_czk
+1151,1152,2026-12-01,added,5020197,cgm_sensor,05.02.04.02,GS3-R CGM SENSOR KIT,Sibionics,record,,,1401.3,0,SYSTÉM PRO KONTINUÁLNÍ MĚŘENÍ GLUKÓZY - SENZOR 14 DENNÍ,DIA,,1,ks,,,36433.84
+1151,1152,2026-12-01,added,5020261,cgm_sensor,05.02.05.01,Instinct Sensor,Abbott,record,,,2214.8,0,Senzor pro kontinuální monitoraci glukózy,DIA,,1,ks,,,53144
+1151,1152,2026-12-01,added,5020093,pump_consumables,05.03.05.07,Infuzní sety myOrbit Soft 6 mm/60 cm,Ypsomed,record,,,3167.36,0,"SETY TEFLONOVÉ myOrbit Soft 6 MM/60 CM,10 KS/BAL",DIA,,10,set,,,
+1151,1152,2026-12-01,added,5020094,pump_consumables,05.03.05.07,Infuzní sety myOrbit Soft 6 mm/45 cm,Ypsomed,record,,,3167.36,0,"SETY TEFLONOVÉ myOrbit Soft 6 MM/45 CM, 10 KS/BAL",DIA,,10,set,,,
+1151,1152,2026-12-01,added,5020095,pump_consumables,05.03.05.07,Infuzní sety myOrbit Soft 6 mm/80 cm,Ypsomed,record,,,3167.36,0,"SETY TEFLONOVÉ myOrbit Soft 6 MM/80 CM,10 KS/BAL",DIA,,10,set,,,
+1151,1152,2026-12-01,added,5020096,pump_consumables,05.03.05.07,Infuzní sety myOrbit Soft 9 mm/60 cm,Ypsomed,record,,,3167.36,0,"SETY TEFLONOVÉ myOrbit Soft 9 MM/60 CM,10 KS/BAL",DIA,,10,set,,,
+1151,1152,2026-12-01,added,5020097,pump_consumables,05.03.05.07,Infuzní sety myOrbit Soft 9 mm/80 cm,Ypsomed,record,,,3167.36,0,"SETY TEFLONOVÉ myOrbit Soft 9 MM/80 CM,10 KS/BAL",DIA,,10,set,,,
+1151,1152,2019-10-01,removed,5008963,test_strips,05.02.02.01,DIAGNOSTICKÉ PROUŽKY GLUCODR,GlucoPharma,record,,,292.32,97.24,"PRO GLUKOMETR GLUCODR, 50KS","DIA, INT, PRL",,50,ks,2500,12,
+1151,1152,2019-10-01,changed,5007311,pens_needles_lancets,05.03.05.02,JEHLY INSUPEN PRO VŠECHNA INZULÍNOVÁ PERA,A.IMPORT.CZ spol. s r.o.,manufacturer,ART,930,190.4,0,"G 30X8/0,30X8MM,100KS",DIA,,100,ks,500,12,
+1150,1151,2026-11-01,added,5020098,insulin_pump,05.03.03.03,Ypsopump - smyčka s algoritmem CamAPS Fx,Ypsomed,record,,,88625.6,0,POKROČILÝ SYSTÉM S UZAVŘENOU SMYČKOU,DIA,Z,1,ks,1,48,
+1150,1151,2026-11-01,added,5020085,pump_consumables,05.03.05.04,myPump+ Reservoir,Ypsomed,record,,,732.48,0,"ZÁSOBNÍK INZULÍNU PRO PUMPU YPSOPUMP, OBJEM 1,6ML (SKLENĚNÝ), 10 KS",DIA,,10,ks,,,
+1150,1151,2026-11-01,added,5020088,pump_consumables,05.03.05.06,"Infuzní sety myOrbit Micro 5,5 mm/45 cm",Ypsomed,record,,,1556.8,0,"SETY KOVOVÉ myOrbit Micro 5,5 MM/45 CM,10 KS/BAL",DIA,,10,set,,,
+1150,1151,2026-11-01,added,5020089,pump_consumables,05.03.05.06,"Infuzní sety myOrbit Micro 5,5 mm/60 cm",Ypsomed,record,,,1556.8,0,"SETY KOVOVÉ myOrbit Micro 5,5 MM/60 CM,10 KS/BAL",DIA,,10,set,,,
+1150,1151,2026-11-01,added,5020090,pump_consumables,05.03.05.06,"Infuzní sety myOrbit Micro 8,5 mm/60 cm",Ypsomed,record,,,1556.8,0,"SETY KOVOVÉ myOrbit Micro 8,5 MM/60 CM,10 KS/BAL",DIA,,10,set,,,
+1150,1151,2026-11-01,added,5020091,pump_consumables,05.03.05.06,"Infuzní sety myOrbit Micro 5,5 mm/80 cm",Ypsomed,record,,,1556.8,0,"SETY KOVOVÉ myOrbit Micro 5,5 MM/80 CM,10 KS/BAL",DIA,,10,set,,,
+1150,1151,2026-11-01,added,5020092,pump_consumables,05.03.05.06,"Infuzní sety myOrbit Micro 8,5 mm/80 cm",Ypsomed,record,,,1556.8,0,"SETY KOVOVÉ myOrbit Micro 8,5 MM/80 CM,10 KS/BAL",DIA,,10,set,,,
+1150,1151,2026-11-01,added,5020099,pump_consumables,05.03.05.06,"Infuzní sety myOrbit Micro 2.0 5,5 mm/45 cm",Ypsomed,record,,,1556.8,0,"SETY KOVOVÉ myOrbit Micro 2.0 5,5 MM/45 CM,10 KS/BAL",DIA,,10,set,,,
+1150,1151,2026-11-01,added,5020100,pump_consumables,05.03.05.06,"Infuzní sety myOrbit Micro 2.0 5,5 mm/60 cm",Ypsomed,record,,,1556.8,0,"SETY KOVOVÉ myOrbit Micro 2.0 5,5 MM/60 CM,10 KS/BAL",DIA,,10,set,,,
+1150,1151,2026-11-01,added,5020101,pump_consumables,05.03.05.06,"Infuzní sety myOrbit Micro 2.0 5,5 mm/80 cm",Ypsomed,record,,,1556.8,0,"SETY KOVOVÉ myOrbit Micro 2.0 5,5 MM/80 CM,10 KS/BAL",DIA,,10,set,,,

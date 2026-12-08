@@ -1,0 +1,99 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-patients-by-specialty.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025)",
+  "dc:description": "16letý přehled přesného počtu unikátních pacientů, kterým byla v daném kalendářním roce vykázána hlavní diagnóza E10 v dané smluvní odbornosti (ÚZIS NRHZS NR-04-79: živá sada 2021–2025 + neměnné archivy 2020 a 2010–2019), napříč 30 ověřenými odbornostmi v 6 funkčních skupinách (diabetologie, primární péče, screening komplikací, psychologie/nutrice/gynekologie/klinická farmacie, urgentní a lůžková péče, diagnostika a ošetřovatelská péče). METODIKA ÚZIS (NR-04-79): Na rozdíl od sady NR-04-78 (která uvádí unikátní pacienty jen v rámci jednotlivého kódu výkonu) je NR-04-79 na straně ÚZIS ČR přímo deduplikována na jednoho pojištěnce v kombinaci (rok, odbornost, 3znaková hlavní diagnóza E10). Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi, protože tentýž pacient v jednom roce navštíví diabetologa i očního lékaře nebo laboratoř. U dospělých odrážejí počty pod E10 také historický překryv kódování u části inzulinem léčeného diabetu 2. typu (postupný pokles v odbornosti 103 z 86 033 v roce 2010 na 53 353 v roce 2025 odpovídá zpřesňování kódování E10 vs. E11). Nízký počet pacientů pod hlavní diagnózou E10 u klinické psychologie (901: 26 osob v roce 2025) a samostatných nutričních terapeutů (916: 91 osob v roce 2025) odráží jak úzkou síť těchto pracovišť, tak vykazování psychologické péče pod diagnózami F43/F54 a nutriční péče v rozšířených diabetologických ambulancích pod odborností 103. Všechny buňky s 1 až 4 pacienty jsou skryty na null pod < 5 SDC.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Otevrena-data-NR-04-79-diagnozy-odbornost.csv"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Archiv/Otevrena-data-NR-04-79-diagnozy-odbornost-2020.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Archiv/Otevrena-data-NR-04-79-diagnozy-odbornost-2010-2019.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "specialty_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok vykázání hlavní diagnózy E10 (2010–2025)"
+      },
+      {
+        "name": "specialty_code",
+        "titles": "specialty_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "3znakový kód smluvní odbornosti dle číselníku VZP/MZČR (např. 103, 301, 705, 901, 916)"
+      },
+      {
+        "name": "specialty_name_cs",
+        "titles": "specialty_name_cs",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Oficiální český název smluvní odbornosti (vyhl. č. 134/1998 Sb. a číselník VZP)"
+      },
+      {
+        "name": "specialty_name_en",
+        "titles": "specialty_name_en",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Anglický klinický název odbornosti"
+      },
+      {
+        "name": "specialty_group",
+        "titles": "specialty_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Funkční skupina péče (codelist e10_specialty_group): core_diabetes, primary_care, screening_complications, multidisciplinary, inpatient_acute, diagnostics_nursing"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany malých buněk (< 5 SDC): none = neskryto, primary = buňka 1–4 skryta"
+      },
+      {
+        "name": "unique_patients",
+        "titles": "unique_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Přesný deduplikovaný počet unikátních pacientů s hlavní diagnózou E10 v dané odbornosti a roce (nesčítejte napříč odbornostmi; null při 1–4 osobách)"
+      }
+    ]
+  }
+}

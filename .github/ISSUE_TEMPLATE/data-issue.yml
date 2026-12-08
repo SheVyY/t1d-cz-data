@@ -1,0 +1,27 @@
+name: Chyba v datech nebo metodice
+description: Nahlaste nepřesnost v datech, zařazení kódů VZP/ÚZIS nebo metodické poznámce.
+title: "[data]: "
+type: "Bug"
+labels: ["data-quality"]
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Dotčený soubor nebo graf
+      placeholder: "např. data/processed/t1d-devices-by-age.csv nebo visualizations/03-cgm-migration-youth.vl.json"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Popis problému
+      description: Uveďte prosím přesný řádek, kód VZP/ATC/MKN-10 nebo metodický rozpor.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Odkaz na oficiální primární zdroj
+      description: Odkaz na ÚZIS, NZIP, VZP, SÚKL nebo metodický PDF dokument.
+    validations:
+      required: true

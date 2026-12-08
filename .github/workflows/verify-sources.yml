@@ -1,0 +1,83 @@
+name: Kontrola pravdivosti zákonů a externích zdrojů
+
+on:
+  schedule:
+    # Šetrná měsíční kontrola 3. den v měsíci v 06:15 UTC (po případných novelách k 1. v měsíci).
+    - cron: "15 6 3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: verify-sources
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Ověření zákonů (e-Sbírka, EUR-Lex) a externích zdrojů
+    if: github.repository == 'SheVyY/t1d-cz-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-node-pnpm
+
+      - name: Živé obsahové ověření zákonů a faktických zdrojů (pnpm verify:sources)
+        run: |
+          set +e
+          pnpm verify:sources > verify-sources.log 2>&1
+          STATUS=$?
+          set -e
+          cat verify-sources.log
+          # Sanitize backticks so upstream error strings can never break out of Markdown code fences.
+          {
+            echo "## Výsledek kontroly pravdivosti zákonů a zdrojů"
+            echo ""
+            echo '~~~~text'
+            tr -d '`' < verify-sources.log | sed 's/~~~~/----/g'
+            echo '~~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$STATUS"
+
+  notify-failure:
+    name: Upozornit na selhání kontroly (jedno otevřené issue)
+    needs: verify
+    if: failure() && github.repository == 'SheVyY/t1d-cz-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Otevřít nebo doplnit issue s odkazem na běh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "[verify]: Kontrola zákonů a externích zdrojů selhala"
+        run: |
+          # Without an issue a failed monthly check stays unseen until the next month.
+          {
+            echo "Měsíční kontrola zákonů a externích zdrojů selhala."
+            echo
+            echo "Běh: ${RUN_URL} (výpis je v souhrnu běhu)"
+            echo
+            echo "Co to obvykle znamená:"
+            echo "- **Zákon má nové znění:** zkontrolovat citaci v \`legal-and-facts.json\` a v textech, které ji citují."
+            echo "- **Stránka zdroje se změnila nebo přesunula:** opravit adresu nebo hledaný text v \`legal-and-facts.json\`."
+            echo "- **Zdroj dočasně nefungoval:** spustit kontrolu znovu ručně (Actions, Run workflow)."
+          } > /tmp/failure.md
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-quality" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/failure.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "$TITLE" \
+              --label "data-quality" \
+              --assignee "SheVyY" \
+              --body-file /tmp/failure.md
+          fi

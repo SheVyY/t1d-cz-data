@@ -1,0 +1,329 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { test } from "node:test";
+import {
+  calculateAnnualCgmBudget,
+  compareNullableNum,
+  filterAndSortDistrictRows,
+  filterAndSortVzpRows,
+  fmtCzk,
+  formatCgmDeviceOption,
+  formatDaysCount,
+  formatDistrictPct,
+  formatExactDistrictPct,
+  formatVzpChangelogEntry,
+  formatVzpLimitOrTerm,
+  formatVzpTableDisplay,
+  getCompatibleTransmittersForSensor,
+  inferSensorWearDays,
+  isSafeOfficialUrl,
+  mergeDistrictClinics,
+  normQuery,
+  serializeSafeCsv,
+  translateProvenanceField,
+  translateRegionName,
+  type ClinicDistrictRow,
+  type DistrictRow,
+  type VzpChangelogRow,
+  type VzpDeviceRow,
+} from "../docs/explorer-logic.mjs";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+
+test("isSafeOfficialUrl allows only official Czech public HTTPS hosts without ports or credentials", () => {
+  assert.equal(isSafeOfficialUrl("https://datanzis.uzis.gov.cz/data/NR-18-NDR/test.csv.gz"), true);
+  assert.equal(isSafeOfficialUrl("https://www.vzp.cz/poskytovatele/ciselniky/"), true);
+  assert.equal(isSafeOfficialUrl("https://media.vzpstatic.cz/pzt1151p.xlsx"), true);
+  assert.equal(isSafeOfficialUrl("http://datanzis.uzis.gov.cz/data/test.csv"), false);
+  assert.equal(isSafeOfficialUrl("https://datanzis.uzis.gov.cz:8443/data/test.csv"), false);
+  assert.equal(isSafeOfficialUrl("https://user:pass@datanzis.uzis.gov.cz/data/test.csv"), false);
+  assert.equal(isSafeOfficialUrl("javascript:alert(1)"), false);
+  assert.equal(isSafeOfficialUrl("https://evil.example/vzp.xlsx"), false);
+  assert.equal(isSafeOfficialUrl("not-a-url"), false);
+});
+
+test("normQuery, fmtCzk, formatDistrictPct, and formatVzpLimitOrTerm handle Czech diacritics and nulls", () => {
+  assert.equal(normQuery("  Ústecký kraj · 14denní "), "ustecky kraj · 14denni");
+  assert.equal(fmtCzk(null), "-");
+  assert.match(fmtCzk(53144), /53\s144\sKč/);
+  assert.equal(formatDistrictPct(null), "skryto (ochrana soukromí)");
+  assert.equal(formatDistrictPct(69.8), "69,8 %");
+  assert.match(formatVzpLimitOrTerm({ annual_uhs_limit_czk: 53144 }), /53\s144\sKč \/ rok/);
+  assert.equal(
+    formatVzpLimitOrTerm({ period_months: 48, approval_flag: "Z" }),
+    "1× / 48 měs. · schválení RL"
+  );
+  assert.match(
+    formatVzpLimitOrTerm({ period_months: 48, reimbursement_tier2_czk: 73043.04 }),
+    /2\.–4\. rok 73\s043,04\sKč\/rok/
+  );
+  // Null/suppressed values must sort last in BOTH ascending and descending order (NULLS LAST).
+  assert.ok(compareNullableNum(null, 78, "asc") > 0);
+  assert.ok(compareNullableNum(null, 78, "desc") > 0);
+  assert.ok(compareNullableNum(78, null, "desc") < 0);
+  assert.equal(compareNullableNum(null, null, "desc"), 0);
+});
+
+test("filterAndSortVzpRows and filterAndSortDistrictRows work cleanly on real published JSON", async () => {
+  const vzp = JSON.parse(
+    await readFile(path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json"), "utf8")
+  ) as { rows: VzpDeviceRow[] };
+  const res = filterAndSortVzpRows(vzp.rows, {
+    category: "cgm_sensor",
+    query: "dexcom",
+    zeroOnly: true,
+    sort: { key: "reimbursement_czk", dir: "desc" },
+  });
+  assert.ok(res.inCategoryCount >= 20, "expected >= 20 active CGM sensors");
+  assert.ok(res.rows.length >= 2, "expected Dexcom G7 and ONE+ matches");
+  assert.ok(
+    (res.rows[0]?.reimbursement_czk ?? 0) >=
+      (res.rows[res.rows.length - 1]?.reimbursement_czk ?? 0),
+    "descending reimbursement sort failed"
+  );
+
+  const dist = JSON.parse(
+    await readFile(path.join(ROOT, "data", "processed", "t1d-ndr-by-district.json"), "utf8")
+  ) as { rows: DistrictRow[] };
+  const dRes = filterAndSortDistrictRows(dist.rows, {
+    cohort: "youth_0_19_insulin_only",
+    query: "ustecky",
+    sort: { key: "pct_pump", dir: "desc" },
+  });
+  assert.ok(dRes.cohortCount >= 77, "expected >= 77 district rows");
+  assert.ok(dRes.rows.length >= 5, "expected Ústecký kraj districts via diacritics-free search");
+});
+
+test("calculateAnnualCgmBudget accurately models Czech 2026 shared UHS caps on real VZP devices", async () => {
+  const vzp = JSON.parse(
+    await readFile(path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json"), "utf8")
+  ) as { rows: VzpDeviceRow[] };
+  const byCode = new Map(vzp.rows.map((r) => [r.vzp_code, r]));
+
+  // 1. FreeStyle Libre 2 Plus (5018758, 05.02.04.02, 15 days, 1 808 CZK, cap 36 433.84 CZK):
+  //    20 reimbursed packs (300 days), 5 self-pay packs (65 uncovered days) -> 9 040 CZK/yr.
+  const libre2Plus = byCode.get("5018758");
+  assert.ok(libre2Plus, "5018758 missing from VZP catalogue");
+  assert.equal(inferSensorWearDays(libre2Plus), 15);
+  const libreRes = calculateAnnualCgmBudget({ sensor: libre2Plus, wearDays: 15 });
+  assert.equal(libreRes.annualLimitCzk, 36433.84);
+  assert.equal(libreRes.neededPacksFor365, 25);
+  assert.equal(libreRes.reimbursedPacks, 20);
+  assert.equal(libreRes.coveredDays, 300);
+  assert.equal(libreRes.uncoveredPacks, 5);
+  assert.equal(libreRes.coversFullYear, false);
+  assert.equal(libreRes.outOfLimitSelfPayCzk, 9040);
+
+  // 2. Dexcom G7 (5016549, 05.02.05.01, 10 days, 1 476.21 CZK, cap 53 144 CZK):
+  //    Without receiver -> 36 packs (360 days). With receiver 5016577 (4 869.56 CZK) -> 32 packs (320 days).
+  const g7 = byCode.get("5016549");
+  const g7Rx = byCode.get("5016577");
+  assert.ok(g7 && g7Rx);
+  assert.equal(inferSensorWearDays(g7), 10);
+  const g7Alone = calculateAnnualCgmBudget({ sensor: g7, wearDays: 10 });
+  assert.equal(g7Alone.reimbursedPacks, 36);
+  assert.equal(g7Alone.coveredDays, 360);
+  const g7WithRx = calculateAnnualCgmBudget({
+    sensor: g7,
+    transmitter: g7Rx,
+    transmitterCountPerYear: 1,
+    wearDays: 10,
+  });
+  assert.equal(g7WithRx.reimbursedPacks, 32);
+  assert.equal(g7WithRx.coveredDays, 320);
+
+  // 3. Lower 05.02.05.01 indication tier (rows 11-14: 38 959.84 CZK) covers fewer packs.
+  const g7Lower = calculateAnnualCgmBudget({
+    sensor: g7,
+    indicationTier: "lower_11_14",
+    wearDays: 10,
+  });
+  assert.equal(g7Lower.annualLimitCzk, 38959.84);
+
+  // 4. Regression for sensor wear-day fallbacks & cross-UHS rejection (#audit):
+  const ct202 = byCode.get("5014448");
+  if (ct202) assert.equal(inferSensorWearDays(ct202), 10);
+  const ican = byCode.get("5017592");
+  if (ican) assert.equal(inferSensorWearDays(ican), 15);
+  const instinct = byCode.get("5020261");
+  if (instinct) {
+    assert.equal(inferSensorWearDays(instinct), 15);
+    const fmtInstinct = formatCgmDeviceOption(instinct, "cs");
+    assert.equal(fmtInstinct.title, "Instinct Sensor (Abbott / pro MiniMed 780G)");
+    assert.match(fmtInstinct.meta, /15 dní/);
+  }
+  const hippo = byCode.get("5018755");
+  if (hippo) {
+    assert.equal(formatCgmDeviceOption(hippo, "cs").title, "Hippo CGMS H1");
+  }
+  const g4Pump = byCode.get("5014171");
+  const g4Standalone = byCode.get("5014173");
+  if (g4Pump && g4Standalone) {
+    assert.notEqual(
+      formatCgmDeviceOption(g4Pump, "cs").title,
+      formatCgmDeviceOption(g4Standalone, "cs").title
+    );
+  }
+  // Hardware compatibility matrix: Dexcom G7 never offers G6 transmitter; Simplera offers none;
+  // Glunovo/Medtrum/G6/Guardian auto-require their matching transmitter.
+  const allTx = vzp.rows.filter((r) => r.category === "cgm_transmitter_receiver");
+  const g7Compat = getCompatibleTransmittersForSensor(g7, allTx);
+  assert.deepEqual(
+    g7Compat.items.map((t) => t.vzp_code),
+    ["5016577"]
+  );
+  assert.equal(g7Compat.required, false);
+  const g6 = byCode.get("5006657");
+  if (g6) {
+    const g6Compat = getCompatibleTransmittersForSensor(g6, allTx);
+    assert.equal(g6Compat.required, true);
+    assert.equal(g6Compat.defaultCode, "5006667");
+    assert.equal(g6Compat.defaultCount, 4);
+  }
+  const medtrumA8 = byCode.get("5014467");
+  if (medtrumA8) {
+    const a8Compat = getCompatibleTransmittersForSensor(medtrumA8, allTx);
+    assert.equal(a8Compat.required, true);
+    assert.equal(a8Compat.defaultCode, "5014466");
+  }
+  const simplera = byCode.get("5017248");
+  if (simplera) {
+    assert.equal(getCompatibleTransmittersForSensor(simplera, allTx).items.length, 0);
+  }
+  assert.equal(formatDaysCount(1, "cs"), "1 den");
+  assert.equal(formatDaysCount(3, "cs"), "3 dny");
+  assert.equal(formatDaysCount(5, "cs"), "5 dní");
+  assert.equal(formatDaysCount(1, "en"), "1 day");
+  assert.throws(
+    () =>
+      calculateAnnualCgmBudget({
+        sensor: libre2Plus, // 05.02.04.02
+        transmitter: g7Rx, // 05.02.05.01
+        transmitterCountPerYear: 1,
+      }),
+    /jiné úhradové skupiny/i
+  );
+  assert.equal(g7Lower.reimbursedPacks, 26);
+
+  // 4. Guardian 4 (5014171, 7 days, 905.73 CZK) + transmitter (5014172, 4 869.56 CZK):
+  //    Fits completely inside 53 144 CZK with 0 CZK annual out-of-pocket cost.
+  const g4 = byCode.get("5014171");
+  const g4Tx = byCode.get("5014172");
+  assert.ok(g4 && g4Tx);
+  assert.equal(inferSensorWearDays(g4), 7);
+  const g4Res = calculateAnnualCgmBudget({
+    sensor: g4,
+    transmitter: g4Tx,
+    transmitterCountPerYear: 1,
+    wearDays: 7,
+  });
+  assert.equal(g4Res.coversFullYear, true);
+  assert.equal(g4Res.totalAnnualPatientCostCzk, 0);
+});
+
+test("formatVzpChangelogEntry formats real and synthetic VZP changelog rows for docs/index.html (#160)", async () => {
+  const changelog = JSON.parse(
+    await readFile(path.join(ROOT, "data", "processed", "vzp-reimbursement-changelog.json"), "utf8")
+  ) as { rows: VzpChangelogRow[] };
+  assert.ok(changelog.rows.length >= 1, "expected at least 1 changelog row");
+  const first = formatVzpChangelogEntry(changelog.rows[0]!);
+  assert.match(first.versionRange, /^v\d+ → v\d+$/);
+  assert.equal(first.changeLabel, "Nově hrazeno");
+  assert.match(first.detail, /^ÚHS /);
+
+  const changed = formatVzpChangelogEntry({
+    ...changelog.rows[0]!,
+    change_type: "changed",
+    changed_field: "reimbursement_czk",
+    before_value: "1500",
+    after_value: "1420",
+  });
+  assert.equal(changed.changeLabel, "Změna");
+  assert.equal(changed.detail, "reimbursement_czk: 1500 → 1420");
+});
+
+test("mergeDistrictClinics joins all 77 LAU-1 districts 1:1, filters by region, and serializeSafeCsv neutralizes formulas", async () => {
+  const [distJson, clinicsJson] = await Promise.all([
+    readFile(path.join(ROOT, "data", "processed", "t1d-ndr-by-district.json"), "utf8").then(
+      (t) => JSON.parse(t) as { rows: DistrictRow[] }
+    ),
+    readFile(path.join(ROOT, "data", "processed", "t1d-clinics-by-district.json"), "utf8").then(
+      (t) => JSON.parse(t) as { rows: ClinicDistrictRow[] }
+    ),
+  ]);
+  const merged = mergeDistrictClinics(distJson.rows, clinicsJson.rows);
+  const youth = filterAndSortDistrictRows(merged, {
+    cohort: "youth_0_19_insulin_only",
+    query: "",
+    region: "CZ064",
+    sort: { key: "clinics_total", dir: "desc" },
+  });
+  assert.equal(youth.cohortCount, 77);
+  assert.equal(youth.rows.length, 7, "Jihomoravský kraj has 7 LAU-1 districts");
+  assert.ok(
+    youth.rows.every((r) => typeof r.clinics_total === "number" && r.clinics_total >= 0),
+    "every district must receive NRPZS clinic counts"
+  );
+  assert.equal(youth.rows[0]!.district_code, "CZ0642", "Brno-město has the most sites in CZ064");
+
+  const csv = serializeSafeCsv(
+    [
+      { key: "name", label: "Název" },
+      { key: "val", label: "Hodnota" },
+    ],
+    [
+      { name: '=CMD("calc")', val: -12.5 },
+      { name: 'Okres "A", ČR', val: null },
+    ]
+  );
+  assert.ok(csv.startsWith("\uFEFFNázev,Hodnota\r\n"));
+  assert.ok(
+    csv.includes(`"'=CMD(""calc"")",-12.5`),
+    "formula must be neutralized, negative number kept"
+  );
+  assert.ok(csv.includes(`"Okres ""A"", ČR",`), "quotes must be RFC 4180 escaped");
+});
+
+test("English explorer helpers translate Czech regions, provenance labels, and VZP device titles cleanly", () => {
+  assert.equal(translateRegionName("Hlavní město Praha", "en"), "Prague");
+  assert.equal(translateRegionName("Jihomoravský kraj", "en"), "South Moravia");
+  assert.equal(translateRegionName("Jihomoravský kraj", "cs"), "Jihomoravský kraj");
+
+  assert.equal(
+    translateProvenanceField("Volný přístup (data.gov.cz, zák. 106/1999 Sb.)", "en"),
+    "Open access (data.gov.cz, Act 106/1999 Sb.)"
+  );
+  assert.equal(
+    translateProvenanceField("Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)", "en"),
+    "Institute of Health Information and Statistics (ÚZIS ČR)"
+  );
+
+  const pumpEn = formatVzpTableDisplay(
+    {
+      vzp_code: "5006276",
+      category: "insulin_pump",
+      name: "PUMPA INZULÍNOVÁ TANDEM T:SLIM X2",
+      supplement: "INTEGROVANÝ CGM",
+    },
+    "en"
+  );
+  assert.equal(pumpEn.name, "Tandem t:slim X2 Insulin Pump");
+  assert.ok(pumpEn.supplement.includes("Control-IQ"));
+
+  // Prevents display-layer double rounding (48/88 = 54.545% -> 54.5%, never 54.6%).
+  assert.equal(formatExactDistrictPct(48, 88, 54.55, "cs"), "54,5 %");
+  assert.equal(formatExactDistrictPct(48, 88, 54.55, "en"), "54.5%");
+  assert.equal(formatExactDistrictPct(null, 88, null, "en"), "suppressed (privacy)");
+
+  // Translates infusion sets & Czech decimal commas in English VZP changelog rows.
+  const infEn = formatVzpTableDisplay(
+    {
+      vzp_code: "5020088",
+      category: "pump_consumables",
+      name: "Infuzní sety myOrbit Micro 5,5 mm/45 cm",
+    },
+    "en"
+  );
+  assert.equal(infEn.name, "Infusion sets myOrbit Micro 5.5 mm/45 cm");
+});

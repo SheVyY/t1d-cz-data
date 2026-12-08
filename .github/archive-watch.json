@@ -1,0 +1,32 @@
+{
+  "notUsed": [
+    {
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Archiv/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna-2020.csv.gz",
+      "why": "Starší rok, tabulky z tohoto registru ho nepoužívají."
+    },
+    {
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/Archiv/Otevrena-data-NR-04-46-poukazy-zdravotnicke-prostredky-okres-predepsani-vydej-bydliste-2020.csv.gz",
+      "why": "Starší rok, tabulky z tohoto registru ho nepoužívají."
+    },
+    {
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Archiv/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej-2024.csv.gz",
+      "why": "Rok 2024 nezařazujeme: tabulky preskripce párují poskytovatele proti aktuálnímu snímku NRPZS a seznamu center ČDS bez historických stavů, zpětné promítání do roku 2024 by zkreslilo zařazení pracovišť (#261)."
+    },
+    {
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Archiv/Otevrena-data-NR-04-77-vykony-diagnoza-2020.csv.gz",
+      "why": "Starší rok, tabulky z tohoto registru ho nepoužívají."
+    },
+    {
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Archiv/Otevrena-data-NR-04-77-vykony-diagnoza.csv-2010-2019.csv.gz",
+      "why": "Starší roky, tabulky z tohoto registru je nepoužívají."
+    },
+    {
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Archiv/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost-2010-2019.csv.gz",
+      "why": "Starší roky, tabulky z tohoto registru je nepoužívají."
+    },
+    {
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Archiv/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost-2020.csv.gz",
+      "why": "Starší rok, tabulky z tohoto registru ho nepoužívají."
+    }
+  ]
+}

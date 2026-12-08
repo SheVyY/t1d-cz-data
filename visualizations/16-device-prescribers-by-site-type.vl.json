@@ -1,0 +1,212 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Podíl pojištěnec-měsíců se senzorem CGM nebo inzulinovou pumpou v roce 2025 podle typu předepisujícího pracoviště, zvlášť pro děti 0–19 let a dospělé 20+ (ÚZIS NR-04-68). Skryté buňky nejsou zobrazené a nejsou dopočítané.",
+  "title": {
+    "text": "Kdo předepisuje senzory a pumpy (2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-68), zpracování t1d-cz-data · 12 měsíců 2025 · CC BY 4.0",
+      "Podíl pojištěnec-měsíců (pojištěnec s receptem v měsíci se počítá jednou za měsíc)",
+      "Centrum ČDS = pracoviště poskytovatele s centrem ČDS (místo předepsání, ne bydliště)",
+      "Skryté buňky (méně než 5 lidí nebo 3 poskytovatelů) se nezobrazují; podíl je ze zobrazených",
+      "pracovišť a pruh s jediným viditelným typem pracoviště graf vynechá"
+    ],
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 230,
+  "data": {
+    "url": "../data/processed/t1d-device-prescribing-by-site-type.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "months_covered": "number",
+        "person_months": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.months_covered == 12 && (datum.provisional === false || datum.provisional === 'false')"
+    },
+    { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+    { "filter": "datum.year == datum.latest_year" },
+    {
+      "filter": "datum.device_category == 'cgm_sensor' || datum.device_category == 'insulin_pump'"
+    },
+    {
+      "filter": "datum.suppression_flag == 'none' && isValid(datum.person_months)"
+    },
+    {
+      "calculate": "(datum.device_category == 'cgm_sensor' ? 'Senzory' : 'Pumpy') + (datum.age_group == '0-19' ? ', děti 0–19' : ', dospělí 20+')",
+      "as": "bar"
+    },
+    {
+      "calculate": "datum.site_type == 'cds_centre' ? 'Poskytovatel s centrem ČDS' : datum.site_type == 'diabetology' ? 'Ostatní diabetologie' : datum.site_type == 'paediatrics' ? 'Pediatrie' : 'Ostatní'",
+      "as": "segment"
+    },
+    {
+      "calculate": "datum.site_type == 'cds_centre' ? 0 : datum.site_type == 'diabetology' ? 1 : datum.site_type == 'paediatrics' ? 2 : 3",
+      "as": "segment_order"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "person_months",
+          "as": "bar_total"
+        },
+        {
+          "op": "count",
+          "as": "visible_segments"
+        }
+      ],
+      "groupby": ["bar"]
+    },
+    {
+      "filter": "datum.visible_segments >= 2"
+    },
+    {
+      "calculate": "datum.person_months / datum.bar_total",
+      "as": "share"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "#faf9f6",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "y": {
+          "field": "bar",
+          "type": "nominal",
+          "title": null,
+          "sort": ["Senzory, děti 0–19", "Senzory, dospělí 20+", "Pumpy, děti 0–19"],
+          "axis": {
+            "labelLimit": 300
+          }
+        },
+        "x": {
+          "field": "share",
+          "type": "quantitative",
+          "title": "Podíl pojištěnec-měsíců podle typu pracoviště (2025)",
+          "stack": "zero",
+          "scale": {
+            "domain": [0, 1]
+          },
+          "axis": {
+            "format": ".0%",
+            "values": [0, 0.2, 0.4, 0.6, 0.8, 1]
+          }
+        },
+        "order": {
+          "field": "segment_order",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "segment",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Poskytovatel s centrem ČDS",
+              "Ostatní diabetologie",
+              "Pediatrie",
+              "Ostatní"
+            ],
+            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 0,
+            "columns": 2
+          }
+        },
+        "tooltip": [
+          {
+            "field": "bar",
+            "type": "nominal",
+            "title": "Skupina"
+          },
+          {
+            "field": "segment",
+            "type": "nominal",
+            "title": "Předepisující pracoviště"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Podíl",
+            "format": ".1%"
+          },
+          {
+            "field": "person_months",
+            "type": "quantitative",
+            "title": "Pojištěnec-měsíce",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.share >= 0.07"
+        },
+        {
+          "calculate": "format(datum.share * 100, '.0f') + ' %'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "y": {
+          "field": "bar",
+          "type": "nominal",
+          "sort": ["Senzory, děti 0–19", "Senzory, dospělí 20+", "Pumpy, děti 0–19"],
+          "axis": {
+            "labelLimit": 300
+          }
+        },
+        "x": {
+          "field": "share",
+          "type": "quantitative",
+          "stack": "zero",
+          "bandPosition": 0.5
+        },
+        "order": {
+          "field": "segment_order",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.segment_order == 1 || datum.segment_order == 3",
+            "value": "#ffffff"
+          },
+          "value": "#111827"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#ece8e0",
+      "labelFontSize": 11,
+      "titleFontSize": 11.5
+    }
+  }
+}

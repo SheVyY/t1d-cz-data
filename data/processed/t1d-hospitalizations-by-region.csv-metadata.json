@@ -1,0 +1,107 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-hospitalizations-by-region.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle krajů ČR (2010–2024)",
+  "dc:description": "Roční počty hospitalizačních případů s hlavní diagnózou E10 v jednotlivých krajích ČR od roku 2010. Kraj odpovídá kraji bydliště pacienta; obsahuje absolutní počty případů a orientační hrubý přepočet hosp_per_1000_ndr (bez věkové standardizace na 100 tis. obyvatel ČSÚ; u CZ099 vzniká meziregistrový artefakt).",
+  "dc:source": [
+    {
+      "@id": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-05-01 (Davidová H. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "region_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Rok propuštění"
+      },
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu"
+      },
+      {
+        "name": "total_cases",
+        "titles": "total_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Celkem hospitalizací E10 (prázdné při <5)"
+      },
+      {
+        "name": "urgent_cases",
+        "titles": "urgent_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Neodkladná přijetí E10 (prázdné při <5)"
+      },
+      {
+        "name": "planned_cases",
+        "titles": "planned_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Plánovaná přijetí E10 (prázdné při <5)"
+      },
+      {
+        "name": "youth_0_19_cases",
+        "titles": "youth_0_19_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Hospitalizace E10 ve věku 0–19 let (prázdné při <5)"
+      },
+      {
+        "name": "hosp_per_1000_ndr",
+        "titles": "hosp_per_1000_ndr",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Hrubý přepočet hospitalizací E10 na 1 000 pacientů čistě na inzulinu v NDR ve stejném roce a kraji (insulin_only_all; null při potlačení čitatele nebo jmenovatele)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-onset-adoption.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a proxy AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
+  "dc:description": "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém washout okně (2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (proxy AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1). Rok 2022 (n = 754) zahrnuje vedle nových záchytů také ukrajinské děti s T1D nově vstupující do českého veřejného zdravotního pojištění. Pro poslední uzavřený rok (2025) jsou sloupce Y+1 prázdné (rok 2026 ještě není uzavřen). Veškeré malé buňky (1–4), doplňky, duální překryvy i úbytek new_patients - observed_y1 v intervalu 1–4 jsou potlačeny (< 5 SDC).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Rok prvního výskytu v NDR (2013–2025)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = potlačena metrika, primary = potlačen celý řádek"
+      },
+      {
+        "name": "new_patients",
+        "titles": "new_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet nově zachycených dětí 0–19 let čistě na inzulinu v roce Y0; první záznam v registru nejdřív v roce 2013, po 3letém očistném okně 2010–2012, protože dítě na inzulinu z registru na roky nevypadává. Tabulka t1d-ndr-onset-by-age pro všechny věky začíná rokem 2015 (5leté okno, NZIP 1768)"
+      },
+      {
+        "name": "with_sensor_y0",
+        "titles": "with_sensor_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Nově zachycené děti s jakýmkoliv senzorem (rtCGM/FGM) už v roce záchytu Y0"
+      },
+      {
+        "name": "with_cgm_y0",
+        "titles": "with_cgm_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Nově zachycené děti s rtCGM už v roce záchytu Y0"
+      },
+      {
+        "name": "with_fgm_y0",
+        "titles": "with_fgm_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Nově zachycené děti s FGM už v roce záchytu Y0"
+      },
+      {
+        "name": "with_pump_y0",
+        "titles": "with_pump_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Nově zachycené děti s inzulinovou pumpou už v roce záchytu Y0"
+      },
+      {
+        "name": "with_pump_and_cgm_y0",
+        "titles": "with_pump_and_cgm_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Nově zachycené děti s pumpou + rtCGM (proxy AID) už v roce záchytu Y0"
+      },
+      {
+        "name": "pct_sensor_y0",
+        "titles": "pct_sensor_y0",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl se senzorem v roce prvního záznamu Y0 (%, jmenovatel new_patients)"
+      },
+      {
+        "name": "pct_cgm_y0",
+        "titles": "pct_cgm_y0",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s rtCGM v roce prvního záznamu Y0 (%, jmenovatel new_patients)"
+      },
+      {
+        "name": "pct_pump_y0",
+        "titles": "pct_pump_y0",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s pumpou v roce prvního záznamu Y0 (%, jmenovatel new_patients)"
+      },
+      {
+        "name": "pct_pump_and_cgm_y0",
+        "titles": "pct_pump_and_cgm_y0",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s pumpou + rtCGM (proxy AID) v roce Y0 (%, jmenovatel new_patients)"
+      },
+      {
+        "name": "observed_y1",
+        "titles": "observed_y1",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet dětí z daného ročníku sledovaných v NDR v následujícím roce Y+1"
+      },
+      {
+        "name": "pct_sensor_y1",
+        "titles": "pct_sensor_y1",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl se senzorem v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)"
+      },
+      {
+        "name": "pct_pump_y1",
+        "titles": "pct_pump_y1",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s pumpou v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)"
+      },
+      {
+        "name": "pct_pump_and_cgm_y1",
+        "titles": "pct_pump_and_cgm_y1",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s pumpou + rtCGM (proxy AID) v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)"
+      }
+    ]
+  }
+}

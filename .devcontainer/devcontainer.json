@@ -1,0 +1,23 @@
+{
+  "name": "t1d-cz-data (Node 26 + Python)",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1.6.3": {
+      "version": "26"
+    },
+    "ghcr.io/devcontainers/features/python:1.7.1": {
+      "version": "3.12"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1.0.15": {}
+  },
+  "postCreateCommand": "npm install -g pnpm@12.18.0 && pnpm install --frozen-lockfile --ignore-scripts && git config core.hooksPath .githooks",
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode", "redhat.vscode-yaml"],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

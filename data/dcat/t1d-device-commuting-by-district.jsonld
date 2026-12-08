@@ -1,0 +1,114 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
+  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-commuting-by-district.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025)",
+    "en": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025)"
+  },
+  "popis": {
+    "cs": "Podíl vykázaných balení CGM/FGM senzorů a inzulinových pump předepsaných v jiném okrese nebo jiném kraji, než kde pacient bydlí, pro všech 77 okresů ČR (LAU-1), včetně nejčastějšího cílového okresu předepsání, podílu výdeje mimo okres a celostátního podílu za rok a kategorii. Počty balení 1 až 4 a podíly, ze kterých by šly dopočítat, jsou skryté. METODIKA ÚZIS (NR-04-46): Všechny podíly jsou počítány ze sčitatelného objemu vykázaných balení (mnozstvi) bez duplicitního sčítání unikátních pacientů napříč kódy VZP. Zahrnuje všechny pojištěnce s vykázanými CGM/FGM senzory (vč. části T2D) a inzulinovými pumpami napříč všemi 7 pojišťovnami. Balení bez známého okresu předepsání (prázdný kód, CZ0999) nejsou v žádném sloupci; v datech 2021–2025 jich je nejvýš 0,11 %. OCHRANA MALÝCH BUNĚK: počet balení je horní mez počtu lidí, proto se skrývá každý počet 1 až 4, podíl, který po vynásobení celkem dá počet 1 až 4, a doplňkově i další řádky, aby se skryté počty nedaly dopočítat z celostátního podílu.",
+    "en": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025). Aggregated Czech public health open dataset derived from UZIS CR and VZP CR. No directly identifiable personal data is published."
+  },
+  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2021-01-01",
+    "konec": "2025-12-31"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "VZP"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "VZP"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "distribuce": [
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-commuting-by-district.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025) (CSV UTF-8)",
+        "en": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025) (CSV UTF-8)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-commuting-by-district.csv",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-commuting-by-district.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-commuting-by-district.csv-metadata.json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-commuting-by-district.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025) (Apache Parquet)",
+        "en": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025) (Apache Parquet)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-device-commuting-by-district.parquet",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-device-commuting-by-district.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-commuting-by-district.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025) (JSON)",
+        "en": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025) (JSON)"
+      },
+      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-commuting-by-district.json",
+      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-device-commuting-by-district.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

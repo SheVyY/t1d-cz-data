@@ -1,0 +1,36 @@
+year,icd10_code,type_label_cs,suppression_flag,outpatient_diab_patients_13022,outpatient_complex_patients_13021,pump_care_patients_13081,hba1c_lab_patients_81449,hospitalizations_total,hospitalizations_urgent,hospitalizations_urgent_pct
+2025,E10,Diabetes 1. typu (T1D; zahrnuje i část LADA),none,50666,2968,6601,52740,,,
+2025,E11,Diabetes 2. typu (T2D; v časné fázi někdy i LADA / MODY),none,411624,30250,238,648154,,,
+2025,E12,Diabetes mellitus spojený s podvýživou,partial,101,6,,199,,,
+2025,E13,"Jiný určený diabetes (Typ 3c / pankreatogenní, CFRD, PTDM, část MODY)",none,2428,427,33,2639,,,
+2025,E14,Neurčený diabetes mellitus,none,736,280,0,2220,,,
+2025,O24,Diabetes v těhotenství (GDM O24.4 + pregestační T1D/T2D),none,8994,6004,81,9341,,,
+2025,P70,Přechodné poruchy glykémie novorozence (vč. neonatálního diabetu P70.2),partial,,,0,5,,,
+2024,E10,Diabetes 1. typu (T1D; zahrnuje i část LADA),none,50367,2581,5414,55235,3673,1725,46.96
+2024,E11,Diabetes 2. typu (T2D; v časné fázi někdy i LADA / MODY),none,407761,27754,204,641328,7503,3662,48.81
+2024,E12,Diabetes mellitus spojený s podvýživou,partial,134,9,,264,16,11,68.75
+2024,E13,"Jiný určený diabetes (Typ 3c / pankreatogenní, CFRD, PTDM, část MODY)",none,2308,429,17,2600,234,127,54.27
+2024,E14,Neurčený diabetes mellitus,partial,491,183,,2314,146,94,64.38
+2024,O24,Diabetes v těhotenství (GDM O24.4 + pregestační T1D/T2D),none,9605,5887,129,10012,225,33,14.67
+2024,P70,Přechodné poruchy glykémie novorozence (vč. neonatálního diabetu P70.2),partial,,0,0,,66,16,24.24
+2023,E10,Diabetes 1. typu (T1D; zahrnuje i část LADA),none,50309,2667,4024,58557,3879,1782,45.94
+2023,E11,Diabetes 2. typu (T2D; v časné fázi někdy i LADA / MODY),none,403614,28864,179,624145,8041,3897,48.46
+2023,E12,Diabetes mellitus spojený s podvýživou,partial,118,13,,199,16,7,43.75
+2023,E13,"Jiný určený diabetes (Typ 3c / pankreatogenní, CFRD, PTDM, část MODY)",none,2194,441,12,2333,219,105,47.95
+2023,E14,Neurčený diabetes mellitus,none,572,77,0,2342,155,89,57.42
+2023,O24,Diabetes v těhotenství (GDM O24.4 + pregestační T1D/T2D),none,9534,5970,103,9926,218,23,10.55
+2023,P70,Přechodné poruchy glykémie novorozence (vč. neonatálního diabetu P70.2),partial,6,,,5,49,14,28.57
+2022,E10,Diabetes 1. typu (T1D; zahrnuje i část LADA),none,50956,3076,2456,62494,3802,1802,47.4
+2022,E11,Diabetes 2. typu (T2D; v časné fázi někdy i LADA / MODY),none,392077,29994,109,603285,8195,3969,48.43
+2022,E12,Diabetes mellitus spojený s podvýživou,partial,107,7,,174,15,8,53.33
+2022,E13,"Jiný určený diabetes (Typ 3c / pankreatogenní, CFRD, PTDM, část MODY)",none,2139,541,9,2296,218,97,44.5
+2022,E14,Neurčený diabetes mellitus,none,658,88,0,2392,136,93,68.38
+2022,O24,Diabetes v těhotenství (GDM O24.4 + pregestační T1D/T2D),none,9788,6205,80,10547,235,27,11.49
+2022,P70,Přechodné poruchy glykémie novorozence (vč. neonatálního diabetu P70.2),partial,10,,,11,87,24,27.59
+2021,E10,Diabetes 1. typu (T1D; zahrnuje i část LADA),none,53697,3214,1033,64576,3456,1615,46.73
+2021,E11,Diabetes 2. typu (T2D; v časné fázi někdy i LADA / MODY),none,380998,31050,35,582202,8463,4061,47.99
+2021,E12,Diabetes mellitus spojený s podvýživou,partial,115,13,,195,23,13,56.52
+2021,E13,"Jiný určený diabetes (Typ 3c / pankreatogenní, CFRD, PTDM, část MODY)",partial,2213,593,,2160,197,106,53.81
+2021,E14,Neurčený diabetes mellitus,none,759,125,0,2411,143,89,62.24
+2021,O24,Diabetes v těhotenství (GDM O24.4 + pregestační T1D/T2D),none,10704,7128,22,11265,296,38,12.84
+2021,P70,Přechodné poruchy glykémie novorozence (vč. neonatálního diabetu P70.2),none,6,0,0,10,106,18,16.98

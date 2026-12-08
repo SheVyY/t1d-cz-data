@@ -1,0 +1,95 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-clinics-by-region.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR",
+  "dc:description": "Počty unikátních míst poskytování zdravotních služeb s přesným oborem endokrinologie a diabetologie nebo dětská endokrinologie a diabetologie po 14 krajích ČR (bez lékáren, samostatných laboratoří, lázní, psychiatrických nemocnic, LDN a samostatných fyzioterapií). Registr NRPZS eviduje registrovaná místa poskytování, nikoliv úvazky (FTE), smlouvy s pojišťovnami ani akreditovaná Diabetologická centra. Platí adult_diabetology_sites + paediatric_diabetology_sites - both_diabetology_sites = total_sites.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Smíšená tabulka: počty pracovišť ÚZIS NRPZS NR-01-06 ve volném přístupu; odvozený přepočet clinics_per_1000_ndr vychází z ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340, CC BY 4.0) a kompilace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "region_code"
+    ],
+    "columns": [
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje (CZ010–CZ080)"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje"
+      },
+      {
+        "name": "total_sites",
+        "titles": "total_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Celkem unikátních míst poskytování s oborem diabetologie (počet pracovišť)"
+      },
+      {
+        "name": "adult_diabetology_sites",
+        "titles": "adult_diabetology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Místa poskytování s oborem endokrinologie a diabetologie (počet pracovišť)"
+      },
+      {
+        "name": "paediatric_diabetology_sites",
+        "titles": "paediatric_diabetology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Místa poskytování s oborem dětská endokrinologie a diabetologie (počet pracovišť)"
+      },
+      {
+        "name": "both_diabetology_sites",
+        "titles": "both_diabetology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Smíšená místa poskytování s oběma obory současně (např. fakultní a krajské nemocnice)"
+      },
+      {
+        "name": "clinics_per_1000_ndr",
+        "titles": "clinics_per_1000_ndr",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Hrubý přepočet registrovaných diabetologických pracovišť na 1 000 pacientů čistě na inzulinu v NDR (insulin_only_all, poslední uzavřený rok; nejde o úvazky FTE ani populační míru ČSÚ)"
+      }
+    ]
+  }
+}

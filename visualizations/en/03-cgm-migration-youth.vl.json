@@ -1,0 +1,128 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "CGM sensor generation shift in adolescents aged 10–19 (2024–2026)",
+    "subtitle": [
+      "ÚZIS NR-04-82 + VZP 2024–2026 · All insured (top 8 VZP codes) · CC BY 4.0",
+      "2026 is partial (Q1–Q2 only, 6 mo.) · Never sum unique patients across codes"
+    ],
+    "anchor": "start"
+  },
+  "description": "Unique insured patients aged 10–19 in Czechia (all diagnoses and voucher types, top 8 CGM sensor VZP codes) in 2024, 2025 (12 months), and provisional 2026 (Q1–Q2, 6 months), separating Guardian 4 for MiniMed 780G (5014171) from standalone Guardian 4 (5014173).",
+  "width": "container",
+  "height": 380,
+  "data": {
+    "url": "../../data/processed/t1d-devices-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "max_quarter": "number",
+        "age_group_code": "number",
+        "unique_patients_year": "number",
+        "vzp_code": "string",
+        "provisional": "boolean"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.category === 'cgm_sensor' && datum.age_group_code === 66010019 && indexof(['5015875','5018758','5018789','5006657','5016549','5014171','5014173','5014467'], datum.vzp_code) >= 0"
+    },
+    {
+      "calculate": "datum.vzp_code === '5015875' ? 'Libre 2 (retired)' : datum.vzp_code === '5018758' ? 'Libre 2 Plus' : datum.vzp_code === '5018789' ? 'Libre 3 Plus' : datum.vzp_code === '5006657' ? 'Dexcom G6' : datum.vzp_code === '5016549' ? 'Dexcom G7' : datum.vzp_code === '5014171' ? 'Guardian 4 (for 780G pump)' : datum.vzp_code === '5014173' ? 'Guardian 4 (standalone)' : 'Medtrum A8 Nano'",
+      "as": "senzor"
+    },
+    {
+      "calculate": "(datum.provisional === true || datum.provisional === 'true') ? datum.year + ' (prov. Q1–Q' + datum.max_quarter + ')' : '' + datum.year",
+      "as": "rok_label"
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 2
+  },
+  "encoding": {
+    "y": {
+      "field": "senzor",
+      "type": "nominal",
+      "title": null,
+      "axis": {
+        "labelLimit": 260
+      },
+      "sort": [
+        "Libre 2 (retired)",
+        "Libre 2 Plus",
+        "Libre 3 Plus",
+        "Dexcom G6",
+        "Dexcom G7",
+        "Guardian 4 (for 780G pump)",
+        "Guardian 4 (standalone)",
+        "Medtrum A8 Nano"
+      ]
+    },
+    "yOffset": {
+      "field": "rok_label",
+      "sort": ["2024", "2025", "2026 (prov. Q1–Q2)"]
+    },
+    "x": {
+      "field": "unique_patients_year",
+      "type": "quantitative",
+      "title": "Unique insured ages 10–19 (each code separately)",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "tickCount": 5
+      }
+    },
+    "color": {
+      "field": "rok_label",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "domain": ["2024", "2025", "2026 (prov. Q1–Q2)"],
+        "range": ["#475569", "#0072B2", "#B45309"]
+      },
+      "legend": {
+        "orient": "top",
+        "direction": "horizontal",
+        "labelLimit": 260
+      }
+    },
+    "tooltip": [
+      {
+        "field": "senzor",
+        "type": "nominal",
+        "title": "Sensor"
+      },
+      {
+        "field": "vzp_code",
+        "type": "nominal",
+        "title": "VZP code"
+      },
+      {
+        "field": "rok_label",
+        "type": "nominal",
+        "title": "Period"
+      },
+      {
+        "field": "unique_patients_year",
+        "type": "quantitative",
+        "title": "Unique patients",
+        "format": ","
+      }
+    ]
+  },
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

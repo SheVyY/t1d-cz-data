@@ -1,0 +1,275 @@
+{
+  "year": 2026,
+  "verified_at": "2026-12-05",
+  "note": "Příspěvky jsou dobrovolné a vyplácí se z fondu prevence, dokud má pojišťovna v daném roce peníze. Nabídka se může změnit i během roku, platí vždy stránka pojišťovny.",
+  "scope": "Jen příspěvky, které pojišťovna výslovně váže na diabetes nebo ho jmenuje v seznamu toho, na co příspěvek jde. Obecné příspěvky pro všechny pojištěnce tu nejsou.",
+  "insurers": [
+    {
+      "code": "111",
+      "short": "VZP",
+      "name": "Všeobecná zdravotní pojišťovna České republiky",
+      "overview_url": "https://www.vzp.cz/pojistenci/vyhody-a-prispevky/podpora-pri-nemoci/diabetes-mellitus",
+      "claim_window": "Doklady zaplacené od 1. 1. 2026. Přes Moje VZP do 31. 12. 2026, jinou cestou do 30. 11. 2026.",
+      "claim_deadline": "2026-12-31",
+      "note": "Žádost nejpozději 3 měsíce od posledního dokladu. Každý příspěvek jde rozložit nejvýš do dvou žádostí za rok. Neplatí pro těhotenskou cukrovku.",
+      "programs": [
+        {
+          "program": "Přístrojové ošetření nohou",
+          "diabetes_specific": true,
+          "covers": ["podiatry"],
+          "max_amount_czk": 3000,
+          "amount_note": "Nejvýš 500 Kč za jedno ošetření.",
+          "age_group": "adults",
+          "age_text": "nad 18 let",
+          "conditions": [
+            "Diagnóza diabetes mellitus.",
+            "Ošetření u poskytovatele garantovaného Českou podiatrickou společností nebo Českou podologickou společností."
+          ],
+          "source_url": "https://www.vzp.cz/pojistenci/vyhody-a-prispevky/podpora-pri-nemoci/diabetes-mellitus"
+        },
+        {
+          "program": "Rehabilitační procedury a terapie lázeňského typu",
+          "diabetes_specific": true,
+          "covers": ["rehabilitation", "physical_activity"],
+          "max_amount_czk": 1500,
+          "amount_note": null,
+          "age_group": "all",
+          "age_text": "bez omezení věku",
+          "conditions": [
+            "Diagnóza diabetes mellitus.",
+            "Masáže, plavání, fyzioterapie, sauna, kryokomora, solná jeskyně, léčebné koupele a vodoléčba, léčebné zábaly, rázová vlna, laserová terapie."
+          ],
+          "source_url": "https://www.vzp.cz/pojistenci/vyhody-a-prispevky/podpora-pri-nemoci/diabetes-mellitus"
+        },
+        {
+          "program": "Edukační pobyty",
+          "diabetes_specific": true,
+          "covers": ["education"],
+          "max_amount_czk": 1500,
+          "amount_note": "Ubytování a strava se neproplácí.",
+          "age_group": "all",
+          "age_text": "bez omezení věku",
+          "conditions": [
+            "Diagnóza diabetes mellitus.",
+            "Pobyt pořádá pacientská organizace doporučená Českou diabetologickou společností, například PaciMed z.s. nebo Sdružení rodičů a přátel diabetických dětí v ČR z.s."
+          ],
+          "source_url": "https://www.vzp.cz/pojistenci/vyhody-a-prispevky/podpora-pri-nemoci/diabetes-mellitus"
+        }
+      ]
+    },
+    {
+      "code": "201",
+      "short": "VoZP",
+      "name": "Vojenská zdravotní pojišťovna České republiky",
+      "overview_url": "https://www.vozp.cz/prispevky-na-prevenci",
+      "claim_window": "Od 1. 12. do konce roku 2026 jen elektronicky, přes Klientský portál nebo aplikaci Zdraví na klik.",
+      "claim_deadline": null,
+      "note": "Žádný příspěvek pro rok 2026 nejmenuje diabetes. Obecné příspěvky na pohyb a plavání (u dětí i na pobyty) může čerpat každý pojištěnec, nejvýš 3 různé za rok.",
+      "programs": []
+    },
+    {
+      "code": "205",
+      "short": "ČPZP",
+      "name": "Česká průmyslová zdravotní pojišťovna",
+      "overview_url": "https://www.cpzp.cz/preventivni-programy/2",
+      "claim_window": "Do 30. 11. 2026.",
+      "claim_deadline": "2026-11-30",
+      "note": null,
+      "programs": [
+        {
+          "program": "Diabetes (děti)",
+          "diabetes_specific": true,
+          "covers": ["supplies", "podiatry", "education"],
+          "max_amount_czk": 2000,
+          "amount_note": "Vyplácí se zákonnému zástupci.",
+          "age_group": "children",
+          "age_text": "Děti do 17 let včetně",
+          "conditions": [
+            "Výrobky pro diabetiky nad rámec úhrady z veřejného pojištění: obuv, dezinfekce, proužky do moči, příslušenství k pumpě, proužky navíc, jehly, glukometr, port, senzory CGM včetně čtečky.",
+            "Přístrojová pedikúra u poskytovatele ze seznamu České podiatrické nebo podologické společnosti.",
+            "Edukační pobyt aspoň 3 dny po sobě, v roce 2026 v ČR.",
+            "Doklad o diagnóze při první žádosti."
+          ],
+          "source_url": "https://www.cpzp.cz/preventivni-program/8"
+        },
+        {
+          "program": "Diabetes (dospělí)",
+          "diabetes_specific": true,
+          "covers": ["supplies", "podiatry"],
+          "max_amount_czk": 1000,
+          "amount_note": null,
+          "age_group": "adults",
+          "age_text": "od 18 let",
+          "conditions": [
+            "Výrobky pro diabetiky z lékárny nebo prodejny zdravotnických potřeb nad rámec úhrady z veřejného pojištění, stejný výčet jako u dětí.",
+            "Přístrojová pedikúra u poskytovatele ze seznamu České podiatrické nebo podologické společnosti.",
+            "Preventivní prohlídka u praktického lékaře v uplynulých 24 měsících."
+          ],
+          "source_url": "https://www.cpzp.cz/preventivni-program/32"
+        },
+        {
+          "program": "Diabetes v rovnováze",
+          "diabetes_specific": true,
+          "covers": ["physical_activity"],
+          "max_amount_czk": 2000,
+          "amount_note": "Jedna žádost za rok.",
+          "age_group": "adults",
+          "age_text": "plnoletí pojištěnci",
+          "conditions": [
+            "Diabetes 1. nebo 2. typu v pravidelné péči praktického lékaře nebo diabetologa. Ne pro těhotenskou cukrovku.",
+            "Registrace u ČPZP aspoň 3 roky a platná preventivní prohlídka.",
+            "Pohyb a regenerace, ne fyzioterapie a rehabilitace.",
+            "Pilotní program pro nejvýš 2 000 lidí, registrace osobně na pobočce od 16. 2. 2026.",
+            "Zpráva s hodnotou glykovaného hemoglobinu nejvýš 6 měsíců stará."
+          ],
+          "source_url": "https://www.cpzp.cz/diabetici"
+        }
+      ]
+    },
+    {
+      "code": "207",
+      "short": "OZP",
+      "name": "Oborová zdravotní pojišťovna zaměstnanců bank, pojišťoven a stavebnictví",
+      "overview_url": "https://www.ozp.cz/benefity/programy-za-kredity",
+      "claim_window": "Celý rok. Kredity získané 1. 1. až 31. 7. propadají 31. 10., kredity z 1. 8. až 31. 12. propadají 31. 3. dalšího roku.",
+      "claim_deadline": null,
+      "note": "Příspěvky se čerpají za kredity, jen v aplikaci VITAKARTA.",
+      "programs": [
+        {
+          "program": "Pomůcky pro diabetiky, vč. edukačních kurzů",
+          "diabetes_specific": true,
+          "covers": ["supplies", "education"],
+          "max_amount_czk": null,
+          "amount_note": "Výše podle nasbíraných kreditů.",
+          "age_group": "all",
+          "age_text": null,
+          "conditions": [
+            "Například glukometry, měřicí proužky, lancety, inzulínová pera, dezinfekce, zavaděče kanyl.",
+            "Preventivní prohlídka u praktického lékaře v uplynulých 2 letech.",
+            "Doklad nejvýš 3 měsíce starý."
+          ],
+          "source_url": "https://www.ozp.cz/benefity/programy-za-kredity"
+        }
+      ]
+    },
+    {
+      "code": "209",
+      "short": "ZPŠ",
+      "name": "Zaměstnanecká pojišťovna Škoda",
+      "overview_url": "https://www.zpskoda.cz/zdravotni-programy",
+      "claim_window": "2. 2. 2026 až 22. 1. 2027.",
+      "claim_deadline": "2027-01-22",
+      "note": null,
+      "programs": [
+        {
+          "program": "Příspěvek na zdravotní pomůcky pro pojištěnce s diabetem a na diabetickou dietu",
+          "diabetes_specific": true,
+          "covers": ["supplies", "diet"],
+          "max_amount_czk": 5000,
+          "amount_note": "Jednou za rok.",
+          "age_group": "children",
+          "age_text": "Věk do 18 let",
+          "conditions": [
+            "Pomůcky nad rámec úhrady z veřejného pojištění.",
+            "Potvrzení lékaře jen při první žádosti."
+          ],
+          "source_url": "https://www.zpskoda.cz/ostatni"
+        }
+      ]
+    },
+    {
+      "code": "211",
+      "short": "ZPMV",
+      "name": "Zdravotní pojišťovna ministerstva vnitra České republiky",
+      "overview_url": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence",
+      "claim_window": "Žádost do 3 měsíců od úhrady, lhůta běží od 1. dne dalšího měsíce. Elektronicky do 31. 12. 2026.",
+      "claim_deadline": "2026-12-31",
+      "note": null,
+      "programs": [
+        {
+          "program": "Zdravotnické prostředky (děti)",
+          "diabetes_specific": false,
+          "covers": ["supplies"],
+          "max_amount_czk": 1500,
+          "amount_note": "Víckrát, vždy na jinou položku.",
+          "age_group": "children",
+          "age_text": null,
+          "conditions": [
+            "Prostředky, které veřejné pojištění nehradí. Ne doplatky.",
+            "Seznam položek obsahuje Diabetes mellitus (cukrovka) - pomůcky."
+          ],
+          "source_url": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/11-zdravotnicke-prostredky"
+        },
+        {
+          "program": "Zdravotnické prostředky (dospělí)",
+          "diabetes_specific": false,
+          "covers": ["supplies"],
+          "max_amount_czk": 500,
+          "amount_note": "Jednou na každou položku.",
+          "age_group": "adults",
+          "age_text": null,
+          "conditions": [
+            "Prostředky, které veřejné pojištění nehradí. Ne doplatky.",
+            "Seznam položek obsahuje Diabetes mellitus (cukrovka) - pomůcky."
+          ],
+          "source_url": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/11-zdravotnicke-prostredky"
+        },
+        {
+          "program": "Edukační pobyty a kurzy",
+          "diabetes_specific": true,
+          "covers": ["education"],
+          "max_amount_czk": 2000,
+          "amount_note": "Pro diabetes 2. typu má program samostatnou variantu.",
+          "age_group": "all",
+          "age_text": null,
+          "conditions": [
+            "Diabetes mellitus 1. typu.",
+            "Pobyt aspoň 3 dny (2 noci), pořádá ho pacientská organizace, například Sdružení rodičů a přátel diabetických dětí nebo Aliance pacientů s diabetem ČR, z.s."
+          ],
+          "source_url": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/7-edukacni-pobyty-a-kurzy"
+        }
+      ]
+    },
+    {
+      "code": "213",
+      "short": "RBP",
+      "name": "RBP, zdravotní pojišťovna",
+      "overview_url": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/",
+      "claim_window": "Do 30. 11. 2026. Doklad nejvýš 3 měsíce starý, u programů s prohlídkou u praktického lékaře 6 měsíců.",
+      "claim_deadline": "2026-11-30",
+      "note": "Všechny příspěvky z preventivních programů se sčítají nejvýš do 1 000 Kč za rok. Bonusové programy do limitu nepatří.",
+      "programs": [
+        {
+          "program": "Diabetici",
+          "diabetes_specific": true,
+          "covers": ["supplies", "podiatry", "physical_activity"],
+          "max_amount_czk": 1000,
+          "amount_note": "Člověk s diabetem může od 2 dalších pojištěnců RBP dostat část nebo celý jejich roční limit, celkem až 3 000 Kč. Formulář: Souhlas s převedením limitu pro diabetiky.",
+          "age_group": "all",
+          "age_text": null,
+          "conditions": [
+            "Permanentka z 50 %.",
+            "Proužky do moči, glukometr, diagnostické proužky, příslušenství k pumpě, senzory glukózy, fixace (tejpy, samodržící obinadla).",
+            "Pedikúra u poskytovatele s certifikací ČPS, ČPodS nebo APPP.",
+            "Senioři také diabetickou obuv z prodejny zdravotnických potřeb nebo lékárny."
+          ],
+          "source_url": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/"
+        },
+        {
+          "program": "Lázeňský pobyt pro chronicky nemocné",
+          "diabetes_specific": false,
+          "covers": ["spa"],
+          "max_amount_czk": 10000,
+          "amount_note": null,
+          "age_group": "adults",
+          "age_text": "věku minimálně 19 let",
+          "conditions": [
+            "Diabetes 1. nebo 2. typu nebo hypertenze a zároveň BMI nad 30.",
+            "Žádost do 31. 7. 2026. Příjem žádostí pro rok 2026 skončil, znovu od ledna 2027."
+          ],
+          "source_url": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/"
+        }
+      ]
+    }
+  ]
+}

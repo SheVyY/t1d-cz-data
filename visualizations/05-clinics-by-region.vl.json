@@ -1,0 +1,126 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Diabetologická pracoviště v krajích ČR (stav 12/2026, n = 814)",
+    "subtitle": [
+      "ÚZIS ČR, NRPZS (NR-01-06) · 786 jen dospělých, 20 smíšených, 8 jen dětských · CC BY 4.0",
+      "0 u dětské neznamená chybějící péči (část center je vedena pod pediatrií) · Bez úvazků FTE"
+    ],
+    "anchor": "start"
+  },
+  "description": "Počty registrovaných diabetologických pracovišť v 14 krajích ČR (stav 12/2026, celkem n = 814 pracovišť po přísném vyloučení praktiků, následné péče, laboratoří a studií: 786 pouze dospělá diabetologie, 20 smíšených a 8 pouze dětská endokrinologie a diabetologie; vpravo u každého kraje je přímý popisek počtu pracovišť s dětskou diabetologií včetně 0 v krajích Vysočina, Jihočeský a Karlovarský).",
+  "width": "container",
+  "height": 370,
+  "data": {
+    "url": "../data/processed/t1d-clinics-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "total_sites": "number",
+        "adult_diabetology_sites": "number",
+        "paediatric_diabetology_sites": "number",
+        "both_diabetology_sites": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "calculate": "datum.paediatric_diabetology_sites - datum.both_diabetology_sites",
+          "as": "only_paediatric"
+        },
+        {
+          "calculate": "datum.adult_diabetology_sites - datum.both_diabetology_sites",
+          "as": "only_adult"
+        },
+        {
+          "fold": ["only_paediatric", "both_diabetology_sites", "only_adult"],
+          "as": ["typ", "pocet"]
+        },
+        {
+          "calculate": "datum.typ === 'only_paediatric' ? 'Jen dětská' : datum.typ === 'both_diabetology_sites' ? 'Smíšená (oba obory)' : 'Jen dospělá'",
+          "as": "obor"
+        },
+        {
+          "calculate": "datum.typ === 'only_paediatric' ? 1 : datum.typ === 'both_diabetology_sites' ? 2 : 3",
+          "as": "poradi"
+        }
+      ],
+      "mark": { "type": "bar", "stroke": "#faf9f6", "strokeWidth": 0.5 },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "title": null,
+          "axis": { "labelLimit": 220 },
+          "sort": { "field": "total_sites", "op": "max", "order": "descending" }
+        },
+        "x": {
+          "field": "pocet",
+          "type": "quantitative",
+          "title": "Počet registrovaných míst poskytování (vpravo: počet s dětskou diabetologií)",
+          "scale": { "domain": [0, 210], "zero": true },
+          "axis": { "values": [0, 50, 100, 150, 200] }
+        },
+        "order": { "field": "poradi", "type": "quantitative" },
+        "color": {
+          "field": "obor",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Jen dětská", "Smíšená (oba obory)", "Jen dospělá"],
+            "range": ["#0072B2", "#B45309", "#94a3b8"]
+          },
+          "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 260 }
+        },
+        "tooltip": [
+          { "field": "region_name", "type": "nominal", "title": "Kraj" },
+          { "field": "obor", "type": "nominal", "title": "Typ pracoviště" },
+          { "field": "pocet", "type": "quantitative", "title": "Počet pracovišť", "format": "," },
+          {
+            "field": "paediatric_diabetology_sites",
+            "type": "quantitative",
+            "title": "S dětskou diabetologií celkem",
+            "format": ","
+          },
+          {
+            "field": "total_sites",
+            "type": "quantitative",
+            "title": "Celkem v kraji",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "'dětská: ' + datum.paediatric_diabetology_sites",
+          "as": "detska_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 10.5,
+        "color": "#334155"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "sort": { "field": "total_sites", "op": "max", "order": "descending" }
+        },
+        "x": { "field": "total_sites", "type": "quantitative" },
+        "text": { "field": "detska_label", "type": "nominal" }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

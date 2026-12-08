@@ -1,0 +1,148 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-clinics-sites.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
+  "dc:description": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (ALLOWED_FACILITY_TYPES + NOT_A_CLINIC_HARD), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Veřejně přístupný registr poskytovatelů ÚZIS NRPZS NR-01-06 (§§ 74–75 zák. 372/2011 Sb., volný přístup); institucionální adresář bez titulů lékařů a mobilních čísel (čl. 6 odst. 1 písm. f) GDPR); přidaná klasifikace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "site_id"
+    ],
+    "columns": [
+      {
+        "name": "site_id",
+        "titles": "site_id",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Stabilní identifikátor místa poskytování v NRPZS (ZZ_misto_poskytovani_ID)"
+      },
+      {
+        "name": "name",
+        "titles": "name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název místa poskytování (ZZ_nazev)"
+      },
+      {
+        "name": "facility_type",
+        "titles": "facility_type",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Oficiální druh zdravotnického zařízení dle NRPZS (ZZ_druh_nazev)"
+      },
+      {
+        "name": "facility_kind",
+        "titles": "facility_kind",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Zjednodušená kategorie pro mapové zobrazení (hospital, polyclinic, practice)"
+      },
+      {
+        "name": "adult",
+        "titles": "adult",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Přesná shoda oboru endokrinologie a diabetologie pro dospělé"
+      },
+      {
+        "name": "paediatric",
+        "titles": "paediatric",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Přesná shoda oboru dětská endokrinologie a diabetologie"
+      },
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje (CZ010–CZ080)"
+      },
+      {
+        "name": "district_code",
+        "titles": "district_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "LAU-1 kód okresu (CZ0100–CZ0806)"
+      },
+      {
+        "name": "municipality",
+        "titles": "municipality",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Obec místa poskytování (ZZ_obec)"
+      },
+      {
+        "name": "street",
+        "titles": "street",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Ulice a číslo domovní/orientační (ZZ_ulice + ZZ_cislo_domovni_orientacni)"
+      },
+      {
+        "name": "postcode",
+        "titles": "postcode",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "PSČ místa poskytování (ZZ_PSC)"
+      },
+      {
+        "name": "lat",
+        "titles": "lat",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Zeměpisná šířka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)"
+      },
+      {
+        "name": "lon",
+        "titles": "lon",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Zeměpisná délka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)"
+      },
+      {
+        "name": "phone",
+        "titles": "phone",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Telefon poskytovatele z NRPZS (údaj poskytovatele, nikoliv konkrétní ambulance)"
+      },
+      {
+        "name": "web",
+        "titles": "web",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Webová adresa poskytovatele z NRPZS (neověřovaná, převzatá z registru)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,381 @@
+name: Kontrola a aktualizace dat ÚZIS a VZP
+
+on:
+  schedule:
+    # Denní lehká kontrola (~1 minuta Actions): změnu u zdroje chytí do 24 hodin.
+    # Plné stažení a přepočet se spustí pouze tehdy, když se některý zdroj skutečně změnil.
+    # Minuty mimo celou hodinu: GitHub plány na celou hodinu často odkládá o mnoho hodin.
+    - cron: "17 6 * * *"
+    # Měsíční plná obnova (~40 minut, hlavně roční soubory SÚKL): pojistka pro zdroj, který opraví
+    # soubor a nezmění ETag, Last-Modified ani velikost. Řetězec musí sedět s FULL_REFRESH a s
+    # timeout-minutes v úloze build (hlídá tests/workflow-schedule.test.ts).
+    - cron: "23 7 1 * *"
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "Vynutit plné stažení a přepočet i když HEAD probe nehlásí změnu"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Ověřit zdroje a přepočítat T1D data (jen čtení)
+    if: github.repository == 'SheVyY/t1d-cz-data'
+    runs-on: ubuntu-latest
+    # Plná obnova stahuje všechny roky SÚKL po ~60 MB a potřebuje víc času než denní kontrola (#263).
+    timeout-minutes: ${{ (inputs.force_refresh == true || github.event.schedule == '23 7 1 * *') && 60 || 25 }}
+    permissions:
+      contents: read
+      issues: read
+    env:
+      FULL_REFRESH: ${{ inputs.force_refresh == true || github.event.schedule == '23 7 1 * *' }}
+    outputs:
+      has_diff: ${{ steps.diff.outputs.has_diff }}
+      needs_review: ${{ steps.diff.outputs.needs_review }}
+      needs_narrative_update: ${{ steps.parity.outputs.needs_narrative_update }}
+      watch: ${{ steps.probe.outputs.watch }}
+      watch_issue: ${{ steps.watch_issue.outputs.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-node-pnpm
+
+      - name: Lehká kontrola zdrojů (změny, nové soubory, dostupnost)
+        id: probe
+        run: pnpm probe:sources
+
+      - name: Nahrát nález kontroly pro úlohu s issue
+        if: steps.probe.outputs.watch == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-watch
+          retention-days: 1
+          include-hidden-files: true
+          path: .local/source-watch.md
+
+      # Only the lookup: the issue itself is written by the source-watch job, which runs no repo code.
+      - name: Najít otevřené issue z kontroly zdrojů
+        id: watch_issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WATCH_TITLE: "[refresh]: Kontrola zdrojů našla nové soubory nebo nedostupný zdroj"
+        run: |
+          NUMBER=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.WATCH_TITLE)] | .[0].number // ""')
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        with:
+          path: .local/raw
+          key: raw-registers-v2-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}
+          restore-keys: |
+            raw-registers-v2-
+
+      - name: Instalace Playwright Chromium pro generování OG karet (/tmp/pw)
+        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        run: |
+          mkdir -p /tmp/pw
+          npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.52.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Stáhnout změněné zdroje a přepočítat data
+        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        env:
+          # The restored cache would otherwise keep a file the probe saw change for up to 30 days.
+          FETCH_FORCE: ${{ env.FULL_REFRESH == 'true' && 'all' || steps.probe.outputs.changed_ids }}
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright
+        run: pnpm refresh
+      - name: Zformátovat výstupy
+        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        run: pnpm format
+      - name: Ověřit data, schémata, SDC, invarianty, typy a formátování (tvrdý gate)
+        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        run: |
+          mapfile -t CORE_TESTS < <(find tests -maxdepth 1 -name '*.test.ts' ! -name 'narrative-parity.test.ts' ! -name 'chart-text-parity.test.ts' | sort)
+          node --test "${CORE_TESTS[@]}" \
+            && pnpm check-types \
+            && pnpm exec prettier --check .
+
+      - name: Ověřit shodu ručních čísel v textech (při driftu otevřít koncept PR)
+        id: parity
+        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        run: |
+          if node --test tests/narrative-parity.test.ts tests/chart-text-parity.test.ts > parity-drift.txt 2>&1; then
+            echo "needs_narrative_update=false" >> "$GITHUB_OUTPUT"
+            rm -f parity-drift.txt
+          else
+            echo "needs_narrative_update=true" >> "$GITHUB_OUTPUT"
+            cat parity-drift.txt
+          fi
+
+      - name: Zjistit věcnou změnu dat a napsat popis PR
+        id: diff
+        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        run: node scripts/refresh-summary.ts refresh-body.md
+
+      - name: Nahrát ověřené výstupy pro izolovanou PR úlohu
+        if: steps.diff.outputs.has_diff == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: data-refresh-outputs
+          retention-days: 1
+          if-no-files-found: ignore
+          path: |
+            data/
+            reports/
+            visualizations/svg/
+            visualizations/en/
+            visualizations/README.md
+            README.md
+            README.en.md
+            SOURCES.md
+            METHODOLOGY.md
+            LEGAL.md
+            DATA_CARD.md
+            DATA_CARD.en.md
+            DATA_CHANGELOG.md
+            CHANGELOG.md
+            AGENTS.md
+            CONTRIBUTING.md
+            .zenodo.json
+            CITATION.cff
+            docs/index.html
+            docs/metodika.html
+            docs/og.png
+            docs/en/index.html
+            docs/en/methodology.html
+            docs/en/og.png
+            docs/pro-lekare.md
+            docs/en/for-clinicians.md
+            docs/pro-novinare.md
+            docs/en/for-journalists.md
+            docs/llms.txt
+            docs/vzp-feed.xml
+            parity-drift.txt
+            refresh-body.md
+
+  open-pr:
+    name: Otevřít nebo aktualizovat Pull Request s novými daty
+    needs: build
+    if: needs.build.outputs.has_diff == 'true' && github.repository == 'SheVyY/t1d-cz-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Stáhnout ověřené datové výstupy (bez spouštění kódu z repozitáře)
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: data-refresh-outputs
+          path: /tmp/refresh-out
+
+      - name: Vytvořit nebo aktualizovat Pull Request (bez zdvojování)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEEDS_NARRATIVE: ${{ needs.build.outputs.needs_narrative_update }}
+          NEEDS_REVIEW: ${{ needs.build.outputs.needs_review }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+
+          EXISTING_BRANCH=$(gh pr list --state open --label "data-refresh" --limit 20 \
+            --json headRefName,isCrossRepository,author \
+            --jq '[.[] | select(.isCrossRepository == false and .author.login == "app/github-actions" and (.headRefName | startswith("data/refresh-")))] | .[0].headRefName // ""')
+          HAS_HUMAN_COMMITS="false"
+          HUMAN_FILES=""
+          if [ -n "$EXISTING_BRANCH" ]; then
+            BRANCH="$EXISTING_BRANCH"
+            git fetch origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            HUMAN_SHAS=$(git log "HEAD..origin/$BRANCH" --format='%H%x09%an' | awk -F'\t' '$2 != "github-actions[bot]" { print $1 }')
+            if [ -n "$HUMAN_SHAS" ]; then
+              # Preserve manual narrative edits pushed by a maintainer onto the open Draft PR.
+              HAS_HUMAN_COMMITS="true"
+              HUMAN_FILES=$(for sha in $HUMAN_SHAS; do git show --format= --name-only "$sha"; done | sort -u)
+              git checkout -B "$BRANCH" "origin/$BRANCH"
+            else
+              git checkout -B "$BRANCH"
+            fi
+          else
+            BRANCH="data/refresh-$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
+            git checkout -b "$BRANCH"
+          fi
+
+          # Copy staged outputs only AFTER switching branch so human-edited Draft PR checkouts never abort.
+          cp -r /tmp/refresh-out/. .
+          # The outputs were built from main, so they would silently undo a maintainer's edits on the
+          # draft. Their files keep the branch version and the PR body lists them for a manual rebuild.
+          KEPT_FILES=""
+          for f in $HUMAN_FILES; do
+            if git cat-file -e "origin/$BRANCH:$f" 2>/dev/null && ! git diff --quiet -- "$f"; then
+              git checkout "origin/$BRANCH" -- "$f"
+              KEPT_FILES="${KEPT_FILES}- \`${f}\`\n"
+            fi
+          done
+
+          # The body comes from scripts/refresh-summary.ts: what changed, warnings and the new-year checklist.
+          PR_BODY=$(cat refresh-body.md 2>/dev/null || echo "Automatická aktualizace ze zdrojů ÚZIS, ČSÚ, VZP a SÚKL. Prošly kontroly dat, schémat, ochrany malých buněk, typů a formátování.")
+          DRAFT="$NEEDS_REVIEW"
+          if [ "$NEEDS_NARRATIVE" = "true" ]; then
+            DRAFT="true"
+            if [ -f parity-drift.txt ]; then
+              DRIFT_SUMMARY=$(grep -E "✖|AssertionError|drift|drifted|expected|actual" parity-drift.txt | tr -d '`' | sed 's/~~~~/----/g' | head -n 30 || true)
+            else
+              DRIFT_SUMMARY="Výpis z kontroly textů nebyl k dispozici; spusťte lokálně pnpm validate."
+            fi
+            PR_BODY=$(printf "%s\n\n## Ručně psaná čísla\n\nOtevřeno jako **koncept (Draft)**, protože se změnila čísla uvedená v ručně psaných textech:\n\n~~~~text\n%s\n~~~~\n\nPo úpravě textů a úspěšném \`pnpm validate\` lze PR označit jako připravený ke sloučení." "$PR_BODY" "$DRIFT_SUMMARY")
+          fi
+          rm -f parity-drift.txt refresh-body.md
+          if [ -n "$KEPT_FILES" ]; then
+            PR_BODY=$(printf "%s\n\nTyto soubory mají na větvi ruční úpravy, proto zůstaly beze změny. Nová čísla do nich dostane až lokální \`pnpm build:data\`:\n\n%b" "$PR_BODY" "$KEPT_FILES")
+          fi
+
+          git add data/ reports/ visualizations/svg/ visualizations/en/ visualizations/README.md README.md README.en.md SOURCES.md METHODOLOGY.md LEGAL.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md CHANGELOG.md AGENTS.md CONTRIBUTING.md .zenodo.json CITATION.cff docs/index.html docs/metodika.html docs/og.png docs/en/index.html docs/en/methodology.html docs/en/og.png docs/pro-lekare.md docs/en/for-clinicians.md docs/pro-novinare.md docs/en/for-journalists.md docs/llms.txt docs/vzp-feed.xml
+          if git diff --cached --quiet; then
+            echo "Žádné změny k zapsání do commitu."
+            exit 0
+          fi
+
+          git commit -m "data: aktualizace ze zdrojů ÚZIS, ČSÚ, VZP a SÚKL ($(date -u +%Y-%m-%d))"
+          if [ -n "$EXISTING_BRANCH" ]; then
+            if [ "$HAS_HUMAN_COMMITS" = "true" ]; then
+              git push -u origin "$BRANCH"
+            else
+              git push --force-with-lease -u origin "$BRANCH"
+            fi
+            gh pr edit "$BRANCH" --body "$PR_BODY"
+            if [ "$DRAFT" = "true" ] || [ -n "$KEPT_FILES" ]; then
+              gh pr ready --undo "$BRANCH" 2>/dev/null || true
+            elif [ "$HAS_HUMAN_COMMITS" = "false" ]; then
+              # A draft from an earlier month whose texts now match needs no manual step any more.
+              gh pr ready "$BRANCH" 2>/dev/null || true
+            fi
+            echo "Aktualizován existující PR na větvi $BRANCH."
+            exit 0
+          fi
+
+          git push -u origin "$BRANCH"
+          gh label create "data-refresh" --color "0075ca" --description "Automatická aktualizace dat" 2>/dev/null || true
+          PR_ARGS=(
+            --base main
+            --head "$BRANCH"
+            --label "data-refresh"
+            --assignee "SheVyY"
+            --title "data: aktualizace českých T1D dat ($(date -u +%Y-%m-%d))"
+            --body "$PR_BODY"
+          )
+          if [ "$DRAFT" = "true" ]; then
+            PR_ARGS+=(--draft)
+          fi
+          for attempt in 1 2 3; do
+            if gh pr create "${PR_ARGS[@]}"; then
+              exit 0
+            fi
+            if gh pr view "$BRANCH" --json url >/dev/null 2>&1; then
+              echo "PR pro větev $BRANCH už existuje (vytvořeno před přechodnou chybou API)."
+              exit 0
+            fi
+            echo "Pokus $attempt o vytvoření PR selhal, čekám před opakováním..." >&2
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+  source-watch:
+    name: Hlásit nové soubory a nedostupné zdroje (jedno otevřené issue)
+    needs: build
+    if: always() && github.repository == 'SheVyY/t1d-cz-data' && (needs.build.outputs.watch == 'true' || needs.build.outputs.watch_issue != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Stáhnout nález kontroly (bez spouštění kódu z repozitáře)
+        if: needs.build.outputs.watch == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: source-watch
+          path: /tmp/watch
+
+      - name: Otevřít, aktualizovat nebo zavřít issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WATCH: ${{ needs.build.outputs.watch }}
+          EXISTING: ${{ needs.build.outputs.watch_issue }}
+          TITLE: "[refresh]: Kontrola zdrojů našla nové soubory nebo nedostupný zdroj"
+        run: |
+          if [ "$WATCH" != "true" ]; then
+            gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "Dnešní kontrola už nic nenašla."
+            exit 0
+          fi
+          BODY=/tmp/watch/source-watch.md
+          if [ -n "$EXISTING" ]; then
+            # Ticked boxes are the maintainer's progress: rewrite the body only when the findings changed.
+            OLD=$(gh issue view "$EXISTING" --repo "$GITHUB_REPOSITORY" --json body --jq .body | sed 's/^- \[[xX]\] /- [ ] /')
+            if [ "$OLD" != "$(cat "$BODY")" ]; then
+              gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file "$BODY"
+              gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "Kontrola zdrojů našla něco nového, popis je aktualizovaný."
+            fi
+            exit 0
+          fi
+          gh label create "data-refresh" --repo "$GITHUB_REPOSITORY" --color "0075ca" --description "Automatická aktualizace dat" 2>/dev/null || true
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --label "data-refresh" --assignee "SheVyY" --body-file "$BODY"
+
+  notify-failure:
+    name: Upozornit na selhání aktualizace (jedno otevřené issue)
+    needs: [build, open-pr, source-watch]
+    if: failure() && github.repository == 'SheVyY/t1d-cz-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - name: Otevřít nebo doplnit issue s názvem kroku, který selhal
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "[refresh]: Automatická aktualizace dat selhala: zkontrolovat zdroje ÚZIS / ČSÚ / VZP / SÚKL"
+        run: |
+          # The failed step tells where to look: a source, the build, the checks or the PR.
+          FAILED=$(gh run view "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json jobs \
+            --jq '[.jobs[] | .name as $job | .steps[]? | select(.conclusion == "failure") | "- \($job): \(.name)"] | join("\n")' || true)
+          {
+            echo "Běh \`refresh-data.yml\` selhal, data na \`main\` zůstala beze změny."
+            echo
+            echo "Selhalo:"
+            echo "${FAILED:-- krok se nepodařilo zjistit, viz odkaz na běh}"
+            echo
+            echo "Běh: ${RUN_URL}"
+            echo
+            echo "Kde hledat:"
+            echo "- **Kontrola zdrojů:** zdroj neodpovídá nebo vrací něco jiného než dřív."
+            echo "- **Stažení a přepočet:** zdroj změnil sloupce, kódy nebo formát, nebo soubor nedorazil celý. Chybová hláška jmenuje soubor a sloupec."
+            echo "- **Tvrdá kontrola:** data se spočítala, ale neprošla kontrolou (malé buňky, součty, schémata). Lokálně: \`pnpm refresh && pnpm validate\`."
+            echo "- **Pull Request:** push nebo vytvoření PR."
+          } > /tmp/failure.md
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/failure.md
+          else
+            gh label create "data-refresh" --repo "$GITHUB_REPOSITORY" --color "0075ca" --description "Automatická aktualizace dat" 2>/dev/null || true
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "$TITLE" \
+              --label "data-refresh" \
+              --assignee "SheVyY" \
+              --body-file /tmp/failure.md
+          fi

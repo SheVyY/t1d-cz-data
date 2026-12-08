@@ -1,0 +1,339 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "First-year sensor and pump uptake at youth onset (ages 0–19, 2013–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01, first insulin-only record ages 0–19, 2010–2012 washout) · CC BY 4.0",
+      "Solid: onset year Y0 (all new) · Dashed: next year Y+1 (followed patients; 2025 has no Y+1 yet)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Speed of CGM/FGM sensor and insulin pump initiation in newly recorded insulin-only youth aged 0–19 (ÚZIS NDR NR-18-01, 2013–2025): onset-year (Y0) sensor uptake rose from 0.0% in 2013 to 95.0% in 2025 (98.5% by Y+1 for 2024), and onset-year pump initiation rose from 1.2% to 25.9% (41.6% by Y+1).",
+  "width": "container",
+  "height": 300,
+  "data": {
+    "url": "../../data/processed/t1d-ndr-onset-adoption.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "new_patients": "number",
+        "observed_y1": "number",
+        "pct_sensor_y0": "number",
+        "pct_pump_y0": "number",
+        "pct_sensor_y1": "number",
+        "pct_pump_y1": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "year": 2019
+          },
+          {
+            "year": 2022
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [4, 4],
+        "strokeWidth": 1.3,
+        "color": "#64748b"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "year": 2019,
+            "y": 99,
+            "label": "CGM reimbursement (2019)"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -6,
+        "fontSize": 10,
+        "color": "#475569"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "year": 2022,
+            "y": 64,
+            "label": ["2022 (n = 754,", "incl. Ukrainian kids)"]
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "lineHeight": 12,
+        "fontSize": 10,
+        "color": "#475569"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
+          "as": ["ukazatel", "procenta"]
+        },
+        {
+          "filter": "isValid(datum.procenta)"
+        },
+        {
+          "calculate": "datum.ukazatel === 'pct_sensor_y0' ? 'Sensor in onset year (Y0)' : datum.ukazatel === 'pct_sensor_y1' ? 'Sensor by next year (Y+1)' : datum.ukazatel === 'pct_pump_y0' ? 'Pump in onset year (Y0)' : 'Pump by next year (Y+1)'",
+          "as": "serie"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.4
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": "Year of first NDR record (Y0)",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          },
+          "axis": {
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 6
+          }
+        },
+        "y": {
+          "field": "procenta",
+          "type": "quantitative",
+          "title": "Share of newly recorded youth 0–19 (%)",
+          "scale": {
+            "domain": [0, 102]
+          },
+          "axis": {
+            "values": [0, 25, 50, 75, 100]
+          }
+        },
+        "color": {
+          "field": "serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Sensor in onset year (Y0)",
+              "Sensor by next year (Y+1)",
+              "Pump in onset year (Y0)",
+              "Pump by next year (Y+1)"
+            ],
+            "range": ["#0072B2", "#0072B2", "#009E73", "#009E73"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 300,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Sensor in onset year (Y0)",
+              "Sensor by next year (Y+1)",
+              "Pump in onset year (Y0)",
+              "Pump by next year (Y+1)"
+            ],
+            "range": [
+              [1, 0],
+              [6, 3],
+              [1, 0],
+              [6, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 300,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Onset year"
+          },
+          {
+            "field": "serie",
+            "type": "nominal",
+            "title": "Metric"
+          },
+          {
+            "field": "procenta",
+            "type": "quantitative",
+            "title": "Share (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "new_patients",
+            "type": "quantitative",
+            "title": "Newly recorded youth 0–19 (Y0)",
+            "format": ","
+          },
+          {
+            "field": "observed_y1",
+            "type": "quantitative",
+            "title": "Followed in Y+1",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
+          "as": ["ukazatel", "procenta"]
+        },
+        {
+          "filter": "isValid(datum.procenta)"
+        },
+        {
+          "calculate": "datum.ukazatel === 'pct_sensor_y0' ? 'Sensor in onset year (Y0)' : datum.ukazatel === 'pct_sensor_y1' ? 'Sensor by next year (Y+1)' : datum.ukazatel === 'pct_pump_y0' ? 'Pump in onset year (Y0)' : 'Pump by next year (Y+1)'",
+          "as": "serie"
+        },
+        {
+          "calculate": "indexof(datum.ukazatel, 'sensor') >= 0 ? 'Sensor' : 'Pump'",
+          "as": "skupina"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "stroke": null,
+        "size": 46
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "scale": {
+            "domain": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+          }
+        },
+        "y": {
+          "field": "procenta",
+          "type": "quantitative"
+        },
+        "fill": {
+          "field": "skupina",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Sensor", "Pump"],
+            "range": ["#0072B2", "#009E73"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Onset year"
+          },
+          {
+            "field": "serie",
+            "type": "nominal",
+            "title": "Metric"
+          },
+          {
+            "field": "procenta",
+            "type": "quantitative",
+            "title": "Share (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "new_patients",
+            "type": "quantitative",
+            "title": "Newly recorded youth 0–19 (Y0)",
+            "format": ","
+          },
+          {
+            "field": "observed_y1",
+            "type": "quantitative",
+            "title": "Followed in Y+1",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

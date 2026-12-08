@@ -1,0 +1,271 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Výdaje 7 pojišťoven za pomůcky vzrostly za 4 roky (2021–2025) o 48 % na 2,68 mld. Kč",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-30, Vysoudil M. a kol.) + VZP PZT + ČSÚ CPI (2025 = 100) · CC BY 4.0",
+      "Nominálně +48 % (senzory +84 %); reálně ve stálých cenách 2025 jen +11 % (2,42 → 2,68 mld. Kč)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Pětiletý vývoj ročních úhrad všech 7 českých zdravotních pojišťoven (VZP 111 a ZP 201–213) za diabetologické zdravotnické prostředky skupiny 05 podle NR-04-30 (2021–2025): nominální růst z 1,81 na 2,68 mld. Kč (+48 %), po očištění o inflaci ČSÚ (bazický index CPI 2025 = 100: 74,8 až 100,0) jen +11 % ve stálých cenách 2025 (2,42 na 2,68 mld. Kč). CGM/FGM senzory vzrostly z 0,80 na 1,48 mld. Kč (+84 %), zatímco testovací proužky klesly z 0,49 na 0,43 mld. Kč (-12 %).",
+  "width": "container",
+  "height": 345,
+  "data": {
+    "url": "../data/processed/t1d-devices-by-insurer.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "reimbursement_czk": "number",
+        "packages": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.category === 'cgm_sensor' ? 'CGM/FGM senzory' : datum.category === 'pump_consumables' ? 'Sety a zásobníky' : datum.category === 'insulin_pump' ? 'Inzulinové pumpy' : datum.category === 'test_strips' ? 'Testovací proužky' : 'Ostatní (jehly, vysílače aj.)'",
+      "as": "kat_cs"
+    },
+    {
+      "calculate": "datum.category === 'cgm_sensor' ? 1 : datum.category === 'pump_consumables' ? 2 : datum.category === 'insulin_pump' ? 3 : datum.category === 'test_strips' ? 4 : 5",
+      "as": "kat_order"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "aggregate": [{ "op": "sum", "field": "reimbursement_czk", "as": "czk_sum" }],
+          "groupby": ["year", "kat_cs", "kat_order"]
+        },
+        {
+          "calculate": "datum.czk_sum / 1000000000",
+          "as": "czk_bln"
+        }
+      ],
+      "mark": { "type": "bar", "width": { "band": 0.58 } },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": "Kalendářní rok vykázání",
+          "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+        },
+        "y": {
+          "field": "czk_bln",
+          "type": "quantitative",
+          "title": null,
+          "scale": { "domainMin": 0, "nice": true },
+          "axis": {
+            "tickCount": 6,
+            "labelExpr": "replace(format(datum.value, '.1f'), '.', ',') + ' mld.'"
+          }
+        },
+        "order": { "field": "kat_order", "type": "quantitative" },
+        "color": {
+          "field": "kat_cs",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "CGM/FGM senzory",
+              "Sety a zásobníky",
+              "Inzulinové pumpy",
+              "Testovací proužky",
+              "Ostatní (jehly, vysílače aj.)"
+            ],
+            "range": ["#0F766E", "#0072B2", "#D97706", "#64748B", "#CBD5E1"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 3,
+            "labelLimit": 280
+          }
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          { "field": "kat_cs", "type": "nominal", "title": "Kategorie pomůcek" },
+          {
+            "field": "czk_bln",
+            "type": "quantitative",
+            "title": "Roční úhrada (mld. Kč)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        { "filter": "datum.category === 'cgm_sensor'" },
+        {
+          "aggregate": [{ "op": "sum", "field": "reimbursement_czk", "as": "czk_sum" }],
+          "groupby": ["year"]
+        },
+        { "calculate": "datum.czk_sum / 2000000000", "as": "mid_bln" },
+        {
+          "calculate": "replace(format(datum.czk_sum / 1000000000, '.2f'), '.', ',') + ' mld.'",
+          "as": "sensor_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 10.5,
+        "fontWeight": 700,
+        "color": "#ffffff"
+      },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "mid_bln", "type": "quantitative" },
+        "text": { "field": "sensor_label", "type": "nominal" }
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [{ "op": "sum", "field": "reimbursement_czk", "as": "total_czk" }],
+          "groupby": ["year"]
+        },
+        {
+          "joinaggregate": [
+            { "op": "min", "field": "year", "as": "first_year" },
+            { "op": "max", "field": "year", "as": "last_year" }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.first_year || datum.year == datum.first_year + 1 || datum.year == datum.last_year"
+        },
+        { "calculate": "datum.total_czk / 1000000000", "as": "total_bln" },
+        {
+          "calculate": "replace(format(datum.total_czk / 1000000000, '.2f'), '.', ',') + (datum.year == datum.last_year ? ' mld. Kč' : ' mld.')",
+          "as": "total_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -10,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "total_bln", "type": "quantitative" },
+        "text": { "field": "total_label", "type": "nominal" }
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [{ "op": "sum", "field": "reimbursement_czk", "as": "total_czk" }],
+          "groupby": ["year"]
+        },
+        {
+          "calculate": "datum.year === 2021 ? 74.8 : datum.year === 2022 ? 86.1 : datum.year === 2023 ? 95.3 : datum.year === 2024 ? 97.6 : datum.year === 2025 ? 100.0 : null",
+          "as": "cpi_2025"
+        },
+        { "filter": "isValid(datum.cpi_2025)" },
+        {
+          "calculate": "(datum.total_czk / 1000000000) * (100.0 / datum.cpi_2025)",
+          "as": "real_2025_bln"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeDash": [5, 3],
+        "strokeWidth": 2,
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "real_2025_bln", "type": "quantitative" }
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [{ "op": "sum", "field": "reimbursement_czk", "as": "total_czk" }],
+          "groupby": ["year"]
+        },
+        {
+          "calculate": "datum.year === 2021 ? 74.8 : datum.year === 2022 ? 86.1 : datum.year === 2023 ? 95.3 : datum.year === 2024 ? 97.6 : datum.year === 2025 ? 100.0 : null",
+          "as": "cpi_2025"
+        },
+        { "filter": "isValid(datum.cpi_2025)" },
+        {
+          "calculate": "(datum.total_czk / 1000000000) * (100.0 / datum.cpi_2025)",
+          "as": "real_2025_bln"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "shape": "diamond",
+        "filled": true,
+        "fill": "#faf9f6",
+        "stroke": "#111827",
+        "strokeWidth": 2,
+        "size": 64
+      },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "real_2025_bln", "type": "quantitative" },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          {
+            "field": "real_2025_bln",
+            "type": "quantitative",
+            "title": "Stálé ceny 2025 (mld. Kč)",
+            "format": ".2f"
+          },
+          {
+            "field": "cpi_2025",
+            "type": "quantitative",
+            "title": "ČSÚ CPI (2025 = 100)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [{ "op": "sum", "field": "reimbursement_czk", "as": "total_czk" }],
+          "groupby": ["year"]
+        },
+        {
+          "calculate": "datum.year === 2021 ? 74.8 : null",
+          "as": "cpi_2025"
+        },
+        { "filter": "isValid(datum.cpi_2025)" },
+        {
+          "calculate": "(datum.total_czk / 1000000000) * (100.0 / datum.cpi_2025)",
+          "as": "real_2025_bln"
+        },
+        {
+          "calculate": "'Stálé ceny 2025 (CPI ČSÚ): ' + replace(format(datum.real_2025_bln, '.2f'), '.', ',') + ' mld. (+11 %)'",
+          "as": "real_callout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": -18,
+        "dy": -14,
+        "fontSize": 10.5,
+        "fontWeight": 600,
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "real_2025_bln", "type": "quantitative" },
+        "text": { "field": "real_callout", "type": "nominal" }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

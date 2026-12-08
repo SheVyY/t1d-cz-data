@@ -1,0 +1,283 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Pediatric 5-year bands: preschoolers lead in pumps (2015–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01) · Insulin-only youth 0–19 (2025: n = 5,193) · CC BY 4.0",
+      "In 2025, 73.7% of ages 0–4 used a pump vs. 50.5% of adolescents aged 15–19"
+    ],
+    "anchor": "start"
+  },
+  "description": "Eleven-year trend of insulin pump and real-time CGM (rtCGM) adoption across 5-year pediatric age bands (0–4, 5–9, 10–14, and 15–19, insulin-only, ÚZIS NDR NR-18-01): pump uptake in preschoolers aged 0–4 rose from 15.4% in 2015 to 73.7% in 2025, overtaking adolescents aged 15–19 (50.5%). For rtCGM, 2018–2019 cells in younger bands are partially suppressed under < 5 SDC.",
+  "data": {
+    "url": "../../data/processed/t1d-ndr-pediatric-age-bands.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "pct_pump": "number",
+        "pct_cgm": "number",
+        "pct_any_sensor": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.sex === 'all'"
+    },
+    {
+      "calculate": "datum.age_band === '0-4' ? '0–4 yrs (preschool)' : datum.age_band === '5-9' ? '5–9 yrs' : datum.age_band === '10-14' ? '10–14 yrs' : '15–19 yrs'",
+      "as": "pasmo_label"
+    }
+  ],
+  "spacing": 16,
+  "resolve": {
+    "scale": {
+      "x": "shared",
+      "color": "shared",
+      "strokeDash": "shared"
+    },
+    "legend": {
+      "color": "shared",
+      "strokeDash": "shared"
+    }
+  },
+  "vconcat": [
+    {
+      "width": "container",
+      "height": 205,
+      "mark": {
+        "type": "line",
+        "point": {
+          "filled": true,
+          "size": 42
+        },
+        "strokeWidth": 2.4
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 6
+          }
+        },
+        "y": {
+          "field": "pct_pump",
+          "type": "quantitative",
+          "title": "Share with insulin pump (%)",
+          "scale": {
+            "domain": [0, 100]
+          },
+          "axis": {
+            "values": [0, 25, 50, 75, 100]
+          }
+        },
+        "color": {
+          "field": "pasmo_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0–4 yrs (preschool)", "5–9 yrs", "10–14 yrs", "15–19 yrs"],
+            "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 280,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "pasmo_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0–4 yrs (preschool)", "5–9 yrs", "10–14 yrs", "15–19 yrs"],
+            "range": [
+              [1, 0],
+              [1, 0],
+              [6, 3],
+              [2, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 280,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "pasmo_label",
+            "type": "nominal",
+            "title": "Age band"
+          },
+          {
+            "field": "pct_pump",
+            "type": "quantitative",
+            "title": "Pump share (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_any_sensor",
+            "type": "quantitative",
+            "title": "Any CGM/FGM sensor (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "patients",
+            "type": "quantitative",
+            "title": "Youth in band (n)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "width": "container",
+      "height": 200,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "isValid(datum.pct_cgm)"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "point": {
+              "filled": true,
+              "size": 42
+            },
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "title": "Calendar year",
+              "axis": {
+                "labelAngle": 0,
+                "labelAlign": "center",
+                "labelPadding": 6
+              }
+            },
+            "y": {
+              "field": "pct_cgm",
+              "type": "quantitative",
+              "title": "Share with real-time CGM (%)",
+              "scale": {
+                "domain": [0, 100]
+              },
+              "axis": {
+                "values": [0, 25, 50, 75, 100]
+              }
+            },
+            "color": {
+              "field": "pasmo_label",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–4 yrs (preschool)", "5–9 yrs", "10–14 yrs", "15–19 yrs"],
+                "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+              }
+            },
+            "strokeDash": {
+              "field": "pasmo_label",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–4 yrs (preschool)", "5–9 yrs", "10–14 yrs", "15–19 yrs"],
+                "range": [
+                  [1, 0],
+                  [1, 0],
+                  [6, 3],
+                  [2, 3]
+                ]
+              }
+            },
+            "tooltip": [
+              {
+                "field": "year",
+                "type": "ordinal",
+                "title": "Year"
+              },
+              {
+                "field": "pasmo_label",
+                "type": "nominal",
+                "title": "Age band"
+              },
+              {
+                "field": "pct_cgm",
+                "type": "quantitative",
+                "title": "rtCGM share (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "patients",
+                "type": "quantitative",
+                "title": "Youth in band (n)",
+                "format": ",.0f"
+              }
+            ]
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "year": 2018,
+                "y": 82,
+                "label": "2018–19: 0–4 & 5–9 suppressed (SDC < 5)"
+              }
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "fontSize": 10,
+            "color": "#475569"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

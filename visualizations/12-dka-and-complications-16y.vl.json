@@ -1,0 +1,166 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Akutní hospitalizace podle 4znakové diagnózy E10 (2010–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-40, Kyseľová A., Menšíková K. a kol.) · Akutní případy · CC BY 4.0",
+      "Kóma (E10.0) a mnohočetné komplikace (E10.7) prudce klesly, DKA (E10.1) zůstává kolem 970/rok"
+    ],
+    "anchor": "start"
+  },
+  "description": "16letý vývoj akutních hospitalizací s hlavní 4znakovou diagnózou MKN-10 E10 v ČR (2010–2025, NRHZS NR-04-40): diabetická ketoacidóza E10.1 DKA (971 v 2025, z toho 395 u 0–19 let), nekomplikovaná přijetí E10.9 (1 229), mnohočetné komplikace E10.7 (pokles z 2 757 na 280) a kóma E10.0 (pokles z 867 na 118).",
+  "width": "container",
+  "height": 330,
+  "data": {
+    "url": "../data/processed/t1d-hospitalizations-e10-subcodes.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "total_cases": "number",
+        "share_of_year_pct": "number",
+        "youth_0_19_cases": "number",
+        "young_adult_20_39_cases": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": { "values": [{ "x1": 2020, "x2": 2021 }] },
+      "mark": { "type": "rect", "color": "#e2e8f0", "opacity": 0.65 },
+      "encoding": {
+        "x": { "field": "x1", "type": "ordinal" },
+        "x2": { "field": "x2" }
+      }
+    },
+    {
+      "data": {
+        "values": [{ "year": 2020, "y": 2650, "label": "2020–21: COVID + CZ-DRG" }]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 10,
+        "color": "#475569"
+      },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "y", "type": "quantitative" },
+        "text": { "field": "label", "type": "nominal" }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.icd10_code === 'E10.1' || datum.icd10_code === 'E10.9' || datum.icd10_code === 'E10.7' || datum.icd10_code === 'E10.0'"
+        },
+        {
+          "calculate": "datum.icd10_code === 'E10.1' ? 'E10.1 Ketoacidóza (DKA)' : datum.icd10_code === 'E10.9' ? 'E10.9 Bez komplikací' : datum.icd10_code === 'E10.7' ? 'E10.7 Mnohočetné komplikace' : 'E10.0 Kóma'",
+          "as": "serie"
+        }
+      ],
+      "mark": { "type": "line", "point": { "filled": true, "size": 42 }, "strokeWidth": 2.5 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": "Rok propuštění",
+          "axis": {
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 6,
+            "values": [2010, 2015, 2020, 2025]
+          }
+        },
+        "y": {
+          "field": "total_cases",
+          "type": "quantitative",
+          "title": "Akutní hospitalizační případy",
+          "scale": { "zero": true },
+          "axis": { "tickCount": 5 }
+        },
+        "color": {
+          "field": "serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "E10.1 Ketoacidóza (DKA)",
+              "E10.9 Bez komplikací",
+              "E10.7 Mnohočetné komplikace",
+              "E10.0 Kóma"
+            ],
+            "range": ["#C2410C", "#0072B2", "#64748B", "#7C3AED"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 280,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "E10.1 Ketoacidóza (DKA)",
+              "E10.9 Bez komplikací",
+              "E10.7 Mnohočetné komplikace",
+              "E10.0 Kóma"
+            ],
+            "range": [
+              [1, 0],
+              [1, 0],
+              [6, 3],
+              [2, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 280,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          { "field": "serie", "type": "nominal", "title": "Diagnóza" },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Případy celkem",
+            "format": ",.0f"
+          },
+          {
+            "field": "share_of_year_pct",
+            "type": "quantitative",
+            "title": "Podíl ze všech E10 (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "youth_0_19_cases",
+            "type": "quantitative",
+            "title": "Děti 0–19 let",
+            "format": ",.0f"
+          },
+          {
+            "field": "young_adult_20_39_cases",
+            "type": "quantitative",
+            "title": "Mladí dospělí 20–39 let",
+            "format": ",.0f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

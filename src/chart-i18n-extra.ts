@@ -1,0 +1,215 @@
+// US English header & phrase dictionary extensions for Charts 17–21 (#247, #249).
+// Separated into its own module so `src/chart-i18n.ts` stays comfortably under the 580 SLOC limit.
+
+export interface ExtraChartHeaderEn {
+  text: string;
+  subtitle: string[];
+  description: string;
+}
+
+export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
+  "17-preventive-care-and-education-e10.vl.json": {
+    text: "Preventive screening and education in primary E10 (2021–2025)",
+    subtitle: [
+      "ÚZIS ČR, NRHZS (NR-04-77) · Unique patients per code (never sum) · CC BY 4.0",
+      "Top: visits, education & UACR · Bottom: foot, hypoglycemia & (VZP) AI retina",
+    ],
+    description:
+      "Five-year trend of unique patients with primary ICD-10 diagnosis E10 across key preventive and educational procedures in Czechia (2021–2025, ÚZIS NR-04-77): top panel shows targeted visit 13022 (50,666 in 2025), individual education 13051 (43,733), and renal UACR screening 81675 (27,490 to 32,408); bottom panel shows diabetic foot screening 13024 (5,535 to 7,527), impaired hypoglycemia awareness exam 13082 (808 to 6,820), VZP AI retinopathy screening 13118 (1,117 in 2023 to 4,148 in 2025), and diabetic foot ulcer treatment 13055 (down from 1,107 to 732).",
+  },
+  "18-ndr-pediatric-5y-bands.vl.json": {
+    text: "Pediatric 5-year bands: preschoolers lead in pumps (2015–2025)",
+    subtitle: [
+      "ÚZIS ČR, NDR (NR-18-01) · Insulin-only youth 0–19 (2025: n = 5,193) · CC BY 4.0",
+      "In 2025, 73.7% of ages 0–4 used a pump vs. 50.5% of adolescents aged 15–19",
+    ],
+    description:
+      "Eleven-year trend of insulin pump and real-time CGM (rtCGM) adoption across 5-year pediatric age bands (0–4, 5–9, 10–14, and 15–19, insulin-only, ÚZIS NDR NR-18-01): pump uptake in preschoolers aged 0–4 rose from 15.4% in 2015 to 73.7% in 2025, overtaking adolescents aged 15–19 (50.5%). For rtCGM, 2018–2019 cells in younger bands are partially suppressed under < 5 SDC.",
+  },
+  "19-ndr-transition-closed-cohort.vl.json": {
+    text: "Closed transition cohort: same youth aged 14 to 21 (2018–2025)",
+    subtitle: [
+      "ÚZIS ČR, NDR (NR-18-01, fixed ITT cohort n = 325: 151 women, 174 men) · CC BY 4.0",
+      "Followed by patient ID without adult-onset dilution · Both panels: 95% Wilson CI",
+    ],
+    description:
+      "Eight-year longitudinal follow-up of a closed cohort of 325 insulin-only individuals aged 14 in 2018 through age 21 in 2025 in the Czech National Diabetes Register (NR-18-01, fixed intention-to-treat denominator baseline_patients): CGM/FGM sensor share rose from 42.8% to 93.2% at age 20 (at age 21: women 94.7% vs. men 85.6%), and insulin pump share grew steadily past age 18 (women 29.8% to 53.0%, men 23.0% to 42.5%); both panels include 95% Wilson confidence bands.",
+  },
+  "20-procedures-by-specialty-e10.vl.json": {
+    text: "Clinical specialties caring for primary diagnosis E10 (2025)",
+    subtitle: [
+      "ÚZIS ČR, NRHZS (NR-04-78) · Max patients on 1 code per field · CC BY 4.0",
+      "Excl. lab codes 801/818 · Never sum rows (patients visit multiple fields)",
+    ],
+    description:
+      "Multidisciplinary distribution of care billed with primary ICD-10 diagnosis E10 across 12 clinical and nursing specialties in Czechia in 2025 (ÚZIS NR-04-78, lower bound of unique patients max_unique_patients_single_code, excluding pure laboratory specialties 801 and 818): diabetology 51,671, ophthalmology 19,538, adult general practice 5,679, internal medicine 4,575, and home nursing care 2,243.",
+  },
+  "21-pregnancy-hospitalizations-o24.vl.json": {
+    text: "Pregnancy hospitalizations: pre-existing T1D (O24.0) vs. GDM (O24.4)",
+    subtitle: [
+      "ÚZIS ČR, NRHZS (NR-04-40, 2010–2025) · Primary O24 episodes · CC BY 4.0",
+      "O24.4 drop (1,017 → 223) reflects outpatient GDM shift · Surg. 2011/24: SDC < 5",
+    ],
+    description:
+      "Sixteen-year trend of acute inpatient episodes in pregnancy, childbirth, and the puerperium with primary 4-character O24 diagnosis in Czechia (2010–2025, ÚZIS NR-04-40): top panel shows pre-existing type 1 diabetes O24.0 (down from a peak of 57 episodes in 2016 to 19 in 2025, including 8 with surgery); bottom panel shows gestational diabetes O24.4 (down from 1,017 in 2010 to 223 in 2025 as titration moved to outpatient clinics).",
+  },
+  "22-cds-specialized-networks-by-region.vl.json": {
+    text: "Guaranteed ČDS care networks across 14 regions: team-care gaps",
+    subtitle: [
+      "Czech Diabetes Society (diab.cz) + ÚZIS NRPZS (NR-01-06), verified Dec 5, 2026 · CC BY 4.0",
+      "Sites per region (0 = warm gray cell: no guaranteed ČDS workplace in that region)",
+    ],
+    description:
+      "Matrix of all six guaranteed care networks of the Czech Diabetes Society (ČDS ČLS JEP) across the 14 regions of Czechia matched to NRPZS (NR-01-06): adult Diabetes Centers (21), pediatric VSPC centers (6, 0 in 8 regions), podiatry clinics (45), educational workplaces (46), psychological anchor points (29, 0 in South Bohemia, Karlovy Vary, and Pardubice), and expanded clinics with a nutrition therapist (11, 0 in 8 of 14 regions).",
+  },
+  "23-e10-patients-by-specialty.vl.json": {
+    text: "16 years of multidisciplinary E10 care by specialty (2010–2025)",
+    subtitle: [
+      "ÚZIS ČR, NRHZS (NR-04-79) · Deduplicated patients per specialty & year (never sum) · CC BY 4.0",
+      "Top: complications & pediatrics · Bottom: emergency, pharmacy, nutrition, OB/GYN & psychology",
+    ],
+    description:
+      "Sixteen-year trend of deduplicated unique patients billed with primary ICD-10 diagnosis E10 by contracted medical specialty in Czechia (2010–2025, ÚZIS NRHZS NR-04-79; excluding top fields 103 diabetology 53,353 and 705 ophthalmology 15,484 in 2025): top panel shows surgery 501 (4,961 to 1,900), neurology 209 (4,480 to 1,572), stable outpatient pediatrics 301 (1,229 to 1,234), angiology 102 (614 to 611), and nephrology 108 (1,192 to 418); bottom panel shows emergency departments 719 (374 in 2025), clinical pharmacy 006 (88 in 2020 to 220), dietitians 916 (6 in 2011 to 91), gynecology 603 (33 to 84), and clinical psychology 901 (26 patients under primary E10).",
+  },
+  "24-ndr-women-men-by-age-2025.vl.json": {
+    text: "Women and men with type 1 diabetes by age (estimate, 2025)",
+    subtitle: [
+      "ÚZIS ČR, NDR (NR-18-01, 2025, strict insulin-only cohort, n = 34,294) · CC BY 4.0",
+      "Men 19,363 (56%), women 14,931 (44%) · estimate from therapy history, not a diagnosis",
+      "Women 20–39 incl. some gestational diabetes · misses people on another drug with insulin",
+    ],
+    description:
+      "Bar chart of women and men in the strict insulin-only cohort (type 1 diabetes estimate from therapy history, ÚZIS NDR NR-18-01) in 4 age bands in 2025: 34,294 people in total, 19,363 men (56%) and 14,931 women (44%). Men outnumber women at 0–19 (2,787 vs. 2,313), 20–39 (5,203 vs. 3,827) and most at 40–59 (6,021 vs. 3,758); at 60+ the counts are close (5,352 vs. 5,033). The band of women aged 20–39 also includes some gestational diabetes treated with insulin.",
+  },
+  "25-t1d-prevalence-definitions-2025.vl.json": {
+    text: "66k or 34k? Why Czech T1D counts differ nearly twofold",
+    subtitle: [
+      "ÚZIS ČR, NRHZS (NR-04-77) + NDR (NR-18-01), latest year 2025 · CC BY 4.0",
+      "Per ÚZIS OIS-14-41, 53.7% of E10 diabetology patients also carry an E11 (T2D) code",
+    ],
+    description:
+      "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict 15-year NDR therapy-history T1D estimate at 34,294 (with nested youth 0–19 subset of 5,100; plausible T1D range 32k–42k).",
+  },
+};
+
+export const EXTRA_PHRASE_EN: Record<string, string> = {
+  // Chart 17
+  "13022 Cílená kontrola": "13022 Targeted visit",
+  "13051 Cílená edukace": "13051 Individual education",
+  "81675 Screening ledvin (UACR)": "81675 Renal screening (UACR)",
+  "13024 Screening nohy": "13024 Foot screening",
+  "13082 Riziko hypoglykémie": "13082 Hypoglycemia risk",
+  "13118 (VZP) AI sítnice neg.": "13118 (VZP) AI retina neg.",
+  "13055 Ošetření defektu nohy": "13055 Foot ulcer treatment",
+  "Unikátní pacienti (základní péče)": "Unique patients (core care)",
+  "Unikátní pacienti (spec. screening)": "Unique patients (targeted screening)",
+  Výkon: "Procedure",
+  "Unikátní pacienti": "Unique patients",
+  Kontakty: "Contacts",
+
+  // Chart 18
+  "0–4 let (předškolní)": "0–4 yrs (preschool)",
+  "5–9 let": "5–9 yrs",
+  "10–14 let": "10–14 yrs",
+  "15–19 let": "15–19 yrs",
+  "Věkové pásmo": "Age band",
+  "Podíl s rtCGM (%)": "rtCGM share (%)",
+  "Podíl s inzulinovou pumpou (%)": "Share with insulin pump (%)",
+  "Podíl s průběžným rtCGM (%)": "Share with real-time CGM (%)",
+  "Libovolný senzor (%)": "Any CGM/FGM sensor (%)",
+  "Děti v pásmu (n)": "Youth in band (n)",
+  "2018–19: 0–4 a 5–9 skryto (SDC < 5)": "2018–19: 0–4 & 5–9 suppressed (SDC < 5)",
+
+  // Chart 19
+  "Ženy (n = 151)": "Women (n = 151)",
+  "Muži (n = 174)": "Men (n = 174)",
+  "Věk 18 (2022)": "Age 18 (2022)",
+  "Podíl kohorty se senzorem (%)": "Cohort sensor share (%)",
+  "Podíl kohorty s pumpou (%)": "Cohort pump share (%)",
+  "Věk téže uzavřené kohorty (roky 2018 až 2025)": "Age of closed cohort (2018 to 2025)",
+  "Věk téže uzavřené kohorty (od roku 2018)": "Age of closed cohort (from 2018)",
+  "Věk kohorty": "Cohort age",
+  Skupina: "Group",
+  "Senzor (%)": "Sensor (%)",
+  "95% CI dolní (%)": "95% CI low (%)",
+  "95% CI horní (%)": "95% CI high (%)",
+  "Inzulinová pumpa (%)": "Insulin pump (%)",
+  "Výchozí kohorta (n)": "Baseline cohort (n)",
+
+  // Chart 20
+  "Diabetologie a endokr.": "Diabetology & endocr.",
+  "Dětská péče": "Pediatric care",
+  "Oční, interní a ostatní": "Eye, internal & allied",
+  "Unikátní pacienti u nejčastějšího výkonu oboru (dolní mez)":
+    "Unique patients on top procedure code in field (lower bound)",
+  Odbornost: "Specialty",
+  "Kód odbornosti": "Specialty code",
+  "Max. pacientů u 1 výkonu": "Max patients (single code)",
+  "Kontakty celkem": "Total contacts",
+  "Různých kódů výkonů": "Distinct procedure codes",
+
+  // Chart 21
+  "O24.0 T1D v těhotenství celkem": "O24.0 Pre-existing T1D total",
+  "O24.0 Z toho s operací": "O24.0 With surgery",
+  "O24.4 Gestační DM celkem": "O24.4 Gestational DM total",
+  "O24.4 Z toho s operací": "O24.4 With surgery",
+  "Případy O24.0 (T1D)": "O24.0 episodes (T1D)",
+  "Případy O24.4 (GDM)": "O24.4 episodes (GDM)",
+  "Počet případů": "Episodes",
+  "Věk matky do 29 let": "Maternal age ≤ 29",
+  "Věk matky 30+ let": "Maternal age 30+",
+
+  // Chart 22
+  "Centra dospělá": "Adult centers",
+  "Centra dětská": "Ped. centers",
+  Podiatrie: "Podiatry",
+  Edukace: "Education",
+  Psychologie: "Psychology",
+  Nutrice: "Nutrition",
+  "0 (chybí v kraji)": "0 (absent in region)",
+  "1–2 pracoviště": "1–2 sites",
+  "3 a více pracovišť": "3+ sites",
+  "Garantovaná síť ČDS ČLS JEP": "Guaranteed ČDS care network",
+  "Síť ČDS": "ČDS network",
+  "Pracovišť v kraji": "Sites in region",
+  "Institucionální místa v kraji celkem": "Distinct institutional NRPZS sites in region",
+
+  // Chart 23
+  "Unikátní pacienti (komplikace a děti)": "Unique patients (complications & ped.)",
+  "Unikátní pacienti (týmová a akutní)": "Unique patients (team & emergency)",
+  "501 Chirurgie": "501 Surgery",
+  "209 Neurologie": "209 Neurology",
+  "301 Dětské lékařství (amb.)": "301 Pediatrics (outp.)",
+  "108 Nefrologie": "108 Nephrology",
+  "102 Angiologie": "102 Angiology",
+  "719 Urgentní příjem": "719 Emergency dept.",
+  "006 Klinická farmacie": "006 Clinical pharmacy",
+  "916 Nutriční terapeut": "916 Dietitian",
+  "603 Gynekologie": "603 Gynecology",
+  "901 Klinická psychologie": "901 Clinical psychology",
+  "Kalendářní rok": "Calendar year",
+  Rok: "Year",
+
+  // Chart 24
+  "Počet osob": "People",
+  "Podíl ve věkovém pásmu (%)": "Share within age band (%)",
+
+  // Chart 01 / 13 direct labels
+  "Senzory: ": "Sensors: ",
+  " mld.": "B",
+
+  // Chart 25
+  "NDR: 1 rok jen inzulin (vč. T2D)": "NDR: 1-yr insulin-only (incl. T2D)",
+  "NRHZS 09543: E10 dospělí 18+": "NRHZS 09543: E10 adults 18+",
+  "NRHZS 13022: E10 diabetolog": "NRHZS 13022: E10 diabetologist",
+  "NDR: přísný odhad T1D (15 let)": "NDR: strict T1D estimate (15 yrs)",
+  "NDR: děti 0–19 let (přísná)": "NDR: youth 0–19 (strict)",
+  "Široké / vč. T2D": "Broad / incl. T2D",
+  "Přísný odhad T1D (~35 tis.)": "Strict T1D estimate (~35k)",
+  "Děti 0–19 let": "Youth 0–19",
+  "Počet osob (2025)": "People (2025)",
+  "Počet osob (referenční rok 2025)": "People (reference year 2025)",
+  "Realistické pásmo T1D: 32–42 tis.": "Plausible T1D range: 32k–42k",
+  "Podskupina v pruhu": "Nested subset in bar",
+  Definice: "Definition",
+};

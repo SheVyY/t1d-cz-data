@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="cs">
+  <id>https://data.sjednickou.cz/docs/vzp-feed.xml</id>
+  <title>t1d-cz-data: Měsíční změny úhrad VZP ČR (CGM a inzulinové pumpy)</title>
+  <subtitle>Nezávislý automaticky generovaný přehled změn úhrad pomůcek skupiny 05 z veřejného katalogu VZP ČR (pouze informativní, nenahrazuje lékařskou ani úhradovou radu; zpracování CC BY 4.0).</subtitle>
+  <link href="https://data.sjednickou.cz/docs/vzp-feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp" rel="alternate" type="text/html" />
+  <updated>2026-12-01T06:05:59.000Z</updated>
+  <author>
+    <name>Sebastian Hozák (t1d-cz-data, nezávislý komunitní projekt)</name>
+    <uri>https://github.com/SheVyY/t1d-cz-data</uri>
+  </author>
+  <rights>Zpracování a klasifikace pod CC BY 4.0 (t1d-cz-data); primární úhradová data VZP ČR PZT sk. 05 bez autorskoprávního zamykání.</rights>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:summary</id>
+    <title>VZP sk. 05 (v1151 -&gt; v1152): +7 nových, -1 vyřazených, ~1 upravených</title>
+    <link href="https://github.com/SheVyY/t1d-cz-data/blob/main/reports/vzp-monthly-diff.md" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">Porovnání úhradového katalogu VZP ČR (skupina 05): v1151 -&gt; v1152. Nově zařazené položky: 7, vyřazené: 1, upravené: 1. Novinky: 5020197 GS3-R CGM SENSOR KIT (1 401,3 Kč); 5020261 Instinct Sensor (2 214,8 Kč); 5020093 Infuzní sety myOrbit Soft 6 mm/60 cm (3 167,36 Kč); 5020094 Infuzní sety myOrbit Soft 6 mm/45 cm (3 167,36 Kč); 5020095 Infuzní sety myOrbit Soft 6 mm/80 cm (3 167,36 Kč); 5020096 Infuzní sety myOrbit Soft 9 mm/60 cm (3 167,36 Kč); 5020097 Infuzní sety myOrbit Soft 9 mm/80 cm (3 167,36 Kč).</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:added:5020197</id>
+    <title>Nově hrazeno VZP (v1152): GS3-R CGM SENSOR KIT (5020197)</title>
+    <link href="https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">CGM / FGM senzory glukózy · ÚHS 05.02.04.02 · výrobce Sibionics · úhrada 1 401,3 Kč · max. doplatek 0 Kč · SYSTÉM PRO KONTINUÁLNÍ MĚŘENÍ GLUKÓZY - SENZOR 14 DENNÍ.</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:added:5020261</id>
+    <title>Nově hrazeno VZP (v1152): Instinct Sensor (5020261)</title>
+    <link href="https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">CGM / FGM senzory glukózy · ÚHS 05.02.05.01 · výrobce Abbott · úhrada 2 214,8 Kč · max. doplatek 0 Kč · Senzor pro kontinuální monitoraci glukózy.</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:added:5020093</id>
+    <title>Nově hrazeno VZP (v1152): Infuzní sety myOrbit Soft 6 mm/60 cm (5020093)</title>
+    <link href="https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">Infuzní sety, kanyly a zásobníky k inzulinovým pumpám · ÚHS 05.03.05.07 · výrobce Ypsomed · úhrada 3 167,36 Kč · max. doplatek 0 Kč · SETY TEFLONOVÉ myOrbit Soft 6 MM/60 CM,10 KS/BAL.</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:added:5020094</id>
+    <title>Nově hrazeno VZP (v1152): Infuzní sety myOrbit Soft 6 mm/45 cm (5020094)</title>
+    <link href="https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">Infuzní sety, kanyly a zásobníky k inzulinovým pumpám · ÚHS 05.03.05.07 · výrobce Ypsomed · úhrada 3 167,36 Kč · max. doplatek 0 Kč · SETY TEFLONOVÉ myOrbit Soft 6 MM/45 CM, 10 KS/BAL.</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:added:5020095</id>
+    <title>Nově hrazeno VZP (v1152): Infuzní sety myOrbit Soft 6 mm/80 cm (5020095)</title>
+    <link href="https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">Infuzní sety, kanyly a zásobníky k inzulinovým pumpám · ÚHS 05.03.05.07 · výrobce Ypsomed · úhrada 3 167,36 Kč · max. doplatek 0 Kč · SETY TEFLONOVÉ myOrbit Soft 6 MM/80 CM,10 KS/BAL.</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:added:5020096</id>
+    <title>Nově hrazeno VZP (v1152): Infuzní sety myOrbit Soft 9 mm/60 cm (5020096)</title>
+    <link href="https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">Infuzní sety, kanyly a zásobníky k inzulinovým pumpám · ÚHS 05.03.05.07 · výrobce Ypsomed · úhrada 3 167,36 Kč · max. doplatek 0 Kč · SETY TEFLONOVÉ myOrbit Soft 9 MM/60 CM,10 KS/BAL.</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:added:5020097</id>
+    <title>Nově hrazeno VZP (v1152): Infuzní sety myOrbit Soft 9 mm/80 cm (5020097)</title>
+    <link href="https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">Infuzní sety, kanyly a zásobníky k inzulinovým pumpám · ÚHS 05.03.05.07 · výrobce Ypsomed · úhrada 3 167,36 Kč · max. doplatek 0 Kč · SETY TEFLONOVÉ myOrbit Soft 9 MM/80 CM,10 KS/BAL.</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:removed:5008963</id>
+    <title>Vyřazeno z úhrad VZP (v1152): DIAGNOSTICKÉ PROUŽKY GLUCODR (5008963)</title>
+    <link href="https://github.com/SheVyY/t1d-cz-data/blob/main/reports/vzp-monthly-diff.md" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">Diagnostické proužky (glukóza / ketony) · výrobce GlucoPharma · původní úhrada 292,32 Kč.</summary>
+  </entry>
+  <entry>
+    <id>urn:t1d-cz-data:vzp-diff:v1151-v1152:changed:5007311</id>
+    <title>Změna úhrady/parametrů VZP (v1152): JEHLY INSUPEN PRO VŠECHNA INZULÍNOVÁ PERA (5007311)</title>
+    <link href="https://github.com/SheVyY/t1d-cz-data/blob/main/reports/vzp-monthly-diff.md" rel="alternate" type="text/html" />
+    <updated>2026-12-01T06:05:59.000Z</updated>
+    <summary type="text">Inzulinová pera, jehly, stříkačky a lancety · výrobce: ART -&gt; 930.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,157 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-age-sex-tech.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)",
+  "dc:description": "Rozpad čistě inzulinové kohorty (ATC A10A bez A10B a GLP-1 RA) do 6 věkových pásem (0–19 až 60+) a 3 pohlavních vrstev (all, male, female). Měří přechod z FGM na rtCGM a souběh pumpy s rtCGM (proxy pro hybridní uzavřenou smyčku / AID). U mladých žen (20–39 let) může kohorta zahrnovat podíl těhotenského diabetu (GDM) na inzulinu; pro čistě ne-GDM srovnání použijte vrstvu sex = male. Všechny malé buňky (1–4), doplňky, duální překryvy i sourozenecké pohlaví jsou chráněny potlačením (< 5 SDC).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "age_band",
+      "sex"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok (2018–2025)"
+      },
+      {
+        "name": "age_band",
+        "titles": "age_band",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Věkové pásmo (0-19, 20-29, 30-39, 40-49, 50-59, 60+)"
+      },
+      {
+        "name": "sex",
+        "titles": "sex",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Pohlaví (all = celkem, male = muži, female = ženy)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = potlačena metrika, primary = potlačen celý řádek"
+      },
+      {
+        "name": "patients",
+        "titles": "patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet pacientů čistě na inzulinu v daném věku a pohlaví"
+      },
+      {
+        "name": "with_cgm",
+        "titles": "with_cgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti se senzorem rtCGM (dm_prostredky_cgm = 1)"
+      },
+      {
+        "name": "with_fgm",
+        "titles": "with_fgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti se senzorem FGM / isCGM (dm_prostredky_fgm = 1)"
+      },
+      {
+        "name": "with_any_sensor",
+        "titles": "with_any_sensor",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s libovolným senzorem (rtCGM nebo FGM)"
+      },
+      {
+        "name": "with_pump",
+        "titles": "with_pump",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s inzulinovou pumpou (dm_prostredky_ip = 1)"
+      },
+      {
+        "name": "with_pump_and_cgm",
+        "titles": "with_pump_and_cgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti současně s pumpou i rtCGM v daném roce (proxy pro AID / HCL)"
+      },
+      {
+        "name": "pct_cgm",
+        "titles": "pct_cgm",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů s rtCGM (%)"
+      },
+      {
+        "name": "pct_fgm",
+        "titles": "pct_fgm",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů s FGM (%)"
+      },
+      {
+        "name": "pct_any_sensor",
+        "titles": "pct_any_sensor",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů s libovolným senzorem (%)"
+      },
+      {
+        "name": "pct_pump",
+        "titles": "pct_pump",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů s inzulinovou pumpou (%)"
+      },
+      {
+        "name": "pct_pump_and_cgm",
+        "titles": "pct_pump_and_cgm",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů se souběhem pumpy a rtCGM (proxy AID, %)"
+      },
+      {
+        "name": "pct_cgm_among_pump",
+        "titles": "pct_cgm_among_pump",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl uživatelů pumpy, kteří současně používají rtCGM (%)"
+      }
+    ]
+  }
+}

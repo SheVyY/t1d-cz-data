@@ -1,0 +1,558 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows uniform youth aged 0–19 rates (204–251 per 100k, -10% to +11%); bottom map shows the eastern gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%).",
+  "title": {
+    "text": "Youth T1D is uniform across Czech regions; eastern gradient is adult T2D",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01) + CZSO OBY02D (mid-year Jul 1, 2025) · CC BY 4.0",
+      "Shared deviation from CZ average · Youth 0–19: 204–251 · ESP 2013: 441–755 / 100k"
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "../../data/processed/t1d-regional-rates-esp2013.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "pop_total": "number",
+        "pop_0_19": "number",
+        "youth_0_19_patients": "number",
+        "youth_0_19_per_100k": "number",
+        "youth_0_19_per_100k_ci_low": "number",
+        "youth_0_19_per_100k_ci_high": "number",
+        "insulin_only_all_patients": "number",
+        "insulin_only_all_crude_per_100k": "number",
+        "insulin_only_all_asr_esp2013": "number",
+        "asr_esp2013_ci_low": "number",
+        "asr_esp2013_ci_high": "number",
+        "clinics_per_100k": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.region_name === 'Hlavní město Praha' ? 'Prague' : datum.region_name === 'Středočeský kraj' ? 'Central Bohemia' : datum.region_name === 'Jihočeský kraj' ? 'South Bohemia' : datum.region_name === 'Plzeňský kraj' ? 'Plzeň' : datum.region_name === 'Karlovarský kraj' ? 'Karlovy Vary' : datum.region_name === 'Ústecký kraj' ? 'Ústí nad Labem' : datum.region_name === 'Liberecký kraj' ? 'Liberec' : datum.region_name === 'Královéhradecký kraj' ? 'Hradec Králové' : datum.region_name === 'Pardubický kraj' ? 'Pardubice' : datum.region_name === 'Kraj Vysočina' ? 'Vysočina' : datum.region_name === 'Jihomoravský kraj' ? 'South Moravia' : datum.region_name === 'Olomoucký kraj' ? 'Olomouc' : datum.region_name === 'Zlínský kraj' ? 'Zlín' : datum.region_name === 'Moravskoslezský kraj' ? 'Moravian-Silesian' : datum.region_name",
+      "as": "region_name_en"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year"
+    },
+    {
+      "calculate": "datum.insulin_only_all_asr_esp2013 * datum.pop_total",
+      "as": "asr_x_pop"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "youth_0_19_patients",
+          "as": "cz_youth_pat"
+        },
+        {
+          "op": "sum",
+          "field": "pop_0_19",
+          "as": "cz_youth_pop"
+        },
+        {
+          "op": "sum",
+          "field": "asr_x_pop",
+          "as": "cz_asr_num"
+        },
+        {
+          "op": "sum",
+          "field": "pop_total",
+          "as": "cz_all_pop"
+        }
+      ]
+    },
+    {
+      "calculate": "(datum.youth_0_19_per_100k / (datum.cz_youth_pat / datum.cz_youth_pop * 100000) - 1) * 100",
+      "as": "youth_rel_pct"
+    },
+    {
+      "calculate": "(datum.insulin_only_all_asr_esp2013 / (datum.cz_asr_num / datum.cz_all_pop) - 1) * 100",
+      "as": "asr_rel_pct"
+    },
+    {
+      "lookup": "region_code",
+      "from": {
+        "data": {
+          "url": "../geo/cz-regions-nuts3.geo.json",
+          "format": {
+            "type": "json",
+            "property": "features"
+          }
+        },
+        "key": "properties.region_code"
+      },
+      "as": "geo"
+    },
+    {
+      "calculate": "datum.region_code === 'CZ071' ? datum.geo.properties.label_lon + 0.12 : datum.geo.properties.label_lon",
+      "as": "label_lon"
+    },
+    {
+      "calculate": "datum.geo.properties.label_lat",
+      "as": "label_lat"
+    },
+    {
+      "calculate": "datum.region_code === 'CZ010' ? 'Prague' : datum.region_code === 'CZ020' ? 'CB' : datum.region_code === 'CZ031' ? 'SB' : datum.region_code === 'CZ032' ? 'PL' : datum.region_code === 'CZ041' ? 'KV' : datum.region_code === 'CZ042' ? 'UL' : datum.region_code === 'CZ051' ? 'LB' : datum.region_code === 'CZ052' ? 'HK' : datum.region_code === 'CZ053' ? 'PA' : datum.region_code === 'CZ063' ? 'VY' : datum.region_code === 'CZ064' ? 'SM' : datum.region_code === 'CZ071' ? 'OL' : datum.region_code === 'CZ072' ? 'ZL' : 'MS'",
+      "as": "abbr"
+    },
+    {
+      "calculate": "datum.abbr + ' ' + format(round(datum.youth_0_19_per_100k), '.0f')",
+      "as": "youth_lbl"
+    },
+    {
+      "calculate": "datum.abbr + ' ' + format(round(datum.insulin_only_all_asr_esp2013), '.0f')",
+      "as": "asr_lbl"
+    },
+    {
+      "calculate": "'Prague ' + format(round(datum.youth_0_19_per_100k), '.0f')",
+      "as": "prague_youth_lbl"
+    },
+    {
+      "calculate": "'Prague ' + format(round(datum.insulin_only_all_asr_esp2013), '.0f')",
+      "as": "prague_asr_lbl"
+    },
+    {
+      "calculate": "14.44",
+      "as": "prg_lon"
+    },
+    {
+      "calculate": "50.07",
+      "as": "prg_lat"
+    },
+    {
+      "calculate": "14.32",
+      "as": "prg_call_lon"
+    },
+    {
+      "calculate": "51.14",
+      "as": "prg_call_lat"
+    }
+  ],
+  "spacing": 20,
+  "vconcat": [
+    {
+      "width": 580,
+      "height": 255,
+      "title": {
+        "text": "Youth ages 0–19 (T1D proxy): rate per 100,000 inhabitants ages 0–19",
+        "anchor": "start",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "offset": 6
+      },
+      "projection": {
+        "type": "conicEqualArea",
+        "rotate": [-15.5, 0, 0],
+        "center": [0, 49.8],
+        "parallels": [48.8, 50.8]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "geoshape",
+            "stroke": "#ffffff",
+            "strokeWidth": 1.3
+          },
+          "encoding": {
+            "shape": {
+              "field": "geo",
+              "type": "geojson"
+            },
+            "color": {
+              "field": "youth_rel_pct",
+              "type": "quantitative",
+              "title": "Deviation from CZ avg (%)",
+              "scale": {
+                "domain": [-35, 0, 35],
+                "range": ["#0f766e", "#f5f4ef", "#b45309"],
+                "clamp": true
+              },
+              "legend": null
+            },
+            "tooltip": [
+              {
+                "field": "region_name_en",
+                "type": "nominal",
+                "title": "Region of residence"
+              },
+              {
+                "field": "youth_0_19_per_100k",
+                "type": "quantitative",
+                "title": "Youth 0–19 / 100k",
+                "format": ".1f"
+              },
+              {
+                "field": "youth_rel_pct",
+                "type": "quantitative",
+                "title": "Deviation from CZ avg (%)",
+                "format": "+.1f"
+              },
+              {
+                "field": "youth_0_19_per_100k_ci_low",
+                "type": "quantitative",
+                "title": "95% Byar CI low",
+                "format": ".1f"
+              },
+              {
+                "field": "youth_0_19_per_100k_ci_high",
+                "type": "quantitative",
+                "title": "95% Byar CI high",
+                "format": ".1f"
+              },
+              {
+                "field": "youth_0_19_patients",
+                "type": "quantitative",
+                "title": "Patients 0–19 (n)",
+                "format": ","
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.region_code !== 'CZ010' && abs(datum.youth_rel_pct) < 20"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 9.5,
+            "fontWeight": 700,
+            "baseline": "middle",
+            "align": "center",
+            "color": "#0f172a"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "label_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "label_lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "youth_lbl",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.region_code !== 'CZ010' && abs(datum.youth_rel_pct) >= 20"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 9.5,
+            "fontWeight": 700,
+            "baseline": "middle",
+            "align": "center",
+            "color": "#ffffff"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "label_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "label_lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "youth_lbl",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.region_code === 'CZ010'"
+            }
+          ],
+          "mark": {
+            "type": "rule",
+            "stroke": "#475569",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "longitude": {
+              "field": "prg_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "prg_lat",
+              "type": "quantitative"
+            },
+            "longitude2": {
+              "field": "prg_call_lon"
+            },
+            "latitude2": {
+              "field": "prg_call_lat"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.region_code === 'CZ010'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "dx": 0,
+            "dy": -5,
+            "fontSize": 10,
+            "fontWeight": 700,
+            "color": "#0f172a"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "prg_call_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "prg_call_lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "prague_youth_lbl",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 580,
+      "height": 270,
+      "title": {
+        "text": "All insulin-only: ESP 2013 age-standardized rate per 100,000",
+        "anchor": "start",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "offset": 6
+      },
+      "projection": {
+        "type": "conicEqualArea",
+        "rotate": [-15.5, 0, 0],
+        "center": [0, 49.8],
+        "parallels": [48.8, 50.8]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "geoshape",
+            "stroke": "#ffffff",
+            "strokeWidth": 1.3
+          },
+          "encoding": {
+            "shape": {
+              "field": "geo",
+              "type": "geojson"
+            },
+            "color": {
+              "field": "asr_rel_pct",
+              "type": "quantitative",
+              "title": "Deviation from CZ avg (%)",
+              "scale": {
+                "domain": [-35, 0, 35],
+                "range": ["#0f766e", "#f5f4ef", "#b45309"],
+                "clamp": true
+              },
+              "legend": {
+                "orient": "bottom",
+                "direction": "horizontal",
+                "gradientLength": 260,
+                "gradientThickness": 10,
+                "values": [-35, -20, 0, 20, 35],
+                "labelExpr": "datum.value > 0 ? '+' + datum.value + '%' : datum.value === 0 ? '0 %' : datum.value + '%'",
+                "titleFontSize": 10.5
+              }
+            },
+            "tooltip": [
+              {
+                "field": "region_name_en",
+                "type": "nominal",
+                "title": "Region of residence"
+              },
+              {
+                "field": "insulin_only_all_asr_esp2013",
+                "type": "quantitative",
+                "title": "ESP 2013 ASR / 100k",
+                "format": ".1f"
+              },
+              {
+                "field": "asr_rel_pct",
+                "type": "quantitative",
+                "title": "Deviation from CZ avg (%)",
+                "format": "+.1f"
+              },
+              {
+                "field": "asr_esp2013_ci_low",
+                "type": "quantitative",
+                "title": "95% Fay-Feuer CI low",
+                "format": ".1f"
+              },
+              {
+                "field": "asr_esp2013_ci_high",
+                "type": "quantitative",
+                "title": "95% Fay-Feuer CI high",
+                "format": ".1f"
+              },
+              {
+                "field": "clinics_per_100k",
+                "type": "quantitative",
+                "title": "Care sites / 100k",
+                "format": ".2f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.region_code !== 'CZ010' && abs(datum.asr_rel_pct) < 18"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 9.5,
+            "fontWeight": 700,
+            "baseline": "middle",
+            "align": "center",
+            "color": "#0f172a"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "label_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "label_lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "asr_lbl",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.region_code !== 'CZ010' && abs(datum.asr_rel_pct) >= 18"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 9.5,
+            "fontWeight": 700,
+            "baseline": "middle",
+            "align": "center",
+            "color": "#ffffff"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "label_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "label_lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "asr_lbl",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.region_code === 'CZ010'"
+            }
+          ],
+          "mark": {
+            "type": "rule",
+            "stroke": "#475569",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "longitude": {
+              "field": "prg_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "prg_lat",
+              "type": "quantitative"
+            },
+            "longitude2": {
+              "field": "prg_call_lon"
+            },
+            "latitude2": {
+              "field": "prg_call_lat"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.region_code === 'CZ010'"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "dx": 0,
+            "dy": -5,
+            "fontSize": 10,
+            "fontWeight": 700,
+            "color": "#0f766e"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "prg_call_lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "prg_call_lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "prague_asr_lbl",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

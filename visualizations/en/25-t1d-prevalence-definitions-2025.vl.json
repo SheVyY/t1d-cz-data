@@ -1,0 +1,577 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "66k or 34k? Why Czech T1D counts differ nearly twofold",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-77) + NDR (NR-18-01), latest year 2025 · CC BY 4.0",
+      "Per ÚZIS OIS-14-41, 53.7% of E10 diabetology patients also carry an E11 (T2D) code"
+    ],
+    "anchor": "start"
+  },
+  "description": "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict 15-year NDR therapy-history T1D estimate at 34,294 (with nested youth 0–19 subset of 5,100; plausible T1D range 32k–42k).",
+  "width": "container",
+  "height": 255,
+  "data": {
+    "url": "../../data/processed/t1d-ndr-strict-insulin-only.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "insulin_only_patients": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "lo": 32000,
+            "hi": 42000
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "color": "#0F766E",
+        "opacity": 0.09
+      },
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative",
+          "title": "People (reference year 2025)",
+          "scale": {
+            "domain": [0, 82000],
+            "zero": true
+          },
+          "axis": {
+            "tickCount": 5,
+            "format": ",.0f"
+          }
+        },
+        "x2": {
+          "field": "hi"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "mid": 37000,
+            "definice": "NDR: 1-yr insulin-only (incl. T2D)",
+            "label": "Plausible T1D range: 32k–42k"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": -29,
+        "fontSize": 10,
+        "fontWeight": 600,
+        "color": "#0F766E"
+      },
+      "encoding": {
+        "x": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "definice",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "NDR: 1-yr insulin-only (incl. T2D)",
+              "NRHZS 09543: E10 adults 18+",
+              "NRHZS 13022: E10 diabetologist",
+              "NDR: strict T1D estimate (15 yrs)"
+            ]
+          },
+          "axis": {
+            "labelLimit": 320,
+            "labelFontSize": 11
+          }
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === 'all'"
+        },
+        {
+          "calculate": "'NDR: 1-yr insulin-only (incl. T2D)'",
+          "as": "definice"
+        },
+        {
+          "calculate": "'Broad / incl. T2D'",
+          "as": "skupina"
+        },
+        {
+          "calculate": "datum.insulin_only_patients",
+          "as": "pocet"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "height": 30,
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "definice",
+          "type": "nominal",
+          "title": null,
+          "axis": {
+            "labelLimit": 320,
+            "labelFontSize": 11
+          }
+        },
+        "x": {
+          "field": "pocet",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "skupina",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Broad / incl. T2D", "Strict T1D estimate (~35k)", "Youth 0–19"],
+            "range": ["#94A3B8", "#0F766E", "#0072B2"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "definice",
+            "type": "nominal",
+            "title": "Definition"
+          },
+          {
+            "field": "pocet",
+            "type": "quantitative",
+            "title": "People",
+            "format": ","
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../../data/processed/t1d-procedures-e10.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "unique_patients": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.procedure_code === '09543' || datum.procedure_code === '13022'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year"
+        },
+        {
+          "calculate": "datum.procedure_code === '09543' ? 'NRHZS 09543: E10 adults 18+' : 'NRHZS 13022: E10 diabetologist'",
+          "as": "definice"
+        },
+        {
+          "calculate": "'Broad / incl. T2D'",
+          "as": "skupina"
+        },
+        {
+          "calculate": "datum.unique_patients",
+          "as": "pocet"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "height": 30,
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "definice",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "pocet",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "skupina",
+          "type": "nominal",
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "definice",
+            "type": "nominal",
+            "title": "Definition"
+          },
+          {
+            "field": "pocet",
+            "type": "quantitative",
+            "title": "People",
+            "format": ","
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === 'all'"
+        },
+        {
+          "calculate": "'NDR: strict T1D estimate (15 yrs)'",
+          "as": "definice"
+        },
+        {
+          "calculate": "'Strict T1D estimate (~35k)'",
+          "as": "skupina"
+        },
+        {
+          "calculate": "datum.patients",
+          "as": "pocet"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "height": 30,
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "definice",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "pocet",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "skupina",
+          "type": "nominal",
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "definice",
+            "type": "nominal",
+            "title": "Definition"
+          },
+          {
+            "field": "pocet",
+            "type": "quantitative",
+            "title": "People",
+            "format": ","
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === '0-19'"
+        },
+        {
+          "calculate": "'NDR: strict T1D estimate (15 yrs)'",
+          "as": "definice"
+        },
+        {
+          "calculate": "'Youth 0–19'",
+          "as": "skupina"
+        },
+        {
+          "calculate": "datum.patients",
+          "as": "pocet"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "height": 30
+      },
+      "encoding": {
+        "y": {
+          "field": "definice",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "pocet",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "skupina",
+          "type": "nominal",
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "skupina",
+            "type": "nominal",
+            "title": "Nested subset in bar"
+          },
+          {
+            "field": "pocet",
+            "type": "quantitative",
+            "title": "People",
+            "format": ","
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === 'all'"
+        },
+        {
+          "calculate": "'NDR: 1-yr insulin-only (incl. T2D)'",
+          "as": "definice"
+        },
+        {
+          "calculate": "datum.insulin_only_patients",
+          "as": "pocet"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 11.5,
+        "fontWeight": 700,
+        "color": "#475569"
+      },
+      "encoding": {
+        "y": {
+          "field": "definice",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "pocet",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "pocet",
+          "type": "quantitative",
+          "format": ",.0f"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "../../data/processed/t1d-procedures-e10.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "unique_patients": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.procedure_code === '09543' || datum.procedure_code === '13022'"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year"
+        },
+        {
+          "calculate": "datum.procedure_code === '09543' ? 'NRHZS 09543: E10 adults 18+' : 'NRHZS 13022: E10 diabetologist'",
+          "as": "definice"
+        },
+        {
+          "calculate": "datum.unique_patients",
+          "as": "pocet"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 11.5,
+        "fontWeight": 700,
+        "color": "#475569"
+      },
+      "encoding": {
+        "y": {
+          "field": "definice",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "pocet",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "pocet",
+          "type": "quantitative",
+          "format": ",.0f"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && (datum.age_band === 'all' || datum.age_band === '0-19')"
+        },
+        {
+          "calculate": "datum.age_band === '0-19' ? datum.patients : 0",
+          "as": "youth_n"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "youth_n",
+              "as": "youth_total"
+            }
+          ]
+        },
+        {
+          "filter": "datum.age_band === 'all'"
+        },
+        {
+          "calculate": "'NDR: strict T1D estimate (15 yrs)'",
+          "as": "definice"
+        },
+        {
+          "calculate": "datum.patients",
+          "as": "pocet"
+        },
+        {
+          "calculate": "format(datum.patients, ',.0f') + ' (incl. ' + format(datum.youth_total, ',.0f') + ' youth 0–19)'",
+          "as": "strict_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 11,
+        "fontWeight": 700,
+        "color": "#0F766E"
+      },
+      "encoding": {
+        "y": {
+          "field": "definice",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "pocet",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "strict_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937",
+      "labelLimit": 320
+    }
+  }
+}

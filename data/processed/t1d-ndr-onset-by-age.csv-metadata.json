@@ -1,0 +1,129 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-onset-by-age.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
+  "dc:description": "Sloučené 10leté okno (2015–2024 po 5letém očistném období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes. Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i sourozenecké pohlaví jsou chráněny pod < 5 SDC.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "window",
+      "age_band",
+      "sex"
+    ],
+    "columns": [
+      {
+        "name": "window",
+        "titles": "window",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Sloučené okno prvního záznamu (např. 2015-2024)"
+      },
+      {
+        "name": "age_band",
+        "titles": "age_band",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "5leté věkové pásmo při prvním záznamu (0-4 až 55-59)"
+      },
+      {
+        "name": "sex",
+        "titles": "sex",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Pohlaví (all = celkem, male = muži, female = ženy)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+      },
+      {
+        "name": "new_patients_y0",
+        "titles": "new_patients_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Nově zachycené osoby čistě na inzulinu v roce Y0 (u žen 20–39 zahrnuje i přechodný GDM); první záznam v registru nejdřív v roce 2015, po 5letém očistném okně 2010–2014 (NZIP 1768). Dětská tabulka t1d-ndr-onset-adoption začíná už rokem 2013, protože dítě na inzulinu z registru na roky nevypadává"
+      },
+      {
+        "name": "persistent_y0_y1",
+        "titles": "persistent_y0_y1",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Osoby, které zůstaly čistě na inzulinu i v roce Y+1 (čistší odhad trvalého T1D bez přechodného GDM)"
+      },
+      {
+        "name": "annual_avg_persistent",
+        "titles": "annual_avg_persistent",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Průměrný roční počet trvale čistě inzulinových nových záchytů v okně"
+      },
+      {
+        "name": "share_of_0_39_persistent_pct",
+        "titles": "share_of_0_39_persistent_pct",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl věkového pásma ze všech trvalých čistě inzulinových záchytů 0–39 let (%; null pro 40+)"
+      },
+      {
+        "name": "with_sensor_y0",
+        "titles": "with_sensor_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Osoby se senzorem už v roce prvního záznamu Y0"
+      },
+      {
+        "name": "with_pump_y0",
+        "titles": "with_pump_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Osoby s pumpou už v roce prvního záznamu Y0"
+      },
+      {
+        "name": "pct_sensor_y0",
+        "titles": "pct_sensor_y0",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl se senzorem v roce Y0 (%)"
+      },
+      {
+        "name": "pct_pump_y0",
+        "titles": "pct_pump_y0",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s pumpou v roce Y0 (%)"
+      }
+    ]
+  }
+}

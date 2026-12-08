@@ -1,0 +1,16 @@
+name = "t1d-cz-data-mcp"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+# Set workers_dev = false and configure a Cloudflare WAF rate-limit rule when attaching
+# the production custom domain mcp.data.sjednickou.cz.
+workers_dev = true
+
+# Cold-parsing 4 MB JSON snapshots (t1d-devices-e10.json, sukl-insulin-dispensing-by-region.json)
+# can exceed the Cloudflare Workers Free tier 10 ms CPU limit; deploy on Cloudflare Workers Paid
+# for production traffic on mcp.data.sjednickou.cz.
+
+[vars]
+DATA_BASE_URL = "https://data.sjednickou.cz"
+
+# Attach custom domain after data.sjednickou.cz is live (flip workers_dev = false + add WAF rate limit):
+# routes = [{ pattern = "mcp.data.sjednickou.cz", custom_domain = true }]

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Moderní inzuliny a hrazený glukagon podle věku (0–39 let, 2025)",
+    "subtitle": [
+      "ÚZIS NR-04-80 (2025, jen výdeje hrazené ze ZP, bez omezení dg.) · CC BY 4.0",
+      "Hodnoty nikdy nesčítejte napříč přípravky · Dospělí často hradí Baqsimi mimo ZP (SPC 4+ let)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Dvoupanelový graf hrazených moderních inzulinů a záchranného glukagonu u věkových skupin 0–9, 10–19, 20–29 a 30–39 let v roce 2025 (ÚZIS NR-04-80, rok_nazev_vek). Horní panel srovnává nejčastější moderní bazály (Tresiba, Toujeo, Lantus SoloStar) a ultra-rychlé/rychlé bolusy (Fiasp, Lyumjev, NovoRapid); dolní panel ukazuje hrazený injekční GlucaGen HypoKit vs. nosní Baqsimi (u dospělých jde většina Baqsimi na samoplátcovský recept mimo data ÚZIS).",
+  "data": {
+    "url": "../data/processed/t1d-insulins-products-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "max_quarter": "number",
+        "age_group_code": "number",
+        "unique_patients_name_year": "number"
+      }
+    }
+  },
+  "transform": [
+    { "filter": "datum.max_quarter === 4" },
+    { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_full_year" }] },
+    {
+      "filter": "datum.year == datum.latest_full_year && indexof(['0-9','10-19','20-29','30-39'], datum.age_group) >= 0"
+    }
+  ],
+  "spacing": 22,
+  "resolve": {
+    "scale": { "color": "independent" },
+    "legend": { "color": "independent" }
+  },
+  "vconcat": [
+    {
+      "title": {
+        "text": "Hlavní moderní bazální a bolusové inzuliny (2025)",
+        "anchor": "start",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#1f2937"
+      },
+      "width": "container",
+      "height": 235,
+      "transform": [
+        {
+          "filter": "indexof(['TRESIBA','TOUJEO','LANTUS SOLOSTAR','FIASP FLEXTOUCH','FIASP PENFILL','LYUMJEV','NOVORAPID PENFILL'], datum.medicine_name) >= 0"
+        },
+        {
+          "calculate": "datum.medicine_name === 'TRESIBA' ? 'Tresiba' : datum.medicine_name === 'TOUJEO' ? 'Toujeo' : datum.medicine_name === 'LANTUS SOLOSTAR' ? 'Lantus SoloStar' : datum.medicine_name === 'FIASP FLEXTOUCH' ? 'Fiasp FlexTouch' : datum.medicine_name === 'FIASP PENFILL' ? 'Fiasp Penfill' : datum.medicine_name === 'LYUMJEV' ? 'Lyumjev' : 'NovoRapid Penfill'",
+          "as": "pripravek"
+        }
+      ],
+      "mark": { "type": "bar", "cornerRadiusEnd": 2 },
+      "encoding": {
+        "y": {
+          "field": "pripravek",
+          "type": "nominal",
+          "title": null,
+          "axis": { "labelLimit": 200 },
+          "sort": [
+            "Tresiba",
+            "Toujeo",
+            "Lantus SoloStar",
+            "Fiasp FlexTouch",
+            "Fiasp Penfill",
+            "Lyumjev",
+            "NovoRapid Penfill"
+          ]
+        },
+        "yOffset": {
+          "field": "age_group",
+          "sort": ["0-9", "10-19", "20-29", "30-39"]
+        },
+        "x": {
+          "field": "unique_patients_name_year",
+          "type": "quantitative",
+          "title": "Unikátní pojištěnci (každý přípravek zvlášť)",
+          "scale": { "zero": true },
+          "axis": { "tickCount": 6 }
+        },
+        "color": {
+          "field": "age_group",
+          "type": "nominal",
+          "title": "Věk:",
+          "scale": {
+            "domain": ["0-9", "10-19", "20-29", "30-39"],
+            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+          },
+          "legend": { "orient": "top", "direction": "horizontal" }
+        },
+        "tooltip": [
+          { "field": "pripravek", "type": "nominal", "title": "Přípravek" },
+          { "field": "substance_name", "type": "nominal", "title": "Účinná látka" },
+          { "field": "age_group", "type": "nominal", "title": "Věk (roky)" },
+          {
+            "field": "unique_patients_name_year",
+            "type": "quantitative",
+            "title": "Unikátní pacienti (2025)",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "text": "Hrazený záchranný glukagon: injekční vs. nosní (2025)",
+        "anchor": "start",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#1f2937"
+      },
+      "width": "container",
+      "height": 120,
+      "transform": [
+        {
+          "filter": "indexof(['GLUCAGEN HYPOKIT','BAQSIMI'], datum.medicine_name) >= 0"
+        },
+        {
+          "calculate": "datum.medicine_name === 'BAQSIMI' ? 'Baqsimi (nosní, ZP)' : 'GlucaGen (injekční)'",
+          "as": "glukagon"
+        }
+      ],
+      "mark": { "type": "bar", "cornerRadiusEnd": 2 },
+      "encoding": {
+        "y": {
+          "field": "glukagon",
+          "type": "nominal",
+          "title": null,
+          "axis": { "labelLimit": 220 },
+          "sort": ["GlucaGen (injekční)", "Baqsimi (nosní, ZP)"]
+        },
+        "yOffset": {
+          "field": "age_group",
+          "sort": ["0-9", "10-19", "20-29", "30-39"]
+        },
+        "x": {
+          "field": "unique_patients_name_year",
+          "type": "quantitative",
+          "title": "Unikátní pojištěnci s hrazeným výdejem (2025)",
+          "scale": { "zero": true },
+          "axis": { "tickCount": 6 }
+        },
+        "color": {
+          "field": "age_group",
+          "type": "nominal",
+          "title": "Věk:",
+          "scale": {
+            "domain": ["0-9", "10-19", "20-29", "30-39"],
+            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          { "field": "glukagon", "type": "nominal", "title": "Přípravek" },
+          { "field": "age_group", "type": "nominal", "title": "Věk (roky)" },
+          {
+            "field": "unique_patients_name_year",
+            "type": "quantitative",
+            "title": "Unikátní pacienti (hrazeno ZP)",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

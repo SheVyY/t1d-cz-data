@@ -1,0 +1,174 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Clinical specialties caring for primary diagnosis E10 (2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-78) · Max patients on 1 code per field · CC BY 4.0",
+      "Excl. lab codes 801/818 · Never sum rows (patients visit multiple fields)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Multidisciplinary distribution of care billed with primary ICD-10 diagnosis E10 across 12 clinical and nursing specialties in Czechia in 2025 (ÚZIS NR-04-78, lower bound of unique patients max_unique_patients_single_code, excluding pure laboratory specialties 801 and 818): diabetology 51,671, ophthalmology 19,538, adult general practice 5,679, internal medicine 4,575, and home nursing care 2,243.",
+  "width": "container",
+  "height": 340,
+  "data": {
+    "url": "../../data/processed/t1d-procedures-by-specialty.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "max_unique_patients_single_code": "number",
+        "total_contacts": "number",
+        "total_points": "number",
+        "distinct_procedure_codes": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.specialty_code !== '801' && datum.specialty_code !== '818'"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year"
+    },
+    {
+      "calculate": "(datum.specialty_code === '103' || datum.specialty_code === '104') ? 'Diabetology & endocr.' : (datum.specialty_code === '301' || datum.specialty_code === '3F1' || datum.specialty_code === '002') ? 'Pediatric care' : 'Eye, internal & allied'",
+      "as": "skupina_oboru"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "specialty_name_en",
+          "type": "nominal",
+          "title": null,
+          "axis": {
+            "labelLimit": 350
+          },
+          "sort": {
+            "field": "max_unique_patients_single_code",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "max_unique_patients_single_code",
+          "type": "quantitative",
+          "title": "Unique patients on top procedure code in field (lower bound)",
+          "scale": {
+            "zero": true,
+            "nice": true,
+            "padding": 24
+          },
+          "axis": {
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "skupina_oboru",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Diabetology & endocr.", "Pediatric care", "Eye, internal & allied"],
+            "range": ["#0072B2", "#0F766E", "#B45309"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 280
+          }
+        },
+        "tooltip": [
+          {
+            "field": "specialty_name_en",
+            "type": "nominal",
+            "title": "Specialty"
+          },
+          {
+            "field": "specialty_code",
+            "type": "nominal",
+            "title": "Specialty code"
+          },
+          {
+            "field": "max_unique_patients_single_code",
+            "type": "quantitative",
+            "title": "Max patients (single code)",
+            "format": ",.0f"
+          },
+          {
+            "field": "total_contacts",
+            "type": "quantitative",
+            "title": "Total contacts",
+            "format": ",.0f"
+          },
+          {
+            "field": "distinct_procedure_codes",
+            "type": "quantitative",
+            "title": "Distinct procedure codes",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "format(datum.max_unique_patients_single_code, ',.0f')",
+          "as": "pocet_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 10.5,
+        "color": "#1f2937"
+      },
+      "encoding": {
+        "y": {
+          "field": "specialty_name_en",
+          "type": "nominal",
+          "sort": {
+            "field": "max_unique_patients_single_code",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "max_unique_patients_single_code",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "pocet_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

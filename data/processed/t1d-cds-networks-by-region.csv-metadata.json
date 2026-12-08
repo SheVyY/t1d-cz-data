@@ -1,0 +1,120 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-cds-networks-by-region.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ČDS ČLS JEP + ÚZIS NRPZS NR-01-06: Garantované specializované sítě v diabetologii podle krajů ČR",
+  "dc:description": "Krajské pokrytí všech pěti odborně garantovaných sítí České diabetologické společnosti ČLS JEP ve všech 14 krajích ČR spárovaných s veřejným registrem NRPZS (NR-01-06): akreditovaná Diabetologická centra (21 dospělých + 6 dětských VSPC), podiatrické ambulance (45), edukační pracoviště (46), psychologické pevné body (29, z toho 7 i pro děti) a rozšířené diabetologické ambulance s nutričním terapeutem (11, společný projekt ČDS a VZP ČR). Referenční seznamy ČDS na diab.cz (ověřeno 2026-12-05, hlídáno přes pnpm verify:sources) jsou ručně spárovány na místo poskytování v NRPZS (NR-01-06) bez automatického scrapingu v datovém buildu a bez jakýchkoliv jmen či e-mailů fyzických osob. Dvě doslovně duplicitní karty na diab.cz (Nemocnice Jihlava v edukačních pracovištích a Masarykova nemocnice Ústí nad Labem v psychologických pevných bodech) jsou započteny jednou; u dospělých center zůstává plný počet 21 karet ze seznamu ČDS (FN Brno zde figuruje dvěma pracovišti na Jihlavské 20). Ve 4 případech u psychologie a 1 u edukace jde o poradnu mimo zdravotnický registr NRPZS nebo dřívější soukromou praxi bez aktivního záznamu v NRPZS; do krajského počtu pracovišť sítě se počítají podle adresy na diab.cz, zatímco sloupec institutional_network_sites udává počet unikátních institucionálních míst poskytování (site_id právnických osob bez titulů fyzických osob) v NRPZS.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "region_code"
+    ],
+    "columns": [
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje ČR (CZ010 až CZ080)"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje ČR"
+      },
+      {
+        "name": "adult_centres",
+        "titles": "adult_centres",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Dospělá Diabetologická centra ČDS v kraji (celkem 21 v ČR)"
+      },
+      {
+        "name": "paediatric_centres",
+        "titles": "paediatric_centres",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Dětská centra vysoce specializované péče v diabetologii ČDS v kraji (celkem 6 v ČR)"
+      },
+      {
+        "name": "total_centres",
+        "titles": "total_centres",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Celkem Diabetologických center ČDS v kraji (dospělá + dětská, 27 v ČR)"
+      },
+      {
+        "name": "podiatry_sites",
+        "titles": "podiatry_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Registrované podiatrické ambulance ČDS v kraji (celkem 45 v ČR)"
+      },
+      {
+        "name": "education_sites",
+        "titles": "education_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní edukační pracoviště ČDS v kraji po sloučení duplicitní karty (celkem 46 v ČR)"
+      },
+      {
+        "name": "psychology_sites",
+        "titles": "psychology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní psychologické pevné body ČDS v kraji po sloučení duplicitní karty (celkem 29 v ČR)"
+      },
+      {
+        "name": "psychology_paediatric_sites",
+        "titles": "psychology_paediatric_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Psychologické pevné body ČDS v kraji výslovně určené i pro děti a dospívající (celkem 7 v ČR)"
+      },
+      {
+        "name": "nutrition_sites",
+        "titles": "nutrition_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Rozšířené diabetologické ambulance s nutričním terapeutem (projekt ČDS a VZP ČR, celkem 11 v ČR)"
+      },
+      {
+        "name": "institutional_network_sites",
+        "titles": "institutional_network_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní institucionální místa poskytování v NRPZS (právnické osoby bez osobních titulů) zapojená alespoň do jedné z 5 sítí ČDS"
+      }
+    ]
+  }
+}

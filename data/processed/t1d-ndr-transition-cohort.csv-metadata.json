@@ -1,0 +1,157 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-transition-cohort.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Uzavřená longitudinální kohorta přechodu do dospělosti (2018–2025)",
+  "dc:description": "Sledování fixních uzavřených kohort týchž pojištěnců čistě na inzulinu podle anonymního id_pacient napříč 8 roky (cohort_2018_age14: věk 14 až 21 let; cohort_2018_age16: věk 16 až 23 let), stratifikované podle pohlaví (all, male, female). Odděluje skutečnou individuální trajektorii přechodu od efektu ročníku narození a nově zachycených dospělých. Podíly senzorů a pump používají pevný intention-to-treat jmenovatel baseline_patients, takže neumožňují zpětný dopočet skrytých 1–4 úmrtí či odchodů z NDR (< 5 SDC).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "cohort_id",
+      "year",
+      "sex"
+    ],
+    "columns": [
+      {
+        "name": "cohort_id",
+        "titles": "cohort_id",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Identifikátor uzavřené kohorty (cohort_2018_age14, cohort_2018_age16)"
+      },
+      {
+        "name": "entry_year",
+        "titles": "entry_year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Výchozí kalendářní rok zařazení do kohorty (2018)"
+      },
+      {
+        "name": "entry_age",
+        "titles": "entry_age",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Přesný věk při zařazení v entry_year (14 nebo 16 let)"
+      },
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Sledovaný kalendářní rok (2018–2025)"
+      },
+      {
+        "name": "age",
+        "titles": "age",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Věk členů kohorty v daném roce"
+      },
+      {
+        "name": "sex",
+        "titles": "sex",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Pohlaví (all, male, female)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany malých buněk (< 5): none, partial, primary"
+      },
+      {
+        "name": "baseline_patients",
+        "titles": "baseline_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pevný počet unikátních pojištěnců zařazených do kohorty v entry_year (ITT jmenovatel)"
+      },
+      {
+        "name": "observed_in_ndr",
+        "titles": "observed_in_ndr",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet členů kohorty zachycených v NDR v daném roce (skryto při úbytku 1–4 osob)"
+      },
+      {
+        "name": "pct_retained",
+        "titles": "pct_retained",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl výchozí kohorty zachycený v NDR v daném roce (%)"
+      },
+      {
+        "name": "with_pump",
+        "titles": "with_pump",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Členové výchozí kohorty s inzulinovou pumpou v daném roce"
+      },
+      {
+        "name": "with_any_sensor",
+        "titles": "with_any_sensor",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Členové výchozí kohorty se senzorem CGM/FGM v daném roce"
+      },
+      {
+        "name": "pct_pump",
+        "titles": "pct_pump",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl výchozí kohorty s inzulinovou pumpou (%, ITT jmenovatel baseline_patients)"
+      },
+      {
+        "name": "pct_any_sensor",
+        "titles": "pct_any_sensor",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl výchozí kohorty se senzorem CGM/FGM (%, ITT jmenovatel baseline_patients)"
+      },
+      {
+        "name": "cgm_share_ci_low",
+        "titles": "cgm_share_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl senzorů (%)"
+      },
+      {
+        "name": "cgm_share_ci_high",
+        "titles": "cgm_share_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl senzorů (%)"
+      }
+    ]
+  }
+}

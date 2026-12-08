@@ -1,0 +1,295 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "66 tisíc nebo 34 tisíc? Proč se odhady T1D v ČR liší dvojnásobně",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-77) + NDR (NR-18-01), rok 2025 · CC BY 4.0",
+      "Podle ÚZIS OIS-14-41 má 53,7 % pacientů pod E10 u diabetologů i E11 (T2D)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Srovnání čtyř hlavních definic počtu osob s diabetem 1. typu a vykázanou diagnózou E10 v českých veřejných registrech ve shodném referenčním roce 2025 (ÚZIS NDR NR-18-01 a NRHZS NR-04-77): široká 1letá kohorta jen na inzulinu 68 109 (vč. T2D 60+), signální výkon 09543 pod E10 pro dospělé 18+ 66 418, cílené vyšetření diabetologem 13022 pod E10 50 666 a přísný odhad T1D z 15leté lékové historie NDR bez A10B 34 294 (vč. vnořené podskupiny 5 100 dětí a mládeže 0–19 let; realistické pásmo T1D 32–42 tis.).",
+  "width": "container",
+  "height": 255,
+  "data": {
+    "url": "../data/processed/t1d-ndr-strict-insulin-only.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "insulin_only_patients": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": { "values": [{ "lo": 32000, "hi": 42000 }] },
+      "mark": { "type": "rect", "color": "#0F766E", "opacity": 0.09 },
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative",
+          "title": "Počet osob (referenční rok 2025)",
+          "scale": { "domain": [0, 82000], "zero": true },
+          "axis": { "tickCount": 5, "format": ",.0f" }
+        },
+        "x2": { "field": "hi" }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "mid": 37000,
+            "definice": "NDR: 1 rok jen inzulin (vč. T2D)",
+            "label": "Realistické pásmo T1D: 32–42 tis."
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": -29,
+        "fontSize": 10,
+        "fontWeight": 600,
+        "color": "#0F766E"
+      },
+      "encoding": {
+        "x": { "field": "mid", "type": "quantitative" },
+        "y": {
+          "field": "definice",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "NDR: 1 rok jen inzulin (vč. T2D)",
+              "NRHZS 09543: E10 dospělí 18+",
+              "NRHZS 13022: E10 diabetolog",
+              "NDR: přísný odhad T1D (15 let)"
+            ]
+          },
+          "axis": { "labelLimit": 320, "labelFontSize": 11 }
+        },
+        "text": { "field": "label", "type": "nominal" }
+      }
+    },
+    {
+      "transform": [
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === 'all'"
+        },
+        { "calculate": "'NDR: 1 rok jen inzulin (vč. T2D)'", "as": "definice" },
+        { "calculate": "'Široké / vč. T2D'", "as": "skupina" },
+        { "calculate": "datum.insulin_only_patients", "as": "pocet" }
+      ],
+      "mark": { "type": "bar", "height": 30, "cornerRadiusEnd": 3 },
+      "encoding": {
+        "y": {
+          "field": "definice",
+          "type": "nominal",
+          "title": null,
+          "axis": { "labelLimit": 320, "labelFontSize": 11 }
+        },
+        "x": { "field": "pocet", "type": "quantitative" },
+        "color": {
+          "field": "skupina",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Široké / vč. T2D", "Přísný odhad T1D (~35 tis.)", "Děti 0–19 let"],
+            "range": ["#94A3B8", "#0F766E", "#0072B2"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          { "field": "definice", "type": "nominal", "title": "Definice" },
+          { "field": "pocet", "type": "quantitative", "title": "Počet osob", "format": "," },
+          { "field": "year", "type": "ordinal", "title": "Rok" }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "../data/processed/t1d-procedures-e10.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "unique_patients": "number"
+          }
+        }
+      },
+      "transform": [
+        { "filter": "datum.procedure_code === '09543' || datum.procedure_code === '13022'" },
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        { "filter": "datum.year == datum.latest_year" },
+        {
+          "calculate": "datum.procedure_code === '09543' ? 'NRHZS 09543: E10 dospělí 18+' : 'NRHZS 13022: E10 diabetolog'",
+          "as": "definice"
+        },
+        { "calculate": "'Široké / vč. T2D'", "as": "skupina" },
+        { "calculate": "datum.unique_patients", "as": "pocet" }
+      ],
+      "mark": { "type": "bar", "height": 30, "cornerRadiusEnd": 3 },
+      "encoding": {
+        "y": { "field": "definice", "type": "nominal" },
+        "x": { "field": "pocet", "type": "quantitative" },
+        "color": { "field": "skupina", "type": "nominal", "legend": null },
+        "tooltip": [
+          { "field": "definice", "type": "nominal", "title": "Definice" },
+          { "field": "pocet", "type": "quantitative", "title": "Počet osob", "format": "," },
+          { "field": "year", "type": "ordinal", "title": "Rok" }
+        ]
+      }
+    },
+    {
+      "transform": [
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === 'all'"
+        },
+        { "calculate": "'NDR: přísný odhad T1D (15 let)'", "as": "definice" },
+        { "calculate": "'Přísný odhad T1D (~35 tis.)'", "as": "skupina" },
+        { "calculate": "datum.patients", "as": "pocet" }
+      ],
+      "mark": { "type": "bar", "height": 30, "cornerRadiusEnd": 3 },
+      "encoding": {
+        "y": { "field": "definice", "type": "nominal" },
+        "x": { "field": "pocet", "type": "quantitative" },
+        "color": { "field": "skupina", "type": "nominal", "legend": null },
+        "tooltip": [
+          { "field": "definice", "type": "nominal", "title": "Definice" },
+          { "field": "pocet", "type": "quantitative", "title": "Počet osob", "format": "," },
+          { "field": "year", "type": "ordinal", "title": "Rok" }
+        ]
+      }
+    },
+    {
+      "transform": [
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === '0-19'"
+        },
+        { "calculate": "'NDR: přísný odhad T1D (15 let)'", "as": "definice" },
+        { "calculate": "'Děti 0–19 let'", "as": "skupina" },
+        { "calculate": "datum.patients", "as": "pocet" }
+      ],
+      "mark": { "type": "bar", "height": 30 },
+      "encoding": {
+        "y": { "field": "definice", "type": "nominal" },
+        "x": { "field": "pocet", "type": "quantitative" },
+        "color": { "field": "skupina", "type": "nominal", "legend": null },
+        "tooltip": [
+          { "field": "skupina", "type": "nominal", "title": "Podskupina v pruhu" },
+          { "field": "pocet", "type": "quantitative", "title": "Počet osob", "format": "," },
+          { "field": "year", "type": "ordinal", "title": "Rok" }
+        ]
+      }
+    },
+    {
+      "transform": [
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === 'all'"
+        },
+        { "calculate": "'NDR: 1 rok jen inzulin (vč. T2D)'", "as": "definice" },
+        { "calculate": "datum.insulin_only_patients", "as": "pocet" }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 11.5,
+        "fontWeight": 700,
+        "color": "#475569"
+      },
+      "encoding": {
+        "y": { "field": "definice", "type": "nominal" },
+        "x": { "field": "pocet", "type": "quantitative" },
+        "text": { "field": "pocet", "type": "quantitative", "format": ",.0f" }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/processed/t1d-procedures-e10.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "unique_patients": "number"
+          }
+        }
+      },
+      "transform": [
+        { "filter": "datum.procedure_code === '09543' || datum.procedure_code === '13022'" },
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        { "filter": "datum.year == datum.latest_year" },
+        {
+          "calculate": "datum.procedure_code === '09543' ? 'NRHZS 09543: E10 dospělí 18+' : 'NRHZS 13022: E10 diabetolog'",
+          "as": "definice"
+        },
+        { "calculate": "datum.unique_patients", "as": "pocet" }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 11.5,
+        "fontWeight": 700,
+        "color": "#475569"
+      },
+      "encoding": {
+        "y": { "field": "definice", "type": "nominal" },
+        "x": { "field": "pocet", "type": "quantitative" },
+        "text": { "field": "pocet", "type": "quantitative", "format": ",.0f" }
+      }
+    },
+    {
+      "transform": [
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        {
+          "filter": "datum.year == datum.latest_year && datum.sex === 'all' && (datum.age_band === 'all' || datum.age_band === '0-19')"
+        },
+        {
+          "calculate": "datum.age_band === '0-19' ? datum.patients : 0",
+          "as": "youth_n"
+        },
+        {
+          "joinaggregate": [{ "op": "max", "field": "youth_n", "as": "youth_total" }]
+        },
+        { "filter": "datum.age_band === 'all'" },
+        { "calculate": "'NDR: přísný odhad T1D (15 let)'", "as": "definice" },
+        { "calculate": "datum.patients", "as": "pocet" },
+        {
+          "calculate": "format(datum.patients, ',.0f') + ' (z toho ' + format(datum.youth_total, ',.0f') + ' děti 0–19)'",
+          "as": "strict_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 11,
+        "fontWeight": 700,
+        "color": "#0F766E"
+      },
+      "encoding": {
+        "y": { "field": "definice", "type": "nominal" },
+        "x": { "field": "pocet", "type": "quantitative" },
+        "text": { "field": "strict_label", "type": "nominal" }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937",
+      "labelLimit": 320
+    }
+  }
+}

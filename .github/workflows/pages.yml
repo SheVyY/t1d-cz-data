@@ -1,0 +1,189 @@
+name: Nasazení GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "visualizations/**"
+      - "data/**"
+      - "reports/**"
+      - "examples/**"
+      - "README.md"
+      - "README.en.md"
+      - "CHANGELOG.md"
+      - "CONTRIBUTING.md"
+      - "CONTRIBUTING.en.md"
+      - "DATA_CARD.md"
+      - "DATA_CARD.en.md"
+      - "DATA_CHANGELOG.md"
+      - "METHODOLOGY.md"
+      - "SOURCES.md"
+      - "GAPS.md"
+      - "LEGAL.md"
+      - "LEGAL.en.md"
+      - "GLOSSARY.md"
+      - "GLOSSARY.en.md"
+      - "SECURITY.md"
+      - "LICENSE"
+      - "CITATION.cff"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # While the repository is private, skip GitHub Pages checks on push to conserve private Actions
+  # minutes (#152); manual dispatch works anytime and push deploys auto-enable once public.
+  check:
+    name: Ověřit dostupnost GitHub Pages
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      can_deploy: ${{ steps.pages-check.outputs.can_deploy }}
+    steps:
+      - name: Zkontrolovat viditelnost repozitáře a stav GitHub Pages
+        id: pages-check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY=$(curl -sS -w "\n%{http_code}" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages")
+          STATUS=$(printf '%s\n' "$BODY" | tail -n 1)
+          JSON=$(printf '%s\n' "$BODY" | sed '$d')
+          if [ "$STATUS" = "200" ]; then
+            BUILD_TYPE=$(printf '%s\n' "$JSON" | jq -r '.build_type // ""')
+            if [ "$BUILD_TYPE" != "workflow" ]; then
+              echo "GitHub Pages jsou nastavené na build_type='$BUILD_TYPE' místo 'workflow'; nasazení přeskočeno." >&2
+              echo "can_deploy=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "can_deploy=true" >> "$GITHUB_OUTPUT"
+          elif [ "$STATUS" = "404" ]; then
+            echo "GitHub Pages zatím nejsou pro tento repozitář zapnuté (HTTP 404); nasazení přeskočeno."
+            echo "can_deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Neočekávaná odpověď GitHub Pages API: HTTP $STATUS" >&2
+            exit 1
+          fi
+
+  build-and-deploy:
+    name: Sestavit a nasadit statický web
+    needs: check
+    if: needs.check.outputs.can_deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Sestavit publikovatelný balík (_site) se zachováním relativních cest
+        run: |
+          mkdir -p _site
+          printf '%s\n' 'data.sjednickou.cz' > _site/CNAME
+          cp -r docs visualizations data reports examples _site/
+          cp README.md README.en.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTING.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md METHODOLOGY.md SOURCES.md GAPS.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md SECURITY.md LICENSE CITATION.cff _site/
+          if [ -f docs/robots.txt ]; then
+            cp docs/robots.txt _site/robots.txt
+          fi
+          NOINDEX_META=""
+          if [ -f docs/robots.txt ] && grep -Eq '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*$' docs/robots.txt; then
+            NOINDEX_META='    <meta name="robots" content="noindex, nofollow" />'
+          elif [ -f docs/sitemap.xml ]; then
+            cp docs/sitemap.xml _site/sitemap.xml
+          fi
+          if [ -f docs/llms.txt ]; then
+            cp docs/llms.txt _site/llms.txt
+          fi
+          cat > _site/index.html <<EOF
+          <!doctype html>
+          <html lang="cs">
+            <head>
+              <meta charset="utf-8" />
+              <meta name="referrer" content="no-referrer" />
+          ${NOINDEX_META}
+              <meta
+                http-equiv="Content-Security-Policy"
+                content="default-src 'none'; base-uri 'self'; form-action 'none'"
+              />
+              <meta http-equiv="refresh" content="0; url=./docs/" />
+              <link rel="canonical" href="https://data.sjednickou.cz/docs/" />
+              <title>t1d-cz-data: Otevřená data o diabetu 1. typu v Česku</title>
+              <meta
+                name="description"
+                content="Otevřená data o péči o lidi s diabetem 1. typu v Česku, zpracovaná z veřejných registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL."
+              />
+              <meta property="og:type" content="website" />
+              <meta property="og:locale" content="cs_CZ" />
+              <meta property="og:site_name" content="t1d-cz-data" />
+              <meta property="og:title" content="Diabetes 1. typu v Česku: otevřená data (ÚZIS, ČSÚ, VZP a SÚKL)" />
+              <meta
+                property="og:description"
+                content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR ze 4 veřejných registrů ÚZIS ČR, demografie ČSÚ, katalogu VZP ČR a výdeje SÚKL: grafy, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a všech 77 okresů. CC BY 4.0."
+              />
+              <meta property="og:url" content="https://data.sjednickou.cz/docs/" />
+              <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
+              <meta property="og:image:width" content="1200" />
+              <meta property="og:image:height" content="630" />
+              <meta name="twitter:card" content="summary_large_image" />
+              <meta name="twitter:title" content="Diabetes 1. typu v Česku: otevřená data (ÚZIS, ČSÚ, VZP a SÚKL)" />
+              <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
+            </head>
+            <body>
+              <p>Přesměrovávám na <a href="./docs/">t1d-cz-data</a>…</p>
+            </body>
+          </html>
+          EOF
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Ověřit SHA-256 klíčových souborů na živých GitHub Pages
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          BASE="${PAGE_URL%/}"
+          for rel in data/datapackage.json data/catalog.dcat.jsonld data/excel/t1d-cz-prehled.xlsx data/excel/t1d-cz-data.xlsx data/processed/vzp-diabetes-devices.csv data/processed/t1d-devices-by-insurer.csv; do
+            short="${rel#data/}"
+            expected=$(awk -v f="$short" '$2 == f { print $1 }' data/SHA256SUMS)
+            if [ -z "$expected" ]; then
+              echo "Chybí záznam v data/SHA256SUMS pro $short" >&2
+              exit 1
+            fi
+            actual=""
+            for attempt in 1 2 3 4 5; do
+              actual=$(curl -fsSL "${BASE}/${rel}" | sha256sum | awk '{print $1}') || true
+              if [ "$actual" = "$expected" ]; then
+                break
+              fi
+              sleep 6
+            done
+            if [ "$actual" != "$expected" ]; then
+              echo "Nesoulad SHA-256 na Pages pro ${rel}: očekáváno ${expected}, staženo ${actual}" >&2
+              exit 1
+            fi
+            echo "[pages-sha] OK ${rel} (${actual:0:12}...)"
+          done

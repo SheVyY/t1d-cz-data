@@ -1,0 +1,86 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Ženy a muži s diabetem 1. typu podle věku (odhad, 2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01, 2025, přísná kohorta jen na inzulinu, n = 34 294) · CC BY 4.0",
+      "Muži 19 363 (56 %), ženy 14 931 (44 %) · odhad z historie léčby, ne diagnóza",
+      "Ženy 20–39 vč. části těhotenské cukrovky · chybí lidé, kteří k inzulinu berou jiný lék"
+    ],
+    "anchor": "start"
+  },
+  "description": "Sloupcový graf počtu žen a mužů v přísné kohortě jen na inzulinu (odhad diabetu 1. typu z historie léčby, ÚZIS NDR NR-18-01) ve 4 věkových pásmech v roce 2025: celkem 34 294 osob, z toho 19 363 mužů (56 %) a 14 931 žen (44 %). Muži převažují v pásmech 0–19 let (2 787 vs. 2 313), 20–39 let (5 203 vs. 3 827) a nejvíce 40–59 let (6 021 vs. 3 758), ve věku 60+ jsou počty blízko (5 352 vs. 5 033). Pásmo žen 20–39 let zahrnuje i část těhotenské cukrovky léčené inzulinem.",
+  "data": {
+    "url": "../data/processed/t1d-ndr-strict-insulin-only.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "all_dm_patients": "number",
+        "insulin_only_patients": "number"
+      }
+    }
+  },
+  "transform": [
+    { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+    { "filter": "datum.year == datum.latest_year && datum.age_band !== 'all'" },
+    { "filter": "datum.sex !== 'all'" },
+    {
+      "joinaggregate": [{ "op": "sum", "field": "patients", "as": "band_total" }],
+      "groupby": ["age_band"]
+    },
+    { "calculate": "datum.patients / datum.band_total * 100", "as": "share_in_band" },
+    { "calculate": "datum.sex === 'female' ? 'Ženy' : 'Muži'", "as": "pohlavi_label" }
+  ],
+  "width": "container",
+  "height": 260,
+  "mark": {
+    "type": "bar",
+    "cornerRadiusTopLeft": 3,
+    "cornerRadiusTopRight": 3
+  },
+  "encoding": {
+    "x": {
+      "field": "age_band",
+      "type": "ordinal",
+      "title": "Věkové pásmo (roky)",
+      "scale": { "domain": ["0-19", "20-39", "40-59", "60+"] },
+      "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+    },
+    "xOffset": {
+      "field": "pohlavi_label",
+      "type": "nominal",
+      "scale": { "domain": ["Ženy", "Muži"], "paddingInner": 0.04 }
+    },
+    "y": {
+      "field": "patients",
+      "type": "quantitative",
+      "title": "Počet osob",
+      "axis": { "format": ",.0f" }
+    },
+    "color": {
+      "field": "pohlavi_label",
+      "type": "nominal",
+      "title": null,
+      "scale": { "domain": ["Ženy", "Muži"], "range": ["#B8336A", "#0072B2"] },
+      "legend": { "orient": "top", "direction": "horizontal" }
+    },
+    "tooltip": [
+      { "field": "age_band", "type": "ordinal", "title": "Věkové pásmo (roky)" },
+      { "field": "pohlavi_label", "type": "nominal", "title": "Pohlaví" },
+      { "field": "patients", "type": "quantitative", "title": "Počet osob", "format": ",.0f" },
+      {
+        "field": "share_in_band",
+        "type": "quantitative",
+        "title": "Podíl ve věkovém pásmu (%)",
+        "format": ".1f"
+      }
+    ]
+  },
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

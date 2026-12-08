@@ -1,0 +1,149 @@
+// Lightweight HTTP HEAD probe over allowlisted Czech open-data registers.
+// Detects upstream changes via finalUrl, ETag, Last-Modified, and Content-Length without
+// downloading hundreds of megabytes when nothing changed.
+import { retryingDispatcher } from "./retrying-dispatcher.ts";
+import { assertAllowedUrl, isRedirectStatus, USER_AGENT } from "./safe-fetch.ts";
+
+export type RemoteHeadMeta = {
+  finalUrl: string;
+  status: number;
+  etag: string | null;
+  lastModified: string | null;
+  contentLength: number | null;
+};
+
+export type StoredSourceMeta = {
+  finalUrl: string;
+  bytes: number;
+  etag?: string | null;
+  lastModified?: string | null;
+};
+
+export type ProbeEvaluation = {
+  changed: boolean;
+  reason:
+    | "missing_provenance"
+    | "url_changed"
+    | "etag_changed"
+    | "last_modified_changed"
+    | "size_changed"
+    | "unchanged";
+};
+
+/**
+ * Compares lightweight remote HEAD headers against the last committed provenance snapshot.
+ * Only flags a difference when both sides expose a given validator and values diverge.
+ */
+export function evaluateSourceProbe(
+  previous: StoredSourceMeta | undefined,
+  remote: RemoteHeadMeta
+): ProbeEvaluation {
+  if (!previous) return { changed: true, reason: "missing_provenance" };
+  if (remote.finalUrl !== previous.finalUrl) {
+    return { changed: true, reason: "url_changed" };
+  }
+  if (previous.etag && remote.etag && remote.etag !== previous.etag) {
+    return { changed: true, reason: "etag_changed" };
+  }
+  if (
+    previous.lastModified &&
+    remote.lastModified &&
+    remote.lastModified !== previous.lastModified
+  ) {
+    return { changed: true, reason: "last_modified_changed" };
+  }
+  if (
+    remote.contentLength !== null &&
+    remote.contentLength > 0 &&
+    previous.bytes > 0 &&
+    remote.contentLength !== previous.bytes
+  ) {
+    return { changed: true, reason: "size_changed" };
+  }
+  return { changed: false, reason: "unchanged" };
+}
+
+/**
+ * What the probe does with a frozen (`immutable`) archive. Why: a revised archive must not change
+ * published numbers on its own. A new `sha256` pin in `sources.json` means a person accepted the
+ * revision, so the archive is downloaded again; a changed file under the old pin waits for them.
+ */
+export function frozenArchiveState(
+  pinnedSha256: string | undefined,
+  builtSha256: string | undefined,
+  probe: ProbeEvaluation
+): "refetch" | "revised" | "same" {
+  if (!builtSha256 || (pinnedSha256 && pinnedSha256 !== builtSha256)) return "refetch";
+  return probe.changed ? "revised" : "same";
+}
+
+/**
+ * Sends a polite, allowlist-enforced HTTP HEAD request following up to 3 allowlisted redirects.
+ */
+export async function safeHeadRequest(
+  startUrl: string,
+  timeoutMs = 20_000,
+  politenessDelayMs = 1500
+): Promise<RemoteHeadMeta> {
+  const initial = assertAllowedUrl(startUrl);
+  let current = initial.toString();
+  // One deadline for every hop and retry; the shared dispatcher waits out 429 and 5xx itself.
+  const signal = AbortSignal.timeout(timeoutMs);
+
+  for (let hop = 0; hop <= 3; hop++) {
+    assertAllowedUrl(current);
+    if (politenessDelayMs > 0 && hop > 0) {
+      await new Promise((r) => setTimeout(r, politenessDelayMs));
+    }
+    const response = await fetch(current, {
+      method: "HEAD",
+      headers: { "user-agent": USER_AGENT },
+      redirect: "manual",
+      signal,
+      dispatcher: retryingDispatcher,
+    }).catch((err: unknown) => {
+      if ((err as { name?: unknown } | null)?.name !== "TimeoutError") throw err;
+      throw new Error(`Vypršel časový limit HEAD požadavku (${timeoutMs} ms) pro ${startUrl}`, {
+        cause: err,
+      });
+    });
+    await response.body?.cancel().catch(() => {});
+
+    if (isRedirectStatus(response.status)) {
+      const location = response.headers.get("location");
+      if (!location) throw new Error(`Redirect bez hlavičky Location z ${current}`);
+      current = assertAllowedUrl(new URL(location, current).toString()).toString();
+      continue;
+    }
+    if (!response.ok) {
+      throw new Error(`HEAD kontrola selhala (HTTP ${response.status}): ${current}`);
+    }
+    const rawLen = response.headers.get("content-length");
+    const parsedLen = rawLen !== null && rawLen.trim() !== "" ? Number(rawLen) : null;
+    return {
+      finalUrl: current,
+      status: response.status,
+      etag: response.headers.get("etag"),
+      lastModified: response.headers.get("last-modified"),
+      contentLength: parsedLen !== null && Number.isFinite(parsedLen) ? parsedLen : null,
+    };
+  }
+  throw new Error(`Příliš mnoho přesměrování pro HEAD ${startUrl}`);
+}
+
+/**
+ * Reads `FETCH_FORCE` from the refresh workflow: `all`, or the comma list of keys the probe saw
+ * change. Why: the CI cache restores `.local/raw`, and without a forced download a change the probe
+ * found would wait up to a month behind the cache lifetime of its source. A source with a pinned
+ * SHA-256 is never forced: its bytes must match the pin anyway, and a forced download would fail
+ * the whole refresh once the upstream archive moves or disappears (the daily watch reports that).
+ */
+export function fetchForce(value: string | undefined): (key: string, pinned?: boolean) => boolean {
+  const keys = new Set(
+    (value ?? "")
+      .split(",")
+      .map((k) => k.trim())
+      .filter(Boolean)
+  );
+  return (key, pinned = false) => !pinned && (keys.has("all") || keys.has(key));
+}

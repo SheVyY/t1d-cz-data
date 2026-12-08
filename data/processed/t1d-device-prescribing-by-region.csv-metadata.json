@@ -1,0 +1,155 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-device-prescribing-by-region.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle kraje předepisujícího (od 2025)",
+  "dc:description": "Pojištěnec-měsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1086p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a VZP ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "region_code",
+      "device_category",
+      "age_group"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok vykázání prostředku"
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "true = rok ještě není v datech celý (ÚZIS doplňuje čtvrtletně)"
+      },
+      {
+        "name": "months_covered",
+        "titles": "months_covered",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Počet měsíců roku, které soubor NR-04-68 obsahuje"
+      },
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje předepisujícího poskytovatele, nebo multi (více krajů) či unknown (není v NRPZS)"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje předepisujícího"
+      },
+      {
+        "name": "device_category",
+        "titles": "device_category",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Kategorie pomůcky (codelist device_category): insulin_pump, pump_consumables, cgm_sensor, cgm_transmitter_receiver"
+      },
+      {
+        "name": "age_group",
+        "titles": "age_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Věková skupina pojištěnce: 0-19 nebo 20+ (codelist prescribing_age_group)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany soukromí: none, nebo primary (celý řádek skryt primární či doplňkovou ochranou; příznak je záměrně nerozlišuje)"
+      },
+      {
+        "name": "prescribing_sites",
+        "titles": "prescribing_sites",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet různých předepisujících zdravotnických zařízení (IČZ) v buňce"
+      },
+      {
+        "name": "person_months",
+        "titles": "person_months",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pojištěnec-měsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok"
+      },
+      {
+        "name": "mean_monthly_persons",
+        "titles": "mean_monthly_persons",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Průměr pojištěnců za měsíc: person_months / months_covered; horní odhad počtu lidí, protože člověk s více kódy v měsíci se počítá víckrát"
+      },
+      {
+        "name": "quantity",
+        "titles": "quantity",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Vykázané množství (balení nebo kusy, sčitatelné)"
+      },
+      {
+        "name": "reimbursement_czk",
+        "titles": "reimbursement_czk",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Úhrada zdravotních pojišťoven v Kč (uhrada_ZP, sčitatelné)"
+      }
+    ]
+  }
+}

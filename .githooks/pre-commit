@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+set -e
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --no-banner --redact --log-level error
+else
+  echo "Upozornění: gitleaks není v PATH; lokální kontrola tajemství přeskočena (CI ji spustí povinně)." >&2
+fi
+
+pnpm format:check
+pnpm check-types

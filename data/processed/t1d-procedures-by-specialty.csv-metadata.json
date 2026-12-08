@@ -1,0 +1,114 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-procedures-by-specialty.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-78: Výkony u hlavní diagnózy E10 podle lékařských odborností (2021–2025)",
+  "dc:description": "Roční přehled vykázaných výkonů s hlavní diagnózou E10 rozdělený podle 14 ověřených odborností (103 diabetologie, 104 endokrinologie, 301 ambulantní pediatrie, 3F1 lůžková pediatrie, 705 oftalmologie, 801 biochemie aj.). METODIKA ÚZIS (NR-04-78): Sloupec max_unique_patients_single_code udává dolní mez unikátních pacientů (maximum přes kódy v dané odbornosti); počty pacientů napříč kódy nikdy nesčítejte. Odbornost 302 v číselníku MZČR je dětská neurologie, nikoliv dětská diabetologie (dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "specialty_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok vykázání výkonu"
+      },
+      {
+        "name": "specialty_code",
+        "titles": "specialty_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Kód odbornosti dle číselníku MZČR/VZP (např. 103, 301, 705)"
+      },
+      {
+        "name": "specialty_name_cs",
+        "titles": "specialty_name_cs",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Český název lékařské odbornosti"
+      },
+      {
+        "name": "specialty_name_en",
+        "titles": "specialty_name_en",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Anglický název lékařské odbornosti"
+      },
+      {
+        "name": "distinct_procedure_codes",
+        "titles": "distinct_procedure_codes",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Počet různých kódů výkonů vykázaných v dané odbornosti na dg. E10"
+      },
+      {
+        "name": "total_quantity",
+        "titles": "total_quantity",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Celkový objem vykázaných výkonů (množství, sčitatelné)"
+      },
+      {
+        "name": "total_contacts",
+        "titles": "total_contacts",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Součet vykázaných kontaktů přes výkony (nikoliv unikátní osoby)"
+      },
+      {
+        "name": "total_points",
+        "titles": "total_points",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Celkový počet vykázaných bodů SZV (sčitatelné)"
+      },
+      {
+        "name": "max_unique_patients_single_code",
+        "titles": "max_unique_patients_single_code",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Maximum unikátních pacientů na 1 výkon v odbornosti (dolní mez osob)"
+      },
+      {
+        "name": "top_procedure_code",
+        "titles": "top_procedure_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Kód výkonu s nejvyšším počtem unikátních pacientů v odbornosti"
+      }
+    ]
+  }
+}

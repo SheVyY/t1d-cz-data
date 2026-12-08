@@ -1,0 +1,594 @@
+site_id,name,facility_type,facility_kind,adult,paediatric,region_code,district_code,municipality,street,postcode,lat,lon,phone,web
+117874,Středisko lékařské péče spol. s r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 6,Milady Horákové 116/109,16000,50.097082,14.405066,+420233356158,https://www.marjanka.cz
+117970,Institut civilizačních chorob s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 1,Politických vězňů 1531/9,11000,50.082947,14.429341,+420224227705,
+119448,Milan Kvapil s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 11,Michnova 1622/4,14900,50.031332,14.520622,+420272917011,https://www.diabetologiepraha4.cz/
+119914,"Remedis, s.r.o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 4,Vladimírova 197/10,14000,50.062622,14.442717,,http://www.remedis.cz/
+120130,"ENDODIAB, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 22,Nové náměstí 1440/2a,10400,50.032709,14.599319,,http://endokrinologie-diabetologie.cz
+120331,"Centrum prevence, z.s.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 11,Starochodovská 1750/91,14900,50.032835,14.498394,,http://www.centrumprevence.cz/
+120344,MEDOP s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Krškova 807/21,15200,50.033162,14.374983,+420251810049,https://www.opocensky.eu
+120514,Diabetes s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 5,Krškova 807/21,15200,50.033162,14.374983,,http://www.diasro.cz
+120541,OB klinika a.s.,Specializovaná nemocnice,hospital,true,false,CZ010,CZ0100,Praha 3,Pod Krejcárkem 975/2,13000,50.096764,14.477185,,https://www.obklinika.cz
+120584,ARCHADIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 10,Slunečná 2101/2,10000,50.0801,14.490434,+420274770161,
+120677,"Medica CZ, a.s.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 11,Michnova 1622/4,14900,50.031332,14.520622,,
+120783,Salubra s r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 13,Seydlerova 2451/8,15800,50.050782,14.347378,+420232001001,http://www.salubra.cz
+120930,MEDISARK s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 4,Za Jalovým dvorem 1949/7a,14200,50.015533,14.457979,+420241471929,http://www.medisark.cz
+121119,Endokrinologický ústav,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 1,Národní 139/8,11000,50.081307,14.415319,+420224905276,http://www.endo.cz
+121230,Salveo Praha s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 7,Tovární 1342/12,17000,50.102387,14.446566,+420212343023,http://www.diabetologie-praha7.cz
+121432,Diaporadna s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 13,Seydlerova 2451/8,15800,50.050782,14.347378,+420296113262,http://www.Diaporadna.cz
+121674,"PeMedica.CZ, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 13,Hostinského 1533/4,15500,50.046216,14.314913,+420235516567,https://pemedica.cz
+121876,Vnitřní a všeobecné lékařství s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 15,Tenisová 981/10,10200,50.049491,14.545345,,http://ordinace-hostivar.cz
+121877,Fakultní Thomayerova nemocnice,Fakultní nemocnice,hospital,true,false,CZ010,CZ0100,Praha 4,Vídeňská 800,14000,50.029776,14.457823,+420261081111,http://www.ftn.cz
+121971,Institut klinické a experimentální medicíny,Nemocnice,hospital,true,false,CZ010,CZ0100,Praha 4,Vídeňská 1958/9,14000,50.022795,14.463013,+420261361111,https://ikem.cz
+122047,online24 s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 2,Karlovo náměstí 325/7,12000,50.074772,14.418701,+420222929919,http://www.on-line24.cz
+122254,Všeobecná fakultní nemocnice v Praze,Fakultní nemocnice,hospital,true,false,CZ010,CZ0100,Praha 2,U nemocnice 499/2,12800,50.073442,14.420987,+420224961111,https://www.vfn.cz/
+122501,Fakultní nemocnice Bulovka,Fakultní nemocnice,hospital,true,true,CZ010,CZ0100,Praha 8,Budínova 67/2,18000,50.115385,14.46408,+420266081111,http://www.bulovka.cz
+122644,"Všeobecná fakultní nemocnice v Praze, III. interní klinika",Fakultní nemocnice,hospital,true,false,CZ010,CZ0100,Praha 2,U nemocnice 504/1,12800,,,+420224961111,https://www.vfn.cz/
+122664,Diaspot s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 2,Karlovo náměstí 325/7,12000,50.074772,14.418701,,
+122794,Fakultní nemocnice Královské Vinohrady,Fakultní nemocnice,hospital,true,true,CZ010,CZ0100,Praha 10,Šrobárova 1150/50,10000,50.075718,14.475425,+420267162200,https://fnkv.cz
+122921,DIAINMED s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 10,Krupská 1978/28,10000,50.06794,14.498513,+420274771534,
+122967,Endokrinologie Praha s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 20,Lhotská 2071/1,19300,50.112091,14.60161,,https://www.endopraha.cz
+122983,Diabet2 s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 1,Revoluční 765/19,11000,50.091637,14.427372,+420224810592,https://www.diabetologiepraha1.cz
+123097,ENDOCARE s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 4,Třeboňská 530/4,14000,50.04318,14.456997,,http://www.endocare.cz
+123210,DiaGolfová s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 15,Golfová 910/10,10200,50.048994,14.547002,,http://www.diabetologie-burdova.cz
+123277,"Fakultní nemocnice Motol a Homolka, Motol",Fakultní nemocnice,hospital,true,true,CZ010,CZ0100,Praha 5,V úvalu 84/1,15000,50.072659,14.34055,+420224431111,http://www.fnmotol.cz
+123344,Endokrinologie s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 1,Mezibranská 1367/21,11000,50.079001,14.42965,+420973202878,http://www.stitna-zlaza.info/
+123410,Ústav pro péči o matku a dítě,Nemocnice,hospital,true,false,CZ010,CZ0100,Praha 4,Podolské nábřeží 157/36,14700,50.06213,14.419256,+420296511111,http://www.upmd.cz
+123476,WENKARD s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 8,Mazurská 484/2,18100,50.126793,14.415582,,http://www.wenkard.cz
+123539,Medicínské centrum Anděl s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Karla Engliše 3221/2,15000,50.070191,14.402132,+420257311392,
+189872,EDI ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 17,Žufanova 1113/3,16300,50.068401,14.308173,+420235311875,
+189893,Allmeda s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 4,Třeboňská 530/4,14000,50.04318,14.456997,,
+190138,Vinohradské ambulantní zařízení s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 3,Vinohradská 1513/176,13000,50.078063,14.469668,+420220580451,http://www.vinohradskaambulance.cz
+190198,ADIAMS s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 17,Žufanova 1114/1,16300,50.068249,14.308159,,https://www.diabetologie-sebkova.wz.cz
+190306,Poliklinika Spořilov s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 14,Vajgarská 1141,19800,50.101605,14.554044,,
+190312,Endokrinologická ambulance Praha s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 14,Vajgarská 1141,19800,50.101605,14.554044,+420281021270,
+190313,Endokrinologie Černý Most s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 14,Generála Janouška 902/17,19800,50.106864,14.572072,+420281918858,http://www.endokrinologiecernymost.cz
+190332,Endosyn s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 8,Tišická 396/1,18100,50.140374,14.431466,,
+190429,Ordinace Lhotka s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 12,Zárubova 498/31,14200,50.015196,14.435226,+420241729562,http://www.ordinace-lhotka.cz
+190494,Saint Medical s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 11,Chomutovická 1444/2,14900,50.023392,14.513427,,https://saintmedical.cz/
+190576,AmbiCare Endokrinologie s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 11,Hviezdoslavova 519/10,14900,50.033136,14.525805,+420272916639,
+190637,"Mediclinic a.s., poliklinika Vajgarská",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 14,Vajgarská 1141,19800,50.101605,14.554044,,http://www.mediclinic.cz
+190809,"MEDICON a.s., Poliklinika Sokolovská",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 9,Sokolovská 810/304,19000,50.108277,14.494529,,http://www.mediconas.cz
+190810,"MEDICON a.s., Poliklinika Budějovická",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 4,Antala Staška 1670/80,14000,50.042525,14.451073,,http://www.mediconas.cz
+190834,"GYMUNO, spol. s r.o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 4,Kischova 1732/5,14000,50.056207,14.433116,+420222265420,http://www.gymuno.cz
+191232,"Canadian Medical s.r.o., Pankrác House",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 4,Lomnického 1705/5,14000,50.057097,14.432599,+420222300300,http://canadian.cz
+191233,"Canadian Medical s.r.o., Palác YMCA",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 1,Na Poříčí 1041/12,11000,50.08899,14.431266,+420222300300,http://canadian.cz
+191277,"Program H plus, a.s.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Kartouzská 3274/10,15000,50.073417,14.401091,+420227071172,http://programhplus.cz
+191389,Centrum zdraví Smíchov s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 8,Zenklova 340/22,18000,50.104367,14.473307,+420277000222,https://www.zdravismichov.cz/
+191411,MedKrup s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 1,Palackého 720/5,11000,50.081135,14.423129,,
+191434,Městská poliklinika Praha,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 1,Spálená 78/12,11000,50.080292,14.419942,+420222924213,https://www.prahamp.cz
+192248,Diabetologie Praha s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 10,Slunečná 2101/2,10000,50.0801,14.490434,+420274770163,
+192456,Endokrinologové s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 10,Nedvězská 2223/29,10000,50.068854,14.504578,,
+193024,VÁCLAVKA spol. s r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Musílkova 308/55,15000,50.067669,14.364584,+420257210677,http://www.vaclavka-medical.cz
+205231,Nemocnice Na Františku,Nemocnice,hospital,true,false,CZ010,CZ0100,Praha 1,Na Františku 847/8,11000,50.092788,14.421405,+420222801331,http://www.nnfp.cz
+205279,"Všeobecná fakultní nemocnice v Praze, Fakultní poliklinika",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 2,Karlovo náměstí 554/32,12000,50.076435,14.421127,+420224961111,https://www.vfn.cz/
+205345,CLINICUM a.s.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 9,Sokolovská 810/304,19000,50.108277,14.494529,,http://www.mediconas.cz
+205591,IDE s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 17,Žufanova 1113/3,16300,50.068401,14.308173,,http://www.ide-ambulance.cz
+205718,Nemocnice Milosrdných sester sv. Karla Boromejského v Praze,Nemocnice,hospital,true,false,CZ010,CZ0100,Praha 1,Vlašská 336/36,11800,50.087039,14.396235,+420257197100,http://www.nmskb.cz
+206229,"Interna a diabetologie, Praha - Smíchov s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 5,Stroupežnického 529/6,15000,50.069383,14.403464,+420257329561,
+207015,ATODA Medical spol. s r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 7,U průhonu 800/13,17000,50.105237,14.451123,,https://atodamedical.cz
+207179,"COMFORT CARE, a.s.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 11,Kloknerova 1245/1,14800,50.034005,14.485655,,http://www.comfortcare.cz
+208650,Václav Zamrazil s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 17,Žufanova 1113/3,16300,50.068401,14.308173,,
+209812,"Centrum pohybové medicíny Pavla Koláře, a.s.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Walterovo náměstí 329/2,15800,50.056149,14.372133,+420272192447,https://www.cpmpk.cz
+209928,"EUC Klinika Praha a.s., Poliklinika Kartouzská 10",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Kartouzská 3274/10,15000,50.073417,14.401091,,http://www.eucklinika.cz
+209929,"EUC Klinika Praha a.s., Poliklinika Opatovská",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 11,Opatovská 1763/11,14900,50.025995,14.517797,,http://www.eucklinika.cz
+209934,"EUC Klinika Praha a.s., Poliklinika Šustova",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 11,Šustova 1930/2,14800,50.027464,14.489334,,http://www.eucklinika.cz
+210864,"ENDOTRIAL, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 10,Nové náměstí 1440/2a,10400,50.032709,14.599319,,http://www.endokrinologie-diabetologie.cz
+211171,Endokrinologie Klánovice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 9,Axmanova 131/1,19014,50.089925,14.666132,,
+222225,"MEDICON a.s., ordinace Plynární",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 7,Plynární 1617/10,17000,50.107687,14.442629,,http://www.mediconas.cz
+222861,"DIAKLEZA, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 6,Stamicova 1968/21,16200,50.08978,14.357893,+420233018403,https://www.diakleza.cz
+223234,DiaVize s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 4,Budějovická 778/3a,14000,50.048935,14.443239,,https://www.diavize.cz
+223958,Centrum zdraví Smíchov s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Nádražní 762/32,15000,50.061491,14.409517,+420277000222,https://www.zdravismichov.cz/
+224252,"RENEA VITA, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 2,Sokolská 1662/35,12000,50.07575,14.428944,,
+225921,JMT Interna s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 4,Táborská 321/59,14000,50.062987,14.441409,,
+226107,"FLEDIP, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 6,Na dlouhém lánu 563/11,16000,50.096513,14.365044,,
+226454,IDE s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 5,Ke Koulce 919/7,15000,50.061741,14.404193,,http://www.ide-ambulance.cz
+226471,"Canadian Medical s.r.o., AFI",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 6,Evropská 859/115a,16000,50.095718,14.348466,+420222300300,http://canadian.cz
+226472,"Canadian Medical s.r.o., The Park",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 4,V parku 2308/8,14800,50.028448,14.493124,+420222300300,http://canadian.cz
+226752,ISCARE a.s.,Nemocnice,hospital,true,false,CZ010,CZ0100,Praha 9,Českomoravská 2510/19,19000,50.103275,14.495638,+420234770245,http://www.iscare.cz
+227530,"Klinika JL - AS, s.r.o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,V hůrkách 1296/10,15800,50.049508,14.345682,,
+227531,"Klinika JL - AS, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Sluneční náměstí 2588/15,15800,50.05026,14.343288,,
+228416,MyClinic s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,true,CZ010,CZ0100,Praha 6,Generála Píky 430/26,16000,50.098682,14.388666,+420220510406,
+238873,NH Hospital a.s.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Bucharova 1281/2,15800,50.04979,14.352147,+420251627500,https://www.nemocnice-horovice.cz
+238906,Concierge Medicine Europe s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 4,Pujmanové 1753/10a,14000,50.049901,14.43527,,
+239121,Premier Clinic s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 1,Jungmannova 26/15,11000,50.080717,14.422255,,
+239500,Endokrinologie Dejvice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 6,Jugoslávských partyzánů 1089/15,16000,50.10638,14.394383,+420233326974,https://www.endodejvice.cz
+239890,"Diabetologie a endokrinologie, J.Venerová s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 6,Pod Marjánkou 1906/12,16900,50.084747,14.366176,,
+240681,"Medica CZ, a.s.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 3,Seifertova 612/89,13000,50.084243,14.45249,,
+240863,Endohope klinika s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 5,Kartouzská 204/6,15000,50.074277,14.40154,+420296239000,https://www.endohope.cz
+241550,VasMedic s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Moulíkova 3286/1b,15000,50.060063,14.410632,+420220610614,https://www.vasmedic.cz
+242848,DiaTime s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 10,Jabloňová 2992/8,10600,50.056221,14.497044,+420267295346,
+242862,TreDia s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 3,Hartigova 2427/205,13000,50.092857,14.486185,,
+242863,TreDia s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 9,Axmanova 131/1,19014,50.089925,14.666132,,
+242864,TreDia s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 8,Čumpelíkova 1764/2,18200,50.126633,14.4614,,
+242887,Distribuovaná Klinika s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 10,Plaňanská 573/1,10800,50.080216,14.501243,,https://www.distribuovana-klinika.cz/
+242910,Endin s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 4,Božkovská 2967/4,14100,50.04501,14.487023,+420272655448,
+245272,"AGROMED,spol. s r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 6,Čílova 303/10,16200,50.089076,14.347086,+420222268912,
+245564,First Private HC s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 4,Šustova 1930/2,14800,50.027464,14.489334,,
+245588,GALEN CLINIC s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 10,Benešovská 1922/2,10100,50.07486,14.45972,,
+245847,EndoDiaCentrum s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 1,Palackého 720/5,11000,50.081135,14.423129,,https://medicacentrum.cz/diabetologie/
+246313,MedKrup s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 9,Mladoboleslavská 514,19017,50.144763,14.580951,,
+246559,"Program H plus, a.s.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 9,Sokolovská 810/304,19000,50.108277,14.494529,+420227071172,http://programhplus.cz
+247577,Praglandia s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Nádražní 3368/30a,15000,50.061296,14.409925,,
+247617,"PULS, s.r.o.",Zdravotnické středisko,polyclinic,true,false,CZ010,CZ0100,Praha 8,Chlumčanského 497/5,18000,50.114645,14.467608,,http://www.zspuls.cz
+247806,Proendo ordinace s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 3,Hartigova 2427/205,13000,50.092857,14.486185,,
+248029,MEDIRECO CLINIC s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 2,Blanická 553/16,12000,50.075692,14.439189,+420241241241,https://www.medirecoclinic.cz/
+248228,Medica Mente Clinic Group s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 1,Bolzanova 1679/3,11000,50.086099,14.43546,+420253253252,https://www.medicamente.cz
+248353,Red Clinic s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 7,Jankovcova 788/16,17000,50.109635,14.452907,+420220770123,https://dobroclinic.cz/cz/
+259145,ENDIA Smíchov s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 8,Sokolovská 5/49,18600,50.09277,14.445141,,
+259146,ENDIA Smíchov s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 5,Šiklové 3385/4,15000,50.067368,14.406346,,
+259692,"Dopravní zdravotnictví a.s., Poliklinika Italská",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 2,Italská 1800/35,12000,50.080041,14.437535,+420221087405,http://www.poliklinika.agel.cz
+259781,Dialn s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 9,Kytlická 779/19,19000,50.125891,14.505599,,
+259934,Diantel s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 7,Františka Křížka 683/22,17000,50.09954,14.430599,,
+260607,VK Polymedica s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 4,Michnova 1622/4,14900,50.031332,14.520622,,
+260608,VK Polymedica s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 3,Seifertova 612/89,13000,50.084243,14.45249,,
+260988,"Fakultní nemocnice Motol a Homolka, Homolka",Fakultní nemocnice,hospital,true,false,CZ010,CZ0100,Praha 5,Roentgenova 37/2,15000,50.074659,14.353336,+420224431111,http://www.fnmotol.cz
+261421,"Sanixtra CZ, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 5,Šiklové 3385/4,15000,50.067368,14.406346,,
+261715,Diabetcare s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 4,Krčská 1079/59,14000,50.042288,14.441628,,
+261716,Diabetcare s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 5,Elišky Přemyslovny 1325,15600,49.964648,14.382338,,
+261727,Penta Clinic s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ010,CZ0100,Praha 8,Křižíkova 2136/2a,18600,50.089562,14.43851,,https://pentahospitals.cz
+261766,Mitogena s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 5,Radlická 520/117,15800,50.048199,14.354623,,
+262456,WENKARD s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 1,Vítězná 443/12,11800,50.081307,14.405861,,http://www.wenkard.cz
+262501,Garmut s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 7,Plynární 1617/10,17000,50.107687,14.442629,,
+262691,Plendia s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ010,CZ0100,Praha 3,Kubelíkova 1250/16,13000,50.08177,14.447927,,
+82558,Ústřední vojenská nemocnice - Vojenská fakultní nemocnice Praha,Fakultní nemocnice,hospital,true,false,CZ010,CZ0100,Praha 6,U vojenské nemocnice 1200/1,16200,,,+420973208333,http://www.uvn.cz
+146901,"INNERA, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ0201,Benešov,Tyršova 828,25601,49.78136,14.683505,,http://www.innera.cz
+147733,"Nemocnice Rudolfa a Stefanie Benešov, a.s., nemocnice Středočeského kraje",Nemocnice,hospital,true,false,CZ020,CZ0201,Benešov,Máchova 400,25601,49.786171,14.679172,+420317756111,http://www.hospital-bn.cz
+147734,"Nemocnice Rudolfa a Stefanie Benešov, a.s., nemocnice Středočeského kraje, odborné ambulance",Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0201,Vlašim,Lidická 1715,25801,49.701456,14.898445,+420317756111,http://www.hospital-bn.cz
+148129,E - med s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0201,Benešov,Malé náměstí 1700,25601,49.782781,14.691152,+420317725165,http://www.genetikabenesov.cz
+148725,Endokrinologie s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0201,Benešov,Konopišťská 1205,25601,49.780565,14.677495,+420973202878,http://www.stitna-zlaza.info/
+205268,"INNERA, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ0201,Votice,Komenského nám. 155,25901,49.638693,14.641063,,http://www.innera.cz
+147664,"NH Hospital a.s., Nemocnice Hořovice",Nemocnice,hospital,true,false,CZ020,CZ0202,Hořovice,K Nemocnici 1106/14,26801,49.840654,13.915584,+420251627500,https://www.nemocnice-horovice.cz
+227361,Medicentrum Beroun a.s.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0202,Beroun,Politických vězňů 40,26601,49.96396,14.06947,,http://www.medicentrum.cz
+243887,"Interní, diabetologická a endokrinologická ambulance s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0202,Hořovice,Komenského 49/6,26801,49.834351,13.904482,,
+259604,Dětská endokrinologie s.r.o.,Samostatná ordinace lékaře specialisty,practice,false,true,CZ020,CZ0202,Beroun,Plzeňská 95/44,26601,49.96131,14.066125,,
+146936,EUC Klinika Kladno s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0203,Kladno,Huťská 211,27201,50.148528,14.106686,+420312619110,http://www.eucklinika.cz
+146943,"Oblastní nemocnice Kladno, a.s., nemocnice Středočeského kraje",Nemocnice,hospital,true,false,CZ020,CZ0203,Kladno,Vančurova 1548,27201,50.140925,14.088891,+420312606111,http://www.nemocnicekladno.cz
+147438,Interní a endokrinologická ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0203,Kladno,Maroldova 1967,27201,50.143797,14.092283,+420312615132,http://intendo.cz
+147762,DIABETOLOGIE s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0203,Kladno,K nemocnici 2814,27201,50.143696,14.093281,,
+148193,Nemocnice Slaný,Nemocnice,hospital,true,false,CZ020,CZ0203,Slaný,Politických vězňů 576,27401,50.234467,14.083968,+420312575110,https://nemsl.cz
+148239,"KONPRAX, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ0203,Braškov,Dukelská 11,27351,50.102134,14.100561,+420314008138,http://www.konprax.cz
+148472,Caprimulgus s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0203,Slaný,Smetanovo náměstí 1358/3,27401,50.232678,14.084712,,
+148756,Endokrinologie Kladno s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0203,Kladno,K nemocnici 2814,27201,50.143696,14.093281,+420312615151,
+240708,"Medica CZ, a.s.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0203,Kladno,K nemocnici 2814,27201,50.143696,14.093281,,
+240709,"Medica CZ, a.s",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ0203,Kladno,Unhošťská 2533,27201,50.130523,14.124825,,
+245799,Dianek s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0203,Kladno,Polská 2334,27201,50.131971,14.127152,,https://www.dianek.cz
+248583,"KONPRAX, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ0203,Kladno,Milady Horákové 2764,27201,50.122823,14.125229,+420314008138,http://www.konprax.cz
+147753,"Oblastní nemocnice Kolín, a.s., nemocnice Středočeského kraje",Nemocnice,hospital,true,false,CZ020,CZ0204,Kolín,Žižkova 146,28002,50.020497,15.197476,+420321756111,http://www.nemocnicekolin.cz
+244025,InDiaS s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0204,Český Brod,Žižkova 297,28201,50.073468,14.852534,,
+245927,Sdružená ambulantní péče Vysočina s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0204,Kolín,Plynárenská 671,28002,50.021941,15.211392,,
+261816,Diabetologická a interní ambulance Kolín s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0204,Kolín,Kremličkova 990,28002,50.023922,15.182531,,
+147740,Městská nemocnice Čáslav,Nemocnice,hospital,true,false,CZ020,CZ0205,Čáslav,Jeníkovská 348/17,28601,49.904235,15.400728,+420327305111,http://nemcaslav.cz
+147994,"Oblastní nemocnice Kolín, a.s., nemocnice Středočeského kraje, Nemocnice Kutná Hora",Nemocnice,hospital,true,false,CZ020,CZ0205,Kutná Hora,Vojtěšská 237/26,28401,49.946131,15.253492,+420321756111,http://www.nemocnicekolin.cz
+149006,"ENIDIA Spektrum, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0205,Čáslav,Husova 128/2,28601,49.912986,15.392558,+420327314608,https://enidia-spektrum.cz
+243164,Kutná Hora Medical s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0205,Kutná Hora,Kouřimská 915,28401,49.946085,15.25292,,
+146961,HELA - CZ spol. s r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ0206,Kralupy nad Vltavou,Nerudova 1093,27801,50.239314,14.307868,,http://www.hela-cz.cz
+146964,Metabolické centrum s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0206,Mělník,Nemocniční 487/16,27601,50.348607,14.48675,,
+147725,"Mělnická zdravotní, a.s., Nemocnice Mělník",Nemocnice,hospital,true,false,CZ020,CZ0206,Mělník,Pražská 528/29,27601,50.347123,14.48414,+420315639111,http://www.nemocnice-melnik.cz
+149196,DIABET HELP s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0206,Kralupy nad Vltavou,Žižkova 81,27801,50.239702,14.312726,+420312241058,https://diabetologie-kralupy.cz
+241622,Endokrinologie Kralupy s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0206,Kralupy nad Vltavou,Mostní 934,27801,50.242847,14.312496,,
+147975,"Oblastní nemocnice Mladá Boleslav, a.s., nemocnice Středočeského kraje",Nemocnice,hospital,true,false,CZ020,CZ0207,Mladá Boleslav,tř. Václava Klementa 147/23,29301,50.417764,14.911889,+420326742111,http://www.klaudianovanemocnice.cz
+147981,"Oblastní nemocnice Mladá Boleslav, a.s., nemocnice Středočeského kraje",Nemocnice,hospital,false,true,CZ020,CZ0207,Mladá Boleslav,Boženy Němcové 452/10,29301,50.417359,14.910179,+420326742111,http://www.klaudianovanemocnice.cz
+148168,DIAMED MB s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0207,Mladá Boleslav,Jičínská 1342,29301,50.410954,14.927924,,
+149187,"Oblastní nemocnice Mladá Boleslav,a.s., nemocnice Středočeského kraje, odborné ambulance",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0207,Mnichovo Hradiště,Jana Švermy 395,29501,50.520436,14.973626,+420326742111,http://www.klaudianovanemocnice.cz
+208334,RESO MB s.r.o.,Samostatná ordinace lékaře specialisty,practice,false,true,CZ020,CZ0207,Mladá Boleslav,náměstí Míru 24,29301,50.411989,14.906649,,http://reso-mb.cz/
+227862,DIA IKAR s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0207,Benátky nad Jizerou,163,29471,50.291661,14.843955,,
+147723,"Nemocnice Nymburk s.r.o.,odborné ambulance",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0208,Nymburk,Velké Valy 237/16,28802,50.185906,15.036727,+420325505111,http://www.nemnbk.cz
+147974,Městská nemocnice Městec Králové a.s.,Nemocnice,hospital,true,false,CZ020,CZ0208,Městec Králové,Prezidenta Beneše 343,28903,50.2053,15.28869,+420325643271,http://www.nemmk.cz
+245889,DIA Ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0208,Nymburk,Okružní 2160,28802,50.187575,15.024297,,
+247766,Dia Poděbrady s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0208,Poděbrady,Dukelská 1519,29001,50.144984,15.129585,,
+147020,Nemocnice AGEL Říčany a.s.,Nemocnice,hospital,true,false,CZ020,CZ0209,Říčany,Smiřických 315/26,25101,49.995957,14.67484,+420323627520,https://nemocnicericany.agel.cz/
+147731,"PP Hospitals, s.r.o., Nemocnice Brandýs nad Labem",Nemocnice,hospital,true,false,CZ020,CZ0209,Brandýs nad Labem-Stará Boleslav,Brázdimská 1000/3,25001,50.18823,14.65215,+420326746511,http://www.nemocnicebrandysnadlabem.cz
+148903,DIACENTRUM Brandýs n.L. s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0209,Brandýs nad Labem-Stará Boleslav,Jiřího Wolkera 603/1,25001,50.182852,14.654948,,https://www.diacentrumbnl.cz
+209732,DIARESEARCH s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0209,Brandýs nad Labem-Stará Boleslav,Jiřího Wolkera 603/1,25001,50.182852,14.654948,,
+242247,Endokrinologie Říčany s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ0209,Říčany,Masarykovo nám. 58/36,25101,49.992196,14.656403,,
+242779,Distribuovaná Klinika s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0209,Říčany,Štefánikova 415/4,25101,49.993639,14.660084,,https://www.distribuovana-klinika.cz/
+242781,Distribuovaná Klinika s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ0209,Brandýs nad Labem-Stará Boleslav,Jiřího Wolkera 603/1,25001,50.182852,14.654948,,https://www.distribuovana-klinika.cz/
+148316,"Centrum zdraví Dolní Břežany, a.s.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ020A,Dolní Břežany,Dělnická 120,25241,49.966834,14.459325,+420245006450,http://www.poliklinikabrezany.cz
+191990,DIABET HELP s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ020A,Velké Přílepy,Haškova 783,25264,50.160956,14.304887,+420312241058,https://diabetologie-kralupy.cz
+240711,"Medica CZ, a.s",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ020A,Hostivice,Husovo náměstí 6,25301,50.07968,14.257228,,
+259965,Diavital Jesenice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ020A,Jílové u Prahy,Rudných dolů 291,25401,49.896393,14.492471,,
+259966,Diavital Jesenice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ020A,Jesenice,Říčanská 1177,25242,49.969081,14.529095,,
+260757,VK Polymedica s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ020A,Hostivice,Husovo náměstí 6,25301,50.07968,14.257228,,
+147041,Středisko zdraví spol. s r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ020B,Dobříš,Pražská 38,26301,49.781144,14.175694,+420318523330,http://strediskozdravi.cz/
+147663,Nemocnice Na Pleši s.r.o.,Nemocnice,hospital,true,false,CZ020,CZ020B,Nová Ves pod Pleší,110,26204,49.833655,14.286169,+420318541444,http://www.naplesi.cz
+147749,"Oblastní nemocnice Příbram, a.s.",Nemocnice,hospital,true,false,CZ020,CZ020B,Příbram,Gen. R. Tesaříka 80,26101,49.691772,14.01045,+420318641123,http://nemocnicepribram.cz
+192947,Milan Kvapil s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ020B,Příbram,Čechovská 57,26101,49.675719,14.000469,+420272917011,https://www.diabetologiepraha4.cz/
+205271,"INNERA, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ020B,Sedlčany,Růžová 322,26401,49.658317,14.428425,,http://www.innera.cz
+223085,Milan Kvapil s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ020B,Příbram,Politických vězňů 523,26101,49.680126,13.99968,+420272917011,https://www.diabetologiepraha4.cz/
+227388,"INNERA, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ020,CZ020B,Sedlčany,Tyršova 159,26401,49.658929,14.426875,,http://www.innera.cz
+262796,Lékař Teplice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ020B,Dobříš,Pražská 38,26301,49.781144,14.175694,+420417537315,http://www.lekarteplice.cz/
+206061,Masarykova nemocnice Rakovník s.r.o.,Nemocnice,hospital,true,false,CZ020,CZ020C,Rakovník,Dukel. hrdinů 200,26901,50.108023,13.715389,+420313525111,http://www.nemorako.cz
+206062,"Masarykova nemocnice Rakovník s.r.o., Poliklinika Nové Strašecí",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ020,CZ020C,Nové Strašecí,Čsl. armády 414,27101,50.149924,13.903776,+420313525111,http://www.nemorako.cz
+225689,"ENDIIN, s. r. o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ020,CZ020C,Nové Strašecí,Čsl. armády 414,27101,50.149924,13.903776,,
+123856,EUC Klinika České Budějovice s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ031,CZ0311,České Budějovice,Matice školské 1786/17,37001,48.966603,14.476092,+420387730229,http://www.eucklinika.cz
+124907,"Nemocnice České Budějovice, a.s.",Nemocnice,hospital,true,false,CZ031,CZ0311,České Budějovice,B. Němcové 585/54,37001,48.960705,14.469418,+420387871111,http://www.nemcb.cz
+194311,Diabetologie České Budějovice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0311,České Budějovice,Matice školské 1786/17,37001,48.966603,14.476092,,
+224462,Obezitologie CB s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0311,České Budějovice,České Vrbné 2403,37011,48.999699,14.449828,,
+224467,DIACLINIC s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0311,České Budějovice,Matice školské 1786/17,37001,48.966603,14.476092,,
+246589,Diabetologické a podiatrické centrum České Budějovice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0311,České Budějovice,České Vrbné 2403,37011,48.999699,14.449828,,
+124600,"Nemocnice Český Krumlov, a.s.",Nemocnice,hospital,true,false,CZ031,CZ0312,Český Krumlov,Nemocniční 429,38101,48.811469,14.326703,+420380761111,http://www.nemck.cz
+240876,Krumendo s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0312,Český Krumlov,Na Moráni 346,38101,48.812888,14.32462,,
+247099,ID Ordi s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0312,Kaplice,Gen. Fanty 25,38241,48.739929,14.487368,,
+124930,"Nemocnice Jindřichův Hradec, a.s.",Nemocnice,hospital,true,false,CZ031,CZ0313,Jindřichův Hradec,U Nemocnice 380,37701,49.138977,15.003918,+420384376111,http://www.nemjh.cz
+125881,ZaPa Vysočina s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0313,Studená,Počátecká 310,37856,49.187855,15.284803,,http://paus-ordinace.cz
+167914,DIADAČ s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0313,Dačice,Antonínská 85,38001,49.075861,15.431131,,
+178660,KARDIA JH s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0313,Jindřichův Hradec,U Nemocnice 380,37701,49.138977,15.003918,,http://kardia-jh.cz
+123643,"Nemocnice Písek, a.s.",Nemocnice,hospital,true,false,CZ031,CZ0314,Písek,Karla Čapka 589,39701,49.302892,14.156088,+420382772001,http://www.nemopisek.cz
+124693,"Poliklinika Milevsko, spol. s r.o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ031,CZ0314,Milevsko,Jeřábkova 158,39901,49.452907,14.361213,+420382503222,http://poliklinika-milevsko.cz
+167874,"Diakom, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0314,Písek,Karla Čapka 2459,39701,49.303737,14.155454,,
+224245,ENDOKRINO s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0314,Písek,Drlíčov 150/14,39701,49.306698,14.147761,,
+124824,"Nemocnice Strakonice, a.s., odborné ambulance",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ031,CZ0316,Blatná,Jana Wericha 502,38801,49.430788,13.883387,+420383314111,http://www.nemst.cz
+124964,"Nemocnice Strakonice, a.s., odborné ambulance",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ031,CZ0316,Vodňany,Jiráskova 116,38901,49.146661,14.176316,+420383314111,http://www.nemst.cz
+125017,"Nemocnice Strakonice, a.s.",Nemocnice,hospital,true,false,CZ031,CZ0316,Strakonice,Radomyšlská 336,38601,49.265552,13.907037,+420383314111,http://www.nemst.cz
+126508,"MEDICALPRAX, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0316,Strakonice,Bezděkovská 186,38601,49.256097,13.909521,+420383328058,
+124725,"Nemocnice Tábor, a.s.",Nemocnice,hospital,true,false,CZ031,CZ0317,Tábor,Kpt. Jaroše 2000/10,39003,49.417914,14.653847,+420381608111,https://www.nemta.cz
+223690,DIA TÁBOR s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0317,Tábor,Jeronýmova 3164,39002,49.415075,14.674539,,
+225317,DiaPodi care s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0317,Soběslav,Petra Voka 159,39201,49.25805,14.721046,,https://www.diapodicare.cz
+248279,Diabetologie Tabačka s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ031,CZ0317,Tábor,Husovo nám. 530/5,39002,49.412702,14.675177,,
+165017,MediDia s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0321,Domažlice,Dukelská 39,34401,49.442152,12.931249,+420379722915,http://www.medidia.cz
+165317,"Domažlická nemocnice, a.s.",Nemocnice,hospital,true,false,CZ032,CZ0321,Domažlice,Kozinova 292,34401,49.438056,12.90792,+420379710310,http://www.domazlice.nemocnicepk.cz
+223249,PRIVINT s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0321,Horšovský Týn,Dobrovského 248,34601,49.529169,12.936679,,
+102455,"Klatovská nemocnice, a.s., ambulance",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ032,CZ0322,Klatovy,Pod Nemocnicí 788,33901,49.402902,13.290738,+420376335900,https://klatovy.nemocnicepk.cz/
+165731,INTERDIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0322,Klatovy,Nádražní 844,33901,49.400215,13.285721,,http://www.interdia-klatovy.cz
+239850,Diabetologie Sušice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0322,Sušice,náměstí Svobody 2,34201,49.231297,13.51886,,
+164960,Fakultní nemocnice Plzeň,Fakultní nemocnice,hospital,true,false,CZ032,CZ0323,Plzeň,Edvarda Beneše 1128/13,30100,49.731773,13.375827,,https://www.fnplzen.cz/
+164961,Fakultní nemocnice Plzeň - Lochotín,Fakultní nemocnice,hospital,true,true,CZ032,CZ0323,Plzeň,alej Svobody 923/80,32300,49.762313,13.380228,,https://www.fnplzen.cz/
+165210,EUC Klinika Plzeň s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ032,CZ0323,Plzeň,Denisovo nábřeží 1000/4,30100,49.745079,13.383062,+420378218111,http://www.eucklinika.cz/plzen
+165214,Mulačova nemocnice s.r.o.,Nemocnice,hospital,true,false,CZ032,CZ0323,Plzeň,Dvořákova 1207/17,30100,49.727334,13.369734,+420377677200,http://www.mulacovanemocnice.cz
+165268,"Dopravní zdravotnictví, a.s., Poliklinika Agel Plzeň",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ032,CZ0323,Plzeň,Švihovská 2444/14,30100,49.745854,13.393548,+420221087405,http://www.poliklinika.agel.cz
+165400,FOTORIC s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0323,Plzeň,Tylova 502/39,30100,49.744749,13.367432,+420377371377,http://iambulance.cz
+166564,Nemocnice u Sv. Jiří s.r.o.,Nemocnice,hospital,true,false,CZ032,CZ0323,Plzeň,Staniční 1126/74,31200,49.752538,13.410724,,http://svjiri.cz
+166569,"Poliklinika Bory, spol. s r.o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ032,CZ0323,Plzeň,Čechova 2641/44,30100,49.73011,13.373156,+420373723111,http://www.poliklinikabory.cz
+166606,"DIEKO, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ032,CZ0323,Plzeň,Karlovarská 1632/30a,30100,49.759204,13.370911,+420377531655,http://www.dieko.cz
+167734,Diazint s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0323,Plzeň,Čechova 2641/44,30100,49.73011,13.373156,,
+211650,DIALINE s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0323,Plzeň,Tylova 502/39,30100,49.744749,13.367432,+420377320052,http://www.dialine.cz
+244940,"PRIVAMED a.s., Městská nemocnice Plzeň, ambulance",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ032,CZ0323,Plzeň,Kotíkovská 1591/17a,32300,49.764518,13.359095,+420377182111,http://www.privamed.cz
+247200,DiaNORM s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0323,Plzeň,Karlovarská 1632/30a,30100,49.759204,13.370911,,
+102901,Mediclinic a.s.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ032,CZ0324,Nepomuk,Na Vinici III. 487,33501,49.491747,13.591683,,http://www.mediclinic.cz
+165321,"Stodská nemocnice, a.s.",Nemocnice,hospital,true,false,CZ032,CZ0324,Stod,Hradecká 600,33301,49.636324,13.155804,+420377193611,https://www.nemocnice-stod.cz
+238626,DiaNORM s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0324,Nepomuk,Na Vinici III. 487,33501,49.491747,13.591683,,
+242592,"Diakom, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0324,Dobřany,tř. 1. máje 1300,33441,49.654966,13.297179,,
+242593,"Diakom, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0324,Přeštice,Husova 760,33401,49.573585,13.327521,,
+243187,Intdia Blovice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0324,Blovice,Palackého 259,33601,49.582397,13.536164,,
+165432,TRAXMED s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0325,Nýřany,Masarykovo náměstí 351,33023,49.71359,13.20742,,
+165436,Interna Kralovice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0325,Kralovice,Masarykovo nám. 876,33141,49.979938,13.486966,+420373397034,
+194270,Intercard HB s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0325,Třemošná,Plzeňská 200,33011,49.817785,13.394752,+420377956149,http://www.intercard-hb.cz/
+227017,DiaNORM s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0325,Plasy,Babinská 403,33101,49.933703,13.392979,,
+225859,"NH Hospital a.s., vnitřní lékařství, diabetologie, chirurgie",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ032,CZ0326,Radnice,Dědická 72,33828,49.858013,13.606583,+420251627500,https://www.nemocnice-horovice.cz
+247792,DIAB - ENDO s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0326,Rokycany,Voldušská 750,33701,49.748935,13.604285,,
+222166,DIASENSE s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ032,CZ0327,Stříbro,Benešova 511,34901,49.753522,13.000627,,
+135533,"Karlovarská krajská nemocnice a.s., Nemocnice Cheb",Nemocnice,hospital,true,false,CZ041,CZ0411,Cheb,K Nemocnici 1204/17,35002,50.069907,12.366938,+420354225111,http://www.kkn.cz
+189325,INTERDIA FLORA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ041,CZ0411,Cheb,Májová 582/19,35002,50.075641,12.36982,+420354438003,https://www.interdiaflora.cz
+239504,Dia a interní ambulance s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ041,CZ0411,Mariánské Lázně,Hlavní třída 267/27,35301,49.963515,12.702199,,
+134997,Endomedica spol. s r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ041,CZ0412,Karlovy Vary,náměstí Dr. M. Horákové 1313/8,36001,50.229213,12.864299,+420353112279,http://www.endomedica.cz
+135521,"Karlovarská krajská nemocnice a.s., Nemocnice Karlovy Vary, odborná ambulance",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ041,CZ0412,Karlovy Vary,Bezručova 1238/19c,36001,50.232407,12.875664,+420354225111,http://www.kkn.cz
+135525,"Karlovarská krajská nemocnice a.s., Nemocnice Karlovy Vary",Nemocnice,hospital,true,false,CZ041,CZ0412,Karlovy Vary,Bezručova 1367/19e,36001,50.232663,12.876608,+420354225111,http://www.kkn.cz
+205125,Ambulance Penta s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ041,CZ0412,Karlovy Vary,Železniční 887/1,36005,50.235541,12.852212,,https://www.pentahospitals.cz/ambulance-penta/
+248541,"Karlovarská krajská nemocnice a.s., Nemocnice Karlovy Vary",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ041,CZ0412,Karlovy Vary,Bezručova 1098/10,36001,50.231227,12.875292,+420354225111,http://www.kkn.cz
+261621,Dia-Va s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ041,CZ0412,Ostrov,Hroznětínská 350,36301,50.307771,12.937422,,
+135000,Léčebně preventivní zařízení s. r. o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ041,CZ0413,Sokolov,Rokycanova 1756,35601,50.177509,12.641748,+420352308111,http://www.lpzsokolov.cz
+135805,CEDUP s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ041,CZ0413,Sokolov,Sokolovská 2262,35601,50.176802,12.666135,,https://www.cedup.cz
+135855,"Nemocnice Sokolov s.r.o., Nemocnice Sokolov",Nemocnice,hospital,true,false,CZ041,CZ0413,Sokolov,Slovenská 545,35601,50.178019,12.650582,+420352520111,https://www.pentahospitals.cz/nemocnice-sokolov/
+193397,MH MEDLINSO s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ041,CZ0413,Sokolov,Josefa Kajetána Tyla 1568,35601,50.18244,12.643039,,
+150784,SOUINTERZZ spol. s r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0421,Děčín,Weberova 1537/7,40502,50.758175,14.189737,+420412532090,
+239310,"Krajská zdravotní, a.s. - Masarykova nemocnice v Ústí nad Labem, o.z., pracoviště Rumburk",Nemocnice,hospital,true,false,CZ042,CZ0421,Rumburk,U nemocnice 1298/6,40801,50.948784,14.547584,+420477114126,https://www.kzcr.eu
+98649,"Krajská zdravotní, a.s. - Nemocnice Děčín, o.z.",Nemocnice,hospital,true,false,CZ042,CZ0421,Děčín,U Nemocnice 605/1,40502,50.781404,14.225036,+420477114126,https://www.kzcr.eu
+151305,Nemocnice Kadaň s.r.o.,Nemocnice,hospital,true,false,CZ042,CZ0422,Kadaň,Golovinova 1559,43201,50.391226,13.270149,+420474944239,http://www.nemkadan.cz
+151699,Ordinace pro choroby srdce s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0422,Chomutov,Viléma Blodka 5683,43001,50.462855,13.426199,+420474686323,http://kardiologie-chomutov.cz
+151906,Endokrinologie Mrugová s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0422,Chomutov,Školní 5335,43001,50.460909,13.410388,,https://www.endokrinologie-mrugova.cz
+210321,Dia poradna Chomutov s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0422,Chomutov,Písečná 5285,43004,50.487314,13.438088,,
+98666,"Krajská zdravotní, a.s. - Nemocnice Chomutov, o.z.",Nemocnice,hospital,true,true,CZ042,CZ0422,Chomutov,Kochova 1185,43001,50.45518,13.411289,+420477114126,https://www.kzcr.eu
+151108,Nemocnice Roudnice nad Labem s.r.o.,Nemocnice,hospital,true,false,CZ042,CZ0423,Roudnice nad Labem,Alej 17. listopadu 1101,41301,50.423032,14.249737,+420416858111,https://www.pnsp.cz
+152459,LITENDO s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0423,Litoměřice,Liberecká 778/10,41201,50.540535,14.130896,+420416734206,
+245611,VidaLit s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0423,Litoměřice,Tyršovo náměstí 67/3,41201,50.53604,14.129163,,
+246592,Diabetologická ambulance Podrapská s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0423,Litoměřice,Žitenická 2084,41201,50.540982,14.143311,+420416723523,
+246895,DI-JA-HA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0423,Litoměřice,U Katovny 2023/1,41201,50.537647,14.125827,,
+151911,Endokrinologie Rausová s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0424,Louny,Beneše z Loun 321,44001,50.357257,13.796097,,http://www.rausova.cz
+151912,Endokrinologie Rausová s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0424,Žatec,třída Obránců míru 165,43801,50.32833,13.545229,,http://www.rausova.cz
+152109,SlaM-centrum služeb s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0424,Podbořany,Přátelství 279,44101,50.226964,13.407621,+420476755778,http://www.slam75.cz
+152334,Endokrinologie Rausová s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0424,Podbořany,Valovská 252,44101,50.226241,13.415291,,http://www.rausova.cz
+151953,SlaM-centrum služeb s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0425,Litvínov,Ruská 406,43601,50.601376,13.612931,+420476755778,http://www.slam75.cz
+189087,FRYKOL MEDICA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0425,Horní Jiřetín,Gen. Svobody 182/44,43543,50.585119,13.535221,,
+222733,SlaM-centrum služeb s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0425,Litvínov,Žižkova 151,43601,50.602328,13.614006,+420476755778,http://www.slam75.cz
+240755,VK Medica s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ042,CZ0425,Most,Topolová 1234,43401,50.497217,13.650265,,
+245116,Diabetologická a metabolická ordinace s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0425,Most,Topolová 1234,43401,50.497217,13.650265,+420476100801,
+98663,"Krajská zdravotní, a.s. - Nemocnice Most, o.z.",Nemocnice,hospital,true,false,CZ042,CZ0425,Most,J. E. Purkyně 270/5,43401,50.507697,13.627345,+420477114126,https://www.kzcr.eu
+151700,AHC Nemocnice Duchcov - ambulance s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ042,CZ0426,Duchcov,Nemocniční 264,41901,50.609039,13.742678,+420417514711,http://www.nedu.cz
+167347,Ambulance diabetologie s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0426,Teplice,Duchcovská 304/10,41501,50.636199,13.818329,,http://www.ambulancediabetologie.cz
+192662,Lékař Teplice s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0426,Teplice,Husova 1648,41501,50.656806,13.848426,+420417537315,http://www.lekarteplice.cz/
+98655,"Krajská zdravotní, a.s. - Nemocnice Teplice, o.z.",Nemocnice,hospital,true,false,CZ042,CZ0426,Teplice,Duchcovská 962/53,41501,50.636564,13.810856,+420477114126,https://www.kzcr.eu
+151335,EUC Klinika Ústí nad Labem s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ042,CZ0427,Ústí nad Labem,Masarykova 2000/92,40001,50.667672,14.029068,+420477102111,http://eucklinika.cz
+151336,EUC Klinika Ústí nad Labem s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ042,CZ0427,Ústí nad Labem,Masarykova 2431/94,40001,50.668238,14.028416,+420477102111,http://eucklinika.cz
+152174,INTERKRIN s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,V Jirchářích 62/2,40001,50.660327,14.043298,,http://www.kataloglekaru.cz
+152233,Endokrinologické a interní centrum s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,Revoluční 456/28,40001,50.659696,14.037073,,
+152338,DIASS s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,Vaníčkova 1318/25,40001,50.661427,14.03344,+420475214080,
+152351,E.D.I.A. INSTITUT s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,Sienkiewiczova 3307/9,40011,50.670972,14.032676,+420472778748,http://alergo-deti.cz
+167346,Ambulance diabetologie s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,Masarykova 2000/92,40001,50.667672,14.029068,,http://www.ambulancediabetologie.cz
+228558,Endokrinologie Albis s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,Tomáše ze Štítného 1172/2,40003,50.651947,14.046063,,
+245332,Dia doktor s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,U Pivovarské zahrady 793/5,40007,50.667658,14.075887,,
+260561,Diabest Ústí s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,Stříbrnická 3034/10,40011,50.678114,14.038927,+420475205284,
+261307,ENDODIAS UL s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ042,CZ0427,Ústí nad Labem,Mírová 2700/8,40011,50.682277,14.026627,,
+98638,"Krajská zdravotní, a.s. - Masarykova nemocnice v Ústí nad Labem, o.z.",Nemocnice,hospital,true,true,CZ042,CZ0427,Ústí nad Labem,Sociální péče 3316/12a,40011,50.681248,14.022365,+420477114126,https://www.kzcr.eu
+189142,INT-DIA CL s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ051,CZ0511,Česká Lípa,Purkyňova 1849,47001,50.685854,14.548835,,
+244759,Votre Santé s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ051,CZ0511,Krompach,224,47157,50.825419,14.699337,,
+260966,"KN Liberec, a.s., Nemocnice Česká Lípa",Nemocnice,hospital,false,true,CZ051,CZ0511,Česká Lípa,Purkyňova 1849,47001,50.685854,14.548835,+420485311111,http://www.nemlib.cz
+136580,"Nemocnice Tanvald, s.r.o.",Nemocnice,hospital,true,false,CZ051,CZ0512,Tanvald,Nemocniční 287,46841,50.740185,15.301604,+420483367311,http://www.nemocnice-tanvald.cz
+137915,"Poliklinika Železný Brod, s.r.o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ051,CZ0512,Železný Brod,Jarní 53,46822,50.646746,15.253981,+420483369784,http://poliklinikazb.cz
+137967,"Nemocnice Jablonec nad Nisou, p.o.",Nemocnice,hospital,true,true,CZ051,CZ0512,Jablonec nad Nisou,Nemocniční 4446/15,46601,50.7293,15.159565,+420483345301,https://www.nemjbc.cz
+193984,DIAJBC s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ051,CZ0512,Jablonec nad Nisou,Nádražní 728/9,46601,50.720946,15.16432,+420483314617,
+136640,"Krajská nemocnice Liberec, a.s.",Nemocnice,hospital,true,true,CZ051,CZ0513,Liberec,Husova 1430/34,46001,50.770756,15.065644,+420485311111,http://www.nemlib.cz
+167916,Diabetologie Liberec s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ051,CZ0513,Liberec,Lípová 664/6,46001,50.765478,15.059298,+420485106589,
+210898,EndoKa s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ051,CZ0513,Liberec,Tatranská 860/7,46007,50.763859,15.051321,,
+226016,"KN Liberec, a.s., Nemocnice Frýdlant, ambulance diabetologie",Samostatná ordinace lékaře specialisty,practice,true,false,CZ051,CZ0513,Chrastava,Polní 175,46331,50.817514,14.963072,+420485311111,http://www.nemlib.cz
+242485,Tamendo s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ051,CZ0513,Liberec,Švermova 144/16,46010,50.764192,15.039657,+420482311254,
+247471,INDIEN s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ051,CZ0513,Jablonné v Podještědí,Dlouhá 99,47125,50.766244,14.759627,,
+247959,Medlib s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ051,CZ0513,Liberec,Papírová 525/10,46001,50.767733,15.055902,+420483034048,
+136506,"Krajská nemocnice Liberec, a.s., Nemocnice Turnov",Nemocnice,hospital,true,false,CZ051,CZ0514,Turnov,28. října 1000,51101,50.589089,15.16909,+420485311111,http://www.nemlib.cz
+207144,"MMN, a.s., Nemocnice Jilemnice",Nemocnice,hospital,true,false,CZ051,CZ0514,Jilemnice,Metyšova 465,51401,50.611448,15.499552,+420481661401,https://www.nemjil.cz
+207146,"MMN, a.s., Nemocnice Jilemnice, lékárna, odborné ambulance",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ051,CZ0514,Jilemnice,Metyšova 468,51401,50.611307,15.498937,+420481661401,https://www.nemjil.cz
+132508,"M + S, spol. s r.o.",Zdravotnické středisko,polyclinic,true,false,CZ052,CZ0521,Nový Bydžov,U Mlýna 1429,50401,50.244486,15.498252,+420495493273,https://www.msordinace.cz
+132893,"MEDIKA HRADEC KRÁLOVÉ, s.r.o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ052,CZ0521,Hradec Králové,Veverkova 1631/5,50002,50.206138,15.814929,,http://medika-hk.cz
+133139,"Oblastní nemocnice Jičín a.s., Nemocnice Nový Bydžov",Nemocnice,hospital,true,false,CZ052,CZ0521,Nový Bydžov,Jana Maláta 493,50401,50.24281,15.48235,,http://www.nemjc.cz
+134578,StefaMed s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0521,Hradec Králové,K Sokolovně 309/1b,50341,50.225954,15.839276,,http://www.diabetologie-hk.cz
+134617,Fakultní nemocnice Hradec Králové,Fakultní nemocnice,hospital,true,true,CZ052,CZ0521,Hradec Králové,Sokolská 581,50005,,,+420495831111,http://www.fnhk.cz
+189790,"DIABETA, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0521,Hradec Králové,Bratří Štefanů 895/1,50003,50.216645,15.854057,,
+226569,Endokrinologie HK s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0521,Hradec Králové,třída Edvarda Beneše 1549/34,50012,50.196172,15.837727,,
+241385,Diameda s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0521,Hradec Králové,Československé armády 287/19,50003,50.210185,15.829609,,https://www.diameda.cz
+242340,DiaBar s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0521,Hradec Králové,Bratří Štefanů 895/1,50003,50.216645,15.854057,,
+259593,Diabetologiehk s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0521,Hradec Králové,Mánesova 646/16,50002,50.211326,15.821082,+420495522079,https://www.diahk.cz
+260942,Endokrinologie 4N s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0521,Hradec Králové,Veverkova 1631/5,50002,50.206138,15.814929,+420495404991,
+133135,Oblastní nemocnice Jičín a.s.,Nemocnice,hospital,true,false,CZ052,CZ0522,Jičín,Bolzanova 512,50601,50.440107,15.357398,,http://www.nemjc.cz
+242341,DiaBar s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0522,Hořice,Riegrova 655,50801,50.368471,15.639804,,
+133062,Oblastní nemocnice Náchod a.s.,Nemocnice,hospital,false,true,CZ052,CZ0523,Náchod,Purkyňova 446,54701,50.410769,16.167474,+420491601111,http://www.nemocnicenachod.cz
+133662,Interní a diabetologická ordinace s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0523,Náchod,Němcové 738,54701,50.412644,16.162312,+420491424191,
+134217,EDUMED s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ052,CZ0523,Broumov,Smetanova 91,55001,50.580978,16.333882,,http://www.edu-med.cz
+134341,Kardio-Diabet s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0523,Hronov,Havlíčkova 377,54931,50.475199,16.182381,+420499846074,
+134647,Dia-Mar s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0523,Police nad Metují,17. listopadu 83,54954,50.531989,16.235446,,
+134648,Dia-Mar s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0523,Meziměstí,Školní 196,54981,50.627584,16.241166,,
+134679,EDUMED s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ052,CZ0523,Jaroměř,Dr. Ed. Beneše 191,55101,50.353288,15.920743,,http://www.edu-med.cz
+191425,EDUMED s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ052,CZ0523,Náchod,Mlýnská 189,54701,50.414216,16.161833,,http://www.edu-med.cz
+134337,Vestra Clinics s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0524,Rychnov nad Kněžnou,Jiráskova 1389,51601,50.17032,16.269354,,http://mojevestra.cz
+259336,Glukoza s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0524,Opočno,Jana Pitry 344,51773,50.270036,16.11119,,
+262371,"DIABETIN, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0524,Kostelec nad Orlicí,Tůmova 566,51741,50.12442,16.207453,,
+133044,"Nemocnice Vrchlabí, s.r.o.",Nemocnice,hospital,true,false,CZ052,CZ0525,Vrchlabí,Fügnerova 50,54301,50.622416,15.608879,+420499502111,http://www.nemocnicevrchlabi.cz
+133059,Kardio-Diabet s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0525,Úpice,Bratří Čapků 773,54232,50.509957,16.020134,+420499846074,
+133078,Oblastní nemocnice Trutnov a.s.,Nemocnice,hospital,true,false,CZ052,CZ0525,Trutnov,Maxima Gorkého 77,54101,50.560445,15.919336,+420499866111,http://www.nemtru.cz
+134340,Kardio-Diabet s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0525,Dvůr Králové nad Labem,Preslova 449,54401,50.429746,15.817263,+420499846074,
+134543,Dvorská diabetologie s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0525,Dvůr Králové nad Labem,Preslova 2658,54401,50.430023,15.816866,+420499621203,
+134752,Intendia s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0525,Trutnov,Na Struze 30,54101,50.56226,15.918042,,
+205760,Metabol s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ052,CZ0525,Trutnov,Horská 122,54101,50.565832,15.90595,,http://www.metabol.cz
+143956,INTENDIA klinika s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0531,Chrudim,Palackého třída 198,53701,49.947601,15.791199,+420469638943,http://www.intendia.cz
+144068,DIAMIN s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0531,Chrudim,Palackého třída 191,53701,49.948396,15.790298,+420469620309,
+144273,Sdružená ambulantní péče Pardubice s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ053,CZ0531,Hlinsko,Nádražní 548,53901,49.765995,15.901534,,
+191907,"Nemocnice Pardubického kraje, a.s., Chrudimská nemocnice",Nemocnice,hospital,true,false,CZ053,CZ0531,Chrudim,Václavská 570,53701,49.942272,15.807362,+420466011111,https://www.nempk.cz
+204865,INTENDIA klinika s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0531,Seč,nám. Prof. Č. Strouhala 25,53807,49.847133,15.655515,+420469638943,http://www.intendia.cz
+262460,INTENDIA klinika s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0531,Heřmanův Městec,Čáslavská 210,53803,49.948166,15.661713,+420469638943,http://www.intendia.cz
+143517,"Nemocnice Pardubického kraje, a.s., Pardubická nemocnice",Nemocnice,hospital,true,false,CZ053,CZ0532,Pardubice,Kyjevská 44,53003,50.029571,15.788934,+420466011111,https://www.nempk.cz
+143724,EKRIN s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Pardubice,Rokycanova 2798,53002,50.030357,15.774554,+420466512566,
+144099,EUC Klinika a.s.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ053,CZ0532,Přelouč,Libušina 203,53501,50.036028,15.566401,,http://www.eucklinika.cz
+144177,DIAPO s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Pardubice,Štrossova 1931,53003,50.035015,15.788271,,http://www.diapo.cz
+189737,DIAPA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Pardubice,Rokycanova 2798,53002,50.030357,15.774554,+420464007653,
+210691,MIRINT s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Přelouč,Zborovská 51,53501,50.039841,15.559301,,
+224948,Endomedic s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Pardubice,Rokycanova 2798,53002,50.030357,15.774554,,
+241802,DIAHELP s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Pardubice,Pod Břízkami 897,53002,50.020787,15.772035,+420466753365,https://www.diahelp-pardubice.cz
+243357,PS - INTERDIAB s. r. o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Holice,Hradecká 55,53401,50.070525,15.986459,+420466682241,
+243708,INTADIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Pardubice,Rokycanova 2798,53002,50.030357,15.774554,,
+259299,Centrum interní medicíny s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0532,Pardubice,Jiřího Potůčka 250,53009,50.049956,15.752387,,
+191909,"Nemocnice Pardubického kraje, a.s., Litomyšlská nemocnice",Nemocnice,hospital,true,false,CZ053,CZ0533,Litomyšl,J. E. Purkyně 652,57001,49.865085,16.312386,+420466011111,https://www.nempk.cz
+191911,"Nemocnice Pardubického kraje, a.s., Litomyšlská nemocnice, radiologie",Samostatná ordinace lékaře specialisty,practice,true,true,CZ053,CZ0533,Svitavy,Kollárova 2070/22,56802,49.753887,16.468768,+420466011111,https://www.nempk.cz
+227437,Ordiza s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0533,Jevíčko,Brněnská 559,56943,49.628117,16.711016,,http://www.ordiza.cz
+143366,Třezalka s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0534,Choceň,Pernerova 1573,56501,49.993329,16.224242,,http://www.internadiabetologie-chocen.cz/
+144142,Interna a diabetologie CVZ s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0534,Žamberk,Náměstí Gen. Knopa 837,56401,50.08221,16.462281,+420465676862,
+144143,Interna a diabetologie CVZ s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0534,Letohrad,Družstevní 815,56151,50.033691,16.508721,+420465676862,
+144144,Interna a diabetologie CVZ s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0534,Červená Voda,330,56161,50.036958,16.743499,+420465676862,
+144145,Interna a diabetologie CVZ s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0534,Jablonné nad Orlicí,Potoční 44,56164,50.029199,16.602253,+420465676862,
+191925,"Nemocnice Pardubického kraje, a.s., Orlickoústecká nemocnice",Nemocnice,hospital,true,false,CZ053,CZ0534,Ústí nad Orlicí,Čs. armády 1076,56201,49.970472,16.401808,+420466011111,https://www.nempk.cz
+204870,Endokrinologie a interna Lapaluka s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0534,Ústí nad Orlicí,Smetanova 1390,56201,49.971614,16.399821,,
+259571,InsuLife s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ053,CZ0534,Česká Třebová,Masarykova 1071,56002,49.905705,16.443516,+420465534236,
+153938,"Nemocnice Havlíčkův Brod, příspěvková organizace",Nemocnice,hospital,true,false,CZ063,CZ0631,Havlíčkův Brod,Husova 2624,58001,49.609478,15.571272,+420569472111,http://www.onhb.cz
+154744,Sdružená ambulantní péče Vysočina s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ063,CZ0631,Chotěboř,Legií 1851,58301,49.7169,15.671156,,
+210327,Sdružená ambulantní péče Vysočina s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ063,CZ0631,Chotěboř,Jiráskova 669,58301,49.716873,15.67161,,
+260779,Sdružená ambulantní péče Vysočina s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0631,Havlíčkův Brod,Nádražní 582,58001,49.6027,15.58174,,
+153310,Poliklinika Telč spol. s r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ063,CZ0632,Telč,Masarykova 330,58856,49.1835,15.459814,,http://www.poliklinikatelc.cz
+154093,"Nemocnice Jihlava, příspěvková organizace",Nemocnice,hospital,true,false,CZ063,CZ0632,Jihlava,Vrchlického 4630/59,58601,49.39793,15.570625,+420567157111,http://www.nemji.cz
+191657,Endokrina s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0632,Jihlava,Vrchlického 2497/57,58601,49.397102,15.572952,,
+210849,Mediab Jihlava s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0632,Jihlava,Vrchlického 2497/57,58601,49.397102,15.572952,,
+153924,"Nemocnice Pelhřimov, příspěvková organizace",Nemocnice,hospital,true,false,CZ063,CZ0633,Pelhřimov,Slovanského bratrství 710,39301,49.433514,15.229839,,http://www.hospital-pe.cz
+154383,ZaPa Vysočina s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0633,Pelhřimov,Svatovítské náměstí 880,39301,49.43257,15.222952,,http://paus-ordinace.cz
+154641,DIEN SERVIS s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0633,Humpolec,Masarykova 885,39601,49.538288,15.355451,,
+206021,Zdravotní středisko Kamenice nad Lipou v.o.s.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ063,CZ0633,Kamenice nad Lipou,Masarykova 355,39470,49.298654,15.076561,,http://zdravotknl.cz
+154061,"Nemocnice Třebíč, příspěvková organizace",Nemocnice,hospital,true,false,CZ063,CZ0634,Třebíč,Purkyňovo nám. 133/2,67401,49.21222,15.890767,,http://www.nem-tr.cz
+154686,"Lékařská praxe, s.r.o.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ063,CZ0634,Moravské Budějovice,Sokolská 82,67602,49.053929,15.809007,,
+154688,ENDIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0634,Třebíč,Vltavínská 1346,67401,49.203732,15.87875,,
+192526,MED - INTERNA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0634,Třebíč,Vltavínská 1289/10,67401,49.204077,15.878899,,
+208743,"Marek Frydrych, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0634,Třebíč,Vltavínská 1289/10,67401,49.204077,15.878899,,https://www.diamf.cz
+153732,Dům zdraví spol. s r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ063,CZ0635,Velké Meziříčí,Poříčí 1256/11,59401,49.355905,16.015475,,https://www.dumzdravi.cz/
+153970,"Nemocnice Nové Město na Moravě, příspěvková organizace",Nemocnice,hospital,true,false,CZ063,CZ0635,Nové Město na Moravě,Žďárská 610,59231,49.560323,16.062812,+420566801111,https://www.nnm.cz
+154799,DIAmed s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ063,CZ0635,Žďár nad Sázavou,Studentská 1699/4,59101,49.565791,15.941386,+420566690250,
+189340,"Nemocnice sv. Zdislavy, a.s.",Nemocnice,hospital,true,false,CZ063,CZ0635,Velké Meziříčí,93,59401,49.391271,16.008182,+420566512311,http://nemocnice-mostiste.cz
+130196,Nemocnice Blansko,Nemocnice,hospital,false,true,CZ064,CZ0641,Blansko,Sadová 1596/33,67801,49.361559,16.652183,+420516838100,http://www.nemobk.cz
+130319,Nemocnice Boskovice s.r.o.,Nemocnice,hospital,true,true,CZ064,CZ0641,Boskovice,Otakara Kubína 179,68001,49.490985,16.643059,,http://www.nembce.cz
+247241,IVADIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0641,Blansko,Svitavská 1018/1,67801,49.36054,16.642411,,
+127009,ENDOKRIN s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Ponávka 185/2,60200,49.198325,16.614973,+420545242890,
+127232,"DIASTOP, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,U pošty 402/14,62500,49.168195,16.565047,+420544502276,
+129451,Fakultní nemocnice Brno,Fakultní nemocnice,hospital,true,true,CZ064,CZ0642,Brno,Černopolní 212/9,61300,49.203802,16.617984,,http://www.fnbrno.cz
+129808,ASDIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Zahradníkova 494/2,60200,49.206076,16.594005,+420532276200,
+129817,Endokrinomedic s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Jugoslávská 769/11,61300,49.203969,16.623885,+420545424772,
+129946,"Nemocnice Milosrdných bratří, příspěvková organizace",Nemocnice,hospital,true,false,CZ064,CZ0642,Brno,Polní 553/3,63900,49.185628,16.596913,+420532299111,https://www.nmbbrno.cz
+130141,"Canadian Medical s.r.o., Dům U Červeného raka",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ064,CZ0642,Brno,Jánská 444/2,60200,49.193927,16.609404,+420222300300,http://canadian.cz
+130201,"DIABMED, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Zahradníkova 494/2,60200,49.206076,16.594005,+420541552313,
+132196,ENDO Magnová s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Žerotínovo náměstí 533/6,60200,49.198399,16.602209,,http://www.endomagnova.cz/
+132336,Fakultní nemocnice U sv. Anny v Brně,Fakultní nemocnice,hospital,true,false,CZ064,CZ0642,Brno,Pekařská 664/53,60200,49.191327,16.598772,+420543181111,http://www.fnusa.cz/
+189508,DIAVITA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Makovského náměstí 3147/2,61600,49.218219,16.575895,,
+189517,Endokrinologie Munteanu s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Hybešova 289/43,60200,49.189204,16.601511,,http://endomunteanu.cz
+192145,DIABETOLOGIE Pisarčíková s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Hybešova 289/43,60200,49.189204,16.601511,+420543215440,
+193323,ENDOKRINOLOGIE Hrbková s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Palackého třída 1946/1,61200,49.217608,16.597833,,http://endokrinologie-hrbkova.cz/
+205382,"Endokrinologie Dostálová, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Ponávka 185/2,60200,49.198325,16.614973,,
+207238,Fakultní nemocnice Brno,Fakultní nemocnice,hospital,true,false,CZ064,CZ0642,Brno,Jihlavská 340/20,62500,49.174381,16.576574,,http://www.fnbrno.cz
+207955,AJEM s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Kamenice 811/32,62500,49.177888,16.573117,,https://www.urologickaambulance.cz
+211369,LERAM Medical s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ064,CZ0642,Brno,Horníkova 2485/34,62800,49.213087,16.682045,,
+225666,Vojenská nemocnice Brno,Nemocnice,hospital,true,false,CZ064,CZ0642,Brno,Zábrdovická 3/3,61500,49.202162,16.630391,+420973445577,http://vnbrno.cz
+242067,LERAM Medical s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ064,CZ0642,Brno,Páteřní 1216/7,63500,49.222215,16.519648,,
+242516,DIABALANC s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Viniční 4049/235,61500,49.198676,16.656429,,http://www.ambulance-milada.cz/
+243030,Diaspol s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Halasovo náměstí 597/1,63800,49.223155,16.627194,+420545424754,http://www.diaspol.cz
+243536,CC LIFE s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Bratislavská 183/2,60200,49.198173,16.614354,,
+259258,CC LIFE s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0642,Brno,Dělnická 1222/53,62400,49.21849,16.553249,,
+259307,Momentum Clinic s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ064,CZ0642,Brno,Nové sady 996/25,60200,49.188054,16.606712,+420515910900,https://www.momentumclinic.cz
+126914,Interní a pneumologická ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0643,Pohořelice,Brněnská 120,69123,48.981935,16.524933,+420519322687,http://www.ordinacekubova.cz/
+129998,DIA Tišnov s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0643,Tišnov,nám. Míru 24,66601,49.349797,16.424039,+420549439924,
+224298,Internadia nova s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0643,Kuřim,Blanenská 982/15,66434,49.3104,16.534918,,
+241662,SALVEDIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0643,Kuřim,Blanenská 982/15,66434,49.3104,16.534918,,https://www.diabetologie-kurim.cz
+247694,DIA lékař s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0643,Šlapanice,Karla Čapka 1656/13,66451,49.164354,16.728104,,
+131924,"Nemocnice Břeclav, příspěvková organizace",Nemocnice,hospital,true,false,CZ064,CZ0644,Břeclav,U Nemocnice 3066/1,69002,48.752952,16.880744,+420519315105,http://www.nembv.cz
+191375,"Poliklinika Břeclav, s. r. o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ064,CZ0644,Břeclav,Bří. Mrštíků 3065/38,69002,48.752296,16.882379,+420519303250,http://www.poliklinika.cz
+193022,"Nemocnice Hustopeče, příspěvková organizace",Nemocnice,hospital,true,false,CZ064,CZ0644,Hustopeče,Brněnská 716/41,69301,48.944774,16.730331,+420519407301,http://www.nemocnicehustopece.cz
+224832,Diabetologie Mikulov s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0644,Mikulov,Svobody 220/2,69201,48.804991,16.637461,,
+240910,Medicospin s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0644,Klobouky u Brna,Zámecká 737/12,69172,48.996809,16.85821,,
+240911,Medicospin s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0644,Hustopeče,Brněnská 361/27a,69301,48.943349,16.732664,,
+126998,OKELI s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0645,Hodonín,Horní Valy 4133/13,69501,48.851401,17.132403,,
+127000,OKELI s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0645,Dubňany,U Zdravotního střediska 1542,69603,48.915941,17.100072,,
+127005,MATMED s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ064,CZ0645,Hodonín,Horní Valy 3859/4,69501,48.851006,17.13221,+420518341182,http://www.cevy.cz
+127788,GLYDIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0645,Veselí nad Moravou,U Polikliniky 1289,69801,48.948848,17.389728,+420511191109,https://www.poliklinikaveseli.cz/
+129882,MATMED s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ064,CZ0645,Hodonín,Kollárova 4338/9,69501,48.854551,17.134196,+420518341182,http://www.cevy.cz
+130296,"Nemocnice Kyjov, příspěvková organizace",Nemocnice,hospital,true,false,CZ064,CZ0645,Kyjov,Strážovská 1247/22,69701,49.00947,17.112247,+420518601201,http://www.nemkyj.cz
+130505,"Nemocnice TGM Hodonín, příspěvková organizace",Nemocnice,hospital,true,false,CZ064,CZ0645,Hodonín,Purkyňova 2731/11,69501,48.864252,17.145002,+420518306111,http://www.nemho.cz
+129492,Angis s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ064,CZ0646,Vyškov,Jiřího Wolkera 495/3,68201,49.275593,16.990138,,http://www.angis.cz
+130075,"Nemocnice Znojmo, příspěvková organizace",Nemocnice,hospital,true,false,CZ064,CZ0647,Znojmo,MUDr. Jana Janského 2675/11,66902,48.869441,16.050805,+420515215111,http://www.nemzn.cz
+139643,Nemocnice AGEL Jeseník a.s.,Nemocnice,hospital,true,false,CZ071,CZ0711,Jeseník,Lipovská 103/39,79001,50.227773,17.19834,+420584458411,http://jesenickanemocnice.agel.cz
+207690,"UNIMED Jeseník, spol. s r. o.",Zdravotnické středisko,polyclinic,true,false,CZ071,CZ0711,Jeseník,Tyršova 1407/9a,79001,50.228967,17.198611,+420584409398,https://www.unimedjes.cz
+140349,"SPEA Olomouc, s. r. o., Poliklinika",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ071,CZ0712,Olomouc,nám. Národních hrdinů 769/2,77900,49.595793,17.247756,+420585505111,http://www.spea.cz
+140498,"Nestátní interní oddělení, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0712,Olomouc,tř. Svobody 1067/32,77900,49.589322,17.253193,+420585506329,http://www.nestatniinternioddeleni.cz
+140499,"Nestátní interní oddělení, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0712,Litovel,Kollárova 664/1,78401,49.702813,17.076489,+420585506329,http://www.nestatniinternioddeleni.cz
+140688,KLINIKA ORPRAL s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ071,CZ0712,Bohuňovice,Za pilou 199,78314,49.662711,17.289957,,
+140706,"SALVUS MEDECO, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0712,Olomouc,Jungmannova 1075/8,77900,49.590793,17.275185,+420585414620,http://www.salvusmedeco.cz
+140729,"Dopravní zdravotnictví a.s., Poliklinika Agel Olomouc",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ071,CZ0712,Olomouc,Jeremenkova 1056/40,77900,49.591649,17.276312,+420221087405,http://www.poliklinika.agel.cz
+140921,"AGEL Středomoravská nemocniční a.s., Nemocnice Šternberk",Nemocnice,hospital,true,false,CZ071,CZ0712,Šternberk,Jívavská 1435/20,78501,49.722467,17.298143,+420582315111,http://nemocniceprostejov.agel.cz
+141243,AGE Centrum s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ071,CZ0712,Olomouc,Na Šibeníku 914/1,77900,49.597273,17.236399,,http://ctcenter.cz
+141490,ENSALVO s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0712,Olomouc,Dlouhá 521/34,77900,49.602069,17.258346,,
+141632,Fakultní nemocnice Olomouc,Fakultní nemocnice,hospital,true,true,CZ071,CZ0712,Olomouc,Zdravotníků 248/7,77900,49.585952,17.239606,+420588441111,http://www.fnol.cz
+167498,Diabetologické centrum s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0712,Olomouc,Krapkova 279/5,77900,49.594642,17.242296,+420585416191,
+223786,VYCHODILOVÁ endo s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0712,Olomouc,Wellnerova 1322/3c,77900,49.596725,17.242661,,
+225661,Vojenská nemocnice Olomouc,Nemocnice,hospital,true,false,CZ071,CZ0712,Olomouc,Sušilovo nám. 1/5,77900,49.605615,17.265118,+420973407150,http://vnol.cz
+239997,DiaDia s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0712,Olomouc,Wellnerova 1215/3,77900,49.595942,17.242972,,
+260034,Elite FlexMED s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0712,Olomouc,Dlouhá 521/34,77900,49.602069,17.258346,,
+262749,Praglandia s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ071,CZ0712,Olomouc,Pavlovická 29/25,77900,49.603811,17.278985,,
+140919,"AGEL Středomoravská nemocniční a.s., Nemocnice Prostějov",Nemocnice,hospital,true,false,CZ071,CZ0713,Prostějov,Mathonova 291/1,79604,49.475678,17.088304,+420582315111,http://nemocniceprostejov.agel.cz
+141081,INTREDIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0713,Prostějov,Trávnická 2198/2,79601,49.471392,17.120059,,
+141489,ENSALVO s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0713,Prostějov,Trávnická 2198/2,79601,49.471392,17.120059,,
+225784,MEDINTADIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0713,Prostějov,Karlov 2383/11,79601,49.471436,17.126402,+420582338244,
+138469,"MED Centrum, spol. s r. o.",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ071,CZ0714,Lipník nad Bečvou,Osecká 309/20,75131,49.526294,17.581089,+420581701861,https://www.med-centrum.cz
+138485,Nemocnice Hranice a.s.,Nemocnice,hospital,true,false,CZ071,CZ0714,Hranice,Zborovská 1245,75301,49.555279,17.744857,+420581679111,https://www.nemhranice.cz/
+140730,"Dopravní zdravotnictví a.s., Poliklinika Agel Olomouc",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ071,CZ0714,Přerov,Velké Novosady 648/8,75002,49.451853,17.445012,+420221087405,http://www.poliklinika.agel.cz
+140920,"AGEL Středomoravská nemocniční a.s., Nemocnice Přerov",Nemocnice,hospital,true,false,CZ071,CZ0714,Přerov,Dvořákova 1800/75,75002,49.45687,17.473666,+420582315111,http://nemocniceprostejov.agel.cz
+141019,"Diaintern, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0714,Přerov,Komenského 724/13,75002,49.451835,17.452763,+420581210444,http://www.diaprerov.cz
+141629,Acalephe s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0714,Hranice,Zborovská 1245,75301,49.555279,17.744857,+420581601361,
+178692,AIDIN VK s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0714,Hranice,Na Náspech 78,75301,49.547004,17.735696,+420581601672,
+228165,Diabetologická ordinace Přerov s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0714,Přerov,Komenského 724/13,75002,49.451835,17.452763,,
+138716,Nemocnice Šumperk a.s.,Nemocnice,hospital,true,true,CZ071,CZ0715,Šumperk,Nerudova 640/41,78701,49.959539,16.967534,+420583335004,http://www.nemocnicesumperk.cz
+141549,EVIRMED s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0715,Šumperk,M. R. Štefánika 967/3,78701,49.963383,16.975784,,
+141850,DIATHERAP s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ071,CZ0715,Zábřeh,náměstí 8. května 321/1,78901,49.883333,16.880511,+420583411600,
+246808,OzanaMed s.r.o.,Samostatná ordinace lékaře specialisty,practice,false,true,CZ071,CZ0715,Zábřeh,Žižkova 243/20,78901,49.882357,16.875682,,
+156116,Lunacor s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ072,CZ0721,Kroměříž,Komenského náměstí 372/14,76701,49.299355,17.398048,+420573331533,http://lunacor.cz
+156750,Kroměřížská nemocnice a.s.,Nemocnice,hospital,true,true,CZ072,CZ0721,Kroměříž,Havlíčkova 660/69,76701,49.292848,17.380744,+420573322111,http://nem-km.cz
+157340,DIAMEDICA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0721,Kroměříž,Velké náměstí 106/49,76701,49.298486,17.394251,+420573342579,http://www.diamedica.cz
+157387,Diahaza s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0721,Holešov,Palackého 492/62,76901,49.328931,17.571599,,http://www.hasalova.cz/ordinace/
+205560,ENDEA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0721,Kroměříž,Purkyňova 4593/9c,76701,49.2932,17.385879,,http://www.endea.cz
+224079,Diahaza s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0721,Hulín,Záhlinická 1216,76824,49.312875,17.472166,,http://www.hasalova.cz/ordinace/
+227112,Obezita-Ormiga s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0721,Bystřice pod Hostýnem,Dolní 1566,76861,49.400037,17.669789,+420576000217,http://obezita-vyziva.cz
+227328,JIMIŠA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0721,Holešov,Palackého 492/62,76901,49.328931,17.571599,,
+156716,"DiaMat, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherský Brod,Partyzánů 2174,68801,49.029273,17.652631,,
+156744,Uherskohradišťská nemocnice a.s.,Nemocnice,hospital,true,true,CZ072,CZ0722,Uherské Hradiště,J. E. Purkyně 365,68606,49.063063,17.452436,+420572529111,http://www.nemuh.cz
+156828,"Ordinace ENDOKRINOLOGIE, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherské Hradiště,Josefa Stancla 152,68601,49.069623,17.461629,+420572553513,
+156861,"Ordinace ENDOKRINOLOGIE, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherský Brod,Partyzánů 2174,68801,49.029273,17.652631,+420572553513,
+156992,"Your Care, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherský Brod,Partyzánů 2174,68801,49.029273,17.652631,,
+156993,"Your Care, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherské Hradiště,Kollárova 1243,68601,49.066893,17.462266,,
+157325,NEOMEDIKA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherský Brod,Partyzánů 2174,68801,49.029273,17.652631,,
+189398,Diabetologická ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Hluk,Sokolská 1100,68725,48.989541,17.528368,+420572553498,
+191565,"MEDICA Macháček, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherské Hradiště,Havlíčkova 1239,68601,49.06853,17.462615,,http://www.medica-uh.cz
+194142,SENZA clinic s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherské Hradiště,Tyršovo náměstí 440,68601,49.072587,17.459697,,
+211431,ERSTEMEDICA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherské Hradiště,Havlíčkova 1239,68601,49.06853,17.462615,,
+227098,Diabetologická ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0722,Uherské Hradiště,Hradební 1306,68601,49.069781,17.462078,+420572553498,
+156747,Vsetínská nemocnice a.s.,Nemocnice,hospital,true,false,CZ072,CZ0723,Vsetín,Nemocniční 955,75501,49.332174,17.998204,+420571818111,http://www.nemocnice-vs.cz
+156957,AdiaMed s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0723,Vsetín,Nemocniční 945,75501,49.334019,17.998609,+420571413287,
+157408,STENDIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0723,Valašské Meziříčí,Vsetínská 853/84,75701,49.462183,17.974499,,
+157503,ENDODIA Vávrovi s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0723,Vsetín,Nemocniční 945,75501,49.334019,17.998609,,
+178229,Ormed clinic s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0723,Vsetín,Nemocniční 945,75501,49.334019,17.998609,,
+260100,DIAVSETÍN s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0723,Vsetín,Jasenická 1828,75501,49.335169,18.016467,,
+156405,EUC Klinika Zlín a.s.,Nemocnice,hospital,true,false,CZ072,CZ0724,Zlín,třída Tomáše Bati 5135,76001,49.222608,17.657026,+420571857110,https://euc.cz/nase-zarizeni/kliniky/euc-klinika-zlin/
+156406,Dia Zlín s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Zlín,třída Tomáše Bati 3705,76001,49.22095,17.655384,+420577645233,
+156609,Obezita-Ormiga s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Zlín,Kotěrova 5546,76001,49.22024,17.654337,+420576000217,http://obezita-vyziva.cz
+156741,"Krajská nemocnice T. Bati, a. s.",Nemocnice,hospital,true,false,CZ072,CZ0724,Zlín,Havlíčkovo nábřeží 600,76001,49.230095,17.694017,+420577551111,http://www.kntb.cz
+156803,Lunacor s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ072,CZ0724,Otrokovice,tř. Osvobození 1388,76502,49.205475,17.536171,+420573331533,http://lunacor.cz
+156923,Diabot Zlín s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Otrokovice,tř. Osvobození 1388,76502,49.205475,17.536171,+420577932712,https://diabetaint.sluzby.cz/
+156925,Diabot Zlín s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Zlín,Zahradní 973,76302,49.20733,17.592902,+420577932712,https://diabetaint.sluzby.cz/
+157370,ENDOMEDICAL s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Zlín,Padělky I 3644,76001,49.231498,17.676488,,
+157495,MBINT s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Otrokovice,Objízdná 1628,76502,49.19965,17.526747,,
+194343,MBINT s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Otrokovice,tř. Tomáše Bati 1566,76502,49.214057,17.517282,,
+242569,Diabot Zlín s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Zlín,třída Tomáše Bati 3705,76001,49.22095,17.655384,+420577932712,https://diabetaint.sluzby.cz/
+244616,Diabot Zlín s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Napajedla,Sadová 1042,76361,49.172251,17.511172,+420577932712,https://diabetaint.sluzby.cz/
+247397,THYREA ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ072,CZ0724,Zlín,třída Tomáše Bati 508,76001,49.221281,17.65456,+420577007329,https://thyrea.cz
+262367,Dům zdraví Zlín s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ072,CZ0724,Zlín,Bartošova 45,76001,49.227153,17.664801,+420577645278,http://www.kardiokohl.cz
+259857,"Moravskoslezská nemocnice Krnov, příspěvková organizace, Nemocnice",Nemocnice,hospital,true,false,CZ080,CZ0801,Rýmařov,Hornoměstská 549/16,79501,49.931341,17.262524,+420554690111,http://www.szzkrnov.cz
+259858,"Moravskoslezská nemocnice Krnov, příspěvková organizace, Nemocnice",Nemocnice,hospital,true,false,CZ080,CZ0801,Bruntál,Nádražní 1589/29,79201,49.994692,17.471262,+420554690111,http://www.szzkrnov.cz
+260711,DiaKrnov s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0801,Krnov,nám. Minoritů 86/7,79401,50.089372,17.706523,,https://diakrnov.cz
+49824,"Moravskoslezská nemocnice Krnov, příspěvková organizace, Nemocnice",Nemocnice,hospital,true,false,CZ080,CZ0801,Krnov,I. P. Pavlova 552/9,79401,50.095126,17.687437,+420554690111,http://www.szzkrnov.cz
+160474,"Interní ambulance Třinec, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0802,Třinec,Husova 289,73961,49.675433,18.671842,+420558958025,https://www.intrinec.cz
+160513,Salvatella s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0802,Třinec,Staroměstská 280,73961,49.680211,18.668478,+420558332092,http://www.salvatella.cz
+160539,Nemocnice AGEL Třinec-Podlesí a.s.,Nemocnice,hospital,true,false,CZ080,CZ0802,Třinec,453,73961,49.680831,18.64162,+420558304111,https://nemocnicetrinecpodlesi.agel.cz/index.html
+160540,"Moravskoslezská nemocnice Třinec, příspěvková organizace",Nemocnice,hospital,true,false,CZ080,CZ0802,Třinec,Kaštanová 268,73961,49.674753,18.690697,+420558309102,http://www.nemtr.cz
+160541,"Moravskoslezská nemocnice Frýdek - Místek, příspěvková organizace",Nemocnice,hospital,true,false,CZ080,CZ0802,Frýdek-Místek,El. Krásnohorské 321,73801,49.689985,18.355389,,http://www.nemfm.cz/
+160573,SAGENA s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ080,CZ0802,Frýdek-Místek,8. pěšího pluku 2450,73801,49.677277,18.340893,+420553030800,http://www.sagena.cz
+160579,VAŠÍNEK s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0802,Frýdek-Místek,Stará cesta 2325,73801,49.675415,18.34314,,
+211426,"Hevare, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0802,Frýdlant nad Ostravicí,Smetanova 650,73911,49.588883,18.360376,,
+225338,ikardio s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0802,Jablunkov,Bukovecká 106,73991,49.577319,18.765843,,
+247869,KARDIO - NET s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0802,Frýdek-Místek,Stará cesta 2325,73801,49.675415,18.34314,,
+115668,"Lékařský servis, a.s.",Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ080,CZ0803,Havířov,Karvinská 1518/5,73601,49.788093,18.436025,+420599509600,https://www.dika.cz
+160632,DiaGET s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Orlová,Masarykova třída 900,73514,49.875653,18.43482,,http://www.ortopedie-havirov.cz
+160634,DIKa centrum s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Havířov,Karvinská 1534/5a,73601,49.788093,18.435608,+420599509677,http://www.dika.cz
+160680,Nemocnice AGEL Karviná a.s.,Nemocnice,hospital,true,false,CZ080,CZ0803,Karviná,Zakladatelská 975/22,73506,49.869603,18.540875,+420596380111,http://www.khn.cz
+160757,"Moravskoslezská nemocnice Karviná - Ráj, příspěvková organizace",Nemocnice,hospital,true,false,CZ080,CZ0803,Karviná,Vydmuchov 399/5,73401,49.848315,18.549901,,http://nspka.cz
+160800,"ReDIam, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Havířov,Dělnická 1485/24a,73601,49.784701,18.436589,,
+178860,"Bohumínská městská nemocnice, a.s.",Nemocnice,hospital,true,false,CZ080,CZ0803,Bohumín,Slezská 207,73581,49.917935,18.335448,+420596096314,http://www.nembo.cz
+191185,"Moravskoslezská nemocnice Havířov, příspěvková organizace",Nemocnice,hospital,true,false,CZ080,CZ0803,Havířov,Dělnická 1132/24,73601,49.78452,18.437994,+420596491111,http://www.nsphav.cz
+194517,DIKa centrum s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Havířov,Kochova 815/1,73601,49.795873,18.406717,+420599509677,http://www.dika.cz
+206177,KARDIO - NET s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Karviná,Žižkova 2379/54a,73301,49.862962,18.557488,,
+210536,INKRETA - ENDODIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Český Těšín,sady Komenského 605/1,73701,49.745021,18.619696,+420553710687,https://www.endokrinolog-opava.cz/
+211767,KARDIO - NET s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Bohumín,Čáslavská 1176,73581,49.906515,18.351925,,
+226061,"Moravskoslezská nemocnice Frýdek - Místek, příspěvková organizace, odborné ambulance",Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Orlová,Masarykova třída 900,73514,49.875653,18.43482,,http://www.nemfm.cz/
+49962,"Moravskoslezská nemocnice Karviná - Ráj, příspěvková organizace, pracoviště Orlová",Nemocnice,hospital,true,false,CZ080,CZ0803,Orlová,Masarykova třída 900,73514,49.875653,18.43482,,http://nspka.cz
+53400,Nemocnice AGEL Český Těšín a.s.,Nemocnice,hospital,true,false,CZ080,CZ0803,Český Těšín,Ostravská 783,73701,49.745376,18.61003,+420558737424,http://nemocniceceskytesin.agel.cz
+53403,DIKa centrum s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0803,Havířov,Karvinská 1518/5,73601,49.788093,18.436025,+420599509677,http://www.dika.cz
+159458,"DiaPol, s.r.o.",Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0804,Nový Jičín,Tyršova 1621/21,74101,49.594514,18.007481,,
+178318,Michaela Menzlová s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0804,Kopřivnice,Štefánikova 1301/4,74221,49.595566,18.145608,+420556870287,
+241526,MediFren s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0804,Frenštát pod Radhoštěm,Rožnovská 240,74401,49.546488,18.212699,,
+86769,"Městská nemocnice v Odrách, příspěvková organizace",Nemocnice,hospital,true,false,CZ080,CZ0804,Odry,Nadační 375/1,74235,49.665518,17.827956,+420556778100,http://nemocniceodry.cz
+99111,Nemocnice AGEL Nový Jičín a.s.,Nemocnice,hospital,true,true,CZ080,CZ0804,Nový Jičín,K Nemocnici 775/76,74101,49.588975,18.007555,+420556773530,http://nemocnicenovyjicin.agel.cz/
+115450,INKRETA - ENDODIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0805,Opava,Sušilova 1751/1,74601,49.934914,17.881572,+420553710687,https://www.endokrinolog-opava.cz/
+161118,MEDICA IBERIA s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,true,CZ080,CZ0805,Opava,Pekařská 101/7,74601,49.939933,17.902438,+420553821499,https://www.medicaiberia.cz
+162057,Vesalius spol. s r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0805,Opava,Sušilova 1751/1,74601,49.934914,17.881572,,http://www.vesalius.cz
+162185,BENEDOR s. r. o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0805,Opava,Těšínská 1586/66,74601,49.929344,17.929809,,http://www.benedor.cz
+162354,LESTELA HLUČÍN s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0805,Hlučín,Čs. armády 1402/6a,74801,49.899698,18.186678,,https://www.interna-diabetologie.cz
+208547,Angiologická ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0805,Hlučín,Čs. armády 2052/12c,74801,49.90055,18.188335,,http://www.cevniambulance.cz
+248347,Angiologická ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0805,Hlučín,Cihelní 788/21,74801,49.895676,18.194286,,http://www.cevniambulance.cz
+261722,"Moravskoslezská nemocnice Opava, příspěvková organizace",Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0805,Hrabyně,202,74767,49.872624,18.05105,,http://www.msnopava.cz
+67013,"Moravskoslezská nemocnice Opava, příspěvková organizace",Nemocnice,hospital,true,false,CZ080,CZ0805,Opava,Olomoucká 470/86,74601,49.933799,17.879345,,http://www.msnopava.cz
+102523,Ostin s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Výškovická 165/126,70030,49.787118,18.225431,,
+106228,Kebísková & Jovčeva s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Opavská 6116/15,70800,49.829756,18.18426,,
+106779,VASOMED Clinic s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Chittussiho 1001/9,71000,49.844178,18.303932,,http://www.madermed.cz
+109543,Ambulance Dia-Interna s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Zdeňka Chalabaly 3041/2,70030,49.7784,18.246888,,
+115532,AD Landek klinika s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ080,CZ0806,Ostrava,U Nemocnice 837/2,72529,49.872256,18.257401,+420595221686,https://klinika.adlandek.cz
+191633,Diabetologická interní ambulance s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Kostelní 96/23,70200,49.836633,18.295417,+420596113468,
+206176,KARDIO - NET s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Sokolská třída 1925/49,70200,49.842541,18.288609,,
+227155,INFIBAD Ostrava s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Sokolská třída 2587/81,70200,49.846062,18.285345,+420596113494,
+244042,Moravian Premium Care a.s.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ080,CZ0806,Ostrava,Slavíkova 1744/22,70800,49.83675,18.173843,,https://www.mpcare.cz
+245316,DOCTA DIA spol. s r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Hladnovská 1255/23,71000,49.845104,18.305233,+420596126466,https://www.doctadia.cz
+261379,Donmed s.r.o.,Poskytovatel amb. služeb (do 5 oborů),polyclinic,true,false,CZ080,CZ0806,Ostrava,Chittussiho 1001/9,71000,49.844178,18.303932,,
+261909,endonova s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,28. října 696/205,70900,49.827802,18.256948,,http://www.endonova.cz
+47909,"Městská nemocnice Ostrava, příspěvková organizace",Nemocnice,hospital,true,false,CZ080,CZ0806,Ostrava,Nemocniční 898/20a,70200,49.833044,18.274686,+420596191111,http://www.mnof.cz
+49754,Fakultní nemocnice Ostrava,Fakultní nemocnice,hospital,true,true,CZ080,CZ0806,Ostrava,17. listopadu 1790/5,70800,49.826803,18.161079,+420597371111,https://www.fno.cz/
+53374,EUC Klinika Ostrava a.s.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ080,CZ0806,Ostrava,Opavská 962/39,70800,49.83144,18.178314,+420597437333,http://www.euc.cz
+65891,AGEL Hornická poliklinika s.r.o.,Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ080,CZ0806,Ostrava,Sokolská třída 2587/81,70200,49.846062,18.285345,+420597454111,http://www.horpol.cz
+81759,Nemocnice AGEL Ostrava-Vítkovice a.s.,Nemocnice,hospital,true,false,CZ080,CZ0806,Ostrava,Zalužanského 1192/15,70300,49.814784,18.268749,+420595633051,http://nemocnicevitkovice.agel.cz
+95175,GENOM s.r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,28. října 696/205,70900,49.827802,18.256948,+420596626010,
+99457,DIAINT spol. s r.o.,Samostatná ordinace lékaře specialisty,practice,true,false,CZ080,CZ0806,Ostrava,Sokolská třída 1925/49,70200,49.842541,18.288609,,
+99717,"Dopravní zdravotnictví a.s., Poliklinika Agel Ostrava",Poskytovatel amb. služeb (nad 5 oborů),polyclinic,true,false,CZ080,CZ0806,Ostrava,Tyršova 496/34,70200,49.837069,18.286914,+420221087405,http://www.poliklinika.agel.cz

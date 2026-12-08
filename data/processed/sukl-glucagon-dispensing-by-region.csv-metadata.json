@@ -1,0 +1,94 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "sukl-glucagon-dispensing-by-region.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
+  "dc:description": "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku.",
+  "dc:source": [
+    {
+      "@id": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat SÚKL)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat"
+  },
+  "dc:rights": "Otevřená data SÚKL (podmínky užití: https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat, bez osobních údajů pacientů ani lékařů); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "form",
+      "region_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok výdeje"
+      },
+      {
+        "name": "form",
+        "titles": "form",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Forma glukagonu: injection nebo nasal"
+      },
+      {
+        "name": "months_covered",
+        "titles": "months_covered",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Počet měsíců roku, které soubor eRecept obsahuje (pod 12 = neúplný rok)"
+      },
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje, nebo Česko pro celostátní řádek"
+      },
+      {
+        "name": "packages",
+        "titles": "packages",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)"
+      }
+    ]
+  }
+}

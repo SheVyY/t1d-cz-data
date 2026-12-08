@@ -1,0 +1,150 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-pediatric-age-bands.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
+  "dc:description": "Rozpad primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, sourozenecké pohlaví i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s neprůhledným příznakem suppression_flag.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "age_band",
+      "sex"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok (2015–2025)"
+      },
+      {
+        "name": "age_band",
+        "titles": "age_band",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Dětské 5leté pásmo (0-4, 5-9, 10-14, 15-19)"
+      },
+      {
+        "name": "sex",
+        "titles": "sex",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Pohlaví (all = celkem, male = chlapci, female = dívky)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+      },
+      {
+        "name": "patients",
+        "titles": "patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet dětí čistě na inzulinu"
+      },
+      {
+        "name": "with_any_sensor",
+        "titles": "with_any_sensor",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Děti s jakýmkoliv senzorem (rtCGM/FGM)"
+      },
+      {
+        "name": "with_cgm",
+        "titles": "with_cgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Děti se senzorem rtCGM"
+      },
+      {
+        "name": "with_fgm",
+        "titles": "with_fgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Děti se senzorem FGM / isCGM"
+      },
+      {
+        "name": "with_pump",
+        "titles": "with_pump",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Děti s inzulinovou pumpou"
+      },
+      {
+        "name": "with_pump_and_cgm",
+        "titles": "with_pump_and_cgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Děti s pumpou a rtCGM (proxy AID)"
+      },
+      {
+        "name": "pct_any_sensor",
+        "titles": "pct_any_sensor",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl se senzorem (%)"
+      },
+      {
+        "name": "pct_cgm",
+        "titles": "pct_cgm",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s rtCGM (%)"
+      },
+      {
+        "name": "pct_fgm",
+        "titles": "pct_fgm",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s FGM (%)"
+      },
+      {
+        "name": "pct_pump",
+        "titles": "pct_pump",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s inzulinovou pumpou (%)"
+      },
+      {
+        "name": "pct_pump_and_cgm",
+        "titles": "pct_pump_and_cgm",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl s pumpou + rtCGM (proxy AID, %)"
+      }
+    ]
+  }
+}

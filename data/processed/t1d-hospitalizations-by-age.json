@@ -1,0 +1,1707 @@
+{
+  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "source": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz",
+  "note": "Hospitalizační případy E10 podle 5letých věkových pásem od roku 2015.",
+  "rows": [
+    {
+      "year": 2024,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 192,
+      "urgent_cases": 114,
+      "planned_cases": 49,
+      "other_admission_cases": 29,
+      "urgent_share_pct": 59.38
+    },
+    {
+      "year": 2024,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 313,
+      "urgent_cases": 141,
+      "planned_cases": 122,
+      "other_admission_cases": 50,
+      "urgent_share_pct": 45.05
+    },
+    {
+      "year": 2024,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 585,
+      "urgent_cases": 208,
+      "planned_cases": 263,
+      "other_admission_cases": 114,
+      "urgent_share_pct": 35.56
+    },
+    {
+      "year": 2024,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 485,
+      "urgent_cases": 198,
+      "planned_cases": 193,
+      "other_admission_cases": 94,
+      "urgent_share_pct": 40.82
+    },
+    {
+      "year": 2024,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 239,
+      "urgent_cases": 157,
+      "planned_cases": 52,
+      "other_admission_cases": 30,
+      "urgent_share_pct": 65.69
+    },
+    {
+      "year": 2024,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 199,
+      "urgent_cases": 119,
+      "planned_cases": 53,
+      "other_admission_cases": 27,
+      "urgent_share_pct": 59.8
+    },
+    {
+      "year": 2024,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 194,
+      "urgent_cases": 124,
+      "planned_cases": 44,
+      "other_admission_cases": 26,
+      "urgent_share_pct": 63.92
+    },
+    {
+      "year": 2024,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 207,
+      "urgent_cases": 125,
+      "planned_cases": 54,
+      "other_admission_cases": 28,
+      "urgent_share_pct": 60.39
+    },
+    {
+      "year": 2024,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 173,
+      "urgent_cases": 85,
+      "planned_cases": 56,
+      "other_admission_cases": 32,
+      "urgent_share_pct": 49.13
+    },
+    {
+      "year": 2024,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 168,
+      "urgent_cases": 82,
+      "planned_cases": 57,
+      "other_admission_cases": 29,
+      "urgent_share_pct": 48.81
+    },
+    {
+      "year": 2024,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 156,
+      "urgent_cases": 66,
+      "planned_cases": 65,
+      "other_admission_cases": 25,
+      "urgent_share_pct": 42.31
+    },
+    {
+      "year": 2024,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 144,
+      "urgent_cases": 64,
+      "planned_cases": 56,
+      "other_admission_cases": 24,
+      "urgent_share_pct": 44.44
+    },
+    {
+      "year": 2024,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 111,
+      "urgent_cases": 43,
+      "planned_cases": 48,
+      "other_admission_cases": 20,
+      "urgent_share_pct": 38.74
+    },
+    {
+      "year": 2024,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 128,
+      "urgent_cases": 46,
+      "planned_cases": 61,
+      "other_admission_cases": 21,
+      "urgent_share_pct": 35.94
+    },
+    {
+      "year": 2024,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 129,
+      "urgent_cases": 47,
+      "planned_cases": 62,
+      "other_admission_cases": 20,
+      "urgent_share_pct": 36.43
+    },
+    {
+      "year": 2024,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 120,
+      "urgent_cases": 48,
+      "planned_cases": 39,
+      "other_admission_cases": 33,
+      "urgent_share_pct": 40
+    },
+    {
+      "year": 2024,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 130,
+      "urgent_cases": 58,
+      "planned_cases": 51,
+      "other_admission_cases": 21,
+      "urgent_share_pct": 44.62
+    },
+    {
+      "year": 2023,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 169,
+      "urgent_cases": 85,
+      "planned_cases": 53,
+      "other_admission_cases": 31,
+      "urgent_share_pct": 50.3
+    },
+    {
+      "year": 2023,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 398,
+      "urgent_cases": 166,
+      "planned_cases": 165,
+      "other_admission_cases": 67,
+      "urgent_share_pct": 41.71
+    },
+    {
+      "year": 2023,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 600,
+      "urgent_cases": 232,
+      "planned_cases": 263,
+      "other_admission_cases": 105,
+      "urgent_share_pct": 38.67
+    },
+    {
+      "year": 2023,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 506,
+      "urgent_cases": 218,
+      "planned_cases": 201,
+      "other_admission_cases": 87,
+      "urgent_share_pct": 43.08
+    },
+    {
+      "year": 2023,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 278,
+      "urgent_cases": 166,
+      "planned_cases": 70,
+      "other_admission_cases": 42,
+      "urgent_share_pct": 59.71
+    },
+    {
+      "year": 2023,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 207,
+      "urgent_cases": 109,
+      "planned_cases": 64,
+      "other_admission_cases": 34,
+      "urgent_share_pct": 52.66
+    },
+    {
+      "year": 2023,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 198,
+      "urgent_cases": 109,
+      "planned_cases": 57,
+      "other_admission_cases": 32,
+      "urgent_share_pct": 55.05
+    },
+    {
+      "year": 2023,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 223,
+      "urgent_cases": 119,
+      "planned_cases": 60,
+      "other_admission_cases": 44,
+      "urgent_share_pct": 53.36
+    },
+    {
+      "year": 2023,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 149,
+      "urgent_cases": 59,
+      "planned_cases": 55,
+      "other_admission_cases": 35,
+      "urgent_share_pct": 39.6
+    },
+    {
+      "year": 2023,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 172,
+      "urgent_cases": 84,
+      "planned_cases": 61,
+      "other_admission_cases": 27,
+      "urgent_share_pct": 48.84
+    },
+    {
+      "year": 2023,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 159,
+      "urgent_cases": 75,
+      "planned_cases": 55,
+      "other_admission_cases": 29,
+      "urgent_share_pct": 47.17
+    },
+    {
+      "year": 2023,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 152,
+      "urgent_cases": 64,
+      "planned_cases": 56,
+      "other_admission_cases": 32,
+      "urgent_share_pct": 42.11
+    },
+    {
+      "year": 2023,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 120,
+      "urgent_cases": 56,
+      "planned_cases": 50,
+      "other_admission_cases": 14,
+      "urgent_share_pct": 46.67
+    },
+    {
+      "year": 2023,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 152,
+      "urgent_cases": 69,
+      "planned_cases": 64,
+      "other_admission_cases": 19,
+      "urgent_share_pct": 45.39
+    },
+    {
+      "year": 2023,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 146,
+      "urgent_cases": 57,
+      "planned_cases": 62,
+      "other_admission_cases": 27,
+      "urgent_share_pct": 39.04
+    },
+    {
+      "year": 2023,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 132,
+      "urgent_cases": 57,
+      "planned_cases": 57,
+      "other_admission_cases": 18,
+      "urgent_share_pct": 43.18
+    },
+    {
+      "year": 2023,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 118,
+      "urgent_cases": 57,
+      "planned_cases": 40,
+      "other_admission_cases": 21,
+      "urgent_share_pct": 48.31
+    },
+    {
+      "year": 2022,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 167,
+      "urgent_cases": 94,
+      "planned_cases": 39,
+      "other_admission_cases": 34,
+      "urgent_share_pct": 56.29
+    },
+    {
+      "year": 2022,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 397,
+      "urgent_cases": 188,
+      "planned_cases": 125,
+      "other_admission_cases": 84,
+      "urgent_share_pct": 47.36
+    },
+    {
+      "year": 2022,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 558,
+      "urgent_cases": 209,
+      "planned_cases": 246,
+      "other_admission_cases": 103,
+      "urgent_share_pct": 37.46
+    },
+    {
+      "year": 2022,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 397,
+      "urgent_cases": 169,
+      "planned_cases": 161,
+      "other_admission_cases": 67,
+      "urgent_share_pct": 42.57
+    },
+    {
+      "year": 2022,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 238,
+      "urgent_cases": 135,
+      "planned_cases": 61,
+      "other_admission_cases": 42,
+      "urgent_share_pct": 56.72
+    },
+    {
+      "year": 2022,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 223,
+      "urgent_cases": 120,
+      "planned_cases": 63,
+      "other_admission_cases": 40,
+      "urgent_share_pct": 53.81
+    },
+    {
+      "year": 2022,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 224,
+      "urgent_cases": 131,
+      "planned_cases": 56,
+      "other_admission_cases": 37,
+      "urgent_share_pct": 58.48
+    },
+    {
+      "year": 2022,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 234,
+      "urgent_cases": 134,
+      "planned_cases": 59,
+      "other_admission_cases": 41,
+      "urgent_share_pct": 57.26
+    },
+    {
+      "year": 2022,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 175,
+      "urgent_cases": 95,
+      "planned_cases": 43,
+      "other_admission_cases": 37,
+      "urgent_share_pct": 54.29
+    },
+    {
+      "year": 2022,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 184,
+      "urgent_cases": 85,
+      "planned_cases": 62,
+      "other_admission_cases": 37,
+      "urgent_share_pct": 46.2
+    },
+    {
+      "year": 2022,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 162,
+      "urgent_cases": 66,
+      "planned_cases": 67,
+      "other_admission_cases": 29,
+      "urgent_share_pct": 40.74
+    },
+    {
+      "year": 2022,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 161,
+      "urgent_cases": 69,
+      "planned_cases": 66,
+      "other_admission_cases": 26,
+      "urgent_share_pct": 42.86
+    },
+    {
+      "year": 2022,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 112,
+      "urgent_cases": 50,
+      "planned_cases": 44,
+      "other_admission_cases": 18,
+      "urgent_share_pct": 44.64
+    },
+    {
+      "year": 2022,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 148,
+      "urgent_cases": 65,
+      "planned_cases": 57,
+      "other_admission_cases": 26,
+      "urgent_share_pct": 43.92
+    },
+    {
+      "year": 2022,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 151,
+      "urgent_cases": 68,
+      "planned_cases": 50,
+      "other_admission_cases": 33,
+      "urgent_share_pct": 45.03
+    },
+    {
+      "year": 2022,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 133,
+      "urgent_cases": 62,
+      "planned_cases": 48,
+      "other_admission_cases": 23,
+      "urgent_share_pct": 46.62
+    },
+    {
+      "year": 2022,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 138,
+      "urgent_cases": 62,
+      "planned_cases": 45,
+      "other_admission_cases": 31,
+      "urgent_share_pct": 44.93
+    },
+    {
+      "year": 2021,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 156,
+      "urgent_cases": 86,
+      "planned_cases": 30,
+      "other_admission_cases": 40,
+      "urgent_share_pct": 55.13
+    },
+    {
+      "year": 2021,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 306,
+      "urgent_cases": 138,
+      "planned_cases": 101,
+      "other_admission_cases": 67,
+      "urgent_share_pct": 45.1
+    },
+    {
+      "year": 2021,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 539,
+      "urgent_cases": 209,
+      "planned_cases": 212,
+      "other_admission_cases": 118,
+      "urgent_share_pct": 38.78
+    },
+    {
+      "year": 2021,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 419,
+      "urgent_cases": 186,
+      "planned_cases": 156,
+      "other_admission_cases": 77,
+      "urgent_share_pct": 44.39
+    },
+    {
+      "year": 2021,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 198,
+      "urgent_cases": 108,
+      "planned_cases": 40,
+      "other_admission_cases": 50,
+      "urgent_share_pct": 54.55
+    },
+    {
+      "year": 2021,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 196,
+      "urgent_cases": 112,
+      "planned_cases": 39,
+      "other_admission_cases": 45,
+      "urgent_share_pct": 57.14
+    },
+    {
+      "year": 2021,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 196,
+      "urgent_cases": 98,
+      "planned_cases": 46,
+      "other_admission_cases": 52,
+      "urgent_share_pct": 50
+    },
+    {
+      "year": 2021,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 160,
+      "urgent_cases": 85,
+      "planned_cases": 38,
+      "other_admission_cases": 37,
+      "urgent_share_pct": 53.13
+    },
+    {
+      "year": 2021,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 170,
+      "urgent_cases": 92,
+      "planned_cases": 36,
+      "other_admission_cases": 42,
+      "urgent_share_pct": 54.12
+    },
+    {
+      "year": 2021,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 187,
+      "urgent_cases": 99,
+      "planned_cases": 46,
+      "other_admission_cases": 42,
+      "urgent_share_pct": 52.94
+    },
+    {
+      "year": 2021,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 150,
+      "urgent_cases": 65,
+      "planned_cases": 51,
+      "other_admission_cases": 34,
+      "urgent_share_pct": 43.33
+    },
+    {
+      "year": 2021,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 118,
+      "urgent_cases": 53,
+      "planned_cases": 44,
+      "other_admission_cases": 21,
+      "urgent_share_pct": 44.92
+    },
+    {
+      "year": 2021,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 116,
+      "urgent_cases": 46,
+      "planned_cases": 52,
+      "other_admission_cases": 18,
+      "urgent_share_pct": 39.66
+    },
+    {
+      "year": 2021,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 114,
+      "urgent_cases": 52,
+      "planned_cases": 37,
+      "other_admission_cases": 25,
+      "urgent_share_pct": 45.61
+    },
+    {
+      "year": 2021,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 159,
+      "urgent_cases": 67,
+      "planned_cases": 61,
+      "other_admission_cases": 31,
+      "urgent_share_pct": 42.14
+    },
+    {
+      "year": 2021,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 127,
+      "urgent_cases": 55,
+      "planned_cases": 43,
+      "other_admission_cases": 29,
+      "urgent_share_pct": 43.31
+    },
+    {
+      "year": 2021,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 145,
+      "urgent_cases": 64,
+      "planned_cases": 43,
+      "other_admission_cases": 38,
+      "urgent_share_pct": 44.14
+    },
+    {
+      "year": 2020,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 126,
+      "urgent_cases": 68,
+      "planned_cases": 29,
+      "other_admission_cases": 29,
+      "urgent_share_pct": 53.97
+    },
+    {
+      "year": 2020,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 270,
+      "urgent_cases": 138,
+      "planned_cases": 78,
+      "other_admission_cases": 54,
+      "urgent_share_pct": 51.11
+    },
+    {
+      "year": 2020,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 517,
+      "urgent_cases": 220,
+      "planned_cases": 200,
+      "other_admission_cases": 97,
+      "urgent_share_pct": 42.55
+    },
+    {
+      "year": 2020,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 359,
+      "urgent_cases": 160,
+      "planned_cases": 145,
+      "other_admission_cases": 54,
+      "urgent_share_pct": 44.57
+    },
+    {
+      "year": 2020,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 206,
+      "urgent_cases": 119,
+      "planned_cases": 55,
+      "other_admission_cases": 32,
+      "urgent_share_pct": 57.77
+    },
+    {
+      "year": 2020,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 231,
+      "urgent_cases": 140,
+      "planned_cases": 41,
+      "other_admission_cases": 50,
+      "urgent_share_pct": 60.61
+    },
+    {
+      "year": 2020,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 194,
+      "urgent_cases": 102,
+      "planned_cases": 50,
+      "other_admission_cases": 42,
+      "urgent_share_pct": 52.58
+    },
+    {
+      "year": 2020,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 196,
+      "urgent_cases": 117,
+      "planned_cases": 39,
+      "other_admission_cases": 40,
+      "urgent_share_pct": 59.69
+    },
+    {
+      "year": 2020,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 202,
+      "urgent_cases": 108,
+      "planned_cases": 61,
+      "other_admission_cases": 33,
+      "urgent_share_pct": 53.47
+    },
+    {
+      "year": 2020,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 209,
+      "urgent_cases": 95,
+      "planned_cases": 70,
+      "other_admission_cases": 44,
+      "urgent_share_pct": 45.45
+    },
+    {
+      "year": 2020,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 205,
+      "urgent_cases": 98,
+      "planned_cases": 62,
+      "other_admission_cases": 45,
+      "urgent_share_pct": 47.8
+    },
+    {
+      "year": 2020,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 220,
+      "urgent_cases": 102,
+      "planned_cases": 64,
+      "other_admission_cases": 54,
+      "urgent_share_pct": 46.36
+    },
+    {
+      "year": 2020,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 209,
+      "urgent_cases": 89,
+      "planned_cases": 62,
+      "other_admission_cases": 58,
+      "urgent_share_pct": 42.58
+    },
+    {
+      "year": 2020,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 246,
+      "urgent_cases": 92,
+      "planned_cases": 88,
+      "other_admission_cases": 66,
+      "urgent_share_pct": 37.4
+    },
+    {
+      "year": 2020,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 281,
+      "urgent_cases": 107,
+      "planned_cases": 108,
+      "other_admission_cases": 66,
+      "urgent_share_pct": 38.08
+    },
+    {
+      "year": 2020,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 207,
+      "urgent_cases": 78,
+      "planned_cases": 70,
+      "other_admission_cases": 59,
+      "urgent_share_pct": 37.68
+    },
+    {
+      "year": 2020,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 239,
+      "urgent_cases": 103,
+      "planned_cases": 80,
+      "other_admission_cases": 56,
+      "urgent_share_pct": 43.1
+    },
+    {
+      "year": 2019,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 152,
+      "urgent_cases": 72,
+      "planned_cases": 51,
+      "other_admission_cases": 29,
+      "urgent_share_pct": 47.37
+    },
+    {
+      "year": 2019,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 271,
+      "urgent_cases": 123,
+      "planned_cases": 87,
+      "other_admission_cases": 61,
+      "urgent_share_pct": 45.39
+    },
+    {
+      "year": 2019,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 534,
+      "urgent_cases": 227,
+      "planned_cases": 207,
+      "other_admission_cases": 100,
+      "urgent_share_pct": 42.51
+    },
+    {
+      "year": 2019,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 434,
+      "urgent_cases": 192,
+      "planned_cases": 148,
+      "other_admission_cases": 94,
+      "urgent_share_pct": 44.24
+    },
+    {
+      "year": 2019,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 275,
+      "urgent_cases": 126,
+      "planned_cases": 80,
+      "other_admission_cases": 69,
+      "urgent_share_pct": 45.82
+    },
+    {
+      "year": 2019,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 284,
+      "urgent_cases": 127,
+      "planned_cases": 64,
+      "other_admission_cases": 93,
+      "urgent_share_pct": 44.72
+    },
+    {
+      "year": 2019,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 293,
+      "urgent_cases": 149,
+      "planned_cases": 76,
+      "other_admission_cases": 68,
+      "urgent_share_pct": 50.85
+    },
+    {
+      "year": 2019,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 231,
+      "urgent_cases": 117,
+      "planned_cases": 48,
+      "other_admission_cases": 66,
+      "urgent_share_pct": 50.65
+    },
+    {
+      "year": 2019,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 302,
+      "urgent_cases": 147,
+      "planned_cases": 82,
+      "other_admission_cases": 73,
+      "urgent_share_pct": 48.68
+    },
+    {
+      "year": 2019,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 293,
+      "urgent_cases": 121,
+      "planned_cases": 104,
+      "other_admission_cases": 68,
+      "urgent_share_pct": 41.3
+    },
+    {
+      "year": 2019,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 296,
+      "urgent_cases": 132,
+      "planned_cases": 93,
+      "other_admission_cases": 71,
+      "urgent_share_pct": 44.59
+    },
+    {
+      "year": 2019,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 320,
+      "urgent_cases": 116,
+      "planned_cases": 116,
+      "other_admission_cases": 88,
+      "urgent_share_pct": 36.25
+    },
+    {
+      "year": 2019,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 413,
+      "urgent_cases": 165,
+      "planned_cases": 160,
+      "other_admission_cases": 88,
+      "urgent_share_pct": 39.95
+    },
+    {
+      "year": 2019,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 475,
+      "urgent_cases": 172,
+      "planned_cases": 180,
+      "other_admission_cases": 123,
+      "urgent_share_pct": 36.21
+    },
+    {
+      "year": 2019,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 527,
+      "urgent_cases": 190,
+      "planned_cases": 206,
+      "other_admission_cases": 131,
+      "urgent_share_pct": 36.05
+    },
+    {
+      "year": 2019,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 433,
+      "urgent_cases": 189,
+      "planned_cases": 126,
+      "other_admission_cases": 118,
+      "urgent_share_pct": 43.65
+    },
+    {
+      "year": 2019,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 512,
+      "urgent_cases": 250,
+      "planned_cases": 112,
+      "other_admission_cases": 150,
+      "urgent_share_pct": 48.83
+    },
+    {
+      "year": 2018,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 130,
+      "urgent_cases": 69,
+      "planned_cases": 28,
+      "other_admission_cases": 33,
+      "urgent_share_pct": 53.08
+    },
+    {
+      "year": 2018,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 240,
+      "urgent_cases": 111,
+      "planned_cases": 74,
+      "other_admission_cases": 55,
+      "urgent_share_pct": 46.25
+    },
+    {
+      "year": 2018,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 497,
+      "urgent_cases": 206,
+      "planned_cases": 196,
+      "other_admission_cases": 95,
+      "urgent_share_pct": 41.45
+    },
+    {
+      "year": 2018,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 429,
+      "urgent_cases": 195,
+      "planned_cases": 121,
+      "other_admission_cases": 113,
+      "urgent_share_pct": 45.45
+    },
+    {
+      "year": 2018,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 275,
+      "urgent_cases": 155,
+      "planned_cases": 56,
+      "other_admission_cases": 64,
+      "urgent_share_pct": 56.36
+    },
+    {
+      "year": 2018,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 279,
+      "urgent_cases": 144,
+      "planned_cases": 71,
+      "other_admission_cases": 64,
+      "urgent_share_pct": 51.61
+    },
+    {
+      "year": 2018,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 257,
+      "urgent_cases": 125,
+      "planned_cases": 77,
+      "other_admission_cases": 55,
+      "urgent_share_pct": 48.64
+    },
+    {
+      "year": 2018,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 227,
+      "urgent_cases": 102,
+      "planned_cases": 54,
+      "other_admission_cases": 71,
+      "urgent_share_pct": 44.93
+    },
+    {
+      "year": 2018,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 318,
+      "urgent_cases": 154,
+      "planned_cases": 90,
+      "other_admission_cases": 74,
+      "urgent_share_pct": 48.43
+    },
+    {
+      "year": 2018,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 337,
+      "urgent_cases": 138,
+      "planned_cases": 113,
+      "other_admission_cases": 86,
+      "urgent_share_pct": 40.95
+    },
+    {
+      "year": 2018,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 321,
+      "urgent_cases": 137,
+      "planned_cases": 123,
+      "other_admission_cases": 61,
+      "urgent_share_pct": 42.68
+    },
+    {
+      "year": 2018,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 351,
+      "urgent_cases": 144,
+      "planned_cases": 120,
+      "other_admission_cases": 87,
+      "urgent_share_pct": 41.03
+    },
+    {
+      "year": 2018,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 495,
+      "urgent_cases": 196,
+      "planned_cases": 176,
+      "other_admission_cases": 123,
+      "urgent_share_pct": 39.6
+    },
+    {
+      "year": 2018,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 626,
+      "urgent_cases": 242,
+      "planned_cases": 223,
+      "other_admission_cases": 161,
+      "urgent_share_pct": 38.66
+    },
+    {
+      "year": 2018,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 676,
+      "urgent_cases": 258,
+      "planned_cases": 255,
+      "other_admission_cases": 163,
+      "urgent_share_pct": 38.17
+    },
+    {
+      "year": 2018,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 490,
+      "urgent_cases": 196,
+      "planned_cases": 151,
+      "other_admission_cases": 143,
+      "urgent_share_pct": 40
+    },
+    {
+      "year": 2018,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 608,
+      "urgent_cases": 269,
+      "planned_cases": 160,
+      "other_admission_cases": 179,
+      "urgent_share_pct": 44.24
+    },
+    {
+      "year": 2017,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 141,
+      "urgent_cases": 75,
+      "planned_cases": 37,
+      "other_admission_cases": 29,
+      "urgent_share_pct": 53.19
+    },
+    {
+      "year": 2017,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 257,
+      "urgent_cases": 120,
+      "planned_cases": 83,
+      "other_admission_cases": 54,
+      "urgent_share_pct": 46.69
+    },
+    {
+      "year": 2017,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 444,
+      "urgent_cases": 198,
+      "planned_cases": 168,
+      "other_admission_cases": 78,
+      "urgent_share_pct": 44.59
+    },
+    {
+      "year": 2017,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 437,
+      "urgent_cases": 196,
+      "planned_cases": 155,
+      "other_admission_cases": 86,
+      "urgent_share_pct": 44.85
+    },
+    {
+      "year": 2017,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 298,
+      "urgent_cases": 145,
+      "planned_cases": 85,
+      "other_admission_cases": 68,
+      "urgent_share_pct": 48.66
+    },
+    {
+      "year": 2017,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 288,
+      "urgent_cases": 159,
+      "planned_cases": 70,
+      "other_admission_cases": 59,
+      "urgent_share_pct": 55.21
+    },
+    {
+      "year": 2017,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 267,
+      "urgent_cases": 124,
+      "planned_cases": 90,
+      "other_admission_cases": 53,
+      "urgent_share_pct": 46.44
+    },
+    {
+      "year": 2017,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 256,
+      "urgent_cases": 105,
+      "planned_cases": 88,
+      "other_admission_cases": 63,
+      "urgent_share_pct": 41.02
+    },
+    {
+      "year": 2017,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 324,
+      "urgent_cases": 134,
+      "planned_cases": 109,
+      "other_admission_cases": 81,
+      "urgent_share_pct": 41.36
+    },
+    {
+      "year": 2017,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 365,
+      "urgent_cases": 163,
+      "planned_cases": 102,
+      "other_admission_cases": 100,
+      "urgent_share_pct": 44.66
+    },
+    {
+      "year": 2017,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 444,
+      "urgent_cases": 176,
+      "planned_cases": 166,
+      "other_admission_cases": 102,
+      "urgent_share_pct": 39.64
+    },
+    {
+      "year": 2017,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 437,
+      "urgent_cases": 162,
+      "planned_cases": 161,
+      "other_admission_cases": 114,
+      "urgent_share_pct": 37.07
+    },
+    {
+      "year": 2017,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 571,
+      "urgent_cases": 194,
+      "planned_cases": 236,
+      "other_admission_cases": 141,
+      "urgent_share_pct": 33.98
+    },
+    {
+      "year": 2017,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 745,
+      "urgent_cases": 326,
+      "planned_cases": 261,
+      "other_admission_cases": 158,
+      "urgent_share_pct": 43.76
+    },
+    {
+      "year": 2017,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 738,
+      "urgent_cases": 294,
+      "planned_cases": 259,
+      "other_admission_cases": 185,
+      "urgent_share_pct": 39.84
+    },
+    {
+      "year": 2017,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 553,
+      "urgent_cases": 232,
+      "planned_cases": 160,
+      "other_admission_cases": 161,
+      "urgent_share_pct": 41.95
+    },
+    {
+      "year": 2017,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 681,
+      "urgent_cases": 300,
+      "planned_cases": 185,
+      "other_admission_cases": 196,
+      "urgent_share_pct": 44.05
+    },
+    {
+      "year": 2016,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 143,
+      "urgent_cases": 78,
+      "planned_cases": 38,
+      "other_admission_cases": 27,
+      "urgent_share_pct": 54.55
+    },
+    {
+      "year": 2016,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 295,
+      "urgent_cases": 127,
+      "planned_cases": 100,
+      "other_admission_cases": 68,
+      "urgent_share_pct": 43.05
+    },
+    {
+      "year": 2016,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 517,
+      "urgent_cases": 220,
+      "planned_cases": 212,
+      "other_admission_cases": 85,
+      "urgent_share_pct": 42.55
+    },
+    {
+      "year": 2016,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 383,
+      "urgent_cases": 180,
+      "planned_cases": 145,
+      "other_admission_cases": 58,
+      "urgent_share_pct": 47
+    },
+    {
+      "year": 2016,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 296,
+      "urgent_cases": 140,
+      "planned_cases": 86,
+      "other_admission_cases": 70,
+      "urgent_share_pct": 47.3
+    },
+    {
+      "year": 2016,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 305,
+      "urgent_cases": 135,
+      "planned_cases": 92,
+      "other_admission_cases": 78,
+      "urgent_share_pct": 44.26
+    },
+    {
+      "year": 2016,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 291,
+      "urgent_cases": 127,
+      "planned_cases": 99,
+      "other_admission_cases": 65,
+      "urgent_share_pct": 43.64
+    },
+    {
+      "year": 2016,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 273,
+      "urgent_cases": 117,
+      "planned_cases": 84,
+      "other_admission_cases": 72,
+      "urgent_share_pct": 42.86
+    },
+    {
+      "year": 2016,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 384,
+      "urgent_cases": 152,
+      "planned_cases": 125,
+      "other_admission_cases": 107,
+      "urgent_share_pct": 39.58
+    },
+    {
+      "year": 2016,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 333,
+      "urgent_cases": 133,
+      "planned_cases": 113,
+      "other_admission_cases": 87,
+      "urgent_share_pct": 39.94
+    },
+    {
+      "year": 2016,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 377,
+      "urgent_cases": 139,
+      "planned_cases": 133,
+      "other_admission_cases": 105,
+      "urgent_share_pct": 36.87
+    },
+    {
+      "year": 2016,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 535,
+      "urgent_cases": 190,
+      "planned_cases": 208,
+      "other_admission_cases": 137,
+      "urgent_share_pct": 35.51
+    },
+    {
+      "year": 2016,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 697,
+      "urgent_cases": 239,
+      "planned_cases": 273,
+      "other_admission_cases": 185,
+      "urgent_share_pct": 34.29
+    },
+    {
+      "year": 2016,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 798,
+      "urgent_cases": 285,
+      "planned_cases": 293,
+      "other_admission_cases": 220,
+      "urgent_share_pct": 35.71
+    },
+    {
+      "year": 2016,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 774,
+      "urgent_cases": 304,
+      "planned_cases": 293,
+      "other_admission_cases": 177,
+      "urgent_share_pct": 39.28
+    },
+    {
+      "year": 2016,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 570,
+      "urgent_cases": 205,
+      "planned_cases": 210,
+      "other_admission_cases": 155,
+      "urgent_share_pct": 35.96
+    },
+    {
+      "year": 2016,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 901,
+      "urgent_cases": 356,
+      "planned_cases": 267,
+      "other_admission_cases": 278,
+      "urgent_share_pct": 39.51
+    },
+    {
+      "year": 2015,
+      "age_band": "0-4",
+      "age_from": 0,
+      "total_cases": 137,
+      "urgent_cases": 79,
+      "planned_cases": 34,
+      "other_admission_cases": 24,
+      "urgent_share_pct": 57.66
+    },
+    {
+      "year": 2015,
+      "age_band": "5-9",
+      "age_from": 5,
+      "total_cases": 312,
+      "urgent_cases": 155,
+      "planned_cases": 93,
+      "other_admission_cases": 64,
+      "urgent_share_pct": 49.68
+    },
+    {
+      "year": 2015,
+      "age_band": "10-14",
+      "age_from": 10,
+      "total_cases": 485,
+      "urgent_cases": 206,
+      "planned_cases": 178,
+      "other_admission_cases": 101,
+      "urgent_share_pct": 42.47
+    },
+    {
+      "year": 2015,
+      "age_band": "15-19",
+      "age_from": 15,
+      "total_cases": 437,
+      "urgent_cases": 182,
+      "planned_cases": 192,
+      "other_admission_cases": 63,
+      "urgent_share_pct": 41.65
+    },
+    {
+      "year": 2015,
+      "age_band": "20-24",
+      "age_from": 20,
+      "total_cases": 372,
+      "urgent_cases": 176,
+      "planned_cases": 112,
+      "other_admission_cases": 84,
+      "urgent_share_pct": 47.31
+    },
+    {
+      "year": 2015,
+      "age_band": "25-29",
+      "age_from": 25,
+      "total_cases": 286,
+      "urgent_cases": 136,
+      "planned_cases": 92,
+      "other_admission_cases": 58,
+      "urgent_share_pct": 47.55
+    },
+    {
+      "year": 2015,
+      "age_band": "30-34",
+      "age_from": 30,
+      "total_cases": 292,
+      "urgent_cases": 122,
+      "planned_cases": 94,
+      "other_admission_cases": 76,
+      "urgent_share_pct": 41.78
+    },
+    {
+      "year": 2015,
+      "age_band": "35-39",
+      "age_from": 35,
+      "total_cases": 308,
+      "urgent_cases": 121,
+      "planned_cases": 106,
+      "other_admission_cases": 81,
+      "urgent_share_pct": 39.29
+    },
+    {
+      "year": 2015,
+      "age_band": "40-44",
+      "age_from": 40,
+      "total_cases": 430,
+      "urgent_cases": 184,
+      "planned_cases": 149,
+      "other_admission_cases": 97,
+      "urgent_share_pct": 42.79
+    },
+    {
+      "year": 2015,
+      "age_band": "45-49",
+      "age_from": 45,
+      "total_cases": 325,
+      "urgent_cases": 139,
+      "planned_cases": 111,
+      "other_admission_cases": 75,
+      "urgent_share_pct": 42.77
+    },
+    {
+      "year": 2015,
+      "age_band": "50-54",
+      "age_from": 50,
+      "total_cases": 471,
+      "urgent_cases": 164,
+      "planned_cases": 164,
+      "other_admission_cases": 143,
+      "urgent_share_pct": 34.82
+    },
+    {
+      "year": 2015,
+      "age_band": "55-59",
+      "age_from": 55,
+      "total_cases": 586,
+      "urgent_cases": 208,
+      "planned_cases": 219,
+      "other_admission_cases": 159,
+      "urgent_share_pct": 35.49
+    },
+    {
+      "year": 2015,
+      "age_band": "60-64",
+      "age_from": 60,
+      "total_cases": 809,
+      "urgent_cases": 305,
+      "planned_cases": 288,
+      "other_admission_cases": 216,
+      "urgent_share_pct": 37.7
+    },
+    {
+      "year": 2015,
+      "age_band": "65-69",
+      "age_from": 65,
+      "total_cases": 1001,
+      "urgent_cases": 353,
+      "planned_cases": 388,
+      "other_admission_cases": 260,
+      "urgent_share_pct": 35.26
+    },
+    {
+      "year": 2015,
+      "age_band": "70-74",
+      "age_from": 70,
+      "total_cases": 918,
+      "urgent_cases": 331,
+      "planned_cases": 333,
+      "other_admission_cases": 254,
+      "urgent_share_pct": 36.06
+    },
+    {
+      "year": 2015,
+      "age_band": "75-79",
+      "age_from": 75,
+      "total_cases": 651,
+      "urgent_cases": 245,
+      "planned_cases": 205,
+      "other_admission_cases": 201,
+      "urgent_share_pct": 37.63
+    },
+    {
+      "year": 2015,
+      "age_band": "80+",
+      "age_from": 80,
+      "total_cases": 960,
+      "urgent_cases": 388,
+      "planned_cases": 282,
+      "other_admission_cases": 290,
+      "urgent_share_pct": 40.42
+    }
+  ]
+}

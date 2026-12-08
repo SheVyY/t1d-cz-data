@@ -1,0 +1,67 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
+  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/catalog.dcat.jsonld",
+  "typ": "Katalog",
+  "název": {
+    "cs": "t1d-cz-data: Otevřená data o diabetu 1. typu v Česku",
+    "en": "t1d-cz-data: Czech Type 1 Diabetes Open Data"
+  },
+  "popis": {
+    "cs": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v České republice ze zdrojů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL bez přímých osobních údajů pacientů (41 agregovaných/katalogových sad + adresář pracovišť právnických osob t1d-clinics-sites; aktualizace 2026-12-01).",
+    "en": "Reproducible open datasets on type 1 diabetes (ICD-10 E10) in Czechia derived from official UZIS CR, CZSO, VZP CR, and SUKL public registers with no directly identifiable patient personal data (41 aggregated/catalog tables + legal-entity care-site directory t1d-clinics-sites; updated 2026-12-01)."
+  },
+  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "domovská_stránka": "https://data.sjednickou.cz",
+  "datová_sada": [
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-diabetes-devices.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-reimbursement-changelog.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-e10.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-quarterly.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-age.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-insurer.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-insulins-e10.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-insulins-by-age.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-insulins-products-by-age.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-clinics-by-region.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-clinics-by-district.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-clinics-sites.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-trends.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-by-region.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-transition.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-transition-cohort.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-by-district.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-age-sex-tech.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-pediatric-age-bands.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-onset-by-age.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-onset-adoption.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-strict-insulin-only.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-trends-by-sex.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-by-region-sex.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-onset-adoption-by-sex.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-hospitalizations-e10.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-hospitalizations-by-region.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-hospitalizations-by-age.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-hospitalizations-e10-subcodes.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-pregnancy-hospitalizations-o24.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-procedures-e10.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-diabetes-types-overview.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-regional-rates-esp2013.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-district-rates.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-procedures-by-specialty.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-patients-by-specialty.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-commuting-by-district.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-prescribing-by-region.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-device-prescribing-by-site-type.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-cds-networks-by-region.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/sukl-insulin-dispensing-by-region.jsonld",
+    "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/sukl-glucagon-dispensing-by-region.jsonld"
+  ]
+}

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>Pomůcky VZP a kalkulačka ročního limitu CGM (2026) · t1d-cz-data</title>
+    <link rel="canonical" href="https://data.sjednickou.cz/docs/pomucky.html" />
+    <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/pomucky.html" />
+    <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/devices.html" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Kalkulačka sdruženého ročního limitu CGM (ÚHS 2026), živý přehled hrazených senzorů, vysílačů a inzulinových pump z katalogu VZP ČR a historie měsíčních změn úhrad."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title="t1d-cz-data: Měsíční změny úhrad VZP (Atom feed)"
+      href="./vzp-feed.xml"
+    />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Přeskočit na hlavní obsah</a>
+    <div class="sr-only" aria-live="polite" id="live-status"></div>
+    <div class="top-bar">
+      <div class="wrap">
+        <nav aria-label="Hlavní navigace">
+          <a class="brand" href="./index.html">t1d-cz-data</a>
+          <div class="nav-links">
+            <a href="./index.html">Přehled a grafy</a>
+            <a href="./pomucky.html" aria-current="page">Pomůcky a kalkulačka</a>
+            <a href="./okresy.html">77 okresů</a>
+            <a href="./metodika.html">Metodika a data</a>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <a
+              href="./en/devices.html"
+              lang="en"
+              hreflang="en"
+              aria-label="Switch to English version"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.25" />
+                <ellipse cx="8" cy="8" rx="2.8" ry="6.25" />
+                <path d="M2 8h12M2.8 5h10.4M2.8 11h10.4" />
+              </svg>
+              <span>English</span>
+            </a>
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Zdrojový repozitář na GitHubu"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <header class="subpage-header">
+      <div class="wrap">
+        <h1>Pomůcky VZP, doplatky a kalkulačka limitu (2026)</h1>
+        <p class="lead">
+          Aktuální přehled hrazených CGM/FGM senzorů, vysílačů a inzulinových pump z úhradového
+          katalogu
+          <a
+            href="https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky"
+            target="_blank"
+            rel="noopener noreferrer"
+            >VZP ČR (skupina 05)</a
+          >. Zákonné roční limity podle
+          <a href="https://www.e-sbirka.cz/sb/2025/288" target="_blank" rel="noopener noreferrer"
+            >zákona č. 288/2025 Sb.</a
+          >
+          a
+          <a href="https://www.e-sbirka.cz/sb/1997/48" target="_blank" rel="noopener noreferrer"
+            >§ 39t zákona č. 48/1997 Sb.</a
+          >
+          platí shodně u všech 7 zdravotních pojišťoven.
+        </p>
+        <p class="meta-strip">
+          <span id="meta-date">Aktualizováno z katalogu VZP ČR</span> ·
+          <a href="../data/processed/vzp-diabetes-devices.csv">CSV katalogu</a> ·
+          <a href="./vzp-feed.xml">Atom/RSS feed měsíčních změn</a>
+        </p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section aria-labelledby="cgm-calc-heading">
+        <div class="calc-panel" id="cgm-kalkulacka">
+          <h2 id="cgm-calc-heading">Kalkulačka sdruženého ročního limitu CGM (2026)</h2>
+          <p class="calc-intro">
+            Vyberte senzor (a případně vysílač nebo přijímač). Spočítá se, kolik dní z roku pokryje
+            sdružený roční limit a jaký může být maximální orientační roční doplatek.
+          </p>
+          <div class="calc-controls">
+            <label class="calc-field calc-field-span-4">
+              <span>Senzor CGM / FGM (katalog VZP 2026)</span>
+              <select id="calc-sensor" class="filter-select"></select>
+            </label>
+            <label class="calc-field">
+              <span>Výdrž 1 senzoru (dny)</span>
+              <input
+                id="calc-wear-days"
+                class="filter-input"
+                type="number"
+                min="1"
+                max="30"
+                step="1"
+                value="14"
+              />
+            </label>
+            <label class="calc-field calc-field-wide">
+              <span>Vysílač / přijímač ze sdruženého limitu</span>
+              <select id="calc-transmitter" class="filter-select">
+                <option value="">Žádný (pouze telefon / již mám)</option>
+              </select>
+            </label>
+            <label class="calc-field calc-field-narrow">
+              <span>Ks / rok</span>
+              <select id="calc-tx-count" class="filter-select">
+                <option value="0" selected>0 ks</option>
+                <option value="1">1 ks (roční)</option>
+                <option value="4">4 ks (čtvrtletní)</option>
+              </select>
+            </label>
+            <label class="calc-field" id="calc-tier-wrap">
+              <span>Skupina nároku (rtCGM 05.02.05.01)</span>
+              <select id="calc-tier" class="filter-select">
+                <option value="standard">T1D a po transplantaci (53 144 Kč)</option>
+                <option value="lower_11_14">Indikace mimo T1D / eskalace (38 959,84 Kč)</option>
+              </select>
+            </label>
+          </div>
+          <div id="calc-verdict" class="calc-verdict" aria-live="polite"></div>
+          <div class="calc-results" id="calc-results" aria-live="polite" aria-atomic="true">
+            <div class="calc-metric">
+              <span class="calc-label">Roční limit pojišťovny (s DPH)</span>
+              <strong class="calc-value" id="calc-out-limit">–</strong>
+              <span class="calc-sub" id="calc-out-uhs"></span>
+            </div>
+            <div class="calc-metric">
+              <span class="calc-label">Pokryto z limitu pojišťovny</span>
+              <strong class="calc-value" id="calc-out-days">–</strong>
+              <span class="calc-sub" id="calc-out-packs"></span>
+            </div>
+            <div class="calc-metric">
+              <span class="calc-label">Vyčerpáno z limitu</span>
+              <strong class="calc-value" id="calc-out-used">–</strong>
+              <span class="calc-sub" id="calc-out-unused"></span>
+            </div>
+            <div class="calc-metric">
+              <span class="calc-label">Odhad max. ročního doplatku</span>
+              <strong class="calc-value" id="calc-out-cost">–</strong>
+              <span class="calc-sub" id="calc-out-cost-detail"></span>
+            </div>
+          </div>
+          <p class="calc-note">
+            Orientační výpočet vychází z maximálních cen v katalogu VZP (celá balení zvoleného
+            kódu). Skutečná cena ve výdejně může být nižší a pojišťovny mohou přispívat z fondů
+            prevence. <strong>V prvním kalendářním roce zahájení úhrady CGM</strong> se roční limit
+            krátí poměrně podle měsíce zahájení. Konkrétní nárok vždy ověřte u svého diabetologa a
+            pojišťovny.
+          </p>
+        </div>
+      </section>
+
+      <section id="senzory-vzp" aria-labelledby="senzory-vzp-heading">
+        <h2 id="senzory-vzp-heading">Katalog hrazených pomůcek VZP (skupina 05)</h2>
+        <p class="section-intro">
+          <strong>0 Kč za balení neznamená 0 Kč za celý rok:</strong> roční limit platí sdruženě pro
+          senzory, vysílač i přijímač. U každého senzoru níže můžete jedním kliknutím přenést kód do
+          kalkulačky nad tabulkou.
+        </p>
+
+        <div class="category-tabs" role="tablist" aria-label="Kategorie pomůcek VZP">
+          <button
+            type="button"
+            class="vzp-tab"
+            role="tab"
+            aria-selected="true"
+            tabindex="0"
+            data-vzp-category="cgm_sensor"
+          >
+            CGM / FGM senzory
+          </button>
+          <button
+            type="button"
+            class="vzp-tab"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            data-vzp-category="cgm_transmitter_receiver"
+          >
+            Vysílače a přijímače
+          </button>
+          <button
+            type="button"
+            class="vzp-tab"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            data-vzp-category="insulin_pump"
+          >
+            Inzulinové pumpy (vč. doplatků)
+          </button>
+        </div>
+
+        <div class="filter-bar" role="search" aria-label="Filtrovat hrazené pomůcky VZP">
+          <label class="sr-only" for="vzp-search">Hledat pomůcku, výrobce nebo distributora</label>
+          <input
+            id="vzp-search"
+            class="filter-input"
+            type="search"
+            placeholder="Hledat pomůcku nebo výrobce (Dexcom, Libre, 14denní, Tandem, MiniMed)…"
+          />
+          <label class="filter-check">
+            <input id="vzp-zero-only" type="checkbox" />
+            Jen balení s doplatkem 0 Kč
+          </label>
+          <button type="button" id="vzp-reset-filters" class="reset-filter-btn" hidden>
+            Vymazat filtry
+          </button>
+          <button type="button" id="vzp-export-csv" class="export-csv-btn">
+            Stáhnout výběr (CSV)
+          </button>
+          <span class="filter-count" id="vzp-count" aria-live="polite"></span>
+        </div>
+        <p class="scroll-hint">Tabulku můžete posouvat do stran.</p>
+        <div
+          class="table-wrap table-wrap-scroll"
+          tabindex="0"
+          role="region"
+          aria-labelledby="senzory-vzp-heading"
+        >
+          <table aria-labelledby="senzory-vzp-heading">
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="name">
+                    Název a specifikace (balení / dny)
+                  </button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="vzp_code">Kód VZP</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="manufacturer_name">
+                    Výrobce / distributor
+                  </button>
+                </th>
+                <th scope="col" aria-sort="ascending">
+                  <button type="button" class="sort-btn" data-sort="reimbursement_group">
+                    Skupina / balení
+                  </button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="reimbursement_czk">
+                    Úhrada VZP / bal.
+                  </button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="max_copay_czk">
+                    Max. doplatek / bal.
+                  </button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="annual_uhs_limit_czk">
+                    Roční limit / cyklus
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="vzp-cgm-body">
+              <tr>
+                <td colspan="7">Načítám aktuální katalog VZP…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="method-note">
+          <summary>Jak fungují roční limity 2026, schvalování revizním lékařem a pumpy</summary>
+          <div class="method-note-body">
+            <p>
+              <strong>Sdružené roční limity CGM (s 12% DPH):</strong> pro osoby s diabetem 1. typu
+              (dospělé, děti i těhotné) a pacienty po transplantaci slinivky, ostrůvků nebo ledvin
+              či po pankreatektomii je roční strop u plnohodnotného rtCGM (<code>05.02.05.01</code>)
+              <strong>53 144 Kč</strong> a u základního CGM/isCGM (<code>05.02.04.02</code>)
+              <strong>36 433,84 Kč</strong>. Nižší strop <strong>38 959,84 Kč</strong> platí pro
+              vybrané další indikace mimo T1D (např. děti/těhotné mimo T1D či eskalace). Obě skupiny
+              nelze kombinovat. Krácení ročního limitu testovacích proužků u T1D platí
+              <strong>pouze u skupiny <code>05.02.04.02</code></strong> (FGM / omezené CGM: 100
+              ks/rok u dospělých 19+, 300 ks/rok u dětí do 18 let včetně); plnohodnotné rtCGM
+              (<code>05.02.05.01</code>, ř. 7–10 pro T1D a po transplantaci) proužky
+              <strong>nekrátí</strong> (zůstává 1 500 ks/rok u dospělých a 2 500 ks/rok u dětí),
+              limit 400 ks/rok v <code>05.02.05.01</code> platí jen pro dospělé mimo T1D (T2D, ř.
+              13–14). Například u 15denního senzoru za 1 808 Kč v <code>05.02.04.02</code> pokryje
+              limit 20 senzorů (300 dnů), takže zbývajících <strong>5 senzorů</strong> do 365 dnů si
+              bez příspěvků pacient hradí sám. U 14denních senzorů jsou stropy VZP kalibrovány na 52
+              týdnů (26 senzorů = 364 dnů); kalkulačka pro přesnost počítá s plným 365denním rokem.
+            </p>
+            <p>
+              <strong>Schvalování revizním lékařem (RL) a preskripce:</strong> CGM předepisuje
+              diabetolog. Děti a těhotné s T1D, pacienti po transplantaci slinivky, ostrůvků nebo
+              ledvin či po pankreatektomii a celá skupina <code>05.02.04.02</code> pro T1D mají CGM
+              <strong>bez souhlasu RL</strong>; dospělí s T1D na <code>05.02.05.01</code>
+              potřebují souhlas RL při první preskripci (pokračování už bez RL); pacienti mimo T1D
+              (vč. dospělých s T2D) při pokračování po 8. měsíci.
+            </p>
+            <p>
+              <strong>Hadičkové vs. náplasťové pumpy:</strong> inzulinovou pumpu indikují smluvní
+              dospělá a dětská diabetologická centra (referenční
+              <a
+                href="https://www.diab.cz/diabetologicka-centra/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >seznam ČDS</a
+              >: 21 dospělých + 6 fakultních dětských center, dále smluvní regionální dětská centra
+              v síti ČENDA) po schválení RL (u náplasťových pump platí schválení RL i pro roční
+              obnovy <code>LIM2 = Z</code>). U hadičkových pump (<code>05.03.03.01–.03</code>)
+              ukazuje tabulka cenu těla pumpy na 4 roky (infuzní sety a zásobníky se vykazují
+              zvlášť; skutečný doplatek může být nižší než zákonné maximum). U náplasťových pump
+              (<code>05.03.03.04</code>) jde o roční paušál včetně spotřebního materiálu (1. rok a
+              poté 2., 3. a 4. rok zvlášť). Vysvětlení zkratek (ÚHS, RL, rtCGM, FGM) najdete ve
+              <a href="./metodika.html#slovnicek">slovníčku pojmů</a>.
+            </p>
+          </div>
+        </details>
+
+        <details class="tech-details" id="vzp-historie">
+          <summary id="vzp-historie-heading">
+            Historie měsíčních změn úhrad VZP (CGM a inzulinové pumpy)
+          </summary>
+          <div>
+            <p class="section-intro">
+              Kumulativní seznam nově zařazených, vyřazených a upravených pomůcek ze skupiny 05
+              podle
+              <a href="../data/processed/vzp-reimbursement-changelog.csv"><code>CSV</code></a> /
+              <a href="../data/parquet/vzp-reimbursement-changelog.parquet"><code>Parquet</code></a>
+              (automaticky rozšiřovaný každý měsíc; novinky lze odebírat přes
+              <a href="./vzp-feed.xml">Atom feed</a>).
+            </p>
+            <div
+              class="table-wrap table-wrap-scroll"
+              tabindex="0"
+              role="region"
+              aria-labelledby="vzp-historie-heading"
+            >
+              <table aria-labelledby="vzp-historie-heading">
+                <thead>
+                  <tr>
+                    <th scope="col">Verze</th>
+                    <th scope="col">Platnost</th>
+                    <th scope="col">Změna</th>
+                    <th scope="col">Kód VZP</th>
+                    <th scope="col">Kategorie</th>
+                    <th scope="col">Název a výrobce</th>
+                    <th scope="col">Detail</th>
+                    <th scope="col" class="num">Úhrada VZP</th>
+                    <th scope="col" class="num">Max. doplatek</th>
+                  </tr>
+                </thead>
+                <tbody id="vzp-changelog-body">
+                  <tr>
+                    <td colspan="9">Načítám historii změn VZP…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <strong>t1d-cz-data</strong> · Nezávislý komunitní projekt z veřejných dat ÚZIS ČR a VZP
+          ČR · Licence dat:
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/deed.cs"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY 4.0</a
+          >
+          · Nenahrazuje lékařskou ani právní radu ·
+          <a href="./index.html">Přehled a grafy</a> · <a href="./okresy.html">77 okresů</a> ·
+          <a href="./metodika.html">Metodika</a> ·
+          <a href="./metodika.html#slovnicek">Slovníček pojmů</a>
+        </p>
+      </div>
+    </footer>
+    <a id="back-to-top" class="back-to-top" href="#top" hidden>↑ Nahoru</a>
+  </body>
+</html>

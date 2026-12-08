@@ -1,0 +1,181 @@
+export const ALLOWED_SOURCE_HOSTS: Set<string>;
+export const UHS_ANNUAL_LIMITS_2026: {
+  "05.02.04.02": number;
+  "05.02.05.01": number;
+  "05.02.05.01_lower": number;
+};
+
+export type VzpDeviceRow = {
+  vzp_code: string;
+  category: string;
+  name: string;
+  supplement?: string | null;
+  manufacturer?: string | null;
+  manufacturer_name?: string | null;
+  distributor?: string | null;
+  reimbursement_group?: string | null;
+  pack_size?: number | null;
+  unit?: string | null;
+  reimbursement_czk?: number | null;
+  max_price_czk?: number | null;
+  max_copay_czk?: number | null;
+  unit_reimbursement_czk?: number | null;
+  unit_max_copay_czk?: number | null;
+  reimbursement_tier2_czk?: number | null;
+  annual_uhs_limit_czk?: number | null;
+  period_months?: number | null;
+  approval_flag?: string | null;
+};
+
+export type DistrictRow = {
+  district_code: string;
+  district_name: string;
+  region_code: string;
+  region_name: string;
+  cohort: string;
+  patients: number | null;
+  pct_any_sensor: number | null;
+  pct_pump: number | null;
+  clinics_total?: number | null;
+  clinics_adult?: number | null;
+  clinics_paediatric?: number | null;
+};
+
+export type ClinicDistrictRow = {
+  district_code: string;
+  total_sites: number;
+  adult_diabetology_sites: number;
+  paediatric_diabetology_sites: number;
+};
+
+export type SortState = { key: string; dir: "asc" | "desc" };
+
+export function isSafeOfficialUrl(raw: string): boolean;
+export function fmtCzk(val: number | null | undefined, locale?: "cs" | "en"): string;
+export function normQuery(s: unknown): string;
+export function compareNullableNum(
+  a: number | null | undefined,
+  b: number | null | undefined,
+  dir: "asc" | "desc"
+): number;
+export function formatVzpLimitOrTerm(s: Partial<VzpDeviceRow>, locale?: "cs" | "en"): string;
+export function formatDistrictPct(val: number | null | undefined): string;
+export function formatExactDistrictPct(
+  numerator: number | null | undefined,
+  denominator: number | null | undefined,
+  fallbackPct: number | null | undefined,
+  locale?: "cs" | "en"
+): string;
+export function filterAndSortVzpRows(
+  allRows: VzpDeviceRow[],
+  opts: {
+    category: string;
+    query: string;
+    zeroOnly: boolean;
+    sort: SortState;
+    locale?: "cs" | "en";
+  }
+): { inCategoryCount: number; rows: VzpDeviceRow[] };
+export function mergeDistrictClinics(
+  districtRows: DistrictRow[],
+  clinicDistrictRows: ClinicDistrictRow[]
+): DistrictRow[];
+export function filterAndSortDistrictRows(
+  allRows: DistrictRow[],
+  opts: { cohort: string; query: string; region?: string; sort: SortState; locale?: "cs" | "en" }
+): { cohortCount: number; rows: DistrictRow[] };
+export function serializeSafeCsv(
+  columns: Array<{ key: string; label: string }>,
+  rows: Array<Record<string, unknown>>
+): string;
+export function inferSensorWearDays(row: Partial<VzpDeviceRow> | null | undefined): number;
+export function resolveAnnualUhsLimit(
+  sensor: Partial<VzpDeviceRow> | null | undefined,
+  indicationTier?: "standard" | "lower_11_14"
+): number;
+export function calculateAnnualCgmBudget(opts: {
+  sensor: VzpDeviceRow;
+  transmitter?: VzpDeviceRow | null;
+  transmitterCountPerYear?: number;
+  indicationTier?: "standard" | "lower_11_14";
+  wearDays?: number;
+}): {
+  uhsGroup: string;
+  annualLimitCzk: number;
+  wearDays: number;
+  packSize: number;
+  daysPerPack: number;
+  neededPacksFor365: number;
+  transmitterCount: number;
+  transmitterReimbTotal: number;
+  remainingLimitForSensors: number;
+  reimbursedPacks: number;
+  uncoveredPacks: number;
+  coveredDays: number;
+  uncoveredDays: number;
+  reimbursedUsedCzk: number;
+  unusedLimitCzk: number;
+  inLimitCopayCzk: number;
+  outOfLimitSelfPayCzk: number;
+  totalAnnualPatientCostCzk: number;
+  coversFullYear: boolean;
+};
+
+export type VzpChangelogRow = {
+  previous_version: number;
+  current_version: number;
+  effective_date: string | null;
+  change_type: "added" | "removed" | "changed";
+  vzp_code: string;
+  category: string;
+  reimbursement_group: string | null;
+  name: string;
+  manufacturer_name: string | null;
+  changed_field: string;
+  before_value: string | null;
+  after_value: string | null;
+  reimbursement_czk: number | null;
+  max_copay_czk: number | null;
+};
+
+export function formatVzpChangelogEntry(
+  row: VzpChangelogRow,
+  locale?: "cs" | "en"
+): {
+  versionRange: string;
+  effectiveDate: string;
+  changeLabel: string;
+  categoryLabel: string;
+  detail: string;
+  reimbursementText: string;
+  copayText: string;
+};
+export function formatCgmDeviceOption(
+  row: Partial<VzpDeviceRow>,
+  locale?: "cs" | "en"
+): {
+  title: string;
+  meta: string;
+  groupKey: string;
+  groupLabel: string;
+};
+export function getCompatibleTransmittersForSensor(
+  sensor: Partial<VzpDeviceRow> | null | undefined,
+  allTransmitters: VzpDeviceRow[]
+): {
+  items: VzpDeviceRow[];
+  required: boolean;
+  defaultCode: string;
+  defaultCount: number;
+};
+export function formatDaysCount(days: number, locale?: "cs" | "en"): string;
+export const CZ_REGION_NAMES_EN: Record<string, string>;
+export function translateRegionName(name: string | null | undefined, locale?: "cs" | "en"): string;
+export function translateProvenanceField(
+  value: string | null | undefined,
+  locale?: "cs" | "en"
+): string;
+export function formatVzpTableDisplay(
+  row: Partial<VzpDeviceRow>,
+  locale?: "cs" | "en"
+): { name: string; supplement: string };

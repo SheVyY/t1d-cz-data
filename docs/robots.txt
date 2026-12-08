@@ -1,0 +1,5 @@
+# Soft-launch: search engine indexing stays paused until full public launch.
+# When ready to index data.sjednickou.cz, switch Disallow to Allow + Sitemap
+# and remove <meta name="robots" content="noindex, nofollow" /> from docs/**/*.html.
+User-agent: *
+Disallow: /

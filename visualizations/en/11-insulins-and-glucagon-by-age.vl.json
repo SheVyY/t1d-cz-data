@@ -1,0 +1,239 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Modern insulins and reimbursed glucagon by age (ages 0–39, 2025)",
+    "subtitle": [
+      "ÚZIS NR-04-80 (2025, publicly reimbursed fills only, all diagnoses) · CC BY 4.0",
+      "Never sum unique patients across brands · Adults often self-pay nasal Baqsimi (SmPC 4+ yrs)"
+    ],
+    "anchor": "start"
+  },
+  "description": "Two-panel view of reimbursed modern insulins and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80): top panel shows major basal and rapid/ultra-rapid bolus insulins; bottom panel compares reimbursed injectable GlucaGen vs. nasal Baqsimi.",
+  "data": {
+    "url": "../../data/processed/t1d-insulins-products-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "max_quarter": "number",
+        "age_group_code": "number",
+        "unique_patients_name_year": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.max_quarter === 4"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_full_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_full_year && indexof(['0-9','10-19','20-29','30-39'], datum.age_group) >= 0"
+    },
+    {
+      "calculate": "datum.substance_name === 'inzulin degludek' ? 'insulin degludec' : datum.substance_name === 'inzulin glargin' ? 'insulin glargine' : datum.substance_name === 'inzulin aspart' ? 'insulin aspart' : datum.substance_name === 'inzulin lispro' ? 'insulin lispro' : datum.substance_name === 'glukagon' ? 'glucagon' : datum.substance_name",
+      "as": "substance_name_en"
+    }
+  ],
+  "spacing": 22,
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    },
+    "legend": {
+      "color": "independent"
+    }
+  },
+  "vconcat": [
+    {
+      "title": {
+        "text": "Major modern basal & bolus insulins (2025)",
+        "anchor": "start",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#1f2937"
+      },
+      "width": "container",
+      "height": 235,
+      "transform": [
+        {
+          "filter": "indexof(['TRESIBA','TOUJEO','LANTUS SOLOSTAR','FIASP FLEXTOUCH','FIASP PENFILL','LYUMJEV','NOVORAPID PENFILL'], datum.medicine_name) >= 0"
+        },
+        {
+          "calculate": "datum.medicine_name === 'TRESIBA' ? 'Tresiba' : datum.medicine_name === 'TOUJEO' ? 'Toujeo' : datum.medicine_name === 'LANTUS SOLOSTAR' ? 'Lantus SoloStar' : datum.medicine_name === 'FIASP FLEXTOUCH' ? 'Fiasp FlexTouch' : datum.medicine_name === 'FIASP PENFILL' ? 'Fiasp Penfill' : datum.medicine_name === 'LYUMJEV' ? 'Lyumjev' : 'NovoRapid Penfill'",
+          "as": "pripravek"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "pripravek",
+          "type": "nominal",
+          "title": null,
+          "axis": {
+            "labelLimit": 200
+          },
+          "sort": [
+            "Tresiba",
+            "Toujeo",
+            "Lantus SoloStar",
+            "Fiasp FlexTouch",
+            "Fiasp Penfill",
+            "Lyumjev",
+            "NovoRapid Penfill"
+          ]
+        },
+        "yOffset": {
+          "field": "age_group",
+          "sort": ["0-9", "10-19", "20-29", "30-39"]
+        },
+        "x": {
+          "field": "unique_patients_name_year",
+          "type": "quantitative",
+          "title": "Unique insured (each brand separately)",
+          "scale": {
+            "zero": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "color": {
+          "field": "age_group",
+          "type": "nominal",
+          "title": "Age:",
+          "scale": {
+            "domain": ["0-9", "10-19", "20-29", "30-39"],
+            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "pripravek",
+            "type": "nominal",
+            "title": "Brand"
+          },
+          {
+            "field": "substance_name_en",
+            "type": "nominal",
+            "title": "Active substance"
+          },
+          {
+            "field": "age_group",
+            "type": "nominal",
+            "title": "Age (years)"
+          },
+          {
+            "field": "unique_patients_name_year",
+            "type": "quantitative",
+            "title": "Unique patients (2025)",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "title": {
+        "text": "Reimbursed rescue glucagon: injectable vs. nasal (2025)",
+        "anchor": "start",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#1f2937"
+      },
+      "width": "container",
+      "height": 120,
+      "transform": [
+        {
+          "filter": "indexof(['GLUCAGEN HYPOKIT','BAQSIMI'], datum.medicine_name) >= 0"
+        },
+        {
+          "calculate": "datum.medicine_name === 'BAQSIMI' ? 'Baqsimi (nasal, covered)' : 'GlucaGen (injectable)'",
+          "as": "glukagon"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "glukagon",
+          "type": "nominal",
+          "title": null,
+          "axis": {
+            "labelLimit": 220
+          },
+          "sort": ["GlucaGen (injectable)", "Baqsimi (nasal, covered)"]
+        },
+        "yOffset": {
+          "field": "age_group",
+          "sort": ["0-9", "10-19", "20-29", "30-39"]
+        },
+        "x": {
+          "field": "unique_patients_name_year",
+          "type": "quantitative",
+          "title": "Unique insured with reimbursed fill (2025)",
+          "scale": {
+            "zero": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "color": {
+          "field": "age_group",
+          "type": "nominal",
+          "title": "Age:",
+          "scale": {
+            "domain": ["0-9", "10-19", "20-29", "30-39"],
+            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "glukagon",
+            "type": "nominal",
+            "title": "Brand"
+          },
+          {
+            "field": "age_group",
+            "type": "nominal",
+            "title": "Age (years)"
+          },
+          {
+            "field": "unique_patients_name_year",
+            "type": "quantitative",
+            "title": "Unique patients (reimbursed)",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

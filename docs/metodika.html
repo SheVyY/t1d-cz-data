@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>Metodika, citace a data pro analytiky · t1d-cz-data</title>
+    <link rel="canonical" href="https://data.sjednickou.cz/docs/metodika.html" />
+    <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/metodika.html" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://data.sjednickou.cz/docs/en/methodology.html"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Pravidla interpretace, citace CC BY 4.0, mezery v českých datech o diabetu 1. typu, datové standardy (Parquet, Frictionless, NKOD DCAT-AP-CZ) a živé SHA-256 ověření zdrojů ÚZIS a VZP."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Přeskočit na hlavní obsah</a>
+    <div class="sr-only" aria-live="polite" id="live-status"></div>
+    <div class="top-bar">
+      <div class="wrap">
+        <nav aria-label="Hlavní navigace">
+          <a class="brand" href="./index.html">t1d-cz-data</a>
+          <div class="nav-links">
+            <a href="./index.html">Přehled a grafy</a>
+            <a href="./pomucky.html">Pomůcky a kalkulačka</a>
+            <a href="./okresy.html">77 okresů</a>
+            <a href="./metodika.html" aria-current="page">Metodika a data</a>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <a
+              href="./en/methodology.html"
+              lang="en"
+              hreflang="en"
+              aria-label="Switch to English version"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.25" />
+                <ellipse cx="8" cy="8" rx="2.8" ry="6.25" />
+                <path d="M2 8h12M2.8 5h10.4M2.8 11h10.4" />
+              </svg>
+              <span>English</span>
+            </a>
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Zdrojový repozitář na GitHubu"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <header class="subpage-header">
+      <div class="wrap">
+        <h1>Metodika, citace a datové standardy</h1>
+        <p class="lead">
+          Jak data správně číst a citovat, co v českých veřejných registrech stále chybí a jak
+          ověřit kryptografický původ každého ze vstupních souborů ÚZIS ČR a VZP ČR.
+        </p>
+        <p class="meta-strip">
+          <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS a VZP</span> ·
+          <a href="#pro-media">Pro média a opravy</a> · <a href="#slovnicek">Slovníček pojmů</a> ·
+          <a href="#pro-analytiky">Ke stažení a SQL</a> · <a href="#mcp">MCP a llms.txt</a> ·
+          <a href="#puvod">SHA-256 původ</a> · Licence dat:
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/deed.cs"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY 4.0</a
+          >
+        </p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section aria-label="Pravidla čtení a chybějící data">
+        <div class="editorial-pair">
+          <div id="pravidla">
+            <h2>4 pravidla, jak tato data nezkreslit</h2>
+            <ul class="gaps-list">
+              <li>
+                <strong>Nikdy nesčítejte unikátní pacienty napříč řádky</strong> v tabulkách
+                senzorů, inzulinů ani výkonů (jeden pacient během roku běžně vystřídá dva senzory
+                nebo kombinuje bazální a bolusový inzulin).
+              </li>
+              <li>
+                <strong>Kohorta čistě na inzulinu v NDR není laboratorní registr T1D:</strong>
+                Národní diabetologický registr (<code>NR-18-01</code>) neodděluje typ 1 od typu 2,
+                proto pracujeme s lidmi léčenými čistě inzulinem bez neinzulinových antidiabetik
+                (<code>ATC A10A</code> bez <code>A10B</code> a fixních kombinací
+                <code>A10AE5*</code>).
+              </li>
+              <li>
+                <strong>Pokles hospitalizací po roce 2010 neznamená o 72 % zdravější lidi:</strong>
+                hlavní část poklesu tvoří zpřesnění kódování u seniorů 60+ (<code>E10 → E11</code>)
+                a přechod nemocnic na nový systém vykazování (CZ-DRG).
+              </li>
+              <li>
+                <strong>Rok 2026 u pomůcek a inzulinů pokrývá jen 1. pololetí (Q1–Q2):</strong> pro
+                férové srovnání s rokem 2025 používejte čtvrtletní tabulku
+                <code>t1d-devices-quarterly.csv</code>.
+              </li>
+            </ul>
+            <p class="section-intro">
+              Nezávislý komunitní projekt: výpočty jsou ověřeny automatickými testy,
+              <strong>interpretace však zatím neprošly formální odbornou recenzí</strong>. Plná
+              biostatistická metodika a pravidla ochrany malých buněk (<code>&lt; 5</code>) jsou v
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>METHODOLOGY.md</code></a
+              >
+              a
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>DATA_CARD.md</code></a
+              >.
+            </p>
+            <div class="cite-box">
+              <div class="cite-box-head">
+                <strong>Citace do článků a prezentací (CC BY 4.0)</strong>
+                <button type="button" class="export-csv-btn" data-copy-target="#cite-full-text">
+                  Zkopírovat citaci
+                </button>
+              </div>
+              <div id="cite-full-text">
+                <p>
+                  <strong>Krátký zdroj pod graf:</strong> Zdroj: ÚZIS ČR, zpracování t1d-cz-data (CC
+                  BY 4.0)
+                </p>
+                <p>
+                  <strong>Plná citace (v1.0.0):</strong> Hozák, S. (2026).
+                  <em>t1d-cz-data: Otevřená data o diabetu 1. typu v Česku</em> (verze 1.0.0)
+                  [datová sada]. GitHub. https://github.com/SheVyY/t1d-cz-data (v odborných pracích
+                  uveďte i primární sadu ÚZIS ČR / VZP ČR a datum z <code>provenance.json</code>).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="chybejici">
+            <h2>Co v českých veřejných datech stále chybí</h2>
+            <ul class="gaps-list">
+              <li>
+                <strong
+                  >Národní klinický registr dospělých s T1D (dlouhý cukr HbA1c, čas v cíli
+                  TIR):</strong
+                >
+                dětský registr ČENDA pokrývá přes 90 % dětí, zatímco registr dospělých DiaPanther
+                (IKEM) pokrýval v srpnu 2025 celkem 15 center (~4 800 pacientů).
+              </li>
+              <li>
+                <strong
+                  >Ketoacidóza při prvním záchytu (<code>E10.1</code> při manifestaci):</strong
+                >
+                sada <code>NR-04-40</code> zachycuje přesné počty DKA (971 případů v roce 2025, z
+                toho 395 u dětí 0–19 let), ale bez identifikátoru pacienta neoddělí první záchyt od
+                opakované DKA.
+              </li>
+              <li>
+                <strong>Skutečné čekací doby a volné kapacity ambulancí:</strong> registr
+                poskytovatelů (NRPZS) ví, kde ordinace existují, ale ne, zda přijímají nové
+                pacienty.
+              </li>
+              <li>
+                <strong>Výdaje samoplátců a kvalita života (dotazníky PROMs):</strong> úhradová data
+                nezachycují soukromé nákupy nad limit ani psychickou zátěž. Podrobnosti v
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/GAPS.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><code>GAPS.md</code></a
+                >.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="pro-media" aria-labelledby="pro-media-heading">
+        <h2 id="pro-media-heading">Pro média, zásady nezávislosti a přehled oprav</h2>
+        <p class="section-intro">
+          Všechny tabulky, grafy i metodické poznámky jsou volně k použití pod licencí CC BY 4.0 bez
+          registrace a bez poplatků. Pro novinářské dotazy, ověření výpočtů nebo podnět ke zpřesnění
+          metodiky napište na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>
+          nebo otevřete podnět na
+          <a
+            href="https://github.com/SheVyY/t1d-cz-data/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub Issues</a
+          >.
+        </p>
+
+        <div class="editorial-pair">
+          <div>
+            <h3>Citace a podklady pro redakce</h3>
+            <div class="cite-box">
+              <div class="cite-box-head">
+                <strong>Vzor citace pro média (CC BY 4.0)</strong>
+                <button type="button" class="export-csv-btn" data-copy-target="#press-cite-text">
+                  Zkopírovat citaci
+                </button>
+              </div>
+              <div id="press-cite-text">
+                <p>
+                  <strong>Krátká citace:</strong> Zdroj: ÚZIS ČR / VZP ČR / SÚKL, zpracování
+                  t1d-cz-data (data.sjednickou.cz), CC BY 4.0.
+                </p>
+                <p>
+                  <strong>Kontakt pro redakce:</strong> data@sjednickou.cz (u odborných textů prosím
+                  uveďte i název primární datové sady a datum snímku z tabulky původu níže).
+                </p>
+              </div>
+            </div>
+            <div class="tech-links">
+              <a class="dl-link" href="../data/excel/t1d-cz-prehled.xlsx" download
+                >Přehledový Excel (18 listů)</a
+              >
+              <a class="dl-link" href="../data/excel/t1d-cz-data.xlsx" download
+                >Kompletní Excel (44 listů)</a
+              >
+              <a class="dl-link" href="./index.html">Interaktivní a SVG grafy</a>
+              <a
+                class="dl-link"
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Citace (CITATION.cff)</a
+              >
+            </div>
+          </div>
+
+          <div>
+            <h3>Zásady nezávislosti a oprav chyb</h3>
+            <ul class="gaps-list">
+              <li>
+                <strong>Nezávislost bez střetu zájmů:</strong> projekt nepřijímá peníze, sponzoring
+                ani zadání od výrobců inzulinu, senzorů, pump ani farmaceutických firem. Všechny
+                výstupy vycházejí výhradně z oficiálních veřejných registrů (ÚZIS ČR, VZP ČR, SÚKL,
+                ČSÚ).
+              </li>
+              <li>
+                <strong>Plná reprodukovatelnost:</strong> každé zveřejněné číslo lze nezávisle
+                přepočítat ze zdrojových souborů s ověřeným otiskem <code>SHA-256</code> (<a
+                  href="#puvod"
+                  >tabulka původu</a
+                >) a otevřeným kódem pod licencí MIT.
+              </li>
+              <li>
+                <strong>Veřejné opravy chyb:</strong> každou zjištěnou chybu v datech, metodice nebo
+                popisu opravujeme veřejně v repozitáři s uvedením příčiny a data změny.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="tech-details" id="opravy" open>
+          <summary>Přehled posledních metodických a datových oprav</summary>
+          <div>
+            <p class="section-intro">
+              Výběr hlavních změn v publikovaných číslech a ochraně malých počtů. Úplnou
+              chronologickou historii všech snímků vede
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CHANGELOG.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>DATA_CHANGELOG.md</code></a
+              >
+              a technické opravy kódu zaznamenává
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/CHANGELOG.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>CHANGELOG.md</code></a
+              >.
+            </p>
+            <ul class="gaps-list">
+              <li>
+                <strong>Prosinec 2026 (Issue #258):</strong> doplněny pohlavně rozdělené tabulky NDR
+                (<code>t1d-ndr-trends-by-sex</code>, <code>t1d-ndr-by-region-sex</code>,
+                <code>t1d-ndr-onset-adoption-by-sex</code>) a opraveno sekundární potlačení malých
+                buněk <code>&lt; 5</code> v <code>t1d-ndr-pediatric-age-bands</code> pro rok 2023
+                (pásmo 10–14 let nově skryto, 0–4 let uvolněno).
+              </li>
+              <li>
+                <strong>Prosinec 2026 (PR #220 a #223):</strong> ochrana malých počtů
+                <code>&lt; 5</code> rozšířena na <code>t1d-procedures-e10</code>,
+                <code>t1d-procedures-by-specialty</code> a na všechny sloupce tabulky
+                <code>t1d-diabetes-types-overview</code>.
+              </li>
+              <li>
+                <strong>Listopad 2026 (snímek v1.0):</strong> primární dětská kohorta zpřesněna na
+                <code>youth_0_19_insulin_only</code>, roční limity ÚHS 2026 sjednoceny na hodnoty
+                včetně 12 % DPH podle
+                <a
+                  href="https://www.e-sbirka.cz/sb/2025/288"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >zákona č. 288/2025 Sb.</a
+                >
+                a opraveno zařazení zásobníku <code>5012329</code> do spotřebního materiálu k
+                pumpám.
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="slovnicek" class="glossary-section" aria-labelledby="slovnicek-heading">
+        <h2 id="slovnicek-heading">Slovníček pojmů a zkratek</h2>
+        <p class="section-intro">
+          Stručné vysvětlení lékařských, úhradových a statistických pojmů používaných v grafech,
+          kalkulačce doplatků a přehledu 77 okresů.
+        </p>
+
+        <h3 class="glossary-group-heading">Diabetes, technologie a úhrady pojišťoven</h3>
+        <dl class="glossary-grid">
+          <div class="glossary-item">
+            <dt>T1D / MKN-10 <code>E10</code></dt>
+            <dd>
+              Diabetes mellitus 1. typu (autoimunitní onemocnění vyžadující celoživotní léčbu
+              inzulinem). Kód <code>E11</code> označuje diabetes 2. typu, <code>E13</code> jiný
+              určený diabetes (např. po operaci slinivky) a <code>O24</code> diabetes v těhotenství.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>CGM / rtCGM vs. FGM</dt>
+            <dd>
+              <strong>rtCGM</strong> (<code>05.02.05.01</code>) průběžně posílá hodnoty glykémie do
+              telefonu, přijímače či pumpy včetně výstražných alarmů. <strong>FGM</strong>
+              (<code>05.02.04.02</code>, dříve „skenovací“ senzory jako FreeStyle Libre) tvoří
+              samostatnou úhradovou skupinu s nižším ročním limitem.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>AID / HCL (uzavřená smyčka)</dt>
+            <dd>
+              Automatické dávkování inzulinu (hybridní uzavřená smyčka): inzulinová pumpa sama
+              upravuje dávky inzulinu podle hodnot ze senzoru (např. MiniMed 780G, Tandem
+              Control-IQ, YpsoPump CamAPS FX, Medtrum A8 Nano).
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>DKA (<code>E10.1</code>) a kóma (<code>E10.0</code>)</dt>
+            <dd>
+              <strong>DKA</strong> je akutní diabetická ketoacidóza při nedostatku inzulinu (u dětí
+              často při prvním záchytu T1D). <strong><code>E10.0</code></strong> zahrnuje diabetické
+              kóma včetně těžkého hypoglykemického kómatu.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>HbA1c a TIR (čas v cíli)</dt>
+            <dd>
+              <strong>HbA1c</strong> (glykovaný hemoglobin, „dlouhý cukr“) ukazuje průměrnou
+              kompenzaci za 2–3 měsíce; <strong>TIR</strong> je podíl času v cílovém rozmezí
+              glykémie (obvykle 3,9–10,0 mmol/l). V otevřených datech ÚZIS celostátně chybí.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>ÚHS a sdružený roční limit</dt>
+            <dd>
+              Úhradová skupina zdravotnických prostředků dle
+              <a
+                href="https://www.e-sbirka.cz/sb/2025/288"
+                target="_blank"
+                rel="noopener noreferrer"
+                >zákona č. 288/2025 Sb.</a
+              >
+              (platí stejně u všech 7 českých pojišťoven). Roční limit se čerpá sdruženě za senzory,
+              vysílač i přijímač, takže nulový doplatek za jedno balení ještě neznamená nulový
+              doplatek za celý rok.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>RL (revizní lékař, <code>LIM1 = Z</code>)</dt>
+            <dd>
+              Předchozí schválení pojišťovnou. Povinné u všech inzulinových pump (indikují je
+              smluvní dospělá a dětská diabetologická centra; u náplasťových pump i při ročních
+              obnovách), při první preskripci dospělého s T1D na <code>05.02.05.01</code> a po 8.
+              měsíci u non-T1D/T2D. Děti a těhotné s T1D, pacienti po transplantaci či
+              pankreatektomii a celá skupina <code>05.02.04.02</code> pro T1D souhlas RL u CGM
+              nepotřebují.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>GDM (<code>O24.4</code>; 3zn. <code>O24</code>) a LADA</dt>
+            <dd>
+              <strong>GDM</strong> je těhotenský diabetes (<code>O24.4</code>; 3znakový kód
+              <code>O24</code> zahrnuje i pregestační T1D/T2D; po porodu GDM obvykle odezní a
+              ovlivňuje statistiky žen 20–39 let v NDR). <strong>LADA</strong> je pomalu nastupující
+              autoimunitní diabetes dospělých bez samostatného kódu MKN-10.
+            </dd>
+          </div>
+        </dl>
+
+        <h3 class="glossary-group-heading">České zdravotní registry a statistika</h3>
+        <dl class="glossary-grid">
+          <div class="glossary-item">
+            <dt>NDR (<code>NR-18-01</code>) a paciento-rok</dt>
+            <dd>
+              Národní diabetologický registr (2010–2025). Jeden <strong>paciento-rok</strong> je
+              jeden člověk sledovaný v jednom kalendářním roce (5 let sledování = 5 paciento-roků).
+              Příznak senzoru či pumpy znamená alespoň 1 vykázaný poukaz za rok.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>NRHZS (<code>NR-04-82 / 80 / 77 / 40 / 30</code>)</dt>
+            <dd>
+              Národní registr hrazených zdravotních služeb: souhrny vydaných pomůcek
+              (<code>82</code>), léčiv (<code>80</code>), ambulantních výkonů (<code>77</code>),
+              4znakových akutních hospitalizací (<code>40</code>) a úhrad 7 pojišťoven v Kč
+              (<code>30</code>).
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>NRHOSP (<code>NR-05-01</code>) a CZ-DRG</dt>
+            <dd>
+              Národní registr hospitalizovaných (1994–2024): počítá ukončené hospitalizační případy,
+              nikoli unikátní lidi (překlad tvoří 2 případy). <strong>CZ-DRG</strong> je systém
+              úhrady akutních lůžek zavedený v letech 2020–2021.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>NRPZS (<code>NR-01-06</code>) a FTE</dt>
+            <dd>
+              Registr poskytovatelů zdravotních služeb: seznam registrovaných ordinací a pracovišť.
+              Neobsahuje přepočtené plné úvazky lékařů (<strong>FTE</strong>), smlouvy s
+              pojišťovnami ani volnou kapacitu pro nové pacienty.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Ochrana malých buněk (<code>SDC &lt; 5</code>)</dt>
+            <dd>
+              Statistická ochrana soukromí ve vlastních agregacích: počty 1–4 osob jsou nahrazeny
+              prázdnou hodnotou včetně ochrany doplňků a nadřazených součtů proti zpětnému dopočtu.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>95% Wilsonův interval spolehlivosti</dt>
+            <dd>
+              Statistické rozpětí nejistoty u procent (zobrazujeme jej pod podíly u všech 77
+              okresů). U menších okresů (např. 20–40 dětí) ukazuje, že rozdíl několika dětí posune
+              procento o desítky procentních bodů.
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Průřezový vs. longitudinální údaj</dt>
+            <dd>
+              <strong>Průřezový</strong> pohled srovnává různé věkové ročníky v jednom období.
+              <strong>Longitudinální</strong> pohled sleduje stejné lidi z roku <code>y</code> do
+              roku <code>y+1</code> (včetně 3–5letého očistného období <em>washout</em> při záchytu
+              nových případů).
+            </dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Apache Parquet a SHA-256</dt>
+            <dd>
+              <strong>Parquet</strong> je rychlý sloupcový datový formát zachovávající datové typy a
+              prázdné hodnoty <code>NULL</code> (vhodný pro DuckDB, Python a R).
+              <strong>SHA-256</strong> je kryptografický otisk pro ověření neporušenosti každého
+              souboru.
+            </dd>
+          </div>
+        </dl>
+
+        <p class="glossary-more">
+          Další méně časté typy diabetu (MODY, typ 3c, CFRD, PTDM, neonatální diabetes) a kompletní
+          seznam kódů výkonů SZV a dokladů NRHZS najdete v souboru
+          <a
+            href="https://github.com/SheVyY/t1d-cz-data/blob/main/GLOSSARY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><code>GLOSSARY.md</code> na GitHubu</a
+          >.
+        </p>
+      </section>
+
+      <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
+        <h2 id="pro-analytiky-heading">Ke stažení, datové standardy a SQL pro analytiky</h2>
+        <p class="section-intro">
+          Všech 42 zpracovaných tabulek (z 118,30 mil. vstupních řádků) je k dispozici v Excelu,
+          UTF-8 CSV, JSON a Apache Parquet. Skripty pro
+          <a href="../examples/duckdb_queries.sql"><code>DuckDB</code></a
+          >, <a href="../examples/analyze_python.py"><code>Python</code></a> a
+          <a href="../examples/analyze_r.R"><code>R</code></a> fungují lokálně i přímo v prohlížeči
+          přes
+          <a href="https://shell.duckdb.org/" target="_blank" rel="noopener noreferrer"
+            >DuckDB Wasm Shell</a
+          >
+          a
+          <a href="https://lite.datasette.io/" target="_blank" rel="noopener noreferrer"
+            >Datasette Lite</a
+          >.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="../data/excel/t1d-cz-prehled.xlsx" download>
+            Excel přehled (18 listů)
+          </a>
+          <a class="dl-link" href="../data/excel/t1d-cz-data.xlsx" download>
+            Kompletní Excel (44 listů)
+          </a>
+          <a
+            class="dl-link"
+            href="https://github.com/SheVyY/t1d-cz-data/blob/main/reports/cz-t1d-overview.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Souhrnný přehled (.md)</a
+          >
+          <a
+            class="dl-link"
+            href="https://github.com/SheVyY/t1d-cz-data/blob/main/reports/vzp-monthly-diff.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Měsíční přehled změn VZP</a
+          >
+        </div>
+
+        <div class="tech-links">
+          <a class="dl-link" href="../data/datapackage.json">Frictionless datapackage.json</a>
+          <a class="dl-link" href="../data/catalog.dcat.jsonld">NKOD DCAT-AP-CZ</a>
+          <a class="dl-link" href="../data/processed/codebook.csv">Popis sloupců (CSV)</a>
+          <a class="dl-link" href="../data/processed/codelists.csv">Číselníky (CSV)</a>
+          <a class="dl-link" href="../data/SHA256SUMS">SHA256SUMS</a>
+          <a class="dl-link" href="./llms.txt">llms.txt (pro AI)</a>
+        </div>
+
+        <details class="tech-details" id="mcp">
+          <summary>Read-only MCP server pro AI asistenty (8 nástrojů nad 42 tabulkami)</summary>
+          <div>
+            <p class="section-intro">
+              Repozitář obsahuje bezstavový <strong>MCP server pouze pro čtení</strong> (specifikace
+              <code>MCP 2025-06-18</code>, bez přihlášení a bez logování dotazů) pro Zed, Claude
+              Desktop, Claude Code, Cursor a Gemini CLI. Všech 8 nástrojů vrací přesný jmenovatel
+              kohorty, metodické výhrady, licenční odkaz <code>source_url</code> a zachovává skryté
+              buňky <code>&lt; 5</code> SDC (<code>null</code>), bez lékařských rad a bez žebříčků.
+              Pro obecné AI nástroje je navíc připraven strojový souhrn
+              <a href="./llms.txt"><code>llms.txt</code></a
+              >.
+            </p>
+            <div class="sql-toolbar">
+              <span
+                >Lokální připojení přes STDIO (<code>pnpm mcp:stdio</code>) nebo HTTP (<code
+                  >pnpm mcp:http</code
+                >):</span
+              >
+              <button type="button" class="export-csv-btn" data-copy-target="#mcp-snippet">
+                Zkopírovat konfiguraci
+              </button>
+            </div>
+            <pre tabindex="0"><code id="mcp-snippet">{
+  "mcpServers": {
+    "t1d-cz-data": {
+      "command": "node",
+      "args": ["/cesta/k/t1d-cz-data/scripts/mcp-server.ts", "--stdio"]
+    }
+  }
+}</code></pre>
+          </div>
+        </details>
+
+        <details class="tech-details">
+          <summary>Ukázka SQL dotazu (DuckDB nad Parquet bez instalace databáze)</summary>
+          <div>
+            <div class="sql-toolbar">
+              <span>Spustitelné přímo v DuckDB Wasm Shell přes HTTPS:</span>
+              <button type="button" class="export-csv-btn" data-copy-target="#duckdb-snippet">
+                Zkopírovat SQL
+              </button>
+            </div>
+            <pre
+              tabindex="0"
+            ><code id="duckdb-snippet">-- DuckDB Wasm Shell (přímo přes HTTPS bez klonování repozitáře):
+SELECT age, sex, patient_years, pct_any_sensor, pct_pump, sensor_dropped_next_year_pct
+FROM read_parquet('https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-transition.parquet')
+WHERE sex = 'male'
+ORDER BY age;</code></pre>
+          </div>
+        </details>
+
+        <details class="tech-details" id="architektura">
+          <summary>Schéma českých datových zdrojů a architektura zpracování</summary>
+          <div>
+            <p class="section-intro">
+              Podrobný popis kadence a šetrného stahování (<code>ETag</code>/<code>304</code>,
+              prodleva 1,5 s) je v
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/SOURCES.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >mapě zdrojů (<code>SOURCES.md</code>)</a
+              >.
+            </p>
+            <div
+              class="arch-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Schéma českých datových zdrojů ÚZIS a VZP a zpracování t1d-cz-data"
+            >
+              <svg
+                viewBox="0 0 1060 440"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Schéma českých datových zdrojů ÚZIS a VZP a zpracování t1d-cz-data"
+                font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+              >
+                <title>Schéma zpracování dat t1d-cz-data</title>
+                <desc>
+                  12 otevřených sad ze 4 registrů ÚZIS ČR, demografická data ČSÚ, otevřená data SÚKL
+                  a katalog VZP ČR se šetrně stahují a v Node 26 agregují do standardů CSV, Parquet,
+                  Excel, Frictionless v2, W3C CSVW a NKOD DCAT-AP-CZ.
+                </desc>
+                <text x="20" y="24" fill="#14181f" font-size="13" font-weight="700">
+                  1. OFICIÁLNÍ ZDROJE ČR (POVOLENÉ DOMÉNY HTTPS)
+                </text>
+                <text x="380" y="24" fill="#14181f" font-size="13" font-weight="700">
+                  2. ŠETRNÉ ZPRACOVÁNÍ (NODE 26)
+                </text>
+                <text x="735" y="24" fill="#14181f" font-size="13" font-weight="700">
+                  3. STANDARDY PRO VEŘEJNOST
+                </text>
+
+                <g stroke="#64748b" fill="#ffffff">
+                  <rect x="20" y="42" width="316" height="46" rx="6" />
+                  <rect x="20" y="96" width="316" height="46" rx="6" />
+                  <rect x="20" y="150" width="316" height="46" rx="6" />
+                  <rect x="20" y="204" width="316" height="46" rx="6" />
+                  <rect x="20" y="258" width="316" height="46" rx="6" />
+                  <rect x="20" y="312" width="316" height="46" rx="6" />
+                </g>
+                <rect
+                  x="20"
+                  y="376"
+                  width="316"
+                  height="46"
+                  rx="6"
+                  stroke="#64748b"
+                  stroke-dasharray="5 4"
+                  fill="#faf9f6"
+                />
+
+                <g font-size="12.5" fill="#14181f">
+                  <text x="34" y="62" font-weight="600">ÚZIS NDR (NR-18-01 · 2010–2025)</text>
+                  <text x="34" y="79" fill="#4b5563" font-size="11">
+                    16 mil. paciento-roků · kraje · 77 okresů · tranzice
+                  </text>
+
+                  <text x="34" y="116" font-weight="600">ÚZIS NRHZS (NR-04-82, -80 a -30)</text>
+                  <text x="34" y="133" fill="#4b5563" font-size="11">
+                    Pomůcky sk. 05, úhrady 7 pojišťoven + inzuliny
+                  </text>
+
+                  <text x="34" y="170" font-weight="600">
+                    ÚZIS Hospitalizace (NR-05-01 a NR-04-40)
+                  </text>
+                  <text x="34" y="187" fill="#4b5563" font-size="11">
+                    31 let E10 (1994–2024) + DKA E10.1 (2010–2025)
+                  </text>
+
+                  <text x="34" y="224" font-weight="600">
+                    ÚZIS NRHZS Výkony (NR-04-77 · 2021–2025)
+                  </text>
+                  <text x="34" y="241" fill="#4b5563" font-size="11">
+                    E10 výkony (13022 kontrola, 13051 edukace, CGM)
+                  </text>
+
+                  <text x="34" y="278" font-weight="600">ÚZIS NRPZS (NR-01-06 · měsíčně)</text>
+                  <text x="34" y="295" fill="#4b5563" font-size="11">
+                    814 pracovišť diabetologie (28 dětských, 20 smíšených)
+                  </text>
+
+                  <text x="34" y="332" font-weight="600">VZP ČR PZT skupina 05 (2021–2026)</text>
+                  <text x="34" y="349" fill="#4b5563" font-size="11">
+                    Úhrady, doplatky, limity 2026 a měsíční změny
+                  </text>
+
+                  <text x="34" y="396" font-weight="600" fill="#4b5563">
+                    ČENDA a DiaPanther (klinické registry)
+                  </text>
+                  <text x="34" y="413" fill="#4b5563" font-size="11">
+                    HbA1c, TIR, DKA mimo CC BY CSV (viz GAPS.md)
+                  </text>
+                </g>
+
+                <g stroke="#0f766e" stroke-width="1.5">
+                  <path d="M336 65 L380 115" />
+                  <path d="M336 119 L380 119" />
+                  <path d="M336 173 L380 135" />
+                  <path d="M336 227 L380 210" />
+                  <path d="M336 281 L380 225" />
+                  <path d="M336 335 L380 240" />
+                </g>
+
+                <rect
+                  x="380"
+                  y="64"
+                  width="290"
+                  height="86"
+                  rx="6"
+                  fill="#ffffff"
+                  stroke="#0f766e"
+                  stroke-width="1.5"
+                />
+                <text x="396" y="88" fill="#0f766e" font-size="12.5" font-weight="700">
+                  Šetrné stahování HTTPS
+                </text>
+                <text x="396" y="107" fill="#374151" font-size="11.5">
+                  • neměnné archivy: 0 síť. požadavků
+                </text>
+                <text x="396" y="123" fill="#374151" font-size="11.5">
+                  • ETag / 304 + prodleva 1,5 s + Retry-After
+                </text>
+                <text x="396" y="139" fill="#374151" font-size="11.5">
+                  • SHA-256 kontrola mezipaměti a hlaviček souborů
+                </text>
+
+                <path d="M525 150 L525 178" stroke="#0f766e" stroke-width="1.5" />
+
+                <rect
+                  x="380"
+                  y="178"
+                  width="290"
+                  height="92"
+                  rx="6"
+                  fill="#ffffff"
+                  stroke="#d6d3cb"
+                />
+                <text x="396" y="202" fill="#14181f" font-size="12.5" font-weight="700">
+                  Streamovaná deduplikace a SDC
+                </text>
+                <text x="396" y="221" fill="#374151" font-size="11.5">
+                  • MAX podle přesného klíče (bez sčítání osob)
+                </text>
+                <text x="396" y="237" fill="#374151" font-size="11.5">
+                  • ochrana malých buněk (&lt; 5) + sekundární
+                </text>
+                <text x="396" y="253" fill="#374151" font-size="11.5">
+                  • lokální SQLite (.local/t1d-cz.sqlite)
+                </text>
+
+                <path d="M525 270 L525 298" stroke="#0f766e" stroke-width="1.5" />
+
+                <rect
+                  x="380"
+                  y="298"
+                  width="290"
+                  height="66"
+                  rx="6"
+                  fill="#ffffff"
+                  stroke="#d6d3cb"
+                />
+                <text x="396" y="322" fill="#14181f" font-size="12.5" font-weight="700">
+                  Brány kvality a bezpečnosti
+                </text>
+                <text x="396" y="341" fill="#374151" font-size="11.5">
+                  • Kontrola buněk CSV dle DIA, soukromí a odkazů
+                </text>
+                <text x="396" y="357" fill="#374151" font-size="11.5">
+                  • gitleaks + TypeScript + SHA256SUMS
+                </text>
+
+                <g stroke="#0f766e" stroke-width="1.5" opacity="0.65">
+                  <path d="M670 220 L735 90" />
+                  <path d="M670 225 L735 178" />
+                  <path d="M670 230 L735 266" />
+                  <path d="M670 330 L735 352" />
+                </g>
+
+                <g fill="#ffffff" stroke="#d6d3cb">
+                  <rect x="735" y="48" width="305" height="74" rx="6" />
+                  <rect x="735" y="136" width="305" height="74" rx="6" />
+                  <rect x="735" y="224" width="305" height="74" rx="6" />
+                  <rect x="735" y="312" width="305" height="74" rx="6" />
+                </g>
+
+                <g font-size="12.5" fill="#14181f">
+                  <text x="751" y="72" font-weight="700">Analytika a výzkum</text>
+                  <text x="751" y="90" fill="#4b5563" font-size="11.5">
+                    UTF-8 CSV · JSON · Apache Parquet (.parquet)
+                  </text>
+                  <text x="751" y="106" fill="#4b5563" font-size="11.5">
+                    codebook.csv · codelists.csv · SHA256SUMS
+                  </text>
+
+                  <text x="751" y="160" font-weight="700">Katalogy organizací a NKOD</text>
+                  <text x="751" y="178" fill="#4b5563" font-size="11.5">
+                    Frictionless v2 · W3C CSVW · .zenodo.json
+                  </text>
+                  <text x="751" y="194" fill="#4b5563" font-size="11.5">
+                    NKOD OFN DCAT-AP-CZ · Schema.org Dataset
+                  </text>
+
+                  <text x="751" y="248" font-weight="700">Lékaři, novináři a rodiny</text>
+                  <text x="751" y="266" fill="#4b5563" font-size="11.5">
+                    Excel (.xlsx): Přehled (18 listů) + Komplet (44 listů)
+                  </text>
+                  <text x="751" y="282" fill="#4b5563" font-size="11.5">
+                    Souhrnný přehled + měsíční přehled změn VZP
+                  </text>
+
+                  <text x="751" y="336" font-weight="700">Open-source vizualizace</text>
+                  <text x="751" y="354" fill="#4b5563" font-size="11.5">
+                    Vega-Lite v5 specifikace (*.vl.json)
+                  </text>
+                  <text x="751" y="370" fill="#4b5563" font-size="11.5">
+                    Export SVG / PNG + citace na 1 kliknutí
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </details>
+
+        <details class="tech-details" id="puvod" open>
+          <summary id="puvod-heading">Ověření původu dat (SHA-256 všech vstupních souborů)</summary>
+          <div>
+            <p class="section-intro">
+              Tabulka se načítá živě z <code>data/processed/provenance.json</code>. Všechny výstupní
+              soubory lze ověřit příkazem
+              <code>(cd data &amp;&amp; shasum -a 256 -c SHA256SUMS)</code>. ÚZIS u většiny sad
+              přepisuje stejnou URL novějším vydáním, takže <code>SHA-256</code> dokládá přesnou
+              verzi vstupního souboru z data zpracování.
+            </p>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="puvod-heading">
+              <table aria-labelledby="puvod-heading">
+                <thead>
+                  <tr>
+                    <th scope="col">Zdroj</th>
+                    <th scope="col">Správce</th>
+                    <th scope="col">Licence</th>
+                    <th scope="col">Poslední změna</th>
+                    <th scope="col">SHA-256 (začátek)</th>
+                    <th scope="col">Oficiální distribuce</th>
+                  </tr>
+                </thead>
+                <tbody id="provenance-body">
+                  <tr>
+                    <td colspan="6">Načítám <code>data/processed/provenance.json</code>…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <strong>t1d-cz-data</strong> · Nezávislý komunitní projekt z veřejných dat ÚZIS ČR a VZP
+          ČR · Licence dat:
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/deed.cs"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY 4.0</a
+          >
+          · Nenahrazuje lékařskou ani právní radu ·
+          <a href="./index.html">Přehled a grafy</a> ·
+          <a href="./pomucky.html">Pomůcky a kalkulačka</a> ·
+          <a href="./okresy.html">77 okresů</a> · <a href="#pro-media">Pro média</a> ·
+          <a href="#slovnicek">Slovníček pojmů</a> ·
+          <a
+            href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Informační list dat</a
+          >
+          ·
+          <a
+            href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Právní rámec</a
+          >
+          ·
+          <a
+            href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Citace (CFF)</a
+          >
+        </p>
+      </div>
+    </footer>
+    <a id="back-to-top" class="back-to-top" href="#top" hidden>↑ Nahoru</a>
+  </body>
+</html>

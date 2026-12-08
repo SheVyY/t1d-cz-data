@@ -1,0 +1,1971 @@
+// Client-side controller for t1d-cz-data static explorer:
+// - embeds portable Vega-Lite charts in CSP-safe AST mode (vega-interpreter, zero unsafe-eval)
+// - supports 1-click 2x PNG export WITH full title, subtitle, source & license preserved
+// - provides live category switching (CGM sensors / transmitters / insulin pumps), diacritics-free search,
+//   pack-size + supplement context, column sorting, and 2026 shared UHS annual CGM limit calculator
+// - provides live 77-district Czech explorer with accurate SDC labels, sorting & cohort warning
+// - validates official HTTPS allowlist before rendering provenance links (XSS / open-redirect defense)
+// - wires 1-click citation buttons with aria-live status announcements
+import {
+  calculateAnnualCgmBudget,
+  compareNullableNum,
+  filterAndSortDistrictRows,
+  filterAndSortVzpRows,
+  fmtCzk,
+  formatCgmDeviceOption,
+  formatDaysCount,
+  formatExactDistrictPct,
+  formatVzpChangelogEntry,
+  formatVzpLimitOrTerm,
+  formatVzpTableDisplay,
+  getCompatibleTransmittersForSensor,
+  inferSensorWearDays,
+  isSafeOfficialUrl,
+  mergeDistrictClinics,
+  normQuery,
+  serializeSafeCsv,
+  translateProvenanceField,
+  translateRegionName,
+} from "./explorer-logic.mjs";
+import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
+
+const IS_EN = (document.documentElement.getAttribute("lang") || "").toLowerCase().startsWith("en");
+const LOCALE = IS_EN ? "en" : "cs";
+const ROOT_PREFIX = document.documentElement.getAttribute("data-root-prefix") || "..";
+
+const PUBLICATION_FONT =
+  "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const PUBLICATION_SERIF = "'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
+
+const CZECH_FORMAT_LOCALE = IS_EN
+  ? {
+      decimal: ".",
+      thousands: ",",
+      grouping: [3],
+      currency: ["", "\u00a0CZK"],
+    }
+  : {
+      decimal: ",",
+      thousands: "\u00a0",
+      grouping: [3],
+      currency: ["", "\u00a0Kč"],
+    };
+
+function setStatusRow(tbody, cols, message) {
+  tbody.replaceChildren();
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.colSpan = cols;
+  td.textContent = message;
+  tr.appendChild(td);
+  tbody.appendChild(tr);
+}
+
+const liveStatus = document.getElementById("live-status");
+function announceStatus(msg) {
+  if (!liveStatus) return;
+  liveStatus.textContent = "";
+  window.requestAnimationFrame(() => {
+    liveStatus.textContent = msg;
+  });
+}
+
+// 1. Embed Vega-Lite visualizations in strict CSP-safe AST mode via vega-interpreter (zero unsafe-eval).
+const expressionInterpreter =
+  window.vega && typeof window.vega.expressionInterpreter === "object"
+    ? window.vega.expressionInterpreter
+    : undefined;
+const embedOpts = {
+  actions: false,
+  renderer: "svg",
+  ast: Boolean(expressionInterpreter),
+  ...(expressionInterpreter ? { expr: expressionInterpreter } : {}),
+  formatLocale: CZECH_FORMAT_LOCALE,
+  config: {
+    font: PUBLICATION_FONT,
+    title: {
+      font: PUBLICATION_SERIF,
+      fontSize: 16,
+      fontWeight: 600,
+      color: "#111827",
+      subtitleFont: PUBLICATION_FONT,
+      subtitleFontSize: 11.5,
+      subtitleColor: "#4b5563",
+      subtitlePadding: 6,
+      subtitleLineHeight: 16,
+      offset: 14,
+    },
+    legend: {
+      labelFontSize: 12,
+      labelColor: "#1f2937",
+      titleLimit: 320,
+      symbolSize: 90,
+      symbolStrokeWidth: 2.5,
+      padding: 4,
+    },
+    axis: {
+      domainColor: "#b8b4a8",
+      tickColor: "#b8b4a8",
+      labelFontSize: 11.5,
+      labelLimit: 260,
+      titleFontSize: 12,
+      titleFontWeight: 500,
+      titlePadding: 10,
+      gridColor: "#e6e3da",
+      labelColor: "#374151",
+      titleColor: "#1f2937",
+    },
+    axisY: {
+      domain: false,
+      ticks: false,
+      labelPadding: 8,
+      labelLimit: 260,
+    },
+    axisBand: {
+      labelLimit: 260,
+    },
+    axisQuantitative: {
+      gridDash: [2, 3],
+      gridColor: "#e2dfd6",
+    },
+  },
+};
+
+const charts = [
+  ["#vis-25", "../visualizations/25-t1d-prevalence-definitions-2025.vl.json", "ndr"],
+  ["#vis-1", "../visualizations/01-ndr-tech-adoption-15y.vl.json", "ndr"],
+  ["#vis-8", "../visualizations/08-ndr-onset-speed-13y.vl.json", "ndr"],
+  ["#vis-10", "../visualizations/10-onset-age-distribution.vl.json", "ndr"],
+  ["#vis-18", "../visualizations/18-ndr-pediatric-5y-bands.vl.json", "ndr"],
+  ["#vis-6", "../visualizations/06-transition-14-25.vl.json", "ndr"],
+  ["#vis-19", "../visualizations/19-ndr-transition-closed-cohort.vl.json", "ndr"],
+  ["#vis-24", "../visualizations/24-ndr-women-men-by-age-2025.vl.json", "ndr"],
+  ["#vis-7", "../visualizations/07-ndr-age-sex-aid-2025.vl.json", "ndr"],
+  ["#vis-2", "../visualizations/02-ndr-regional-equity-2025.vl.json", "ndr"],
+  ["#vis-14", "../visualizations/14-cz-map-youth-prevalence.vl.json", "ndr"],
+  ["#vis-13", "../visualizations/13-insurers-device-spend-5y.vl.json", "pomucky"],
+  ["#vis-3", "../visualizations/03-cgm-migration-youth.vl.json", "pomucky"],
+  ["#vis-9", "../visualizations/09-insulin-pumps-by-age.vl.json", "pomucky"],
+  ["#vis-11", "../visualizations/11-insulins-and-glucagon-by-age.vl.json", "pomucky"],
+  ["#vis-4", "../visualizations/04-hospitalizations-e10-30y.vl.json", "hospitalizace"],
+  ["#vis-12", "../visualizations/12-dka-and-complications-16y.vl.json", "hospitalizace"],
+  ["#vis-21", "../visualizations/21-pregnancy-hospitalizations-o24.vl.json", "hospitalizace"],
+  ["#vis-17", "../visualizations/17-preventive-care-and-education-e10.vl.json", "hospitalizace"],
+  ["#vis-5", "../visualizations/05-clinics-by-region.vl.json", "pracoviste"],
+  ["#vis-22", "../visualizations/22-cds-specialized-networks-by-region.vl.json", "pracoviste"],
+  ["#vis-20", "../visualizations/20-procedures-by-specialty-e10.vl.json", "pracoviste"],
+  ["#vis-23", "../visualizations/23-e10-patients-by-specialty.vl.json", "pracoviste"],
+  ["#vis-15", "../visualizations/15-device-commuting-by-district.vl.json", "pracoviste"],
+  ["#vis-16", "../visualizations/16-device-prescribers-by-site-type.vl.json", "pracoviste"],
+];
+
+const chartViews = new Map();
+const chartFullSpecs = new Map();
+const chartMountedWidths = new Map();
+const chartLoadPromises = new Map();
+const jsonTableCache = new Map();
+const geoJsonCache = new Map();
+let activeChartGroup = "featured";
+
+function loadProcessedJsonRows(csvUrl) {
+  const jsonUrl = csvUrl.replace(/^(?:\.\.\/)+/, `${ROOT_PREFIX}/`).replace(/\.csv$/i, ".json");
+  if (!jsonTableCache.has(jsonUrl)) {
+    jsonTableCache.set(
+      jsonUrl,
+      fetch(jsonUrl)
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status} for ${jsonUrl}`);
+          return r.json();
+        })
+        .then((payload) => (Array.isArray(payload?.rows) ? payload.rows : []))
+        .catch((err) => {
+          jsonTableCache.delete(jsonUrl);
+          throw err;
+        })
+    );
+  }
+  return jsonTableCache.get(jsonUrl);
+}
+
+function loadGeoJsonFeatures(geoUrl) {
+  const normalized = geoUrl.replace(/^(?:\.\.\/)+/, "").replace(/^visualizations\//, "");
+  const fullUrl = `${ROOT_PREFIX}/visualizations/${normalized}`;
+  if (!geoJsonCache.has(fullUrl)) {
+    geoJsonCache.set(
+      fullUrl,
+      fetch(fullUrl)
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status} for ${fullUrl}`);
+          return r.json();
+        })
+        .then((geo) => (Array.isArray(geo?.features) ? geo.features : []))
+        .catch((err) => {
+          geoJsonCache.delete(fullUrl);
+          throw err;
+        })
+    );
+  }
+  return geoJsonCache.get(fullUrl);
+}
+
+// Replace CSV and GeoJSON data URLs with pre-parsed JSON arrays so Vega never invokes d3-dsv's
+// `new Function(...)` parser or fails relative path resolution under strict CSP (zero `'unsafe-eval'`).
+async function resolveSpecForStrictCsp(spec) {
+  const clone = { ...spec };
+  if (clone.data && typeof clone.data.url === "string" && /\.csv$/i.test(clone.data.url)) {
+    const rows = await loadProcessedJsonRows(clone.data.url);
+    clone.data = { values: rows };
+  }
+  if (Array.isArray(clone.layer)) {
+    clone.layer = await Promise.all(
+      clone.layer.map(async (layerSpec) => {
+        if (
+          layerSpec?.data &&
+          typeof layerSpec.data.url === "string" &&
+          /\.csv$/i.test(layerSpec.data.url)
+        ) {
+          const rows = await loadProcessedJsonRows(layerSpec.data.url);
+          return { ...layerSpec, data: { values: rows } };
+        }
+        return layerSpec;
+      })
+    );
+  }
+  if (Array.isArray(clone.transform)) {
+    clone.transform = await Promise.all(
+      clone.transform.map(async (step) => {
+        const lookupUrl = step?.from?.data?.url;
+        if (typeof lookupUrl === "string" && /\.geo\.json$/i.test(lookupUrl)) {
+          const features = await loadGeoJsonFeatures(lookupUrl);
+          return { ...step, from: { ...step.from, data: { values: features } } };
+        }
+        return step;
+      })
+    );
+  }
+  return clone;
+}
+
+function embedChartSpec(el, resolvedSpec) {
+  const mount = document.querySelector(el);
+  const mountWidth = mount ? mount.clientWidth : 0;
+  const webSpec = { ...resolvedSpec };
+  delete webSpec.title;
+  // Vega-Lite vconcat ignores width:"container" on child panels; compute exact fit from mount width.
+  if (Array.isArray(webSpec.vconcat)) {
+    const avail = mount ? Math.max(240, Math.min(820, Math.floor(mountWidth - 68))) : 680;
+    webSpec.vconcat = webSpec.vconcat.map((panel) => ({ ...panel, width: avail }));
+  }
+  return window.vegaEmbed(el, webSpec, embedOpts).then((res) => {
+    const id = el.slice(1);
+    const prev = chartViews.get(id);
+    if (prev && prev !== res?.view && typeof prev.finalize === "function") prev.finalize();
+    if (res && res.view) chartViews.set(id, res.view);
+    if (mountWidth > 0) chartMountedWidths.set(id, mountWidth);
+    return res;
+  });
+}
+
+function ensureChartMounted(el, specUrl) {
+  if (typeof window.vegaEmbed !== "function") return Promise.resolve();
+  const mount = document.querySelector(el);
+  if (!mount) return Promise.resolve();
+  const id = el.slice(1);
+  if (chartFullSpecs.has(id)) {
+    if (
+      mount.clientWidth > 0 &&
+      chartMountedWidths.get(id) === mount.clientWidth &&
+      mount.querySelector("svg")
+    ) {
+      return Promise.resolve();
+    }
+    const spec = chartFullSpecs.get(id);
+    return embedChartSpec(el, spec);
+  }
+  if (chartLoadPromises.has(id)) return chartLoadPromises.get(id);
+  const localizedSpecUrl = IS_EN
+    ? specUrl.replace(/^\.\.\/visualizations\//, "../visualizations/en/")
+    : specUrl;
+  const resolvedUrl =
+    ROOT_PREFIX === ".."
+      ? localizedSpecUrl
+      : localizedSpecUrl.replace(/^\.\.\//, `${ROOT_PREFIX}/`);
+  const p = fetch(resolvedUrl)
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((spec) => resolveSpecForStrictCsp(spec))
+    .then((resolvedSpec) => {
+      chartFullSpecs.set(id, resolvedSpec);
+      return embedChartSpec(el, resolvedSpec);
+    })
+    .catch((err) => {
+      chartLoadPromises.delete(id);
+      // Keep the pre-rendered <img class="chart-fallback"> SVG visible if live Vega-Embed fails.
+      console.error(err);
+    });
+  chartLoadPromises.set(id, p);
+  return p;
+}
+
+const VALID_CHART_GROUPS = new Set([
+  "featured",
+  "ndr",
+  "pomucky",
+  "hospitalizace",
+  "pracoviste",
+  "all",
+]);
+
+function isChartVisibleForGroup(el, chartGroup, group) {
+  if (group === "all") return true;
+  if (group === "featured") {
+    const sec = document.querySelector(el)?.closest("section.chart-section");
+    return Boolean(sec && sec.hasAttribute("data-featured"));
+  }
+  return chartGroup === group;
+}
+
+function applyChartGroup(group, opts = {}) {
+  const safeGroup = VALID_CHART_GROUPS.has(group) ? group : "featured";
+  activeChartGroup = safeGroup;
+  let activeTabLabel = "";
+  let visibleCount = 0;
+  for (const tab of document.querySelectorAll(".chart-tab[data-chart-group]")) {
+    const selected = tab.getAttribute("data-chart-group") === safeGroup;
+    tab.setAttribute("aria-selected", selected ? "true" : "false");
+    tab.setAttribute("tabindex", selected ? "0" : "-1");
+    if (selected) activeTabLabel = (tab.textContent || "").trim();
+  }
+  for (const sec of document.querySelectorAll("section.chart-section[data-chart-group]")) {
+    const secGroup = sec.getAttribute("data-chart-group");
+    const show =
+      safeGroup === "all" ||
+      (safeGroup === "featured" ? sec.hasAttribute("data-featured") : secGroup === safeGroup);
+    sec.hidden = !show;
+    if (show) visibleCount += 1;
+  }
+  for (const [el, specUrl, chartGroup] of charts) {
+    if (isChartVisibleForGroup(el, chartGroup, safeGroup)) {
+      ensureChartMounted(el, specUrl);
+    }
+  }
+  if (opts.syncUrl && window.history && typeof window.history.replaceState === "function") {
+    const url = new URL(window.location.href);
+    if (safeGroup === "featured") url.searchParams.delete("group");
+    else url.searchParams.set("group", safeGroup);
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }
+  if (opts.announce && activeTabLabel) {
+    const countPhrase = IS_EN
+      ? `${visibleCount} ${visibleCount === 1 ? "chart" : "charts"}`
+      : visibleCount === 1
+        ? "1 graf"
+        : visibleCount >= 2 && visibleCount <= 4
+          ? `${visibleCount} grafy`
+          : `${visibleCount} grafů`;
+    announceStatus(
+      IS_EN
+        ? `Showing chart section: ${activeTabLabel} (${countPhrase}).`
+        : `Zobrazena sekce grafů: ${activeTabLabel} (${countPhrase}).`
+    );
+  }
+}
+
+function resolveGroupForHash(hash) {
+  if (!hash || hash.length < 2) return null;
+  try {
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    const sec = target ? target.closest("section.chart-section[data-chart-group]") : null;
+    if (sec) return { group: sec.getAttribute("data-chart-group"), target };
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+const chartTabButtons = [...document.querySelectorAll(".chart-tab[data-chart-group]")];
+if (chartTabButtons.length > 0) {
+  chartTabButtons.forEach((tab, idx) => {
+    tab.addEventListener("click", () => {
+      const grp = tab.getAttribute("data-chart-group") || "ndr";
+      applyChartGroup(grp, { syncUrl: true, announce: true });
+    });
+    tab.addEventListener("keydown", (e) => {
+      let nextIdx = null;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % chartTabButtons.length;
+      else if (e.key === "ArrowLeft")
+        nextIdx = (idx - 1 + chartTabButtons.length) % chartTabButtons.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = chartTabButtons.length - 1;
+      if (nextIdx === null) return;
+      e.preventDefault();
+      const nextTab = chartTabButtons[nextIdx];
+      const grp = nextTab.getAttribute("data-chart-group") || "ndr";
+      applyChartGroup(grp, { syncUrl: true, announce: true });
+      nextTab.focus();
+    });
+  });
+
+  const urlGroup = new URLSearchParams(window.location.search).get("group");
+  const hashMatch = resolveGroupForHash(window.location.hash);
+  let initialGroup = "featured";
+  if (urlGroup && VALID_CHART_GROUPS.has(urlGroup)) {
+    initialGroup = urlGroup;
+  } else if (hashMatch && hashMatch.group) {
+    const sec = hashMatch.target?.closest("section.chart-section");
+    if (sec && !sec.hasAttribute("data-featured")) {
+      initialGroup = hashMatch.group;
+    }
+  }
+  applyChartGroup(initialGroup, { syncUrl: false, announce: false });
+  if (hashMatch && hashMatch.target) {
+    window.requestAnimationFrame(() => hashMatch.target.scrollIntoView());
+  }
+
+  window.addEventListener("hashchange", () => {
+    const m = resolveGroupForHash(window.location.hash);
+    if (m && m.target) {
+      const hiddenSec = m.target.closest("section.chart-section");
+      if (hiddenSec && hiddenSec.hidden && m.group) {
+        applyChartGroup(m.group, { syncUrl: true, announce: true });
+      }
+      window.requestAnimationFrame(() => m.target.scrollIntoView());
+    }
+  });
+} else {
+  for (const [el, specUrl] of charts) {
+    ensureChartMounted(el, specUrl);
+  }
+}
+
+// Re-fit visible vconcat charts (#vis-6, #vis-7, #vis-9, #vis-11) on viewport resize / tablet orientation change.
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (typeof window.vegaEmbed !== "function") return;
+    for (const [el, , chartGroup] of charts) {
+      if (!isChartVisibleForGroup(el, chartGroup, activeChartGroup)) continue;
+      const mount = document.querySelector(el);
+      const id = el.slice(1);
+      if (!mount || mount.clientWidth <= 0 || mount.clientWidth === chartMountedWidths.get(id)) {
+        continue;
+      }
+      const spec = chartFullSpecs.get(id);
+      if (spec && Array.isArray(spec.vconcat)) {
+        embedChartSpec(el, spec).catch((err) => console.error(err));
+      }
+    }
+  }, 220);
+});
+
+// 1b. Wire 1-click 2x PNG download buttons preserving full title, subtitle, source & CC BY 4.0 license.
+for (const btn of document.querySelectorAll(".png-btn")) {
+  btn.addEventListener("click", () => {
+    const targetId = btn.getAttribute("data-png-target") || "";
+    const filename = btn.getAttribute("data-png-name") || (IS_EN ? "chart.png" : "graf.png");
+    const fullSpec = chartFullSpecs.get(targetId);
+    const liveView = chartViews.get(targetId);
+    if (!fullSpec && (!liveView || typeof liveView.toImageURL !== "function")) {
+      announceStatus(
+        IS_EN
+          ? "PNG export requires an active rendered chart; please use the direct SVG link."
+          : "Export PNG vyžaduje aktivní vykreslení grafu; použijte prosím přímý odkaz SVG vedle tlačítka."
+      );
+      return;
+    }
+
+    const origLabel = btn.textContent;
+    btn.textContent = IS_EN ? "Saving…" : "Ukládám…";
+    btn.disabled = true;
+    const restoreBtn = (labelOverride) => {
+      btn.disabled = false;
+      if (labelOverride) {
+        btn.textContent = labelOverride;
+        setTimeout(() => {
+          btn.textContent = origLabel;
+        }, 1600);
+      } else {
+        btn.textContent = origLabel;
+      }
+    };
+    const triggerDownload = (url) => {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      restoreBtn(IS_EN ? "Saved" : "Staženo");
+      announceStatus(
+        IS_EN ? `Chart ${filename} downloaded as PNG.` : `Graf ${filename} byl stažen jako PNG.`
+      );
+    };
+
+    if (fullSpec && typeof window.vegaEmbed === "function") {
+      const rawSubs = Array.isArray(fullSpec.title?.subtitle)
+        ? fullSpec.title.subtitle
+        : fullSpec.title?.subtitle
+          ? [fullSpec.title.subtitle]
+          : [];
+      const srcParts = [];
+      const topSubs = [];
+      for (const raw of rawSubs) {
+        const parts = String(raw)
+          .split(" · ")
+          .map((p) => p.trim())
+          .filter((p) => p && !/^CC BY 4\.0$/i.test(p));
+        const kept = [];
+        for (const p of parts) {
+          if (/^(ÚZIS|VZP|ČDS|Czech Diabetes Society)/i.test(p)) srcParts.push(p);
+          else kept.push(p);
+        }
+        if (kept.length > 0) topSubs.push(kept.join(" · "));
+      }
+      const footerText = `${IS_EN ? "Source: " : "Zdroj: "}${srcParts.join(" · ")} · CC BY 4.0 · data.sjednickou.cz`;
+      const exportSpec = {
+        ...fullSpec,
+        ...(fullSpec.title
+          ? { title: { ...fullSpec.title, subtitle: topSubs.length > 0 ? topSubs : undefined } }
+          : {}),
+        background: "#faf9f6",
+        padding: { left: 20, top: 24, right: 24, bottom: 16 },
+      };
+      if (exportSpec.width === "container") exportSpec.width = 680;
+      if (Array.isArray(exportSpec.vconcat)) {
+        exportSpec.vconcat = exportSpec.vconcat.map((panel) => ({ ...panel, width: 640 }));
+      }
+      const scratch = document.createElement("div");
+      scratch.style.cssText =
+        "position:fixed;left:-99999px;top:0;width:760px;visibility:hidden;pointer-events:none;";
+      document.body.appendChild(scratch);
+      let scratchView = null;
+      const failExport = () => {
+        announceStatus(
+          IS_EN
+            ? "PNG export could not complete; please use the direct SVG link."
+            : "Export PNG se nepodařilo dokončit; použijte prosím přímý odkaz SVG vedle tlačítka."
+        );
+        restoreBtn();
+      };
+      window
+        .vegaEmbed(scratch, exportSpec, { ...embedOpts, renderer: "canvas" })
+        .then((res) => {
+          scratchView = res?.view ?? null;
+          return res.view.toCanvas(2);
+        })
+        .then((chartCanvas) => {
+          const footerPx = 64;
+          const out = document.createElement("canvas");
+          out.width = chartCanvas.width;
+          out.height = chartCanvas.height + footerPx;
+          const ctx = out.getContext("2d");
+          if (!ctx) return chartCanvas.toDataURL("image/png");
+          ctx.fillStyle = "#faf9f6";
+          ctx.fillRect(0, 0, out.width, out.height);
+          ctx.drawImage(chartCanvas, 0, 0);
+          ctx.fillStyle = "#0f766e";
+          ctx.fillRect(0, 0, out.width, 6);
+          ctx.strokeStyle = "#e4e1d8";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(36, chartCanvas.height + 6);
+          ctx.lineTo(out.width - 36, chartCanvas.height + 6);
+          ctx.stroke();
+          ctx.fillStyle = "#5d6470";
+          ctx.font = `20px ${PUBLICATION_FONT}`;
+          ctx.fillText(footerText, 36, chartCanvas.height + 40, out.width - 72);
+          return out.toDataURL("image/png");
+        })
+        .then(triggerDownload)
+        .catch(() => {
+          if (liveView && typeof liveView.toImageURL === "function") {
+            return liveView.toImageURL("png", 2).then(triggerDownload).catch(failExport);
+          }
+          failExport();
+        })
+        .finally(() => {
+          if (scratchView && typeof scratchView.finalize === "function") scratchView.finalize();
+          scratch.remove();
+        });
+      return;
+    }
+
+    liveView
+      .toImageURL("png", 2)
+      .then(triggerDownload)
+      .catch((err) => {
+        console.error(err);
+        restoreBtn();
+      });
+  });
+}
+
+// 2. Wire 1-click citation buttons with screen-reader aria-live confirmation
+for (const btn of document.querySelectorAll(".cite-btn")) {
+  btn.addEventListener("click", () => {
+    const text = btn.getAttribute("data-cite") || "";
+    if (!text) return;
+    const orig = btn.textContent;
+    const announce = () => {
+      btn.textContent = IS_EN ? "Copied" : "Zkopírováno";
+      announceStatus(
+        IS_EN ? "Chart citation copied to clipboard." : "Citace grafu byla zkopírována do schránky."
+      );
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(announce)
+        .catch(() => {
+          window.prompt(IS_EN ? "Copy citation:" : "Zkopírujte citaci:", text);
+        });
+    } else {
+      window.prompt(IS_EN ? "Copy citation:" : "Zkopírujte citaci:", text);
+    }
+  });
+}
+
+// 3. Load live VZP 2026 Group 05 table (CGM sensors, transmitters/receivers, insulin pumps)
+let allVzpRows = [];
+let vzpLoaded = false;
+let vzpSort = { key: "reimbursement_group", dir: "asc" };
+
+const VZP_CATEGORY_NOUNS = IS_EN
+  ? {
+      cgm_sensor: "sensors",
+      cgm_transmitter_receiver: "transmitters & receivers",
+      insulin_pump: "insulin pumps",
+    }
+  : {
+      cgm_sensor: "senzorů",
+      cgm_transmitter_receiver: "vysílačů a přijímačů",
+      insulin_pump: "inzulinových pump",
+    };
+
+function updateSortAria(tableSelector, sortState) {
+  for (const btn of document.querySelectorAll(`${tableSelector} th button[data-sort]`)) {
+    const th = btn.closest("th");
+    const key = btn.getAttribute("data-sort");
+    if (!th) continue;
+    if (key === sortState.key) {
+      th.setAttribute("aria-sort", sortState.dir === "asc" ? "ascending" : "descending");
+      btn.setAttribute("data-dir", sortState.dir);
+    } else {
+      th.setAttribute("aria-sort", "none");
+      btn.removeAttribute("data-dir");
+    }
+  }
+}
+
+let activeVzpCategory = "cgm_sensor";
+
+function getActiveVzpCategory() {
+  const catEl = document.getElementById("vzp-category");
+  if (catEl && catEl.value) return catEl.value;
+  return activeVzpCategory;
+}
+
+function renderVzpRows() {
+  const tbody = document.getElementById("vzp-cgm-body");
+  if (!tbody) return;
+  if (!vzpLoaded) return;
+
+  const searchEl = document.getElementById("vzp-search");
+  const zeroOnlyEl = document.getElementById("vzp-zero-only");
+  const countEl = document.getElementById("vzp-count");
+  const cat = getActiveVzpCategory();
+  const query = searchEl && searchEl.value ? searchEl.value : "";
+  const zeroOnly = Boolean(zeroOnlyEl && zeroOnlyEl.checked);
+
+  const { inCategoryCount, rows: filtered } = filterAndSortVzpRows(allVzpRows, {
+    category: cat,
+    query,
+    zeroOnly,
+    sort: vzpSort,
+    locale: LOCALE,
+  });
+  lastFilteredVzpRows = filtered;
+
+  updateSortAria("#senzory-vzp table", vzpSort);
+
+  const resetBtn = document.getElementById("vzp-reset-filters");
+  if (resetBtn) resetBtn.hidden = !query.trim() && !zeroOnly;
+  const noun = VZP_CATEGORY_NOUNS[cat] || (IS_EN ? "items" : "položek");
+  if (countEl) {
+    countEl.textContent = IS_EN
+      ? `Showing ${filtered.length} of ${inCategoryCount} ${noun}`
+      : `Zobrazeno ${filtered.length} z ${inCategoryCount} ${noun}`;
+  }
+  if (filtered.length === 0) {
+    setStatusRow(
+      tbody,
+      7,
+      IS_EN ? "No items match the current filter." : "Žádná položka neodpovídá zadanému filtru."
+    );
+    return;
+  }
+
+  tbody.replaceChildren();
+  for (const s of filtered) {
+    const tr = document.createElement("tr");
+
+    // 1. Name + supplement first so readers scan product names immediately (especially on mobile)
+    const tdName = document.createElement("td");
+    const displayItem = formatVzpTableDisplay(s, LOCALE);
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "cell-primary";
+    titleSpan.textContent = displayItem.name;
+    tdName.appendChild(titleSpan);
+    if (displayItem.supplement) {
+      const subSpan = document.createElement("span");
+      subSpan.className = "cell-sub";
+      subSpan.textContent = displayItem.supplement;
+      tdName.appendChild(subSpan);
+    }
+    if (s.category === "cgm_sensor") {
+      const calcBtn = document.createElement("button");
+      calcBtn.type = "button";
+      calcBtn.className = "row-calc-btn";
+      calcBtn.textContent = IS_EN ? "Calculate annual cap ↑" : "Spočítat roční limit ↑";
+      calcBtn.addEventListener("click", () => {
+        const sensorSelect = document.getElementById("calc-sensor");
+        const calcPanel = document.getElementById("cgm-kalkulacka");
+        if (sensorSelect) {
+          sensorSelect.value = s.vzp_code;
+          sensorSelect.dispatchEvent(new Event("change"));
+        }
+        if (calcPanel) {
+          calcPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          calcPanel.classList.add("is-highlighted");
+          setTimeout(() => calcPanel.classList.remove("is-highlighted"), 1200);
+        }
+      });
+      tdName.appendChild(calcBtn);
+    }
+    tr.appendChild(tdName);
+
+    // 2. VZP code
+    const tdCode = document.createElement("td");
+    const codeEl = document.createElement("code");
+    codeEl.textContent = s.vzp_code;
+    tdCode.appendChild(codeEl);
+    tr.appendChild(tdCode);
+
+    // 3. Manufacturer / distributor
+    const tdMfr = document.createElement("td");
+    const mfrPrimary = document.createElement("span");
+    mfrPrimary.className = "cell-primary";
+    mfrPrimary.textContent = s.manufacturer_name || s.distributor || s.manufacturer || "-";
+    tdMfr.appendChild(mfrPrimary);
+    if (s.distributor && s.manufacturer_name && s.distributor !== s.manufacturer_name) {
+      const distSub = document.createElement("span");
+      distSub.className = "cell-sub";
+      distSub.textContent = s.distributor;
+      tdMfr.appendChild(distSub);
+    }
+    tr.appendChild(tdMfr);
+
+    // 4. UHS + pack size
+    const tdUhs = document.createElement("td");
+    const uhsEl = document.createElement("code");
+    uhsEl.textContent = s.reimbursement_group || "-";
+    tdUhs.appendChild(uhsEl);
+    if (s.pack_size && s.pack_size > 1) {
+      const packSub = document.createElement("span");
+      packSub.className = "cell-sub";
+      const unitLabel = IS_EN ? "pcs" : s.unit || "ks";
+      packSub.textContent = IS_EN
+        ? `pack of ${s.pack_size} ${unitLabel}`
+        : `balení ${s.pack_size} ${unitLabel}`;
+      tdUhs.appendChild(packSub);
+    }
+    tr.appendChild(tdUhs);
+
+    // 5. Reimbursement (pack + per-unit when MJD > 1)
+    const tdReimb = document.createElement("td");
+    tdReimb.className = "num";
+    const reimbMain = document.createElement("span");
+    reimbMain.className = "cell-primary";
+    reimbMain.textContent = fmtCzk(s.reimbursement_czk, LOCALE);
+    tdReimb.appendChild(reimbMain);
+    if (s.pack_size && s.pack_size > 1 && s.unit_reimbursement_czk !== null) {
+      const reimbUnit = document.createElement("span");
+      reimbUnit.className = "cell-sub";
+      const unitLabel = IS_EN ? "pc" : s.unit || "ks";
+      reimbUnit.textContent = `${fmtCzk(s.unit_reimbursement_czk, LOCALE)} / ${unitLabel}`;
+      tdReimb.appendChild(reimbUnit);
+    }
+    tr.appendChild(tdReimb);
+
+    // 6. Max statutory copay (pack + per-unit when MJD > 1)
+    const tdCopay = document.createElement("td");
+    tdCopay.className = "num";
+    const copayMain = document.createElement("span");
+    copayMain.className = "cell-primary";
+    copayMain.textContent = fmtCzk(s.max_copay_czk, LOCALE);
+    tdCopay.appendChild(copayMain);
+    if (s.pack_size && s.pack_size > 1 && s.unit_max_copay_czk !== null && s.max_copay_czk > 0) {
+      const copayUnit = document.createElement("span");
+      copayUnit.className = "cell-sub";
+      const unitLabel = IS_EN ? "pc" : s.unit || "ks";
+      copayUnit.textContent = `${fmtCzk(s.unit_max_copay_czk, LOCALE)} / ${unitLabel}`;
+      tdCopay.appendChild(copayUnit);
+    }
+    tr.appendChild(tdCopay);
+
+    // 7. Annual UHS limit or pump warranty / RL note
+    const tdLimit = document.createElement("td");
+    tdLimit.className = "num";
+    tdLimit.textContent = formatVzpLimitOrTerm(s, LOCALE);
+    tr.appendChild(tdLimit);
+
+    tbody.appendChild(tr);
+  }
+}
+
+let lastFilteredVzpRows = [];
+
+function triggerCsvDownload(filename, columns, rows) {
+  const csv = serializeSafeCsv(columns, rows);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const vzpCategorySelect = document.getElementById("vzp-category");
+const vzpTabButtons = [...document.querySelectorAll(".vzp-tab[data-vzp-category]")];
+const searchInput = document.getElementById("vzp-search");
+const zeroCheckbox = document.getElementById("vzp-zero-only");
+const vzpExportBtn = document.getElementById("vzp-export-csv");
+
+function selectVzpCategory(cat, opts = {}) {
+  activeVzpCategory = cat;
+  for (const tab of vzpTabButtons) {
+    const selected = tab.getAttribute("data-vzp-category") === cat;
+    tab.setAttribute("aria-selected", selected ? "true" : "false");
+    tab.setAttribute("tabindex", selected ? "0" : "-1");
+  }
+  if (vzpCategorySelect) vzpCategorySelect.value = cat;
+  renderVzpRows();
+  if (opts.announce) {
+    const noun = VZP_CATEGORY_NOUNS[cat] || cat;
+    announceStatus(IS_EN ? `Showing VZP category: ${noun}.` : `Zobrazena kategorie VZP: ${noun}.`);
+  }
+}
+
+if (vzpTabButtons.length > 0) {
+  vzpTabButtons.forEach((tab, idx) => {
+    tab.addEventListener("click", () => {
+      selectVzpCategory(tab.getAttribute("data-vzp-category") || "cgm_sensor", {
+        announce: true,
+      });
+    });
+    tab.addEventListener("keydown", (e) => {
+      let nextIdx = null;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % vzpTabButtons.length;
+      else if (e.key === "ArrowLeft")
+        nextIdx = (idx - 1 + vzpTabButtons.length) % vzpTabButtons.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = vzpTabButtons.length - 1;
+      if (nextIdx === null) return;
+      e.preventDefault();
+      const nextTab = vzpTabButtons[nextIdx];
+      selectVzpCategory(nextTab.getAttribute("data-vzp-category") || "cgm_sensor", {
+        announce: true,
+      });
+      nextTab.focus();
+    });
+  });
+}
+if (vzpCategorySelect) {
+  vzpCategorySelect.addEventListener("change", () => selectVzpCategory(vzpCategorySelect.value));
+}
+if (searchInput) searchInput.addEventListener("input", renderVzpRows);
+if (zeroCheckbox) zeroCheckbox.addEventListener("change", renderVzpRows);
+const vzpResetBtn = document.getElementById("vzp-reset-filters");
+if (vzpResetBtn) {
+  vzpResetBtn.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    if (zeroCheckbox) zeroCheckbox.checked = false;
+    renderVzpRows();
+    if (searchInput) searchInput.focus();
+  });
+}
+if (vzpExportBtn) {
+  vzpExportBtn.addEventListener("click", () => {
+    if (!lastFilteredVzpRows.length) return;
+    const cat = getActiveVzpCategory() || "vzp";
+    triggerCsvDownload(
+      `t1d-vzp-${cat}.csv`,
+      [
+        { key: "vzp_code", label: "vzp_code" },
+        { key: "name", label: "name" },
+        { key: "supplement", label: "supplement" },
+        { key: "manufacturer_name", label: "manufacturer_name" },
+        { key: "reimbursement_group", label: "reimbursement_group" },
+        { key: "pack_size", label: "pack_size" },
+        { key: "reimbursement_czk", label: "reimbursement_czk" },
+        { key: "max_copay_czk", label: "max_copay_czk" },
+        { key: "annual_uhs_limit_czk", label: "annual_uhs_limit_czk" },
+      ],
+      lastFilteredVzpRows
+    );
+    announceStatus(
+      IS_EN
+        ? `Exported ${lastFilteredVzpRows.length} VZP rows to CSV.`
+        : `Exportováno ${lastFilteredVzpRows.length} položek VZP do CSV.`
+    );
+  });
+}
+
+for (const btn of document.querySelectorAll("#senzory-vzp th button[data-sort]")) {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-sort") || "name";
+    vzpSort =
+      vzpSort.key === key
+        ? { key, dir: vzpSort.dir === "asc" ? "desc" : "asc" }
+        : { key, dir: key.endsWith("_czk") ? "desc" : "asc" };
+    renderVzpRows();
+  });
+}
+
+// 3b. Interactive 2026 shared UHS annual CGM limit calculator
+function populateCgmCalculator() {
+  const sensorSelect = document.getElementById("calc-sensor");
+  const txSelect = document.getElementById("calc-transmitter");
+  const wearInput = document.getElementById("calc-wear-days");
+  if (!sensorSelect || !txSelect) return;
+
+  const sensors = allVzpRows
+    .filter((r) => r.category === "cgm_sensor" && (r.reimbursement_czk ?? 0) > 0)
+    .map((r) => ({ row: r, fmt: formatCgmDeviceOption(r, LOCALE) }))
+    .sort((a, b) => a.fmt.title.localeCompare(b.fmt.title, "cs"));
+  const transmitters = allVzpRows
+    .filter((r) => r.category === "cgm_transmitter_receiver" && (r.reimbursement_czk ?? 0) > 0)
+    .map((r) => ({ row: r, fmt: formatCgmDeviceOption(r, LOCALE) }))
+    .sort((a, b) => a.fmt.title.localeCompare(b.fmt.title, "cs"));
+
+  sensorSelect.replaceChildren();
+  const groupOrder = ["05.02.05.01", "05.02.04.02"];
+  const groupedSensors = new Map();
+  for (const item of sensors) {
+    const key = item.fmt.groupKey;
+    if (!groupedSensors.has(key))
+      groupedSensors.set(key, { label: item.fmt.groupLabel, items: [] });
+    groupedSensors.get(key).items.push(item);
+  }
+  const orderedGroupKeys = [
+    ...groupOrder.filter((k) => groupedSensors.has(k)),
+    ...[...groupedSensors.keys()].filter((k) => !groupOrder.includes(k)),
+  ];
+  for (const key of orderedGroupKeys) {
+    const grp = groupedSensors.get(key);
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = grp.label;
+    for (const { row: s, fmt } of grp.items) {
+      const opt = document.createElement("option");
+      opt.value = s.vzp_code;
+      opt.textContent = fmt.title;
+      opt.setAttribute("data-meta", fmt.meta);
+      optgroup.appendChild(opt);
+    }
+    sensorSelect.appendChild(optgroup);
+  }
+  // Default to Dexcom G7 (5016549) when present for an immediately recognizable baseline.
+  if (sensors.some(({ row: s }) => s.vzp_code === "5016549")) {
+    sensorSelect.value = "5016549";
+  }
+
+  const txCountEl = document.getElementById("calc-tx-count");
+  const rawTransmitters = transmitters.map((t) => t.row);
+  const syncCompatibleTransmitters = () => {
+    const chosen = sensors.find(({ row: s }) => s.vzp_code === sensorSelect.value)?.row;
+    const compat = getCompatibleTransmittersForSensor(chosen, rawTransmitters);
+    const compatible = compat.items.map((row) => ({
+      row,
+      fmt: formatCgmDeviceOption(row, LOCALE),
+    }));
+
+    txSelect.replaceChildren();
+    if (compatible.length === 0) {
+      const naOpt = document.createElement("option");
+      naOpt.value = "";
+      naOpt.textContent = IS_EN
+        ? "No separate VZP transmitter (built-in / unlisted)"
+        : "Žádný samostatný vysílač v PZT (integrovaný / bez kódu VZP)";
+      txSelect.appendChild(naOpt);
+      txSelect.value = "";
+      txSelect.disabled = true;
+      if (txCountEl) {
+        txCountEl.value = "0";
+        txCountEl.disabled = true;
+      }
+      syncCustomSelect(txSelect);
+      if (txCountEl) syncCustomSelect(txCountEl);
+      return;
+    }
+
+    txSelect.disabled = false;
+    const noneOpt = document.createElement("option");
+    noneOpt.value = "";
+    noneOpt.textContent = compat.required
+      ? IS_EN
+        ? "Already owned (do not deduct from cap)"
+        : "Již mám (neodečítat z letošního limitu)"
+      : IS_EN
+        ? "None (phone only / no receiver)"
+        : "Žádný (stačí mobilní telefon)";
+    txSelect.appendChild(noneOpt);
+    for (const { row: t, fmt } of compatible) {
+      const opt = document.createElement("option");
+      opt.value = t.vzp_code;
+      opt.textContent = fmt.title;
+      opt.setAttribute("data-meta", fmt.meta);
+      txSelect.appendChild(opt);
+    }
+    txSelect.value = compat.defaultCode;
+    if (txCountEl) {
+      txCountEl.value = String(compat.defaultCount);
+      txCountEl.disabled = !txSelect.value;
+    }
+    syncCustomSelect(txSelect);
+    if (txCountEl) syncCustomSelect(txCountEl);
+  };
+
+  const syncDefaultWear = () => {
+    const chosen = sensors.find(({ row: s }) => s.vzp_code === sensorSelect.value)?.row;
+    if (chosen && wearInput) {
+      wearInput.value = String(inferSensorWearDays(chosen));
+    }
+  };
+  syncCustomSelect(sensorSelect);
+  syncCompatibleTransmitters();
+  syncDefaultWear();
+  sensorSelect.addEventListener("change", () => {
+    syncCustomSelect(sensorSelect);
+    syncCompatibleTransmitters();
+    syncDefaultWear();
+    renderCgmCalculator();
+  });
+  txSelect.addEventListener("change", () => {
+    if (txCountEl) {
+      if (!txSelect.value) txCountEl.value = "0";
+      else if (txCountEl.value === "0") txCountEl.value = "1";
+      syncCustomSelect(txCountEl);
+    }
+    syncCustomSelect(txSelect);
+    renderCgmCalculator();
+  });
+  const tierEl = document.getElementById("calc-tier");
+  if (wearInput) wearInput.addEventListener("input", renderCgmCalculator);
+  if (txCountEl)
+    txCountEl.addEventListener("change", () => {
+      syncCustomSelect(txCountEl);
+      renderCgmCalculator();
+    });
+  if (tierEl)
+    tierEl.addEventListener("change", () => {
+      syncCustomSelect(tierEl);
+      renderCgmCalculator();
+    });
+
+  renderCgmCalculator();
+}
+
+function renderCgmCalculator() {
+  const sensorSelect = document.getElementById("calc-sensor");
+  const txSelect = document.getElementById("calc-transmitter");
+  const txCountEl = document.getElementById("calc-tx-count");
+  const tierEl = document.getElementById("calc-tier");
+  const tierWrap = document.getElementById("calc-tier-wrap");
+  const wearInput = document.getElementById("calc-wear-days");
+  if (!sensorSelect) return;
+
+  const sensor = allVzpRows.find((r) => r.vzp_code === sensorSelect.value);
+  if (!sensor) return;
+  const transmitter =
+    txSelect && txSelect.value
+      ? allVzpRows.find((r) => r.vzp_code === txSelect.value) || null
+      : null;
+  if (txCountEl) {
+    txCountEl.disabled = !transmitter;
+    syncCustomSelect(txCountEl);
+  }
+  const txCount = transmitter ? Number(txCountEl ? txCountEl.value : 1) : 0;
+  const tier = tierEl ? tierEl.value : "standard";
+  const rawWear = Number(wearInput ? wearInput.value : "");
+  const wearDays =
+    Number.isFinite(rawWear) && rawWear >= 1 && rawWear <= 30
+      ? Math.round(rawWear)
+      : inferSensorWearDays(sensor);
+
+  if (tierWrap) {
+    tierWrap.hidden = sensor.reimbursement_group !== "05.02.05.01";
+  }
+
+  const res = calculateAnnualCgmBudget({
+    sensor,
+    transmitter,
+    transmitterCountPerYear: txCount,
+    indicationTier: tier,
+    wearDays,
+  });
+
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  const monthlyAvg =
+    res.totalAnnualPatientCostCzk > 0 ? Math.round(res.totalAnnualPatientCostCzk / 12) : 0;
+  const verdictEl = document.getElementById("calc-verdict");
+  if (verdictEl) {
+    verdictEl.classList.toggle("is-warn", !res.coversFullYear || res.totalAnnualPatientCostCzk > 0);
+    if (res.coversFullYear && res.totalAnnualPatientCostCzk === 0) {
+      verdictEl.textContent = IS_EN
+        ? "Covers the full 365-day year · estimated patient out-of-pocket cost: 0 CZK"
+        : "Pokryje celý rok (365 dní) · horní odhad doplatku: 0 Kč";
+    } else if (res.coversFullYear) {
+      verdictEl.textContent = IS_EN
+        ? `Covers the full year · estimated max copay: ${fmtCzk(res.totalAnnualPatientCostCzk, LOCALE)}/yr (approx. ${fmtCzk(monthlyAvg, LOCALE)}/mo)`
+        : `Pokryje celý rok · odhad max. doplatku: ${fmtCzk(res.totalAnnualPatientCostCzk, LOCALE)}/rok (zhruba ${fmtCzk(monthlyAvg, LOCALE)} / měsíc)`;
+    } else {
+      const uncoveredLabel = formatDaysCount(res.uncoveredDays, LOCALE);
+      verdictEl.textContent = IS_EN
+        ? `Covers ${res.coveredDays} of 365 days · ${uncoveredLabel} uncovered (~${fmtCzk(monthlyAvg, LOCALE)}/mo, ${fmtCzk(res.totalAnnualPatientCostCzk, LOCALE)}/yr)`
+        : `Pokryje ${res.coveredDays} z 365 dní · chybí ${uncoveredLabel} (zhruba ${fmtCzk(monthlyAvg, LOCALE)} / měsíc, tj. ${fmtCzk(res.totalAnnualPatientCostCzk, LOCALE)}/rok)`;
+    }
+  }
+  setText("calc-out-limit", fmtCzk(res.annualLimitCzk, LOCALE));
+  setText("calc-out-uhs", IS_EN ? `UHS group ${res.uhsGroup}` : `Skupina ÚHS ${res.uhsGroup}`);
+  setText(
+    "calc-out-days",
+    res.coversFullYear
+      ? IS_EN
+        ? "365 days (full year)"
+        : "365 dní (celý rok)"
+      : IS_EN
+        ? `${res.coveredDays} of 365 days`
+        : `${res.coveredDays} z 365 dní`
+  );
+  setText(
+    "calc-out-packs",
+    IS_EN
+      ? `${res.reimbursedPacks} of ${res.neededPacksFor365} packs/yr (${res.daysPerPack} days/pack)`
+      : `${res.reimbursedPacks} z ${res.neededPacksFor365} balení/rok (${res.daysPerPack} dní/balení)`
+  );
+  setText("calc-out-used", fmtCzk(res.reimbursedUsedCzk, LOCALE));
+  setText(
+    "calc-out-unused",
+    res.transmitterReimbTotal > 0
+      ? IS_EN
+        ? `incl. ${fmtCzk(res.transmitterReimbTotal, LOCALE)} for transmitter/receiver · ${fmtCzk(res.unusedLimitCzk, LOCALE)} unused`
+        : `vč. ${fmtCzk(res.transmitterReimbTotal, LOCALE)} za vysílač/přijímač · zbývá ${fmtCzk(res.unusedLimitCzk, LOCALE)}`
+      : IS_EN
+        ? `${fmtCzk(res.unusedLimitCzk, LOCALE)} unused`
+        : `zbývá nevyčerpáno ${fmtCzk(res.unusedLimitCzk, LOCALE)}`
+  );
+  setText("calc-out-cost", fmtCzk(res.totalAnnualPatientCostCzk, LOCALE));
+  const monthlyNote =
+    monthlyAvg > 0
+      ? IS_EN
+        ? ` · approx. ${fmtCzk(monthlyAvg, LOCALE)}/mo`
+        : ` · zhruba ${fmtCzk(monthlyAvg, LOCALE)} / měsíc`
+      : "";
+  const uncoveredDaysText = formatDaysCount(res.uncoveredDays, LOCALE);
+  setText(
+    "calc-out-cost-detail",
+    res.uncoveredPacks > 0
+      ? IS_EN
+        ? `${res.uncoveredPacks} ${res.uncoveredPacks === 1 ? "pack" : "packs"} above cap (${uncoveredDaysText} self-paid)${monthlyNote}`
+        : `${res.uncoveredPacks} balení nad limit (${uncoveredDaysText} samoplátce)${monthlyNote}`
+      : IS_EN
+        ? `all required packs fit within the annual statutory cap${monthlyNote}`
+        : `všechna potřebná balení se vejdou do ročního limitu${monthlyNote}`
+  );
+}
+
+if (document.getElementById("vzp-cgm-body") || document.getElementById("calc-sensor")) {
+  fetch(`${ROOT_PREFIX}/data/processed/vzp-diabetes-devices.json`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((vzp) => {
+      if (!Array.isArray(vzp.rows)) return;
+      allVzpRows = vzp.rows;
+      vzpLoaded = true;
+      renderVzpRows();
+      populateCgmCalculator();
+    })
+    .catch(() => {
+      const tbody = document.getElementById("vzp-cgm-body");
+      if (tbody) {
+        setStatusRow(
+          tbody,
+          7,
+          IS_EN
+            ? "Open this page over HTTP / GitHub Pages or download data/processed/vzp-diabetes-devices.csv directly."
+            : "Tabulku otevřete přes HTTP / GitHub Pages nebo si stáhněte přímo data/processed/vzp-diabetes-devices.csv."
+        );
+      }
+      const uhsEl = document.getElementById("calc-out-uhs");
+      if (uhsEl) {
+        uhsEl.textContent = IS_EN
+          ? "Calculator requires loading the VZP catalog over HTTP / GitHub Pages."
+          : "Kalkulačka vyžaduje načtení katalogu VZP přes HTTP / GitHub Pages.";
+      }
+    });
+}
+
+// 4. Load interactive 77-district Czech explorer (t1d-ndr-by-district + t1d-clinics-by-district)
+let allDistrictRows = [];
+let lastFilteredDistrictRows = [];
+let districtsLoaded = false;
+let districtSort = { key: "district_name", dir: "asc" };
+
+function renderDistrictRows() {
+  const tbody = document.getElementById("district-body");
+  if (!tbody) return;
+  if (!districtsLoaded) return;
+
+  const searchEl = document.getElementById("district-search");
+  const regionEl = document.getElementById("district-region");
+  const cohortEl = document.getElementById("district-cohort");
+  const countEl = document.getElementById("district-count");
+  const warnEl = document.getElementById("district-cohort-warning");
+  const query = searchEl && searchEl.value ? searchEl.value : "";
+  const region = regionEl && regionEl.value ? regionEl.value : "";
+  const cohort = cohortEl && cohortEl.value ? cohortEl.value : "youth_0_19_insulin_only";
+
+  if (warnEl) {
+    warnEl.hidden = cohort !== "insulin_only_all";
+  }
+
+  const { cohortCount, rows: filtered } = filterAndSortDistrictRows(allDistrictRows, {
+    cohort,
+    query,
+    region,
+    sort: districtSort,
+    locale: LOCALE,
+  });
+  lastFilteredDistrictRows = filtered;
+
+  updateSortAria("#okresy table", districtSort);
+
+  const districtResetBtn = document.getElementById("district-reset-filters");
+  if (districtResetBtn) {
+    districtResetBtn.hidden = !query.trim() && !region && cohort === "youth_0_19_insulin_only";
+  }
+  if (countEl) {
+    countEl.textContent = IS_EN
+      ? `Showing ${filtered.length} of ${cohortCount} districts`
+      : `Zobrazeno ${filtered.length} z ${cohortCount} okresů`;
+  }
+  if (filtered.length === 0) {
+    setStatusRow(
+      tbody,
+      6,
+      IS_EN
+        ? "No districts match the search query."
+        : "Žádný okres neodpovídá zadanému vyhledávání."
+    );
+    return;
+  }
+
+  tbody.replaceChildren();
+  const sdcHiddenLabel = IS_EN ? "suppressed (< 5)" : "skryto (< 5)";
+  for (const r of filtered) {
+    const tr = document.createElement("tr");
+    const fmtCi = (lo, hi) =>
+      lo !== null && lo !== undefined && hi !== null && hi !== undefined
+        ? IS_EN
+          ? `95% CI: ${Number(lo).toLocaleString("en-US", { maximumFractionDigits: 1 })}–${Number(hi).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`
+          : `95% CI: ${Number(lo).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })}–${Number(hi).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`
+        : "";
+    const hasClinics = r.clinics_total !== null && r.clinics_total !== undefined;
+    const clinicsSub = hasClinics
+      ? IS_EN
+        ? `${r.clinics_adult ?? 0} adult · ${r.clinics_paediatric ?? 0} ped.`
+        : `${r.clinics_adult ?? 0} dosp. · ${r.clinics_paediatric ?? 0} dět.`
+      : "";
+    const cells = [
+      { text: r.district_name || r.district_code },
+      { text: translateRegionName(r.region_name || r.region_code, LOCALE) },
+      {
+        text:
+          r.patients !== null && r.patients !== undefined
+            ? Number(r.patients).toLocaleString(IS_EN ? "en-US" : "cs-CZ")
+            : sdcHiddenLabel,
+        num: true,
+      },
+      {
+        text: formatExactDistrictPct(r.with_any_sensor, r.patients, r.pct_any_sensor, LOCALE),
+        sub: fmtCi(r.cgm_share_ci_low, r.cgm_share_ci_high),
+        num: true,
+      },
+      {
+        text: formatExactDistrictPct(r.with_pump, r.patients, r.pct_pump, LOCALE),
+        sub: fmtCi(r.pct_pump_ci_low, r.pct_pump_ci_high),
+        num: true,
+      },
+      {
+        text: hasClinics ? String(r.clinics_total) : "-",
+        sub: clinicsSub,
+        num: true,
+      },
+    ];
+    for (const c of cells) {
+      const td = document.createElement("td");
+      if (c.num) td.className = "num";
+      if (c.sub) {
+        const primary = document.createElement("span");
+        primary.className = "cell-primary";
+        primary.textContent = c.text;
+        const sub = document.createElement("span");
+        sub.className = "cell-sub";
+        sub.textContent = c.sub;
+        td.append(primary, sub);
+      } else {
+        td.textContent = c.text;
+      }
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+}
+
+const districtSearchInput = document.getElementById("district-search");
+const districtRegionSelect = document.getElementById("district-region");
+const districtCohortSelect = document.getElementById("district-cohort");
+const districtExportBtn = document.getElementById("district-export-csv");
+if (districtSearchInput) districtSearchInput.addEventListener("input", renderDistrictRows);
+if (districtRegionSelect) districtRegionSelect.addEventListener("change", renderDistrictRows);
+if (districtCohortSelect) districtCohortSelect.addEventListener("change", renderDistrictRows);
+const districtResetBtn = document.getElementById("district-reset-filters");
+if (districtResetBtn) {
+  districtResetBtn.addEventListener("click", () => {
+    if (districtSearchInput) districtSearchInput.value = "";
+    if (districtRegionSelect) {
+      districtRegionSelect.value = "";
+      syncCustomSelect(districtRegionSelect);
+    }
+    if (districtCohortSelect) {
+      districtCohortSelect.value = "youth_0_19_insulin_only";
+      syncCustomSelect(districtCohortSelect);
+    }
+    renderDistrictRows();
+    if (districtSearchInput) districtSearchInput.focus();
+  });
+}
+if (districtExportBtn) {
+  districtExportBtn.addEventListener("click", () => {
+    if (!lastFilteredDistrictRows.length) return;
+    triggerCsvDownload(
+      IS_EN ? "t1d-districts-selection.csv" : "t1d-okresy-vyber.csv",
+      [
+        { key: "district_code", label: "district_code" },
+        { key: "district_name", label: "district_name" },
+        { key: "region_code", label: "region_code" },
+        { key: "region_name", label: "region_name" },
+        { key: "cohort", label: "cohort" },
+        { key: "patients", label: "patients" },
+        { key: "pct_any_sensor", label: "pct_any_sensor" },
+        { key: "pct_pump", label: "pct_pump" },
+        { key: "clinics_total", label: "clinics_total" },
+        { key: "clinics_adult", label: "clinics_adult" },
+        { key: "clinics_paediatric", label: "clinics_paediatric" },
+      ],
+      lastFilteredDistrictRows
+    );
+    announceStatus(
+      IS_EN
+        ? `Exported ${lastFilteredDistrictRows.length} districts to CSV.`
+        : `Exportováno ${lastFilteredDistrictRows.length} okresů do CSV.`
+    );
+  });
+}
+
+for (const btn of document.querySelectorAll("#okresy th button[data-sort]")) {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-sort") || "district_name";
+    districtSort =
+      districtSort.key === key
+        ? { key, dir: districtSort.dir === "asc" ? "desc" : "asc" }
+        : {
+            key,
+            dir:
+              key === "patients" ||
+              key === "pct_any_sensor" ||
+              key === "pct_pump" ||
+              key === "clinics_total"
+                ? "desc"
+                : "asc",
+          };
+    renderDistrictRows();
+  });
+}
+
+if (document.getElementById("district-body")) {
+  Promise.all([
+    fetch(`${ROOT_PREFIX}/data/processed/t1d-ndr-by-district.json`).then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }),
+    fetch(`${ROOT_PREFIX}/data/processed/t1d-clinics-by-district.json`)
+      .then((r) => (r.ok ? r.json() : { rows: [] }))
+      .catch(() => ({ rows: [] })),
+  ])
+    .then(([dist, clinicsDist]) => {
+      if (!Array.isArray(dist.rows)) return;
+      allDistrictRows = mergeDistrictClinics(dist.rows, clinicsDist.rows || []);
+      if (districtRegionSelect) {
+        const regions = new Map();
+        for (const r of allDistrictRows) {
+          if (r.region_code && r.region_name) regions.set(r.region_code, r.region_name);
+        }
+        for (const [code, name] of [...regions.entries()]
+          .map(([c, n]) => [c, translateRegionName(n, LOCALE)])
+          .sort((a, b) => a[1].localeCompare(b[1], IS_EN ? "en" : "cs"))) {
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = name;
+          districtRegionSelect.appendChild(opt);
+        }
+        syncCustomSelect(districtRegionSelect);
+      }
+      districtsLoaded = true;
+      renderDistrictRows();
+    })
+    .catch(() => {
+      const tbody = document.getElementById("district-body");
+      if (tbody) {
+        setStatusRow(
+          tbody,
+          6,
+          IS_EN
+            ? "Open this page over HTTP / GitHub Pages or download data/processed/t1d-ndr-by-district.csv."
+            : "Tabulku 77 okresů otevřete přes HTTP / GitHub Pages nebo stáhněte data/processed/t1d-ndr-by-district.csv."
+        );
+      }
+    });
+}
+
+// 5. Load live SHA-256 provenance table with strict HTTPS allowlist check
+if (document.getElementById("meta-date") || document.getElementById("provenance-body")) {
+  fetch(`${ROOT_PREFIX}/data/processed/provenance.json`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((prov) => {
+      const strip = document.getElementById("meta-date");
+      if (strip && prov.generatedAt) {
+        strip.textContent = IS_EN
+          ? `Updated: ${prov.generatedAt.slice(0, 10)}`
+          : `Aktualizováno: ${prov.generatedAt.slice(0, 10)}`;
+      }
+      const tbody = document.getElementById("provenance-body");
+      if (!tbody || !prov.sources) return;
+      tbody.replaceChildren();
+      for (const [id, s] of Object.entries(prov.sources)) {
+        const tr = document.createElement("tr");
+        const parsedMod = s.lastModified ? Date.parse(s.lastModified) : Number.NaN;
+        const cleanMod = Number.isFinite(parsedMod)
+          ? new Date(parsedMod).toISOString().slice(0, 10)
+          : s.lastModified || (IS_EN ? "n/a" : "neuvedeno");
+        const cols = [
+          { code: id },
+          { text: translateProvenanceField(s.publisher, LOCALE) },
+          { text: translateProvenanceField(s.license, LOCALE) },
+          { text: cleanMod },
+          { code: (s.sha256 || "").slice(0, 16) },
+          { url: s.finalUrl, id },
+        ];
+        for (const c of cols) {
+          const td = document.createElement("td");
+          if (c.code) {
+            const el = document.createElement("code");
+            el.textContent = c.code;
+            td.appendChild(el);
+          } else if (c.url) {
+            if (isSafeOfficialUrl(c.url)) {
+              const a = document.createElement("a");
+              a.href = c.url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.setAttribute(
+                "aria-label",
+                IS_EN
+                  ? `Open official source file ${c.id}`
+                  : `Otevřít oficiální soubor zdroje ${c.id}`
+              );
+              a.textContent = IS_EN ? "Open official file" : "Otevřít oficiální soubor";
+              td.appendChild(a);
+            } else {
+              td.textContent = IS_EN ? "Unverified URL" : "Neověřená URL";
+            }
+          } else {
+            td.textContent = c.text;
+          }
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    })
+    .catch(() => {
+      const tbody = document.getElementById("provenance-body");
+      if (tbody) {
+        setStatusRow(
+          tbody,
+          6,
+          IS_EN
+            ? "Open this page over HTTP / GitHub Pages or inspect data/processed/provenance.json."
+            : "Pro živé načtení tabulky otevřete stránku přes HTTP / GitHub Pages nebo zobrazte data/processed/provenance.json."
+        );
+      }
+    });
+}
+
+// 6. Load cumulative monthly VZP reimbursement changelog (#160)
+if (document.getElementById("vzp-changelog-body")) {
+  fetch(`${ROOT_PREFIX}/data/processed/vzp-reimbursement-changelog.json`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((data) => {
+      const tbody = document.getElementById("vzp-changelog-body");
+      if (!tbody) return;
+      const rows = Array.isArray(data.rows) ? data.rows.slice(0, 60) : [];
+      const headingEl = document.getElementById("vzp-historie-heading");
+      if (headingEl && rows.length > 0) {
+        const latestDate = rows[0]?.effective_date || "";
+        const entryPhrase = IS_EN
+          ? `${rows.length} ${rows.length === 1 ? "entry" : "entries"}`
+          : rows.length === 1
+            ? "1 záznam"
+            : rows.length >= 2 && rows.length <= 4
+              ? `${rows.length} záznamy`
+              : `${rows.length} záznamů`;
+        headingEl.textContent = IS_EN
+          ? `Monthly VZP reimbursement changelog (${entryPhrase}${latestDate ? `, latest ${latestDate}` : ""})`
+          : `Historie měsíčních změn úhrad VZP (${entryPhrase}${latestDate ? `, nejnovější ${latestDate}` : ""})`;
+      }
+      if (rows.length === 0) {
+        setStatusRow(
+          tbody,
+          9,
+          IS_EN
+            ? "No monthly changes recorded in watched categories yet."
+            : "Zatím nebyly zaznamenány žádné měsíční změny ve sledovaných kategoriích."
+        );
+        return;
+      }
+      const fieldLabelMap = IS_EN
+        ? {
+            reimbursement_czk: "Reimbursement",
+            max_copay_czk: "Max copay",
+            max_price_czk: "Max price",
+            reimbursement_group: "UHS group",
+          }
+        : {
+            reimbursement_czk: "Úhrada VZP",
+            max_copay_czk: "Max. doplatek",
+            max_price_czk: "Max. cena",
+            reimbursement_group: "ÚHS",
+          };
+      tbody.replaceChildren();
+      for (const row of rows) {
+        const fmt = formatVzpChangelogEntry(row, LOCALE);
+        const niceDetail = fmt.detail.replace(
+          /^(reimbursement_czk|max_copay_czk|max_price_czk|reimbursement_group):/,
+          (_, k) => `${fieldLabelMap[k] || k}:`
+        );
+        const tr = document.createElement("tr");
+        const cells = [
+          { code: fmt.versionRange },
+          { text: fmt.effectiveDate },
+          { text: fmt.changeLabel },
+          { code: row.vzp_code || "-" },
+          { text: fmt.categoryLabel },
+          {
+            text: (() => {
+              const displayName = formatVzpTableDisplay(row, LOCALE).name;
+              return row.manufacturer_name
+                ? `${displayName} (${row.manufacturer_name})`
+                : displayName || "-";
+            })(),
+          },
+          { text: niceDetail },
+          { text: fmt.reimbursementText, num: true },
+          { text: fmt.copayText, num: true },
+        ];
+        for (const c of cells) {
+          const td = document.createElement("td");
+          if (c.num) td.className = "num";
+          if (c.code) {
+            const el = document.createElement("code");
+            el.textContent = c.code;
+            td.appendChild(el);
+          } else {
+            td.textContent = c.text;
+          }
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    })
+    .catch(() => {
+      const tbody = document.getElementById("vzp-changelog-body");
+      if (tbody) {
+        setStatusRow(
+          tbody,
+          9,
+          IS_EN
+            ? "Open this page over HTTP / GitHub Pages or inspect data/processed/vzp-reimbursement-changelog.csv."
+            : "Pro živé načtení historie změn otevřete stránku přes HTTP / GitHub Pages nebo zobrazte data/processed/vzp-reimbursement-changelog.csv."
+        );
+      }
+    });
+}
+
+// 7. Wire 1-click Copy buttons for SQL / citation snippets and subtle back-to-top shortcut
+for (const copyBtn of document.querySelectorAll("[data-copy-target]")) {
+  copyBtn.addEventListener("click", () => {
+    const sel = copyBtn.getAttribute("data-copy-target");
+    const target = sel ? document.querySelector(sel) : null;
+    let text = "";
+    if (target) {
+      const isCode = target.tagName === "CODE" || target.tagName === "PRE";
+      if (isCode) {
+        text = (target.textContent || "").trim();
+      } else {
+        const paras = [...target.querySelectorAll("p")];
+        text =
+          paras.length > 0
+            ? paras
+                .map((p) => (p.textContent || "").replace(/\s+/g, " ").trim())
+                .filter(Boolean)
+                .join("\n")
+            : (target.textContent || "").replace(/\s+/g, " ").trim();
+      }
+    }
+    if (!text) return;
+    const orig = copyBtn.textContent;
+    const done = () => {
+      copyBtn.textContent = IS_EN ? "Copied" : "Zkopírováno";
+      announceStatus(IS_EN ? "Snippet copied to clipboard." : "Text zkopírován do schránky.");
+      setTimeout(() => {
+        copyBtn.textContent = orig;
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => {
+        window.prompt(IS_EN ? "Copy snippet:" : "Zkopírujte text:", text);
+      });
+    } else {
+      window.prompt(IS_EN ? "Copy snippet:" : "Zkopírujte text:", text);
+    }
+  });
+}
+
+const backToTopEl = document.getElementById("back-to-top");
+if (backToTopEl) {
+  const syncBackToTop = () => {
+    backToTopEl.hidden = window.scrollY < 700;
+  };
+  window.addEventListener("scroll", syncBackToTop, { passive: true });
+  syncBackToTop();
+}
+
+// 8. Progressive custom accessible editorial dropdowns for all <select class="filter-select">
+const customSelectRegistry = new WeakMap();
+let openCustomSelectCloser = null;
+
+function syncCustomSelect(selectEl) {
+  const api = selectEl ? customSelectRegistry.get(selectEl) : null;
+  if (api) api.sync();
+}
+
+function createSvgIcon(pathD, className) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", className);
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("d", pathD);
+  p.setAttribute("stroke", "currentColor");
+  p.setAttribute("stroke-width", "1.6");
+  p.setAttribute("stroke-linecap", "round");
+  p.setAttribute("stroke-linejoin", "round");
+  svg.appendChild(p);
+  return svg;
+}
+
+function enhanceCustomSelect(selectEl) {
+  if (!selectEl || customSelectRegistry.has(selectEl)) return;
+  const wrapper = document.createElement("div");
+  wrapper.className = "cselect";
+  selectEl.parentNode.insertBefore(wrapper, selectEl);
+  wrapper.appendChild(selectEl);
+  selectEl.classList.add("cselect-native");
+  selectEl.setAttribute("tabindex", "-1");
+  selectEl.setAttribute("aria-hidden", "true");
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "cselect-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+
+  const labelEl =
+    (selectEl.id && document.querySelector(`label[for="${selectEl.id}"]`)) ||
+    selectEl.closest("label")?.querySelector("span");
+  const accessibleName = labelEl ? (labelEl.textContent || "").trim() : "";
+  if (accessibleName) trigger.setAttribute("aria-label", accessibleName);
+
+  const labelWrap = document.createElement("span");
+  labelWrap.className = "cselect-trigger-label";
+  const titleSpan = document.createElement("span");
+  titleSpan.className = "cselect-trigger-title";
+  const metaSpan = document.createElement("span");
+  metaSpan.className = "cselect-trigger-meta";
+  labelWrap.append(titleSpan, metaSpan);
+  trigger.append(labelWrap, createSvgIcon("M4.25 6.25L8 10L11.75 6.25", "cselect-chevron"));
+
+  const popover = document.createElement("div");
+  popover.className = "cselect-popover";
+  popover.hidden = true;
+
+  const searchWrap = document.createElement("div");
+  searchWrap.className = "cselect-search-wrap";
+  const searchBox = document.createElement("input");
+  searchBox.type = "search";
+  searchBox.className = "cselect-search";
+  searchBox.placeholder = IS_EN ? "Filter options…" : "Filtrovat v seznamu…";
+  searchBox.setAttribute(
+    "aria-label",
+    accessibleName
+      ? `${IS_EN ? "Filter" : "Filtrovat"}: ${accessibleName}`
+      : IS_EN
+        ? "Filter dropdown options"
+        : "Filtrovat položky seznamu"
+  );
+  searchWrap.appendChild(searchBox);
+
+  const list = document.createElement("div");
+  list.className = "cselect-list";
+  list.setAttribute("role", "listbox");
+  if (accessibleName) list.setAttribute("aria-label", accessibleName);
+
+  popover.append(searchWrap, list);
+  wrapper.append(trigger, popover);
+
+  let activeIndex = -1;
+  let visibleButtons = [];
+
+  const closeMenu = (restoreFocus = false) => {
+    if (popover.hidden) return;
+    popover.hidden = true;
+    wrapper.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
+    if (openCustomSelectCloser === closeMenu) openCustomSelectCloser = null;
+    if (restoreFocus) trigger.focus();
+  };
+
+  const cselectBaseId = selectEl.id || `cselect-${Math.random().toString(36).slice(2, 8)}`;
+
+  const setActive = (idx, moveFocus = false) => {
+    if (visibleButtons.length === 0) {
+      activeIndex = -1;
+      searchBox.removeAttribute("aria-activedescendant");
+      return;
+    }
+    activeIndex = (idx + visibleButtons.length) % visibleButtons.length;
+    visibleButtons.forEach((b, i) => b.classList.toggle("is-active", i === activeIndex));
+    const activeBtn = visibleButtons[activeIndex];
+    if (activeBtn) {
+      activeBtn.scrollIntoView({ block: "nearest" });
+      if (!searchWrap.hidden) {
+        searchBox.setAttribute("aria-activedescendant", activeBtn.id);
+      } else if (moveFocus) {
+        activeBtn.focus();
+      }
+    }
+  };
+
+  const renderOptions = (filterText = "") => {
+    const q = normQuery(filterText);
+    const totalOptions = selectEl.options.length;
+    searchWrap.hidden = totalOptions < 10;
+    list.replaceChildren();
+    visibleButtons = [];
+
+    const appendOptionBtn = (opt) => {
+      const text = (opt.textContent || "").trim();
+      const meta = opt.getAttribute("data-meta") || "";
+      if (q && !normQuery(`${text} ${meta} ${opt.value}`).includes(q)) return false;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = `${cselectBaseId}-opt-${visibleButtons.length}`;
+      btn.className = "cselect-option";
+      btn.setAttribute("role", "option");
+      const isSelected = opt.value === selectEl.value;
+      btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+      btn.setAttribute("data-value", opt.value);
+
+      const main = document.createElement("span");
+      main.className = "cselect-opt-main";
+      main.appendChild(createSvgIcon("M3.25 8.5L6.5 11.75L12.75 4.75", "cselect-opt-check"));
+      const txt = document.createElement("span");
+      txt.textContent = text;
+      main.appendChild(txt);
+      btn.appendChild(main);
+
+      if (meta) {
+        const mEl = document.createElement("span");
+        mEl.className = "cselect-opt-meta";
+        mEl.textContent = meta;
+        btn.appendChild(mEl);
+      }
+      btn.addEventListener("click", () => {
+        if (selectEl.value !== opt.value) {
+          selectEl.value = opt.value;
+          selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        sync();
+        closeMenu(true);
+      });
+      list.appendChild(btn);
+      visibleButtons.push(btn);
+      return true;
+    };
+
+    for (const child of selectEl.children) {
+      if (child.tagName === "OPTGROUP") {
+        const grpLabel = document.createElement("div");
+        grpLabel.className = "cselect-group-label";
+        grpLabel.textContent = child.label;
+        const startCount = visibleButtons.length;
+        list.appendChild(grpLabel);
+        for (const opt of child.children) {
+          if (opt.tagName === "OPTION") appendOptionBtn(opt);
+        }
+        if (visibleButtons.length === startCount) grpLabel.remove();
+      } else if (child.tagName === "OPTION") {
+        appendOptionBtn(child);
+      }
+    }
+
+    if (visibleButtons.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "cselect-empty";
+      empty.textContent = IS_EN ? "No matching options." : "Žádná odpovídající položka.";
+      list.appendChild(empty);
+      activeIndex = -1;
+    } else {
+      const selIdx = visibleButtons.findIndex((b) => b.getAttribute("aria-selected") === "true");
+      setActive(selIdx >= 0 ? selIdx : 0);
+    }
+  };
+
+  const sync = () => {
+    const selectedOpt = selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
+    titleSpan.textContent = selectedOpt ? (selectedOpt.textContent || "").trim() : "";
+    metaSpan.textContent = selectedOpt ? selectedOpt.getAttribute("data-meta") || "" : "";
+    trigger.disabled = Boolean(selectEl.disabled);
+    if (!popover.hidden) renderOptions(searchBox.value);
+  };
+
+  const openMenu = () => {
+    if (trigger.disabled) return;
+    if (openCustomSelectCloser && openCustomSelectCloser !== closeMenu) {
+      openCustomSelectCloser(false);
+    }
+    searchBox.value = "";
+    renderOptions("");
+    popover.hidden = false;
+    wrapper.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+    // Flip alignment if popover would overflow the right edge of the viewport
+    popover.classList.remove("align-right");
+    const rect = popover.getBoundingClientRect();
+    if (rect.right > window.innerWidth - 12) popover.classList.add("align-right");
+    openCustomSelectCloser = closeMenu;
+    if (!searchWrap.hidden) {
+      searchBox.focus();
+    } else {
+      visibleButtons[Math.max(0, activeIndex)]?.focus();
+    }
+  };
+
+  trigger.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (popover.hidden) openMenu();
+    else closeMenu(false);
+  });
+
+  const handleNavKeys = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu(true);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (popover.hidden) openMenu();
+      else setActive(activeIndex + 1, searchWrap.hidden);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (popover.hidden) openMenu();
+      else setActive(activeIndex - 1, searchWrap.hidden);
+    } else if (
+      (e.key === "Enter" || (e.key === " " && e.target !== searchBox)) &&
+      !popover.hidden &&
+      activeIndex >= 0
+    ) {
+      e.preventDefault();
+      visibleButtons[activeIndex]?.click();
+    }
+  };
+  trigger.addEventListener("keydown", handleNavKeys);
+  searchBox.addEventListener("keydown", handleNavKeys);
+  list.addEventListener("keydown", handleNavKeys);
+  searchBox.addEventListener("input", () => renderOptions(searchBox.value));
+
+  document.addEventListener("click", (e) => {
+    if (!popover.hidden && !wrapper.contains(e.target)) closeMenu(false);
+  });
+
+  customSelectRegistry.set(selectEl, { sync, closeMenu });
+  sync();
+}
+
+for (const sel of document.querySelectorAll("select.filter-select")) {
+  enhanceCustomSelect(sel);
+}
+
+initIntroStoryStepper({
+  onJumpToChart: (grp) => {
+    if (VALID_CHART_GROUPS.has(grp)) {
+      applyChartGroup(grp, { syncUrl: true, announce: true });
+    }
+  },
+});
+
+initRegionExplorer({
+  rootPrefix: ROOT_PREFIX,
+  locale: LOCALE,
+  announceStatus,
+});

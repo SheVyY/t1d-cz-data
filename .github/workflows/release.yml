@@ -1,0 +1,137 @@
+name: Vydání datového balíčku (GitHub Release + Zenodo)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Read-only build & validation job: executes repository code and tests without write/attestation tokens.
+  build:
+    name: Ověřit data a sestavit Release ZIP (jen čtení)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      bundle: ${{ steps.pack.outputs.bundle }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Ověřit semver tag a že leží na větvi main (#120)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          if ! [[ "$TAG_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Neplatný semver tag pro release: $TAG_NAME" >&2
+            exit 1
+          fi
+          gh auth setup-git
+          git fetch origin main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "Tagovaný commit neleží na větvi origin/main: vydání zamítnuto." >&2
+            exit 1
+          fi
+
+      - uses: ./.github/actions/setup-node-pnpm
+
+      - run: pnpm validate
+
+      - name: Sestavit ověřený Release ZIP archiv
+        id: pack
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          SAFE_REF="${REF_NAME//\//-}"
+          BUNDLE="t1d-cz-data-${SAFE_REF}.zip"
+          zip -r "$BUNDLE" \
+            data/ \
+            reports/ \
+            visualizations/ \
+            examples/ \
+            README.md \
+            README.en.md \
+            CHANGELOG.md \
+            CONTRIBUTING.md \
+            CONTRIBUTING.en.md \
+            DATA_CARD.md \
+            DATA_CARD.en.md \
+            DATA_CHANGELOG.md \
+            METHODOLOGY.md \
+            SOURCES.md \
+            GAPS.md \
+            GLOSSARY.md \
+            GLOSSARY.en.md \
+            LEGAL.md \
+            LEGAL.en.md \
+            SECURITY.md \
+            LICENSE \
+            CITATION.cff \
+            .zenodo.json
+          sha256sum "$BUNDLE" > "${BUNDLE}.sha256"
+          mkdir -p release-dist
+          cp "$BUNDLE" "${BUNDLE}.sha256" data/excel/t1d-cz-prehled.xlsx data/excel/t1d-cz-data.xlsx data/SHA256SUMS release-dist/
+          echo "bundle=$BUNDLE" >> "$GITHUB_OUTPUT"
+
+      - name: Nahrát ověřené soubory pro izolovanou publikační úlohu
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-dist
+          retention-days: 1
+          path: release-dist/
+
+  # Isolated publishing job: never checks out or executes repo code; only attests and publishes verified artifacts.
+  publish:
+    name: Atestovat a publikovat GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Stáhnout ověřený Release balíček
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-dist
+          path: release-dist
+
+      - name: Vygenerovat SLSA build provenance atestaci
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            release-dist/${{ needs.build.outputs.bundle }}
+            release-dist/t1d-cz-prehled.xlsx
+            release-dist/t1d-cz-data.xlsx
+            release-dist/SHA256SUMS
+
+      - name: Publikovat GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # This job has no checkout, so gh cannot find the repo from a git remote.
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.ref_name }}
+          BUNDLE: ${{ needs.build.outputs.bundle }}
+        run: |
+          gh release create "$TAG_NAME" \
+            "release-dist/${BUNDLE}" \
+            "release-dist/${BUNDLE}.sha256" \
+            "release-dist/t1d-cz-prehled.xlsx" \
+            "release-dist/t1d-cz-data.xlsx" \
+            "release-dist/SHA256SUMS" \
+            --title "t1d-cz-data ${TAG_NAME}" \
+            --generate-notes

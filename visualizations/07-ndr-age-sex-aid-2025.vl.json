@@ -1,0 +1,190 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Technologie a proxy AID (pumpa + rtCGM) podle věku a pohlaví (2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01, 2025, čistě na inzulinu A10A bez A10B, n = 68 109) · CC BY 4.0",
+      "rtCGM + FGM > 100 % (přechod) · Libre 2 Plus pod FGM · Ženy 20–39 vč. GDM, 40+ přibývá T2D"
+    ],
+    "anchor": "start"
+  },
+  "description": "Dvoupanelový graf využívání diabetologických technologií podle 6 věkových pásem a pohlaví v roce 2025 (ÚZIS NDR NR-18-01, čistě inzulinová kohorta A10A bez A10B): horní panel ukazuje přechod od rtCGM (68,2 % u 0–19 let, 50,1 % u 20–29 let) k FGM ve starších věkových skupinách (43,9 % u 40–49 let, 40,0 % u 50–59 let) a podíl souběhu pumpy s rtCGM jako proxy pro hybridní uzavřenou smyčku AID (54,4 % u 0–19 let, 38,7 % u 20–29 let, 29,5 % u 30–39 let); dolní panel porovnává kombinaci pumpa + rtCGM mezi ženami a muži (ženy vedou napříč všemi věky pod 60 let: 58,0 % vs. 51,4 % u 0–19 let, 45,2 % vs. 33,4 % u 20–29 let, 34,7 % vs. 25,3 % u 30–39 let a 30,4 % vs. 17,0 % u 40–49 let).",
+  "data": {
+    "url": "../data/processed/t1d-ndr-age-sex-tech.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "with_cgm": "number",
+        "with_fgm": "number",
+        "with_pump": "number",
+        "with_pump_and_cgm": "number",
+        "pct_cgm": "number",
+        "pct_fgm": "number",
+        "pct_pump": "number",
+        "pct_pump_and_cgm": "number",
+        "pct_cgm_among_pump": "number"
+      }
+    }
+  },
+  "transform": [
+    { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+    { "filter": "datum.year == datum.latest_year" }
+  ],
+  "spacing": 16,
+  "resolve": {
+    "scale": { "color": "independent" },
+    "legend": { "color": "independent" }
+  },
+  "vconcat": [
+    {
+      "width": "container",
+      "height": 215,
+      "transform": [
+        { "filter": "datum.sex === 'all'" },
+        {
+          "fold": ["pct_cgm", "pct_fgm", "pct_pump_and_cgm"],
+          "as": ["ukazatel", "procenta"]
+        },
+        {
+          "calculate": "datum.ukazatel === 'pct_cgm' ? 'rtCGM (v reálném čase)' : datum.ukazatel === 'pct_fgm' ? 'FGM / isCGM' : 'Pumpa + rtCGM (proxy AID)'",
+          "as": "technologie"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusTopLeft": 3,
+        "cornerRadiusTopRight": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "age_band",
+          "type": "ordinal",
+          "title": null,
+          "scale": { "domain": ["0-19", "20-29", "30-39", "40-49", "50-59", "60+"] },
+          "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+        },
+        "xOffset": {
+          "field": "technologie",
+          "type": "nominal",
+          "scale": {
+            "domain": ["rtCGM (v reálném čase)", "FGM / isCGM", "Pumpa + rtCGM (proxy AID)"]
+          }
+        },
+        "y": {
+          "field": "procenta",
+          "type": "quantitative",
+          "title": "Podíl pacientů (%)",
+          "scale": { "domain": [0, 80] },
+          "axis": { "values": [0, 20, 40, 60, 80] }
+        },
+        "color": {
+          "field": "technologie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["rtCGM (v reálném čase)", "FGM / isCGM", "Pumpa + rtCGM (proxy AID)"],
+            "range": ["#0072B2", "#C26A00", "#009E73"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 260
+          }
+        },
+        "tooltip": [
+          { "field": "age_band", "type": "ordinal", "title": "Věkové pásmo (roky)" },
+          { "field": "technologie", "type": "nominal", "title": "Technologie" },
+          { "field": "procenta", "type": "quantitative", "title": "Podíl (%)", "format": ".2f" },
+          {
+            "field": "pct_cgm_among_pump",
+            "type": "quantitative",
+            "title": "rtCGM mezi uživateli pumpy (%)",
+            "format": ".2f"
+          },
+          { "field": "patients", "type": "quantitative", "title": "Pacienti (n)", "format": "," }
+        ]
+      }
+    },
+    {
+      "width": "container",
+      "height": 175,
+      "transform": [
+        { "filter": "datum.sex !== 'all'" },
+        {
+          "calculate": "datum.sex === 'female' ? 'Ženy (Pumpa + rtCGM)' : 'Muži (Pumpa + rtCGM)'",
+          "as": "pohlavi_label"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusTopLeft": 3,
+        "cornerRadiusTopRight": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "age_band",
+          "type": "ordinal",
+          "title": "Věkové pásmo (roky)",
+          "scale": { "domain": ["0-19", "20-29", "30-39", "40-49", "50-59", "60+"] },
+          "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+        },
+        "xOffset": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "scale": { "domain": ["Ženy (Pumpa + rtCGM)", "Muži (Pumpa + rtCGM)"] }
+        },
+        "y": {
+          "field": "pct_pump_and_cgm",
+          "type": "quantitative",
+          "title": "Pumpa + rtCGM (%)",
+          "scale": { "domain": [0, 70] },
+          "axis": { "values": [0, 20, 40, 60] }
+        },
+        "color": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Ženy (Pumpa + rtCGM)", "Muži (Pumpa + rtCGM)"],
+            "range": ["#B8336A", "#0072B2"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 260
+          }
+        },
+        "tooltip": [
+          { "field": "age_band", "type": "ordinal", "title": "Věkové pásmo (roky)" },
+          { "field": "pohlavi_label", "type": "nominal", "title": "Skupina" },
+          {
+            "field": "pct_pump_and_cgm",
+            "type": "quantitative",
+            "title": "Pumpa + rtCGM (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_pump",
+            "type": "quantitative",
+            "title": "Pumpa celkem (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_cgm",
+            "type": "quantitative",
+            "title": "rtCGM celkem (%)",
+            "format": ".2f"
+          },
+          { "field": "patients", "type": "quantitative", "title": "Pacienti (n)", "format": "," }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

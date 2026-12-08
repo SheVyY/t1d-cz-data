@@ -1,0 +1,450 @@
+year,specialty_code,specialty_name_cs,specialty_name_en,specialty_group,suppression_flag,unique_patients
+2025,103,Diabetologie,Diabetology,core_diabetes,none,53353
+2025,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,18986
+2025,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,15484
+2025,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,10539
+2025,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,6997
+2025,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,2202
+2025,501,Chirurgie,Surgery,screening_complications,none,1900
+2025,209,Neurologie,Neurology,screening_complications,none,1572
+2025,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1234
+2025,104,Endokrinologie,Endocrinology,core_diabetes,none,749
+2025,102,Angiologie,Angiology,screening_complications,none,611
+2025,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,563
+2025,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,508
+2025,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,487
+2025,108,Nefrologie,Nephrology,screening_complications,none,418
+2025,719,Urgentní příjem,Emergency department,inpatient_acute,none,374
+2025,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,343
+2025,107,Kardiologie,Cardiology,screening_complications,none,273
+2025,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,259
+2025,006,Klinická farmacie,Clinical pharmacy,multidisciplinary,none,220
+2025,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,174
+2025,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,174
+2025,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,141
+2025,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,103
+2025,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,91
+2025,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,84
+2025,504,Cévní chirurgie,Vascular surgery,screening_complications,none,67
+2025,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,36
+2025,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,26
+2024,103,Diabetologie,Diabetology,core_diabetes,none,53762
+2024,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,20481
+2024,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,16586
+2024,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,10753
+2024,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,6325
+2024,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,2578
+2024,501,Chirurgie,Surgery,screening_complications,none,1995
+2024,209,Neurologie,Neurology,screening_complications,none,1661
+2024,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1285
+2024,104,Endokrinologie,Endocrinology,core_diabetes,none,746
+2024,102,Angiologie,Angiology,screening_complications,none,651
+2024,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,504
+2024,108,Nefrologie,Nephrology,screening_complications,none,487
+2024,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,487
+2024,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,453
+2024,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,449
+2024,719,Urgentní příjem,Emergency department,inpatient_acute,none,389
+2024,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,314
+2024,107,Kardiologie,Cardiology,screening_complications,none,311
+2024,006,Klinická farmacie,Clinical pharmacy,multidisciplinary,none,186
+2024,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,139
+2024,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,119
+2024,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,112
+2024,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,105
+2024,504,Cévní chirurgie,Vascular surgery,screening_complications,none,92
+2024,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,60
+2024,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,45
+2024,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,33
+2024,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,20
+2023,103,Diabetologie,Diabetology,core_diabetes,none,54119
+2023,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,24615
+2023,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,19144
+2023,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,11561
+2023,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,7058
+2023,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,2852
+2023,501,Chirurgie,Surgery,screening_complications,none,2093
+2023,209,Neurologie,Neurology,screening_complications,none,1820
+2023,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1282
+2023,104,Endokrinologie,Endocrinology,core_diabetes,none,824
+2023,102,Angiologie,Angiology,screening_complications,none,637
+2023,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,576
+2023,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,567
+2023,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,552
+2023,108,Nefrologie,Nephrology,screening_complications,none,515
+2023,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,495
+2023,719,Urgentní příjem,Emergency department,inpatient_acute,none,361
+2023,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,310
+2023,107,Kardiologie,Cardiology,screening_complications,none,296
+2023,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,159
+2023,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,148
+2023,006,Klinická farmacie,Clinical pharmacy,multidisciplinary,none,129
+2023,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,126
+2023,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,115
+2023,504,Cévní chirurgie,Vascular surgery,screening_complications,none,76
+2023,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,63
+2023,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,56
+2023,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,40
+2023,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,24
+2022,103,Diabetologie,Diabetology,core_diabetes,none,57564
+2022,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,29780
+2022,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,20877
+2022,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,12101
+2022,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,7545
+2022,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,3340
+2022,501,Chirurgie,Surgery,screening_complications,none,2320
+2022,209,Neurologie,Neurology,screening_complications,none,1849
+2022,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1331
+2022,104,Endokrinologie,Endocrinology,core_diabetes,none,857
+2022,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,707
+2022,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,604
+2022,108,Nefrologie,Nephrology,screening_complications,none,582
+2022,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,576
+2022,102,Angiologie,Angiology,screening_complications,none,564
+2022,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,515
+2022,719,Urgentní příjem,Emergency department,inpatient_acute,none,384
+2022,107,Kardiologie,Cardiology,screening_complications,none,313
+2022,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,306
+2022,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,195
+2022,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,137
+2022,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,131
+2022,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,117
+2022,006,Klinická farmacie,Clinical pharmacy,multidisciplinary,none,109
+2022,504,Cévní chirurgie,Vascular surgery,screening_complications,none,69
+2022,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,59
+2022,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,42
+2022,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,37
+2022,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,23
+2021,103,Diabetologie,Diabetology,core_diabetes,none,60869
+2021,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,35441
+2021,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,21544
+2021,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,12531
+2021,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,8657
+2021,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,3794
+2021,501,Chirurgie,Surgery,screening_complications,none,2548
+2021,209,Neurologie,Neurology,screening_complications,none,1956
+2021,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1242
+2021,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,865
+2021,104,Endokrinologie,Endocrinology,core_diabetes,none,822
+2021,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,623
+2021,108,Nefrologie,Nephrology,screening_complications,none,604
+2021,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,566
+2021,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,548
+2021,102,Angiologie,Angiology,screening_complications,none,483
+2021,107,Kardiologie,Cardiology,screening_complications,none,337
+2021,504,Cévní chirurgie,Vascular surgery,screening_complications,none,326
+2021,719,Urgentní příjem,Emergency department,inpatient_acute,none,320
+2021,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,289
+2021,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,206
+2021,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,152
+2021,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,118
+2021,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,116
+2021,006,Klinická farmacie,Clinical pharmacy,multidisciplinary,none,90
+2021,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,54
+2021,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,41
+2021,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,22
+2021,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,18
+2020,103,Diabetologie,Diabetology,core_diabetes,none,72053
+2020,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,40362
+2020,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,21951
+2020,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,14677
+2020,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,9828
+2020,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4082
+2020,501,Chirurgie,Surgery,screening_complications,none,2906
+2020,209,Neurologie,Neurology,screening_complications,none,2209
+2020,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1229
+2020,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1197
+2020,104,Endokrinologie,Endocrinology,core_diabetes,none,905
+2020,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,711
+2020,108,Nefrologie,Nephrology,screening_complications,none,683
+2020,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,651
+2020,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,525
+2020,102,Angiologie,Angiology,screening_complications,none,516
+2020,504,Cévní chirurgie,Vascular surgery,screening_complications,none,336
+2020,107,Kardiologie,Cardiology,screening_complications,none,326
+2020,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,314
+2020,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,271
+2020,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,146
+2020,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,106
+2020,006,Klinická farmacie,Clinical pharmacy,multidisciplinary,none,88
+2020,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,83
+2020,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,66
+2020,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,46
+2020,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,32
+2020,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,23
+2019,103,Diabetologie,Diabetology,core_diabetes,none,81848
+2019,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,44215
+2019,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,24876
+2019,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,16756
+2019,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,10202
+2019,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,3896
+2019,501,Chirurgie,Surgery,screening_complications,none,3518
+2019,209,Neurologie,Neurology,screening_complications,none,2580
+2019,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1591
+2019,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,1209
+2019,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1164
+2019,104,Endokrinologie,Endocrinology,core_diabetes,none,899
+2019,108,Nefrologie,Nephrology,screening_complications,none,778
+2019,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,745
+2019,102,Angiologie,Angiology,screening_complications,none,675
+2019,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,413
+2019,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,372
+2019,107,Kardiologie,Cardiology,screening_complications,none,359
+2019,504,Cévní chirurgie,Vascular surgery,screening_complications,none,322
+2019,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,247
+2019,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,154
+2019,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,99
+2019,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,94
+2019,006,Klinická farmacie,Clinical pharmacy,multidisciplinary,none,77
+2019,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,71
+2019,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,66
+2019,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,44
+2019,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,32
+2018,103,Diabetologie,Diabetology,core_diabetes,none,85934
+2018,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,47949
+2018,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,25758
+2018,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,17136
+2018,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,10969
+2018,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4109
+2018,501,Chirurgie,Surgery,screening_complications,none,3929
+2018,209,Neurologie,Neurology,screening_complications,none,2904
+2018,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1559
+2018,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,1465
+2018,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1117
+2018,104,Endokrinologie,Endocrinology,core_diabetes,none,878
+2018,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,831
+2018,108,Nefrologie,Nephrology,screening_complications,none,817
+2018,102,Angiologie,Angiology,screening_complications,none,710
+2018,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,480
+2018,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,386
+2018,107,Kardiologie,Cardiology,screening_complications,none,351
+2018,504,Cévní chirurgie,Vascular surgery,screening_complications,none,293
+2018,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,229
+2018,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,145
+2018,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,98
+2018,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,94
+2018,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,80
+2018,006,Klinická farmacie,Clinical pharmacy,multidisciplinary,none,61
+2018,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,48
+2018,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,39
+2018,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,30
+2017,103,Diabetologie,Diabetology,core_diabetes,none,88489
+2017,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,50253
+2017,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,26662
+2017,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,17052
+2017,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,11901
+2017,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4325
+2017,501,Chirurgie,Surgery,screening_complications,none,4036
+2017,209,Neurologie,Neurology,screening_complications,none,3136
+2017,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,1661
+2017,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1574
+2017,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1110
+2017,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,935
+2017,104,Endokrinologie,Endocrinology,core_diabetes,none,879
+2017,108,Nefrologie,Nephrology,screening_complications,none,864
+2017,102,Angiologie,Angiology,screening_complications,none,788
+2017,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,533
+2017,107,Kardiologie,Cardiology,screening_complications,none,437
+2017,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,421
+2017,504,Cévní chirurgie,Vascular surgery,screening_complications,none,309
+2017,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,210
+2017,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,155
+2017,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,89
+2017,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,83
+2017,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,76
+2017,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,45
+2017,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,40
+2017,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,26
+2016,103,Diabetologie,Diabetology,core_diabetes,none,88904
+2016,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,54088
+2016,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,27119
+2016,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,17956
+2016,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,12606
+2016,501,Chirurgie,Surgery,screening_complications,none,4268
+2016,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4257
+2016,209,Neurologie,Neurology,screening_complications,none,3343
+2016,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,1847
+2016,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1563
+2016,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1099
+2016,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,943
+2016,108,Nefrologie,Nephrology,screening_complications,none,905
+2016,102,Angiologie,Angiology,screening_complications,none,700
+2016,104,Endokrinologie,Endocrinology,core_diabetes,none,698
+2016,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,546
+2016,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,426
+2016,107,Kardiologie,Cardiology,screening_complications,none,390
+2016,504,Cévní chirurgie,Vascular surgery,screening_complications,none,323
+2016,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,223
+2016,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,143
+2016,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,97
+2016,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,88
+2016,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,80
+2016,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,48
+2016,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,30
+2016,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,29
+2015,103,Diabetologie,Diabetology,core_diabetes,none,90155
+2015,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,54808
+2015,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,27534
+2015,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,19210
+2015,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,12826
+2015,501,Chirurgie,Surgery,screening_complications,none,4630
+2015,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4377
+2015,209,Neurologie,Neurology,screening_complications,none,3630
+2015,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,2110
+2015,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1600
+2015,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1124
+2015,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,1008
+2015,108,Nefrologie,Nephrology,screening_complications,none,913
+2015,102,Angiologie,Angiology,screening_complications,none,640
+2015,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,585
+2015,104,Endokrinologie,Endocrinology,core_diabetes,none,567
+2015,107,Kardiologie,Cardiology,screening_complications,none,455
+2015,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,452
+2015,504,Cévní chirurgie,Vascular surgery,screening_complications,none,393
+2015,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,285
+2015,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,149
+2015,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,113
+2015,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,110
+2015,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,106
+2015,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,40
+2015,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,37
+2015,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,21
+2014,103,Diabetologie,Diabetology,core_diabetes,none,92159
+2014,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,58911
+2014,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,28303
+2014,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,20452
+2014,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,11404
+2014,501,Chirurgie,Surgery,screening_complications,none,5017
+2014,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4403
+2014,209,Neurologie,Neurology,screening_complications,none,4003
+2014,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,2608
+2014,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1511
+2014,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1059
+2014,108,Nefrologie,Nephrology,screening_complications,none,1057
+2014,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,1051
+2014,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,881
+2014,104,Endokrinologie,Endocrinology,core_diabetes,none,668
+2014,102,Angiologie,Angiology,screening_complications,none,590
+2014,107,Kardiologie,Cardiology,screening_complications,none,466
+2014,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,407
+2014,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,395
+2014,504,Cévní chirurgie,Vascular surgery,screening_complications,none,362
+2014,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,155
+2014,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,118
+2014,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,115
+2014,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,82
+2014,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,42
+2014,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,41
+2014,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,34
+2014,911,Všeobecná a podiatrická sestra (samostatná odb. 911),General and podiatry nurse (standalone code 911),diagnostics_nursing,primary,
+2013,103,Diabetologie,Diabetology,core_diabetes,none,92022
+2013,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,61789
+2013,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,27963
+2013,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,21744
+2013,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,11477
+2013,501,Chirurgie,Surgery,screening_complications,none,5033
+2013,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4402
+2013,209,Neurologie,Neurology,screening_complications,none,4050
+2013,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,2963
+2013,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1573
+2013,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,1298
+2013,108,Nefrologie,Nephrology,screening_complications,none,1226
+2013,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1103
+2013,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,915
+2013,104,Endokrinologie,Endocrinology,core_diabetes,none,770
+2013,102,Angiologie,Angiology,screening_complications,none,694
+2013,107,Kardiologie,Cardiology,screening_complications,none,412
+2013,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,391
+2013,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,359
+2013,504,Cévní chirurgie,Vascular surgery,screening_complications,none,344
+2013,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,163
+2013,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,152
+2013,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,107
+2013,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,102
+2013,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,47
+2013,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,26
+2013,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,20
+2013,911,Všeobecná a podiatrická sestra (samostatná odb. 911),General and podiatry nurse (standalone code 911),diagnostics_nursing,primary,
+2012,103,Diabetologie,Diabetology,core_diabetes,none,92006
+2012,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,66550
+2012,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,27914
+2012,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,19573
+2012,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,11358
+2012,501,Chirurgie,Surgery,screening_complications,none,4969
+2012,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4537
+2012,209,Neurologie,Neurology,screening_complications,none,4119
+2012,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,2918
+2012,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1577
+2012,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,1482
+2012,108,Nefrologie,Nephrology,screening_complications,none,1299
+2012,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1256
+2012,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,952
+2012,104,Endokrinologie,Endocrinology,core_diabetes,none,820
+2012,102,Angiologie,Angiology,screening_complications,none,645
+2012,107,Kardiologie,Cardiology,screening_complications,none,542
+2012,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,461
+2012,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,403
+2012,504,Cévní chirurgie,Vascular surgery,screening_complications,none,334
+2012,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,168
+2012,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,154
+2012,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,149
+2012,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,147
+2012,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,53
+2012,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,37
+2012,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,16
+2012,911,Všeobecná a podiatrická sestra (samostatná odb. 911),General and podiatry nurse (standalone code 911),diagnostics_nursing,primary,
+2011,103,Diabetologie,Diabetology,core_diabetes,none,90099
+2011,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,68961
+2011,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,28526
+2011,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,19576
+2011,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,11822
+2011,501,Chirurgie,Surgery,screening_complications,none,5071
+2011,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4548
+2011,209,Neurologie,Neurology,screening_complications,none,4237
+2011,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,2998
+2011,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1556
+2011,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,1468
+2011,108,Nefrologie,Nephrology,screening_complications,none,1363
+2011,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1246
+2011,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,932
+2011,104,Endokrinologie,Endocrinology,core_diabetes,none,784
+2011,102,Angiologie,Angiology,screening_complications,none,748
+2011,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,546
+2011,107,Kardiologie,Cardiology,screening_complications,none,530
+2011,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,405
+2011,504,Cévní chirurgie,Vascular surgery,screening_complications,none,333
+2011,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,206
+2011,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,160
+2011,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,150
+2011,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,138
+2011,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,39
+2011,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,39
+2011,916,Nutriční terapeut,Dietitian (nutrition therapy),multidisciplinary,none,6
+2011,911,Všeobecná a podiatrická sestra (samostatná odb. 911),General and podiatry nurse (standalone code 911),diagnostics_nursing,primary,
+2010,103,Diabetologie,Diabetology,core_diabetes,none,86033
+2010,801,Klinická biochemie,Clinical biochemistry,diagnostics_nursing,none,72935
+2010,705,Oftalmologie (oční),Ophthalmology,screening_complications,none,27974
+2010,101,Vnitřní lékařství,Internal medicine,core_diabetes,none,19876
+2010,001,Všeobecné praktické lékařství,General practice (adults),primary_care,none,12861
+2010,501,Chirurgie,Surgery,screening_complications,none,4961
+2010,925,Domácí zdravotní péče,Home nursing care,diagnostics_nursing,none,4733
+2010,209,Neurologie,Neurology,screening_complications,none,4480
+2010,1H1,Vnitřní lékařství (lůžková péče H typu),Internal medicine (inpatient H-type),inpatient_acute,none,3259
+2010,913,Ošetřovatelská péče v sociálních službách,Nursing care in social services,diagnostics_nursing,none,1635
+2010,809,Radiodiagnostika,Radiology and imaging,diagnostics_nursing,none,1485
+2010,301,Dětské lékařství (ambulantní),Pediatrics (outpatient),core_diabetes,none,1229
+2010,108,Nefrologie,Nephrology,screening_complications,none,1192
+2010,1F1,Vnitřní lékařství (standardní lůžka F typu),Internal medicine (standard inpatient),inpatient_acute,none,1086
+2010,104,Endokrinologie,Endocrinology,core_diabetes,none,784
+2010,102,Angiologie,Angiology,screening_complications,none,614
+2010,818,Hematologická laboratoř,Hematology laboratory,diagnostics_nursing,none,574
+2010,107,Kardiologie,Cardiology,screening_complications,none,507
+2010,002,Praktické lékařství pro děti a dorost,General pediatrics (PLDD),primary_care,none,362
+2010,504,Cévní chirurgie,Vascular surgery,screening_complications,none,336
+2010,3F1,Dětské lékařství (lůžková péče),Pediatrics (inpatient/hospital),inpatient_acute,none,202
+2010,1F3,Diabetologie (standardní lůžka F typu),Diabetology (standard inpatient),inpatient_acute,none,182
+2010,902,Fyzioterapie,Physiotherapy,multidisciplinary,none,170
+2010,3H1,Dětské lékařství (lůžková péče H typu),Pediatrics (inpatient H-type),inpatient_acute,none,169
+2010,901,Klinická psychologie,Clinical psychology,multidisciplinary,none,50
+2010,603,Gynekologie a porodnictví,Gynecology and obstetrics,multidisciplinary,none,33
+2010,911,Všeobecná a podiatrická sestra (samostatná odb. 911),General and podiatry nurse (standalone code 911),diagnostics_nursing,primary,

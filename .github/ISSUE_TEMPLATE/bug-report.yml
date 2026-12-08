@@ -1,0 +1,31 @@
+name: Technická chyba webu, grafu nebo skriptu
+description: Nahlaste chybu zobrazení na webovém přehledu, v grafu, při stažení PNG nebo při lokálním spuštění skriptů.
+title: "[bug]: "
+type: "Bug"
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Kde se chyba projevuje?
+      options:
+        - Webový přehled (docs/index.html)
+        - Graf nebo stažení obrázku (Vega-Lite / SVG / PNG)
+        - Lokální spuštění skriptů (Node 26 / pnpm)
+        - Datové exporty (CSV / Parquet / Excel / DCAT-AP-CZ)
+        - Jiné
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Jak chybu zopakovat
+      description: Stručně popište postup, prohlížeč nebo operační systém (případně příkaz a chybovou hlášku).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Očekávané chování
+    validations:
+      required: false

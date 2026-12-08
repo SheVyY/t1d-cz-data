@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>Přehled všech 77 okresů ČR (NDR 2025) · t1d-cz-data</title>
+    <link rel="canonical" href="https://data.sjednickou.cz/docs/okresy.html" />
+    <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/okresy.html" />
+    <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/districts.html" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Interaktivní vyhledávač všech 77 okresů ČR z Národního diabetologického registru (NR-18-01, 2025) a registru poskytovatelů NRPZS: podíly CGM senzorů, pump a počty ambulancí."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Přeskočit na hlavní obsah</a>
+    <div class="sr-only" aria-live="polite" id="live-status"></div>
+    <div class="top-bar">
+      <div class="wrap">
+        <nav aria-label="Hlavní navigace">
+          <a class="brand" href="./index.html">t1d-cz-data</a>
+          <div class="nav-links">
+            <a href="./index.html">Přehled a grafy</a>
+            <a href="./pomucky.html">Pomůcky a kalkulačka</a>
+            <a href="./okresy.html" aria-current="page">77 okresů</a>
+            <a href="./metodika.html">Metodika a data</a>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <a
+              href="./en/districts.html"
+              lang="en"
+              hreflang="en"
+              aria-label="Switch to English version"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.25" />
+                <ellipse cx="8" cy="8" rx="2.8" ry="6.25" />
+                <path d="M2 8h12M2.8 5h10.4M2.8 11h10.4" />
+              </svg>
+              <span>English</span>
+            </a>
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Zdrojový repozitář na GitHubu"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <header class="subpage-header">
+      <div class="wrap">
+        <h1>Přehled všech 77 okresů ČR (2025)</h1>
+        <p class="lead">
+          Vyhledejte svůj okres nebo kraj a porovnejte podíl dětí a dospívajících (0–19 let) se
+          senzory a inzulinovou pumpou i počet registrovaných diabetologických ambulancí v okolí.
+        </p>
+        <p class="meta-strip">
+          <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS ČR</span> · Národní
+          diabetologický registr (<code>NR-18-01</code>) + registr poskytovatelů
+          (<code>NR-01-06</code>) · Přímé stažení:
+          <a href="../data/processed/t1d-ndr-by-district.csv">CSV</a> ·
+          <a href="../data/parquet/t1d-ndr-by-district.parquet">Parquet</a>
+        </p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section id="okresy" aria-labelledby="okresy-heading">
+        <h2 id="okresy-heading" class="sr-only">Tabulka 77 okresů ČR</h2>
+        <p class="section-intro">
+          Okres odpovídá bydlišti pacienta a rozdíly v podílu pump odrážejí rozložení
+          <a
+            href="https://www.diab.cz/diabetologicka-centra/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >akreditovaných center ČDS</a
+          >
+          a
+          <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
+            >dětských pracovišť ČENDA</a
+          >
+          i volbu rodin, nikoli kvalitu péče. U malých okresů (&lt; 50 dětí) mění 1 až 2 děti podíl
+          o několik procentních bodů (proto uvádíme 95% interval spolehlivosti). Celostátní data pro
+          dospělé podle věku najdete v
+          <a href="./index.html#aid-vek-pohlavi">přehledu podle věku</a>.
+        </p>
+
+        <div class="filter-bar" role="search" aria-label="Filtrovat 77 okresů ČR">
+          <label class="sr-only" for="district-search">Hledat okres nebo kraj</label>
+          <input
+            id="district-search"
+            class="filter-input"
+            type="search"
+            placeholder="Hledat okres nebo kraj…"
+          />
+          <label class="sr-only" for="district-region">Filtrovat podle kraje</label>
+          <select id="district-region" class="filter-select">
+            <option value="">Všech 14 krajů</option>
+          </select>
+          <label class="sr-only" for="district-cohort">Vybrat kohortu</label>
+          <select id="district-cohort" class="filter-select">
+            <option value="youth_0_19_insulin_only">Mládež 0–19 let (čistě inzulin)</option>
+            <option value="insulin_only_all">Všichni čistě na inzulinu (T1D + T2D)</option>
+          </select>
+          <button type="button" id="district-reset-filters" class="reset-filter-btn" hidden>
+            Vymazat filtry
+          </button>
+          <button type="button" id="district-export-csv" class="export-csv-btn">
+            Stáhnout výběr (CSV)
+          </button>
+          <span class="filter-count" id="district-count" aria-live="polite"></span>
+        </div>
+
+        <p id="district-cohort-warning" class="cohort-warning" hidden>
+          <strong>Pozor při interpretaci:</strong> Kohorta <em>Všichni čistě na inzulinu</em> (67
+          823 osob v 77 okresech ze 68 109 v ČR; 286 bez okresu) zahrnuje vedle dospělých s T1D i
+          starší pacienty s diabetem 2. typu léčené pouze inzulinem bez neinzulinových antidiabetik,
+          kteří v roce 2025 z velké části nespadali do indikačních kritérií pro CGM či pumpu. Podíly
+          technologií jsou proto výrazně nižší než u samotného T1D.
+        </p>
+
+        <p class="scroll-hint">Tabulku můžete posouvat do stran.</p>
+        <div
+          class="table-wrap table-wrap-scroll"
+          tabindex="0"
+          role="region"
+          aria-labelledby="okresy-heading"
+        >
+          <table aria-labelledby="okresy-heading">
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending">
+                  <button type="button" class="sort-btn" data-sort="district_name">Okres</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="region_name">Kraj</button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="patients">Pacienti</button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="pct_any_sensor">
+                    Podíl senzorů (CGM/FGM)
+                  </button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="pct_pump">Podíl pump</button>
+                </th>
+                <th
+                  scope="col"
+                  class="num"
+                  aria-sort="none"
+                  title="Registrovaná místa poskytování v NRPZS (0 u dětského oboru neznamená chybějící péči)"
+                >
+                  <button type="button" class="sort-btn" data-sort="clinics_total">
+                    Diabetologické ambulance
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="district-body">
+              <tr>
+                <td colspan="6">Načítám přehled 77 okresů…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="method-note">
+          <summary>Co znamená „skryto (&lt; 5)“, „0 dět.“ a 95% interval spolehlivosti</summary>
+          <div class="method-note-body">
+            <p>
+              <strong><code>skryto (&lt; 5)</code> (ochrana důvěrnosti):</strong> buňka je potlačena
+              primárně při 1–4 osobách s danou pomůckou nebo bez ní, anebo sekundárně tak, aby
+              skrytou hodnotu nebylo možné dopočítat z krajského či celostátního součtu. Z důvodu
+              ochrany soukromí nerozlišujeme veřejně, zda jde u konkrétního okresu o primární, nebo
+              sekundární potlačení.
+            </p>
+            <p>
+              <strong><code>0 dět.</code> u ambulancí:</strong> neznamená chybějící dětskou péči;
+              část dětských pracovišť je v registru poskytovatelů zapsána pod obecnou pediatrií nebo
+              rodiny dojíždějí do centra v sousedním okrese.
+            </p>
+            <p>
+              <strong>Kohorta a interval:</strong> Národní diabetologický registr
+              (<code>NR-18-01</code>) neodděluje typ 1 od typu 2; jako přiblížení T1D používáme
+              osoby čistě na inzulinu bez neinzulinových antidiabetik (<code>ATC A10A</code> bez
+              <code>A10B</code> a fixních kombinací <code>A10AE5*</code>). Interval pod procentem je
+              95% Wilsonův interval spolehlivosti. Podrobnosti k pojmům najdete ve
+              <a href="./metodika.html#slovnicek">slovníčku pojmů</a>.
+            </p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <strong>t1d-cz-data</strong> · Nezávislý komunitní projekt z veřejných dat ÚZIS ČR a VZP
+          ČR · Licence dat:
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/deed.cs"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY 4.0</a
+          >
+          · Nenahrazuje lékařskou ani právní radu ·
+          <a href="./index.html">Přehled a grafy</a> ·
+          <a href="./pomucky.html">Pomůcky a kalkulačka</a> ·
+          <a href="./metodika.html">Metodika</a> ·
+          <a href="./metodika.html#slovnicek">Slovníček pojmů</a>
+        </p>
+      </div>
+    </footer>
+    <a id="back-to-top" class="back-to-top" href="#top" hidden>↑ Nahoru</a>
+  </body>
+</html>

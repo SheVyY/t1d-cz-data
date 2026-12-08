@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-root-prefix="../..">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>All 77 Czech LAU-1 Districts (NDR 2025) · t1d-cz-data</title>
+    <link rel="canonical" href="https://data.sjednickou.cz/docs/en/districts.html" />
+    <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/okresy.html" />
+    <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/districts.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta
+      name="description"
+      content="Interactive lookup across all 77 Czech LAU-1 districts from the National Diabetes Register (NR-18-01, 2025) and NRPZS clinic directory: CGM sensor shares, pump shares, 95% Wilson CIs, and registered clinics."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="module" src="../app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="sr-only" aria-live="polite" id="live-status"></div>
+    <div class="top-bar">
+      <div class="wrap">
+        <nav aria-label="Main navigation">
+          <a class="brand" href="./index.html">t1d-cz-data</a>
+          <div class="nav-links">
+            <a href="./index.html">Overview &amp; Charts</a>
+            <a href="./devices.html">Devices &amp; Cap</a>
+            <a href="./districts.html" aria-current="page">77 Districts</a>
+            <a href="./methodology.html">Methodology &amp; Data</a>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <a href="../okresy.html" lang="cs" hreflang="cs" aria-label="Přepnout do české verze">
+              <svg
+                class="nav-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.25" />
+                <ellipse cx="8" cy="8" rx="2.8" ry="6.25" />
+                <path d="M2 8h12M2.8 5h10.4M2.8 11h10.4" />
+              </svg>
+              <span>Česky</span>
+            </a>
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Source repository on GitHub"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <header class="subpage-header">
+      <div class="wrap">
+        <h1>All 77 Czech LAU-1 Districts (2025)</h1>
+        <p class="lead">
+          Look up any Czech district or region to compare youth (0–19) CGM sensor and insulin pump
+          adoption alongside registered diabetology clinics nearby.
+        </p>
+        <p class="meta-strip">
+          <span id="meta-date">Updated from ÚZIS ČR public registers</span> · National Diabetes
+          Register (<code>NR-18-01</code>) + Provider Register (<code>NR-01-06</code>) · Download:
+          <a href="../../data/processed/t1d-ndr-by-district.csv">CSV</a> ·
+          <a href="../../data/parquet/t1d-ndr-by-district.parquet">Parquet</a>
+        </p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section id="okresy" aria-labelledby="okresy-heading">
+        <h2 id="okresy-heading" class="sr-only">Table of all 77 Czech districts</h2>
+        <p class="section-intro">
+          Districts reflect patient residence; pump share differences reflect accredited
+          <a
+            href="https://www.diab.cz/diabetologicka-centra/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Czech Diabetes Society centers</a
+          >,
+          <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
+            >ČENDA pediatric clinics</a
+          >, and family choice rather than care quality. In small districts (&lt; 50 youth), 1–2
+          children shift rates by several percentage points (see 95% confidence intervals). For
+          national adult age bands, see the
+          <a href="./index.html#aid-vek-pohlavi">age &amp; sex overview</a>.
+        </p>
+
+        <div class="filter-bar" role="search" aria-label="Filter all 77 Czech districts">
+          <label class="sr-only" for="district-search">Search district or region</label>
+          <input
+            id="district-search"
+            class="filter-input"
+            type="search"
+            placeholder="Search district or region…"
+          />
+          <label class="sr-only" for="district-region">Filter by region</label>
+          <select id="district-region" class="filter-select">
+            <option value="">All 14 regions</option>
+          </select>
+          <label class="sr-only" for="district-cohort">Select cohort</label>
+          <select id="district-cohort" class="filter-select">
+            <option value="youth_0_19_insulin_only">Youth 0–19 (insulin-only)</option>
+            <option value="insulin_only_all">All insulin-only (T1D + T2D)</option>
+          </select>
+          <button type="button" id="district-reset-filters" class="reset-filter-btn" hidden>
+            Clear filters
+          </button>
+          <button type="button" id="district-export-csv" class="export-csv-btn">
+            Export selection (CSV)
+          </button>
+          <span class="filter-count" id="district-count" aria-live="polite"></span>
+        </div>
+
+        <p id="district-cohort-warning" class="cohort-warning" hidden>
+          <strong>Interpretation warning:</strong> The <em>All insulin-only (T1D + T2D)</em> cohort
+          (67,823 people across 77 districts out of 68,109 nationwide; 286 without a recorded
+          district) includes, alongside adults with T1D, older T2D patients treated with insulin
+          alone (without non-insulin glucose-lowering drugs) who largely did not meet 2025 CGM/pump
+          reimbursement criteria, lowering overall technology shares compared with T1D alone.
+        </p>
+
+        <p class="scroll-hint">Scroll horizontally to view all columns.</p>
+        <div
+          class="table-wrap table-wrap-scroll"
+          tabindex="0"
+          role="region"
+          aria-labelledby="okresy-heading"
+        >
+          <table aria-labelledby="okresy-heading">
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending">
+                  <button type="button" class="sort-btn" data-sort="district_name">District</button>
+                </th>
+                <th scope="col" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="region_name">Region</button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="patients">Patients</button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="pct_any_sensor">
+                    Sensor share (CGM/FGM)
+                  </button>
+                </th>
+                <th scope="col" class="num" aria-sort="none">
+                  <button type="button" class="sort-btn" data-sort="pct_pump">Pump share</button>
+                </th>
+                <th
+                  scope="col"
+                  class="num"
+                  aria-sort="none"
+                  title="Registered care sites in NRPZS (0 pediatric-specialty sites does not imply absent pediatric care)"
+                >
+                  <button type="button" class="sort-btn" data-sort="clinics_total">
+                    Diabetology clinics
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="district-body">
+              <tr>
+                <td colspan="6">Loading 77 Czech districts…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="method-note">
+          <summary>What “suppressed (&lt; 5)”, “0 ped.”, and 95% CIs mean</summary>
+          <div class="method-note-body">
+            <p>
+              <strong><code>suppressed (&lt; 5)</code> (statistical disclosure control):</strong>
+              Cells are masked primarily when 1–4 people either have or lack the device, or
+              secondarily to prevent differencing against regional/national totals. To preserve
+              disclosure protection, primary and secondary suppression roles are not distinguished
+              publicly for individual districts.
+            </p>
+            <p>
+              <strong><code>0 ped.</code> clinics:</strong> A zero count does not imply absent
+              pediatric care; many clinics are registered under general pediatrics or families
+              travel to neighboring regional centers.
+            </p>
+            <p>
+              <strong>Cohort &amp; intervals:</strong> <code>NR-18-01</code> does not separate T1D
+              from T2D, so we use insulin-only monotherapy (<code>ATC A10A</code> without
+              <code>A10B</code> or fixed combinations <code>A10AE5*</code>). Ranges below shares are
+              95% Wilson confidence intervals. See the
+              <a href="./methodology.html#glossary">glossary</a> for term definitions.
+            </p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <strong>t1d-cz-data</strong> · Independent open-data project by Sebastian Hozák · Data:
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >CC BY 4.0</a
+          >
+          · Not medical or reimbursement advice ·
+          <a href="./index.html">Overview &amp; Charts</a> ·
+          <a href="./devices.html">Devices &amp; Cap</a> ·
+          <a href="./methodology.html">Methodology</a> ·
+          <a href="./methodology.html#glossary">Glossary</a>
+        </p>
+      </div>
+    </footer>
+    <a id="back-to-top" class="back-to-top" href="#top" hidden>↑ Top</a>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Horizontal 100% stacked bars of the share of person-months with a reimbursed CGM sensor or insulin pump in 2025 by type of prescribing site (provider running a ČDS center, other diabetology, pediatrics, other), for children 0-19 and adults 20+ (ÚZIS NR-04-68). Suppressed cells are not shown and not imputed.",
+  "title": {
+    "text": "Who prescribes sensors and pumps (2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-68), processed by t1d-cz-data · 12 months of 2025 · CC BY 4.0",
+      "Share of person-months (one insured person with a prescription in a month counts once)",
+      "ČDS center = site of a provider running a ČDS center (prescriber's site, not residence)",
+      "Suppressed cells (fewer than 5 people or 3 providers) are not shown; shares are of the",
+      "sites shown, and a bar with a single visible site type is left out"
+    ],
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 230,
+  "data": {
+    "url": "../../data/processed/t1d-device-prescribing-by-site-type.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "months_covered": "number",
+        "person_months": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.months_covered == 12 && (datum.provisional === false || datum.provisional === 'false')"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year"
+    },
+    {
+      "filter": "datum.device_category == 'cgm_sensor' || datum.device_category == 'insulin_pump'"
+    },
+    {
+      "filter": "datum.suppression_flag == 'none' && isValid(datum.person_months)"
+    },
+    {
+      "calculate": "(datum.device_category == 'cgm_sensor' ? 'CGM sensors' : 'Insulin pumps') + (datum.age_group == '0-19' ? ', children 0–19' : ', adults 20+')",
+      "as": "bar"
+    },
+    {
+      "calculate": "datum.site_type == 'cds_centre' ? 'Provider running a ČDS center' : datum.site_type == 'diabetology' ? 'Other diabetology' : datum.site_type == 'paediatrics' ? 'Pediatrics' : 'Other'",
+      "as": "segment"
+    },
+    {
+      "calculate": "datum.site_type == 'cds_centre' ? 0 : datum.site_type == 'diabetology' ? 1 : datum.site_type == 'paediatrics' ? 2 : 3",
+      "as": "segment_order"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "person_months",
+          "as": "bar_total"
+        },
+        {
+          "op": "count",
+          "as": "visible_segments"
+        }
+      ],
+      "groupby": ["bar"]
+    },
+    {
+      "filter": "datum.visible_segments >= 2"
+    },
+    {
+      "calculate": "datum.person_months / datum.bar_total",
+      "as": "share"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "#faf9f6",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "y": {
+          "field": "bar",
+          "type": "nominal",
+          "title": null,
+          "sort": [
+            "CGM sensors, children 0–19",
+            "CGM sensors, adults 20+",
+            "Insulin pumps, children 0–19"
+          ],
+          "axis": {
+            "labelLimit": 300
+          }
+        },
+        "x": {
+          "field": "share",
+          "type": "quantitative",
+          "title": "Share of person-months by type of prescribing site (2025)",
+          "stack": "zero",
+          "scale": {
+            "domain": [0, 1]
+          },
+          "axis": {
+            "format": ".0%",
+            "values": [0, 0.2, 0.4, 0.6, 0.8, 1]
+          }
+        },
+        "order": {
+          "field": "segment_order",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "segment",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Provider running a ČDS center", "Other diabetology", "Pediatrics", "Other"],
+            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 0,
+            "columns": 2
+          }
+        },
+        "tooltip": [
+          {
+            "field": "bar",
+            "type": "nominal",
+            "title": "Group"
+          },
+          {
+            "field": "segment",
+            "type": "nominal",
+            "title": "Prescribing site"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Share",
+            "format": ".1%"
+          },
+          {
+            "field": "person_months",
+            "type": "quantitative",
+            "title": "Person-months",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.share >= 0.07"
+        },
+        {
+          "calculate": "format(datum.share * 100, '.0f') + '%'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "y": {
+          "field": "bar",
+          "type": "nominal",
+          "sort": [
+            "CGM sensors, children 0–19",
+            "CGM sensors, adults 20+",
+            "Insulin pumps, children 0–19"
+          ],
+          "axis": {
+            "labelLimit": 300
+          }
+        },
+        "x": {
+          "field": "share",
+          "type": "quantitative",
+          "stack": "zero",
+          "bandPosition": 0.5
+        },
+        "order": {
+          "field": "segment_order",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.segment_order == 1 || datum.segment_order == 3",
+            "value": "#ffffff"
+          },
+          "value": "#111827"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#ece8e0",
+      "labelFontSize": 11,
+      "titleFontSize": 11.5
+    }
+  }
+}

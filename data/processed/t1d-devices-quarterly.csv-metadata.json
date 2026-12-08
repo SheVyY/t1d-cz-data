@@ -1,0 +1,135 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-devices-quarterly.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-82: Čtvrtletní vývoj CGM senzorů, pump a zásobníků podle věku (2024 Q1–2026 Q2)",
+  "dc:description": "Čtvrtletní počty unikátních pojištěnců (rok_ctvrtleti_kod_vek) pro moderní diabetologické technologie (CGM/FGM senzory, vysílače, inzulinové pumpy a sety/zásobníky) po 10letých věkových skupinách pro čisté meziroční srovnání stejných čtvrtletí. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč čtvrtletími (čtvrtletní součet > roční unikátní pacienti v t1d-devices-by-age) ani napříč kódy VZP. Slouží k čistému srovnání srovnatelných 3měsíčních období (např. 2025 Q2 vs. 2026 Q2) bez zkreslení neúplným rokem.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Archiv/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a VZP ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "quarter",
+      "vzp_code",
+      "age_group_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok vykázání"
+      },
+      {
+        "name": "quarter",
+        "titles": "quarter",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní čtvrtletí (1–4)"
+      },
+      {
+        "name": "period",
+        "titles": "period",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Období ve tvaru YYYY-Q# (např. 2026-Q2)"
+      },
+      {
+        "name": "vzp_code",
+        "titles": "vzp_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Sedmimístný kód VZP"
+      },
+      {
+        "name": "category",
+        "titles": "category",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Kategorie pomůcky (cgm_sensor, cgm_transmitter_receiver, insulin_pump, pump_consumables)"
+      },
+      {
+        "name": "active_in_current_vzp",
+        "titles": "active_in_current_vzp",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": "Zda je kód aktivní v aktuálním číselníku VZP"
+      },
+      {
+        "name": "vzp_name",
+        "titles": "vzp_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název prostředku"
+      },
+      {
+        "name": "manufacturer",
+        "titles": "manufacturer",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)"
+      },
+      {
+        "name": "age_group_code",
+        "titles": "age_group_code",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kód 10leté věkové skupiny NZIS"
+      },
+      {
+        "name": "age_group",
+        "titles": "age_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Věková skupina (např. 0-9, 10-19)"
+      },
+      {
+        "name": "unique_patients_quarter",
+        "titles": "unique_patients_quarter",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Počet unikátních pacientů v daném čtvrtletí (nikdy nesčítat napříč čtvrtletími ani kódy!)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-trends.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Vývoj využívání CGM/FGM a pump v ČR (2010–2025, 16 ročníků)",
+  "dc:description": "Dlouhodobý vývoj z Národního diabetologického registru (16 mil. paciento-roků, 2010–2025) rozdělený na kohorty: youth_0_19_insulin_only (primární dětská), youth_0_19, insulin_only_0_39, insulin_only_all a all_dm. NR-18-01 neobsahuje MKN-10 rozlišení E10/E11. Primární dětskou kohortou je youth_0_19_insulin_only (A10A bez A10B). Hodnoty 1–4 a rozdíly 1–4 mezi vnořenými kohortami jsou potlačeny (null).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "cohort"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Hodnocený rok (2010–2025)"
+      },
+      {
+        "name": "cohort",
+        "titles": "cohort",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all, all_dm)"
+      },
+      {
+        "name": "patients",
+        "titles": "patients",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Unikátní pacienti v daném roce a kohortě"
+      },
+      {
+        "name": "with_insulin",
+        "titles": "with_insulin",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Pacienti s vykázaným inzulinem (ATC A10A)"
+      },
+      {
+        "name": "with_pump",
+        "titles": "with_pump",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP; prázdné při SDC <5)"
+      },
+      {
+        "name": "with_cgm",
+        "titles": "with_cgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s CGM (DM_prostredky_CGM; prázdné při SDC <5)"
+      },
+      {
+        "name": "with_fgm",
+        "titles": "with_fgm",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s FGM (DM_prostredky_FGM; prázdné při SDC <5)"
+      },
+      {
+        "name": "with_any_sensor",
+        "titles": "with_any_sensor",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti s jakýmkoliv senzorem CGM nebo FGM (prázdné při SDC <5)"
+      },
+      {
+        "name": "deaths_in_year",
+        "titles": "deaths_in_year",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Úmrtí v daném roce bez ohledu na příčinu (prázdné při potlačení 1–4 osob)"
+      },
+      {
+        "name": "pct_pump",
+        "titles": "pct_pump",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů s inzulinovou pumpou (%, prázdné při SDC <5)"
+      },
+      {
+        "name": "pct_any_sensor",
+        "titles": "pct_any_sensor",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl pacientů se senzorem CGM/FGM (%, prázdné při SDC <5)"
+      }
+    ]
+  }
+}

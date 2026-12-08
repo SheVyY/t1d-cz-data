@@ -1,0 +1,526 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Closed transition cohort: same youth aged 14 to 21 (2018–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01, fixed ITT cohort n = 325: 151 women, 174 men) · CC BY 4.0",
+      "Followed by patient ID without adult-onset dilution · Both panels: 95% Wilson CI"
+    ],
+    "anchor": "start"
+  },
+  "description": "Eight-year longitudinal follow-up of a closed cohort of 325 insulin-only individuals aged 14 in 2018 through age 21 in 2025 in the Czech National Diabetes Register (NR-18-01, fixed intention-to-treat denominator baseline_patients): CGM/FGM sensor share rose from 42.8% to 93.2% at age 20 (at age 21: women 94.7% vs. men 85.6%), and insulin pump share grew steadily past age 18 (women 29.8% to 53.0%, men 23.0% to 42.5%); both panels include 95% Wilson confidence bands.",
+  "data": {
+    "url": "../../data/processed/t1d-ndr-transition-cohort.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "age": "number",
+        "baseline_patients": "number",
+        "with_pump": "number",
+        "pct_any_sensor": "number",
+        "pct_pump": "number",
+        "cgm_share_ci_low": "number",
+        "cgm_share_ci_high": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.cohort_id === 'cohort_2018_age14' && datum.sex !== 'all'"
+    },
+    {
+      "calculate": "datum.sex === 'female' ? 'Women (n = 151)' : 'Men (n = 174)'",
+      "as": "pohlavi_kohorta"
+    },
+    {
+      "calculate": "datum.with_pump / datum.baseline_patients",
+      "as": "p_pump"
+    },
+    {
+      "calculate": "1 + 3.841458820694124 / datum.baseline_patients",
+      "as": "w_den"
+    },
+    {
+      "calculate": "(datum.p_pump + 3.841458820694124 / (2 * datum.baseline_patients)) / datum.w_den",
+      "as": "w_cen"
+    },
+    {
+      "calculate": "(1.959963984540054 * sqrt((datum.p_pump * (1 - datum.p_pump) + 3.841458820694124 / (4 * datum.baseline_patients)) / datum.baseline_patients)) / datum.w_den",
+      "as": "w_half"
+    },
+    {
+      "calculate": "max(0, (datum.w_cen - datum.w_half) * 100)",
+      "as": "pump_ci_low"
+    },
+    {
+      "calculate": "min(100, (datum.w_cen + datum.w_half) * 100)",
+      "as": "pump_ci_high"
+    }
+  ],
+  "spacing": 16,
+  "resolve": {
+    "scale": {
+      "x": "shared",
+      "color": "shared",
+      "strokeDash": "shared"
+    },
+    "legend": {
+      "color": "shared",
+      "strokeDash": "shared"
+    }
+  },
+  "vconcat": [
+    {
+      "width": "container",
+      "height": 205,
+      "layer": [
+        {
+          "data": {
+            "values": [
+              {
+                "age": 18
+              }
+            ]
+          },
+          "mark": {
+            "type": "rule",
+            "strokeDash": [4, 4],
+            "strokeWidth": 1.3,
+            "color": "#64748b"
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "age": 18,
+                "y": 14,
+                "label": "Age 18 (2022)"
+              }
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 5,
+            "fontSize": 10,
+            "color": "#475569"
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "area",
+            "fillOpacity": 0.14,
+            "stroke": null
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "cgm_share_ci_low",
+              "type": "quantitative"
+            },
+            "y2": {
+              "field": "cgm_share_ci_high"
+            },
+            "color": {
+              "field": "pohlavi_kohorta",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Women (n = 151)", "Men (n = 174)"],
+                "range": ["#B8336A", "#0072B2"]
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "line",
+            "point": {
+              "filled": true,
+              "size": 46
+            },
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal",
+              "title": null,
+              "axis": {
+                "labelAngle": 0,
+                "labelAlign": "center",
+                "labelPadding": 6
+              }
+            },
+            "y": {
+              "field": "pct_any_sensor",
+              "type": "quantitative",
+              "title": "Cohort sensor share (%)",
+              "scale": {
+                "domain": [0, 100]
+              },
+              "axis": {
+                "values": [0, 25, 50, 75, 100],
+                "labelExpr": "datum.value + '%'"
+              }
+            },
+            "color": {
+              "field": "pohlavi_kohorta",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Women (n = 151)", "Men (n = 174)"],
+                "range": ["#B8336A", "#0072B2"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280,
+                "symbolType": "stroke",
+                "symbolOpacity": 1,
+                "symbolStrokeWidth": 2.6
+              }
+            },
+            "strokeDash": {
+              "field": "pohlavi_kohorta",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Women (n = 151)", "Men (n = 174)"],
+                "range": [
+                  [1, 0],
+                  [6, 3]
+                ]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280,
+                "symbolType": "stroke",
+                "symbolOpacity": 1,
+                "symbolStrokeWidth": 2.6
+              }
+            },
+            "tooltip": [
+              {
+                "field": "age",
+                "type": "ordinal",
+                "title": "Cohort age"
+              },
+              {
+                "field": "year",
+                "type": "ordinal",
+                "title": "Year"
+              },
+              {
+                "field": "pohlavi_kohorta",
+                "type": "nominal",
+                "title": "Group"
+              },
+              {
+                "field": "pct_any_sensor",
+                "type": "quantitative",
+                "title": "Sensor (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "cgm_share_ci_low",
+                "type": "quantitative",
+                "title": "95% CI low (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "cgm_share_ci_high",
+                "type": "quantitative",
+                "title": "95% CI high (%)",
+                "format": ".2f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "joinaggregate": [
+                {
+                  "op": "max",
+                  "field": "age",
+                  "as": "latest_age"
+                }
+              ]
+            },
+            {
+              "filter": "datum.age == datum.latest_age"
+            },
+            {
+              "calculate": "format(datum.pct_any_sensor, '.1f') + '%'",
+              "as": "sensor_end_label"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "dx": 8,
+            "fontSize": 11,
+            "fontWeight": 700,
+            "clip": false
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "pct_any_sensor",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "sensor_end_label",
+              "type": "nominal"
+            },
+            "color": {
+              "field": "pohlavi_kohorta",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": "container",
+      "height": 195,
+      "layer": [
+        {
+          "data": {
+            "values": [
+              {
+                "age": 18
+              }
+            ]
+          },
+          "mark": {
+            "type": "rule",
+            "strokeDash": [4, 4],
+            "strokeWidth": 1.3,
+            "color": "#64748b"
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "area",
+            "fillOpacity": 0.14,
+            "stroke": null
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "pump_ci_low",
+              "type": "quantitative"
+            },
+            "y2": {
+              "field": "pump_ci_high"
+            },
+            "color": {
+              "field": "pohlavi_kohorta",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Women (n = 151)", "Men (n = 174)"],
+                "range": ["#B8336A", "#0072B2"]
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "line",
+            "point": {
+              "filled": true,
+              "size": 46
+            },
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal",
+              "title": "Age of closed cohort (from 2018)",
+              "axis": {
+                "labelAngle": 0,
+                "labelAlign": "center",
+                "labelPadding": 6
+              }
+            },
+            "y": {
+              "field": "pct_pump",
+              "type": "quantitative",
+              "title": "Cohort pump share (%)",
+              "scale": {
+                "domain": [0, 75]
+              },
+              "axis": {
+                "values": [0, 25, 50, 75],
+                "labelExpr": "datum.value + '%'"
+              }
+            },
+            "color": {
+              "field": "pohlavi_kohorta",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Women (n = 151)", "Men (n = 174)"],
+                "range": ["#B8336A", "#0072B2"]
+              }
+            },
+            "strokeDash": {
+              "field": "pohlavi_kohorta",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Women (n = 151)", "Men (n = 174)"],
+                "range": [
+                  [1, 0],
+                  [6, 3]
+                ]
+              }
+            },
+            "tooltip": [
+              {
+                "field": "age",
+                "type": "ordinal",
+                "title": "Cohort age"
+              },
+              {
+                "field": "year",
+                "type": "ordinal",
+                "title": "Year"
+              },
+              {
+                "field": "pohlavi_kohorta",
+                "type": "nominal",
+                "title": "Group"
+              },
+              {
+                "field": "pct_pump",
+                "type": "quantitative",
+                "title": "Insulin pump (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "pump_ci_low",
+                "type": "quantitative",
+                "title": "95% CI low (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "pump_ci_high",
+                "type": "quantitative",
+                "title": "95% CI high (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "baseline_patients",
+                "type": "quantitative",
+                "title": "Baseline cohort (n)",
+                "format": ",.0f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "joinaggregate": [
+                {
+                  "op": "max",
+                  "field": "age",
+                  "as": "latest_age"
+                }
+              ]
+            },
+            {
+              "filter": "datum.age == datum.latest_age"
+            },
+            {
+              "calculate": "format(datum.pct_pump, '.1f') + '%'",
+              "as": "pump_end_label"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "dx": 8,
+            "fontSize": 11,
+            "fontWeight": 700,
+            "clip": false
+          },
+          "encoding": {
+            "x": {
+              "field": "age",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "pct_pump",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "pump_end_label",
+              "type": "nominal"
+            },
+            "color": {
+              "field": "pohlavi_kohorta",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

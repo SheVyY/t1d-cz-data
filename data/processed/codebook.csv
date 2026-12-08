@@ -1,0 +1,536 @@
+dataset,column,type,unit,nullable,missing_value_semantics,primary_key,foreign_key,description_cs,source_ids
+vzp-diabetes-devices,vzp_code,string,,false,none,true,,Sedmimístný kód zdravotnického prostředku VZP,vzp-pzt-poukaz
+vzp-diabetes-devices,group_code,string,,false,none,false,,Hlavní skupina ZP (05),vzp-pzt-poukaz
+vzp-diabetes-devices,reimbursement_group,string,,true,not_applicable,false,,4úrovňový kód úhradové skupiny VZP (UHS),vzp-pzt-poukaz
+vzp-diabetes-devices,category,string,,false,none,false,,"Standardizovaná kategorie (cgm_sensor, insulin_pump, ...)",vzp-pzt-poukaz
+vzp-diabetes-devices,name,string,,false,none,false,,Obchodní název prostředku dle VZP,vzp-pzt-poukaz
+vzp-diabetes-devices,supplement,string,,true,not_applicable,false,,Doplněk názvu / specifikace dle VZP,vzp-pzt-poukaz
+vzp-diabetes-devices,manufacturer,string,,true,not_applicable,false,,Kód výrobce (VYR) dle VZP,vzp-pzt-poukaz
+vzp-diabetes-devices,manufacturer_name,string,,true,not_applicable,false,,"Čitelný název výrobce / značky (převod kódu VYR, případně distributor OHL)",vzp-pzt-poukaz
+vzp-diabetes-devices,distributor,string,,true,not_applicable,false,,Ohlašovatel / distributor v ČR (OHL) dle VZP,vzp-pzt-poukaz
+vzp-diabetes-devices,prescription_limit,string,,true,not_applicable,false,,"Omezení preskripce 1. pásma (OME1): jednotlivý kód nebo čárkou oddělená seřazená kombinace kódů odborností z codelists.csv (např. DIA, INT, PRL)",vzp-pzt-poukaz
+vzp-diabetes-devices,prescription_limit_tier2,string,,true,not_applicable,false,,Omezení preskripce 2. pásma (OME2): jednotlivý kód nebo čárkou oddělená seřazená kombinace kódů odborností z codelists.csv,vzp-pzt-poukaz
+vzp-diabetes-devices,approval_flag,string,,true,not_applicable,false,,Příznak schválení revizním lékařem pojišťovny (LIM1 = Z),vzp-pzt-poukaz
+vzp-diabetes-devices,unit,string,,true,not_applicable,false,,"Měrná jednotka uvnitř balení (ks, set, bal)",vzp-pzt-poukaz
+vzp-diabetes-devices,pack_size,integer,units,true,not_applicable,false,,"Počet měrných jednotek v jednom balení (MJD, např. 5 senzorů, 10 setů, 50 proužků)",vzp-pzt-poukaz
+vzp-diabetes-devices,pack_type,string,,true,not_applicable,false,,"Typ balení dle VZP (TBAL: bal, ks, set, sys)",vzp-pzt-poukaz
+vzp-diabetes-devices,max_price_czk,number,CZK (incl. 12% VAT),true,not_applicable,false,,"Maximální cena za balení v Kč (MFC, vč. 12 % DPH)",vzp-pzt-poukaz
+vzp-diabetes-devices,reimbursement_czk,number,CZK (incl. 12% VAT),true,not_applicable,false,,"Úhrada zdravotní pojišťovny za balení v 1. pásmu v Kč (UHR1, vč. 12 % DPH)",vzp-pzt-poukaz
+vzp-diabetes-devices,reimbursement_tier2_czk,number,CZK (incl. 12% VAT),true,not_applicable,false,,Úhrada za balení ve 2. pásmu v Kč (UHR2: 2.–4. rok náplasťových pump nebo vyšší pásmo proužků),vzp-pzt-poukaz
+vzp-diabetes-devices,max_copay_czk,number,CZK (incl. 12% VAT),true,not_applicable,false,,Maximální zákonný doplatek za balení v Kč u hrazených položek (reimbursement_czk > 0; horní mez MFC - UHR1),vzp-pzt-poukaz
+vzp-diabetes-devices,unit_reimbursement_czk,number,CZK (incl. 12% VAT),true,not_applicable,false,,Přepočtená úhrada VZP na 1 měrnou jednotku (UHR1 / MJD) v Kč vč. 12 % DPH,vzp-pzt-poukaz
+vzp-diabetes-devices,unit_max_copay_czk,number,CZK (incl. 12% VAT),true,not_applicable,false,,Přepočtený maximální zákonný doplatek na 1 měrnou jednotku (max_copay_czk / MJD) v Kč,vzp-pzt-poukaz
+vzp-diabetes-devices,quantity_limit,integer,units,true,not_applicable,false,,"Množstevní limit za užitnou dobu dle VZP (UDOKS, např. 1 pumpa, 500 jehel, 2 500 proužků)",vzp-pzt-poukaz
+vzp-diabetes-devices,period_months,integer,months,true,not_applicable,false,,"Užitná doba / opakovací cyklus v měsících (UDO, např. 48 měs. u pump, 12 měs. u proužků/jehel)",vzp-pzt-poukaz
+vzp-diabetes-devices,effective_date,date,,true,not_applicable,false,,"Datum účinnosti aktuálního zařazení nebo úpravy ceny v číselníku VZP (DAT, ISO-8601 YYYY-MM-DD; v Parquet uloženo jako ISO STRING)",vzp-pzt-poukaz
+vzp-diabetes-devices,previous_code,string,,true,not_applicable,false,,Předchozí sedmimístný kód VZP při přečíslování položky (PKOD),vzp-pzt-poukaz
+vzp-diabetes-devices,annual_uhs_limit_czk,number,CZK (incl. 12% VAT),true,not_applicable,false,,"Sdružený kalendářní roční limit UHS skupiny v Kč vč. 12 % DPH (zákon č. 288/2025 Sb.: 05.02.04.02 = 36 433,84 Kč; 05.02.05.01 = 53 144 Kč pro standardní indikace DM1/děti/těhotné ř. 7–10, pro ř. 11–14 platí 38 959,84 Kč; null u signálních kódů)",vzp-pzt-poukaz
+vzp-reimbursement-changelog,previous_version,integer,vzp_catalogue_version,false,none,true,,Předchozí číslo verze číselníku VZP PZT (např. 1150),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,current_version,integer,vzp_catalogue_version,false,none,true,,Nové číslo verze číselníku VZP PZT (např. 1151),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,effective_date,date,,true,upstream_missing,false,,Datum účinnosti položky v číselníku VZP (ISO YYYY-MM-DD),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,change_type,string,,false,none,true,,"Typ změny z číselníku vzp_change_type: added, removed nebo changed",vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,vzp_code,string,,false,none,true,,Sedmimístný kód zdravotnického prostředku VZP,vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,category,string,,false,none,false,,Standardizovaná kategorie sledované T1D pomůcky (device_category),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,reimbursement_group,string,,true,not_applicable,false,,4úrovňový kód úhradové skupiny VZP (UHS),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,name,string,,false,none,false,,Obchodní název zdravotnického prostředku dle VZP,vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,manufacturer_name,string,,true,upstream_missing,false,,"Čitelný název výrobce / značky (převod kódu VYR, případně distributor)",vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,changed_field,string,,false,none,true,,"Změněné pole (u added/removed hodnota 'record', u changed název změněného pole)",vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,before_value,string,,true,not_applicable,false,,Původní hodnota před změnou (vyplněno u typu changed),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,after_value,string,,true,not_applicable,false,,Nová hodnota po změně (vyplněno u typu changed),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,reimbursement_czk,number,"CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)",true,not_applicable,false,,"Úhrada VZP za balení v Kč vč. 12 % DPH (u added/changed nová, u removed původní)",vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,max_copay_czk,number,"CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)",true,not_applicable,false,,"Maximální zákonný doplatek za balení v Kč vč. 12 % DPH (u added/changed nový, u removed původní)",vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,supplement,string,,true,upstream_missing,false,,"Doplněk názvu z číselníku VZP (např. délka nošení, rozměry, ks v balení)",vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,prescription_limit,string,,true,not_applicable,false,,"Odbornost oprávněná k preskripci (např. DIA, INT, PRL, J4)",vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,approval_flag,string,,true,not_applicable,false,,Příznak povinného schválení revizním lékařem pojišťovny (LIM1 = Z),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,pack_size,number,units,true,upstream_missing,false,,Počet měrných jednotek v jednom balení (MJD),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,unit,string,,true,upstream_missing,false,,"Měrná jednotka balení dle číselníku VZP (např. ks, set, bal)",vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,quantity_limit,integer,units,true,not_applicable,false,,Množstevní limit úhrady za užitnou dobu (UDOKS),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,period_months,integer,months,true,not_applicable,false,,Užitná doba v měsících pro obnovu nebo množstevní limit (UDO),vzp-pzt-prev;vzp-pzt-poukaz
+vzp-reimbursement-changelog,annual_uhs_limit_czk,number,"CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)",true,not_applicable,false,,Zákonný roční finanční limit úhradové skupiny ÚHS v Kč vč. 12 % DPH,vzp-pzt-prev;vzp-pzt-poukaz
+t1d-devices-e10,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,max_quarter,integer,quarter (1-4),false,none,false,,Nejvyšší uzavřené čtvrtletí v daném roce (1–4),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,provisional,boolean,,false,none,false,,"True, pokud rok nemá uzavřena všechna 4 čtvrtletí",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,vzp_code,string,,false,none,true,,Sedmimístný kód VZP,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,category,string,,false,none,false,,Kategorie pomůcky,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,active_in_current_vzp,boolean,,false,none,false,,Zda je kód aktivní v aktuálním číselníku VZP,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,vzp_name,string,,false,none,false,,Název prostředku (vč. historického překladu 2024–2025),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,manufacturer,string,,true,upstream_missing,false,,"Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR; prázdné u nezařazených položek)",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,document_type,string,,false,none,true,,"Typ dokladu (např. 13 = poukaz, 03 = ZUM/ZULP)",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,icd10,string,,false,none,true,,"Diagnóza MKN-10 (E10, E100–E109, případně 5znakové E1074)",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-e10,unique_patients_year,integer,unique_patients,false,none,false,,Počet unikátních pacientů v roce (nesčítat napříč kódy!),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,quarter,integer,quarter (1-4),false,none,true,,Kalendářní čtvrtletí (1–4),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,period,string,,false,none,false,,Období ve tvaru YYYY-Q# (např. 2026-Q2),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,vzp_code,string,,false,none,true,,Sedmimístný kód VZP,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,category,string,,false,none,false,,"Kategorie pomůcky (cgm_sensor, cgm_transmitter_receiver, insulin_pump, pump_consumables)",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,active_in_current_vzp,boolean,,false,none,false,,Zda je kód aktivní v aktuálním číselníku VZP,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,vzp_name,string,,false,none,false,,Název prostředku,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,manufacturer,string,,true,upstream_missing,false,,"Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,age_group_code,integer,,false,none,true,,Kód 10leté věkové skupiny NZIS,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,age_group,string,,false,none,false,,"Věková skupina (např. 0-9, 10-19)",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-quarterly,unique_patients_quarter,integer,unique_patients,false,none,false,,Počet unikátních pacientů v daném čtvrtletí (nikdy nesčítat napříč čtvrtletími ani kódy!),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,max_quarter,integer,quarter (1-4),false,none,false,,Nejvyšší uzavřené čtvrtletí (1–4),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,provisional,boolean,,false,none,false,,Předběžný neúplný rok,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,vzp_code,string,,false,none,true,,Sedmimístný kód VZP,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,category,string,,false,none,false,,Kategorie pomůcky,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,active_in_current_vzp,boolean,,false,none,false,,Zda je kód aktivní v aktuálním číselníku VZP,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,vzp_name,string,,false,none,false,,Název prostředku,uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,manufacturer,string,,true,upstream_missing,false,,"Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,age_group_code,integer,,false,none,true,,8místný kód věkové skupiny NZIS (66000009 = 0–9 let),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,age_group,string,,false,none,false,,"Čitelný štítek věkové skupiny (0-9, 10-19, ...)",uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-age,unique_patients_year,integer,unique_patients,false,none,false,,Unikátní pacienti v roce pro daný kód a věk (nesčítat!),uzis-nr-04-82;uzis-nr-04-82-2024;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024
+t1d-devices-by-insurer,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání,uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,max_month,integer,month (1-12),false,none,false,,Nejvyšší uzavřený měsíc v daném roce (1–12),uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,provisional,boolean,,false,none,false,,"True, pokud rok nemá uzavřeno všech 12 měsíců",uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,insurer_code,string,,false,none,true,,"Trojmístný kód české zdravotní pojišťovny (111, 201, 205, 207, 209, 211, 213)",uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,insurer_name,string,,false,none,false,,"Zkrácený název zdravotní pojišťovny (VZP ČR, VoZP, ČPZP, OZP, ZPŠ, ZPMV ČR, RBP)",uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,category,string,,false,none,true,,Standardizovaná kategorie diabetologického prostředku VZP sk. 05,uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,category_label_cs,string,,false,none,false,,Český název kategorie prostředku,uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,packages,number,packages,false,none,false,,Celkový počet vykázaných balení za rok (lze sčítat),uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,reimbursement_czk,number,"CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)",false,none,false,,Celková úhrada zdravotní pojišťovny v Kč za rok včetně DPH platné v daném roce (uhrada_ZP; lze sčítat),uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-by-insurer,insurer_share_of_category_czk_pct,number,%,false,none,false,,Podíl dané pojišťovny na celostátní roční úhradě dané kategorie prostředků (%),uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-insulins-e10,year,integer,calendar_year,false,none,true,,Kalendářní rok,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,max_quarter,integer,quarter (1-4),false,none,false,,Nejvyšší uzavřené čtvrtletí (1–4),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,provisional,boolean,,false,none,false,,Předběžný neúplný rok,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,atc,string,,false,none,true,,ATC kód léčiva (A10A* nebo H04AA01),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,substance_name,string,,false,none,false,,"Účinná látka dle WHO ATC / SÚKL (např. inzulin aspart, glukagon)",uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,insulin_group,string,,false,none,false,,"Klasifikovaná skupina (fast_bolus, long_basal, glucagon, ...)",uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,medicine_name,string,,false,none,true,,Název léčivého přípravku dle SÚKL/ÚZIS,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,document_type,string,,false,none,true,,Typ dokladu (10 = recept),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,icd10,string,,false,none,true,,Diagnóza MKN-10 (E10 / E100–E109),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,unique_patients_name_year,integer,unique_patients,false,none,false,,Unikátní pacienti pro název přípravku (nesčítat!),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-e10,unique_patients_atc_year,integer,unique_patients,false,none,false,,Unikátní pacienti pro ATC skupinu a doklad (nesčítat!),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,year,integer,calendar_year,false,none,true,,Kalendářní rok,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,max_quarter,integer,quarter (1-4),false,none,false,,Nejvyšší uzavřené čtvrtletí (1–4),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,provisional,boolean,,false,none,false,,Předběžný neúplný rok,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,atc,string,,false,none,true,,ATC kód,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,substance_name,string,,false,none,false,,"Účinná látka dle WHO ATC / SÚKL (např. inzulin aspart, glukagon)",uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,insulin_group,string,,false,none,false,,Skupina inzulinu / glukagonu,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,age_group_code,integer,,false,none,true,,8místný kód věkové skupiny NZIS,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,age_group,string,,false,none,false,,Čitelný štítek věkové skupiny,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-by-age,unique_patients_atc_year,integer,unique_patients,false,none,false,,Unikátní pacienti v roce pro ATC a věk (nesčítat!),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,year,integer,calendar_year,false,none,true,,Kalendářní rok,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,max_quarter,integer,quarter (1-4),false,none,false,,Nejvyšší uzavřené čtvrtletí (1–4),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,provisional,boolean,,false,none,false,,Předběžný neúplný rok,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,atc,string,,false,none,true,,ATC kód (A10A* nebo H04AA01),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,substance_name,string,,false,none,false,,Účinná látka dle WHO ATC / SÚKL,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,product_class,string,,false,none,false,,"Klinická třída přípravku (glucagon_nasal, glucagon_injectable, ultrarapid_bolus, standard_rapid_bolus, second_gen_basal, first_gen_basal, human_or_premix, basal_glp1_combo)",uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,medicine_name,string,,false,none,true,,"Název léčivého přípravku dle SÚKL / ÚZIS (např. BAQSIMI, GLUCAGEN HYPOKIT, FIASP FLEXTOUCH)",uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,age_group_code,integer,,false,none,true,,8místný kód věkové skupiny NZIS,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,age_group,string,,false,none,false,,Čitelný štítek 10leté věkové skupiny,uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-insulins-products-by-age,unique_patients_name_year,integer,unique_patients,false,none,false,,Unikátní pacienti v roce pro daný název přípravku a věk (rok_nazev_vek; nesčítat!),uzis-nr-04-80;uzis-nr-04-80-2024
+t1d-clinics-by-region,region_code,string,,false,none,true,,NUTS-3 kód kraje (CZ010–CZ080),uzis-nr-01-06;uzis-nr-18-01
+t1d-clinics-by-region,region_name,string,,false,none,false,,Název kraje,uzis-nr-01-06;uzis-nr-18-01
+t1d-clinics-by-region,total_sites,integer,sites,false,none,false,,Celkem unikátních míst poskytování s oborem diabetologie (počet pracovišť),uzis-nr-01-06;uzis-nr-18-01
+t1d-clinics-by-region,adult_diabetology_sites,integer,sites,false,none,false,,Místa poskytování s oborem endokrinologie a diabetologie (počet pracovišť),uzis-nr-01-06;uzis-nr-18-01
+t1d-clinics-by-region,paediatric_diabetology_sites,integer,sites,false,none,false,,Místa poskytování s oborem dětská endokrinologie a diabetologie (počet pracovišť),uzis-nr-01-06;uzis-nr-18-01
+t1d-clinics-by-region,both_diabetology_sites,integer,sites,false,none,false,,Smíšená místa poskytování s oběma obory současně (např. fakultní a krajské nemocnice),uzis-nr-01-06;uzis-nr-18-01
+t1d-clinics-by-region,clinics_per_1000_ndr,number,sites_per_1000_patients,true,upstream_missing,false,,"Hrubý přepočet registrovaných diabetologických pracovišť na 1 000 pacientů čistě na inzulinu v NDR (insulin_only_all, poslední uzavřený rok; nejde o úvazky FTE ani populační míru ČSÚ)",uzis-nr-01-06;uzis-nr-18-01
+t1d-clinics-by-district,region_code,string,,false,none,false,t1d-clinics-by-region(region_code),NUTS-3 kód kraje (CZ010–CZ080),uzis-nr-01-06
+t1d-clinics-by-district,region_name,string,,false,none,false,,Název kraje,uzis-nr-01-06
+t1d-clinics-by-district,district_code,string,,false,none,true,,LAU-1 kód okresu (CZ0100–CZ0806),uzis-nr-01-06
+t1d-clinics-by-district,district_name,string,,false,none,false,,Oficiální název okresu ČR,uzis-nr-01-06
+t1d-clinics-by-district,total_sites,integer,sites,false,none,false,,Celkem unikátních registrovaných míst s oborem diabetologie v okrese,uzis-nr-01-06
+t1d-clinics-by-district,adult_diabetology_sites,integer,sites,false,none,false,,Místa s oborem endokrinologie a diabetologie v okrese,uzis-nr-01-06
+t1d-clinics-by-district,paediatric_diabetology_sites,integer,sites,false,none,false,,Místa s přesným oborem dětská endokrinologie a diabetologie v okrese,uzis-nr-01-06
+t1d-clinics-by-district,both_diabetology_sites,integer,sites,false,none,false,,Smíšená místa s oběma obory současně,uzis-nr-01-06
+t1d-clinics-by-district,has_registered_paediatric_specialty,boolean,,false,none,false,,Zda má okres alespoň 1 zápis přesného oboru dětské diabetologie v NRPZS,uzis-nr-01-06
+t1d-clinics-sites,site_id,string,,false,none,true,,Stabilní identifikátor místa poskytování v NRPZS (ZZ_misto_poskytovani_ID),uzis-nr-01-06
+t1d-clinics-sites,name,string,,false,none,false,,Název místa poskytování (ZZ_nazev),uzis-nr-01-06
+t1d-clinics-sites,facility_type,string,,false,none,false,,Oficiální druh zdravotnického zařízení dle NRPZS (ZZ_druh_nazev),uzis-nr-01-06
+t1d-clinics-sites,facility_kind,string,,false,none,false,,"Zjednodušená kategorie pro mapové zobrazení (hospital, polyclinic, practice)",uzis-nr-01-06
+t1d-clinics-sites,adult,boolean,,false,none,false,,Přesná shoda oboru endokrinologie a diabetologie pro dospělé,uzis-nr-01-06
+t1d-clinics-sites,paediatric,boolean,,false,none,false,,Přesná shoda oboru dětská endokrinologie a diabetologie,uzis-nr-01-06
+t1d-clinics-sites,region_code,string,,false,none,false,t1d-clinics-by-region(region_code),NUTS-3 kód kraje (CZ010–CZ080),uzis-nr-01-06
+t1d-clinics-sites,district_code,string,,false,none,false,t1d-clinics-by-district(district_code),LAU-1 kód okresu (CZ0100–CZ0806),uzis-nr-01-06
+t1d-clinics-sites,municipality,string,,false,none,false,,Obec místa poskytování (ZZ_obec),uzis-nr-01-06
+t1d-clinics-sites,street,string,,true,upstream_missing,false,,Ulice a číslo domovní/orientační (ZZ_ulice + ZZ_cislo_domovni_orientacni),uzis-nr-01-06
+t1d-clinics-sites,postcode,string,,true,upstream_missing,false,,PSČ místa poskytování (ZZ_PSC),uzis-nr-01-06
+t1d-clinics-sites,lat,number,degrees_north,true,upstream_missing,false,,Zeměpisná šířka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS),uzis-nr-01-06
+t1d-clinics-sites,lon,number,degrees_east,true,upstream_missing,false,,Zeměpisná délka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS),uzis-nr-01-06
+t1d-clinics-sites,phone,string,,true,upstream_missing,false,,"Telefon poskytovatele z NRPZS (údaj poskytovatele, nikoliv konkrétní ambulance)",uzis-nr-01-06
+t1d-clinics-sites,web,string,,true,upstream_missing,false,,"Webová adresa poskytovatele z NRPZS (neověřovaná, převzatá z registru)",uzis-nr-01-06
+t1d-ndr-trends,year,integer,calendar_year,false,none,true,,Hodnocený rok (2010–2025),uzis-nr-18-01
+t1d-ndr-trends,cohort,string,,false,none,true,,"Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all, all_dm)",uzis-nr-18-01
+t1d-ndr-trends,patients,integer,unique_patients,false,none,false,,Unikátní pacienti v daném roce a kohortě,uzis-nr-18-01
+t1d-ndr-trends,with_insulin,integer,unique_patients,false,none,false,,Pacienti s vykázaným inzulinem (ATC A10A),uzis-nr-18-01
+t1d-ndr-trends,with_pump,integer,unique_patients,true,sdc_under_5,false,,Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP; prázdné při SDC <5),uzis-nr-18-01
+t1d-ndr-trends,with_cgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s CGM (DM_prostredky_CGM; prázdné při SDC <5),uzis-nr-18-01
+t1d-ndr-trends,with_fgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s FGM (DM_prostredky_FGM; prázdné při SDC <5),uzis-nr-18-01
+t1d-ndr-trends,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Pacienti s jakýmkoliv senzorem CGM nebo FGM (prázdné při SDC <5),uzis-nr-18-01
+t1d-ndr-trends,deaths_in_year,integer,unique_patients,true,sdc_under_5,false,,Úmrtí v daném roce bez ohledu na příčinu (prázdné při potlačení 1–4 osob),uzis-nr-18-01
+t1d-ndr-trends,pct_pump,number,%,true,sdc_under_5,false,,"Podíl pacientů s inzulinovou pumpou (%, prázdné při SDC <5)",uzis-nr-18-01
+t1d-ndr-trends,pct_any_sensor,number,%,true,sdc_under_5,false,,"Podíl pacientů se senzorem CGM/FGM (%, prázdné při SDC <5)",uzis-nr-18-01
+t1d-ndr-by-region,year,integer,calendar_year,false,none,true,"t1d-ndr-trends(year,cohort)",Hodnocený rok,uzis-nr-18-01
+t1d-ndr-by-region,region_code,string,,false,none,true,,NUTS-3 kód kraje bydliště,uzis-nr-18-01
+t1d-ndr-by-region,region_name,string,,false,none,false,,Název kraje,uzis-nr-18-01
+t1d-ndr-by-region,cohort,string,,false,none,true,"t1d-ndr-trends(year,cohort)","Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all)",uzis-nr-18-01
+t1d-ndr-by-region,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu",uzis-nr-18-01
+t1d-ndr-by-region,patients,integer,unique_patients,true,sdc_under_5,false,,Počet pacientů v kraji a kohortě (prázdné při <5),uzis-nr-18-01
+t1d-ndr-by-region,with_pump,integer,unique_patients,true,sdc_under_5,false,,Pacienti s pumpou (prázdné při <5),uzis-nr-18-01
+t1d-ndr-by-region,with_cgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s CGM (prázdné při <5),uzis-nr-18-01
+t1d-ndr-by-region,with_fgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s FGM (prázdné při <5),uzis-nr-18-01
+t1d-ndr-by-region,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Pacienti s CGM nebo FGM (prázdné při <5),uzis-nr-18-01
+t1d-ndr-by-region,pct_pump,number,%,true,sdc_under_5,false,,Podíl pacientů s pumpou (%),uzis-nr-18-01
+t1d-ndr-by-region,pct_any_sensor,number,%,true,sdc_under_5,false,,Podíl pacientů se senzorem (%),uzis-nr-18-01
+t1d-ndr-by-region,pct_pump_ci_low,number,%,true,sdc_under_5,false,,Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%),uzis-nr-18-01
+t1d-ndr-by-region,pct_pump_ci_high,number,%,true,sdc_under_5,false,,Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%),uzis-nr-18-01
+t1d-ndr-by-region,cgm_share_ci_low,number,%,true,sdc_under_5,false,,"Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)",uzis-nr-18-01
+t1d-ndr-by-region,cgm_share_ci_high,number,%,true,sdc_under_5,false,,"Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)",uzis-nr-18-01
+t1d-ndr-transition,age,integer,years,false,none,true,,Přesný věk pacienta k 31. 12. (14–25 let),uzis-nr-18-01
+t1d-ndr-transition,sex,string,,false,none,true,,"Stratifikace pohlaví (all = celkem, male = muži bez GDM, female = ženy)",uzis-nr-18-01
+t1d-ndr-transition,window,string,,false,none,false,,Sledované časové okno s plným následným rokem (např. 2020-2024),uzis-nr-18-01
+t1d-ndr-transition,patient_years,integer,patient-years,false,none,false,,Počet paciento-roků čistě na inzulinu v daném věku,uzis-nr-18-01
+t1d-ndr-transition,with_pump,integer,patient-years,false,none,false,,Paciento-roky s inzulinovou pumpou,uzis-nr-18-01
+t1d-ndr-transition,with_any_sensor,integer,patient-years,false,none,false,,Paciento-roky se senzorem CGM/FGM,uzis-nr-18-01
+t1d-ndr-transition,pct_pump,number,%,false,none,false,,Podíl s pumpou (%),uzis-nr-18-01
+t1d-ndr-transition,pct_any_sensor,number,%,false,none,false,,Podíl se senzorem CGM/FGM (%),uzis-nr-18-01
+t1d-ndr-transition,eligible_next_year,integer,patient-years,true,sdc_under_5,false,,Žijící pacienti s možností sledování v následujícím roce (prázdné při potlačení 1–4 úmrtí),uzis-nr-18-01
+t1d-ndr-transition,observed_next_year,integer,patient-years,true,sdc_under_5,false,,Pacienti zachycení v NDR i v následujícím roce (prázdné při ochraně malých buněk <5),uzis-nr-18-01
+t1d-ndr-transition,care_gap_next_year,integer,patient-years,true,sdc_under_5,false,,Pacienti bez záznamu v NDR v následujícím roce (prázdné při <5),uzis-nr-18-01
+t1d-ndr-transition,care_gap_pct,number,%,true,sdc_under_5,false,,"Podíl meziročního výpadku z evidence NDR (%, prázdné při ochraně malých buněk <5 u úmrtí nebo výpadku)",uzis-nr-18-01
+t1d-ndr-transition,sensor_dropped_next_year_pct,number,%,true,sdc_under_5,false,,"Podíl uživatelů senzoru, kteří jej v následujícím roce neměli vykázaný (%, prázdné při <5)",uzis-nr-18-01
+t1d-ndr-transition-cohort,cohort_id,string,,false,none,true,,"Identifikátor uzavřené kohorty (cohort_2018_age14, cohort_2018_age16)",uzis-nr-18-01
+t1d-ndr-transition-cohort,entry_year,integer,calendar_year,false,none,false,,Výchozí kalendářní rok zařazení do kohorty (2018),uzis-nr-18-01
+t1d-ndr-transition-cohort,entry_age,integer,years,false,none,false,,Přesný věk při zařazení v entry_year (14 nebo 16 let),uzis-nr-18-01
+t1d-ndr-transition-cohort,year,integer,calendar_year,false,none,true,,Sledovaný kalendářní rok (2018–2025),uzis-nr-18-01
+t1d-ndr-transition-cohort,age,integer,years,false,none,false,,Věk členů kohorty v daném roce,uzis-nr-18-01
+t1d-ndr-transition-cohort,sex,string,,false,none,true,,"Pohlaví (all, male, female)",uzis-nr-18-01
+t1d-ndr-transition-cohort,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-18-01
+t1d-ndr-transition-cohort,baseline_patients,integer,unique_patients,true,sdc_under_5,false,,Pevný počet unikátních pojištěnců zařazených do kohorty v entry_year (ITT jmenovatel),uzis-nr-18-01
+t1d-ndr-transition-cohort,observed_in_ndr,integer,unique_patients,true,sdc_under_5,false,,Počet členů kohorty zachycených v NDR v daném roce (skryto při úbytku 1–4 osob),uzis-nr-18-01
+t1d-ndr-transition-cohort,pct_retained,number,%,true,sdc_under_5,false,,Podíl výchozí kohorty zachycený v NDR v daném roce (%),uzis-nr-18-01
+t1d-ndr-transition-cohort,with_pump,integer,unique_patients,true,sdc_under_5,false,,Členové výchozí kohorty s inzulinovou pumpou v daném roce,uzis-nr-18-01
+t1d-ndr-transition-cohort,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Členové výchozí kohorty se senzorem CGM/FGM v daném roce,uzis-nr-18-01
+t1d-ndr-transition-cohort,pct_pump,number,%,true,sdc_under_5,false,,"Podíl výchozí kohorty s inzulinovou pumpou (%, ITT jmenovatel baseline_patients)",uzis-nr-18-01
+t1d-ndr-transition-cohort,pct_any_sensor,number,%,true,sdc_under_5,false,,"Podíl výchozí kohorty se senzorem CGM/FGM (%, ITT jmenovatel baseline_patients)",uzis-nr-18-01
+t1d-ndr-transition-cohort,cgm_share_ci_low,number,%,true,sdc_under_5,false,,Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl senzorů (%),uzis-nr-18-01
+t1d-ndr-transition-cohort,cgm_share_ci_high,number,%,true,sdc_under_5,false,,Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl senzorů (%),uzis-nr-18-01
+t1d-ndr-by-district,year,integer,calendar_year,false,none,true,"t1d-ndr-by-region(year,region_code,cohort)",Hodnocený rok,uzis-nr-18-01
+t1d-ndr-by-district,region_code,string,,false,none,false,"t1d-ndr-by-region(year,region_code,cohort)",NUTS-3 kód kraje,uzis-nr-18-01
+t1d-ndr-by-district,region_name,string,,false,none,false,,Název kraje,uzis-nr-18-01
+t1d-ndr-by-district,district_code,string,,false,none,true,,LAU-1 kód okresu bydliště (CZ0100–CZ0806),uzis-nr-18-01
+t1d-ndr-by-district,district_name,string,,false,none,false,,Oficiální název okresu ČR dle ČSÚ LAU-1 (CIS0101),uzis-nr-18-01
+t1d-ndr-by-district,cohort,string,,false,none,true,"t1d-ndr-by-region(year,region_code,cohort)",Kohorta (youth_0_19_insulin_only nebo insulin_only_all),uzis-nr-18-01
+t1d-ndr-by-district,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu",uzis-nr-18-01
+t1d-ndr-by-district,patients,integer,unique_patients,true,sdc_under_5,false,,Počet pacientů v okrese (prázdné při primární nebo celořádkové sekundární ochraně),uzis-nr-18-01
+t1d-ndr-by-district,with_pump,integer,unique_patients,true,sdc_under_5,false,,Pacienti s pumpou (prázdné při <5),uzis-nr-18-01
+t1d-ndr-by-district,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Pacienti se senzorem (prázdné při <5),uzis-nr-18-01
+t1d-ndr-by-district,pct_pump,number,%,true,sdc_under_5,false,,Podíl s pumpou (%),uzis-nr-18-01
+t1d-ndr-by-district,pct_any_sensor,number,%,true,sdc_under_5,false,,Podíl se senzorem (%),uzis-nr-18-01
+t1d-ndr-by-district,pct_pump_ci_low,number,%,true,sdc_under_5,false,,Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%),uzis-nr-18-01
+t1d-ndr-by-district,pct_pump_ci_high,number,%,true,sdc_under_5,false,,Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%),uzis-nr-18-01
+t1d-ndr-by-district,cgm_share_ci_low,number,%,true,sdc_under_5,false,,Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl senzorů CGM/FGM (%),uzis-nr-18-01
+t1d-ndr-by-district,cgm_share_ci_high,number,%,true,sdc_under_5,false,,Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl senzorů CGM/FGM (%),uzis-nr-18-01
+t1d-ndr-age-sex-tech,year,integer,calendar_year,false,none,true,,Kalendářní rok (2018–2025),uzis-nr-18-01
+t1d-ndr-age-sex-tech,age_band,string,,false,none,true,,"Věkové pásmo (0-19, 20-29, 30-39, 40-49, 50-59, 60+)",uzis-nr-18-01
+t1d-ndr-age-sex-tech,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = muži, female = ženy)",uzis-nr-18-01
+t1d-ndr-age-sex-tech,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = potlačena metrika, primary = potlačen celý řádek",uzis-nr-18-01
+t1d-ndr-age-sex-tech,patients,integer,unique_patients,true,sdc_under_5,false,,Počet pacientů čistě na inzulinu v daném věku a pohlaví,uzis-nr-18-01
+t1d-ndr-age-sex-tech,with_cgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti se senzorem rtCGM (dm_prostredky_cgm = 1),uzis-nr-18-01
+t1d-ndr-age-sex-tech,with_fgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti se senzorem FGM / isCGM (dm_prostredky_fgm = 1),uzis-nr-18-01
+t1d-ndr-age-sex-tech,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Pacienti s libovolným senzorem (rtCGM nebo FGM),uzis-nr-18-01
+t1d-ndr-age-sex-tech,with_pump,integer,unique_patients,true,sdc_under_5,false,,Pacienti s inzulinovou pumpou (dm_prostredky_ip = 1),uzis-nr-18-01
+t1d-ndr-age-sex-tech,with_pump_and_cgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti současně s pumpou i rtCGM v daném roce (proxy pro AID / HCL),uzis-nr-18-01
+t1d-ndr-age-sex-tech,pct_cgm,number,%,true,sdc_under_5,false,,Podíl pacientů s rtCGM (%),uzis-nr-18-01
+t1d-ndr-age-sex-tech,pct_fgm,number,%,true,sdc_under_5,false,,Podíl pacientů s FGM (%),uzis-nr-18-01
+t1d-ndr-age-sex-tech,pct_any_sensor,number,%,true,sdc_under_5,false,,Podíl pacientů s libovolným senzorem (%),uzis-nr-18-01
+t1d-ndr-age-sex-tech,pct_pump,number,%,true,sdc_under_5,false,,Podíl pacientů s inzulinovou pumpou (%),uzis-nr-18-01
+t1d-ndr-age-sex-tech,pct_pump_and_cgm,number,%,true,sdc_under_5,false,,"Podíl pacientů se souběhem pumpy a rtCGM (proxy AID, %)",uzis-nr-18-01
+t1d-ndr-age-sex-tech,pct_cgm_among_pump,number,%,true,sdc_under_5,false,,"Podíl uživatelů pumpy, kteří současně používají rtCGM (%)",uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,year,integer,calendar_year,false,none,true,,Kalendářní rok (2015–2025),uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,age_band,string,,false,none,true,,"Dětské 5leté pásmo (0-4, 5-9, 10-14, 15-19)",uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = chlapci, female = dívky)",uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,patients,integer,unique_patients,true,sdc_under_5,false,,Počet dětí čistě na inzulinu,uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Děti s jakýmkoliv senzorem (rtCGM/FGM),uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,with_cgm,integer,unique_patients,true,sdc_under_5,false,,Děti se senzorem rtCGM,uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,with_fgm,integer,unique_patients,true,sdc_under_5,false,,Děti se senzorem FGM / isCGM,uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,with_pump,integer,unique_patients,true,sdc_under_5,false,,Děti s inzulinovou pumpou,uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,with_pump_and_cgm,integer,unique_patients,true,sdc_under_5,false,,Děti s pumpou a rtCGM (proxy AID),uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,pct_any_sensor,number,%,true,sdc_under_5,false,,Podíl se senzorem (%),uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,pct_cgm,number,%,true,sdc_under_5,false,,Podíl s rtCGM (%),uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,pct_fgm,number,%,true,sdc_under_5,false,,Podíl s FGM (%),uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,pct_pump,number,%,true,sdc_under_5,false,,Podíl s inzulinovou pumpou (%),uzis-nr-18-01
+t1d-ndr-pediatric-age-bands,pct_pump_and_cgm,number,%,true,sdc_under_5,false,,"Podíl s pumpou + rtCGM (proxy AID, %)",uzis-nr-18-01
+t1d-ndr-onset-by-age,window,string,,false,none,true,,Sloučené okno prvního záznamu (např. 2015-2024),uzis-nr-18-01
+t1d-ndr-onset-by-age,age_band,string,,false,none,true,,5leté věkové pásmo při prvním záznamu (0-4 až 55-59),uzis-nr-18-01
+t1d-ndr-onset-by-age,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = muži, female = ženy)",uzis-nr-18-01
+t1d-ndr-onset-by-age,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-18-01
+t1d-ndr-onset-by-age,new_patients_y0,integer,unique_patients,true,sdc_under_5,false,,"Nově zachycené osoby čistě na inzulinu v roce Y0 (u žen 20–39 zahrnuje i přechodný GDM); první záznam v registru nejdřív v roce 2015, po 5letém očistném okně 2010–2014 (NZIP 1768). Dětská tabulka t1d-ndr-onset-adoption začíná už rokem 2013, protože dítě na inzulinu z registru na roky nevypadává",uzis-nr-18-01
+t1d-ndr-onset-by-age,persistent_y0_y1,integer,unique_patients,true,sdc_under_5,false,,"Osoby, které zůstaly čistě na inzulinu i v roce Y+1 (čistší odhad trvalého T1D bez přechodného GDM)",uzis-nr-18-01
+t1d-ndr-onset-by-age,annual_avg_persistent,number,patients_per_year,true,sdc_under_5,false,,Průměrný roční počet trvale čistě inzulinových nových záchytů v okně,uzis-nr-18-01
+t1d-ndr-onset-by-age,share_of_0_39_persistent_pct,number,%,true,not_applicable,false,,Podíl věkového pásma ze všech trvalých čistě inzulinových záchytů 0–39 let (%; null pro 40+),uzis-nr-18-01
+t1d-ndr-onset-by-age,with_sensor_y0,integer,unique_patients,true,sdc_under_5,false,,Osoby se senzorem už v roce prvního záznamu Y0,uzis-nr-18-01
+t1d-ndr-onset-by-age,with_pump_y0,integer,unique_patients,true,sdc_under_5,false,,Osoby s pumpou už v roce prvního záznamu Y0,uzis-nr-18-01
+t1d-ndr-onset-by-age,pct_sensor_y0,number,%,true,sdc_under_5,false,,Podíl se senzorem v roce Y0 (%),uzis-nr-18-01
+t1d-ndr-onset-by-age,pct_pump_y0,number,%,true,sdc_under_5,false,,Podíl s pumpou v roce Y0 (%),uzis-nr-18-01
+t1d-ndr-onset-adoption,year,integer,calendar_year,false,none,true,,Rok prvního výskytu v NDR (2013–2025),uzis-nr-18-01
+t1d-ndr-onset-adoption,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = potlačena metrika, primary = potlačen celý řádek",uzis-nr-18-01
+t1d-ndr-onset-adoption,new_patients,integer,unique_patients,true,sdc_under_5,false,,"Počet nově zachycených dětí 0–19 let čistě na inzulinu v roce Y0; první záznam v registru nejdřív v roce 2013, po 3letém očistném okně 2010–2012, protože dítě na inzulinu z registru na roky nevypadává. Tabulka t1d-ndr-onset-by-age pro všechny věky začíná rokem 2015 (5leté okno, NZIP 1768)",uzis-nr-18-01
+t1d-ndr-onset-adoption,with_sensor_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s jakýmkoliv senzorem (rtCGM/FGM) už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption,with_cgm_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s rtCGM už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption,with_fgm_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s FGM už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption,with_pump_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s inzulinovou pumpou už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption,with_pump_and_cgm_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s pumpou + rtCGM (proxy AID) už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption,pct_sensor_y0,number,%,true,sdc_under_5,false,,"Podíl se senzorem v roce prvního záznamu Y0 (%, jmenovatel new_patients)",uzis-nr-18-01
+t1d-ndr-onset-adoption,pct_cgm_y0,number,%,true,sdc_under_5,false,,"Podíl s rtCGM v roce prvního záznamu Y0 (%, jmenovatel new_patients)",uzis-nr-18-01
+t1d-ndr-onset-adoption,pct_pump_y0,number,%,true,sdc_under_5,false,,"Podíl s pumpou v roce prvního záznamu Y0 (%, jmenovatel new_patients)",uzis-nr-18-01
+t1d-ndr-onset-adoption,pct_pump_and_cgm_y0,number,%,true,sdc_under_5,false,,"Podíl s pumpou + rtCGM (proxy AID) v roce Y0 (%, jmenovatel new_patients)",uzis-nr-18-01
+t1d-ndr-onset-adoption,observed_y1,integer,unique_patients,true,sdc_under_5_or_not_yet_observable,false,,Počet dětí z daného ročníku sledovaných v NDR v následujícím roce Y+1,uzis-nr-18-01
+t1d-ndr-onset-adoption,pct_sensor_y1,number,%,true,sdc_under_5_or_not_yet_observable,false,,"Podíl se senzorem v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)",uzis-nr-18-01
+t1d-ndr-onset-adoption,pct_pump_y1,number,%,true,sdc_under_5_or_not_yet_observable,false,,"Podíl s pumpou v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)",uzis-nr-18-01
+t1d-ndr-onset-adoption,pct_pump_and_cgm_y1,number,%,true,sdc_under_5_or_not_yet_observable,false,,"Podíl s pumpou + rtCGM (proxy AID) v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)",uzis-nr-18-01
+t1d-ndr-strict-insulin-only,year,integer,calendar_year,false,none,true,,Kalendářní rok (2010–2025),uzis-nr-18-01
+t1d-ndr-strict-insulin-only,age_band,string,,false,none,true,,"Věkové pásmo podle věku k 31. 12. (all = všechny věky, 0-19, 20-39, 40-59, 60+)",uzis-nr-18-01
+t1d-ndr-strict-insulin-only,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = muži, female = ženy)",uzis-nr-18-01
+t1d-ndr-strict-insulin-only,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytý srovnávací počet nebo podíl, primary = skrytý počet přísné kohorty",uzis-nr-18-01
+t1d-ndr-strict-insulin-only,patients,integer,unique_patients,true,sdc_under_5,false,,"Osoby v přísné kohortě: v daném roce jen inzulin, v žádném roce souboru neinzulinové antidiabetikum a inzulin nejpozději rok po prvním záznamu",uzis-nr-18-01
+t1d-ndr-strict-insulin-only,all_dm_patients,integer,unique_patients,true,sdc_under_5,false,,"Všechny osoby se záznamem v NDR v daném roce, věkovém pásmu a pohlaví (jmenovatel podílu)",uzis-nr-18-01
+t1d-ndr-strict-insulin-only,share_of_all_dm_pct,number,%,true,sdc_under_5,false,,"Podíl přísné kohorty ze všech osob se záznamem v NDR ve stejném roce, věkovém pásmu a pohlaví (%, patients / all_dm_patients)",uzis-nr-18-01
+t1d-ndr-strict-insulin-only,insulin_only_patients,integer,unique_patients,true,sdc_under_5,false,,"Širší kohorta pro srovnání: osoby, které mají v daném roce jen inzulin, bez ohledu na ostatní roky (pro all/all shodné s kohortou insulin_only_all v t1d-ndr-trends)",uzis-nr-18-01
+t1d-ndr-strict-insulin-only,prior_history_years,integer,years,false,none,false,,"Počet let registru před daným rokem (2010 = 0). Při krátké historii projde podmínkami i část lidí, kteří neinzulinový lék brali před rokem 2010, proto jsou první roky nadsazené",uzis-nr-18-01
+t1d-ndr-trends-by-sex,year,integer,calendar_year,false,none,true,"t1d-ndr-trends(year,cohort)",Hodnocený rok (2010–2025),uzis-nr-18-01
+t1d-ndr-trends-by-sex,cohort,string,,false,none,true,"t1d-ndr-trends(year,cohort)","Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all, all_dm)",uzis-nr-18-01
+t1d-ndr-trends-by-sex,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = muži, female = ženy)",uzis-nr-18-01
+t1d-ndr-trends-by-sex,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytá aspoň jedna metrika, primary = skrytý celý řádek; příznak záměrně nerozlišuje primární a sekundární ochranu",uzis-nr-18-01
+t1d-ndr-trends-by-sex,patients,integer,unique_patients,true,sdc_under_5,false,,"Unikátní pacienti v daném roce, kohortě a pohlaví (jmenovatel podílů)",uzis-nr-18-01
+t1d-ndr-trends-by-sex,with_insulin,integer,unique_patients,true,sdc_under_5,false,,Pacienti s vykázaným inzulinem (ATC A10A),uzis-nr-18-01
+t1d-ndr-trends-by-sex,with_pump,integer,unique_patients,true,sdc_under_5,false,,Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP),uzis-nr-18-01
+t1d-ndr-trends-by-sex,with_cgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s CGM (DM_prostredky_CGM),uzis-nr-18-01
+t1d-ndr-trends-by-sex,with_fgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s FGM (DM_prostredky_FGM),uzis-nr-18-01
+t1d-ndr-trends-by-sex,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Pacienti s jakýmkoliv senzorem CGM nebo FGM,uzis-nr-18-01
+t1d-ndr-trends-by-sex,deaths_in_year,integer,unique_patients,true,sdc_under_5,false,,Úmrtí v daném roce bez ohledu na příčinu,uzis-nr-18-01
+t1d-ndr-trends-by-sex,pct_pump,number,%,true,sdc_under_5,false,,"Podíl pacientů s inzulinovou pumpou (%, jmenovatel patients)",uzis-nr-18-01
+t1d-ndr-trends-by-sex,pct_any_sensor,number,%,true,sdc_under_5,false,,"Podíl pacientů se senzorem CGM/FGM (%, jmenovatel patients)",uzis-nr-18-01
+t1d-ndr-by-region-sex,year,integer,calendar_year,false,none,true,"t1d-ndr-by-region(year,region_code,cohort)",Hodnocený rok (2010–2025),uzis-nr-18-01
+t1d-ndr-by-region-sex,region_code,string,,false,none,true,"t1d-ndr-by-region(year,region_code,cohort)",NUTS-3 kód kraje bydliště,uzis-nr-18-01
+t1d-ndr-by-region-sex,region_name,string,,false,none,false,,Název kraje,uzis-nr-18-01
+t1d-ndr-by-region-sex,cohort,string,,false,none,true,"t1d-ndr-by-region(year,region_code,cohort)","Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all)",uzis-nr-18-01
+t1d-ndr-by-region-sex,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = muži, female = ženy)",uzis-nr-18-01
+t1d-ndr-by-region-sex,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytá aspoň jedna metrika, primary = skrytý celý řádek; příznak záměrně nerozlišuje primární a sekundární ochranu",uzis-nr-18-01
+t1d-ndr-by-region-sex,patients,integer,unique_patients,true,sdc_under_5,false,,"Počet pacientů v kraji, kohortě a pohlaví (jmenovatel podílů)",uzis-nr-18-01
+t1d-ndr-by-region-sex,with_pump,integer,unique_patients,true,sdc_under_5,false,,Pacienti s pumpou,uzis-nr-18-01
+t1d-ndr-by-region-sex,with_cgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s CGM,uzis-nr-18-01
+t1d-ndr-by-region-sex,with_fgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s FGM,uzis-nr-18-01
+t1d-ndr-by-region-sex,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Pacienti s CGM nebo FGM,uzis-nr-18-01
+t1d-ndr-by-region-sex,pct_pump,number,%,true,sdc_under_5,false,,"Podíl pacientů s pumpou (%, jmenovatel patients)",uzis-nr-18-01
+t1d-ndr-by-region-sex,pct_any_sensor,number,%,true,sdc_under_5,false,,"Podíl pacientů se senzorem (%, jmenovatel patients)",uzis-nr-18-01
+t1d-ndr-by-region-sex,pct_pump_ci_low,number,%,true,sdc_under_5,false,,Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%),uzis-nr-18-01
+t1d-ndr-by-region-sex,pct_pump_ci_high,number,%,true,sdc_under_5,false,,Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%),uzis-nr-18-01
+t1d-ndr-by-region-sex,cgm_share_ci_low,number,%,true,sdc_under_5,false,,"Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)",uzis-nr-18-01
+t1d-ndr-by-region-sex,cgm_share_ci_high,number,%,true,sdc_under_5,false,,"Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,year,integer,calendar_year,false,none,true,t1d-ndr-onset-adoption(year),Rok prvního výskytu v NDR (2013–2025),uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = chlapci, female = dívky)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytá aspoň jedna metrika, primary = skrytý celý řádek; příznak záměrně nerozlišuje primární a sekundární ochranu",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,new_patients,integer,unique_patients,true,sdc_under_5,false,,"Nově zachycené děti 0–19 let čistě na inzulinu v roce Y0, po 3letém očistném okně 2010–2012 (jmenovatel podílů Y0)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,with_sensor_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s jakýmkoliv senzorem (rtCGM/FGM) už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,with_cgm_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s rtCGM už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,with_fgm_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s FGM už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,with_pump_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s inzulinovou pumpou už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,with_pump_and_cgm_y0,integer,unique_patients,true,sdc_under_5,false,,Nově zachycené děti s pumpou + rtCGM (proxy AID) už v roce záchytu Y0,uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,pct_sensor_y0,number,%,true,sdc_under_5,false,,"Podíl se senzorem v roce Y0 (%, jmenovatel new_patients)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,pct_cgm_y0,number,%,true,sdc_under_5,false,,"Podíl s rtCGM v roce Y0 (%, jmenovatel new_patients)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,pct_pump_y0,number,%,true,sdc_under_5,false,,"Podíl s pumpou v roce Y0 (%, jmenovatel new_patients)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,pct_pump_and_cgm_y0,number,%,true,sdc_under_5,false,,"Podíl s pumpou + rtCGM (proxy AID) v roce Y0 (%, jmenovatel new_patients)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,observed_y1,integer,unique_patients,true,sdc_under_5_or_not_yet_observable,false,,Počet dětí z daného ročníku sledovaných v NDR v následujícím roce Y+1,uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,pct_sensor_y1,number,%,true,sdc_under_5_or_not_yet_observable,false,,"Podíl se senzorem v roce Y+1 (%, jmenovatel observed_y1)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,pct_pump_y1,number,%,true,sdc_under_5_or_not_yet_observable,false,,"Podíl s pumpou v roce Y+1 (%, jmenovatel observed_y1)",uzis-nr-18-01
+t1d-ndr-onset-adoption-by-sex,pct_pump_and_cgm_y1,number,%,true,sdc_under_5_or_not_yet_observable,false,,"Podíl s pumpou + rtCGM (proxy AID) v roce Y+1 (%, jmenovatel observed_y1)",uzis-nr-18-01
+t1d-hospitalizations-e10,year,integer,calendar_year,false,none,true,,Rok propuštění z hospitalizace (1994–2024),uzis-nr-05-01
+t1d-hospitalizations-e10,total_cases,integer,hospitalization_cases,false,none,false,,Celkem hospitalizačních případů s hlavní dg. E10,uzis-nr-05-01
+t1d-hospitalizations-e10,male_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Hospitalizace mužů (pohlavi = 1; null při ochraně < 5 zbytkových případů),uzis-nr-05-01
+t1d-hospitalizations-e10,female_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Hospitalizace žen (pohlavi = 2; null při ochraně < 5 zbytkových případů),uzis-nr-05-01
+t1d-hospitalizations-e10,urgent_cases,integer,hospitalization_cases,false,none,false,,Neodkladná (akutní) přijetí (druh_prijeti = 1),uzis-nr-05-01
+t1d-hospitalizations-e10,planned_cases,integer,hospitalization_cases,false,none,false,,Plánovaná přijetí (druh_prijeti = 2),uzis-nr-05-01
+t1d-hospitalizations-e10,other_admission_cases,integer,hospitalization_cases,false,none,false,,Ostatní typy přijetí (druh_prijeti = 3),uzis-nr-05-01
+t1d-hospitalizations-e10,youth_0_19_cases,integer,hospitalization_cases,false,none,false,,Hospitalizace E10 ve věku 0–19 let,uzis-nr-05-01
+t1d-hospitalizations-e10,youth_0_19_urgent_cases,integer,hospitalization_cases,false,none,false,,Neodkladná přijetí E10 ve věku 0–19 let,uzis-nr-05-01
+t1d-hospitalizations-e10,with_surgery_cases,integer,hospitalization_cases,false,none,false,,Hospitalizace s operačním výkonem,uzis-nr-05-01
+t1d-hospitalizations-e10,in_hospital_deaths,integer,hospitalization_cases,false,none,false,,Úmrtí během hospitalizace,uzis-nr-05-01
+t1d-hospitalizations-e10,urgent_share_pct,number,%,false,none,false,,Podíl neodkladných přijetí (%),uzis-nr-05-01
+t1d-hospitalizations-by-region,year,integer,calendar_year,false,none,true,t1d-hospitalizations-e10(year),Rok propuštění,uzis-nr-05-01
+t1d-hospitalizations-by-region,region_code,string,,false,none,true,,NUTS-3 kód kraje,uzis-nr-05-01
+t1d-hospitalizations-by-region,region_name,string,,false,none,false,,Název kraje,uzis-nr-05-01
+t1d-hospitalizations-by-region,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu",uzis-nr-05-01
+t1d-hospitalizations-by-region,total_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Celkem hospitalizací E10 (prázdné při <5),uzis-nr-05-01
+t1d-hospitalizations-by-region,urgent_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Neodkladná přijetí E10 (prázdné při <5),uzis-nr-05-01
+t1d-hospitalizations-by-region,planned_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Plánovaná přijetí E10 (prázdné při <5),uzis-nr-05-01
+t1d-hospitalizations-by-region,youth_0_19_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Hospitalizace E10 ve věku 0–19 let (prázdné při <5),uzis-nr-05-01
+t1d-hospitalizations-by-region,hosp_per_1000_ndr,number,cases_per_1000_patients,true,sdc_under_5,false,,Hrubý přepočet hospitalizací E10 na 1 000 pacientů čistě na inzulinu v NDR ve stejném roce a kraji (insulin_only_all; null při potlačení čitatele nebo jmenovatele),uzis-nr-05-01
+t1d-hospitalizations-by-age,year,integer,calendar_year,false,none,true,t1d-hospitalizations-e10(year),Rok propuštění,uzis-nr-05-01
+t1d-hospitalizations-by-age,age_band,string,,false,none,false,,"5leté věkové pásmo (0-4, 5-9, ..., 15-19, 20-24, ..., 80+)",uzis-nr-05-01
+t1d-hospitalizations-by-age,age_from,integer,years,false,none,true,,Spodní hranice věkového pásma pro řazení,uzis-nr-05-01
+t1d-hospitalizations-by-age,total_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Celkem hospitalizačních případů s hlavní dg. E10 (prázdné při <5),uzis-nr-05-01
+t1d-hospitalizations-by-age,urgent_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Neodkladná (akutní) přijetí s hlavní dg. E10 (prázdné při <5),uzis-nr-05-01
+t1d-hospitalizations-by-age,planned_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Plánovaná přijetí s hlavní dg. E10 (prázdné při <5),uzis-nr-05-01
+t1d-hospitalizations-by-age,other_admission_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Ostatní typy přijetí včetně překladů (druh_prijeti = 3; prázdné při <5),uzis-nr-05-01
+t1d-hospitalizations-by-age,urgent_share_pct,number,%,true,sdc_under_5,false,,"Podíl neodkladných přijetí (%, prázdné při <5)",uzis-nr-05-01
+t1d-hospitalizations-e10-subcodes,year,integer,calendar_year,false,none,true,,Rok propuštění z hospitalizace (2010–2025),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,icd10_code,string,,false,none,true,,4znakový kód hlavní diagnózy MKN-10 (E10.0–E10.9),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,subcode_label_cs,string,,false,none,false,,Český název podkódu MKN-10,uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,subcode_label_en,string,,false,none,false,,Anglický název podkódu MKN-10,uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,total_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Celkem akutních hospitalizačních případů pro daný 4znakový kód (prázdné při < 5),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,share_of_year_pct,number,%,true,sdc_under_5,false,,Podíl podkódu ze všech akutních hospitalizací E10 v daném roce (%),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,youth_0_19_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace ve věku 0–19 let (prázdné při < 5 SDC),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,young_adult_20_39_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace ve věku 20–39 let (prázdné při < 5 SDC),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,adult_40_59_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace ve věku 40–59 let (prázdné při < 5 SDC),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,senior_60_plus_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace ve věku 60+ let (prázdné při < 5 SDC),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,male_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace u mužů (pohlavi = 1; prázdné při < 5 SDC),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,female_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace u žen (pohlavi = 2; prázdné při < 5 SDC),uzis-nr-04-40
+t1d-hospitalizations-e10-subcodes,with_surgery_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC),uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,year,integer,calendar_year,false,none,true,,Rok propuštění z hospitalizace (2010–2025),uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,icd10_code,string,,false,none,true,,"4znakový kód hlavní diagnózy MKN-10 (O24.0–O24.4, O24.9)",uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,subcode_label_cs,string,,false,none,false,,Český název podkódu MKN-10,uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,subcode_label_en,string,,false,none,false,,Anglický název podkódu MKN-10,uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,total_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Celkem akutních hospitalizačních případů pro daný 4znakový kód O24 (prázdné při < 5 SDC),uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,share_of_year_pct,number,%,true,sdc_under_5,false,,Podíl podkódu ze všech akutních hospitalizací O24 v daném roce (%; null v letech se skrytým podkódem),uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,under_30_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace u žen do 29 let včetně (prázdné při < 5 SDC),uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,age_30_plus_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace u žen ve věku 30 a více let (prázdné při < 5 SDC),uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,with_surgery_cases,integer,hospitalization_cases,true,sdc_under_5,false,,"Akutní hospitalizace s operačním výkonem (operace > 0, např. císařský řez; prázdné při < 5 SDC)",uzis-nr-04-40
+t1d-pregnancy-hospitalizations-o24,pct_surgery,number,%,true,sdc_under_5_or_not_applicable,false,,Podíl případů s operačním výkonem (%; null při potlačení nebo nulovém počtu případů),uzis-nr-04-40
+t1d-procedures-e10,year,integer,calendar_year,false,none,true,,Rok vykázání výkonu,uzis-nr-04-77
+t1d-procedures-e10,procedure_code,string,,false,none,true,,5místný kód výkonu dle Seznamu zdravotních výkonů MZČR / VZP,uzis-nr-04-77
+t1d-procedures-e10,procedure_label,string,,false,none,false,,Oficiální název výkonu,uzis-nr-04-77
+t1d-procedures-e10,is_key_diabetology,boolean,,false,none,false,,Zda jde o klíčový diabetologický / sesterský / VZP diabetologický výkon,uzis-nr-04-77
+t1d-procedures-e10,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (<5 pacientů): none, nebo primary (skryty všechny počty řádku, protože množství, kontakty i body by počet pacientů prozradily)",uzis-nr-04-77
+t1d-procedures-e10,total_points,integer,SZV_points,true,upstream_missing,false,,Celková suma vykázaných bodů (null u řádků pod 5 pacientů),uzis-nr-04-77
+t1d-procedures-e10,total_czk,integer,CZK (no VAT: health services are VAT-exempt),true,not_applicable,false,,"Celková přímá úhrada v Kč (prázdné/null u bodových výkonů, kde zdrojové pole KC není vyplněno)",uzis-nr-04-77
+t1d-procedures-e10,quantity,integer,units,true,upstream_missing,false,,Celkové množství vykázaných výkonů (null u řádků pod 5 pacientů),uzis-nr-04-77
+t1d-procedures-e10,unique_patients,integer,unique_patients,true,upstream_missing,false,,"Unikátní pacienti s daným výkonem v roce (nesčítat napříč výkony!; null, pokud jich bylo 1–4)",uzis-nr-04-77
+t1d-procedures-e10,contacts,integer,contacts,true,upstream_missing,false,,Počet kontaktů pacienta se systémem (null u řádků pod 5 pacientů),uzis-nr-04-77
+t1d-diabetes-types-overview,year,integer,calendar_year,false,none,true,,Kalendářní rok (2021–2025),uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,icd10_code,string,,false,none,true,,"3znakový kód MKN-10 (E10, E11, E12, E13, E14, O24, P70)",uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,type_label_cs,string,,false,none,false,,Český klinický popis kategorie diabetu v MKN-10,uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,suppression_flag,string,,false,none,false,,"Stav SDC potlačení malých buněk (< 5): none, partial, primary",uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,outpatient_diab_patients_13022,integer,unique_patients,true,sdc_under_5,false,,"Unikátní pacienti na cíleném diabetologickém vyšetření (výkon 13022, NR-04-77; null při < 5 SDC)",uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,outpatient_complex_patients_13021,integer,unique_patients,true,sdc_under_5,false,,"Unikátní pacienti na komplexním diabetologickém vyšetření (výkon 13021, NR-04-77; null při < 5 SDC)",uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,pump_care_patients_13081,integer,unique_patients,true,sdc_under_5,false,,"Unikátní pacienti s vykázanou optimalizací inzulinové pumpy (výkon 13081, NR-04-77; null při < 5 SDC)",uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,hba1c_lab_patients_81449,integer,unique_patients,true,sdc_under_5,false,,"Unikátní pacienti s laboratorním HbA1c pod danou hlavní dg. (výkon 81449, NR-04-77; null při < 5 SDC)",uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,hospitalizations_total,integer,hospitalization_cases,true,sdc_under_5_or_not_yet_observable,false,,Ukončené hospitalizační případy pro hlavní dg. (NR-05-01; null pro neuzavřený rok či < 5 SDC),uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,hospitalizations_urgent,integer,hospitalization_cases,true,sdc_under_5_or_not_yet_observable,false,,"Neodkladná (akutní) hospitalizační přijetí (druh_prijeti = 1, < 5 SDC)",uzis-nr-04-77;uzis-nr-05-01
+t1d-diabetes-types-overview,hospitalizations_urgent_pct,number,%,true,sdc_under_5_or_not_yet_observable,false,,Podíl neodkladných přijetí mezi hospitalizacemi daného typu (%),uzis-nr-04-77;uzis-nr-05-01
+t1d-regional-rates-esp2013,year,integer,calendar_year,false,none,true,,Kalendářní rok (2010–2025),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,region_code,string,,false,none,true,,NUTS-3 kód kraje (CZ010–CZ080),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,region_name,string,,false,none,false,,Název kraje,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,pop_total,integer,inhabitants,false,none,false,,Střední stav obyvatel kraje k 1. 7. (ČSÚ OBY02D),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,pop_0_19,integer,inhabitants,false,none,false,,Střední stav obyvatel 0–19 let v kraji k 1. 7. (ČSÚ OBY02D),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,pop_0_39,integer,inhabitants,false,none,false,,Střední stav obyvatel 0–39 let v kraji k 1. 7. (ČSÚ OBY02D),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,youth_0_19_patients,integer,unique_patients,true,sdc_under_5,false,,Děti a dospívající 0–19 let čistě na inzulinu v NDR (< 5 SDC),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,youth_0_19_per_100k,number,per_100k_youth,true,sdc_under_5,false,,Prevalence čistě inzulinové kohorty 0–19 let na 100 000 obyvatel 0–19 let,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,youth_0_19_per_100k_ci_low,number,per_100k_youth,true,sdc_under_5,false,,Dolní mez 95% Poissonova/Byarova CI na 100 000 obyvatel 0–19 let,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,youth_0_19_per_100k_ci_high,number,per_100k_youth,true,sdc_under_5,false,,Horní mez 95% Poissonova/Byarova CI na 100 000 obyvatel 0–19 let,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,insulin_only_0_39_patients,integer,unique_patients,true,sdc_under_5,false,,Pacienti 0–39 let čistě na inzulinu v NDR (< 5 SDC),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,insulin_only_0_39_per_100k,number,per_100k_inhabitants,true,sdc_under_5,false,,Hrubá prevalence kohorty 0–39 let na 100 000 obyvatel 0–39 let,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,insulin_only_all_patients,integer,unique_patients,true,sdc_under_5,false,,Všichni pacienti čistě na inzulinu v NDR (< 5 SDC),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,insulin_only_all_crude_per_100k,number,per_100k_inhabitants,true,sdc_under_5,false,,Hrubá prevalence kohorty všech věků na 100 000 obyvatel,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,insulin_only_all_asr_esp2013,number,per_100k_inhabitants,true,sdc_under_5,false,,"Přímo věkově standardizovaná míra (ESP 2013, 18 pětiletých pásem) na 100 000 obyvatel",uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,asr_esp2013_ci_low,number,per_100k_inhabitants,true,sdc_under_5,false,,Dolní mez 95% Fay-Feuer gama CI pro ASR ESP 2013,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,asr_esp2013_ci_high,number,per_100k_inhabitants,true,sdc_under_5,false,,Horní mez 95% Fay-Feuer gama CI pro ASR ESP 2013,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,hosp_e10_per_100k,number,cases_per_100k_inhabitants,true,sdc_under_5_or_not_yet_observable,false,,Hospitalizace E10 (NR-05-01) na 100 000 obyvatel kraje,uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,clinics_per_100k,number,sites_per_100k_inhabitants,true,not_applicable,false,,Registrovaná diabetologická pracoviště (NRPZS) na 100 000 obyvatel (jen poslední ročník),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,paediatric_clinics_per_100k_youth,number,sites_per_100k_inhabitants,true,not_applicable,false,,Pracoviště s oborem dětská endokrinologie a diabetologie na 100 000 obyvatel 0–19 let (jen poslední ročník),uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-regional-rates-esp2013,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-18-01;csu-oby02d;uzis-nr-05-01;uzis-nr-01-06
+t1d-district-rates,year,integer,calendar_year,false,none,true,,Kalendářní rok (2025),uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,region_code,string,,false,none,false,,NUTS-3 kód kraje,uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,region_name,string,,false,none,false,,Název kraje,uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,district_code,string,,false,none,true,,LAU-1 kód okresu ČR (77 okresů),uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,district_name,string,,false,none,false,,Název okresu,uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,pop_total,integer,inhabitants,false,none,false,,Střední stav obyvatel okresu k 1. 7. (ČSÚ OBY02D),uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,pop_0_19,integer,inhabitants,false,none,false,,Střední stav obyvatel 0–19 let v okrese k 1. 7. (ČSÚ OBY02D),uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,youth_0_19_patients,integer,unique_patients,true,sdc_under_5,false,,Děti a dospívající 0–19 let čistě na inzulinu v NDR (< 5 SDC),uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,youth_0_19_per_100k,number,per_100k_youth,true,sdc_under_5,false,,Prevalence kohorty 0–19 let na 100 000 obyvatel 0–19 let v okrese,uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,youth_0_19_per_100k_ci_low,number,per_100k_youth,true,sdc_under_5,false,,Dolní mez 95% Byarova CI na 100 000 obyvatel 0–19 let,uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,youth_0_19_per_100k_ci_high,number,per_100k_youth,true,sdc_under_5,false,,Horní mez 95% Byarova CI na 100 000 obyvatel 0–19 let,uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,insulin_only_all_patients,integer,unique_patients,true,sdc_under_5,false,,Všichni pacienti čistě na inzulinu v okrese (< 5 SDC),uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,insulin_only_all_crude_per_100k,number,per_100k_inhabitants,true,sdc_under_5,false,,Hrubá prevalence všech čistě na inzulinu na 100 000 obyvatel okresu,uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,clinics_per_100k,number,sites_per_100k_inhabitants,true,not_applicable,false,,Registrovaná diabetologická pracoviště (NRPZS) na 100 000 obyvatel okresu,uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-district-rates,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-18-01;csu-oby02d;uzis-nr-01-06
+t1d-procedures-by-specialty,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání výkonu,uzis-nr-04-78
+t1d-procedures-by-specialty,specialty_code,string,,false,none,true,,"Kód odbornosti dle číselníku MZČR/VZP (např. 103, 301, 705)",uzis-nr-04-78
+t1d-procedures-by-specialty,specialty_name_cs,string,,false,none,false,,Český název lékařské odbornosti,uzis-nr-04-78
+t1d-procedures-by-specialty,specialty_name_en,string,,false,none,false,,Anglický název lékařské odbornosti,uzis-nr-04-78
+t1d-procedures-by-specialty,distinct_procedure_codes,integer,procedure_codes,false,none,false,,Počet různých kódů výkonů vykázaných v dané odbornosti na dg. E10,uzis-nr-04-78
+t1d-procedures-by-specialty,total_quantity,integer,units,false,none,false,,"Celkový objem vykázaných výkonů (množství, sčitatelné)",uzis-nr-04-78
+t1d-procedures-by-specialty,total_contacts,integer,contacts,false,none,false,,Součet vykázaných kontaktů přes výkony (nikoliv unikátní osoby),uzis-nr-04-78
+t1d-procedures-by-specialty,total_points,integer,SZV_points,false,none,false,,Celkový počet vykázaných bodů SZV (sčitatelné),uzis-nr-04-78
+t1d-procedures-by-specialty,max_unique_patients_single_code,integer,unique_patients,false,none,false,,Maximum unikátních pacientů na 1 výkon v odbornosti (dolní mez osob),uzis-nr-04-78
+t1d-procedures-by-specialty,top_procedure_code,string,,false,none,false,,Kód výkonu s nejvyšším počtem unikátních pacientů v odbornosti,uzis-nr-04-78
+t1d-patients-by-specialty,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání hlavní diagnózy E10 (2010–2025),uzis-nr-04-79;uzis-nr-04-79-2020;uzis-nr-04-79-2010-2019
+t1d-patients-by-specialty,specialty_code,string,,false,none,true,,"3znakový kód smluvní odbornosti dle číselníku VZP/MZČR (např. 103, 301, 705, 901, 916)",uzis-nr-04-79;uzis-nr-04-79-2020;uzis-nr-04-79-2010-2019
+t1d-patients-by-specialty,specialty_name_cs,string,,false,none,false,,Oficiální český název smluvní odbornosti (vyhl. č. 134/1998 Sb. a číselník VZP),uzis-nr-04-79;uzis-nr-04-79-2020;uzis-nr-04-79-2010-2019
+t1d-patients-by-specialty,specialty_name_en,string,,false,none,false,,Anglický klinický název odbornosti,uzis-nr-04-79;uzis-nr-04-79-2020;uzis-nr-04-79-2010-2019
+t1d-patients-by-specialty,specialty_group,string,,false,none,false,,"Funkční skupina péče (codelist e10_specialty_group): core_diabetes, primary_care, screening_complications, multidisciplinary, inpatient_acute, diagnostics_nursing",uzis-nr-04-79;uzis-nr-04-79-2020;uzis-nr-04-79-2010-2019
+t1d-patients-by-specialty,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5 SDC): none = neskryto, primary = buňka 1–4 skryta",uzis-nr-04-79;uzis-nr-04-79-2020;uzis-nr-04-79-2010-2019
+t1d-patients-by-specialty,unique_patients,integer,unique_patients,true,sdc_under_5,false,,Přesný deduplikovaný počet unikátních pacientů s hlavní diagnózou E10 v dané odbornosti a roce (nesčítejte napříč odbornostmi; null při 1–4 osobách),uzis-nr-04-79;uzis-nr-04-79-2020;uzis-nr-04-79-2010-2019
+t1d-device-commuting-by-district,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání poukazu,uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,region_code,string,,false,none,false,,NUTS-3 kód kraje bydliště pacienta,uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,region_name,string,,false,none,false,,Název kraje bydliště pacienta,uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,district_code,string,,false,none,true,t1d-clinics-by-district(district_code),LAU-1 kód okresu bydliště pacienta (77 okresů),uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,district_name,string,,false,none,false,,Název okresu bydliště pacienta,uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,category,string,,false,none,true,,Kategorie pomůcky: cgm_sensor nebo insulin_pump,uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,total_packages,integer,packages,true,sdc_under_5,false,,Celkový objem vydaných balení (mnozstvi) pro obyvatele okresu; prázdné = skryto (< 5),uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,same_district_prescribed_packages,integer,packages,true,sdc_under_5,false,,Balení předepsaná pracovištěm ve stejném okrese bydliště; prázdné = skryto (< 5),uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,out_of_district_prescribed_packages,integer,packages,true,sdc_under_5,false,,Balení předepsaná pracovištěm v jiném okrese ČR; prázdné = skryto (< 5),uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,out_of_district_prescribing_pct,number,%,true,sdc_under_5,false,,Podíl balení předepsaných mimo okres bydliště (% dojíždění za předpisem); prázdné = skryto spolu s počty,uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,out_of_region_prescribing_pct,number,%,true,sdc_under_5,false,,"Podíl balení předepsaných mimo kraj bydliště (% mezikrajského dojíždění); prázdné = skryto, protože by dal počet 1 až 4",uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,out_of_district_dispensing_pct,number,%,true,sdc_under_5,false,,"Podíl balení vydaných lékárnou/výdejnou mimo okres bydliště (%); prázdné = skryto, protože by dal počet 1 až 4",uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,top_dest_district_code,string,,true,sdc_under_5_or_not_applicable,false,,LAU-1 kód nejčastějšího cílového okresu předepsání mimo bydliště; prázdné = nikdo mimo okres nebo skryto (< 5),uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,top_dest_district_name,string,,true,sdc_under_5_or_not_applicable,false,,Název nejčastějšího cílového okresu předepsání mimo bydliště; prázdné = nikdo mimo okres nebo skryto (< 5),uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,top_dest_share_pct,number,%,true,sdc_under_5_or_not_applicable,false,,Podíl balení předepsaných v hlavním cílovém okrese (% ze všech balení); prázdné = nikdo mimo okres nebo skryto (< 5),uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,national_out_of_district_prescribing_pct,number,%,false,none,false,,"Celostátní podíl balení předepsaných mimo okres bydliště za rok a kategorii, spočtený ze všech okresů před skrytím; stejný na všech řádcích roku a kategorie",uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-commuting-by-district,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (<5): none, partial (skryta část počtů nebo podílů), primary (skryt celý řádek kromě celostátního podílu); veřejný příznak záměrně nerozlišuje primární a doplňkové skrytí",uzis-nr-04-46;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání prostředku,uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,provisional,boolean,,false,none,false,,true = rok ještě není v datech celý (ÚZIS doplňuje čtvrtletně),uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,months_covered,integer,months,false,none,false,,"Počet měsíců roku, které soubor NR-04-68 obsahuje",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,region_code,string,,false,none,true,,"NUTS-3 kód kraje předepisujícího poskytovatele, nebo multi (více krajů) či unknown (není v NRPZS)",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,region_name,string,,false,none,false,,Název kraje předepisujícího,uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,device_category,string,,false,none,true,,"Kategorie pomůcky (codelist device_category): insulin_pump, pump_consumables, cgm_sensor, cgm_transmitter_receiver",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,age_group,string,,false,none,true,,Věková skupina pojištěnce: 0-19 nebo 20+ (codelist prescribing_age_group),uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,suppression_flag,string,,false,none,false,,"Příznak ochrany soukromí: none, nebo primary (celý řádek skryt primární či doplňkovou ochranou; příznak je záměrně nerozlišuje)",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,prescribing_sites,integer,sites,true,sdc_under_5,false,,Počet různých předepisujících zdravotnických zařízení (IČZ) v buňce,uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,person_months,integer,person_months,true,sdc_under_5,false,,"Pojištěnec-měsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,mean_monthly_persons,number,persons_per_month,true,sdc_under_5,false,,"Průměr pojištěnců za měsíc: person_months / months_covered; horní odhad počtu lidí, protože člověk s více kódy v měsíci se počítá víckrát",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,quantity,integer,units,true,sdc_under_5,false,,"Vykázané množství (balení nebo kusy, sčitatelné)",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-region,reimbursement_czk,integer,"CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)",true,sdc_under_5,false,,"Úhrada zdravotních pojišťoven v Kč (uhrada_ZP, sčitatelné)",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání prostředku,uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,provisional,boolean,,false,none,false,,true = rok ještě není v datech celý (ÚZIS doplňuje čtvrtletně),uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,months_covered,integer,months,false,none,false,,"Počet měsíců roku, které soubor NR-04-68 obsahuje",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,site_type,string,,false,none,true,,"Typ pracoviště (codelist prescribing_site_type): cds_centre, diabetology, paediatrics, other",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,device_category,string,,false,none,true,,"Kategorie pomůcky (codelist device_category): insulin_pump, pump_consumables, cgm_sensor, cgm_transmitter_receiver",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,age_group,string,,false,none,true,,Věková skupina pojištěnce: 0-19 nebo 20+ (codelist prescribing_age_group),uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,suppression_flag,string,,false,none,false,,"Příznak ochrany soukromí: none, nebo primary (celý řádek skryt primární či doplňkovou ochranou; příznak je záměrně nerozlišuje)",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,prescribing_sites,integer,sites,true,sdc_under_5,false,,Počet různých předepisujících zdravotnických zařízení (IČZ) v buňce,uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,person_months,integer,person_months,true,sdc_under_5,false,,"Pojištěnec-měsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,mean_monthly_persons,number,persons_per_month,true,sdc_under_5,false,,"Průměr pojištěnců za měsíc: person_months / months_covered; horní odhad počtu lidí, protože člověk s více kódy v měsíci se počítá víckrát",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,quantity,integer,units,true,sdc_under_5,false,,"Vykázané množství (balení nebo kusy, sčitatelné)",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-device-prescribing-by-site-type,reimbursement_czk,integer,CZK (no VAT: health services are VAT-exempt),true,sdc_under_5,false,,"Úhrada zdravotních pojišťoven v Kč (uhrada_ZP, sčitatelné)",uzis-nr-04-68;uzis-nr-01-06;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-cds-networks-by-region,region_code,string,,false,none,true,t1d-clinics-by-region(region_code),NUTS-3 kód kraje ČR (CZ010 až CZ080),uzis-nr-01-06
+t1d-cds-networks-by-region,region_name,string,,false,none,false,,Název kraje ČR,uzis-nr-01-06
+t1d-cds-networks-by-region,adult_centres,integer,sites,false,none,false,,Dospělá Diabetologická centra ČDS v kraji (celkem 21 v ČR),uzis-nr-01-06
+t1d-cds-networks-by-region,paediatric_centres,integer,sites,false,none,false,,Dětská centra vysoce specializované péče v diabetologii ČDS v kraji (celkem 6 v ČR),uzis-nr-01-06
+t1d-cds-networks-by-region,total_centres,integer,sites,false,none,false,,"Celkem Diabetologických center ČDS v kraji (dospělá + dětská, 27 v ČR)",uzis-nr-01-06
+t1d-cds-networks-by-region,podiatry_sites,integer,sites,false,none,false,,Registrované podiatrické ambulance ČDS v kraji (celkem 45 v ČR),uzis-nr-01-06
+t1d-cds-networks-by-region,education_sites,integer,sites,false,none,false,,Unikátní edukační pracoviště ČDS v kraji po sloučení duplicitní karty (celkem 46 v ČR),uzis-nr-01-06
+t1d-cds-networks-by-region,psychology_sites,integer,sites,false,none,false,,Unikátní psychologické pevné body ČDS v kraji po sloučení duplicitní karty (celkem 29 v ČR),uzis-nr-01-06
+t1d-cds-networks-by-region,psychology_paediatric_sites,integer,sites,false,none,false,,Psychologické pevné body ČDS v kraji výslovně určené i pro děti a dospívající (celkem 7 v ČR),uzis-nr-01-06
+t1d-cds-networks-by-region,nutrition_sites,integer,sites,false,none,false,,"Rozšířené diabetologické ambulance s nutričním terapeutem (projekt ČDS a VZP ČR, celkem 11 v ČR)",uzis-nr-01-06
+t1d-cds-networks-by-region,institutional_network_sites,integer,sites,false,none,false,,Unikátní institucionální místa poskytování v NRPZS (právnické osoby bez osobních titulů) zapojená alespoň do jedné z 5 sítí ČDS,uzis-nr-01-06
+sukl-insulin-dispensing-by-region,year,integer,calendar_year,false,none,true,,Kalendářní rok výdeje,sukl-erecept-vydej;sukl-dlp
+sukl-insulin-dispensing-by-region,month,integer,month (1-12),false,none,true,,Měsíc výdeje (1 až 12),sukl-erecept-vydej;sukl-dlp
+sukl-insulin-dispensing-by-region,insulin_group,string,,false,none,true,,"Skupina inzulinu podle ATC: fast_acting, intermediate, premixed, long_acting, basal_glp1_combo, other",sukl-erecept-vydej;sukl-dlp
+sukl-insulin-dispensing-by-region,container,string,,false,none,true,,"Obal: pen, cartridge, vial, other",sukl-erecept-vydej;sukl-dlp
+sukl-insulin-dispensing-by-region,region_code,string,,false,none,true,,NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko,sukl-erecept-vydej;sukl-dlp
+sukl-insulin-dispensing-by-region,region_name,string,,false,none,false,,"Název kraje, nebo Česko pro celostátní řádek",sukl-erecept-vydej;sukl-dlp
+sukl-insulin-dispensing-by-region,packages,integer,packages,true,sdc_under_5,false,,"Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)",sukl-erecept-vydej;sukl-dlp
+sukl-insulin-dispensing-by-region,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",sukl-erecept-vydej;sukl-dlp
+sukl-glucagon-dispensing-by-region,year,integer,calendar_year,false,none,true,,Kalendářní rok výdeje,sukl-erecept-vydej;sukl-dlp
+sukl-glucagon-dispensing-by-region,form,string,,false,none,true,,Forma glukagonu: injection nebo nasal,sukl-erecept-vydej;sukl-dlp
+sukl-glucagon-dispensing-by-region,months_covered,integer,months,false,none,false,,"Počet měsíců roku, které soubor eRecept obsahuje (pod 12 = neúplný rok)",sukl-erecept-vydej;sukl-dlp
+sukl-glucagon-dispensing-by-region,region_code,string,,false,none,true,,NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko,sukl-erecept-vydej;sukl-dlp
+sukl-glucagon-dispensing-by-region,region_name,string,,false,none,false,,"Název kraje, nebo Česko pro celostátní řádek",sukl-erecept-vydej;sukl-dlp
+sukl-glucagon-dispensing-by-region,packages,integer,packages,true,sdc_under_5,false,,"Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)",sukl-erecept-vydej;sukl-dlp
+sukl-glucagon-dispensing-by-region,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",sukl-erecept-vydej;sukl-dlp

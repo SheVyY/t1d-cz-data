@@ -1,0 +1,155 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-district-rates.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů)",
+  "dc:description": "Přepočet okresní čistě inzulinové kohorty NDR (0–19 let i všechny věky) a registrovaných diabetologických pracovišť (NRPZS) na 100 000 obyvatel pro všech 77 okresů ČR (LAU-1, nejnovější ročník) s 95% Byarovými intervaly spolehlivosti a < 5 SDC ochranou. Střední stav obyvatel k 1. 7. z ČSÚ OBY02D (okres Praha CZ0100 přebírá NUTS-3 CZ010). U menších okresů (Jeseník, Rokycany aj.) vždy sledujte šířku 95% CI.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    },
+    {
+      "@id": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a ČSÚ)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "district_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok (2025)"
+      },
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "NUTS-3 kód kraje"
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název kraje"
+      },
+      {
+        "name": "district_code",
+        "titles": "district_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "LAU-1 kód okresu ČR (77 okresů)"
+      },
+      {
+        "name": "district_name",
+        "titles": "district_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Název okresu"
+      },
+      {
+        "name": "pop_total",
+        "titles": "pop_total",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Střední stav obyvatel okresu k 1. 7. (ČSÚ OBY02D)"
+      },
+      {
+        "name": "pop_0_19",
+        "titles": "pop_0_19",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Střední stav obyvatel 0–19 let v okrese k 1. 7. (ČSÚ OBY02D)"
+      },
+      {
+        "name": "youth_0_19_patients",
+        "titles": "youth_0_19_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Děti a dospívající 0–19 let čistě na inzulinu v NDR (< 5 SDC)"
+      },
+      {
+        "name": "youth_0_19_per_100k",
+        "titles": "youth_0_19_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Prevalence kohorty 0–19 let na 100 000 obyvatel 0–19 let v okrese"
+      },
+      {
+        "name": "youth_0_19_per_100k_ci_low",
+        "titles": "youth_0_19_per_100k_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Dolní mez 95% Byarova CI na 100 000 obyvatel 0–19 let"
+      },
+      {
+        "name": "youth_0_19_per_100k_ci_high",
+        "titles": "youth_0_19_per_100k_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Horní mez 95% Byarova CI na 100 000 obyvatel 0–19 let"
+      },
+      {
+        "name": "insulin_only_all_patients",
+        "titles": "insulin_only_all_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Všichni pacienti čistě na inzulinu v okrese (< 5 SDC)"
+      },
+      {
+        "name": "insulin_only_all_crude_per_100k",
+        "titles": "insulin_only_all_crude_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Hrubá prevalence všech čistě na inzulinu na 100 000 obyvatel okresu"
+      },
+      {
+        "name": "clinics_per_100k",
+        "titles": "clinics_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Registrovaná diabetologická pracoviště (NRPZS) na 100 000 obyvatel okresu"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+      }
+    ]
+  }
+}

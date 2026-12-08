@@ -1,0 +1,191 @@
+// Deterministic legal-citation and external-source truth validators.
+// Used offline in `tests/legal-and-sources.test.ts` (zero unlinked statute citations)
+// and online in `scripts/verify-sources.ts` (`pnpm verify:sources` against e-sbirka.cz JSON API and EUR-Lex).
+
+export interface StatuteSpec {
+  id: string;
+  citation: string;
+  url: string;
+  eSbirkaPath: string | null;
+  lastVerifiedEffectiveFrom: string;
+  expectedTitlePattern: string;
+  requiredSections: string[];
+  requiredContentPatterns: string[];
+  claimSummary: string;
+}
+
+export interface ExternalFactSpec {
+  id: string;
+  url: string;
+  requiredContentPatterns: string[];
+  claimSummary: string;
+}
+
+export interface LegalAndFactsManifest {
+  version: string;
+  verifiedAt: string;
+  statutes: StatuteSpec[];
+  externalFacts: ExternalFactSpec[];
+}
+
+export interface EsbirkaDetail {
+  typZneni?: string;
+  datumUcinnostiZneniOd?: string;
+  uplnaCitace?: string;
+  staleUrl?: string;
+}
+
+export interface VerificationResult {
+  id: string;
+  ok: boolean;
+  errors: string[];
+  warnings: string[];
+  effectiveFrom?: string;
+}
+
+/** Strips HTML tags (including script/style blocks) and decodes common entities for fragment matching. */
+export function stripHtml(html: string): string {
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&sect;|&#167;|&#x0*a7;/gi, "§")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Replaces matched characters with spaces while preserving newlines so line numbers stay exact. */
+function maskPreservingNewlines(match: string): string {
+  return match.replace(/[^\r\n]/g, " ");
+}
+
+/**
+ * Finds Czech statute citations (`N/YYYY Sb.`) or GDPR (`2016/679`) in Markdown/HTML prose
+ * that are not wrapped in a clickable link (`[...](https://...)` or `<a href="...">...</a>`).
+ */
+export function findUnlinkedStatuteCitations(content: string, fileName: string): string[] {
+  // Mask fenced code blocks, official Markdown/HTML links, and bare URLs while keeping exact line numbers.
+  const scrubbed = content
+    .replace(/```[\s\S]*?```/g, maskPreservingNewlines)
+    .replace(
+      /\[[^\]]*\]\(https:\/\/(?:www\.e-sbirka\.cz|eur-lex\.europa\.eu)[^)]+\)/g,
+      maskPreservingNewlines
+    )
+    .replace(
+      /<a\b[^>]*href="https:\/\/(?:www\.e-sbirka\.cz|eur-lex\.europa\.eu)[^"]*"[^>]*>[^<]*<\/a\s*>/gi,
+      maskPreservingNewlines
+    )
+    .replace(
+      /https:\/\/(?:www\.e-sbirka\.cz|eur-lex\.europa\.eu)[^\s)"'<>`]+/g,
+      maskPreservingNewlines
+    );
+
+  const findings: string[] = [];
+  const lines = scrubbed.split(/\r?\n/);
+  const citationRe = /\b(\d{1,4}\/\d{4}\s*Sb\.|2016\/679\b)/g;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]!;
+    for (const m of line.matchAll(citationRe)) {
+      findings.push(`${fileName}:${i + 1}: unlinked legal citation "${m[1]}"`);
+    }
+  }
+  return findings;
+}
+
+/** Extracts all unique e-sbirka.cz and EUR-Lex URLs referenced in a document. */
+export function extractCitedLegalUrls(content: string): string[] {
+  const urls = new Set<string>();
+  for (const m of content.matchAll(
+    /https:\/\/(?:www\.e-sbirka\.cz\/sb\/\d{4}\/\d+|eur-lex\.europa\.eu\/eli\/reg\/\d{4}\/\d+\/oj)/g
+  )) {
+    urls.add(m[0]);
+  }
+  return [...urls].sort();
+}
+
+/**
+ * Validates an e-sbirka.cz JSON detail response and fragment texts against a StatuteSpec.
+ * Fails if the act is not active (`AKTUALNI`), the official citation drifted, a cited section
+ * is missing, or any required statutory figure/clause is absent; warns if a newer amendment took effect.
+ */
+export function validateEsbirkaResponse(
+  statute: StatuteSpec,
+  detail: EsbirkaDetail,
+  fragmentTexts: string[]
+): VerificationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  if (detail.typZneni !== "AKTUALNI") {
+    errors.push(`expected typZneni="AKTUALNI", got "${detail.typZneni ?? "missing"}"`);
+  }
+
+  const fullCitation = detail.uplnaCitace ?? "";
+  if (!new RegExp(statute.expectedTitlePattern, "i").test(fullCitation)) {
+    errors.push(
+      `official title "${fullCitation}" does not match /${statute.expectedTitlePattern}/i`
+    );
+  }
+
+  if (
+    detail.datumUcinnostiZneniOd &&
+    detail.datumUcinnostiZneniOd > statute.lastVerifiedEffectiveFrom
+  ) {
+    warnings.push(
+      `newer amendment effective from ${detail.datumUcinnostiZneniOd} (last verified ${statute.lastVerifiedEffectiveFrom}); review cited clauses`
+    );
+  }
+
+  const joined = fragmentTexts.join("\n");
+  for (const sec of statute.requiredSections) {
+    const headingFound = fragmentTexts.some((t) => t === `§ ${sec}` || t.startsWith(`§ ${sec} `));
+    if (!headingFound) {
+      errors.push(`cited section "§ ${sec}" not found in current e-sbirka fragments`);
+    }
+  }
+
+  for (const pattern of statute.requiredContentPatterns) {
+    if (!new RegExp(pattern, "i").test(joined)) {
+      errors.push(`required statutory clause /${pattern}/i not found in current text`);
+    }
+  }
+
+  return {
+    id: statute.id,
+    ok: errors.length === 0,
+    errors,
+    warnings,
+    effectiveFrom: detail.datumUcinnostiZneniOd,
+  };
+}
+
+/**
+ * Validates a fetched HTML/text page against an ExternalFactSpec or EUR-Lex statute.
+ * Catches soft-404 pages and homepage redirects that return HTTP 200 without the cited content.
+ */
+export function validateHtmlContentClaim(
+  spec: { id: string; requiredContentPatterns: string[] },
+  status: number,
+  body: string
+): VerificationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  if (status === 202 && body.trim().length === 0) {
+    warnings.push(
+      "HTTP 202 empty anti-bot WAF challenge; content could not be inspected in this run"
+    );
+    return { id: spec.id, ok: true, errors, warnings };
+  }
+  if (status < 200 || status >= 300) {
+    errors.push(`HTTP ${status} (expected 2xx)`);
+  } else {
+    for (const pattern of spec.requiredContentPatterns) {
+      if (!new RegExp(pattern, "i").test(body)) {
+        errors.push(`expected content pattern /${pattern}/i missing from live page`);
+      }
+    }
+  }
+  return { id: spec.id, ok: errors.length === 0, errors, warnings };
+}

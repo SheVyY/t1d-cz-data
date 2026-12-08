@@ -1,0 +1,771 @@
+year,region_code,region_name,district_code,district_name,category,total_packages,same_district_prescribed_packages,out_of_district_prescribed_packages,out_of_district_prescribing_pct,out_of_region_prescribing_pct,out_of_district_dispensing_pct,top_dest_district_code,top_dest_district_name,top_dest_share_pct,national_out_of_district_prescribing_pct,suppression_flag
+2025,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,cgm_sensor,141856,137075,4781,3.37,3.37,40.16,CZ020A,Praha-západ,0.34,40.34,none
+2025,CZ020,Středočeský kraj,CZ0201,Benešov,cgm_sensor,8438,1965,6473,76.71,74.59,99.29,CZ0100,Hlavní město Praha,72.9,40.34,none
+2025,CZ020,Středočeský kraj,CZ0202,Beroun,cgm_sensor,9392,1942,7450,79.32,77.7,92.1,CZ0100,Hlavní město Praha,71.03,40.34,none
+2025,CZ020,Středočeský kraj,CZ0203,Kladno,cgm_sensor,17835,8703,9132,51.2,49.76,100,CZ0100,Hlavní město Praha,47.79,40.34,none
+2025,CZ020,Středočeský kraj,CZ0204,Kolín,cgm_sensor,10133,3052,7081,69.88,65.14,100,CZ0100,Hlavní město Praha,62.6,40.34,none
+2025,CZ020,Středočeský kraj,CZ0205,Kutná Hora,cgm_sensor,7178,1293,5885,81.99,72.54,100,CZ0100,Hlavní město Praha,61.16,40.34,none
+2025,CZ020,Středočeský kraj,CZ0206,Mělník,cgm_sensor,11541,3027,8514,73.77,68.06,100,CZ0100,Hlavní město Praha,66.17,40.34,none
+2025,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,cgm_sensor,13019,8690,4329,33.25,31.21,100,CZ0100,Hlavní město Praha,23.6,40.34,none
+2025,CZ020,Středočeský kraj,CZ0208,Nymburk,cgm_sensor,10405,2447,7958,76.48,66.43,99.85,CZ0100,Hlavní město Praha,62.02,40.34,none
+2025,CZ020,Středočeský kraj,CZ0209,Praha-východ,cgm_sensor,21108,1756,19352,91.68,89.69,100,CZ0100,Hlavní město Praha,88.44,40.34,none
+2025,CZ020,Středočeský kraj,CZ020A,Praha-západ,cgm_sensor,17411,740,16671,95.75,92.8,100,CZ0100,Hlavní město Praha,91.68,40.34,none
+2025,CZ020,Středočeský kraj,CZ020B,Příbram,cgm_sensor,11924,4329,7595,63.7,53.62,,CZ0100,Hlavní město Praha,49.28,40.34,partial
+2025,CZ020,Středočeský kraj,CZ020C,Rakovník,cgm_sensor,6894,1957,4937,71.61,58.65,100,CZ0100,Hlavní město Praha,53.12,40.34,none
+2025,CZ031,Jihočeský kraj,CZ0311,České Budějovice,cgm_sensor,18231,15477,2754,15.11,12.45,100,CZ0100,Hlavní město Praha,10.37,40.34,none
+2025,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,cgm_sensor,5047,1961,3086,61.15,5.17,100,CZ0311,České Budějovice,55.74,40.34,none
+2025,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,cgm_sensor,8554,3535,5019,58.67,20.69,100,CZ0311,České Budějovice,37.61,40.34,none
+2025,CZ031,Jihočeský kraj,CZ0314,Písek,cgm_sensor,7241,3497,3744,51.71,32.04,,CZ0100,Hlavní město Praha,27.08,40.34,partial
+2025,CZ031,Jihočeský kraj,CZ0315,Prachatice,cgm_sensor,3928,1169,2759,70.24,12.25,96.97,CZ0311,České Budějovice,53.41,40.34,none
+2025,CZ031,Jihočeský kraj,CZ0316,Strakonice,cgm_sensor,5802,3197,2605,44.9,26.15,100,CZ0311,České Budějovice,16.17,40.34,none
+2025,CZ031,Jihočeský kraj,CZ0317,Tábor,cgm_sensor,10070,4769,5301,52.64,28.46,99.81,CZ0100,Hlavní město Praha,26.1,40.34,none
+2025,CZ032,Plzeňský kraj,CZ0321,Domažlice,cgm_sensor,4090,781,3309,80.9,7.38,,CZ0323,Plzeň-město,65.04,40.34,partial
+2025,CZ032,Plzeňský kraj,CZ0322,Klatovy,cgm_sensor,9154,5332,3822,41.75,11.35,100,CZ0323,Plzeň-město,28.81,40.34,none
+2025,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,cgm_sensor,20235,18520,1715,8.48,7.14,95.58,CZ0100,Hlavní město Praha,5.75,40.34,none
+2025,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,cgm_sensor,7757,1305,6452,83.18,1.66,100,CZ0323,Plzeň-město,78.94,40.34,none
+2025,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,cgm_sensor,9829,721,9108,92.66,4.63,99.52,CZ0323,Plzeň-město,87.65,40.34,none
+2025,CZ032,Plzeňský kraj,CZ0326,Rokycany,cgm_sensor,4819,331,4488,93.13,16.64,100,CZ0323,Plzeň-město,75.56,40.34,none
+2025,CZ032,Plzeňský kraj,CZ0327,Tachov,cgm_sensor,5287,1353,3934,74.41,4.96,98.88,CZ0323,Plzeň-město,68.32,40.34,none
+2025,CZ041,Karlovarský kraj,CZ0411,Cheb,cgm_sensor,6957,4586,2371,34.08,26.76,100,CZ0323,Plzeň-město,15.18,40.34,none
+2025,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,cgm_sensor,14893,13146,1747,11.73,9.82,100,CZ0100,Hlavní město Praha,5.21,40.34,none
+2025,CZ041,Karlovarský kraj,CZ0413,Sokolov,cgm_sensor,6313,1808,4505,71.36,19.83,100,CZ0412,Karlovy Vary,48.19,40.34,none
+2025,CZ042,Ústecký kraj,CZ0421,Děčín,cgm_sensor,11817,5376,6441,54.51,24.15,100,CZ0427,Ústí nad Labem,29.91,40.34,none
+2025,CZ042,Ústecký kraj,CZ0422,Chomutov,cgm_sensor,11428,5513,5915,51.76,33.24,100,CZ0100,Hlavní město Praha,17.54,40.34,none
+2025,CZ042,Ústecký kraj,CZ0423,Litoměřice,cgm_sensor,10594,3189,7405,69.9,32.74,99.84,CZ0427,Ústí nad Labem,36.43,40.34,none
+2025,CZ042,Ústecký kraj,CZ0424,Louny,cgm_sensor,7000,2803,4197,59.96,38.84,100,CZ0100,Hlavní město Praha,29.41,40.34,none
+2025,CZ042,Ústecký kraj,CZ0425,Most,cgm_sensor,7724,1994,5730,74.18,29.09,100,CZ0427,Ústí nad Labem,38.68,40.34,none
+2025,CZ042,Ústecký kraj,CZ0426,Teplice,cgm_sensor,10402,2016,8386,80.62,20.87,100,CZ0427,Ústí nad Labem,56.92,40.34,none
+2025,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,cgm_sensor,10549,9764,785,7.44,5.15,99.95,CZ0100,Hlavní město Praha,4.03,40.34,none
+2025,CZ051,Liberecký kraj,CZ0511,Česká Lípa,cgm_sensor,9119,3915,5204,57.07,50.97,100,CZ0427,Ústí nad Labem,23.19,40.34,none
+2025,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,cgm_sensor,9597,5917,3680,38.35,22.31,100,CZ0100,Hlavní město Praha,16.04,40.34,none
+2025,CZ051,Liberecký kraj,CZ0513,Liberec,cgm_sensor,16547,12064,4483,27.09,21.86,100,CZ0100,Hlavní město Praha,17.56,40.34,none
+2025,CZ051,Liberecký kraj,CZ0514,Semily,cgm_sensor,7162,3291,3871,54.05,36.01,98.67,CZ0513,Liberec,16.31,40.34,none
+2025,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,cgm_sensor,19165,16788,2377,12.4,9.81,,CZ0100,Hlavní město Praha,8.04,40.34,partial
+2025,CZ052,Královéhradecký kraj,CZ0522,Jičín,cgm_sensor,7178,2981,4197,58.47,27.12,97.9,CZ0521,Hradec Králové,27.35,40.34,none
+2025,CZ052,Královéhradecký kraj,CZ0523,Náchod,cgm_sensor,11488,7952,3536,30.78,9.35,99.37,CZ0521,Hradec Králové,14.29,40.34,none
+2025,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,cgm_sensor,7490,3814,3676,49.08,10.24,99.92,CZ0521,Hradec Králové,35.23,40.34,none
+2025,CZ052,Královéhradecký kraj,CZ0525,Trutnov,cgm_sensor,13060,9784,3276,25.08,11.45,99.58,CZ0521,Hradec Králové,9.63,40.34,none
+2025,CZ053,Pardubický kraj,CZ0531,Chrudim,cgm_sensor,10718,5887,4831,45.07,22.43,45.2,CZ0532,Pardubice,21.9,40.34,none
+2025,CZ053,Pardubický kraj,CZ0532,Pardubice,cgm_sensor,16895,12425,4470,26.46,23.77,98.85,CZ0521,Hradec Králové,12.86,40.34,none
+2025,CZ053,Pardubický kraj,CZ0533,Svitavy,cgm_sensor,9805,5673,4132,42.14,36.64,100,CZ0521,Hradec Králové,13.97,40.34,none
+2025,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,cgm_sensor,11431,6076,5355,46.85,36.24,99.19,CZ0521,Hradec Králové,18.5,40.34,none
+2025,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,cgm_sensor,10300,5038,5262,51.09,24.67,98.66,CZ0632,Jihlava,24.96,40.34,none
+2025,CZ063,Kraj Vysočina,CZ0632,Jihlava,cgm_sensor,10485,9266,1219,11.63,10.01,99.74,CZ0100,Hlavní město Praha,7.01,40.34,none
+2025,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,cgm_sensor,7890,3740,4150,52.6,33.32,100,CZ0100,Hlavní město Praha,21.65,40.34,none
+2025,CZ063,Kraj Vysočina,CZ0634,Třebíč,cgm_sensor,7502,3493,4009,53.44,32.28,99.92,CZ0632,Jihlava,20.73,40.34,none
+2025,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,cgm_sensor,10255,5389,4866,47.45,23.38,99.51,CZ0642,Brno-město,17.44,40.34,none
+2025,CZ064,Jihomoravský kraj,CZ0641,Blansko,cgm_sensor,11252,4198,7054,62.69,7.56,100,CZ0642,Brno-město,54.91,40.34,none
+2025,CZ064,Jihomoravský kraj,CZ0642,Brno-město,cgm_sensor,34892,32448,2444,7,5.44,99.51,CZ0100,Hlavní město Praha,2.39,40.34,none
+2025,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,cgm_sensor,20725,2473,18252,88.07,4.44,100,CZ0642,Brno-město,82.88,40.34,none
+2025,CZ064,Jihomoravský kraj,CZ0644,Břeclav,cgm_sensor,9158,2635,6523,71.23,5.97,100,CZ0642,Brno-město,55.37,40.34,none
+2025,CZ064,Jihomoravský kraj,CZ0645,Hodonín,cgm_sensor,12253,8268,3985,32.52,8.85,100,CZ0642,Brno-město,22.63,40.34,none
+2025,CZ064,Jihomoravský kraj,CZ0646,Vyškov,cgm_sensor,9138,1912,7226,79.08,9.76,100,CZ0642,Brno-město,64.07,40.34,none
+2025,CZ064,Jihomoravský kraj,CZ0647,Znojmo,cgm_sensor,10350,7894,2456,23.73,7.93,100,CZ0642,Brno-město,15.41,40.34,none
+2025,CZ071,Olomoucký kraj,CZ0711,Jeseník,cgm_sensor,3216,1366,1850,57.52,13.5,100,CZ0712,Olomouc,37.69,40.34,none
+2025,CZ071,Olomoucký kraj,CZ0712,Olomouc,cgm_sensor,24748,23652,1096,4.43,3.65,85.64,CZ0100,Hlavní město Praha,1.82,40.34,none
+2025,CZ071,Olomoucký kraj,CZ0713,Prostějov,cgm_sensor,9810,3476,6334,64.57,10.85,100,CZ0712,Olomouc,53.39,40.34,none
+2025,CZ071,Olomoucký kraj,CZ0714,Přerov,cgm_sensor,12942,5662,7280,56.25,9.42,100,CZ0712,Olomouc,44.46,40.34,none
+2025,CZ071,Olomoucký kraj,CZ0715,Šumperk,cgm_sensor,11205,4446,6759,60.32,4.87,100,CZ0712,Olomouc,55,40.34,none
+2025,CZ072,Zlínský kraj,CZ0721,Kroměříž,cgm_sensor,9024,4712,4312,47.78,28.01,99.67,CZ0724,Zlín,19.15,40.34,none
+2025,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,cgm_sensor,13164,8519,4645,35.29,14.3,99.93,CZ0724,Zlín,20.78,40.34,none
+2025,CZ072,Zlínský kraj,CZ0723,Vsetín,cgm_sensor,9926,2782,7144,71.97,41.12,99.8,CZ0724,Zlín,29.24,40.34,none
+2025,CZ072,Zlínský kraj,CZ0724,Zlín,cgm_sensor,16928,14480,2448,14.46,9.47,,CZ0100,Hlavní město Praha,3.31,40.34,partial
+2025,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,cgm_sensor,9675,5458,4217,43.58,24.09,100,CZ0712,Olomouc,19.96,40.34,none
+2025,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,cgm_sensor,17767,11123,6644,37.4,5.74,99.72,CZ0806,Ostrava-město,28.67,40.34,none
+2025,CZ080,Moravskoslezský kraj,CZ0803,Karviná,cgm_sensor,19175,10334,8841,46.11,3.99,98.83,CZ0806,Ostrava-město,37.38,40.34,none
+2025,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,cgm_sensor,12088,6227,5861,48.49,10.14,99.83,CZ0806,Ostrava-město,33.69,40.34,none
+2025,CZ080,Moravskoslezský kraj,CZ0805,Opava,cgm_sensor,14207,8085,6122,43.09,5.36,87.46,CZ0806,Ostrava-město,33.25,40.34,none
+2025,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,cgm_sensor,28646,26518,2128,7.43,3.01,91.63,CZ0803,Karviná,1.85,40.34,none
+2025,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,insulin_pump,540,527,13,2.41,2.41,43.15,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ0201,Benešov,insulin_pump,41,0,41,100,100,100,CZ0100,Hlavní město Praha,100,54.87,none
+2025,CZ020,Středočeský kraj,CZ0202,Beroun,insulin_pump,37,,,,,75.68,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ0203,Kladno,insulin_pump,76,21,55,72.37,72.37,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ0204,Kolín,insulin_pump,52,14,38,73.08,,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ0205,Kutná Hora,insulin_pump,23,,,,,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ0206,Mělník,insulin_pump,36,6,30,83.33,83.33,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,insulin_pump,53,33,20,37.74,37.74,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ0208,Nymburk,insulin_pump,46,,,,,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ0209,Praha-východ,insulin_pump,99,,,,,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ020A,Praha-západ,insulin_pump,83,0,83,100,,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ020B,Příbram,insulin_pump,44,,,,,100,,,,54.87,partial
+2025,CZ020,Středočeský kraj,CZ020C,Rakovník,insulin_pump,24,,,,,100,,,,54.87,partial
+2025,CZ031,Jihočeský kraj,CZ0311,České Budějovice,insulin_pump,59,47,12,20.34,20.34,100,,,,54.87,partial
+2025,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,insulin_pump,12,0,12,100,,100,,,,54.87,partial
+2025,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,insulin_pump,20,,,,,100,,,,54.87,partial
+2025,CZ031,Jihočeský kraj,CZ0314,Písek,insulin_pump,24,,,,,100,,,,54.87,partial
+2025,CZ031,Jihočeský kraj,CZ0315,Prachatice,insulin_pump,16,0,16,100,0,100,CZ0311,České Budějovice,100,54.87,none
+2025,CZ031,Jihočeský kraj,CZ0316,Strakonice,insulin_pump,13,0,13,100,53.85,100,CZ0311,České Budějovice,46.15,54.87,none
+2025,CZ031,Jihočeský kraj,CZ0317,Tábor,insulin_pump,30,,,,,100,,,,54.87,partial
+2025,CZ032,Plzeňský kraj,CZ0321,Domažlice,insulin_pump,16,0,16,100,,100,,,,54.87,partial
+2025,CZ032,Plzeňský kraj,CZ0322,Klatovy,insulin_pump,14,,,,,100,,,,54.87,partial
+2025,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,insulin_pump,80,72,8,10,,100,,,,54.87,partial
+2025,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,insulin_pump,25,0,25,100,0,100,CZ0323,Plzeň-město,100,54.87,none
+2025,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,insulin_pump,30,0,30,100,,100,,,,54.87,partial
+2025,CZ032,Plzeňský kraj,CZ0326,Rokycany,insulin_pump,14,0,14,100,,100,,,,54.87,partial
+2025,CZ032,Plzeňský kraj,CZ0327,Tachov,insulin_pump,19,0,19,100,0,100,CZ0323,Plzeň-město,100,54.87,none
+2025,CZ041,Karlovarský kraj,CZ0411,Cheb,insulin_pump,20,,,,,100,,,,54.87,partial
+2025,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,insulin_pump,54,46,8,14.81,14.81,100,,,,54.87,partial
+2025,CZ041,Karlovarský kraj,CZ0413,Sokolov,insulin_pump,17,0,17,100,35.29,100,CZ0412,Karlovy Vary,64.71,54.87,none
+2025,CZ042,Ústecký kraj,CZ0421,Děčín,insulin_pump,46,17,29,63.04,32.61,100,CZ0427,Ústí nad Labem,30.43,54.87,none
+2025,CZ042,Ústecký kraj,CZ0422,Chomutov,insulin_pump,50,0,50,100,46,100,,,,54.87,partial
+2025,CZ042,Ústecký kraj,CZ0423,Litoměřice,insulin_pump,35,,,,,100,,,,54.87,partial
+2025,CZ042,Ústecký kraj,CZ0424,Louny,insulin_pump,26,,,,,100,,,,54.87,partial
+2025,CZ042,Ústecký kraj,CZ0425,Most,insulin_pump,40,,,,,100,,,,54.87,partial
+2025,CZ042,Ústecký kraj,CZ0426,Teplice,insulin_pump,36,,,,,100,,,,54.87,partial
+2025,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,insulin_pump,35,,,,,100,,,,54.87,partial
+2025,CZ051,Liberecký kraj,CZ0511,Česká Lípa,insulin_pump,37,12,25,67.57,,100,CZ0427,Ústí nad Labem,40.54,54.87,partial
+2025,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,insulin_pump,39,16,23,58.97,41.03,100,CZ0100,Hlavní město Praha,20.51,54.87,none
+2025,CZ051,Liberecký kraj,CZ0513,Liberec,insulin_pump,67,29,38,56.72,47.76,100,CZ0100,Hlavní město Praha,26.87,54.87,none
+2025,CZ051,Liberecký kraj,CZ0514,Semily,insulin_pump,20,8,12,60,,100,CZ0100,Hlavní město Praha,35,54.87,partial
+2025,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,insulin_pump,70,59,11,15.71,,100,,,,54.87,partial
+2025,CZ052,Královéhradecký kraj,CZ0522,Jičín,insulin_pump,15,0,15,100,40,100,CZ0521,Hradec Králové,60,54.87,none
+2025,CZ052,Královéhradecký kraj,CZ0523,Náchod,insulin_pump,41,25,16,39.02,14.63,100,,,,54.87,partial
+2025,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,insulin_pump,28,7,21,75,17.86,100,,,,54.87,partial
+2025,CZ052,Královéhradecký kraj,CZ0525,Trutnov,insulin_pump,38,29,9,23.68,,100,,,,54.87,partial
+2025,CZ053,Pardubický kraj,CZ0531,Chrudim,insulin_pump,56,36,20,35.71,14.29,100,CZ0532,Pardubice,21.43,54.87,none
+2025,CZ053,Pardubický kraj,CZ0532,Pardubice,insulin_pump,57,31,26,45.61,,100,CZ0521,Hradec Králové,22.81,54.87,partial
+2025,CZ053,Pardubický kraj,CZ0533,Svitavy,insulin_pump,37,12,25,67.57,,100,CZ0521,Hradec Králové,27.03,54.87,partial
+2025,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,insulin_pump,34,14,20,58.82,41.18,100,CZ0521,Hradec Králové,23.53,54.87,none
+2025,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,insulin_pump,40,15,25,62.5,30,100,CZ0632,Jihlava,32.5,54.87,none
+2025,CZ063,Kraj Vysočina,CZ0632,Jihlava,insulin_pump,46,39,7,15.22,15.22,100,CZ0100,Hlavní město Praha,15.22,54.87,none
+2025,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,insulin_pump,24,0,24,100,54.17,100,CZ0632,Jihlava,45.83,54.87,none
+2025,CZ063,Kraj Vysočina,CZ0634,Třebíč,insulin_pump,29,9,20,68.97,41.38,100,CZ0632,Jihlava,27.59,54.87,none
+2025,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,insulin_pump,36,12,24,66.67,25,100,,,,54.87,partial
+2025,CZ064,Jihomoravský kraj,CZ0641,Blansko,insulin_pump,29,,,,,100,,,,54.87,partial
+2025,CZ064,Jihomoravský kraj,CZ0642,Brno-město,insulin_pump,121,114,7,5.79,5.79,81.82,,,,54.87,partial
+2025,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,insulin_pump,78,0,78,100,,100,,,,54.87,partial
+2025,CZ064,Jihomoravský kraj,CZ0644,Břeclav,insulin_pump,34,0,34,100,,100,CZ0642,Brno-město,82.35,54.87,partial
+2025,CZ064,Jihomoravský kraj,CZ0645,Hodonín,insulin_pump,25,,,,,100,,,,54.87,partial
+2025,CZ064,Jihomoravský kraj,CZ0646,Vyškov,insulin_pump,29,0,29,100,,100,,,,54.87,partial
+2025,CZ064,Jihomoravský kraj,CZ0647,Znojmo,insulin_pump,14,,,,,100,,,,54.87,partial
+2025,CZ071,Olomoucký kraj,CZ0711,Jeseník,insulin_pump,13,0,13,100,,100,,,,54.87,partial
+2025,CZ071,Olomoucký kraj,CZ0712,Olomouc,insulin_pump,101,,,,,100,,,,54.87,partial
+2025,CZ071,Olomoucký kraj,CZ0713,Prostějov,insulin_pump,37,0,37,100,18.92,100,CZ0712,Olomouc,81.08,54.87,none
+2025,CZ071,Olomoucký kraj,CZ0714,Přerov,insulin_pump,56,,,,,100,,,,54.87,partial
+2025,CZ071,Olomoucký kraj,CZ0715,Šumperk,insulin_pump,33,,,,,100,,,,54.87,partial
+2025,CZ072,Zlínský kraj,CZ0721,Kroměříž,insulin_pump,29,,,,,100,,,,54.87,partial
+2025,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,insulin_pump,34,12,22,64.71,14.71,100,CZ0724,Zlín,50,54.87,none
+2025,CZ072,Zlínský kraj,CZ0723,Vsetín,insulin_pump,31,0,31,100,67.74,100,CZ0724,Zlín,32.26,54.87,none
+2025,CZ072,Zlínský kraj,CZ0724,Zlín,insulin_pump,45,36,9,20,,100,,,,54.87,partial
+2025,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,insulin_pump,27,5,22,81.48,51.85,100,,,,54.87,partial
+2025,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,insulin_pump,56,29,27,48.21,,100,CZ0806,Ostrava-město,37.5,54.87,partial
+2025,CZ080,Moravskoslezský kraj,CZ0803,Karviná,insulin_pump,57,20,37,64.91,8.77,100,,,,54.87,partial
+2025,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,insulin_pump,42,10,32,76.19,14.29,100,CZ0806,Ostrava-město,61.9,54.87,none
+2025,CZ080,Moravskoslezský kraj,CZ0805,Opava,insulin_pump,53,26,27,50.94,,,CZ0806,Ostrava-město,39.62,54.87,partial
+2025,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,insulin_pump,84,77,7,8.33,,100,,,,54.87,partial
+2024,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,cgm_sensor,132850,128497,4353,3.28,3.28,37.68,CZ0203,Kladno,0.42,40.38,none
+2024,CZ020,Středočeský kraj,CZ0201,Benešov,cgm_sensor,7608,1615,5993,78.77,77.18,99.47,CZ0100,Hlavní město Praha,75.5,40.38,none
+2024,CZ020,Středočeský kraj,CZ0202,Beroun,cgm_sensor,8454,1777,6677,78.98,77.25,95.84,CZ0100,Hlavní město Praha,72.65,40.38,none
+2024,CZ020,Středočeský kraj,CZ0203,Kladno,cgm_sensor,16336,8048,8288,50.73,49.37,100,CZ0100,Hlavní město Praha,47.67,40.38,none
+2024,CZ020,Středočeský kraj,CZ0204,Kolín,cgm_sensor,9164,2750,6414,69.99,66.89,100,CZ0100,Hlavní město Praha,63.68,40.38,none
+2024,CZ020,Středočeský kraj,CZ0205,Kutná Hora,cgm_sensor,6493,1066,5427,83.58,75.03,100,CZ0100,Hlavní město Praha,62.19,40.38,none
+2024,CZ020,Středočeský kraj,CZ0206,Mělník,cgm_sensor,10302,2431,7871,76.4,72.38,99.82,CZ0100,Hlavní město Praha,71.03,40.38,none
+2024,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,cgm_sensor,12555,8288,4267,33.99,32.09,99.91,CZ0100,Hlavní město Praha,23.7,40.38,none
+2024,CZ020,Středočeský kraj,CZ0208,Nymburk,cgm_sensor,9778,2348,7430,75.99,65.42,100,CZ0100,Hlavní město Praha,61.71,40.38,none
+2024,CZ020,Středočeský kraj,CZ0209,Praha-východ,cgm_sensor,18729,1368,17361,92.7,90.17,100,CZ0100,Hlavní město Praha,89.2,40.38,none
+2024,CZ020,Středočeský kraj,CZ020A,Praha-západ,cgm_sensor,16385,469,15916,97.14,94.42,,CZ0100,Hlavní město Praha,93.84,40.38,partial
+2024,CZ020,Středočeský kraj,CZ020B,Příbram,cgm_sensor,10586,4191,6395,60.41,51.55,99.94,CZ0100,Hlavní město Praha,48.54,40.38,none
+2024,CZ020,Středočeský kraj,CZ020C,Rakovník,cgm_sensor,6014,1750,4264,70.9,57.6,99.63,CZ0100,Hlavní město Praha,52.26,40.38,none
+2024,CZ031,Jihočeský kraj,CZ0311,České Budějovice,cgm_sensor,16639,14142,2497,15.01,12.22,100,CZ0100,Hlavní město Praha,10.11,40.38,none
+2024,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,cgm_sensor,4680,1736,2944,62.9,3.33,100,CZ0311,České Budějovice,58.72,40.38,none
+2024,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,cgm_sensor,7664,3091,4573,59.67,21.74,100,CZ0311,České Budějovice,37.62,40.38,none
+2024,CZ031,Jihočeský kraj,CZ0314,Písek,cgm_sensor,6917,3523,3394,49.07,31.2,100,CZ0100,Hlavní město Praha,25.91,40.38,none
+2024,CZ031,Jihočeský kraj,CZ0315,Prachatice,cgm_sensor,3734,1006,2728,73.06,13.02,96.41,CZ0311,České Budějovice,55.41,40.38,none
+2024,CZ031,Jihočeský kraj,CZ0316,Strakonice,cgm_sensor,5427,2919,2508,46.21,28.75,99.72,CZ0100,Hlavní město Praha,19.09,40.38,none
+2024,CZ031,Jihočeský kraj,CZ0317,Tábor,cgm_sensor,9397,4359,5038,53.61,29.85,100,CZ0100,Hlavní město Praha,27.24,40.38,none
+2024,CZ032,Plzeňský kraj,CZ0321,Domažlice,cgm_sensor,3596,707,2889,80.34,9.04,99.44,CZ0323,Plzeň-město,63.77,40.38,none
+2024,CZ032,Plzeňský kraj,CZ0322,Klatovy,cgm_sensor,8873,5323,3550,40.01,10.35,100,CZ0323,Plzeň-město,28.11,40.38,none
+2024,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,cgm_sensor,18726,17133,1593,8.51,7.39,95.71,CZ0100,Hlavní město Praha,5.92,40.38,none
+2024,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,cgm_sensor,6953,1088,5865,84.35,2.21,100,CZ0323,Plzeň-město,79.97,40.38,none
+2024,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,cgm_sensor,9020,551,8469,93.89,5.14,99.81,CZ0323,Plzeň-město,88.75,40.38,none
+2024,CZ032,Plzeňský kraj,CZ0326,Rokycany,cgm_sensor,4423,146,4277,96.7,18.92,100,CZ0323,Plzeň-město,76.76,40.38,none
+2024,CZ032,Plzeňský kraj,CZ0327,Tachov,cgm_sensor,4963,1370,3593,72.4,6.15,99.6,CZ0323,Plzeň-město,65.22,40.38,none
+2024,CZ041,Karlovarský kraj,CZ0411,Cheb,cgm_sensor,6482,4201,2281,35.19,27.24,100,CZ0323,Plzeň-město,15.52,40.38,none
+2024,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,cgm_sensor,13335,11537,1798,13.48,11.67,99.93,CZ0100,Hlavní město Praha,5.9,40.38,none
+2024,CZ041,Karlovarský kraj,CZ0413,Sokolov,cgm_sensor,5575,2049,3526,63.25,23.17,100,CZ0412,Karlovy Vary,36.99,40.38,none
+2024,CZ042,Ústecký kraj,CZ0421,Děčín,cgm_sensor,10465,3970,6495,62.06,26.36,100,CZ0427,Ústí nad Labem,35.47,40.38,none
+2024,CZ042,Ústecký kraj,CZ0422,Chomutov,cgm_sensor,10221,5268,4953,48.46,31.75,100,CZ0100,Hlavní město Praha,15.9,40.38,none
+2024,CZ042,Ústecký kraj,CZ0423,Litoměřice,cgm_sensor,9402,2547,6855,72.91,35.28,100,CZ0427,Ústí nad Labem,37.24,40.38,none
+2024,CZ042,Ústecký kraj,CZ0424,Louny,cgm_sensor,6524,2707,3817,58.51,37.88,100,CZ0100,Hlavní město Praha,28.17,40.38,none
+2024,CZ042,Ústecký kraj,CZ0425,Most,cgm_sensor,5988,898,5090,85,35.73,100,CZ0427,Ústí nad Labem,42.13,40.38,none
+2024,CZ042,Ústecký kraj,CZ0426,Teplice,cgm_sensor,9529,1626,7903,82.94,21.29,99.92,CZ0427,Ústí nad Labem,59.5,40.38,none
+2024,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,cgm_sensor,9336,8756,580,6.21,4.63,99.81,CZ0100,Hlavní město Praha,3.43,40.38,none
+2024,CZ051,Liberecký kraj,CZ0511,Česká Lípa,cgm_sensor,8074,3666,4408,54.59,51.15,100,CZ0427,Ústí nad Labem,24.36,40.38,none
+2024,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,cgm_sensor,8839,5530,3309,37.44,21.8,100,CZ0100,Hlavní město Praha,16.97,40.38,none
+2024,CZ051,Liberecký kraj,CZ0513,Liberec,cgm_sensor,15107,10750,4357,28.84,23.98,100,CZ0100,Hlavní město Praha,19.38,40.38,none
+2024,CZ051,Liberecký kraj,CZ0514,Semily,cgm_sensor,6507,2916,3591,55.19,35.56,100,CZ0513,Liberec,17.38,40.38,none
+2024,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,cgm_sensor,17083,14817,2266,13.26,10.47,100,CZ0100,Hlavní město Praha,8.22,40.38,none
+2024,CZ052,Královéhradecký kraj,CZ0522,Jičín,cgm_sensor,6367,2616,3751,58.91,24.84,98.98,CZ0521,Hradec Králové,30.82,40.38,none
+2024,CZ052,Královéhradecký kraj,CZ0523,Náchod,cgm_sensor,10585,7305,3280,30.99,9.28,100,CZ0521,Hradec Králové,15.79,40.38,none
+2024,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,cgm_sensor,6871,3384,3487,50.75,11.24,100,CZ0521,Hradec Králové,35.25,40.38,none
+2024,CZ052,Královéhradecký kraj,CZ0525,Trutnov,cgm_sensor,11922,8852,3070,25.75,12.19,99.37,CZ0521,Hradec Králové,10.53,40.38,none
+2024,CZ053,Pardubický kraj,CZ0531,Chrudim,cgm_sensor,9780,5360,4420,45.19,22.75,43.4,CZ0532,Pardubice,21.67,40.38,none
+2024,CZ053,Pardubický kraj,CZ0532,Pardubice,cgm_sensor,16179,11966,4213,26.04,23.34,99.84,CZ0521,Hradec Králové,11.92,40.38,none
+2024,CZ053,Pardubický kraj,CZ0533,Svitavy,cgm_sensor,9142,5430,3712,40.6,35.43,100,CZ0521,Hradec Králové,14.59,40.38,none
+2024,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,cgm_sensor,10516,5816,4700,44.69,35.21,99.05,CZ0521,Hradec Králové,18.21,40.38,none
+2024,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,cgm_sensor,9848,4942,4906,49.82,25.55,100,CZ0632,Jihlava,23.48,40.38,none
+2024,CZ063,Kraj Vysočina,CZ0632,Jihlava,cgm_sensor,9771,8628,1143,11.7,10.09,100,CZ0100,Hlavní město Praha,6.92,40.38,none
+2024,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,cgm_sensor,7688,3528,4160,54.11,35.02,100,CZ0100,Hlavní město Praha,22.66,40.38,none
+2024,CZ063,Kraj Vysočina,CZ0634,Třebíč,cgm_sensor,6723,3132,3591,53.41,33.81,100,CZ0642,Brno-město,20.45,40.38,none
+2024,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,cgm_sensor,9809,5176,4633,47.23,23.14,99.54,CZ0642,Brno-město,16.57,40.38,none
+2024,CZ064,Jihomoravský kraj,CZ0641,Blansko,cgm_sensor,10187,3508,6679,65.56,7.9,99.85,CZ0642,Brno-město,57.09,40.38,none
+2024,CZ064,Jihomoravský kraj,CZ0642,Brno-město,cgm_sensor,32652,30297,2355,7.21,5.84,99.69,CZ0100,Hlavní město Praha,2.79,40.38,none
+2024,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,cgm_sensor,18969,2039,16930,89.25,4.25,,CZ0642,Brno-město,84.18,40.38,partial
+2024,CZ064,Jihomoravský kraj,CZ0644,Břeclav,cgm_sensor,8118,2263,5855,72.12,4.83,100,CZ0642,Brno-město,55.91,40.38,none
+2024,CZ064,Jihomoravský kraj,CZ0645,Hodonín,cgm_sensor,11316,7928,3388,29.94,7.99,100,CZ0642,Brno-město,21.26,40.38,none
+2024,CZ064,Jihomoravský kraj,CZ0646,Vyškov,cgm_sensor,8085,1475,6610,81.76,11.29,100,CZ0642,Brno-město,66.07,40.38,none
+2024,CZ064,Jihomoravský kraj,CZ0647,Znojmo,cgm_sensor,9333,7192,2141,22.94,6.76,100,CZ0642,Brno-město,16.11,40.38,none
+2024,CZ071,Olomoucký kraj,CZ0711,Jeseník,cgm_sensor,2781,1146,1635,58.79,11.97,100,CZ0712,Olomouc,39.66,40.38,none
+2024,CZ071,Olomoucký kraj,CZ0712,Olomouc,cgm_sensor,22252,21222,1030,4.63,3.87,84.82,CZ0100,Hlavní město Praha,2.18,40.38,none
+2024,CZ071,Olomoucký kraj,CZ0713,Prostějov,cgm_sensor,9010,3267,5743,63.74,9.94,100,CZ0712,Olomouc,53.51,40.38,none
+2024,CZ071,Olomoucký kraj,CZ0714,Přerov,cgm_sensor,11797,5492,6305,53.45,9.44,100,CZ0712,Olomouc,41.99,40.38,none
+2024,CZ071,Olomoucký kraj,CZ0715,Šumperk,cgm_sensor,10510,4120,6390,60.8,4.71,100,CZ0712,Olomouc,55.56,40.38,none
+2024,CZ072,Zlínský kraj,CZ0721,Kroměříž,cgm_sensor,8018,4245,3773,47.06,29.93,99.63,CZ0724,Zlín,16.8,40.38,none
+2024,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,cgm_sensor,12219,7948,4271,34.95,15.37,100,CZ0724,Zlín,19.31,40.38,none
+2024,CZ072,Zlínský kraj,CZ0723,Vsetín,cgm_sensor,9160,2663,6497,70.93,40.84,100,CZ0724,Zlín,28.19,40.38,none
+2024,CZ072,Zlínský kraj,CZ0724,Zlín,cgm_sensor,15238,12768,2470,16.21,11.1,99.96,CZ0100,Hlavní město Praha,3.77,40.38,none
+2024,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,cgm_sensor,8030,4150,3880,48.32,26.03,100,CZ0712,Olomouc,22.48,40.38,none
+2024,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,cgm_sensor,15983,9935,6048,37.84,5.37,100,CZ0806,Ostrava-město,29.25,40.38,none
+2024,CZ080,Moravskoslezský kraj,CZ0803,Karviná,cgm_sensor,17635,9330,8305,47.09,3.28,100,CZ0806,Ostrava-město,39.01,40.38,none
+2024,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,cgm_sensor,10901,5448,5453,50.02,10.13,100,CZ0806,Ostrava-město,35.44,40.38,none
+2024,CZ080,Moravskoslezský kraj,CZ0805,Opava,cgm_sensor,12889,7526,5363,41.61,4.46,86.24,CZ0806,Ostrava-město,33.61,40.38,none
+2024,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,cgm_sensor,26405,24639,1766,6.69,3.36,91.49,CZ0100,Hlavní město Praha,2.41,40.38,none
+2024,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,insulin_pump,423,415,8,1.89,1.89,50.35,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0201,Benešov,insulin_pump,24,,,,,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0202,Beroun,insulin_pump,29,,,,,62.07,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0203,Kladno,insulin_pump,48,14,34,70.83,70.83,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0204,Kolín,insulin_pump,35,7,28,80,,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0205,Kutná Hora,insulin_pump,22,,,,,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0206,Mělník,insulin_pump,35,,,,,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,insulin_pump,43,25,18,41.86,41.86,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0208,Nymburk,insulin_pump,31,,,,,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ0209,Praha-východ,insulin_pump,52,0,52,100,100,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ020A,Praha-západ,insulin_pump,65,0,65,100,,100,,,,56.44,partial
+2024,CZ020,Středočeský kraj,CZ020B,Příbram,insulin_pump,45,9,36,80,62.22,100,CZ0100,Hlavní město Praha,62.22,56.44,none
+2024,CZ020,Středočeský kraj,CZ020C,Rakovník,insulin_pump,23,,,,,100,,,,56.44,partial
+2024,CZ031,Jihočeský kraj,CZ0311,České Budějovice,insulin_pump,54,48,6,11.11,,100,,,,56.44,partial
+2024,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,insulin_pump,10,0,10,100,,100,,,,56.44,partial
+2024,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,insulin_pump,26,0,26,100,,100,,,,56.44,partial
+2024,CZ031,Jihočeský kraj,CZ0314,Písek,insulin_pump,14,,,,,100,,,,56.44,partial
+2024,CZ031,Jihočeský kraj,CZ0315,Prachatice,insulin_pump,6,0,6,100,,100,,,,56.44,partial
+2024,CZ031,Jihočeský kraj,CZ0316,Strakonice,insulin_pump,16,,,,,100,,,,56.44,partial
+2024,CZ031,Jihočeský kraj,CZ0317,Tábor,insulin_pump,34,,,,,100,,,,56.44,partial
+2024,CZ032,Plzeňský kraj,CZ0321,Domažlice,insulin_pump,10,0,10,100,0,100,CZ0323,Plzeň-město,100,56.44,none
+2024,CZ032,Plzeňský kraj,CZ0322,Klatovy,insulin_pump,14,,,,,100,,,,56.44,partial
+2024,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,insulin_pump,53,,,,,100,,,,56.44,partial
+2024,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,insulin_pump,29,0,29,100,,100,,,,56.44,partial
+2024,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,insulin_pump,35,0,35,100,,100,,,,56.44,partial
+2024,CZ032,Plzeňský kraj,CZ0326,Rokycany,insulin_pump,13,0,13,100,38.46,100,CZ0323,Plzeň-město,61.54,56.44,none
+2024,CZ032,Plzeňský kraj,CZ0327,Tachov,insulin_pump,15,0,15,100,,100,,,,56.44,partial
+2024,CZ041,Karlovarský kraj,CZ0411,Cheb,insulin_pump,19,,,,,100,,,,56.44,partial
+2024,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,insulin_pump,30,,,,,100,,,,56.44,partial
+2024,CZ041,Karlovarský kraj,CZ0413,Sokolov,insulin_pump,19,0,19,100,,100,,,,56.44,partial
+2024,CZ042,Ústecký kraj,CZ0421,Děčín,insulin_pump,37,,,,,100,,,,56.44,partial
+2024,CZ042,Ústecký kraj,CZ0422,Chomutov,insulin_pump,36,0,36,100,38.89,100,CZ0427,Ústí nad Labem,61.11,56.44,none
+2024,CZ042,Ústecký kraj,CZ0423,Litoměřice,insulin_pump,20,0,20,100,25,100,CZ0427,Ústí nad Labem,75,56.44,none
+2024,CZ042,Ústecký kraj,CZ0424,Louny,insulin_pump,13,,,,,100,,,,56.44,partial
+2024,CZ042,Ústecký kraj,CZ0425,Most,insulin_pump,26,0,26,100,,100,,,,56.44,partial
+2024,CZ042,Ústecký kraj,CZ0426,Teplice,insulin_pump,43,,,,,100,,,,56.44,partial
+2024,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,insulin_pump,37,,,,,100,,,,56.44,partial
+2024,CZ051,Liberecký kraj,CZ0511,Česká Lípa,insulin_pump,31,10,21,67.74,,100,CZ0427,Ústí nad Labem,41.94,56.44,partial
+2024,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,insulin_pump,23,8,15,65.22,30.43,100,,,,56.44,partial
+2024,CZ051,Liberecký kraj,CZ0513,Liberec,insulin_pump,51,30,21,41.18,41.18,100,CZ0100,Hlavní město Praha,27.45,56.44,none
+2024,CZ051,Liberecký kraj,CZ0514,Semily,insulin_pump,20,,,,,100,,,,56.44,partial
+2024,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,insulin_pump,48,43,5,10.42,,100,,,,56.44,partial
+2024,CZ052,Královéhradecký kraj,CZ0522,Jičín,insulin_pump,23,,,,,100,,,,56.44,partial
+2024,CZ052,Královéhradecký kraj,CZ0523,Náchod,insulin_pump,29,9,20,68.97,24.14,100,,,,56.44,partial
+2024,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,insulin_pump,24,9,15,62.5,,100,,,,56.44,partial
+2024,CZ052,Královéhradecký kraj,CZ0525,Trutnov,insulin_pump,24,14,10,41.67,,100,,,,56.44,partial
+2024,CZ053,Pardubický kraj,CZ0531,Chrudim,insulin_pump,48,32,16,33.33,16.67,100,CZ0532,Pardubice,16.67,56.44,none
+2024,CZ053,Pardubický kraj,CZ0532,Pardubice,insulin_pump,33,18,15,45.45,,100,CZ0100,Hlavní město Praha,27.27,56.44,partial
+2024,CZ053,Pardubický kraj,CZ0533,Svitavy,insulin_pump,23,,,,,100,,,,56.44,partial
+2024,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,insulin_pump,30,9,21,70,,100,CZ0521,Hradec Králové,40,56.44,partial
+2024,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,insulin_pump,22,8,14,63.64,40.91,100,,,,56.44,partial
+2024,CZ063,Kraj Vysočina,CZ0632,Jihlava,insulin_pump,36,31,5,13.89,13.89,100,,,,56.44,partial
+2024,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,insulin_pump,19,0,19,100,68.42,100,,,,56.44,partial
+2024,CZ063,Kraj Vysočina,CZ0634,Třebíč,insulin_pump,25,5,20,80,48,100,CZ0632,Jihlava,32,56.44,none
+2024,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,insulin_pump,27,8,19,70.37,37.04,100,,,,56.44,partial
+2024,CZ064,Jihomoravský kraj,CZ0641,Blansko,insulin_pump,32,0,32,100,,100,,,,56.44,partial
+2024,CZ064,Jihomoravský kraj,CZ0642,Brno-město,insulin_pump,78,71,7,8.97,8.97,71.79,,,,56.44,partial
+2024,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,insulin_pump,53,0,53,100,,100,,,,56.44,partial
+2024,CZ064,Jihomoravský kraj,CZ0644,Břeclav,insulin_pump,20,0,20,100,,100,,,,56.44,partial
+2024,CZ064,Jihomoravský kraj,CZ0645,Hodonín,insulin_pump,28,,,,,100,,,,56.44,partial
+2024,CZ064,Jihomoravský kraj,CZ0646,Vyškov,insulin_pump,18,0,18,100,,100,,,,56.44,partial
+2024,CZ064,Jihomoravský kraj,CZ0647,Znojmo,insulin_pump,17,,,,,100,,,,56.44,partial
+2024,CZ071,Olomoucký kraj,CZ0711,Jeseník,insulin_pump,8,0,8,100,,100,,,,56.44,partial
+2024,CZ071,Olomoucký kraj,CZ0712,Olomouc,insulin_pump,107,102,5,4.67,4.67,100,,,,56.44,partial
+2024,CZ071,Olomoucký kraj,CZ0713,Prostějov,insulin_pump,32,0,32,100,18.75,100,CZ0712,Olomouc,81.25,56.44,none
+2024,CZ071,Olomoucký kraj,CZ0714,Přerov,insulin_pump,33,,,,,100,,,,56.44,partial
+2024,CZ071,Olomoucký kraj,CZ0715,Šumperk,insulin_pump,43,0,43,100,,100,,,,56.44,partial
+2024,CZ072,Zlínský kraj,CZ0721,Kroměříž,insulin_pump,18,,,,,100,,,,56.44,partial
+2024,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,insulin_pump,18,6,12,66.67,33.33,100,CZ0724,Zlín,33.33,56.44,none
+2024,CZ072,Zlínský kraj,CZ0723,Vsetín,insulin_pump,31,0,31,100,70.97,100,CZ0806,Ostrava-město,45.16,56.44,none
+2024,CZ072,Zlínský kraj,CZ0724,Zlín,insulin_pump,38,28,10,26.32,,100,CZ0712,Olomouc,13.16,56.44,partial
+2024,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,insulin_pump,34,12,22,64.71,38.24,100,,,,56.44,partial
+2024,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,insulin_pump,59,29,30,50.85,,100,,,,56.44,partial
+2024,CZ080,Moravskoslezský kraj,CZ0803,Karviná,insulin_pump,59,15,44,74.58,,100,CZ0806,Ostrava-město,66.1,56.44,partial
+2024,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,insulin_pump,29,7,22,75.86,,100,,,,56.44,partial
+2024,CZ080,Moravskoslezský kraj,CZ0805,Opava,insulin_pump,48,24,24,50,,,,,,56.44,partial
+2024,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,insulin_pump,72,64,8,11.11,,100,,,,56.44,partial
+2023,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,cgm_sensor,113890,110433,3457,3.04,3.04,41.4,CZ0203,Kladno,0.4,40.94,none
+2023,CZ020,Středočeský kraj,CZ0201,Benešov,cgm_sensor,6176,895,5281,85.51,83.68,99.84,CZ0100,Hlavní město Praha,81.9,40.94,none
+2023,CZ020,Středočeský kraj,CZ0202,Beroun,cgm_sensor,7413,1470,5943,80.17,77.94,99.29,CZ0100,Hlavní město Praha,73.64,40.94,none
+2023,CZ020,Středočeský kraj,CZ0203,Kladno,cgm_sensor,14141,7029,7112,50.29,48.91,100,CZ0100,Hlavní město Praha,47.28,40.94,none
+2023,CZ020,Středočeský kraj,CZ0204,Kolín,cgm_sensor,8002,2146,5856,73.18,69.75,100,CZ0100,Hlavní město Praha,65.88,40.94,none
+2023,CZ020,Středočeský kraj,CZ0205,Kutná Hora,cgm_sensor,5763,875,4888,84.82,76.46,100,CZ0100,Hlavní město Praha,65.43,40.94,none
+2023,CZ020,Středočeský kraj,CZ0206,Mělník,cgm_sensor,8800,2000,6800,77.27,73.91,99.61,CZ0100,Hlavní město Praha,72.24,40.94,none
+2023,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,cgm_sensor,10851,7013,3838,35.37,33.93,100,CZ0100,Hlavní město Praha,25.77,40.94,none
+2023,CZ020,Středočeský kraj,CZ0208,Nymburk,cgm_sensor,8422,1974,6448,76.56,65.86,100,CZ0100,Hlavní město Praha,61.89,40.94,none
+2023,CZ020,Středočeský kraj,CZ0209,Praha-východ,cgm_sensor,16514,1062,15452,93.57,91.17,100,CZ0100,Hlavní město Praha,89.97,40.94,none
+2023,CZ020,Středočeský kraj,CZ020A,Praha-západ,cgm_sensor,14465,369,14096,97.45,94.84,100,CZ0100,Hlavní město Praha,94.66,40.94,none
+2023,CZ020,Středočeský kraj,CZ020B,Příbram,cgm_sensor,9253,4009,5244,56.67,54.71,99.94,CZ0100,Hlavní město Praha,51.45,40.94,none
+2023,CZ020,Středočeský kraj,CZ020C,Rakovník,cgm_sensor,5233,1625,3608,68.95,54.44,99.08,CZ0100,Hlavní město Praha,48.63,40.94,none
+2023,CZ031,Jihočeský kraj,CZ0311,České Budějovice,cgm_sensor,15209,13064,2145,14.1,11.32,100,CZ0100,Hlavní město Praha,9.67,40.94,none
+2023,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,cgm_sensor,4104,1445,2659,64.79,5.19,100,CZ0311,České Budějovice,58.38,40.94,none
+2023,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,cgm_sensor,7056,2654,4402,62.39,23.13,99.86,CZ0311,České Budějovice,39.04,40.94,none
+2023,CZ031,Jihočeský kraj,CZ0314,Písek,cgm_sensor,6125,3230,2895,47.27,32.26,100,CZ0100,Hlavní město Praha,27.8,40.94,none
+2023,CZ031,Jihočeský kraj,CZ0315,Prachatice,cgm_sensor,3483,922,2561,73.53,15.39,95.43,CZ0311,České Budějovice,54.72,40.94,none
+2023,CZ031,Jihočeský kraj,CZ0316,Strakonice,cgm_sensor,4611,2219,2392,51.88,32.57,100,CZ0100,Hlavní město Praha,20.91,40.94,none
+2023,CZ031,Jihočeský kraj,CZ0317,Tábor,cgm_sensor,8180,3944,4236,51.78,27.21,100,CZ0100,Hlavní město Praha,25.5,40.94,none
+2023,CZ032,Plzeňský kraj,CZ0321,Domažlice,cgm_sensor,3011,466,2545,84.52,7.11,100,CZ0323,Plzeň-město,69.84,40.94,none
+2023,CZ032,Plzeňský kraj,CZ0322,Klatovy,cgm_sensor,7919,4530,3389,42.8,10.66,99.81,CZ0323,Plzeň-město,30.81,40.94,none
+2023,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,cgm_sensor,16282,15067,1215,7.46,6.84,94.23,CZ0100,Hlavní město Praha,5.12,40.94,none
+2023,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,cgm_sensor,6128,942,5186,84.63,3.07,99.51,CZ0323,Plzeň-město,79.83,40.94,none
+2023,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,cgm_sensor,7939,400,7539,94.96,4.84,99.9,CZ0323,Plzeň-město,90.12,40.94,none
+2023,CZ032,Plzeňský kraj,CZ0326,Rokycany,cgm_sensor,3898,84,3814,97.85,18.88,100,CZ0323,Plzeň-město,77.68,40.94,none
+2023,CZ032,Plzeňský kraj,CZ0327,Tachov,cgm_sensor,4689,1127,3562,75.97,6.29,99.36,CZ0323,Plzeň-město,69.42,40.94,none
+2023,CZ041,Karlovarský kraj,CZ0411,Cheb,cgm_sensor,5088,3282,1806,35.5,27.81,100,CZ0323,Plzeň-město,16.53,40.94,none
+2023,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,cgm_sensor,10105,8770,1335,13.21,11.53,100,CZ0100,Hlavní město Praha,5.27,40.94,none
+2023,CZ041,Karlovarský kraj,CZ0413,Sokolov,cgm_sensor,4751,2026,2725,57.36,22.63,100,CZ0412,Karlovy Vary,33.32,40.94,none
+2023,CZ042,Ústecký kraj,CZ0421,Děčín,cgm_sensor,9066,3608,5458,60.2,25.18,99.93,CZ0427,Ústí nad Labem,35.02,40.94,none
+2023,CZ042,Ústecký kraj,CZ0422,Chomutov,cgm_sensor,8499,4089,4410,51.89,34.11,99.73,CZ0100,Hlavní město Praha,17.41,40.94,none
+2023,CZ042,Ústecký kraj,CZ0423,Litoměřice,cgm_sensor,8004,1770,6234,77.89,38.63,100,CZ0427,Ústí nad Labem,39.11,40.94,none
+2023,CZ042,Ústecký kraj,CZ0424,Louny,cgm_sensor,5645,2375,3270,57.93,38.26,100,CZ0100,Hlavní město Praha,28.18,40.94,none
+2023,CZ042,Ústecký kraj,CZ0425,Most,cgm_sensor,5164,459,4705,91.11,41.01,100,CZ0427,Ústí nad Labem,43.11,40.94,none
+2023,CZ042,Ústecký kraj,CZ0426,Teplice,cgm_sensor,7797,1189,6608,84.75,22.62,100,CZ0427,Ústí nad Labem,60.66,40.94,none
+2023,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,cgm_sensor,8214,7681,533,6.49,4.91,99.76,CZ0100,Hlavní město Praha,3.96,40.94,none
+2023,CZ051,Liberecký kraj,CZ0511,Česká Lípa,cgm_sensor,7017,3078,3939,56.14,53.02,100,CZ0427,Ústí nad Labem,25.34,40.94,none
+2023,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,cgm_sensor,7943,4887,3056,38.47,21.47,100,CZ0100,Hlavní město Praha,16.74,40.94,none
+2023,CZ051,Liberecký kraj,CZ0513,Liberec,cgm_sensor,13342,9334,4008,30.04,25.03,100,CZ0100,Hlavní město Praha,20.18,40.94,none
+2023,CZ051,Liberecký kraj,CZ0514,Semily,cgm_sensor,5686,2748,2938,51.67,31.9,100,CZ0513,Liberec,17.55,40.94,none
+2023,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,cgm_sensor,15407,13417,1990,12.92,10.79,100,CZ0100,Hlavní město Praha,7.89,40.94,none
+2023,CZ052,Královéhradecký kraj,CZ0522,Jičín,cgm_sensor,5272,2120,3152,59.79,25.61,98.73,CZ0521,Hradec Králové,30.79,40.94,none
+2023,CZ052,Královéhradecký kraj,CZ0523,Náchod,cgm_sensor,9410,6397,3013,32.02,8.91,100,CZ0521,Hradec Králové,17.48,40.94,none
+2023,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,cgm_sensor,5793,2623,3170,54.72,12.38,99.83,CZ0521,Hradec Králové,37.96,40.94,none
+2023,CZ052,Královéhradecký kraj,CZ0525,Trutnov,cgm_sensor,10587,7723,2864,27.05,13.23,99.72,CZ0521,Hradec Králové,10.84,40.94,none
+2023,CZ053,Pardubický kraj,CZ0531,Chrudim,cgm_sensor,8904,4774,4130,46.38,23.17,37.03,CZ0532,Pardubice,22.65,40.94,none
+2023,CZ053,Pardubický kraj,CZ0532,Pardubice,cgm_sensor,14868,10954,3914,26.32,23.44,99.89,CZ0521,Hradec Králové,11.7,40.94,none
+2023,CZ053,Pardubický kraj,CZ0533,Svitavy,cgm_sensor,7746,4505,3241,41.84,37.35,99.87,CZ0521,Hradec Králové,14.38,40.94,none
+2023,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,cgm_sensor,8983,4926,4057,45.16,37.31,92.26,CZ0521,Hradec Králové,19.4,40.94,none
+2023,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,cgm_sensor,8870,4554,4316,48.66,25.89,99.88,CZ0632,Jihlava,21.89,40.94,none
+2023,CZ063,Kraj Vysočina,CZ0632,Jihlava,cgm_sensor,8529,7323,1206,14.14,11.78,99.88,CZ0100,Hlavní město Praha,7.52,40.94,none
+2023,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,cgm_sensor,6952,3291,3661,52.66,32.55,100,CZ0100,Hlavní město Praha,22.21,40.94,none
+2023,CZ063,Kraj Vysočina,CZ0634,Třebíč,cgm_sensor,6233,2871,3362,53.94,36.23,99.81,CZ0642,Brno-město,21.56,40.94,none
+2023,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,cgm_sensor,8768,4582,4186,47.74,23.6,99.73,CZ0642,Brno-město,17.02,40.94,none
+2023,CZ064,Jihomoravský kraj,CZ0641,Blansko,cgm_sensor,8527,2869,5658,66.35,8.4,100,CZ0642,Brno-město,57.35,40.94,none
+2023,CZ064,Jihomoravský kraj,CZ0642,Brno-město,cgm_sensor,28845,26752,2093,7.26,6.12,99.61,CZ0100,Hlavní město Praha,2.78,40.94,none
+2023,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,cgm_sensor,16540,1837,14703,88.89,4.33,100,CZ0642,Brno-město,83.56,40.94,none
+2023,CZ064,Jihomoravský kraj,CZ0644,Břeclav,cgm_sensor,6954,1821,5133,73.81,5.19,100,CZ0642,Brno-město,57.52,40.94,none
+2023,CZ064,Jihomoravský kraj,CZ0645,Hodonín,cgm_sensor,10428,7433,2995,28.72,8.81,100,CZ0642,Brno-město,19.37,40.94,none
+2023,CZ064,Jihomoravský kraj,CZ0646,Vyškov,cgm_sensor,7131,1154,5977,83.82,11.89,100,CZ0642,Brno-město,67.3,40.94,none
+2023,CZ064,Jihomoravský kraj,CZ0647,Znojmo,cgm_sensor,8070,6449,1621,20.09,5.55,100,CZ0642,Brno-město,14.54,40.94,none
+2023,CZ071,Olomoucký kraj,CZ0711,Jeseník,cgm_sensor,2480,997,1483,59.8,9.64,100,CZ0712,Olomouc,43.67,40.94,none
+2023,CZ071,Olomoucký kraj,CZ0712,Olomouc,cgm_sensor,19539,18615,924,4.73,4.13,76.83,CZ0100,Hlavní město Praha,2.3,40.94,none
+2023,CZ071,Olomoucký kraj,CZ0713,Prostějov,cgm_sensor,7674,2575,5099,66.45,10.29,99.87,CZ0712,Olomouc,55.81,40.94,none
+2023,CZ071,Olomoucký kraj,CZ0714,Přerov,cgm_sensor,10566,4784,5782,54.72,10.09,99.76,CZ0712,Olomouc,42.4,40.94,none
+2023,CZ071,Olomoucký kraj,CZ0715,Šumperk,cgm_sensor,9416,3574,5842,62.04,3.95,99.79,CZ0712,Olomouc,57.54,40.94,none
+2023,CZ072,Zlínský kraj,CZ0721,Kroměříž,cgm_sensor,6859,3532,3327,48.51,30.05,99.18,CZ0724,Zlín,18.28,40.94,none
+2023,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,cgm_sensor,10744,7060,3684,34.29,16.89,100,CZ0724,Zlín,17.1,40.94,none
+2023,CZ072,Zlínský kraj,CZ0723,Vsetín,cgm_sensor,8529,2779,5750,67.42,39.37,99.84,CZ0724,Zlín,26.3,40.94,none
+2023,CZ072,Zlínský kraj,CZ0724,Zlín,cgm_sensor,13583,11210,2373,17.47,11.76,99.9,CZ0100,Hlavní město Praha,4.2,40.94,none
+2023,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,cgm_sensor,6896,3462,3434,49.8,26.03,100,CZ0712,Olomouc,22.16,40.94,none
+2023,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,cgm_sensor,13337,8122,5215,39.1,4.78,,CZ0806,Ostrava-město,31.18,40.94,partial
+2023,CZ080,Moravskoslezský kraj,CZ0803,Karviná,cgm_sensor,15634,7909,7725,49.41,4.03,100,CZ0806,Ostrava-město,41.33,40.94,none
+2023,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,cgm_sensor,9184,4299,4885,53.19,9.78,100,CZ0806,Ostrava-město,39.54,40.94,none
+2023,CZ080,Moravskoslezský kraj,CZ0805,Opava,cgm_sensor,11250,6552,4698,41.76,5.18,85.16,CZ0806,Ostrava-město,34.25,40.94,none
+2023,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,cgm_sensor,23091,21447,1644,7.12,3.73,92.96,CZ0100,Hlavní město Praha,2.29,40.94,none
+2023,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,insulin_pump,387,378,9,2.33,2.33,60.72,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ0201,Benešov,insulin_pump,25,,,,,100,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ0202,Beroun,insulin_pump,34,0,34,100,,58.82,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ0203,Kladno,insulin_pump,54,16,38,70.37,,100,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ0204,Kolín,insulin_pump,33,,,,,100,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ0205,Kutná Hora,insulin_pump,21,0,21,100,,100,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ0206,Mělník,insulin_pump,28,,,,,100,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,insulin_pump,30,18,12,40,40,100,CZ0100,Hlavní město Praha,20,58.03,none
+2023,CZ020,Středočeský kraj,CZ0208,Nymburk,insulin_pump,30,,,,,100,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ0209,Praha-východ,insulin_pump,64,0,64,100,100,100,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ020A,Praha-západ,insulin_pump,54,0,54,100,100,100,CZ0100,Hlavní město Praha,100,58.03,none
+2023,CZ020,Středočeský kraj,CZ020B,Příbram,insulin_pump,40,12,28,70,,100,,,,58.03,partial
+2023,CZ020,Středočeský kraj,CZ020C,Rakovník,insulin_pump,22,,,,,100,,,,58.03,partial
+2023,CZ031,Jihočeský kraj,CZ0311,České Budějovice,insulin_pump,42,34,8,19.05,19.05,100,CZ0100,Hlavní město Praha,19.05,58.03,none
+2023,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,insulin_pump,9,0,9,100,,100,,,,58.03,partial
+2023,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,insulin_pump,28,0,28,100,35.71,100,CZ0311,České Budějovice,64.29,58.03,none
+2023,CZ031,Jihočeský kraj,CZ0314,Písek,insulin_pump,24,6,18,75,41.67,100,,,,58.03,partial
+2023,CZ031,Jihočeský kraj,CZ0315,Prachatice,insulin_pump,13,0,13,100,,100,,,,58.03,partial
+2023,CZ031,Jihočeský kraj,CZ0316,Strakonice,insulin_pump,14,,,,,100,,,,58.03,partial
+2023,CZ031,Jihočeský kraj,CZ0317,Tábor,insulin_pump,26,0,26,100,65.38,100,,,,58.03,partial
+2023,CZ032,Plzeňský kraj,CZ0321,Domažlice,insulin_pump,12,0,12,100,,100,,,,58.03,partial
+2023,CZ032,Plzeňský kraj,CZ0322,Klatovy,insulin_pump,21,,,,,100,,,,58.03,partial
+2023,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,insulin_pump,51,,,,,100,,,,58.03,partial
+2023,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,insulin_pump,17,0,17,100,,100,,,,58.03,partial
+2023,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,insulin_pump,27,0,27,100,,100,,,,58.03,partial
+2023,CZ032,Plzeňský kraj,CZ0326,Rokycany,insulin_pump,12,0,12,100,,100,,,,58.03,partial
+2023,CZ032,Plzeňský kraj,CZ0327,Tachov,insulin_pump,11,0,11,100,0,100,CZ0323,Plzeň-město,100,58.03,none
+2023,CZ041,Karlovarský kraj,CZ0411,Cheb,insulin_pump,13,,,,,100,,,,58.03,partial
+2023,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,insulin_pump,29,,,,,100,,,,58.03,partial
+2023,CZ041,Karlovarský kraj,CZ0413,Sokolov,insulin_pump,16,0,16,100,43.75,100,CZ0412,Karlovy Vary,56.25,58.03,none
+2023,CZ042,Ústecký kraj,CZ0421,Děčín,insulin_pump,47,0,47,100,38.3,100,CZ0427,Ústí nad Labem,61.7,58.03,none
+2023,CZ042,Ústecký kraj,CZ0422,Chomutov,insulin_pump,30,0,30,100,46.67,100,CZ0427,Ústí nad Labem,53.33,58.03,none
+2023,CZ042,Ústecký kraj,CZ0423,Litoměřice,insulin_pump,42,,,,,100,,,,58.03,partial
+2023,CZ042,Ústecký kraj,CZ0424,Louny,insulin_pump,16,,,,,100,,,,58.03,partial
+2023,CZ042,Ústecký kraj,CZ0425,Most,insulin_pump,23,0,23,100,26.09,100,CZ0427,Ústí nad Labem,73.91,58.03,none
+2023,CZ042,Ústecký kraj,CZ0426,Teplice,insulin_pump,43,0,43,100,18.6,100,CZ0427,Ústí nad Labem,81.4,58.03,none
+2023,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,insulin_pump,38,,,,,100,,,,58.03,partial
+2023,CZ051,Liberecký kraj,CZ0511,Česká Lípa,insulin_pump,41,18,23,56.1,,100,CZ0427,Ústí nad Labem,29.27,58.03,partial
+2023,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,insulin_pump,15,,,,,100,,,,58.03,partial
+2023,CZ051,Liberecký kraj,CZ0513,Liberec,insulin_pump,53,25,28,52.83,,100,CZ0100,Hlavní město Praha,30.19,58.03,partial
+2023,CZ051,Liberecký kraj,CZ0514,Semily,insulin_pump,22,5,17,77.27,45.45,100,CZ0513,Liberec,31.82,58.03,none
+2023,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,insulin_pump,42,34,8,19.05,19.05,100,,,,58.03,partial
+2023,CZ052,Královéhradecký kraj,CZ0522,Jičín,insulin_pump,14,,,,,100,,,,58.03,partial
+2023,CZ052,Královéhradecký kraj,CZ0523,Náchod,insulin_pump,16,9,7,43.75,,100,,,,58.03,partial
+2023,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,insulin_pump,12,,,,,100,,,,58.03,partial
+2023,CZ052,Královéhradecký kraj,CZ0525,Trutnov,insulin_pump,23,10,13,56.52,26.09,100,CZ0521,Hradec Králové,30.43,58.03,none
+2023,CZ053,Pardubický kraj,CZ0531,Chrudim,insulin_pump,27,14,13,48.15,,100,CZ0521,Hradec Králové,29.63,58.03,partial
+2023,CZ053,Pardubický kraj,CZ0532,Pardubice,insulin_pump,20,8,12,60,60,100,CZ0100,Hlavní město Praha,35,58.03,none
+2023,CZ053,Pardubický kraj,CZ0533,Svitavy,insulin_pump,16,,,,,100,,,,58.03,partial
+2023,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,insulin_pump,18,6,12,66.67,66.67,100,CZ0521,Hradec Králové,33.33,58.03,none
+2023,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,insulin_pump,30,5,25,83.33,36.67,100,CZ0632,Jihlava,46.67,58.03,none
+2023,CZ063,Kraj Vysočina,CZ0632,Jihlava,insulin_pump,20,15,5,25,25,100,CZ0100,Hlavní město Praha,25,58.03,none
+2023,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,insulin_pump,21,0,21,100,76.19,100,,,,58.03,partial
+2023,CZ063,Kraj Vysočina,CZ0634,Třebíč,insulin_pump,12,6,6,50,,100,,,,58.03,partial
+2023,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,insulin_pump,22,9,13,59.09,36.36,100,,,,58.03,partial
+2023,CZ064,Jihomoravský kraj,CZ0641,Blansko,insulin_pump,25,0,25,100,,100,,,,58.03,partial
+2023,CZ064,Jihomoravský kraj,CZ0642,Brno-město,insulin_pump,67,58,9,13.43,13.43,64.18,,,,58.03,partial
+2023,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,insulin_pump,53,0,53,100,,100,,,,58.03,partial
+2023,CZ064,Jihomoravský kraj,CZ0644,Břeclav,insulin_pump,24,0,24,100,,100,,,,58.03,partial
+2023,CZ064,Jihomoravský kraj,CZ0645,Hodonín,insulin_pump,16,0,16,100,,100,,,,58.03,partial
+2023,CZ064,Jihomoravský kraj,CZ0646,Vyškov,insulin_pump,29,0,29,100,24.14,100,CZ0642,Brno-město,75.86,58.03,none
+2023,CZ064,Jihomoravský kraj,CZ0647,Znojmo,insulin_pump,20,7,13,65,,100,,,,58.03,partial
+2023,CZ071,Olomoucký kraj,CZ0711,Jeseník,insulin_pump,8,0,8,100,,100,,,,58.03,partial
+2023,CZ071,Olomoucký kraj,CZ0712,Olomouc,insulin_pump,98,,,,,100,,,,58.03,partial
+2023,CZ071,Olomoucký kraj,CZ0713,Prostějov,insulin_pump,22,0,22,100,,100,,,,58.03,partial
+2023,CZ071,Olomoucký kraj,CZ0714,Přerov,insulin_pump,28,0,28,100,,100,,,,58.03,partial
+2023,CZ071,Olomoucký kraj,CZ0715,Šumperk,insulin_pump,34,,,,,100,,,,58.03,partial
+2023,CZ072,Zlínský kraj,CZ0721,Kroměříž,insulin_pump,18,,,,,100,,,,58.03,partial
+2023,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,insulin_pump,26,10,16,61.54,38.46,100,CZ0724,Zlín,23.08,58.03,none
+2023,CZ072,Zlínský kraj,CZ0723,Vsetín,insulin_pump,25,0,25,100,68,100,CZ0806,Ostrava-město,40,58.03,none
+2023,CZ072,Zlínský kraj,CZ0724,Zlín,insulin_pump,43,32,11,25.58,,100,,,,58.03,partial
+2023,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,insulin_pump,35,14,21,60,34.29,100,,,,58.03,partial
+2023,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,insulin_pump,49,18,31,63.27,,100,,,,58.03,partial
+2023,CZ080,Moravskoslezský kraj,CZ0803,Karviná,insulin_pump,57,18,39,68.42,,100,,,,58.03,partial
+2023,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,insulin_pump,34,11,23,67.65,,100,,,,58.03,partial
+2023,CZ080,Moravskoslezský kraj,CZ0805,Opava,insulin_pump,45,20,25,55.56,11.11,100,,,,58.03,partial
+2023,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,insulin_pump,72,67,5,6.94,,100,,,,58.03,partial
+2022,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,cgm_sensor,96134,91386,4748,4.94,4.94,47.42,CZ0531,Chrudim,1.53,41.32,none
+2022,CZ020,Středočeský kraj,CZ0201,Benešov,cgm_sensor,5034,677,4357,86.55,84.29,100,CZ0100,Hlavní město Praha,81.98,41.32,none
+2022,CZ020,Středočeský kraj,CZ0202,Beroun,cgm_sensor,6063,1189,4874,80.39,77.55,98.45,CZ0100,Hlavní město Praha,73.54,41.32,none
+2022,CZ020,Středočeský kraj,CZ0203,Kladno,cgm_sensor,11731,5852,5879,50.12,48.91,100,CZ0100,Hlavní město Praha,46.73,41.32,none
+2022,CZ020,Středočeský kraj,CZ0204,Kolín,cgm_sensor,6422,1929,4493,69.96,66.72,100,CZ0100,Hlavní město Praha,62.04,41.32,none
+2022,CZ020,Středočeský kraj,CZ0205,Kutná Hora,cgm_sensor,4612,769,3843,83.33,76.34,99.8,CZ0100,Hlavní město Praha,66.93,41.32,none
+2022,CZ020,Středočeský kraj,CZ0206,Mělník,cgm_sensor,7418,1699,5719,77.1,73.93,100,CZ0100,Hlavní město Praha,71.31,41.32,none
+2022,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,cgm_sensor,9100,5533,3567,39.2,37.93,100,CZ0100,Hlavní město Praha,29,41.32,none
+2022,CZ020,Středočeský kraj,CZ0208,Nymburk,cgm_sensor,7150,1571,5579,78.03,69.13,100,CZ0100,Hlavní město Praha,63.06,41.32,none
+2022,CZ020,Středočeský kraj,CZ0209,Praha-východ,cgm_sensor,14255,839,13416,94.11,92.05,100,CZ0100,Hlavní město Praha,88.76,41.32,none
+2022,CZ020,Středočeský kraj,CZ020A,Praha-západ,cgm_sensor,11958,307,11651,97.43,95.28,100,CZ0100,Hlavní město Praha,92.82,41.32,none
+2022,CZ020,Středočeský kraj,CZ020B,Příbram,cgm_sensor,7819,3304,4515,57.74,55.48,100,CZ0100,Hlavní město Praha,50.96,41.32,none
+2022,CZ020,Středočeský kraj,CZ020C,Rakovník,cgm_sensor,4289,1422,2867,66.84,51.99,99.3,CZ0100,Hlavní město Praha,45.79,41.32,none
+2022,CZ031,Jihočeský kraj,CZ0311,České Budějovice,cgm_sensor,13033,11125,1908,14.64,11.94,100,CZ0100,Hlavní město Praha,9.88,41.32,none
+2022,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,cgm_sensor,3314,1173,2141,64.6,4.68,100,CZ0311,České Budějovice,59.2,41.32,none
+2022,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,cgm_sensor,5834,2287,3547,60.8,22.33,100,CZ0311,České Budějovice,38.12,41.32,none
+2022,CZ031,Jihočeský kraj,CZ0314,Písek,cgm_sensor,5128,2776,2352,45.87,31.9,100,CZ0100,Hlavní město Praha,27.03,41.32,none
+2022,CZ031,Jihočeský kraj,CZ0315,Prachatice,cgm_sensor,2772,632,2140,77.2,13.46,93.72,CZ0311,České Budějovice,58.08,41.32,none
+2022,CZ031,Jihočeský kraj,CZ0316,Strakonice,cgm_sensor,3680,1571,2109,57.31,37.53,100,CZ0100,Hlavní město Praha,23.72,41.32,none
+2022,CZ031,Jihočeský kraj,CZ0317,Tábor,cgm_sensor,6687,3256,3431,51.31,28.61,100,CZ0100,Hlavní město Praha,26.38,41.32,none
+2022,CZ032,Plzeňský kraj,CZ0321,Domažlice,cgm_sensor,2540,329,2211,87.05,9.25,100,CZ0323,Plzeň-město,72.13,41.32,none
+2022,CZ032,Plzeňský kraj,CZ0322,Klatovy,cgm_sensor,6599,3658,2941,44.57,9.32,100,CZ0323,Plzeň-město,34.67,41.32,none
+2022,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,cgm_sensor,14493,13383,1110,7.66,7.04,93.5,CZ0100,Hlavní město Praha,5.55,41.32,none
+2022,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,cgm_sensor,5260,814,4446,84.52,5.65,100,CZ0323,Plzeň-město,77.47,41.32,none
+2022,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,cgm_sensor,6889,340,6549,95.06,5.4,99.68,,,,41.32,partial
+2022,CZ032,Plzeňský kraj,CZ0326,Rokycany,cgm_sensor,3248,66,3182,97.97,19.03,100,CZ0323,Plzeň-město,78.33,41.32,none
+2022,CZ032,Plzeňský kraj,CZ0327,Tachov,cgm_sensor,4297,1055,3242,75.45,5.86,99.77,CZ0323,Plzeň-město,69.47,41.32,none
+2022,CZ041,Karlovarský kraj,CZ0411,Cheb,cgm_sensor,4151,2607,1544,37.2,29.29,100,CZ0323,Plzeň-město,19.1,41.32,none
+2022,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,cgm_sensor,7801,6486,1315,16.86,14.47,100,CZ0100,Hlavní město Praha,6.95,41.32,none
+2022,CZ041,Karlovarský kraj,CZ0413,Sokolov,cgm_sensor,4089,1658,2431,59.45,23.48,100,CZ0412,Karlovy Vary,34.56,41.32,none
+2022,CZ042,Ústecký kraj,CZ0421,Děčín,cgm_sensor,7512,3149,4363,58.08,25.53,99.92,CZ0427,Ústí nad Labem,32.55,41.32,none
+2022,CZ042,Ústecký kraj,CZ0422,Chomutov,cgm_sensor,7125,3724,3401,47.73,29.12,99.75,CZ0427,Ústí nad Labem,18.25,41.32,none
+2022,CZ042,Ústecký kraj,CZ0423,Litoměřice,cgm_sensor,6574,1418,5156,78.43,38.01,100,CZ0427,Ústí nad Labem,40.42,41.32,none
+2022,CZ042,Ústecký kraj,CZ0424,Louny,cgm_sensor,4756,2114,2642,55.55,36.04,100,CZ0100,Hlavní město Praha,26.96,41.32,none
+2022,CZ042,Ústecký kraj,CZ0425,Most,cgm_sensor,3999,382,3617,90.45,43.39,100,CZ0427,Ústí nad Labem,40.19,41.32,none
+2022,CZ042,Ústecký kraj,CZ0426,Teplice,cgm_sensor,6217,884,5333,85.78,23.97,100,CZ0427,Ústí nad Labem,59.76,41.32,none
+2022,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,cgm_sensor,6815,6262,553,8.11,6.38,99.62,CZ0100,Hlavní město Praha,4.06,41.32,none
+2022,CZ051,Liberecký kraj,CZ0511,Česká Lípa,cgm_sensor,5632,2664,2968,52.7,48.74,100,CZ0427,Ústí nad Labem,23.17,41.32,none
+2022,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,cgm_sensor,7313,4636,2677,36.61,20.91,100,CZ0100,Hlavní město Praha,15.26,41.32,none
+2022,CZ051,Liberecký kraj,CZ0513,Liberec,cgm_sensor,11303,7764,3539,31.31,26.28,100,CZ0100,Hlavní město Praha,21.34,41.32,none
+2022,CZ051,Liberecký kraj,CZ0514,Semily,cgm_sensor,4684,2322,2362,50.43,34.3,100,CZ0100,Hlavní město Praha,16.33,41.32,none
+2022,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,cgm_sensor,13176,11563,1613,12.24,10.63,99.79,CZ0100,Hlavní město Praha,7.66,41.32,none
+2022,CZ052,Královéhradecký kraj,CZ0522,Jičín,cgm_sensor,4321,1640,2681,62.05,25.37,97.45,CZ0521,Hradec Králové,33.6,41.32,none
+2022,CZ052,Královéhradecký kraj,CZ0523,Náchod,cgm_sensor,7403,4701,2702,36.5,10.51,100,CZ0521,Hradec Králové,20.76,41.32,none
+2022,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,cgm_sensor,4888,1999,2889,59.1,10.58,100,CZ0521,Hradec Králové,45.23,41.32,none
+2022,CZ052,Královéhradecký kraj,CZ0525,Trutnov,cgm_sensor,8795,5804,2991,34.01,15.71,100,CZ0521,Hradec Králové,15.5,41.32,none
+2022,CZ053,Pardubický kraj,CZ0531,Chrudim,cgm_sensor,7771,4416,3355,43.17,26.37,28.36,CZ0532,Pardubice,15.71,41.32,none
+2022,CZ053,Pardubický kraj,CZ0532,Pardubice,cgm_sensor,12619,9158,3461,27.43,24.49,99.94,CZ0521,Hradec Králové,12.76,41.32,none
+2022,CZ053,Pardubický kraj,CZ0533,Svitavy,cgm_sensor,6331,3569,2762,43.63,39.33,100,CZ0521,Hradec Králové,15.84,41.32,none
+2022,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,cgm_sensor,8099,4502,3597,44.41,37.09,87.39,CZ0521,Hradec Králové,19.46,41.32,none
+2022,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,cgm_sensor,7491,3953,3538,47.23,27.85,100,CZ0632,Jihlava,18.01,41.32,none
+2022,CZ063,Kraj Vysočina,CZ0632,Jihlava,cgm_sensor,7056,6008,1048,14.85,12.67,100,CZ0100,Hlavní město Praha,7.47,41.32,none
+2022,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,cgm_sensor,6068,2972,3096,51.02,32.88,100,CZ0100,Hlavní město Praha,22.51,41.32,none
+2022,CZ063,Kraj Vysočina,CZ0634,Třebíč,cgm_sensor,5415,2519,2896,53.48,37.6,99.56,CZ0642,Brno-město,22.9,41.32,none
+2022,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,cgm_sensor,7774,3933,3841,49.41,25.75,100,CZ0642,Brno-město,16.61,41.32,none
+2022,CZ064,Jihomoravský kraj,CZ0641,Blansko,cgm_sensor,7631,2672,4959,64.98,8.78,100,CZ0642,Brno-město,55.63,41.32,none
+2022,CZ064,Jihomoravský kraj,CZ0642,Brno-město,cgm_sensor,24317,22671,1646,6.77,5.75,99.85,CZ0100,Hlavní město Praha,2.24,41.32,none
+2022,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,cgm_sensor,13744,1650,12094,87.99,4.27,100,CZ0642,Brno-město,82.13,41.32,none
+2022,CZ064,Jihomoravský kraj,CZ0644,Břeclav,cgm_sensor,5894,1550,4344,73.7,7.01,100,CZ0642,Brno-město,54.38,41.32,none
+2022,CZ064,Jihomoravský kraj,CZ0645,Hodonín,cgm_sensor,9067,6750,2317,25.55,8.19,100,CZ0642,Brno-město,16.61,41.32,none
+2022,CZ064,Jihomoravský kraj,CZ0646,Vyškov,cgm_sensor,6190,1028,5162,83.39,13.96,100,CZ0642,Brno-město,64.88,41.32,none
+2022,CZ064,Jihomoravský kraj,CZ0647,Znojmo,cgm_sensor,6957,5526,1431,20.57,6.3,100,CZ0642,Brno-město,14.27,41.32,none
+2022,CZ071,Olomoucký kraj,CZ0711,Jeseník,cgm_sensor,2304,925,1379,59.85,9.81,100,CZ0712,Olomouc,44.27,41.32,none
+2022,CZ071,Olomoucký kraj,CZ0712,Olomouc,cgm_sensor,16644,15873,771,4.63,4.25,76.08,CZ0100,Hlavní město Praha,2.21,41.32,none
+2022,CZ071,Olomoucký kraj,CZ0713,Prostějov,cgm_sensor,6169,2035,4134,67.01,13.68,100,CZ0712,Olomouc,53.33,41.32,none
+2022,CZ071,Olomoucký kraj,CZ0714,Přerov,cgm_sensor,8751,3749,5002,57.16,9.7,100,CZ0712,Olomouc,45.5,41.32,none
+2022,CZ071,Olomoucký kraj,CZ0715,Šumperk,cgm_sensor,8270,3199,5071,61.32,4.57,99.88,CZ0712,Olomouc,56.12,41.32,none
+2022,CZ072,Zlínský kraj,CZ0721,Kroměříž,cgm_sensor,6050,3160,2890,47.77,29.07,99.59,CZ0724,Zlín,18.69,41.32,none
+2022,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,cgm_sensor,9027,5920,3107,34.42,17.76,100,CZ0724,Zlín,16.37,41.32,none
+2022,CZ072,Zlínský kraj,CZ0723,Vsetín,cgm_sensor,6825,2454,4371,64.04,39.5,99.88,CZ0724,Zlín,22.52,41.32,none
+2022,CZ072,Zlínský kraj,CZ0724,Zlín,cgm_sensor,11568,9478,2090,18.07,12,99.83,CZ0712,Olomouc,3.75,41.32,none
+2022,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,cgm_sensor,5958,2890,3068,51.49,27.64,100,CZ0712,Olomouc,22.99,41.32,none
+2022,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,cgm_sensor,11287,6608,4679,41.45,6.19,100,CZ0806,Ostrava-město,31.74,41.32,none
+2022,CZ080,Moravskoslezský kraj,CZ0803,Karviná,cgm_sensor,13041,6650,6391,49.01,4,100,CZ0806,Ostrava-město,40.87,41.32,none
+2022,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,cgm_sensor,7779,3369,4410,56.69,11.16,100,CZ0806,Ostrava-město,42.27,41.32,none
+2022,CZ080,Moravskoslezský kraj,CZ0805,Opava,cgm_sensor,9721,5410,4311,44.35,6.43,87.55,CZ0806,Ostrava-město,36.13,41.32,none
+2022,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,cgm_sensor,19370,18079,1291,6.66,3.59,94.94,CZ0100,Hlavní město Praha,1.98,41.32,none
+2022,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,insulin_pump,352,341,11,3.13,3.13,58.81,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ0201,Benešov,insulin_pump,22,0,22,100,100,100,CZ0100,Hlavní město Praha,100,56.45,none
+2022,CZ020,Středočeský kraj,CZ0202,Beroun,insulin_pump,22,0,22,100,100,54.55,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ0203,Kladno,insulin_pump,35,7,28,80,80,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ0204,Kolín,insulin_pump,26,,,,,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ0205,Kutná Hora,insulin_pump,15,0,15,100,,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ0206,Mělník,insulin_pump,24,,,,,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,insulin_pump,27,15,12,44.44,44.44,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ0208,Nymburk,insulin_pump,32,,,,,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ0209,Praha-východ,insulin_pump,54,,,,,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ020A,Praha-západ,insulin_pump,42,0,42,100,100,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ020B,Příbram,insulin_pump,27,7,20,74.07,74.07,100,,,,56.45,partial
+2022,CZ020,Středočeský kraj,CZ020C,Rakovník,insulin_pump,11,,,,,100,,,,56.45,partial
+2022,CZ031,Jihočeský kraj,CZ0311,České Budějovice,insulin_pump,41,31,10,24.39,24.39,100,CZ0100,Hlavní město Praha,24.39,56.45,none
+2022,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,insulin_pump,7,0,7,100,0,100,CZ0311,České Budějovice,100,56.45,none
+2022,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,insulin_pump,19,0,19,100,36.84,100,CZ0311,České Budějovice,63.16,56.45,none
+2022,CZ031,Jihočeský kraj,CZ0314,Písek,insulin_pump,17,5,12,70.59,,100,,,,56.45,partial
+2022,CZ031,Jihočeský kraj,CZ0315,Prachatice,insulin_pump,12,0,12,100,,100,,,,56.45,partial
+2022,CZ031,Jihočeský kraj,CZ0316,Strakonice,insulin_pump,7,0,7,100,,100,,,,56.45,partial
+2022,CZ031,Jihočeský kraj,CZ0317,Tábor,insulin_pump,16,,,,,100,,,,56.45,partial
+2022,CZ032,Plzeňský kraj,CZ0321,Domažlice,insulin_pump,,,,,,,,,,56.45,primary
+2022,CZ032,Plzeňský kraj,CZ0322,Klatovy,insulin_pump,12,0,12,100,,100,,,,56.45,partial
+2022,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,insulin_pump,32,,,,,100,,,,56.45,partial
+2022,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,insulin_pump,,,,,,,,,,56.45,primary
+2022,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,insulin_pump,15,0,15,100,,100,,,,56.45,partial
+2022,CZ032,Plzeňský kraj,CZ0326,Rokycany,insulin_pump,6,0,6,100,,100,,,,56.45,partial
+2022,CZ032,Plzeňský kraj,CZ0327,Tachov,insulin_pump,10,0,10,100,,100,,,,56.45,partial
+2022,CZ041,Karlovarský kraj,CZ0411,Cheb,insulin_pump,7,,,,,100,,,,56.45,partial
+2022,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,insulin_pump,40,35,5,12.5,12.5,100,,,,56.45,partial
+2022,CZ041,Karlovarský kraj,CZ0413,Sokolov,insulin_pump,10,0,10,100,,100,,,,56.45,partial
+2022,CZ042,Ústecký kraj,CZ0421,Děčín,insulin_pump,15,0,15,100,60,100,,,,56.45,partial
+2022,CZ042,Ústecký kraj,CZ0422,Chomutov,insulin_pump,25,0,25,100,52,100,CZ0427,Ústí nad Labem,48,56.45,none
+2022,CZ042,Ústecký kraj,CZ0423,Litoměřice,insulin_pump,45,6,39,86.67,42.22,100,CZ0427,Ústí nad Labem,44.44,56.45,none
+2022,CZ042,Ústecký kraj,CZ0424,Louny,insulin_pump,12,,,,,100,,,,56.45,partial
+2022,CZ042,Ústecký kraj,CZ0425,Most,insulin_pump,18,0,18,100,66.67,100,,,,56.45,partial
+2022,CZ042,Ústecký kraj,CZ0426,Teplice,insulin_pump,19,0,19,100,47.37,100,CZ0427,Ústí nad Labem,52.63,56.45,none
+2022,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,insulin_pump,14,,,,,100,,,,56.45,partial
+2022,CZ051,Liberecký kraj,CZ0511,Česká Lípa,insulin_pump,19,,,,,100,,,,56.45,partial
+2022,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,insulin_pump,19,6,13,68.42,,100,CZ0100,Hlavní město Praha,36.84,56.45,partial
+2022,CZ051,Liberecký kraj,CZ0513,Liberec,insulin_pump,29,11,18,62.07,62.07,100,CZ0100,Hlavní město Praha,37.93,56.45,none
+2022,CZ051,Liberecký kraj,CZ0514,Semily,insulin_pump,18,6,12,66.67,,100,,,,56.45,partial
+2022,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,insulin_pump,45,,,,,100,,,,56.45,partial
+2022,CZ052,Královéhradecký kraj,CZ0522,Jičín,insulin_pump,14,0,14,100,,100,CZ0100,Hlavní město Praha,57.14,56.45,partial
+2022,CZ052,Královéhradecký kraj,CZ0523,Náchod,insulin_pump,22,7,15,68.18,27.27,100,,,,56.45,partial
+2022,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,insulin_pump,14,,,,,100,,,,56.45,partial
+2022,CZ052,Královéhradecký kraj,CZ0525,Trutnov,insulin_pump,21,14,7,33.33,,100,,,,56.45,partial
+2022,CZ053,Pardubický kraj,CZ0531,Chrudim,insulin_pump,27,11,16,59.26,59.26,100,CZ0521,Hradec Králové,33.33,56.45,none
+2022,CZ053,Pardubický kraj,CZ0532,Pardubice,insulin_pump,25,5,20,80,80,100,CZ0521,Hradec Králové,48,56.45,none
+2022,CZ053,Pardubický kraj,CZ0533,Svitavy,insulin_pump,15,0,15,100,100,100,CZ0521,Hradec Králové,33.33,56.45,none
+2022,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,insulin_pump,11,0,11,100,100,100,CZ0521,Hradec Králové,54.55,56.45,none
+2022,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,insulin_pump,9,0,9,100,,100,,,,56.45,partial
+2022,CZ063,Kraj Vysočina,CZ0632,Jihlava,insulin_pump,27,,,,,100,,,,56.45,partial
+2022,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,insulin_pump,16,0,16,100,50,100,CZ0632,Jihlava,50,56.45,none
+2022,CZ063,Kraj Vysočina,CZ0634,Třebíč,insulin_pump,8,,,,,100,,,,56.45,partial
+2022,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,insulin_pump,17,6,11,64.71,35.29,100,CZ0632,Jihlava,29.41,56.45,none
+2022,CZ064,Jihomoravský kraj,CZ0641,Blansko,insulin_pump,15,0,15,100,,100,,,,56.45,partial
+2022,CZ064,Jihomoravský kraj,CZ0642,Brno-město,insulin_pump,57,52,5,8.77,8.77,78.95,,,,56.45,partial
+2022,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,insulin_pump,36,0,36,100,,100,,,,56.45,partial
+2022,CZ064,Jihomoravský kraj,CZ0644,Břeclav,insulin_pump,14,0,14,100,,100,,,,56.45,partial
+2022,CZ064,Jihomoravský kraj,CZ0645,Hodonín,insulin_pump,16,,,,,100,,,,56.45,partial
+2022,CZ064,Jihomoravský kraj,CZ0646,Vyškov,insulin_pump,12,0,12,100,,100,,,,56.45,partial
+2022,CZ064,Jihomoravský kraj,CZ0647,Znojmo,insulin_pump,12,7,5,41.67,,100,,,,56.45,partial
+2022,CZ071,Olomoucký kraj,CZ0711,Jeseník,insulin_pump,9,0,9,100,0,100,CZ0712,Olomouc,100,56.45,none
+2022,CZ071,Olomoucký kraj,CZ0712,Olomouc,insulin_pump,98,,,,,100,,,,56.45,partial
+2022,CZ071,Olomoucký kraj,CZ0713,Prostějov,insulin_pump,26,0,26,100,,100,,,,56.45,partial
+2022,CZ071,Olomoucký kraj,CZ0714,Přerov,insulin_pump,35,0,35,100,17.14,100,CZ0712,Olomouc,82.86,56.45,none
+2022,CZ071,Olomoucký kraj,CZ0715,Šumperk,insulin_pump,42,0,42,100,,100,,,,56.45,partial
+2022,CZ072,Zlínský kraj,CZ0721,Kroměříž,insulin_pump,12,,,,,100,,,,56.45,partial
+2022,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,insulin_pump,27,12,15,55.56,37.04,100,,,,56.45,partial
+2022,CZ072,Zlínský kraj,CZ0723,Vsetín,insulin_pump,27,0,27,100,62.96,100,CZ0724,Zlín,37.04,56.45,none
+2022,CZ072,Zlínský kraj,CZ0724,Zlín,insulin_pump,34,26,8,23.53,,100,,,,56.45,partial
+2022,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,insulin_pump,24,,,,,100,,,,56.45,partial
+2022,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,insulin_pump,33,7,26,78.79,,100,,,,56.45,partial
+2022,CZ080,Moravskoslezský kraj,CZ0803,Karviná,insulin_pump,48,14,34,70.83,,100,,,,56.45,partial
+2022,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,insulin_pump,33,6,27,81.82,,100,CZ0806,Ostrava-město,63.64,56.45,partial
+2022,CZ080,Moravskoslezský kraj,CZ0805,Opava,insulin_pump,48,23,25,52.08,,100,CZ0806,Ostrava-město,41.67,56.45,partial
+2022,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,insulin_pump,61,56,5,8.2,,100,,,,56.45,partial
+2021,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,cgm_sensor,73851,61826,12025,16.28,16.28,61.75,CZ0531,Chrudim,10.51,43.14,none
+2021,CZ020,Středočeský kraj,CZ0201,Benešov,cgm_sensor,3908,595,3313,84.77,82.57,99.64,CZ0100,Hlavní město Praha,77.84,43.14,none
+2021,CZ020,Středočeský kraj,CZ0202,Beroun,cgm_sensor,4885,868,4017,82.23,80.02,91.85,CZ0100,Hlavní město Praha,70.48,43.14,none
+2021,CZ020,Středočeský kraj,CZ0203,Kladno,cgm_sensor,9068,4333,4735,52.22,50.02,100,CZ0100,Hlavní město Praha,44.63,43.14,none
+2021,CZ020,Středočeský kraj,CZ0204,Kolín,cgm_sensor,4725,1470,3255,68.89,64.7,100,CZ0100,Hlavní město Praha,54.75,43.14,none
+2021,CZ020,Středočeský kraj,CZ0205,Kutná Hora,cgm_sensor,3344,527,2817,84.24,77.06,100,CZ0100,Hlavní město Praha,66.18,43.14,none
+2021,CZ020,Středočeský kraj,CZ0206,Mělník,cgm_sensor,5428,994,4434,81.69,77.79,99.67,CZ0100,Hlavní město Praha,68.21,43.14,none
+2021,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,cgm_sensor,7204,4432,2772,38.48,37.26,100,CZ0100,Hlavní město Praha,28.15,43.14,none
+2021,CZ020,Středočeský kraj,CZ0208,Nymburk,cgm_sensor,5317,1184,4133,77.73,66.5,99.77,CZ0100,Hlavní město Praha,57.04,43.14,none
+2021,CZ020,Středočeský kraj,CZ0209,Praha-východ,cgm_sensor,10801,496,10305,95.41,92.42,99.94,CZ0100,Hlavní město Praha,79.67,43.14,none
+2021,CZ020,Středočeský kraj,CZ020A,Praha-západ,cgm_sensor,9240,221,9019,97.61,94.47,100,CZ0100,Hlavní město Praha,83.42,43.14,none
+2021,CZ020,Středočeský kraj,CZ020B,Příbram,cgm_sensor,6098,2380,3718,60.97,58.45,100,CZ0100,Hlavní město Praha,50.95,43.14,none
+2021,CZ020,Středočeský kraj,CZ020C,Rakovník,cgm_sensor,3267,1060,2207,67.55,53.26,100,CZ0100,Hlavní město Praha,46.53,43.14,none
+2021,CZ031,Jihočeský kraj,CZ0311,České Budějovice,cgm_sensor,9823,8116,1707,17.38,12.82,100,CZ0100,Hlavní město Praha,9.17,43.14,none
+2021,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,cgm_sensor,2689,832,1857,69.06,4.98,100,CZ0311,České Budějovice,63.18,43.14,none
+2021,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,cgm_sensor,4553,1780,2773,60.9,21.37,100,CZ0311,České Budějovice,39.53,43.14,none
+2021,CZ031,Jihočeský kraj,CZ0314,Písek,cgm_sensor,3903,2172,1731,44.34,28.78,100,CZ0100,Hlavní město Praha,22.83,43.14,none
+2021,CZ031,Jihočeský kraj,CZ0315,Prachatice,cgm_sensor,2130,365,1765,82.86,15.54,96.76,CZ0311,České Budějovice,62.68,43.14,none
+2021,CZ031,Jihočeský kraj,CZ0316,Strakonice,cgm_sensor,2779,1248,1531,55.09,37.35,100,CZ0100,Hlavní město Praha,22.06,43.14,none
+2021,CZ031,Jihočeský kraj,CZ0317,Tábor,cgm_sensor,5210,2464,2746,52.71,29.21,100,CZ0100,Hlavní město Praha,25.78,43.14,none
+2021,CZ032,Plzeňský kraj,CZ0321,Domažlice,cgm_sensor,2057,273,1784,86.73,11.81,100,CZ0323,Plzeň-město,69.28,43.14,none
+2021,CZ032,Plzeňský kraj,CZ0322,Klatovy,cgm_sensor,5485,3212,2273,41.44,9.86,100,CZ0323,Plzeň-město,31.18,43.14,none
+2021,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,cgm_sensor,12259,11095,1164,9.5,8.83,95.2,CZ0100,Hlavní město Praha,4.33,43.14,none
+2021,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,cgm_sensor,4340,603,3737,86.11,9.47,100,CZ0323,Plzeň-město,74.79,43.14,none
+2021,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,cgm_sensor,5703,191,5512,96.65,12.72,99.7,CZ0323,Plzeň-město,83.83,43.14,none
+2021,CZ032,Plzeňský kraj,CZ0326,Rokycany,cgm_sensor,2641,62,2579,97.65,17.08,100,CZ0323,Plzeň-město,80.58,43.14,none
+2021,CZ032,Plzeňský kraj,CZ0327,Tachov,cgm_sensor,3502,782,2720,77.67,11.25,100,CZ0323,Plzeň-město,66.42,43.14,none
+2021,CZ041,Karlovarský kraj,CZ0411,Cheb,cgm_sensor,3144,1875,1269,40.36,34.32,100,CZ0323,Plzeň-město,16.83,43.14,none
+2021,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,cgm_sensor,5796,4598,1198,20.67,18.77,100,CZ0100,Hlavní město Praha,8.35,43.14,none
+2021,CZ041,Karlovarský kraj,CZ0413,Sokolov,cgm_sensor,3089,1410,1679,54.35,21.85,100,CZ0412,Karlovy Vary,31.11,43.14,none
+2021,CZ042,Ústecký kraj,CZ0421,Děčín,cgm_sensor,5961,2599,3362,56.4,25.73,100,CZ0427,Ústí nad Labem,30.67,43.14,none
+2021,CZ042,Ústecký kraj,CZ0422,Chomutov,cgm_sensor,5480,3228,2252,41.09,27.81,99.82,CZ0427,Ústí nad Labem,13.28,43.14,none
+2021,CZ042,Ústecký kraj,CZ0423,Litoměřice,cgm_sensor,5174,1345,3829,74,40.12,100,CZ0427,Ústí nad Labem,33.88,43.14,none
+2021,CZ042,Ústecký kraj,CZ0424,Louny,cgm_sensor,3987,1963,2024,50.76,32.81,100,CZ0100,Hlavní město Praha,25.71,43.14,none
+2021,CZ042,Ústecký kraj,CZ0425,Most,cgm_sensor,3109,211,2898,93.21,47.38,100,CZ0100,Hlavní město Praha,41.49,43.14,none
+2021,CZ042,Ústecký kraj,CZ0426,Teplice,cgm_sensor,5038,783,4255,84.46,25.78,99.88,CZ0427,Ústí nad Labem,56.73,43.14,none
+2021,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,cgm_sensor,5534,4743,791,14.29,12.05,99.75,CZ0531,Chrudim,5.96,43.14,none
+2021,CZ051,Liberecký kraj,CZ0511,Česká Lípa,cgm_sensor,4268,2025,2243,52.56,47.08,100,CZ0427,Ústí nad Labem,21.28,43.14,none
+2021,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,cgm_sensor,6025,3759,2266,37.61,21.84,100,CZ0100,Hlavní město Praha,15.53,43.14,none
+2021,CZ051,Liberecký kraj,CZ0513,Liberec,cgm_sensor,8733,5878,2855,32.69,26.07,100,CZ0100,Hlavní město Praha,19.61,43.14,none
+2021,CZ051,Liberecký kraj,CZ0514,Semily,cgm_sensor,3657,1929,1728,47.25,34.51,100,CZ0100,Hlavní město Praha,18.02,43.14,none
+2021,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,cgm_sensor,10320,8833,1487,14.41,12.38,99.94,CZ0100,Hlavní město Praha,7.43,43.14,none
+2021,CZ052,Královéhradecký kraj,CZ0522,Jičín,cgm_sensor,3069,1148,1921,62.59,22.67,98.24,CZ0521,Hradec Králové,36.85,43.14,none
+2021,CZ052,Královéhradecký kraj,CZ0523,Náchod,cgm_sensor,5541,3543,1998,36.06,9.8,100,CZ0521,Hradec Králové,21.13,43.14,none
+2021,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,cgm_sensor,3910,1600,2310,59.08,11.76,100,CZ0521,Hradec Králové,43.53,43.14,none
+2021,CZ052,Královéhradecký kraj,CZ0525,Trutnov,cgm_sensor,6952,4617,2335,33.58,16.25,100,CZ0521,Hradec Králové,15.87,43.14,none
+2021,CZ053,Pardubický kraj,CZ0531,Chrudim,cgm_sensor,6145,3896,2249,36.6,21.59,13.02,CZ0532,Pardubice,14.03,43.14,none
+2021,CZ053,Pardubický kraj,CZ0532,Pardubice,cgm_sensor,10451,7696,2755,26.36,21.27,100,CZ0521,Hradec Králové,12.05,43.14,none
+2021,CZ053,Pardubický kraj,CZ0533,Svitavy,cgm_sensor,4924,2916,2008,40.78,35.74,100,CZ0521,Hradec Králové,13.12,43.14,none
+2021,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,cgm_sensor,6361,3598,2763,43.44,34.96,89.95,CZ0521,Hradec Králové,16.93,43.14,none
+2021,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,cgm_sensor,6212,3594,2618,42.14,27.64,100,CZ0100,Hlavní město Praha,16.85,43.14,none
+2021,CZ063,Kraj Vysočina,CZ0632,Jihlava,cgm_sensor,5649,4739,910,16.11,14.27,100,CZ0100,Hlavní město Praha,7.38,43.14,none
+2021,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,cgm_sensor,4766,2482,2284,47.92,33.47,100,CZ0100,Hlavní město Praha,22.35,43.14,none
+2021,CZ063,Kraj Vysočina,CZ0634,Třebíč,cgm_sensor,4404,1985,2419,54.92,40.41,99.55,CZ0642,Brno-město,24.03,43.14,none
+2021,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,cgm_sensor,6240,3014,3226,51.7,27.47,100,CZ0642,Brno-město,15.9,43.14,none
+2021,CZ064,Jihomoravský kraj,CZ0641,Blansko,cgm_sensor,6687,2450,4237,63.36,12.32,100,CZ0642,Brno-město,50.47,43.14,none
+2021,CZ064,Jihomoravský kraj,CZ0642,Brno-město,cgm_sensor,20298,18138,2160,10.64,9.87,99.95,CZ0531,Chrudim,3.48,43.14,none
+2021,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,cgm_sensor,10835,1379,9456,87.27,5.85,100,CZ0642,Brno-město,79.87,43.14,none
+2021,CZ064,Jihomoravský kraj,CZ0644,Břeclav,cgm_sensor,4852,1188,3664,75.52,10.37,100,CZ0642,Brno-město,51.17,43.14,none
+2021,CZ064,Jihomoravský kraj,CZ0645,Hodonín,cgm_sensor,7900,5800,2100,26.58,9.61,100,CZ0642,Brno-město,16.04,43.14,none
+2021,CZ064,Jihomoravský kraj,CZ0646,Vyškov,cgm_sensor,4849,783,4066,83.85,15.05,99.84,CZ0642,Brno-město,64.63,43.14,none
+2021,CZ064,Jihomoravský kraj,CZ0647,Znojmo,cgm_sensor,5614,4502,1112,19.81,6.1,100,CZ0642,Brno-město,13.39,43.14,none
+2021,CZ071,Olomoucký kraj,CZ0711,Jeseník,cgm_sensor,1823,724,1099,60.29,8.61,100,CZ0712,Olomouc,47.34,43.14,none
+2021,CZ071,Olomoucký kraj,CZ0712,Olomouc,cgm_sensor,12699,12040,659,5.19,4.98,74.94,CZ0100,Hlavní město Praha,2.07,43.14,none
+2021,CZ071,Olomoucký kraj,CZ0713,Prostějov,cgm_sensor,4536,1507,3029,66.78,14.33,99.45,CZ0712,Olomouc,52.45,43.14,none
+2021,CZ071,Olomoucký kraj,CZ0714,Přerov,cgm_sensor,6897,3004,3893,56.44,9.71,100,CZ0712,Olomouc,44.5,43.14,none
+2021,CZ071,Olomoucký kraj,CZ0715,Šumperk,cgm_sensor,6182,2188,3994,64.61,5.71,99.6,CZ0712,Olomouc,58.12,43.14,none
+2021,CZ072,Zlínský kraj,CZ0721,Kroměříž,cgm_sensor,5230,2704,2526,48.3,31.68,100,CZ0724,Zlín,16.62,43.14,none
+2021,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,cgm_sensor,7382,4782,2600,35.22,19.26,100,CZ0724,Zlín,15.88,43.14,none
+2021,CZ072,Zlínský kraj,CZ0723,Vsetín,cgm_sensor,5065,2022,3043,60.07,39.16,100,CZ0724,Zlín,18.77,43.14,none
+2021,CZ072,Zlínský kraj,CZ0724,Zlín,cgm_sensor,9452,7597,1855,19.63,14.27,99.83,CZ0712,Olomouc,3.97,43.14,none
+2021,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,cgm_sensor,4979,2322,2657,53.36,31.13,100,CZ0712,Olomouc,23.18,43.14,none
+2021,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,cgm_sensor,8840,5189,3651,41.3,8.16,100,CZ0806,Ostrava-město,29.46,43.14,none
+2021,CZ080,Moravskoslezský kraj,CZ0803,Karviná,cgm_sensor,9994,5205,4789,47.92,5,100,CZ0806,Ostrava-město,39.27,43.14,none
+2021,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,cgm_sensor,5935,2451,3484,58.7,13.98,100,CZ0806,Ostrava-město,40.64,43.14,none
+2021,CZ080,Moravskoslezský kraj,CZ0805,Opava,cgm_sensor,8350,4517,3833,45.9,8.13,85.58,CZ0806,Ostrava-město,35.52,43.14,none
+2021,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,cgm_sensor,15385,14061,1324,8.61,5.17,98.04,CZ0531,Chrudim,2.14,43.14,none
+2021,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,insulin_pump,305,260,45,14.75,14.75,62.95,CZ0202,Beroun,5.57,62.27,none
+2021,CZ020,Středočeský kraj,CZ0201,Benešov,insulin_pump,23,0,23,100,,100,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ0202,Beroun,insulin_pump,23,,,,,69.57,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ0203,Kladno,insulin_pump,41,10,31,75.61,,100,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ0204,Kolín,insulin_pump,16,,,,,100,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ0205,Kutná Hora,insulin_pump,13,0,13,100,100,100,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ0206,Mělník,insulin_pump,24,,,,,100,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,insulin_pump,32,11,21,65.63,65.63,100,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ0208,Nymburk,insulin_pump,26,,,,,100,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ0209,Praha-východ,insulin_pump,60,0,60,100,91.67,100,CZ0100,Hlavní město Praha,78.33,62.27,none
+2021,CZ020,Středočeský kraj,CZ020A,Praha-západ,insulin_pump,39,0,39,100,,100,CZ0100,Hlavní město Praha,87.18,62.27,partial
+2021,CZ020,Středočeský kraj,CZ020B,Příbram,insulin_pump,16,,,,,100,,,,62.27,partial
+2021,CZ020,Středočeský kraj,CZ020C,Rakovník,insulin_pump,18,,,,,100,,,,62.27,partial
+2021,CZ031,Jihočeský kraj,CZ0311,České Budějovice,insulin_pump,41,28,13,31.71,,100,CZ0100,Hlavní město Praha,17.07,62.27,partial
+2021,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,insulin_pump,7,0,7,100,,100,,,,62.27,partial
+2021,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,insulin_pump,19,,,,,100,,,,62.27,partial
+2021,CZ031,Jihočeský kraj,CZ0314,Písek,insulin_pump,9,,,,,100,,,,62.27,partial
+2021,CZ031,Jihočeský kraj,CZ0315,Prachatice,insulin_pump,6,0,6,100,0,100,CZ0311,České Budějovice,100,62.27,none
+2021,CZ031,Jihočeský kraj,CZ0316,Strakonice,insulin_pump,10,0,10,100,,100,CZ0100,Hlavní město Praha,50,62.27,partial
+2021,CZ031,Jihočeský kraj,CZ0317,Tábor,insulin_pump,28,0,28,100,50,100,CZ0100,Hlavní město Praha,50,62.27,none
+2021,CZ032,Plzeňský kraj,CZ0321,Domažlice,insulin_pump,,,,,,,,,,62.27,primary
+2021,CZ032,Plzeňský kraj,CZ0322,Klatovy,insulin_pump,12,0,12,100,,100,,,,62.27,partial
+2021,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,insulin_pump,32,27,5,15.63,15.63,100,,,,62.27,partial
+2021,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,insulin_pump,18,0,18,100,,100,,,,62.27,partial
+2021,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,insulin_pump,20,0,20,100,,100,,,,62.27,partial
+2021,CZ032,Plzeňský kraj,CZ0326,Rokycany,insulin_pump,6,0,6,100,,100,,,,62.27,partial
+2021,CZ032,Plzeňský kraj,CZ0327,Tachov,insulin_pump,9,0,9,100,0,100,CZ0323,Plzeň-město,100,62.27,none
+2021,CZ041,Karlovarský kraj,CZ0411,Cheb,insulin_pump,7,,,,,100,,,,62.27,partial
+2021,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,insulin_pump,26,18,8,30.77,30.77,100,,,,62.27,partial
+2021,CZ041,Karlovarský kraj,CZ0413,Sokolov,insulin_pump,12,,,,,100,,,,62.27,partial
+2021,CZ042,Ústecký kraj,CZ0421,Děčín,insulin_pump,19,,,,,100,,,,62.27,partial
+2021,CZ042,Ústecký kraj,CZ0422,Chomutov,insulin_pump,28,0,28,100,32.14,100,CZ0427,Ústí nad Labem,67.86,62.27,none
+2021,CZ042,Ústecký kraj,CZ0423,Litoměřice,insulin_pump,22,,,,,100,,,,62.27,partial
+2021,CZ042,Ústecký kraj,CZ0424,Louny,insulin_pump,11,0,11,100,45.45,100,CZ0427,Ústí nad Labem,54.55,62.27,none
+2021,CZ042,Ústecký kraj,CZ0425,Most,insulin_pump,19,0,19,100,52.63,100,CZ0100,Hlavní město Praha,52.63,62.27,none
+2021,CZ042,Ústecký kraj,CZ0426,Teplice,insulin_pump,15,0,15,100,33.33,100,CZ0427,Ústí nad Labem,66.67,62.27,none
+2021,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,insulin_pump,23,,,,,100,,,,62.27,partial
+2021,CZ051,Liberecký kraj,CZ0511,Česká Lípa,insulin_pump,26,,,,,100,,,,62.27,partial
+2021,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,insulin_pump,16,,,,,100,,,,62.27,partial
+2021,CZ051,Liberecký kraj,CZ0513,Liberec,insulin_pump,34,16,18,52.94,,100,CZ0100,Hlavní město Praha,38.24,62.27,partial
+2021,CZ051,Liberecký kraj,CZ0514,Semily,insulin_pump,,,,,,,,,,62.27,primary
+2021,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,insulin_pump,33,21,12,36.36,36.36,100,CZ0100,Hlavní město Praha,21.21,62.27,none
+2021,CZ052,Královéhradecký kraj,CZ0522,Jičín,insulin_pump,11,0,11,100,,100,CZ0521,Hradec Králové,54.55,62.27,partial
+2021,CZ052,Královéhradecký kraj,CZ0523,Náchod,insulin_pump,25,13,12,48,24,100,CZ0521,Hradec Králové,24,62.27,none
+2021,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,insulin_pump,11,0,11,100,,100,,,,62.27,partial
+2021,CZ052,Královéhradecký kraj,CZ0525,Trutnov,insulin_pump,24,15,9,37.5,,100,,,,62.27,partial
+2021,CZ053,Pardubický kraj,CZ0531,Chrudim,insulin_pump,12,,,,,100,,,,62.27,partial
+2021,CZ053,Pardubický kraj,CZ0532,Pardubice,insulin_pump,28,11,17,60.71,,100,CZ0100,Hlavní město Praha,32.14,62.27,partial
+2021,CZ053,Pardubický kraj,CZ0533,Svitavy,insulin_pump,16,,,,,100,,,,62.27,partial
+2021,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,insulin_pump,15,,,,,100,,,,62.27,partial
+2021,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,insulin_pump,17,,,,,100,,,,62.27,partial
+2021,CZ063,Kraj Vysočina,CZ0632,Jihlava,insulin_pump,20,,,,,100,,,,62.27,partial
+2021,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,insulin_pump,17,0,17,100,64.71,100,CZ0100,Hlavní město Praha,35.29,62.27,none
+2021,CZ063,Kraj Vysočina,CZ0634,Třebíč,insulin_pump,15,6,9,60,,100,,,,62.27,partial
+2021,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,insulin_pump,13,,,,,100,,,,62.27,partial
+2021,CZ064,Jihomoravský kraj,CZ0641,Blansko,insulin_pump,10,0,10,100,,100,,,,62.27,partial
+2021,CZ064,Jihomoravský kraj,CZ0642,Brno-město,insulin_pump,66,56,10,15.15,15.15,84.85,,,,62.27,partial
+2021,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,insulin_pump,31,0,31,100,,100,,,,62.27,partial
+2021,CZ064,Jihomoravský kraj,CZ0644,Břeclav,insulin_pump,8,0,8,100,0,100,CZ0642,Brno-město,100,62.27,none
+2021,CZ064,Jihomoravský kraj,CZ0645,Hodonín,insulin_pump,13,0,13,100,,100,,,,62.27,partial
+2021,CZ064,Jihomoravský kraj,CZ0646,Vyškov,insulin_pump,16,0,16,100,,100,,,,62.27,partial
+2021,CZ064,Jihomoravský kraj,CZ0647,Znojmo,insulin_pump,6,,,,,100,,,,62.27,partial
+2021,CZ071,Olomoucký kraj,CZ0711,Jeseník,insulin_pump,10,0,10,100,,100,,,,62.27,partial
+2021,CZ071,Olomoucký kraj,CZ0712,Olomouc,insulin_pump,55,50,5,9.09,9.09,100,,,,62.27,partial
+2021,CZ071,Olomoucký kraj,CZ0713,Prostějov,insulin_pump,24,0,24,100,20.83,100,CZ0712,Olomouc,79.17,62.27,none
+2021,CZ071,Olomoucký kraj,CZ0714,Přerov,insulin_pump,36,0,36,100,,100,,,,62.27,partial
+2021,CZ071,Olomoucký kraj,CZ0715,Šumperk,insulin_pump,21,0,21,100,,100,,,,62.27,partial
+2021,CZ072,Zlínský kraj,CZ0721,Kroměříž,insulin_pump,18,,,,,100,,,,62.27,partial
+2021,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,insulin_pump,15,7,8,53.33,,100,,,,62.27,partial
+2021,CZ072,Zlínský kraj,CZ0723,Vsetín,insulin_pump,18,0,18,100,,100,CZ0806,Ostrava-město,61.11,62.27,partial
+2021,CZ072,Zlínský kraj,CZ0724,Zlín,insulin_pump,26,18,8,30.77,,100,,,,62.27,partial
+2021,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,insulin_pump,16,,,,,100,,,,62.27,partial
+2021,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,insulin_pump,25,6,19,76,,100,,,,62.27,partial
+2021,CZ080,Moravskoslezský kraj,CZ0803,Karviná,insulin_pump,34,,,,,100,,,,62.27,partial
+2021,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,insulin_pump,24,0,24,100,20.83,100,CZ0806,Ostrava-město,79.17,62.27,none
+2021,CZ080,Moravskoslezský kraj,CZ0805,Opava,insulin_pump,31,17,14,45.16,,100,,,,62.27,partial
+2021,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,insulin_pump,53,,,,,100,,,,62.27,partial

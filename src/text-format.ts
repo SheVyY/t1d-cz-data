@@ -1,0 +1,35 @@
+// Shared text-formatting utilities used across XML feeds, accessible SVGs, and Markdown reports.
+
+/** Escapes XML text and attribute values, including apostrophes. */
+export function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+/**
+ * Renders an aligned Markdown table whose padded column widths match Prettier's formatting
+ * so generated files (`DATA_CHANGELOG.md`, `data/CATALOG.md`) pass `prettier --check` as-is.
+ */
+export function formatMarkdownTable(
+  headers: readonly string[],
+  align: ReadonlyArray<"left" | "right">,
+  rows: readonly (readonly string[])[]
+): string[] {
+  const widths = headers.map((h, i) =>
+    Math.max(3, h.length, ...rows.map((r) => (r[i] ?? "").length))
+  );
+  const pad = (val: string, w: number, dir: "left" | "right") =>
+    dir === "right" ? val.padStart(w, " ") : val.padEnd(w, " ");
+  const headerLine = `| ${headers.map((h, i) => pad(h, widths[i]!, align[i]!)).join(" | ")} |`;
+  const sepLine = `| ${widths
+    .map((w, i) => (align[i] === "right" ? `${"-".repeat(w - 1)}:` : "-".repeat(w)))
+    .join(" | ")} |`;
+  const bodyLines = rows.map(
+    (r) => `| ${headers.map((_, i) => pad(r[i] ?? "", widths[i]!, align[i]!)).join(" | ")} |`
+  );
+  return [headerLine, sepLine, ...bodyLines];
+}

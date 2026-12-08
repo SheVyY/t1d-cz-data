@@ -1,0 +1,151 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Maticový přehled všech 6 garantovaných sítí České diabetologické společnosti ČLS JEP napříč 14 kraji ČR (spárovaných s registrem NRPZS NR-01-06): dospělá Diabetologická centra (21), dětská VSPC centra (6), podiatrické ambulance (45), edukační pracoviště (46), psychologické pevné body (29, s 0 pracovišti v Jihočeském, Karlovarském a Pardubickém kraji) a rozšířené ambulance s nutričním terapeutem (11, s 0 pracovišti v 8 ze 14 krajů).",
+  "title": {
+    "text": "Garantované sítě ČDS v 14 krajích: kde chybí psychologie a nutrice",
+    "subtitle": [
+      "ČDS ČLS JEP (diab.cz) + ÚZIS NRPZS (NR-01-06), ověřeno 5. 12. 2026 · CC BY 4.0",
+      "Počet pracovišť v kraji (0 = šedé pole: v kraji není žádné garantované pracoviště sítě)"
+    ],
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 390,
+  "data": {
+    "url": "../data/processed/t1d-cds-networks-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "adult_centres": "number",
+        "paediatric_centres": "number",
+        "total_centres": "number",
+        "podiatry_sites": "number",
+        "education_sites": "number",
+        "psychology_sites": "number",
+        "psychology_paediatric_sites": "number",
+        "nutrition_sites": "number",
+        "institutional_network_sites": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "fold": [
+        "adult_centres",
+        "paediatric_centres",
+        "podiatry_sites",
+        "education_sites",
+        "psychology_sites",
+        "nutrition_sites"
+      ],
+      "as": ["network_key", "sites_count"]
+    },
+    {
+      "calculate": "datum.network_key == 'adult_centres' ? 'Centra dospělá' : datum.network_key == 'paediatric_centres' ? 'Centra dětská' : datum.network_key == 'podiatry_sites' ? 'Podiatrie' : datum.network_key == 'education_sites' ? 'Edukace' : datum.network_key == 'psychology_sites' ? 'Psychologie' : 'Nutrice'",
+      "as": "network_label"
+    },
+    {
+      "calculate": "datum.sites_count == 0 ? '0 (chybí v kraji)' : datum.sites_count <= 2 ? '1–2 pracoviště' : '3 a více pracovišť'",
+      "as": "coverage_tier"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#faf9f6",
+        "strokeWidth": 2.5,
+        "cornerRadius": 4
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "title": null,
+          "sort": { "field": "region_code", "op": "min", "order": "ascending" },
+          "axis": { "labelLimit": 210 }
+        },
+        "x": {
+          "field": "network_label",
+          "type": "nominal",
+          "title": "Garantovaná síť ČDS ČLS JEP",
+          "sort": [
+            "Centra dospělá",
+            "Centra dětská",
+            "Podiatrie",
+            "Edukace",
+            "Psychologie",
+            "Nutrice"
+          ],
+          "axis": { "labelAngle": 0, "orient": "top", "titlePadding": 10, "labelPadding": 6 }
+        },
+        "color": {
+          "field": "coverage_tier",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0 (chybí v kraji)", "1–2 pracoviště", "3 a více pracovišť"],
+            "range": ["#e7e5e0", "#3898d4", "#0072B2"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 3
+          }
+        },
+        "tooltip": [
+          { "field": "region_name", "type": "nominal", "title": "Kraj" },
+          { "field": "network_label", "type": "nominal", "title": "Síť ČDS" },
+          { "field": "sites_count", "type": "quantitative", "title": "Pracovišť v kraji" },
+          {
+            "field": "institutional_network_sites",
+            "type": "quantitative",
+            "title": "Institucionální místa v kraji celkem"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 11.5,
+        "fontWeight": 700,
+        "baseline": "middle"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "sort": { "field": "region_code", "op": "min", "order": "ascending" }
+        },
+        "x": {
+          "field": "network_label",
+          "type": "nominal",
+          "sort": [
+            "Centra dospělá",
+            "Centra dětská",
+            "Podiatrie",
+            "Edukace",
+            "Psychologie",
+            "Nutrice"
+          ]
+        },
+        "text": {
+          "field": "sites_count",
+          "type": "quantitative",
+          "format": ".0f"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.sites_count >= 3",
+            "value": "#ffffff"
+          },
+          "value": "#111827"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": { "stroke": null }
+  }
+}

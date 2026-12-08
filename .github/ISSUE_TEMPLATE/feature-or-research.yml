@@ -1,0 +1,32 @@
+name: Návrh vylepšení, grafu nebo výzkumu
+description: Navrhněte nový graf, vylepšení webového přehledu, novou kontrolu kvality dat nebo výzkumnou otázku.
+title: "[feat]: "
+type: "Feature"
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Typ návrhu
+      options:
+        - Nový graf nebo vylepšení webového přehledu
+        - Statistika nebo datová analýza
+        - Výzkumná otázka
+        - Kontrola kvality, testy nebo automatizace
+        - Dokumentace nebo ukázkový skript (DuckDB / Python / R)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Co by mělo vzniknout a komu to pomůže?
+      description: Popište přínos pro lékaře, pacienty, rodiče, novináře nebo datové analytiky.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Poznámky k provedení nebo odkazy
+      description: Volitelné detaily, konkrétní tabulky, sloupce nebo reference.
+    validations:
+      required: false

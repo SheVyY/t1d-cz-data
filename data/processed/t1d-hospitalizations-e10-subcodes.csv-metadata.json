@@ -1,0 +1,142 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-hospitalizations-e10-subcodes.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace podle 4znakové diagnózy E10.0–E10.9 (2010–2025)",
+  "dc:description": "16letý vývoj akutních hospitalizačních případů s hlavní 4znakovou diagnózou E10.0–E10.9 z NRHZS (metodika CZ-DRG): diabetická ketoacidóza (E10.1 DKA), kóma (E10.0), ledvinné/oční/neurologické/cévní komplikace (E10.2–E10.5) i nekomplikovaná přijetí (E10.9), rozdělené podle 4 věkových pásem, pohlaví a operací. Jde o počty akutních hospitalizačních případů (nikoliv unikátních osob; neobsahuje následnou/dlouhodobou péči ani samoplátce). Bez vazby na id_pacient neoddělí DKA při prvním záchytu (manifestaci) od opakované DKA u již známého T1D. Všechny malé buňky (1–4), doplňky, sourozenecké pohlaví i sekundární buňky napříč věkovými pásmy a podkódy jsou chráněny pod < 5 SDC.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/Otevrena-data-NR-04-40-hospitalizacni-pripady-akutni-pece-dg4znaky.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-04-40 (Kyseľová A., Menšíková K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "icd10_code"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Rok propuštění z hospitalizace (2010–2025)"
+      },
+      {
+        "name": "icd10_code",
+        "titles": "icd10_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "4znakový kód hlavní diagnózy MKN-10 (E10.0–E10.9)"
+      },
+      {
+        "name": "subcode_label_cs",
+        "titles": "subcode_label_cs",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Český název podkódu MKN-10"
+      },
+      {
+        "name": "subcode_label_en",
+        "titles": "subcode_label_en",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Anglický název podkódu MKN-10"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+      },
+      {
+        "name": "total_cases",
+        "titles": "total_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Celkem akutních hospitalizačních případů pro daný 4znakový kód (prázdné při < 5)"
+      },
+      {
+        "name": "share_of_year_pct",
+        "titles": "share_of_year_pct",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl podkódu ze všech akutních hospitalizací E10 v daném roce (%)"
+      },
+      {
+        "name": "youth_0_19_cases",
+        "titles": "youth_0_19_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace ve věku 0–19 let (prázdné při < 5 SDC)"
+      },
+      {
+        "name": "young_adult_20_39_cases",
+        "titles": "young_adult_20_39_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace ve věku 20–39 let (prázdné při < 5 SDC)"
+      },
+      {
+        "name": "adult_40_59_cases",
+        "titles": "adult_40_59_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace ve věku 40–59 let (prázdné při < 5 SDC)"
+      },
+      {
+        "name": "senior_60_plus_cases",
+        "titles": "senior_60_plus_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace ve věku 60+ let (prázdné při < 5 SDC)"
+      },
+      {
+        "name": "male_cases",
+        "titles": "male_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace u mužů (pohlavi = 1; prázdné při < 5 SDC)"
+      },
+      {
+        "name": "female_cases",
+        "titles": "female_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace u žen (pohlavi = 2; prázdné při < 5 SDC)"
+      },
+      {
+        "name": "with_surgery_cases",
+        "titles": "with_surgery_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC)"
+      }
+    ]
+  }
+}

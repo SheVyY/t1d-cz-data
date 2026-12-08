@@ -1,0 +1,194 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Age at first insulin-only record: children & adults (2015–2024)",
+    "subtitle": [
+      "ÚZIS NDR (NR-18-01, 5-yr washout 2010–2014, persistent Y0+Y+1, excl. transient GDM) · CC BY 4.0",
+      "Avg people/yr · Under 40: 60% youth 0–19, 40% adults 20–39 · 40+: T2D/LADA"
+    ],
+    "anchor": "start"
+  },
+  "description": "Average annual count of newly recorded insulin-only patients in Czechia (2015–2024 after a 5-year washout 2010–2014) remaining insulin-only in Y+1 (filtering ~80% of new female Y0 records in ages 20–39, chiefly transient GDM), across 5-year age bands 0–4 to 55–59 by sex.",
+  "width": "container",
+  "height": 300,
+  "data": {
+    "url": "../../data/processed/t1d-ndr-onset-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "new_patients_y0": "number",
+        "persistent_y0_y1": "number",
+        "annual_avg_persistent": "number",
+        "share_of_0_39_persistent_pct": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.sex !== 'all'"
+    },
+    {
+      "calculate": "datum.sex === 'female' ? 'Women (persistent Y0+Y+1)' : 'Men (persistent Y0+Y+1)'",
+      "as": "pohlavi_label"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusTopLeft": 2,
+        "cornerRadiusTopRight": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "age_band",
+          "type": "ordinal",
+          "title": "Age at first NDR record (years)",
+          "scale": {
+            "domain": [
+              "0-4",
+              "5-9",
+              "10-14",
+              "15-19",
+              "20-24",
+              "25-29",
+              "30-34",
+              "35-39",
+              "40-44",
+              "45-49",
+              "50-54",
+              "55-59"
+            ]
+          },
+          "axis": {
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 6
+          }
+        },
+        "xOffset": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Women (persistent Y0+Y+1)", "Men (persistent Y0+Y+1)"]
+          }
+        },
+        "y": {
+          "field": "annual_avg_persistent",
+          "type": "quantitative",
+          "title": "Newly recorded per year (2015–2024 avg)",
+          "scale": {
+            "domain": [0, 115],
+            "zero": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "color": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Women (persistent Y0+Y+1)", "Men (persistent Y0+Y+1)"],
+            "range": ["#B8336A", "#0072B2"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 260
+          }
+        },
+        "tooltip": [
+          {
+            "field": "age_band",
+            "type": "ordinal",
+            "title": "Age at onset"
+          },
+          {
+            "field": "pohlavi_label",
+            "type": "nominal",
+            "title": "Group"
+          },
+          {
+            "field": "annual_avg_persistent",
+            "type": "quantitative",
+            "title": "Average/yr (persistent Y0+Y+1)",
+            "format": ".1f"
+          },
+          {
+            "field": "persistent_y0_y1",
+            "type": "quantitative",
+            "title": "10-year total (2015–2024)",
+            "format": ","
+          },
+          {
+            "field": "new_patients_y0",
+            "type": "quantitative",
+            "title": "All in Y0 (incl. transient GDM)",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "age_band": "40-44",
+            "y": 106,
+            "label": "40+: rising T2D / LADA share"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": -4,
+        "fontSize": 10,
+        "color": "#64748b"
+      },
+      "encoding": {
+        "x": {
+          "field": "age_band",
+          "type": "ordinal",
+          "scale": {
+            "domain": [
+              "0-4",
+              "5-9",
+              "10-14",
+              "15-19",
+              "20-24",
+              "25-29",
+              "30-34",
+              "35-39",
+              "40-44",
+              "45-49",
+              "50-54",
+              "55-59"
+            ]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#e7e5e0",
+      "labelColor": "#374151",
+      "titleColor": "#1f2937"
+    }
+  }
+}

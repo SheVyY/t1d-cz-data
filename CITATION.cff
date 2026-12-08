@@ -1,0 +1,168 @@
+cff-version: 1.2.0
+message: "If you use these processed Czech type 1 diabetes datasets, documentation, or visualizations (CC BY 4.0; pipeline code MIT) in reporting, research, or a thesis, please cite this repository and the primary UZIS, CZSO, VZP and SUKL sources."
+title: "t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (Open Data on Type 1 Diabetes in Czechia)"
+type: dataset
+version: "1.0.0"
+date-released: "2026-12-08"
+authors:
+  - family-names: "Hozák"
+    given-names: "Sebastian"
+    website: "https://www.sebastianhozak.com"
+repository-code: "https://github.com/SheVyY/t1d-cz-data"
+url: "https://data.sjednickou.cz/"
+license: "CC-BY-4.0"
+license-url: "https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md"
+keywords:
+  - type-1-diabetes
+  - czechia
+  - open-data
+  - uzis
+  - nrhzs
+  - ndr
+  - nrhosp
+  - nrpzs
+  - vzp
+  - sukl
+  - erecept
+  - icd-10-e10
+  - cgm
+  - insulin-pumps
+references:
+  - type: dataset
+    title: "Hospitalizační případy v ČR v dlouhodobé časové řadě od roku 1994 (NR-05-01)"
+    issn: "2695-0340"
+    authors:
+      - family-names: "Davidová"
+        given-names: "H."
+      - name: "Kolektiv autorů ÚZIS ČR (et al.)"
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://www.nzip.cz/data/2521-hospitalizacni-pripady-dlouhodoba-casova-rada-otevrena-data"
+    license: "CC-BY-4.0"
+  - type: dataset
+    title: "Hrazené zdravotní služby: Hospitalizační případy akutní péče pro čtyřznakové diagnózy (NR-04-40)"
+    issn: "2695-0340"
+    authors:
+      - family-names: "Kyseľová"
+        given-names: "A."
+      - family-names: "Menšíková"
+        given-names: "K."
+      - name: "Kolektiv autorů ÚZIS ČR (et al.)"
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs"
+    license: "CC-BY-4.0"
+  - type: dataset
+    title: "Zdravotnické prostředky – kód, měsíc, pojišťovna (NR-04-30)"
+    issn: "2695-0340"
+    authors:
+      - family-names: "Vysoudil"
+        given-names: "M."
+      - family-names: "Jarkovský"
+        given-names: "J."
+      - family-names: "Klika"
+        given-names: "P."
+      - family-names: "Klimeš"
+        given-names: "D."
+      - family-names: "Mužík"
+        given-names: "J."
+      - family-names: "Komenda"
+        given-names: "M."
+      - family-names: "Dušek"
+        given-names: "L."
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://www.nzip.cz/clanek/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data"
+    license: "CC-BY-4.0"
+  - type: dataset
+    title: "Epidemiologie diabetes mellitus: Národní diabetologický registr (NR-18-01)"
+    issn: "2695-0340"
+    authors:
+      - family-names: "Benešová"
+        given-names: "K."
+      - name: "Kolektiv autorů ÚZIS ČR (et al.)"
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+    license: "CC-BY-4.0"
+  - type: dataset
+    title: "Zdravotnické prostředky – unikátní pacienti dle věku a diagnózy (NR-04-82)"
+    authors:
+      - family-names: "Vysoudil"
+        given-names: "M."
+      - family-names: "Jarkovský"
+        given-names: "J."
+      - family-names: "Klika"
+        given-names: "P."
+      - family-names: "Klimeš"
+        given-names: "D."
+      - family-names: "Mužík"
+        given-names: "J."
+      - family-names: "Komenda"
+        given-names: "M."
+      - family-names: "Dušek"
+        given-names: "L."
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/"
+  - type: dataset
+    title: "Hromadně vyráběné léčivé přípravky – unikátní pacienti dle věku a diagnózy (NR-04-80)"
+    authors:
+      - family-names: "Vysoudil"
+        given-names: "M."
+      - name: "Kolektiv autorů ÚZIS ČR (et al.)"
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/"
+  - type: dataset
+    title: "Výkony zdravotní péče dle hlavní diagnózy (NR-04-77)"
+    authors:
+      - family-names: "Kyseľová"
+        given-names: "A."
+      - name: "Kolektiv autorů ÚZIS ČR (et al.)"
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/"
+  - type: dataset
+    title: "Výkony zdravotní péče dle hlavní diagnózy a odbornosti (NR-04-78)"
+    authors:
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/"
+  - type: dataset
+    title: "Přehled vykázaných hlavních diagnóz dle odbornosti (NR-04-79)"
+    authors:
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/"
+  - type: dataset
+    title: "Zdravotnické prostředky podle kódu, měsíce, předepisujícího a vydávajícího pracoviště (NR-04-68)"
+    authors:
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/"
+  - type: dataset
+    title: "Poukazy zdravotnických prostředků podle okresu předepsání, výdeje a bydliště (NR-04-46)"
+    authors:
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/"
+  - type: dataset
+    title: "Národní registr poskytovatelů zdravotních služeb – místa poskytování (NR-01-06)"
+    authors:
+      - family-names: "Zelinková"
+        given-names: "H."
+      - name: "Kolektiv autorů ÚZIS ČR (et al.)"
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/"
+  - type: dataset
+    title: "Střední stav obyvatel podle pohlaví a pětiletých věkových skupin (DataStat OBY02D)"
+    authors:
+      - name: "Český statistický úřad (ČSÚ)"
+    url: "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+  - type: dataset
+    title: "Úhradový katalog zdravotnických prostředků předepisovaných na poukaz (PZT, skupina 05)"
+    authors:
+      - name: "Všeobecná zdravotní pojišťovna ČR (VZP ČR)"
+    url: "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky"
+  - type: dataset
+    title: "eRecept: výdej léčivých přípravků podle okresů (otevřená data SÚKL)"
+    authors:
+      - name: "Státní ústav pro kontrolu léčiv (SÚKL)"
+    url: "https://opendata.sukl.gov.cz/katalog-otevrenych-dat"
+    notes: "Podmínky užití: uvést SÚKL jako zdroj a nezměnit význam dat (https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat)."
+  - type: database
+    title: "Databáze léčivých přípravků (DLP)"
+    authors:
+      - name: "Státní ústav pro kontrolu léčiv (SÚKL)"
+    url: "https://opendata.sukl.gov.cz/katalog-otevrenych-dat/databaze-lecivych-pripravku-dlp"
+    notes: "Podmínky užití: uvést SÚKL jako zdroj a nezměnit význam dat (https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat)."

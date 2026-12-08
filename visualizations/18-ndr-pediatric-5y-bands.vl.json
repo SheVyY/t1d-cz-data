@@ -1,0 +1,201 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Dětská 5letá pásma: předškoláci vedou v pumpách (2015–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01) · Mládež 0–19 čistě na inzulinu (2025: n = 5 193) · CC BY 4.0",
+      "V roce 2025 mělo pumpu 73,7 % dětí 0–4 let oproti 50,5 % dospívajících 15–19 let"
+    ],
+    "anchor": "start"
+  },
+  "description": "Jedenáctiletý vývoj adopce inzulinových pump a průběžných senzorů rtCGM v jemných 5letých dětských pásmech (0–4, 5–9, 10–14 a 15–19 let, čistě na inzulinu, ÚZIS NDR NR-18-01): u předškolních dětí 0–4 let vzrostl podíl pump z 15,4 % v roce 2015 na 73,7 % v roce 2025, čímž výrazně předstihly dospívající 15–19 let (50,5 %). U rtCGM jsou roky 2018–2019 u mladších pásem částečně skryty pod SDC < 5.",
+  "data": {
+    "url": "../data/processed/t1d-ndr-pediatric-age-bands.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "pct_pump": "number",
+        "pct_cgm": "number",
+        "pct_any_sensor": "number"
+      }
+    }
+  },
+  "transform": [
+    { "filter": "datum.sex === 'all'" },
+    {
+      "calculate": "datum.age_band === '0-4' ? '0–4 let (předškolní)' : datum.age_band === '5-9' ? '5–9 let' : datum.age_band === '10-14' ? '10–14 let' : '15–19 let'",
+      "as": "pasmo_label"
+    }
+  ],
+  "spacing": 16,
+  "resolve": {
+    "scale": { "x": "shared", "color": "shared", "strokeDash": "shared" },
+    "legend": { "color": "shared", "strokeDash": "shared" }
+  },
+  "vconcat": [
+    {
+      "width": "container",
+      "height": 205,
+      "mark": { "type": "line", "point": { "filled": true, "size": 42 }, "strokeWidth": 2.4 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+        },
+        "y": {
+          "field": "pct_pump",
+          "type": "quantitative",
+          "title": "Podíl s inzulinovou pumpou (%)",
+          "scale": { "domain": [0, 100] },
+          "axis": { "values": [0, 25, 50, 75, 100] }
+        },
+        "color": {
+          "field": "pasmo_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0–4 let (předškolní)", "5–9 let", "10–14 let", "15–19 let"],
+            "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 280,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "pasmo_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0–4 let (předškolní)", "5–9 let", "10–14 let", "15–19 let"],
+            "range": [
+              [1, 0],
+              [1, 0],
+              [6, 3],
+              [2, 3]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 280,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          { "field": "pasmo_label", "type": "nominal", "title": "Věkové pásmo" },
+          {
+            "field": "pct_pump",
+            "type": "quantitative",
+            "title": "Podíl s pumpou (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_any_sensor",
+            "type": "quantitative",
+            "title": "Libovolný senzor (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "patients",
+            "type": "quantitative",
+            "title": "Děti v pásmu (n)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "width": "container",
+      "height": 200,
+      "layer": [
+        {
+          "transform": [{ "filter": "isValid(datum.pct_cgm)" }],
+          "mark": { "type": "line", "point": { "filled": true, "size": 42 }, "strokeWidth": 2.4 },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "title": "Kalendářní rok",
+              "axis": { "labelAngle": 0, "labelAlign": "center", "labelPadding": 6 }
+            },
+            "y": {
+              "field": "pct_cgm",
+              "type": "quantitative",
+              "title": "Podíl s průběžným rtCGM (%)",
+              "scale": { "domain": [0, 100] },
+              "axis": { "values": [0, 25, 50, 75, 100] }
+            },
+            "color": {
+              "field": "pasmo_label",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–4 let (předškolní)", "5–9 let", "10–14 let", "15–19 let"],
+                "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+              }
+            },
+            "strokeDash": {
+              "field": "pasmo_label",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–4 let (předškolní)", "5–9 let", "10–14 let", "15–19 let"],
+                "range": [
+                  [1, 0],
+                  [1, 0],
+                  [6, 3],
+                  [2, 3]
+                ]
+              }
+            },
+            "tooltip": [
+              { "field": "year", "type": "ordinal", "title": "Rok" },
+              { "field": "pasmo_label", "type": "nominal", "title": "Věkové pásmo" },
+              {
+                "field": "pct_cgm",
+                "type": "quantitative",
+                "title": "Podíl s rtCGM (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "patients",
+                "type": "quantitative",
+                "title": "Děti v pásmu (n)",
+                "format": ",.0f"
+              }
+            ]
+          }
+        },
+        {
+          "data": {
+            "values": [{ "year": 2018, "y": 82, "label": "2018–19: 0–4 a 5–9 skryto (SDC < 5)" }]
+          },
+          "mark": { "type": "text", "align": "left", "fontSize": 10, "color": "#475569" },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal"
+            },
+            "y": { "field": "y", "type": "quantitative" },
+            "text": { "field": "label", "type": "nominal" }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

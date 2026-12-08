@@ -1,0 +1,330 @@
+{
+  "version": "1.0.0",
+  "verifiedAt": "2026-11-27",
+  "statutes": [
+    {
+      "id": "cz-372-2011",
+      "citation": "Zákon č. 372/2011 Sb.",
+      "url": "https://www.e-sbirka.cz/sb/2011/372",
+      "eSbirkaPath": "/sb/2011/372",
+      "lastVerifiedEffectiveFrom": "2026-07-01",
+      "expectedTitlePattern": "372/2011 Sb\\..*zdravotních službách",
+      "requiredSections": ["70", "72", "73", "73a", "74", "75", "77a"],
+      "requiredContentPatterns": [
+        "Národní zdravotnický informační systém",
+        "nelze určit konkrétní fyzickou nebo právnickou osobu",
+        "zveřejňuje resortní referenční statistiky",
+        "Národní registr poskytovatelů",
+        "Národní registr hrazených zdravotních služeb",
+        "Národní registr hospitalizovaných",
+        "Národní diabetologický registr"
+      ],
+      "claimSummary": "NZIS (§ 70), anonymizované statistické výstupy (§ 73 odst. 8, § 73a), NRHOSP a NDR (§ 72 odst. 1 písm. b) + příloha č. 1 body 2 a 11), NRPZS (§§ 74–75), NRHZS (§ 77a)."
+    },
+    {
+      "id": "cz-110-2019",
+      "citation": "Zákon č. 110/2019 Sb.",
+      "url": "https://www.e-sbirka.cz/sb/2019/110",
+      "eSbirkaPath": "/sb/2019/110",
+      "lastVerifiedEffectiveFrom": "2026-11-01",
+      "expectedTitlePattern": "110/2019 Sb\\..*zpracování osobních údajů",
+      "requiredSections": ["16"],
+      "requiredContentPatterns": ["vědeckého nebo historického výzkumu nebo pro statistické účely"],
+      "claimSummary": "Národní provedení čl. 89 GDPR pro vědecký výzkum a statistické účely (§ 16)."
+    },
+    {
+      "id": "cz-106-1999",
+      "citation": "Zákon č. 106/1999 Sb.",
+      "url": "https://www.e-sbirka.cz/sb/1999/106",
+      "eSbirkaPath": "/sb/1999/106",
+      "lastVerifiedEffectiveFrom": "2025-08-19",
+      "expectedTitlePattern": "106/1999 Sb\\..*svobodném přístupu k informacím",
+      "requiredSections": ["2", "3a", "4b", "4c", "5a", "14c"],
+      "requiredContentPatterns": [
+        "veřejné instituce",
+        "Otevřenými daty se pro účely tohoto zákona rozumí",
+        "národním katalogu otevřených dat",
+        "způsobem umožňujícím i dálkový přístup",
+        "zvláštního práva pořizovatele databáze"
+      ],
+      "claimSummary": "Povinné subjekty (§ 2 odst. 1), otevřená data (§ 3a odst. 5), zveřejňování (§ 4b), NKOD (§ 4c), dálkový přístup (§ 5a) a vzdání se zvláštního práva pořizovatele databáze (§ 14c)."
+    },
+    {
+      "id": "cz-48-1997",
+      "citation": "Zákon č. 48/1997 Sb.",
+      "url": "https://www.e-sbirka.cz/sb/1997/48",
+      "eSbirkaPath": "/sb/1997/48",
+      "lastVerifiedEffectiveFrom": "2026-11-01",
+      "expectedTitlePattern": "48/1997 Sb\\..*veřejném zdravotním pojištění",
+      "requiredSections": ["16", "39t"],
+      "requiredContentPatterns": [
+        "ve výjimečných případech zdravotní služby jinak ze zdravotního pojištění nehrazené",
+        "seznam všech zdravotnických prostředků hrazených na základě předepsání na poukaz"
+      ],
+      "claimSummary": "Výjimečná úhrada revizním lékařem (§ 16) a měsíční celostátní Seznam ZP publikovaný SÚKL (§ 39t odst. 1)."
+    },
+    {
+      "id": "cz-288-2025",
+      "citation": "Zákon č. 288/2025 Sb.",
+      "url": "https://www.e-sbirka.cz/sb/2025/288",
+      "eSbirkaPath": "/sb/2025/288",
+      "lastVerifiedEffectiveFrom": "2026-01-01",
+      "expectedTitlePattern": "288/2025 Sb\\..*kategorizaci zdravotnických prostředků",
+      "requiredSections": ["1"],
+      "requiredContentPatterns": [
+        "05\\.02\\.04\\.02",
+        "05\\.02\\.05\\.01",
+        "32\\.530,21 Kč / 1 rok",
+        "47\\.450,00 Kč / 1 rok",
+        "34\\.785,57 Kč / 1 rok",
+        "05\\.03\\.03\\.01",
+        "05\\.03\\.03\\.04"
+      ],
+      "claimSummary": "Samostatný zákon o kategorizaci ZP na poukaz od 1. 1. 2026 včetně sdružených ročních limitů bez DPH (32 530,21; 47 450,00; 34 785,57 Kč)."
+    },
+    {
+      "id": "cz-121-2000",
+      "citation": "Zákon č. 121/2000 Sb.",
+      "url": "https://www.e-sbirka.cz/sb/2000/121",
+      "eSbirkaPath": "/sb/2000/121",
+      "lastVerifiedEffectiveFrom": "2025-07-01",
+      "expectedTitlePattern": "121/2000 Sb\\..*autorský zákon",
+      "requiredSections": ["2", "3", "88", "94"],
+      "requiredContentPatterns": [
+        "jiný údaj sám o sobě",
+        "úřední dílo",
+        "Zvláštní práva k databázi",
+        "Ustanovení § 3 písm\\. a\\)"
+      ],
+      "claimSummary": "Vyloučení faktů a úředních děl z autorskoprávní ochrany (§ 2 odst. 6, § 3 písm. a)) a zvláštní právo pořizovatele databáze (§§ 88–94)."
+    },
+    {
+      "id": "cz-134-1998",
+      "citation": "Vyhláška č. 134/1998 Sb.",
+      "url": "https://www.e-sbirka.cz/sb/1998/134",
+      "eSbirkaPath": "/sb/1998/134",
+      "lastVerifiedEffectiveFrom": "2026-01-01",
+      "expectedTitlePattern": "134/1998 Sb\\..*seznam zdravotních výkonů",
+      "requiredSections": ["1"],
+      "requiredContentPatterns": ["seznam zdravotních výkonů"],
+      "claimSummary": "Seznam zdravotních výkonů s bodovými hodnotami (odbornost 103 diabetologie a 911 všeobecná sestra)."
+    },
+    {
+      "id": "cz-89-1995",
+      "citation": "Zákon č. 89/1995 Sb.",
+      "url": "https://www.e-sbirka.cz/sb/1995/89",
+      "eSbirkaPath": "/sb/1995/89",
+      "lastVerifiedEffectiveFrom": "2026-11-01",
+      "expectedTitlePattern": "89/1995 Sb\\..*státní statistické službě",
+      "requiredSections": ["1", "4"],
+      "requiredContentPatterns": ["Český statistický úřad"],
+      "claimSummary": "Zákon o státní statistické službě (působnost Českého statistického úřadu a publikace demografických otevřených dat OBY02D)."
+    },
+    {
+      "id": "eu-gdpr-2016-679",
+      "citation": "Nařízení (EU) 2016/679 (GDPR)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "eSbirkaPath": null,
+      "lastVerifiedEffectiveFrom": "2018-05-25",
+      "expectedTitlePattern": "2016/679",
+      "requiredSections": [],
+      "requiredContentPatterns": [
+        "anonymous information, namely information which does not relate to an identified or identifiable",
+        "Article\\s+89[\\s\\S]{0,600}statistical purposes"
+      ],
+      "claimSummary": "Recitál 26 (anonymní informace mimo režim osobních údajů) a čl. 89 (záruky pro statistické a výzkumné účely)."
+    }
+  ],
+  "externalFacts": [
+    {
+      "id": "nzip-nr-18-01",
+      "url": "https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data",
+      "requiredContentPatterns": ["diabetes mellitus", "NR-18-01|diabet"],
+      "claimSummary": "Katalogový záznam ÚZIS/NZIP pro otevřenou sadu NR-18-01 (epidemiologie diabetu)."
+    },
+    {
+      "id": "nzip-nr-05-01",
+      "url": "https://www.nzip.cz/data/2521-hospitalizacni-pripady-dlouhodoba-casova-rada-otevrena-data",
+      "requiredContentPatterns": ["CC BY 4\\.0", "hospitalizačn"],
+      "claimSummary": "Katalogový záznam ÚZIS/NZIP pro NR-05-01 (NRHOSP) včetně deklarace licence CC BY 4.0."
+    },
+    {
+      "id": "nzip-nr-04-40",
+      "url": "https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs",
+      "requiredContentPatterns": ["NR-04-40|hospitalizačn", "čtyřznakov|diagnóz"],
+      "claimSummary": "Katalogový záznam ÚZIS/NZIP pro NR-04-40 (4znakové akutní hospitalizace NRHZS)."
+    },
+    {
+      "id": "nzip-nr-04-30",
+      "url": "https://www.nzip.cz/clanek/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data",
+      "requiredContentPatterns": ["NR-04-30|zdravotnick", "pojišťovn|prostředk"],
+      "claimSummary": "Katalogový záznam ÚZIS/NZIP pro NR-04-30 (úhrady zdravotnických prostředků podle 7 pojišťoven)."
+    },
+    {
+      "id": "vzp-pzt-catalogue",
+      "url": "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky",
+      "requiredContentPatterns": ["PZT|zdravotnick", "číselník|katalog|prostředk"],
+      "claimSummary": "Oficiální stránka číselníku zdravotnických prostředků VZP ČR (PZT)."
+    },
+    {
+      "id": "ikem-diapanther",
+      "url": "https://www.ikem.cz/cs/registr-diabetiku-1-typu-prinasi-efektivnejsi-lecbu-i-vyuziti-technologii/a-4987/",
+      "requiredContentPatterns": ["DiaPanther", "4\\s*800"],
+      "claimSummary": "Tisková zpráva IKEM k registru dospělých s T1D DiaPanther (15 institucí, 4 800 pacientů)."
+    },
+    {
+      "id": "cenda-registry",
+      "url": "https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda",
+      "requiredContentPatterns": ["ČENDA", "registr"],
+      "claimSummary": "Oficiální stránka dětského klinického registru ČENDA."
+    },
+    {
+      "id": "cds-psychodny-2025",
+      "url": "https://www.diab.cz/kongresy/17-psychodny-brezen-2025/",
+      "requiredContentPatterns": ["Psychodny", "2025"],
+      "claimSummary": "Stránka 17. Psychodnů ČDS (březen 2025) věnovaných přechodu mladých pacientů do dospělé péče."
+    },
+    {
+      "id": "sukl-drug-shortages",
+      "url": "https://sukl.gov.cz/prumysl/leciva/dostupnost-leciv/hlaseni-uvedeni-preruseni-obnoveni-nebo-ukonceni-uvadeni-na-trh/",
+      "requiredContentPatterns": ["přerušení", "léčiv"],
+      "claimSummary": "Oficiální stránka SÚKL pro hlášení přerušení dodávek léčiv."
+    },
+    {
+      "id": "vzp-prevention-fund-diabetes",
+      "url": "https://www.vzp.cz/pojistenci/vyhody-a-prispevky/podpora-pri-nemoci/diabetes-mellitus",
+      "requiredContentPatterns": [
+        "diabet",
+        "3(?:\\s|&nbsp;|&#160;|\\.)?000(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "1(?:\\s|&nbsp;|&#160;|\\.)?500(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "edukačn",
+        "2026"
+      ],
+      "claimSummary": "VZP v roce 2026 přispívá lidem s diabetem až 3 000 Kč na ošetření nohou a po 1 500 Kč na rehabilitaci a edukační pobyty."
+    },
+    {
+      "id": "vozp-prevention-fund",
+      "url": "https://www.vozp.cz/prispevky-na-prevenci",
+      "requiredContentPatterns": ["prevenc", "dět", "2026"],
+      "claimSummary": "Přehled příspěvků VoZP z fondu prevence; pro rok 2026 žádný nejmenuje diabetes."
+    },
+    {
+      "id": "cpzp-diabetes-children",
+      "url": "https://www.cpzp.cz/preventivni-program/8",
+      "requiredContentPatterns": [
+        "diabet",
+        "2(?:\\s|&nbsp;|&#160;|\\.)?000(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "senzor",
+        "2026"
+      ],
+      "claimSummary": "ČPZP v roce 2026 přispívá dětem s diabetem do 17 let až 2 000 Kč na pomůcky, pedikúru a edukační pobyty."
+    },
+    {
+      "id": "cpzp-diabetes-adults",
+      "url": "https://www.cpzp.cz/preventivni-program/32",
+      "requiredContentPatterns": [
+        "diabet",
+        "1(?:\\s|&nbsp;|&#160;|\\.)?000(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "senzor",
+        "2026"
+      ],
+      "claimSummary": "ČPZP v roce 2026 přispívá dospělým s diabetem až 1 000 Kč na pomůcky a pedikúru."
+    },
+    {
+      "id": "cpzp-diabetes-v-rovnovaze",
+      "url": "https://www.cpzp.cz/diabetici",
+      "requiredContentPatterns": [
+        "Diabetes v rovnováze",
+        "2(?:\\s|&nbsp;|&#160;|\\.)?000(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "glykovan",
+        "2026"
+      ],
+      "claimSummary": "Pilotní program ČPZP Diabetes v rovnováze: až 2 000 Kč ročně na pohyb pro dospělé s diabetem 1. nebo 2. typu."
+    },
+    {
+      "id": "ozp-credit-programs",
+      "url": "https://www.ozp.cz/benefity/programy-za-kredity",
+      "requiredContentPatterns": ["diabetik", "kredit", "2026"],
+      "claimSummary": "OZP proplácí pomůcky pro diabetiky včetně edukačních kurzů za kredity v aplikaci VITAKARTA."
+    },
+    {
+      "id": "zps-health-programs",
+      "url": "https://www.zpskoda.cz/ostatni",
+      "requiredContentPatterns": [
+        "diabet",
+        "5(?:\\s|&nbsp;|&#160;|\\.)?000(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "2026"
+      ],
+      "claimSummary": "ZPŠ v roce 2026 přispívá dětem s diabetem do 18 let až 5 000 Kč ročně na pomůcky a dietu."
+    },
+    {
+      "id": "zpmv-devices",
+      "url": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/11-zdravotnicke-prostredky",
+      "requiredContentPatterns": [
+        "Diabetes mellitus",
+        "1(?:\\s|&nbsp;|&#160;|\\.)?500(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "500(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "2026"
+      ],
+      "claimSummary": "ZPMV přispívá na zdravotnické prostředky mimo úhradu, včetně pomůcek pro diabetes: dětem až 1 500 Kč, dospělým až 500 Kč."
+    },
+    {
+      "id": "zpmv-education-stays",
+      "url": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/7-edukacni-pobyty-a-kurzy",
+      "requiredContentPatterns": [
+        "diabet",
+        "2(?:\\s|&nbsp;|&#160;|\\.)?000(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "2026"
+      ],
+      "claimSummary": "ZPMV přispívá lidem s diabetem 1. typu až 2 000 Kč na edukační pobyty aspoň na 3 dny."
+    },
+    {
+      "id": "rbp-prevention-program",
+      "url": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/",
+      "requiredContentPatterns": [
+        "Diabetici",
+        "1(?:\\s|&nbsp;|&#160;|\\.)?000(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "3(?:\\s|&nbsp;|&#160;|\\.)?000(?:\\s|&nbsp;|&#160;|\\.)?Kč",
+        "senzor",
+        "2026"
+      ],
+      "claimSummary": "RBP v roce 2026 přispívá lidem s diabetem 1 000 Kč, s převodem limitu od dalších pojištěnců až 3 000 Kč."
+    },
+    {
+      "id": "cds-centres-list",
+      "url": "https://www.diab.cz/diabetologicka-centra/",
+      "requiredContentPatterns": ["Diabetologická centra", "Detail pracoviště"],
+      "claimSummary": "Oficiální seznam akreditovaných Diabetologických center ČDS ČLS JEP (21 dospělých + 6 dětských VSPC)."
+    },
+    {
+      "id": "cds-podiatry-list",
+      "url": "https://www.diab.cz/sekce-cds/podiatrie/podiatricke-ambulance/",
+      "requiredContentPatterns": ["Podiatrické ambulance", "Detail pracoviště"],
+      "claimSummary": "Oficiální seznam garantovaných podiatrických ambulancí ČDS ČLS JEP."
+    },
+    {
+      "id": "cds-education-list",
+      "url": "https://www.diab.cz/edukacni-pracoviste/",
+      "requiredContentPatterns": ["Edukační pracoviště", "Detail pracoviště"],
+      "claimSummary": "Oficiální seznam garantovaných edukačních pracovišť ČDS ČLS JEP."
+    },
+    {
+      "id": "cds-psychology-list",
+      "url": "https://www.diab.cz/sekce-cds/psychologie/seznam-pevnych-bodu/",
+      "requiredContentPatterns": ["pevných bodů", "Detail pracoviště"],
+      "claimSummary": "Oficiální seznam psychologických pevných bodů ČDS ČLS JEP pro děti i dospělé."
+    },
+    {
+      "id": "cds-nutrition-list",
+      "url": "https://www.diab.cz/nutricni-pece-v-diabetologii/",
+      "requiredContentPatterns": ["Nutriční péče v diabetologii", "Detail pracoviště"],
+      "claimSummary": "Oficiální seznam rozšířených diabetologických ambulancí s nutričním terapeutem (ČDS ČLS JEP a VZP ČR)."
+    },
+    {
+      "id": "sukl-opendata-terms",
+      "url": "https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat",
+      "requiredContentPatterns": ["Podmínky užití", "zdroj dat"],
+      "claimSummary": "Podmínky užití otevřených dat SÚKL: uvést SÚKL jako zdroj a nezměnit význam dat."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Vývoj hospitalizací s hlavní diagnózou MKN-10 E10 (1994–2024)",
+    "subtitle": [
+      "ÚZIS ČR, NRHOSP (NR-05-01, 31 ročníků) · Ukončené případy (ne unikátní osoby) · CC BY 4.0",
+      "Akutní a 0–19 let jsou překrývající se podmnožiny všech E10 · Zlomy: 2010 a 2020–2021"
+    ],
+    "anchor": "start"
+  },
+  "description": "Dlouhodobý vývoj ukončených hospitalizačních případů v ČR s hlavní diagnózou MKN-10 E10 v letech 1994–2024 (31 kalendářních let): všechny E10 a jejich překrývající se podmnožiny neodkladná (akutní) přijetí a mládež 0–19 let. Zlomy: 2010 posun kódování E10 u 60+; 2020–2021 pandemie COVID-19 a nástup CZ-DRG.",
+  "width": "container",
+  "height": 330,
+  "data": {
+    "url": "../data/processed/t1d-hospitalizations-e10.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "total_cases": "number",
+        "urgent_cases": "number",
+        "youth_0_19_cases": "number",
+        "youth_0_19_urgent_cases": "number",
+        "urgent_share_pct": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": { "values": [{ "x1": 2020, "x2": 2021 }] },
+      "mark": { "type": "rect", "color": "#e2e8f0", "opacity": 0.65 },
+      "encoding": {
+        "x": { "field": "x1", "type": "ordinal" },
+        "x2": { "field": "x2" }
+      }
+    },
+    {
+      "data": { "values": [{ "year": 2010 }] },
+      "mark": { "type": "rule", "strokeDash": [4, 4], "strokeWidth": 1.4, "color": "#64748b" },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" }
+      }
+    },
+    {
+      "data": {
+        "values": [{ "year": 2010, "y": 14600, "label": "2010: kódování 60+" }]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 10,
+        "color": "#475569"
+      },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "y", "type": "quantitative" },
+        "text": { "field": "label", "type": "nominal" }
+      }
+    },
+    {
+      "data": {
+        "values": [{ "year": 2020, "y": 13000, "label": "2020–21: COVID + CZ-DRG" }]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -6,
+        "fontSize": 10,
+        "color": "#475569"
+      },
+      "encoding": {
+        "x": { "field": "year", "type": "ordinal" },
+        "y": { "field": "y", "type": "quantitative" },
+        "text": { "field": "label", "type": "nominal" }
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": ["total_cases", "urgent_cases", "youth_0_19_cases"],
+          "as": ["ukazatel", "pripady"]
+        },
+        {
+          "calculate": "datum.ukazatel === 'total_cases' ? 'Všechny E10 (celkem)' : datum.ukazatel === 'urgent_cases' ? 'Neodkladné / akutní (podmnožina)' : 'Mládež 0–19 let (podmnožina)'",
+          "as": "serie"
+        },
+        {
+          "calculate": "datum.ukazatel === 'youth_0_19_cases' ? (datum.youth_0_19_cases > 0 ? round((datum.youth_0_19_urgent_cases / datum.youth_0_19_cases) * 1000) / 10 : null) : datum.ukazatel === 'urgent_cases' ? 100 : datum.urgent_share_pct",
+          "as": "podil_akutnich_serie"
+        }
+      ],
+      "mark": { "type": "line", "point": false, "strokeWidth": 2.5 },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": "Rok propuštění",
+          "axis": {
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 6,
+            "values": [1994, 2000, 2005, 2010, 2015, 2020, 2024]
+          }
+        },
+        "y": {
+          "field": "pripady",
+          "type": "quantitative",
+          "title": "Počet ukončených hospitalizací",
+          "scale": { "zero": true },
+          "axis": { "tickCount": 5 }
+        },
+        "color": {
+          "field": "serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Všechny E10 (celkem)",
+              "Neodkladné / akutní (podmnožina)",
+              "Mládež 0–19 let (podmnožina)"
+            ],
+            "range": ["#1e293b", "#B45309", "#0072B2"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "strokeDash": {
+          "field": "serie",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Všechny E10 (celkem)",
+              "Neodkladné / akutní (podmnožina)",
+              "Mládež 0–19 let (podmnožina)"
+            ],
+            "range": [
+              [1, 0],
+              [6, 3],
+              [2, 2]
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 2,
+            "labelLimit": 320,
+            "symbolType": "stroke"
+          }
+        },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          { "field": "serie", "type": "nominal", "title": "Série" },
+          { "field": "pripady", "type": "quantitative", "title": "Počet případů", "format": "," },
+          {
+            "field": "podil_akutnich_serie",
+            "type": "quantitative",
+            "title": "Podíl akutních v dané sérii (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-transition.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)",
+  "dc:description": "Sledování unikátních pojištěnců čistě na inzulinu (A10A bez A10B) ve věku 14–25 let napříč roky rozdělené podle pohlaví (all / male / female): podíl senzorů a pump, skutečný výpadek z NDR a ztráta senzoru v následujícím roce. Přítomnost v následujícím roce se ověřuje vůči celému NDR (přidání metforminu není započteno jako výpadek) a nezahrnuje zemřelé (rok_umrti). Pohlaví male odděluje zkreslení těhotenským diabetem (GDM).",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "age",
+      "sex"
+    ],
+    "columns": [
+      {
+        "name": "age",
+        "titles": "age",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Přesný věk pacienta k 31. 12. (14–25 let)"
+      },
+      {
+        "name": "sex",
+        "titles": "sex",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Stratifikace pohlaví (all = celkem, male = muži bez GDM, female = ženy)"
+      },
+      {
+        "name": "window",
+        "titles": "window",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Sledované časové okno s plným následným rokem (např. 2020-2024)"
+      },
+      {
+        "name": "patient_years",
+        "titles": "patient_years",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Počet paciento-roků čistě na inzulinu v daném věku"
+      },
+      {
+        "name": "with_pump",
+        "titles": "with_pump",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Paciento-roky s inzulinovou pumpou"
+      },
+      {
+        "name": "with_any_sensor",
+        "titles": "with_any_sensor",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Paciento-roky se senzorem CGM/FGM"
+      },
+      {
+        "name": "pct_pump",
+        "titles": "pct_pump",
+        "datatype": "number",
+        "required": true,
+        "dc:description": "Podíl s pumpou (%)"
+      },
+      {
+        "name": "pct_any_sensor",
+        "titles": "pct_any_sensor",
+        "datatype": "number",
+        "required": true,
+        "dc:description": "Podíl se senzorem CGM/FGM (%)"
+      },
+      {
+        "name": "eligible_next_year",
+        "titles": "eligible_next_year",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Žijící pacienti s možností sledování v následujícím roce (prázdné při potlačení 1–4 úmrtí)"
+      },
+      {
+        "name": "observed_next_year",
+        "titles": "observed_next_year",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti zachycení v NDR i v následujícím roce (prázdné při ochraně malých buněk <5)"
+      },
+      {
+        "name": "care_gap_next_year",
+        "titles": "care_gap_next_year",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Pacienti bez záznamu v NDR v následujícím roce (prázdné při <5)"
+      },
+      {
+        "name": "care_gap_pct",
+        "titles": "care_gap_pct",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl meziročního výpadku z evidence NDR (%, prázdné při ochraně malých buněk <5 u úmrtí nebo výpadku)"
+      },
+      {
+        "name": "sensor_dropped_next_year_pct",
+        "titles": "sensor_dropped_next_year_pct",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Podíl uživatelů senzoru, kteří jej v následujícím roce neměli vykázaný (%, prázdné při <5)"
+      }
+    ]
+  }
+}

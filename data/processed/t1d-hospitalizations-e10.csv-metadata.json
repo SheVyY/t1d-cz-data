@@ -1,0 +1,127 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-hospitalizations-e10.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NRHOSP NR-05-01: Vývoj hospitalizací pro hlavní dg. E10 (1994–2024, 31 ročníků)",
+  "dc:description": "Počty hospitalizačních případů v ČR s hlavní diagnózou E10 od roku 1994, rozdělené podle pohlaví (s ochranou < 5), na neodkladná (akutní) vs. plánovaná přijetí, mládež 0–19 let, operace a úmrtí. Jde o počty hospitalizačních případů (nikoliv unikátních pacientů). Z GDPR důvodů má otevřený NRHOSP diagnózu zkrácenou na 3 znaky (E10). Sloupce male_cases a female_cases jsou potlačeny na null v ročnících, kde počet případů s neuvedeným pohlavím spadá do intervalu 1–4.",
+  "dc:source": [
+    {
+      "@id": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-05-01 (Davidová H. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Rok propuštění z hospitalizace (1994–2024)"
+      },
+      {
+        "name": "total_cases",
+        "titles": "total_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Celkem hospitalizačních případů s hlavní dg. E10"
+      },
+      {
+        "name": "male_cases",
+        "titles": "male_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Hospitalizace mužů (pohlavi = 1; null při ochraně < 5 zbytkových případů)"
+      },
+      {
+        "name": "female_cases",
+        "titles": "female_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Hospitalizace žen (pohlavi = 2; null při ochraně < 5 zbytkových případů)"
+      },
+      {
+        "name": "urgent_cases",
+        "titles": "urgent_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Neodkladná (akutní) přijetí (druh_prijeti = 1)"
+      },
+      {
+        "name": "planned_cases",
+        "titles": "planned_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Plánovaná přijetí (druh_prijeti = 2)"
+      },
+      {
+        "name": "other_admission_cases",
+        "titles": "other_admission_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Ostatní typy přijetí (druh_prijeti = 3)"
+      },
+      {
+        "name": "youth_0_19_cases",
+        "titles": "youth_0_19_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Hospitalizace E10 ve věku 0–19 let"
+      },
+      {
+        "name": "youth_0_19_urgent_cases",
+        "titles": "youth_0_19_urgent_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Neodkladná přijetí E10 ve věku 0–19 let"
+      },
+      {
+        "name": "with_surgery_cases",
+        "titles": "with_surgery_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Hospitalizace s operačním výkonem"
+      },
+      {
+        "name": "in_hospital_deaths",
+        "titles": "in_hospital_deaths",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Úmrtí během hospitalizace"
+      },
+      {
+        "name": "urgent_share_pct",
+        "titles": "urgent_share_pct",
+        "datatype": "number",
+        "required": true,
+        "dc:description": "Podíl neodkladných přijetí (%)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+year,region_code,region_name,district_code,district_name,cohort,suppression_flag,patients,with_pump,with_any_sensor,pct_pump,pct_any_sensor,pct_pump_ci_low,pct_pump_ci_high,cgm_share_ci_low,cgm_share_ci_high
+2025,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,insulin_only_all,none,6124,1602,3961,26.16,64.68,25.07,27.27,63.47,65.87
+2025,CZ020,Středočeský kraj,CZ0201,Benešov,insulin_only_all,none,531,105,240,19.77,45.2,16.61,23.37,41.01,49.45
+2025,CZ020,Středočeský kraj,CZ0202,Beroun,insulin_only_all,none,482,112,255,23.24,52.9,19.69,27.21,48.44,57.32
+2025,CZ020,Středočeský kraj,CZ0203,Kladno,insulin_only_all,none,1058,204,512,19.28,48.39,17.02,21.77,45.39,51.4
+2025,CZ020,Středočeský kraj,CZ0204,Kolín,insulin_only_all,none,821,127,279,15.47,33.98,13.16,18.1,30.82,37.29
+2025,CZ020,Středočeský kraj,CZ0205,Kutná Hora,insulin_only_all,none,532,81,219,15.23,41.17,12.42,18.53,37.06,45.4
+2025,CZ020,Středočeský kraj,CZ0206,Mělník,insulin_only_all,none,627,117,318,18.66,50.72,15.8,21.9,46.81,54.61
+2025,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,insulin_only_all,none,547,141,383,25.78,70.02,22.29,29.6,66.05,73.71
+2025,CZ020,Středočeský kraj,CZ0208,Nymburk,insulin_only_all,none,543,131,288,24.13,53.04,20.72,27.9,48.83,57.2
+2025,CZ020,Středočeský kraj,CZ0209,Praha-východ,insulin_only_all,none,895,254,549,28.38,61.34,25.52,31.42,58.11,64.48
+2025,CZ020,Středočeský kraj,CZ020A,Praha-západ,insulin_only_all,none,639,209,448,32.71,70.11,29.18,36.44,66.45,73.53
+2025,CZ020,Středočeský kraj,CZ020B,Příbram,insulin_only_all,none,579,111,329,19.17,56.82,16.17,22.58,52.76,60.8
+2025,CZ020,Středočeský kraj,CZ020C,Rakovník,insulin_only_all,none,389,72,176,18.51,45.24,14.96,22.67,40.37,50.21
+2025,CZ031,Jihočeský kraj,CZ0311,České Budějovice,insulin_only_all,none,1308,189,565,14.45,43.2,12.65,16.46,40.54,45.9
+2025,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,insulin_only_all,none,320,34,147,10.63,45.94,7.7,14.48,40.56,51.41
+2025,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,insulin_only_all,none,650,86,258,13.23,39.69,10.84,16.05,36,43.5
+2025,CZ031,Jihočeský kraj,CZ0314,Písek,insulin_only_all,none,553,75,215,13.56,38.88,10.96,16.67,34.91,43.01
+2025,CZ031,Jihočeský kraj,CZ0315,Prachatice,insulin_only_all,none,420,42,117,10,27.86,7.48,13.24,23.79,32.33
+2025,CZ031,Jihočeský kraj,CZ0316,Strakonice,insulin_only_all,none,495,50,185,10.1,37.37,7.75,13.07,33.22,41.72
+2025,CZ031,Jihočeský kraj,CZ0317,Tábor,insulin_only_all,none,656,95,297,14.48,45.27,12,17.38,41.5,49.1
+2025,CZ032,Plzeňský kraj,CZ0321,Domažlice,insulin_only_all,none,414,44,123,10.63,29.71,8.01,13.97,25.51,34.28
+2025,CZ032,Plzeňský kraj,CZ0322,Klatovy,insulin_only_all,none,541,65,262,12.01,48.43,9.54,15.03,44.24,52.64
+2025,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,insulin_only_all,none,1314,210,570,15.98,43.38,14.1,18.06,40.72,46.07
+2025,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,insulin_only_all,none,509,69,204,13.56,40.08,10.85,16.8,35.91,44.39
+2025,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,insulin_only_all,none,597,109,261,18.26,43.72,15.37,21.56,39.79,47.73
+2025,CZ032,Plzeňský kraj,CZ0326,Rokycany,insulin_only_all,none,319,49,135,15.36,42.32,11.82,19.73,37.02,47.8
+2025,CZ032,Plzeňský kraj,CZ0327,Tachov,insulin_only_all,none,357,50,142,14.01,39.78,10.79,17.99,34.83,44.94
+2025,CZ041,Karlovarský kraj,CZ0411,Cheb,insulin_only_all,none,420,52,208,12.38,49.52,9.57,15.88,44.77,54.29
+2025,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,insulin_only_all,none,513,130,322,25.34,62.77,21.77,29.28,58.5,66.84
+2025,CZ041,Karlovarský kraj,CZ0413,Sokolov,insulin_only_all,none,406,73,179,17.98,44.09,14.55,22.01,39.34,48.95
+2025,CZ042,Ústecký kraj,CZ0421,Děčín,insulin_only_all,none,909,138,366,15.18,40.26,13,17.66,37.12,43.49
+2025,CZ042,Ústecký kraj,CZ0422,Chomutov,insulin_only_all,none,804,132,340,16.42,42.29,14.02,19.14,38.92,45.73
+2025,CZ042,Ústecký kraj,CZ0423,Litoměřice,insulin_only_all,none,704,135,323,19.18,45.88,16.44,22.25,42.23,49.57
+2025,CZ042,Ústecký kraj,CZ0424,Louny,insulin_only_all,none,579,74,219,12.78,37.82,10.3,15.75,33.97,41.84
+2025,CZ042,Ústecký kraj,CZ0425,Most,insulin_only_all,none,735,97,240,13.2,32.65,10.94,15.84,29.36,36.13
+2025,CZ042,Ústecký kraj,CZ0426,Teplice,insulin_only_all,none,1049,132,298,12.58,28.41,10.71,14.73,25.76,31.21
+2025,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,insulin_only_all,none,945,112,303,11.85,32.06,9.94,14.07,29.17,35.11
+2025,CZ051,Liberecký kraj,CZ0511,Česká Lípa,insulin_only_all,none,748,122,264,16.31,35.29,13.84,19.13,31.95,38.79
+2025,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,insulin_only_all,none,544,85,312,15.63,57.35,12.82,18.92,53.16,61.44
+2025,CZ051,Liberecký kraj,CZ0513,Liberec,insulin_only_all,none,851,206,510,24.21,59.93,21.45,27.2,56.6,63.17
+2025,CZ051,Liberecký kraj,CZ0514,Semily,insulin_only_all,none,379,76,207,20.05,54.62,16.33,24.38,49.58,59.56
+2025,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,insulin_only_all,none,1073,193,576,17.99,53.68,15.8,20.4,50.69,56.65
+2025,CZ052,Královéhradecký kraj,CZ0522,Jičín,insulin_only_all,none,437,69,206,15.79,47.14,12.67,19.5,42.5,51.82
+2025,CZ052,Královéhradecký kraj,CZ0523,Náchod,insulin_only_all,none,638,104,341,16.3,53.45,13.64,19.37,49.57,57.29
+2025,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,insulin_only_all,none,538,76,241,14.13,44.8,11.44,17.32,40.65,49.02
+2025,CZ052,Královéhradecký kraj,CZ0525,Trutnov,insulin_only_all,none,729,113,382,15.5,52.4,13.06,18.31,48.77,56
+2025,CZ053,Pardubický kraj,CZ0531,Chrudim,insulin_only_all,none,682,122,357,17.89,52.35,15.19,20.94,48.59,56.07
+2025,CZ053,Pardubický kraj,CZ0532,Pardubice,insulin_only_all,none,1052,123,555,11.69,52.76,9.89,13.77,49.74,55.76
+2025,CZ053,Pardubický kraj,CZ0533,Svitavy,insulin_only_all,none,618,85,289,13.75,46.76,11.26,16.69,42.86,50.71
+2025,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,insulin_only_all,none,1122,89,375,7.93,33.42,6.49,9.66,30.72,36.24
+2025,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,insulin_only_all,none,596,87,311,14.6,52.18,11.99,17.66,48.17,56.16
+2025,CZ063,Kraj Vysočina,CZ0632,Jihlava,insulin_only_all,none,948,118,296,12.45,31.22,10.5,14.7,28.35,34.24
+2025,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,insulin_only_all,none,517,75,246,14.51,47.58,11.73,17.8,43.31,51.89
+2025,CZ063,Kraj Vysočina,CZ0634,Třebíč,insulin_only_all,none,649,71,239,10.94,36.83,8.76,13.58,33.2,40.6
+2025,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,insulin_only_all,none,853,94,362,11.02,42.44,9.09,13.3,39.16,45.78
+2025,CZ064,Jihomoravský kraj,CZ0641,Blansko,insulin_only_all,none,735,99,359,13.47,48.84,11.19,16.13,45.25,52.45
+2025,CZ064,Jihomoravský kraj,CZ0642,Brno-město,insulin_only_all,none,2237,321,1159,14.35,51.81,12.96,15.86,49.74,53.88
+2025,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,insulin_only_all,none,1257,212,652,16.87,51.87,14.9,19.04,49.11,54.62
+2025,CZ064,Jihomoravský kraj,CZ0644,Břeclav,insulin_only_all,none,778,97,327,12.47,42.03,10.33,14.98,38.61,45.53
+2025,CZ064,Jihomoravský kraj,CZ0645,Hodonín,insulin_only_all,none,935,83,420,8.88,44.92,7.22,10.87,41.76,48.12
+2025,CZ064,Jihomoravský kraj,CZ0646,Vyškov,insulin_only_all,none,604,90,291,14.9,48.18,12.28,17.96,44.22,52.16
+2025,CZ064,Jihomoravský kraj,CZ0647,Znojmo,insulin_only_all,none,706,59,354,8.36,50.14,6.53,10.63,46.46,53.82
+2025,CZ071,Olomoucký kraj,CZ0711,Jeseník,insulin_only_all,none,318,35,106,11.01,33.33,8.02,14.92,28.38,38.69
+2025,CZ071,Olomoucký kraj,CZ0712,Olomouc,insulin_only_all,none,1822,374,761,20.53,41.77,18.74,22.44,39.52,44.05
+2025,CZ071,Olomoucký kraj,CZ0713,Prostějov,insulin_only_all,none,786,111,310,14.12,39.44,11.86,16.73,36.08,42.9
+2025,CZ071,Olomoucký kraj,CZ0714,Přerov,insulin_only_all,none,1304,138,426,10.58,32.67,9.03,12.37,30.18,35.26
+2025,CZ071,Olomoucký kraj,CZ0715,Šumperk,insulin_only_all,none,729,136,345,18.66,47.33,15.99,21.65,43.72,50.95
+2025,CZ072,Zlínský kraj,CZ0721,Kroměříž,insulin_only_all,none,848,67,292,7.9,34.43,6.27,9.91,31.31,37.7
+2025,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,insulin_only_all,none,986,100,432,10.14,43.81,8.41,12.18,40.75,46.93
+2025,CZ072,Zlínský kraj,CZ0723,Vsetín,insulin_only_all,none,1033,99,320,9.58,30.98,7.94,11.53,28.23,33.86
+2025,CZ072,Zlínský kraj,CZ0724,Zlín,insulin_only_all,none,1585,151,558,9.53,35.21,8.18,11.07,32.89,37.59
+2025,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,insulin_only_all,none,934,114,304,12.21,32.55,10.26,14.46,29.62,35.62
+2025,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,insulin_only_all,none,1574,193,550,12.26,34.94,10.73,13.97,32.63,37.33
+2025,CZ080,Moravskoslezský kraj,CZ0803,Karviná,insulin_only_all,none,2092,200,628,9.56,30.02,8.37,10.9,28.09,32.02
+2025,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,insulin_only_all,none,834,131,387,15.71,46.4,13.4,18.33,43.04,49.8
+2025,CZ080,Moravskoslezský kraj,CZ0805,Opava,insulin_only_all,none,1087,174,477,16.01,43.88,13.95,18.31,40.96,46.85
+2025,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,insulin_only_all,none,2381,275,918,11.55,38.56,10.33,12.9,36.62,40.53
+2025,CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,youth_0_19_insulin_only,none,593,396,588,66.78,99.16,62.89,70.45,98.04,99.64
+2025,CZ020,Středočeský kraj,CZ0201,Benešov,youth_0_19_insulin_only,partial,43,33,,76.74,,62.26,86.85,,
+2025,CZ020,Středočeský kraj,CZ0202,Beroun,youth_0_19_insulin_only,none,50,39,50,78,100,64.76,87.25,92.87,100
+2025,CZ020,Středočeský kraj,CZ0203,Kladno,youth_0_19_insulin_only,partial,82,39,,47.56,,37.1,58.24,,
+2025,CZ020,Středočeský kraj,CZ0204,Kolín,youth_0_19_insulin_only,none,56,37,56,66.07,100,53,77.08,93.58,100
+2025,CZ020,Středočeský kraj,CZ0205,Kutná Hora,youth_0_19_insulin_only,partial,50,19,,38,,25.86,51.85,,
+2025,CZ020,Středočeský kraj,CZ0206,Mělník,youth_0_19_insulin_only,partial,58,35,,60.34,,47.49,71.91,,
+2025,CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,youth_0_19_insulin_only,none,61,38,61,62.3,100,49.75,73.39,94.08,100
+2025,CZ020,Středočeský kraj,CZ0208,Nymburk,youth_0_19_insulin_only,none,58,38,58,65.52,100,52.67,76.44,93.79,100
+2025,CZ020,Středočeský kraj,CZ0209,Praha-východ,youth_0_19_insulin_only,partial,125,78,,62.4,,53.66,70.4,,
+2025,CZ020,Středočeský kraj,CZ020A,Praha-západ,youth_0_19_insulin_only,partial,111,73,,65.77,,56.54,73.93,,
+2025,CZ020,Středočeský kraj,CZ020B,Příbram,youth_0_19_insulin_only,none,60,40,60,66.67,100,54.06,77.27,93.98,100
+2025,CZ020,Středočeský kraj,CZ020C,Rakovník,youth_0_19_insulin_only,none,27,18,27,66.67,100,47.82,81.36,87.54,100
+2025,CZ031,Jihočeský kraj,CZ0311,České Budějovice,youth_0_19_insulin_only,partial,87,36,,41.38,,31.61,51.88,,
+2025,CZ031,Jihočeský kraj,CZ0312,Český Krumlov,youth_0_19_insulin_only,partial,26,8,,30.77,,16.5,49.99,,
+2025,CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,youth_0_19_insulin_only,none,35,16,35,45.71,100,30.47,61.81,90.11,100
+2025,CZ031,Jihočeský kraj,CZ0314,Písek,youth_0_19_insulin_only,none,33,12,33,36.36,100,22.19,53.38,89.57,100
+2025,CZ031,Jihočeský kraj,CZ0315,Prachatice,youth_0_19_insulin_only,none,26,16,26,61.54,100,42.53,77.57,87.13,100
+2025,CZ031,Jihočeský kraj,CZ0316,Strakonice,youth_0_19_insulin_only,none,37,12,37,32.43,100,19.63,48.54,90.59,100
+2025,CZ031,Jihočeský kraj,CZ0317,Tábor,youth_0_19_insulin_only,none,61,22,61,36.07,100,25.17,48.61,94.08,100
+2025,CZ032,Plzeňský kraj,CZ0321,Domažlice,youth_0_19_insulin_only,none,31,17,31,54.84,100,37.77,70.84,88.97,100
+2025,CZ032,Plzeňský kraj,CZ0322,Klatovy,youth_0_19_insulin_only,partial,34,13,,38.24,,23.9,54.96,,
+2025,CZ032,Plzeňský kraj,CZ0323,Plzeň-město,youth_0_19_insulin_only,none,71,39,71,54.93,100,43.4,65.95,94.87,100
+2025,CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,youth_0_19_insulin_only,none,40,16,40,40,100,26.35,55.4,91.24,100
+2025,CZ032,Plzeňský kraj,CZ0325,Plzeň-sever,youth_0_19_insulin_only,none,55,37,55,67.27,100,54.1,78.19,93.47,100
+2025,CZ032,Plzeňský kraj,CZ0326,Rokycany,youth_0_19_insulin_only,none,21,13,21,61.9,100,40.88,79.25,84.54,100
+2025,CZ032,Plzeňský kraj,CZ0327,Tachov,youth_0_19_insulin_only,partial,20,12,,60,,38.66,78.12,,
+2025,CZ041,Karlovarský kraj,CZ0411,Cheb,youth_0_19_insulin_only,partial,36,,36,,100,,,90.36,100
+2025,CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,youth_0_19_insulin_only,none,58,37,58,63.79,100,50.93,74.95,93.79,100
+2025,CZ041,Karlovarský kraj,CZ0413,Sokolov,youth_0_19_insulin_only,partial,38,,38,,100,,,90.82,100
+2025,CZ042,Ústecký kraj,CZ0421,Děčín,youth_0_19_insulin_only,partial,55,38,,69.09,,55.97,79.72,,
+2025,CZ042,Ústecký kraj,CZ0422,Chomutov,youth_0_19_insulin_only,partial,48,35,,72.92,,59,83.43,,
+2025,CZ042,Ústecký kraj,CZ0423,Litoměřice,youth_0_19_insulin_only,partial,48,33,,68.75,,54.67,80.05,,
+2025,CZ042,Ústecký kraj,CZ0424,Louny,youth_0_19_insulin_only,none,34,25,34,73.53,100,56.88,85.4,89.85,100
+2025,CZ042,Ústecký kraj,CZ0425,Most,youth_0_19_insulin_only,partial,45,31,,68.89,,54.34,80.47,,
+2025,CZ042,Ústecký kraj,CZ0426,Teplice,youth_0_19_insulin_only,partial,67,48,,71.64,,59.91,81.03,,
+2025,CZ042,Ústecký kraj,CZ0427,Ústí nad Labem,youth_0_19_insulin_only,none,51,33,51,64.71,100,50.99,76.37,93,100
+2025,CZ051,Liberecký kraj,CZ0511,Česká Lípa,youth_0_19_insulin_only,none,48,37,48,77.08,100,63.46,86.69,92.59,100
+2025,CZ051,Liberecký kraj,CZ0512,Jablonec nad Nisou,youth_0_19_insulin_only,none,48,23,48,47.92,100,34.47,61.67,92.59,100
+2025,CZ051,Liberecký kraj,CZ0513,Liberec,youth_0_19_insulin_only,none,100,58,100,58,100,48.21,67.2,96.3,100
+2025,CZ051,Liberecký kraj,CZ0514,Semily,youth_0_19_insulin_only,none,42,27,42,64.29,100,49.17,77.01,91.62,100
+2025,CZ052,Královéhradecký kraj,CZ0521,Hradec Králové,youth_0_19_insulin_only,partial,88,48,,54.55,,44.17,64.54,,
+2025,CZ052,Královéhradecký kraj,CZ0522,Jičín,youth_0_19_insulin_only,partial,42,19,,45.24,,31.22,60.05,,
+2025,CZ052,Královéhradecký kraj,CZ0523,Náchod,youth_0_19_insulin_only,none,62,25,62,40.32,100,29.02,52.75,94.17,100
+2025,CZ052,Královéhradecký kraj,CZ0524,Rychnov nad Kněžnou,youth_0_19_insulin_only,none,34,16,34,47.06,100,31.45,63.26,89.85,100
+2025,CZ052,Královéhradecký kraj,CZ0525,Trutnov,youth_0_19_insulin_only,none,51,22,51,43.14,100,30.5,56.73,93,100
+2025,CZ053,Pardubický kraj,CZ0531,Chrudim,youth_0_19_insulin_only,partial,61,25,,40.98,,29.54,53.5,,
+2025,CZ053,Pardubický kraj,CZ0532,Pardubice,youth_0_19_insulin_only,partial,89,31,,34.83,,25.75,45.17,,
+2025,CZ053,Pardubický kraj,CZ0533,Svitavy,youth_0_19_insulin_only,none,49,24,49,48.98,100,35.58,62.53,92.73,100
+2025,CZ053,Pardubický kraj,CZ0534,Ústí nad Orlicí,youth_0_19_insulin_only,none,52,30,52,57.69,100,44.19,70.13,93.12,100
+2025,CZ063,Kraj Vysočina,CZ0631,Havlíčkův Brod,youth_0_19_insulin_only,partial,54,29,,53.7,,40.61,66.31,,
+2025,CZ063,Kraj Vysočina,CZ0632,Jihlava,youth_0_19_insulin_only,none,61,42,61,68.85,100,56.41,79.06,94.08,100
+2025,CZ063,Kraj Vysočina,CZ0633,Pelhřimov,youth_0_19_insulin_only,none,32,20,32,62.5,100,45.25,77.07,89.28,100
+2025,CZ063,Kraj Vysočina,CZ0634,Třebíč,youth_0_19_insulin_only,none,41,20,41,48.78,100,34.25,63.52,91.43,100
+2025,CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,youth_0_19_insulin_only,partial,67,29,,43.28,,32.1,55.19,,
+2025,CZ064,Jihomoravský kraj,CZ0641,Blansko,youth_0_19_insulin_only,partial,64,35,,54.69,,42.57,66.27,,
+2025,CZ064,Jihomoravský kraj,CZ0642,Brno-město,youth_0_19_insulin_only,none,184,101,179,54.89,97.28,47.67,61.91,93.8,98.83
+2025,CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,youth_0_19_insulin_only,partial,134,82,,61.19,,52.74,69.02,,
+2025,CZ064,Jihomoravský kraj,CZ0644,Břeclav,youth_0_19_insulin_only,partial,64,33,,51.56,,39.58,63.37,,
+2025,CZ064,Jihomoravský kraj,CZ0645,Hodonín,youth_0_19_insulin_only,partial,72,27,,37.5,,27.22,49.05,,
+2025,CZ064,Jihomoravský kraj,CZ0646,Vyškov,youth_0_19_insulin_only,partial,54,33,,61.11,,47.79,72.96,,
+2025,CZ064,Jihomoravský kraj,CZ0647,Znojmo,youth_0_19_insulin_only,none,48,18,48,37.5,100,25.22,51.64,92.59,100
+2025,CZ071,Olomoucký kraj,CZ0711,Jeseník,youth_0_19_insulin_only,none,18,7,18,38.89,100,20.31,61.38,82.41,100
+2025,CZ071,Olomoucký kraj,CZ0712,Olomouc,youth_0_19_insulin_only,partial,122,70,,57.38,,48.51,65.8,,
+2025,CZ071,Olomoucký kraj,CZ0713,Prostějov,youth_0_19_insulin_only,none,43,25,43,58.14,100,43.33,71.62,91.8,100
+2025,CZ071,Olomoucký kraj,CZ0714,Přerov,youth_0_19_insulin_only,partial,55,21,,38.18,,26.52,51.39,,
+2025,CZ071,Olomoucký kraj,CZ0715,Šumperk,youth_0_19_insulin_only,partial,54,16,,29.63,,19.14,42.83,,
+2025,CZ072,Zlínský kraj,CZ0721,Kroměříž,youth_0_19_insulin_only,partial,54,18,,33.33,,22.24,46.64,,
+2025,CZ072,Zlínský kraj,CZ0722,Uherské Hradiště,youth_0_19_insulin_only,partial,73,38,,52.05,,40.78,63.12,,
+2025,CZ072,Zlínský kraj,CZ0723,Vsetín,youth_0_19_insulin_only,partial,54,19,,35.19,,23.82,48.52,,
+2025,CZ072,Zlínský kraj,CZ0724,Zlín,youth_0_19_insulin_only,none,94,51,94,54.26,100,44.22,63.96,96.07,100
+2025,CZ080,Moravskoslezský kraj,CZ0801,Bruntál,youth_0_19_insulin_only,partial,49,28,,57.14,,43.27,69.98,,
+2025,CZ080,Moravskoslezský kraj,CZ0802,Frýdek-Místek,youth_0_19_insulin_only,none,105,65,100,61.9,95.24,52.35,70.62,89.33,97.95
+2025,CZ080,Moravskoslezský kraj,CZ0803,Karviná,youth_0_19_insulin_only,partial,112,49,,43.75,,34.92,52.99,,
+2025,CZ080,Moravskoslezský kraj,CZ0804,Nový Jičín,youth_0_19_insulin_only,partial,83,33,,39.76,,29.91,50.52,,
+2025,CZ080,Moravskoslezský kraj,CZ0805,Opava,youth_0_19_insulin_only,none,84,56,84,66.67,100,56.05,75.82,95.63,100
+2025,CZ080,Moravskoslezský kraj,CZ0806,Ostrava-město,youth_0_19_insulin_only,none,111,65,111,58.56,100,49.26,67.29,96.65,100

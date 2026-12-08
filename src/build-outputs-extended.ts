@@ -1,0 +1,220 @@
+// Secondary/extended CSV + JSON table writers and SQLite table-map helper split from
+// `src/build-outputs.ts` / `scripts/build-dataset.ts` to keep modules under SLOC budgets (#161).
+import { writeProcessedTable, type BuildExportPayload, type TableRow } from "./table-writer.ts";
+import { familyUrls } from "./source-family.ts";
+import { suklSqliteTables } from "./sukl-build.ts";
+import { writeSuklTables } from "./sukl-outputs.ts";
+
+/** Assembles the canonical table map written to the local `.local/t1d-cz.sqlite` database. */
+export function buildSqliteTableMap(
+  p: BuildExportPayload,
+  cdsNetworkRows: TableRow[]
+): Record<string, readonly TableRow[]> {
+  const {
+    vzpDevices,
+    devices,
+    devicesByInsurer,
+    insulins,
+    clinics,
+    ndr,
+    hosp,
+    hospSubcodes,
+    procs,
+  } = p;
+  return {
+    "vzp-diabetes-devices": vzpDevices,
+    "t1d-devices-e10": devices.e10ByCode,
+    "t1d-devices-by-age": devices.allByCodeAge,
+    "t1d-devices-quarterly": devices.quarterlyByCodeAge,
+    "t1d-devices-by-insurer": devicesByInsurer?.rows ?? [],
+    "t1d-insulins-e10": insulins.e10ByName,
+    "t1d-insulins-by-age": insulins.allByAtcAge,
+    "t1d-insulins-products-by-age": insulins.byProductAge,
+    "t1d-clinics-by-region": clinics.byRegionEnriched,
+    "t1d-clinics-by-district": clinics.byDistrict,
+    "t1d-clinics-sites": clinics.sites,
+    "t1d-ndr-trends": ndr.byYearCohort,
+    "t1d-ndr-by-region": ndr.byRegionYearCohort,
+    "t1d-ndr-transition": ndr.transitionByAge,
+    "t1d-ndr-transition-cohort": ndr.transitionCohort,
+    "t1d-ndr-by-district": ndr.byDistrictLatest,
+    "t1d-ndr-age-sex-tech": ndr.byAgeSexTech,
+    "t1d-ndr-pediatric-age-bands": ndr.byPediatricAgeBand,
+    "t1d-ndr-onset-adoption": ndr.youthOnsetByYear,
+    "t1d-ndr-onset-by-age": ndr.onsetByAge,
+    "t1d-ndr-strict-insulin-only": ndr.strictInsulinOnly,
+    "t1d-ndr-trends-by-sex": ndr.trendsBySex,
+    "t1d-ndr-by-region-sex": ndr.byRegionSex,
+    "t1d-ndr-onset-adoption-by-sex": ndr.youthOnsetBySex,
+    "t1d-hospitalizations-e10": hosp.byYear,
+    "t1d-hospitalizations-by-region": hosp.byRegionEnriched,
+    "t1d-hospitalizations-by-age": hosp.byAgeBandRecent,
+    "t1d-hospitalizations-e10-subcodes": hospSubcodes?.rows ?? [],
+    ...(hospSubcodes?.pregnancyRows && hospSubcodes.pregnancyRows.length > 0
+      ? { "t1d-pregnancy-hospitalizations-o24": hospSubcodes.pregnancyRows }
+      : {}),
+    "t1d-procedures-e10": procs.rows,
+    "t1d-diabetes-types-overview": p.diabetesTypesOverview,
+    ...(p.regionalRatesEsp && p.regionalRatesEsp.length > 0
+      ? { "t1d-regional-rates-esp2013": p.regionalRatesEsp }
+      : {}),
+    ...(p.districtRatesLatest && p.districtRatesLatest.length > 0
+      ? { "t1d-district-rates": p.districtRatesLatest }
+      : {}),
+    ...(p.specialtyProcs && p.specialtyProcs.rows.length > 0
+      ? { "t1d-procedures-by-specialty": p.specialtyProcs.rows }
+      : {}),
+    ...(p.specialtyPatients && p.specialtyPatients.rows.length > 0
+      ? { "t1d-patients-by-specialty": p.specialtyPatients.rows }
+      : {}),
+    ...(p.deviceCommuting && p.deviceCommuting.rows.length > 0
+      ? { "t1d-device-commuting-by-district": p.deviceCommuting.rows }
+      : {}),
+    ...(p.sukl ? (suklSqliteTables(p.sukl) as Record<string, readonly TableRow[]>) : {}),
+    ...(p.devicePrescribing
+      ? {
+          "t1d-device-prescribing-by-region": p.devicePrescribing.regionRows,
+          "t1d-device-prescribing-by-site-type": p.devicePrescribing.siteTypeRows,
+        }
+      : {}),
+    "t1d-cds-networks-by-region": cdsNetworkRows,
+  };
+}
+
+/** Writes population-standardized rates, specialty, commuting, prescribing, 4-char hosp & procedure tables. */
+export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<void> {
+  const { outDir, generatedAt, srcUrl, hospSubcodes, procs } = p;
+  const write = (name: string, meta: Record<string, unknown>, rows: TableRow[]) =>
+    writeProcessedTable(outDir, name, meta, rows);
+
+  if (p.regionalRatesEsp && p.regionalRatesEsp.length > 0) {
+    await write(
+      "t1d-regional-rates-esp2013",
+      {
+        generatedAt,
+        source: srcUrl("csu-oby02d") || srcUrl("uzis-nr-18-01"),
+        note: "Krajské míry na 100 000 obyvatel (ČSÚ OBY02D střední stav k 1. 7.) a přímá věková standardizace ESP 2013 (18 pětiletých pásem) s 95% Byar/Fay-Feuer CI a < 5 SDC.",
+      },
+      p.regionalRatesEsp
+    );
+  }
+  if (p.districtRatesLatest && p.districtRatesLatest.length > 0) {
+    await write(
+      "t1d-district-rates",
+      {
+        generatedAt,
+        source: srcUrl("csu-oby02d") || srcUrl("uzis-nr-18-01"),
+        note: "Okresní míry mládeže 0–19 let a diabetologických pracovišť na 100 000 obyvatel (77 okresů ČR, ČSÚ OBY02D + ÚZIS NDR/NRPZS) s 95% Byar CI a < 5 SDC.",
+      },
+      p.districtRatesLatest
+    );
+  }
+  if (p.specialtyProcs && p.specialtyProcs.rows.length > 0) {
+    await write(
+      "t1d-procedures-by-specialty",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-78"),
+        note: "Výkony u hlavní diagnózy E10 rozdělené podle 14 ověřených lékařských odborností (ÚZIS NR-04-78, 2021–2025). Nikdy nesčítejte unikátní pacienty napříč kódy.",
+      },
+      p.specialtyProcs.rows
+    );
+  }
+  if (p.specialtyPatients && p.specialtyPatients.rows.length > 0) {
+    const nr79Sources = familyUrls(p.sourceIds, "uzis-nr-04-79", srcUrl, true);
+    await write(
+      "t1d-patients-by-specialty",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-79"),
+        sources: nr79Sources,
+        years: p.specialtyPatients.years,
+        note: "Deduplikované počty unikátních pacientů s hlavní diagnózou E10 podle smluvní lékařské odbornosti a roku (ÚZIS NR-04-79, 2010–2025, ochrana malých buněk < 5 SDC). Nikdy nesčítejte pacienty napříč odbornostmi (tentýž pacient navštíví více oborů v jednom roce).",
+      },
+      p.specialtyPatients.rows
+    );
+  }
+  if (p.deviceCommuting && p.deviceCommuting.rows.length > 0) {
+    await write(
+      "t1d-device-commuting-by-district",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-46"),
+        note: "Meziokresní dojíždění pacientů pro předepsání CGM/FGM senzorů a inzulinových pump (77 okresů LAU-1, ÚZIS NR-04-46, 2021–2025) ze sčitatelného objemu balení (mnozstvi). Počty 1 až 4 a podíly, ze kterých by šly dopočítat, jsou skryté, včetně doplňkové ochrany; celostátní podíl je spočtený před skrytím.",
+      },
+      p.deviceCommuting.rows
+    );
+  }
+  if (p.devicePrescribing) {
+    const note =
+      "Pojištěnec-měsíce u diagnózy E10 (ÚZIS NR-04-68): součet pojištěnců za každý měsíc, nikoliv počet lidí za rok. Řádky pod 5 pojištěnci u jednoho kódu v nejsilnějším měsíci nebo pod 3 předepisujícími poskytovateli jsou skryty, včetně doplňkové ochrany.";
+    const meta = {
+      generatedAt,
+      source: srcUrl("uzis-nr-04-68"),
+      sources: [
+        ...familyUrls(p.sourceIds, "uzis-nr-04-68", srcUrl, true),
+        srcUrl("uzis-nr-01-06"),
+      ].filter(Boolean),
+      note,
+      monthsByYear: p.devicePrescribing.monthsByYear,
+    };
+    await write("t1d-device-prescribing-by-region", meta, p.devicePrescribing.regionRows);
+    await write("t1d-device-prescribing-by-site-type", meta, p.devicePrescribing.siteTypeRows);
+  }
+  if (p.sukl) {
+    await writeSuklTables(
+      write as Parameters<typeof writeSuklTables>[0],
+      generatedAt,
+      srcUrl,
+      p.sukl
+    );
+  }
+  if (hospSubcodes && hospSubcodes.rows.length > 0) {
+    await write(
+      "t1d-hospitalizations-e10-subcodes",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-40"),
+        note: "Akutní hospitalizační případy z NRHZS (NR-04-40, 2010–2025) podle 4znakové hlavní diagnózy E10.0–E10.9 (včetně E10.1 DKA a E10.0 kómatu) s plnou ochranou malých buněk (< 5 SDC).",
+        years: hospSubcodes.years,
+      },
+      hospSubcodes.rows
+    );
+    if (hospSubcodes.pregnancyRows && hospSubcodes.pregnancyRows.length > 0) {
+      await write(
+        "t1d-pregnancy-hospitalizations-o24",
+        {
+          generatedAt,
+          source: srcUrl("uzis-nr-04-40"),
+          note: "Akutní hospitalizační případy v těhotenství podle 4znakové hlavní diagnózy O24.0–O24.9 z NRHZS (NR-04-40, 2010–2025): oddělení pregestačního T1D (O24.0) od gestačního diabetu (O24.4) s plnou ochranou malých buněk (< 5 SDC).",
+          years: hospSubcodes.pregnancyYears ?? hospSubcodes.years,
+        },
+        hospSubcodes.pregnancyRows
+      );
+    }
+  }
+  if (procs.rows.length > 0) {
+    await write(
+      "t1d-procedures-e10",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-77"),
+        note: "Vykázané zdravotní výkony u hlavní diagnózy E10 (NR-04-77, 2021–2025). Unikátní pacienty nesčítejte napříč výkony.",
+        years: procs.years,
+      },
+      procs.rows
+    );
+  }
+  if (p.diabetesTypesOverview.length > 0) {
+    await write(
+      "t1d-diabetes-types-overview",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-77"),
+        sources: [srcUrl("uzis-nr-04-77"), srcUrl("uzis-nr-05-01")].filter(Boolean),
+        note: "Srovnání všech 7 diabetických kategorií MKN-10 (E10–E14, O24, P70) v ambulantních výkonech (NR-04-77) a hospitalizacích (NR-05-01, < 5 SDC). Sloupce z NR-04-77 nikdy nesčítejte mezi sebou.",
+      },
+      p.diabetesTypesOverview
+    );
+  }
+}

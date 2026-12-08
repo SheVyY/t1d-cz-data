@@ -1,0 +1,177 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Krajské rozdíly v podílu inzulinových pump u mládeže 0–19 let (2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01) · Čistě na inzulinu (ČR n = 5 193) · Úsečky: 95% Wilson CI",
+      "Karlovarský kraj a CZ099 skryty (< 5 SDC) · Kraj = bydliště pacienta · CC BY 4.0"
+    ],
+    "anchor": "start"
+  },
+  "description": "Podíl dětí a dospívajících 0–19 let čistě na inzulinu s inzulinovou pumpou napříč 13 publikovanými kraji ČR v roce 2025 (od 40,0 % v Jihočeském po 69,8 % v Ústeckém kraji; celostátní vážený průměr 55,7 %, n = 5 193; Karlovarský kraj n = 132 a CZ099 n = 10 jsou skryty pod ochranou soukromí).",
+  "width": "container",
+  "height": 380,
+  "data": {
+    "url": "../data/processed/t1d-ndr-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "with_pump": "number",
+        "pct_pump": "number",
+        "pct_pump_ci_low": "number",
+        "pct_pump_ci_high": "number",
+        "pct_any_sensor": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.cohort === 'youth_0_19_insulin_only' && datum.region_code !== 'CZ099' && isValid(datum.pct_pump) && datum.pct_pump > 0"
+        },
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        { "filter": "datum.year == datum.latest_year" },
+        {
+          "joinaggregate": [
+            { "op": "sum", "field": "with_pump", "as": "vis_pump" },
+            { "op": "sum", "field": "patients", "as": "vis_pat" }
+          ]
+        },
+        {
+          "calculate": "datum.pct_pump >= (datum.vis_pump / datum.vis_pat * 100) ? '≥ průměr ČR' : '< průměr ČR'",
+          "as": "pasmo"
+        }
+      ],
+      "mark": { "type": "bar", "cornerRadiusEnd": 3 },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "title": null,
+          "sort": { "field": "pct_pump", "op": "max", "order": "descending" },
+          "axis": { "labelLimit": 220 }
+        },
+        "x": {
+          "field": "pct_pump",
+          "type": "quantitative",
+          "title": "Podíl mládeže 0–19 let s inzulinovou pumpou (%)",
+          "scale": { "domain": [0, 82], "zero": true },
+          "axis": { "values": [0, 20, 40, 60, 80], "labelExpr": "datum.value + ' %'" }
+        },
+        "color": {
+          "field": "pasmo",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["≥ průměr ČR", "< průměr ČR"],
+            "range": ["#0072B2", "#B45309"]
+          },
+          "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 300 }
+        },
+        "tooltip": [
+          { "field": "region_name", "type": "nominal", "title": "Kraj bydliště" },
+          {
+            "field": "pct_pump",
+            "type": "quantitative",
+            "title": "Podíl s pumpou (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_pump_ci_low",
+            "type": "quantitative",
+            "title": "95% Wilson CI dolní (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_pump_ci_high",
+            "type": "quantitative",
+            "title": "95% Wilson CI horní (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "patients",
+            "type": "quantitative",
+            "title": "Mládež 0–19 čistě na inzulinu (n)",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.cohort === 'youth_0_19_insulin_only' && datum.region_code !== 'CZ099' && isValid(datum.pct_pump_ci_low) && isValid(datum.pct_pump_ci_high)"
+        },
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        { "filter": "datum.year == datum.latest_year" }
+      ],
+      "mark": { "type": "rule", "strokeWidth": 2, "color": "#1e293b" },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "sort": { "field": "pct_pump", "op": "max", "order": "descending" }
+        },
+        "x": { "field": "pct_pump_ci_low", "type": "quantitative" },
+        "x2": { "field": "pct_pump_ci_high" }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/processed/t1d-ndr-trends.csv",
+        "format": {
+          "type": "csv",
+          "parse": { "year": "number", "pct_pump": "number" }
+        }
+      },
+      "transform": [
+        { "filter": "datum.cohort === 'youth_0_19_insulin_only'" },
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        { "filter": "datum.year == datum.latest_year" }
+      ],
+      "mark": { "type": "rule", "strokeDash": [5, 4], "strokeWidth": 1.6, "color": "#1e293b" },
+      "encoding": {
+        "x": { "field": "pct_pump", "type": "quantitative" }
+      }
+    },
+    {
+      "data": {
+        "url": "../data/processed/t1d-ndr-trends.csv",
+        "format": {
+          "type": "csv",
+          "parse": { "year": "number", "pct_pump": "number" }
+        }
+      },
+      "transform": [
+        { "filter": "datum.cohort === 'youth_0_19_insulin_only'" },
+        { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+        { "filter": "datum.year == datum.latest_year" },
+        {
+          "calculate": "'Průměr ČR: ' + replace(format(datum.pct_pump, '.1f'), '.', ',') + ' %'",
+          "as": "avg_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "dy": 148,
+        "fontSize": 10.5,
+        "fontWeight": 600,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": { "field": "pct_pump", "type": "quantitative" },
+        "text": { "field": "avg_label", "type": "nominal" }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null },
+    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+  }
+}

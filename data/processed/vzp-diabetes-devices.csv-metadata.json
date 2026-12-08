@@ -1,0 +1,225 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "vzp-diabetes-devices.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05)",
+  "dc:description": "Aktuální Úhradový katalog VZP ČR (PZT na poukaz, skupina 05) s deterministickou klasifikací dle 4úrovňových úhradových skupin UHS. Položky UHS 05.03.04.* a 05.03.05.08–12 jsou označeny jako non_diabetes_infusion (CADD/imunoglobuliny a jehly/stříkačky pro PAH dle zákona č. 288/2025 Sb.) a nepatří do diabetologických souhrnů.",
+  "dc:source": [
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat VZP ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "vzp_code"
+    ],
+    "columns": [
+      {
+        "name": "vzp_code",
+        "titles": "vzp_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Sedmimístný kód zdravotnického prostředku VZP"
+      },
+      {
+        "name": "group_code",
+        "titles": "group_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Hlavní skupina ZP (05)"
+      },
+      {
+        "name": "reimbursement_group",
+        "titles": "reimbursement_group",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "4úrovňový kód úhradové skupiny VZP (UHS)"
+      },
+      {
+        "name": "category",
+        "titles": "category",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Standardizovaná kategorie (cgm_sensor, insulin_pump, ...)"
+      },
+      {
+        "name": "name",
+        "titles": "name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Obchodní název prostředku dle VZP"
+      },
+      {
+        "name": "supplement",
+        "titles": "supplement",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Doplněk názvu / specifikace dle VZP"
+      },
+      {
+        "name": "manufacturer",
+        "titles": "manufacturer",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Kód výrobce (VYR) dle VZP"
+      },
+      {
+        "name": "manufacturer_name",
+        "titles": "manufacturer_name",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Čitelný název výrobce / značky (převod kódu VYR, případně distributor OHL)"
+      },
+      {
+        "name": "distributor",
+        "titles": "distributor",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Ohlašovatel / distributor v ČR (OHL) dle VZP"
+      },
+      {
+        "name": "prescription_limit",
+        "titles": "prescription_limit",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Omezení preskripce 1. pásma (OME1): jednotlivý kód nebo čárkou oddělená seřazená kombinace kódů odborností z codelists.csv (např. DIA, INT, PRL)"
+      },
+      {
+        "name": "prescription_limit_tier2",
+        "titles": "prescription_limit_tier2",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Omezení preskripce 2. pásma (OME2): jednotlivý kód nebo čárkou oddělená seřazená kombinace kódů odborností z codelists.csv"
+      },
+      {
+        "name": "approval_flag",
+        "titles": "approval_flag",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Příznak schválení revizním lékařem pojišťovny (LIM1 = Z)"
+      },
+      {
+        "name": "unit",
+        "titles": "unit",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Měrná jednotka uvnitř balení (ks, set, bal)"
+      },
+      {
+        "name": "pack_size",
+        "titles": "pack_size",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet měrných jednotek v jednom balení (MJD, např. 5 senzorů, 10 setů, 50 proužků)"
+      },
+      {
+        "name": "pack_type",
+        "titles": "pack_type",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Typ balení dle VZP (TBAL: bal, ks, set, sys)"
+      },
+      {
+        "name": "max_price_czk",
+        "titles": "max_price_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Maximální cena za balení v Kč (MFC, vč. 12 % DPH)"
+      },
+      {
+        "name": "reimbursement_czk",
+        "titles": "reimbursement_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Úhrada zdravotní pojišťovny za balení v 1. pásmu v Kč (UHR1, vč. 12 % DPH)"
+      },
+      {
+        "name": "reimbursement_tier2_czk",
+        "titles": "reimbursement_tier2_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Úhrada za balení ve 2. pásmu v Kč (UHR2: 2.–4. rok náplasťových pump nebo vyšší pásmo proužků)"
+      },
+      {
+        "name": "max_copay_czk",
+        "titles": "max_copay_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Maximální zákonný doplatek za balení v Kč u hrazených položek (reimbursement_czk > 0; horní mez MFC - UHR1)"
+      },
+      {
+        "name": "unit_reimbursement_czk",
+        "titles": "unit_reimbursement_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Přepočtená úhrada VZP na 1 měrnou jednotku (UHR1 / MJD) v Kč vč. 12 % DPH"
+      },
+      {
+        "name": "unit_max_copay_czk",
+        "titles": "unit_max_copay_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Přepočtený maximální zákonný doplatek na 1 měrnou jednotku (max_copay_czk / MJD) v Kč"
+      },
+      {
+        "name": "quantity_limit",
+        "titles": "quantity_limit",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Množstevní limit za užitnou dobu dle VZP (UDOKS, např. 1 pumpa, 500 jehel, 2 500 proužků)"
+      },
+      {
+        "name": "period_months",
+        "titles": "period_months",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Užitná doba / opakovací cyklus v měsících (UDO, např. 48 měs. u pump, 12 měs. u proužků/jehel)"
+      },
+      {
+        "name": "effective_date",
+        "titles": "effective_date",
+        "datatype": "date",
+        "required": false,
+        "dc:description": "Datum účinnosti aktuálního zařazení nebo úpravy ceny v číselníku VZP (DAT, ISO-8601 YYYY-MM-DD; v Parquet uloženo jako ISO STRING)"
+      },
+      {
+        "name": "previous_code",
+        "titles": "previous_code",
+        "datatype": "string",
+        "required": false,
+        "dc:description": "Předchozí sedmimístný kód VZP při přečíslování položky (PKOD)"
+      },
+      {
+        "name": "annual_uhs_limit_czk",
+        "titles": "annual_uhs_limit_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Sdružený kalendářní roční limit UHS skupiny v Kč vč. 12 % DPH (zákon č. 288/2025 Sb.: 05.02.04.02 = 36 433,84 Kč; 05.02.05.01 = 53 144 Kč pro standardní indikace DM1/děti/těhotné ř. 7–10, pro ř. 11–14 platí 38 959,84 Kč; null u signálních kódů)"
+      }
+    ]
+  }
+}
