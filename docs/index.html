@@ -13,13 +13,16 @@
     <link rel="canonical" href="https://data.sjednickou.cz/docs/" />
     <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/" />
     <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://data.sjednickou.cz/docs/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#faf9f6" />
     <meta
       name="description"
       content="Otevřená data o péči o lidi s diabetem 1. typu v Česku, zpracovaná z veřejných registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="t1d-cz-data" />
     <meta
       property="og:title"
@@ -47,6 +50,10 @@
       content="Otevřená data o diabetu 1. typu v ČR z 12 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 25 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL, CC BY 4.0)"
+    />
     <link rel="stylesheet" href="./styles.css" />
     <link
       rel="alternate"
@@ -314,7 +321,7 @@
             tabindex="0"
             data-step="1"
           >
-            <span class="story-step-num">1</span>
+            <span class="story-step-num">01</span>
             <span>66 tis. vs. 34 tis. osob</span>
           </button>
           <button
@@ -327,7 +334,7 @@
             tabindex="-1"
             data-step="2"
           >
-            <span class="story-step-num">2</span>
+            <span class="story-step-num">02</span>
             <span>Nástup senzorů po 2019</span>
           </button>
           <button
@@ -340,7 +347,7 @@
             tabindex="-1"
             data-step="3"
           >
-            <span class="story-step-num">3</span>
+            <span class="story-step-num">03</span>
             <span>Přechod 14–25 let</span>
           </button>
           <button
@@ -353,7 +360,7 @@
             tabindex="-1"
             data-step="4"
           >
-            <span class="story-step-num">4</span>
+            <span class="story-step-num">04</span>
             <span>Regionální rozdíly</span>
           </button>
         </div>
@@ -365,7 +372,10 @@
             aria-labelledby="story-tab-1"
             data-step="1"
           >
-            <div class="story-stat">34&nbsp;294 vs. 66&nbsp;418</div>
+            <div class="story-stat">
+              <span class="story-stat-main">34&nbsp;294</span>
+              <span class="story-stat-sub">vs. 66&nbsp;418 pod kódem E10</span>
+            </div>
             <div class="story-copy">
               <h3>Proč v Česku koluje dvojnásobné číslo lidí s T1D</h3>
               <p>
@@ -386,7 +396,10 @@
             data-step="2"
             hidden
           >
-            <div class="story-stat">11,6 % → 98,6 %</div>
+            <div class="story-stat">
+              <span class="story-stat-main">98,6&nbsp;%</span>
+              <span class="story-stat-sub">z 11,6&nbsp;% v roce 2015</span>
+            </div>
             <div class="story-copy">
               <h3>Po rozšíření plné úhrady v roce 2019 mají senzor téměř všechny děti</h3>
               <p>
@@ -406,7 +419,10 @@
             data-step="3"
             hidden
           >
-            <div class="story-stat">94,7 % a 85,6 %</div>
+            <div class="story-stat">
+              <span class="story-stat-main">94,7&nbsp;% · 85,6&nbsp;%</span>
+              <span class="story-stat-sub">ženy · muži ve 21 letech</span>
+            </div>
             <div class="story-copy">
               <h3>V uzavřené kohortě si ve 21 letech drží senzor 94,7 % žen a 85,6 % mužů</h3>
               <p>
@@ -426,7 +442,10 @@
             data-step="4"
             hidden
           >
-            <div class="story-stat">40 % až 70 %</div>
+            <div class="story-stat">
+              <span class="story-stat-main">40–70&nbsp;%</span>
+              <span class="story-stat-sub">dětské pumpy podle kraje</span>
+            </div>
             <div class="story-copy">
               <h3>Výskyt u dětí je po celé ČR rovnoměrný, liší se hlavně podíl pump</h3>
               <p>
@@ -629,7 +648,7 @@
             tabindex="-1"
             data-chart-group="pracoviste"
           >
-            Pracoviště, odbornosti a dojíždění (6)
+            Pracoviště a dojíždění (6)
           </button>
         </div>
       </section>
