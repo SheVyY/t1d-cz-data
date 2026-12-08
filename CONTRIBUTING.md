@@ -11,6 +11,7 @@ Tento projekt nevznikl jako sólo aktivita. Budu moc rád za každou věcnou př
 - **Dotaz, nápad nebo diskuse k interpretaci:** napište do [GitHub Discussions](https://github.com/SheVyY/t1d-cz-data/discussions).
 - **Chyba v čísle, kódu VZP/ÚZIS nebo návrh nového zdroje:** otevřete [GitHub Issue](https://github.com/SheVyY/t1d-cz-data/issues/new/choose) přes připravenou šablonu.
 - **Oprava překlepu nebo formulace v textu:** klikněte přímo na GitHubu na ikonu tužky (_Edit this file_) u jakéhokoliv `.md` souboru (`README.md`, `METHODOLOGY.md`, `GAPS.md` aj.). GitHub za vás automaticky vytvoří fork, větev i Pull Request.
+- **Jazyk příspěvků:** Issues a Pull Requesty jsou vítány v češtině i angličtině. Výchozí šablony, poznámky k vydáním a správcovské commity/PR vedeme v češtině (s anglickým prefixem Conventional Commits), zatímco kód, testy, datové sloupce a `AGENTS.md` jsou v angličtině.
 
 ### Cesta B: Analýza dat bez Node.js (datoví analytici a novináři)
 
