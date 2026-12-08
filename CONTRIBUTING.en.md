@@ -13,6 +13,7 @@ This project is not meant to be a solo effort. I welcome every factual comment, 
 - **A question, an idea or a discussion about interpretation:** write in [GitHub Discussions](https://github.com/SheVyY/t1d-cz-data/discussions).
 - **A wrong number, a wrong VZP or ÚZIS code, or a new source:** open a [GitHub Issue](https://github.com/SheVyY/t1d-cz-data/issues/new/choose) with the matching template.
 - **A typo or unclear wording:** click the pencil icon (_Edit this file_) on GitHub on any `.md` file (`README.md`, `METHODOLOGY.md`, `GAPS.md` and others). GitHub creates the fork, branch and Pull Request for you.
+- **Language convention:** Issues and Pull Requests are welcome in both Czech and English. Maintainer commits, PRs, release notes and default templates are written in Czech (with English Conventional Commits prefixes), while code, tests, dataset schemas and `AGENTS.md` are in English.
 
 ### Path B: Data analysis without Node.js (data analysts and journalists)
 
