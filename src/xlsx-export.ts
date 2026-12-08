@@ -6,6 +6,11 @@ import { readFile, stat, writeFile } from "node:fs/promises";
 import writeXlsxFile, { type Row, type Sheet } from "write-excel-file/node";
 import { buildCodelistRows, inferMissingSemantics, inferUnit } from "./codelists.ts";
 import { DATASET_SCHEMAS, REPO_URL, type DatasetSpec } from "./standards.ts";
+import {
+  excelNumberFormatForField,
+  injectXlsxAutoFilters,
+  type WorksheetAutoFilterSpec,
+} from "./xlsx-format.ts";
 
 export const EXCEL_COVER_SHEET_NAME = "Obsah a metodika";
 export const EXCEL_GLOSSARY_SHEET_NAME = "Slovníček sloupců";
@@ -293,7 +298,12 @@ export function buildExcelSheet(spec: DatasetSpec, rows: Record<string, unknown>
       const v = r[f.name];
       if (v === null || v === undefined) return { value: "" };
       if (f.type === "boolean") return { type: Boolean, value: Boolean(v) };
-      if (f.type === "integer" || f.type === "number") return { type: Number, value: Number(v) };
+      if (f.type === "integer" || f.type === "number") {
+        const format = excelNumberFormatForField(f);
+        return format
+          ? { type: Number, value: Number(v), format }
+          : { type: Number, value: Number(v) };
+      }
       return { type: String, value: String(v) };
     })
   );
@@ -563,7 +573,7 @@ export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<ne
   };
 }
 
-/** Writes the multi-sheet `.xlsx` workbook with normalized ZIP timestamps and returns byte size. */
+/** Writes the multi-sheet `.xlsx` workbook with AutoFilters and normalized ZIP timestamps. */
 export async function writeDeterministicWorkbook(
   sheets: Sheet<never>[],
   xlsxPath: string,
@@ -571,11 +581,27 @@ export async function writeDeterministicWorkbook(
 ): Promise<number> {
   await writeXlsxFile(sheets).toFile(xlsxPath);
   const rawXlsx = await readFile(xlsxPath);
+  const autoFilters: WorksheetAutoFilterSpec[] = [];
+  for (let i = 0; i < sheets.length; i++) {
+    const s = sheets[i]!;
+    if (s.sheet === EXCEL_COVER_SHEET_NAME) continue;
+    const headerRow = s.stickyRowsCount ?? 1;
+    const colCount = s.columns?.length ?? s.data[headerRow - 1]?.length ?? 0;
+    if (colCount > 0 && s.data.length >= headerRow) {
+      autoFilters.push({
+        sheetIndex: i + 1,
+        headerRow,
+        lastRow: s.data.length,
+        columnCount: colCount,
+      });
+    }
+  }
+  const withFilters = injectXlsxAutoFilters(rawXlsx, autoFilters);
   const deterministicDate = new Date(generatedAt);
   await writeFile(
     xlsxPath,
     normalizeZipTimestamps(
-      rawXlsx,
+      withFilters,
       Number.isFinite(deterministicDate.getTime())
         ? deterministicDate
         : new Date("2026-01-01T00:00:00Z")

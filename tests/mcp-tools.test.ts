@@ -34,12 +34,14 @@ test("docs/llms.txt matches deterministic generator and carries verified figures
   assert.ok(committed.includes("34,294"), "expected strict 2025 all-age T1D figure");
   assert.ok(committed.includes("5,193"), "expected 2025 youth insulin-only figure");
   assert.ok(committed.includes("42 datasets"), "expected 42 dataset count");
-  assert.ok(committed.includes("https://data.sjednickou.cz"), "expected canonical portal URL");
-  assert.ok(!committed.includes("\u2014"), "zero em-dashes in llms.txt");
-  assert.ok(
-    !committed.includes("https://mcp.data.sjednickou.cz"),
-    "must not advertise undeployed Worker yet"
+  const llmsHosts = new Set(
+    (committed.match(/https:\/\/[^\s)`"'>]+/g) ?? []).map((u) => {
+      return new URL(u.replace(/[.,;:]+$/, "")).host;
+    })
   );
+  assert.ok(llmsHosts.has("data.sjednickou.cz"), "expected canonical portal URL host");
+  assert.ok(!committed.includes("\u2014"), "zero em-dashes in llms.txt");
+  assert.ok(!llmsHosts.has("mcp.data.sjednickou.cz"), "must not advertise undeployed Worker yet");
 
   // Also cover null-strict branch for full coverage of renderLlmsTxt.
   const withoutStrict = renderLlmsTxt(metrics, null);

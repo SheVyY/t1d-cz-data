@@ -43,12 +43,52 @@ export interface VerificationResult {
   effectiveFrom?: string;
 }
 
-/** Strips HTML tags (including script/style blocks) and decodes common entities for fragment matching. */
+/** Strips HTML tags (including script/style blocks) linearly without regex tag filters. */
 export function stripHtml(html: string): string {
-  return html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
+  const lower = html.toLowerCase();
+  const out: string[] = [];
+  let i = 0;
+  let hiddenBlock: "script" | "style" | null = null;
+
+  while (i < html.length) {
+    if (hiddenBlock !== null) {
+      const closeMarker = `</${hiddenBlock}`;
+      const closeIdx = lower.indexOf(closeMarker, i);
+      if (closeIdx < 0) break;
+      const gtIdx = html.indexOf(">", closeIdx + closeMarker.length);
+      if (gtIdx < 0) break;
+      out.push(" ");
+      i = gtIdx + 1;
+      hiddenBlock = null;
+      continue;
+    }
+    if (html[i] === "<") {
+      if (lower.startsWith("<script", i) && /[\s>/]/.test(lower[i + 7] ?? "")) {
+        const gtIdx = html.indexOf(">", i + 7);
+        if (gtIdx < 0) break;
+        i = gtIdx + 1;
+        hiddenBlock = "script";
+        continue;
+      }
+      if (lower.startsWith("<style", i) && /[\s>/]/.test(lower[i + 6] ?? "")) {
+        const gtIdx = html.indexOf(">", i + 6);
+        if (gtIdx < 0) break;
+        i = gtIdx + 1;
+        hiddenBlock = "style";
+        continue;
+      }
+      const gtIdx = html.indexOf(">", i + 1);
+      if (gtIdx < 0) break;
+      out.push(" ");
+      i = gtIdx + 1;
+      continue;
+    }
+    out.push(html[i]!);
+    i += 1;
+  }
+
+  return out
+    .join("")
     .replace(/&nbsp;/gi, " ")
     .replace(/&sect;|&#167;|&#x0*a7;/gi, "§")
     .replace(/\s+/g, " ")

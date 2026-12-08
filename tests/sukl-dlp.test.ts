@@ -28,10 +28,8 @@ test("resolveDlpUrl picks the newest DLP link, absolute or relative", () => {
 
 test("parseDlpCsv reads cp1250 by header name and rejects ragged rows", () => {
   const csv = "KOD_SUKL;NAZEV;FORMA;OBAL;CESTA;ATC_WHO;EXTRA\n9;LÉK ŽLUŤ;INJ;PEP;SC;A10AB01;x\n";
-  const buf = Buffer.from(
-    csv.replace("É", "É").replace("Ž", "\u008e").replace("Ť", "\u008d"),
-    "latin1"
-  );
+  // `É` (0xC9) is identical in latin1 and cp1250; `Ž` (0x8E) and `Ť` (0x8D) differ and are mapped explicitly.
+  const buf = Buffer.from(csv.replace("Ž", "\u008e").replace("Ť", "\u008d"), "latin1");
   const rows = parseDlpCsv(buf);
   assert.equal(rows[0]!.code, "0000009");
   assert.equal(rows[0]!.name, "LÉK ŽLUŤ");
