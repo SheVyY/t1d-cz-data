@@ -192,7 +192,15 @@ test("legal-verify helpers catch unlinked citations, repealed acts, missing sect
   assert.equal(wafChallenge.ok, true);
   assert.equal(wafChallenge.warnings.length, 1);
 
-  assert.equal(stripHtml("<style>.x{}</style><p>&sect;&nbsp;73</p>"), "§ 73");
+  assert.equal(
+    stripHtml(
+      "<style>.x{}</style ><script type='text/javascript'>alert(1)</script ><p>&sect;&nbsp;73</p>"
+    ),
+    "§ 73"
+  );
+  assert.equal(stripHtml("<p>OK</p><script>unterminated"), "OK");
+  assert.equal(stripHtml("<p>OK</p><style>unterminated"), "OK");
+  assert.equal(stripHtml("<p>OK</p><broken"), "OK");
 });
 
 test("NZIP catalogue links in legal-and-facts.json equal the landing pages in sources.json", async () => {
