@@ -916,7 +916,14 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       name.textContent = reg.name;
       const valEl = document.createElement("span");
       valEl.className = val === null ? "rex-picker-val is-sdc" : "rex-picker-val";
-      valEl.textContent = formatMetricValue(val, series.metric.unit, locale);
+      if (val === null) {
+        valEl.textContent = isEn ? "suppressed (< 5)" : "skryto (< 5)";
+        valEl.title = isEn
+          ? "Suppressed for privacy (< 5 patients)"
+          : "Skryto z důvodu ochrany soukromí (< 5 osob)";
+      } else {
+        valEl.textContent = formatMetricValue(val, series.metric.unit, locale);
+      }
       row.append(cb, sw, name, valEl);
       pickerList.appendChild(row);
     }

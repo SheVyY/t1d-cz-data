@@ -13,13 +13,16 @@
     <link rel="canonical" href="https://data.sjednickou.cz/docs/en/" />
     <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/" />
     <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://data.sjednickou.cz/docs/" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta name="theme-color" content="#faf9f6" />
     <meta
       name="description"
       content="Open, reproducible public health dataset on type 1 diabetes (ICD-10 E10) in Czechia from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
     <meta property="og:site_name" content="t1d-cz-data" />
     <meta
       property="og:title"
@@ -47,6 +50,10 @@
       content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 25 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR & SUKL, CC BY 4.0)"
+    />
     <link rel="stylesheet" href="../styles.css" />
     <link
       rel="alternate"
@@ -311,7 +318,7 @@
             tabindex="0"
             data-step="1"
           >
-            <span class="story-step-num">1</span>
+            <span class="story-step-num">01</span>
             <span>66k vs. 34k people</span>
           </button>
           <button
@@ -324,7 +331,7 @@
             tabindex="-1"
             data-step="2"
           >
-            <span class="story-step-num">2</span>
+            <span class="story-step-num">02</span>
             <span>Post-2019 sensor surge</span>
           </button>
           <button
@@ -337,7 +344,7 @@
             tabindex="-1"
             data-step="3"
           >
-            <span class="story-step-num">3</span>
+            <span class="story-step-num">03</span>
             <span>Age 14–25 transition</span>
           </button>
           <button
@@ -350,7 +357,7 @@
             tabindex="-1"
             data-step="4"
           >
-            <span class="story-step-num">4</span>
+            <span class="story-step-num">04</span>
             <span>Regional patterns</span>
           </button>
         </div>
@@ -362,7 +369,10 @@
             aria-labelledby="story-tab-1"
             data-step="1"
           >
-            <div class="story-stat">34,294 vs. 66,418</div>
+            <div class="story-stat">
+              <span class="story-stat-main">34,294</span>
+              <span class="story-stat-sub">vs. 66,418 billed E10</span>
+            </div>
             <div class="story-copy">
               <h3>Why Czech T1D counts differ nearly twofold across public sources</h3>
               <p>
@@ -383,7 +393,10 @@
             data-step="2"
             hidden
           >
-            <div class="story-stat">11.6% → 98.6%</div>
+            <div class="story-stat">
+              <span class="story-stat-main">98.6%</span>
+              <span class="story-stat-sub">up from 11.6% in 2015</span>
+            </div>
             <div class="story-copy">
               <h3>Full 2019 CGM coverage brought youth uptake close to universal</h3>
               <p>
@@ -403,7 +416,10 @@
             data-step="3"
             hidden
           >
-            <div class="story-stat">94.7% and 85.6%</div>
+            <div class="story-stat">
+              <span class="story-stat-main">94.7% · 85.6%</span>
+              <span class="story-stat-sub">women · men at age 21</span>
+            </div>
             <div class="story-copy">
               <h3>
                 In the closed cohort, 94.7% of women and 85.6% of men still hold a sensor at age 21
@@ -427,7 +443,10 @@
             data-step="4"
             hidden
           >
-            <div class="story-stat">40% to 70%</div>
+            <div class="story-stat">
+              <span class="story-stat-main">40–70%</span>
+              <span class="story-stat-sub">youth pumps across regions</span>
+            </div>
             <div class="story-copy">
               <h3>Childhood prevalence is flat nationwide; pump adoption varies widely</h3>
               <p>

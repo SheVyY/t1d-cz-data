@@ -113,6 +113,9 @@ jobs:
           if [ -f docs/llms.txt ]; then
             cp docs/llms.txt _site/llms.txt
           fi
+          if [ -f docs/favicon.svg ]; then
+            cp docs/favicon.svg _site/favicon.svg
+          fi
           cat > _site/index.html <<EOF
           <!doctype html>
           <html lang="cs">
@@ -124,8 +127,13 @@ jobs:
                 http-equiv="Content-Security-Policy"
                 content="default-src 'none'; base-uri 'self'; form-action 'none'"
               />
+              <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+              <meta name="theme-color" content="#faf9f6" />
               <meta http-equiv="refresh" content="0; url=./docs/" />
               <link rel="canonical" href="https://data.sjednickou.cz/docs/" />
+              <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/" />
+              <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/" />
+              <link rel="alternate" hreflang="x-default" href="https://data.sjednickou.cz/docs/" />
               <title>t1d-cz-data: Otevřená data o diabetu 1. typu v Česku</title>
               <meta
                 name="description"
@@ -133,6 +141,7 @@ jobs:
               />
               <meta property="og:type" content="website" />
               <meta property="og:locale" content="cs_CZ" />
+              <meta property="og:locale:alternate" content="en_US" />
               <meta property="og:site_name" content="t1d-cz-data" />
               <meta property="og:title" content="Diabetes 1. typu v Česku: otevřená data (ÚZIS, ČSÚ, VZP a SÚKL)" />
               <meta
@@ -143,9 +152,21 @@ jobs:
               <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
               <meta property="og:image:width" content="1200" />
               <meta property="og:image:height" content="630" />
+              <meta
+                property="og:image:alt"
+                content="t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL, CC BY 4.0)"
+              />
               <meta name="twitter:card" content="summary_large_image" />
               <meta name="twitter:title" content="Diabetes 1. typu v Česku: otevřená data (ÚZIS, ČSÚ, VZP a SÚKL)" />
+              <meta
+                name="twitter:description"
+                content="Otevřená data o diabetu 1. typu v ČR ze 4 registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL: 25 grafů, úhrady 7 pojišťoven, kalkulačka pomůcek 2026 a 77 okresů. CC BY 4.0."
+              />
               <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
+              <meta
+                name="twitter:image:alt"
+                content="t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL, CC BY 4.0)"
+              />
             </head>
             <body>
               <p>Přesměrovávám na <a href="./docs/">t1d-cz-data</a>…</p>
