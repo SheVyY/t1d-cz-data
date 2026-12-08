@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       hyparquet-writer:
-        specifier: ^0.18.0
-        version: 0.18.0
+        specifier: ^0.18.1
+        version: 0.18.1
       read-excel-file:
         specifier: ^9.3.20
         version: 9.3.20
@@ -461,11 +461,8 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
-  hyparquet-writer@0.18.0:
-    resolution: {integrity: sha512-1vDuEneasjp2yuk/OnLqli5aArzHQw8NYVbJD7ytpHZ3outmJaHHRcNbA7BiiFxonWGhwgPPWnVSsREv6LxE4A==}
-
-  hyparquet@1.32.0:
-    resolution: {integrity: sha512-SpkvdfgQjcdCJA+MTzo0WSreLLy/aLRYs3xetk1SsuFvq8vF+J/97OaRnZhf+p5Nx3J27i9FhSC0bJ5eQZG/7Q==}
+  hyparquet-writer@0.18.1:
+    resolution: {integrity: sha512-UG3KALzvWcTD18FH3+mf8BOtPis31zSyeuvMtcr+omc+wZ7+AswCaHO6ugwDo7pMR2odPcTidAwjgm+p3WF1bg==}
 
   hyparquet@1.33.2:
     resolution: {integrity: sha512-ShBSTCzDKG+ruyf2LpZ8DkNjYSmMA/VoBiFBQKi3lpQbste0NFGQfrAobgtnqLA+k+WU9dnXYM0wtIxmuid5Cg==}
@@ -845,11 +842,9 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  hyparquet-writer@0.18.0:
+  hyparquet-writer@0.18.1:
     dependencies:
-      hyparquet: 1.32.0
-
-  hyparquet@1.32.0: {}
+      hyparquet: 1.33.2
 
   hyparquet@1.33.2: {}
 
