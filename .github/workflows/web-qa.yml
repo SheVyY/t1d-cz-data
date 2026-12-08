@@ -36,7 +36,7 @@ jobs:
       - name: Instalace Playwright Chromium v izolovaném adresáři (/tmp/pw)
         run: |
           mkdir -p /tmp/pw
-          npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.52.0
+          npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.65.2
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
 
       - name: Spuštění vizuálního, funkčního a a11y auditu docs/
