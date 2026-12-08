@@ -306,9 +306,17 @@ async function main() {
             await page.click('.rex-view-tab[data-view="map"]');
             await page.waitForTimeout(100);
             const mapRegions = await page.evaluate<number>(
-              'document.querySelectorAll("#rex-stage .rex-map-region").length'
+              'document.querySelectorAll("#rex-stage .rex-map-region:not(.rex-map-callout)").length'
             );
             assert.equal(mapRegions, 14, `${vp.name}: region explorer map expected 14 regions`);
+            const pragueCallouts = await page.evaluate<number>(
+              'document.querySelectorAll("#rex-stage .rex-map-callout").length'
+            );
+            assert.equal(
+              pragueCallouts,
+              1,
+              `${vp.name}: region explorer map expected 1 Prague callout`
+            );
 
             await page.click('.rex-view-tab[data-view="table"]');
             await page.waitForTimeout(100);
