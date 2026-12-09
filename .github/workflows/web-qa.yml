@@ -4,9 +4,14 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "docs/**"
-      - "visualizations/**"
-      - "scripts/audit-web.ts"
+      - "docs/*.html"
+      - "docs/en/*.html"
+      - "docs/*.css"
+      - "docs/*.js"
+      - "docs/*.mjs"
+      - "visualizations/*.vl.json"
+      - "visualizations/en/*.vl.json"
+      - "scripts/audit-web*.ts"
       - ".github/workflows/web-qa.yml"
   workflow_dispatch:
 

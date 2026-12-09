@@ -6,6 +6,13 @@ on:
     - cron: "41 5 * * 1"
   push:
     branches: [main]
+    paths:
+      - ".github/**"
+      - "SECURITY.md"
+      - "LICENSE"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "src/safe-fetch.ts"
   workflow_dispatch:
 
 permissions: {}

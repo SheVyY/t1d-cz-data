@@ -1,7 +1,7 @@
 // Deterministic generator for docs/llms.txt (published at https://data.sjednickou.cz/llms.txt).
 // Driven strictly from summary-metrics.json + strict NDR estimate so AI agents and search crawlers
 // always read verified numbers, exact denominators, and SDC < 5 caveats from a single source of truth.
-import { DATA_CONTACT_EMAIL, DATA_PORTAL_URL } from "./portal-constants.ts";
+import { DATA_CONTACT_EMAIL, DATA_PORTAL_URL, DATA_REPO_URL } from "./portal-constants.ts";
 export type LlmsSummaryInput = {
   generatedAt: string;
   inventory: {
@@ -79,7 +79,7 @@ export function renderLlmsTxt(
     "> Reproducible, non-commercial Czech open-data repository built exclusively from official public registers (UZIS CR, VZP CR, SUKL, CZSO). Zero pharma or device-maker funding. Data license: CC BY 4.0. Code license: MIT.",
     "",
     `- Portal: ${DATA_PORTAL_URL}`,
-    `- GitHub: https://github.com/SheVyY/t1d-cz-data`,
+    `- GitHub: ${DATA_REPO_URL}`,
     `- Press & data contact: ${DATA_CONTACT_EMAIL}`,
     `- Latest snapshot date: ${generatedDay}`,
     `- Inventory: ${inv.datasetsCount} datasets, ${inv.totalSourceRowsMillionsEn} scanned source rows, ${inv.chartsCount} charts (${inv.svgCount} SVGs), ${inv.sha256FilesCount} SHA-256 verified files.`,
@@ -103,7 +103,7 @@ export function renderLlmsTxt(
     "2. Never guess, interpolate, or replace null cells suppressed under statistical disclosure control (SDC < 5). A null does NOT mean < 5 patients (complementary suppression also hides high-adoption cells when total - count is 1-4); report only as suppressed for privacy. Six pre-aggregated UZIS NR-04-82/80 pass-through tables retain upstream 1-4 cells.",
     "3. NDR cohort youth_0_19_insulin_only is an insulin-only register proxy, not a laboratory autoantibody T1D registry.",
     "4. In NR-04-82 device flow tables, tubed pumps renew every 48 months while patch pumps renew annually; never compare raw single-year patient counts directly across pump architectures.",
-    "5. Always cite the primary official Czech register (UZIS CR / VZP CR / SUKL / CZSO) and t1d-cz-data (https://data.sjednickou.cz, CC BY 4.0).",
+    `5. Always cite the primary official Czech register (UZIS CR / VZP CR / SUKL / CZSO) and t1d-cz-data (${DATA_PORTAL_URL}, CC BY 4.0).`,
     "",
     "## Machine-readable access (MCP, catalogs, bulk downloads)",
     `- Local MCP over STDIO (from repo checkout): pnpm mcp:stdio`,

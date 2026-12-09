@@ -1,8 +1,8 @@
 name: CI
 
+# Every change reaches `main` via a pull request (enforced by branch ruleset), so checking
+# on `pull_request` + `workflow_dispatch` avoids running the exact same suite twice on merge.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:

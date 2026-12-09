@@ -1053,10 +1053,21 @@ section.findings-section {
 }
 
 .subpage-jump-nav a {
+  display: inline-flex;
+  align-items: center;
   color: var(--ink-secondary);
   text-decoration: none;
   font-weight: 500;
   padding: 4px 0;
+}
+
+@media (max-width: 899px), (pointer: coarse) {
+  .subpage-jump-nav {
+    gap: 2px 18px;
+  }
+  .subpage-jump-nav a {
+    min-height: 44px;
+  }
 }
 
 .subpage-jump-nav a:hover {

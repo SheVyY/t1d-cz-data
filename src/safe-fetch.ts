@@ -12,6 +12,7 @@ import path from "node:path";
 import { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
 import type { Dispatcher } from "undici";
+import { DATA_REPO_URL, DATA_VERSION } from "./portal-constants.ts";
 import { retryingDispatcher } from "./retrying-dispatcher.ts";
 
 export const ALLOWED_HOSTS = new Set([
@@ -23,8 +24,7 @@ export const ALLOWED_HOSTS = new Set([
   "opendata.sukl.gov.cz",
 ]);
 
-export const USER_AGENT =
-  "t1d-cz-data/1.0.0 (+https://github.com/SheVyY/t1d-cz-data; polite Czech T1D open-data pipeline)";
+export const USER_AGENT = `t1d-cz-data/${DATA_VERSION} (+${DATA_REPO_URL}; polite Czech T1D open-data pipeline)`;
 
 export type ExpectedFormat = "gzip" | "xlsx" | "zip" | "csv" | "html";
 

@@ -7,7 +7,7 @@ import {
   readMcpResource,
   type McpDataLoader,
 } from "./mcp-tools.ts";
-import { DATA_PORTAL_URL } from "./portal-constants.ts";
+import { DATA_PORTAL_URL, DATA_VERSION } from "./portal-constants.ts";
 
 export const MCP_PROTOCOL_VERSION = "2025-06-18";
 export const MCP_SUPPORTED_VERSIONS: ReadonlySet<string> = new Set([
@@ -20,7 +20,7 @@ export const MCP_MAX_BODY_BYTES = 65_536;
 export const MCP_SERVER_INFO = {
   name: "t1d-cz-data",
   title: "t1d-cz-data: Czech Type 1 Diabetes Open Data",
-  version: "1.0.0",
+  version: DATA_VERSION,
 } as const;
 
 const KNOWN_TOOL_NAMES: ReadonlySet<string> = new Set(MCP_TOOLS.map((t) => t.name));
