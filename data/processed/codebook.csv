@@ -159,7 +159,7 @@ t1d-ndr-trends,with_pump,integer,unique_patients,true,sdc_under_5,false,,Pacient
 t1d-ndr-trends,with_cgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s CGM (DM_prostredky_CGM; prázdné při SDC <5),uzis-nr-18-01
 t1d-ndr-trends,with_fgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s FGM (DM_prostredky_FGM; prázdné při SDC <5),uzis-nr-18-01
 t1d-ndr-trends,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Pacienti s jakýmkoliv senzorem CGM nebo FGM (prázdné při SDC <5),uzis-nr-18-01
-t1d-ndr-trends,deaths_in_year,integer,unique_patients,true,sdc_under_5,false,,Úmrtí v daném roce bez ohledu na příčinu (prázdné při potlačení 1–4 osob),uzis-nr-18-01
+t1d-ndr-trends,deaths_in_year,integer,unique_patients,true,sdc_under_5,false,,"Úmrtí v daném roce bez ohledu na příčinu (prázdné při potlačení 1–4 osob). Počítá jen pacienty se záznamem v registru v roce úmrtí, proto je o něco nižší než celková úmrtnost ÚZIS NR-18-02, která zahrnuje i zemřelé léčené jen v předchozím roce.",uzis-nr-18-01
 t1d-ndr-trends,pct_pump,number,%,true,sdc_under_5,false,,"Podíl pacientů s inzulinovou pumpou (%, prázdné při SDC <5)",uzis-nr-18-01
 t1d-ndr-trends,pct_any_sensor,number,%,true,sdc_under_5,false,,"Podíl pacientů se senzorem CGM/FGM (%, prázdné při SDC <5)",uzis-nr-18-01
 t1d-ndr-by-region,year,integer,calendar_year,false,none,true,"t1d-ndr-trends(year,cohort)",Hodnocený rok,uzis-nr-18-01
@@ -301,7 +301,7 @@ t1d-ndr-trends-by-sex,with_pump,integer,unique_patients,true,sdc_under_5,false,,
 t1d-ndr-trends-by-sex,with_cgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s CGM (DM_prostredky_CGM),uzis-nr-18-01
 t1d-ndr-trends-by-sex,with_fgm,integer,unique_patients,true,sdc_under_5,false,,Pacienti s FGM (DM_prostredky_FGM),uzis-nr-18-01
 t1d-ndr-trends-by-sex,with_any_sensor,integer,unique_patients,true,sdc_under_5,false,,Pacienti s jakýmkoliv senzorem CGM nebo FGM,uzis-nr-18-01
-t1d-ndr-trends-by-sex,deaths_in_year,integer,unique_patients,true,sdc_under_5,false,,Úmrtí v daném roce bez ohledu na příčinu,uzis-nr-18-01
+t1d-ndr-trends-by-sex,deaths_in_year,integer,unique_patients,true,sdc_under_5,false,,"Úmrtí v daném roce bez ohledu na příčinu. Počítá jen pacienty se záznamem v registru v roce úmrtí, proto je o něco nižší než celková úmrtnost ÚZIS NR-18-02, která zahrnuje i zemřelé léčené jen v předchozím roce.",uzis-nr-18-01
 t1d-ndr-trends-by-sex,pct_pump,number,%,true,sdc_under_5,false,,"Podíl pacientů s inzulinovou pumpou (%, jmenovatel patients)",uzis-nr-18-01
 t1d-ndr-trends-by-sex,pct_any_sensor,number,%,true,sdc_under_5,false,,"Podíl pacientů se senzorem CGM/FGM (%, jmenovatel patients)",uzis-nr-18-01
 t1d-ndr-by-region-sex,year,integer,calendar_year,false,none,true,"t1d-ndr-by-region(year,region_code,cohort)",Hodnocený rok (2010–2025),uzis-nr-18-01
@@ -523,14 +523,14 @@ sukl-insulin-dispensing-by-region,year,integer,calendar_year,false,none,true,,Ka
 sukl-insulin-dispensing-by-region,month,integer,month (1-12),false,none,true,,Měsíc výdeje (1 až 12),sukl-erecept-vydej;sukl-dlp
 sukl-insulin-dispensing-by-region,insulin_group,string,,false,none,true,,"Skupina inzulinu podle ATC: fast_acting, intermediate, premixed, long_acting, basal_glp1_combo, other",sukl-erecept-vydej;sukl-dlp
 sukl-insulin-dispensing-by-region,container,string,,false,none,true,,"Obal: pen, cartridge, vial, other",sukl-erecept-vydej;sukl-dlp
-sukl-insulin-dispensing-by-region,region_code,string,,false,none,true,,NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko,sukl-erecept-vydej;sukl-dlp
+sukl-insulin-dispensing-by-region,region_code,string,,false,none,true,,"NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko",sukl-erecept-vydej;sukl-dlp
 sukl-insulin-dispensing-by-region,region_name,string,,false,none,false,,"Název kraje, nebo Česko pro celostátní řádek",sukl-erecept-vydej;sukl-dlp
 sukl-insulin-dispensing-by-region,packages,integer,packages,true,sdc_under_5,false,,"Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)",sukl-erecept-vydej;sukl-dlp
 sukl-insulin-dispensing-by-region,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",sukl-erecept-vydej;sukl-dlp
 sukl-glucagon-dispensing-by-region,year,integer,calendar_year,false,none,true,,Kalendářní rok výdeje,sukl-erecept-vydej;sukl-dlp
 sukl-glucagon-dispensing-by-region,form,string,,false,none,true,,Forma glukagonu: injection nebo nasal,sukl-erecept-vydej;sukl-dlp
 sukl-glucagon-dispensing-by-region,months_covered,integer,months,false,none,false,,"Počet měsíců roku, které soubor eRecept obsahuje (pod 12 = neúplný rok)",sukl-erecept-vydej;sukl-dlp
-sukl-glucagon-dispensing-by-region,region_code,string,,false,none,true,,NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko,sukl-erecept-vydej;sukl-dlp
+sukl-glucagon-dispensing-by-region,region_code,string,,false,none,true,,"NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko",sukl-erecept-vydej;sukl-dlp
 sukl-glucagon-dispensing-by-region,region_name,string,,false,none,false,,"Název kraje, nebo Česko pro celostátní řádek",sukl-erecept-vydej;sukl-dlp
 sukl-glucagon-dispensing-by-region,packages,integer,packages,true,sdc_under_5,false,,"Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)",sukl-erecept-vydej;sukl-dlp
 sukl-glucagon-dispensing-by-region,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",sukl-erecept-vydej;sukl-dlp

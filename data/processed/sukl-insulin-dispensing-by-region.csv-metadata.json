@@ -13,7 +13,7 @@
     "quoteChar": "\""
   },
   "dc:title": "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
-  "dc:description": "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách v 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, patrona, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí. Inzulin používají lidé se všemi typy diabetu, proto tabulka popisuje všechny uživatele inzulinu. Množství může být zlomek balení; sčítá se přesně a zaokrouhluje se až při zveřejnění. Kraj určuje okres výdeje (ČSÚ kód okresu); řádky bez okresu jsou jen v celostátním součtu. Přípravek se zařazuje podle ATC z číselníku DLP; kódy, které v aktuálním DLP chybí, se zařadí podle shodného názvu, jen když se ATC všech shodných názvů shoduje. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku. Publikují se jen kombinace, které mají v měsíci celostátně nenulový součet.",
+  "dc:description": "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách v 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, patrona, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Jen elektronické recepty (eRecept). Poslední rok je neúplný, dokud SÚKL nezveřejní všech 12 měsíců; jeho součet proto nesrovnávejte s celými roky. Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí. Inzulin používají lidé se všemi typy diabetu, proto tabulka popisuje všechny uživatele inzulinu. Množství může být zlomek balení; sčítá se přesně a zaokrouhluje se až při zveřejnění. Kraj určuje okres výdeje (ČSÚ kód okresu); řádky bez okresu jsou jen v celostátním součtu. Přípravek se zařazuje podle ATC z číselníku DLP; kódy, které v aktuálním DLP chybí, se zařadí podle shodného názvu, jen když se ATC všech shodných názvů shoduje. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku. Publikují se jen kombinace, které mají v měsíci celostátně nenulový součet.",
   "dc:source": [
     {
       "@id": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
@@ -75,7 +75,7 @@
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko"
+        "dc:description": "NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko"
       },
       {
         "name": "region_name",

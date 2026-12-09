@@ -4,11 +4,11 @@
     "text": "Hospitalizace v těhotenství: pregestační T1D (O24.0) vs. GDM (O24.4)",
     "subtitle": [
       "ÚZIS ČR, NRHZS (NR-04-40, 2010–2025) · Hlavní diagnóza O24 · CC BY 4.0",
-      "Pokles O24.4 (1 017 → 223) odráží přesun GDM do ambulancí · Op. 2011/24: SDC < 5"
+      "Pokles O24.4 (1 017 → 223): možná přesun GDM do ambulancí · Op. 2011/24: SDC < 5"
     ],
     "anchor": "start"
   },
-  "description": "Šestnáctiletý vývoj akutních hospitalizací v těhotenství, za porodu a v šestinedělí s hlavní 4znakovou diagnózou v ČR (2010–2025, ÚZIS NR-04-40): nahoře pregestační diabetes 1. typu O24.0 (pokles z maxima 57 případů v roce 2016 na 19 v roce 2025, z toho 8 s operačním výkonem); dole gestační diabetes O24.4 (pokles z 1 017 v roce 2010 na 223 v roce 2025 po přesunu péče do ambulancí).",
+  "description": "Šestnáctiletý vývoj akutních hospitalizací v těhotenství, za porodu a v šestinedělí s hlavní 4znakovou diagnózou v ČR (2010–2025, ÚZIS NR-04-40): nahoře pregestační diabetes 1. typu O24.0 (pokles z maxima 57 případů v roce 2016 na 19 v roce 2025, z toho 8 s operačním výkonem); dole gestační diabetes O24.4 (pokles z 1 017 v roce 2010 na 223 v roce 2025; může souviset s přesunem péče do ambulancí, registr to neměří).",
   "data": {
     "url": "../data/processed/t1d-pregnancy-hospitalizations-o24.csv",
     "format": {

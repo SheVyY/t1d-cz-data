@@ -141,7 +141,6 @@ district_lau1,CZ0804,Nový Jičín
 district_lau1,CZ0805,Opava
 district_lau1,CZ0806,Ostrava-město
 district_lau1,CZ0999,Neuvedeno / mimo ČR
-nzis_age_group,99,neuvedeno
 nzis_age_group,66000009,0-9
 nzis_age_group,66010019,10-19
 nzis_age_group,66020029,20-29
@@ -152,6 +151,8 @@ nzis_age_group,66060069,60-69
 nzis_age_group,66070079,70-79
 nzis_age_group,66080089,80-89
 nzis_age_group,66090999,90+
+nzis_age_group,70001000,neuvedeno
+nzis_age_group,70002000,neuvedeno
 key_diabetology_procedure,13021,Komplexní vyšetření diabetologem
 key_diabetology_procedure,13022,Cílené vyšetření diabetologem
 key_diabetology_procedure,13023,Kontrolní vyšetření diabetologem

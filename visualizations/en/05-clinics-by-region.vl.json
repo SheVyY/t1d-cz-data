@@ -88,7 +88,7 @@
           "title": null,
           "scale": {
             "domain": ["Pediatric only", "Mixed (adult & pediatric)", "Adult only"],
-            "range": ["#0072B2", "#B45309", "#94a3b8"]
+            "range": ["#0072B2", "#B45309", "#64748b"]
           },
           "legend": {
             "orient": "top",

@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-01T06:05:59.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
-  "verifiedAt": "2026-12-05",
+  "verifiedAt": "2026-12-09",
   "cdsUrls": {
     "centres": "https://www.diab.cz/diabetologicka-centra/",
     "podiatry": "https://www.diab.cz/sekce-cds/podiatrie/podiatricke-ambulance/",
@@ -10,7 +10,7 @@
     "nutrition": "https://www.diab.cz/nutricni-pece-v-diabetologii/"
   },
   "expectedCardCounts": {
-    "centres": 27,
+    "centres": 26,
     "podiatry": 45,
     "education": 47,
     "psychology": 30,
@@ -981,9 +981,9 @@
     {
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
-      "adult_centres": 3,
+      "adult_centres": 2,
       "paediatric_centres": 1,
-      "total_centres": 4,
+      "total_centres": 3,
       "podiatry_sites": 4,
       "education_sites": 5,
       "psychology_sites": 3,
