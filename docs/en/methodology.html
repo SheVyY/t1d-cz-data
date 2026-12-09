@@ -74,6 +74,7 @@
       <div class="wrap">
         <nav aria-label="Main navigation">
           <a class="brand" href="./index.html">t1d-cz-data</a>
+          <span class="nav-sep" aria-hidden="true"></span>
           <div class="nav-links nav-primary">
             <a href="./index.html"
               ><span class="label-full">Overview &amp; Charts</span
@@ -93,7 +94,6 @@
             >
           </div>
           <div class="nav-utils">
-            <span class="nav-sep" aria-hidden="true"></span>
             <a
               class="nav-lang"
               href="../metodika.html"
@@ -188,22 +188,33 @@
 
     <header class="subpage-header">
       <div class="wrap">
-        <h1>Methodology, Citations &amp; Open Data</h1>
-        <p class="lead">
-          How to read and cite Czech open diabetes registers without misinterpretation, what public
-          datasets still omit, and how to verify SHA-256 provenance for every official ÚZIS ČR and
-          VZP ČR source file.
+        <p class="hero-kicker">
+          <span id="meta-date"
+            >Updated from official ÚZIS ČR, CZSO, VZP ČR &amp; SÚKL registers</span
+          >
+          · Data license: CC BY 4.0
         </p>
-        <p class="meta-strip">
-          <span id="meta-date">Updated from official ÚZIS ČR &amp; VZP ČR registers</span> ·
-          <a href="#katalog-dat">42 tables</a> · <a href="#github-archive">GitHub archive</a> ·
-          <a href="#pravidla">Rules</a> · <a href="#glossary">Glossary</a> ·
-          <a href="#puvod">SHA-256 provenance</a> · <a href="#press">Press</a> ·
-          <a href="#pro-analytiky">Downloads &amp; MCP</a> ·
-          <button type="button" class="inline-cite-btn" data-cite-modal-open>
-            Cite (APA / BibTeX)
-          </button>
-        </p>
+        <div class="subpage-head-row">
+          <div>
+            <h1>Methodology, Citations &amp; Open Data</h1>
+            <p class="lead">
+              How to read and cite Czech open diabetes registers without misinterpretation, what
+              public datasets still omit, and how to verify SHA-256 provenance for every official
+              ÚZIS ČR, CZSO, VZP ČR, and SÚKL source file.
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" data-cite-modal-open>Cite dataset</button>
+        </div>
+        <nav class="subpage-jump-nav" aria-label="Methodology page sections">
+          <a href="#katalog-dat">42 tables</a>
+          <a href="#github-archive">GitHub archive</a>
+          <a href="#pravidla">Rules</a>
+          <a href="#press">Press</a>
+          <a href="#glossary">Glossary</a>
+          <a href="#pro-analytiky">Downloads &amp; MCP</a>
+          <a href="#puvod">SHA-256 provenance</a>
+          <a href="#privacy-and-accessibility">Privacy &amp; accessibility</a>
+        </nav>
       </div>
     </header>
 
@@ -268,9 +279,7 @@
               >.
             </p>
           </div>
-          <button type="button" class="btn-secondary" data-cite-modal-open>
-            Cite (APA / Vancouver / BibTeX)
-          </button>
+          <button type="button" class="btn-secondary" data-cite-modal-open>Cite dataset</button>
         </div>
 
         <div class="archive-grid">
@@ -474,8 +483,9 @@
             <ul class="gaps-list">
               <li>
                 <strong>Nationwide adult clinical T1D registry (HbA1c, TIR):</strong> pediatric
-                ČENDA covers over 90% of children, while adult DiaPanther (IKEM) covered 15 centers
-                (~4,800 patients as of August 2025).
+                ČENDA covers over 90% of children, while adult DiaPanther (Institute for Clinical
+                and Experimental Medicine, IKEM) covered 15 centers (~4,800 patients as of August
+                2025).
               </li>
               <li>
                 <strong>DKA at disease onset (<code>E10.1</code> at diagnosis):</strong>
@@ -564,7 +574,7 @@
                 <strong>Strict independence:</strong> this project accepts no funding, sponsorship,
                 or editorial input from insulin, sensor, pump, or pharmaceutical manufacturers. All
                 figures come solely from official Czech public registers (ÚZIS ČR, VZP ČR, SÚKL,
-                ČSÚ).
+                CZSO).
               </li>
               <li>
                 <strong>Full reproducibility:</strong> every published figure can be recomputed
@@ -602,21 +612,21 @@
             </p>
             <ul class="gaps-list">
               <li>
-                <strong>December 2026 (Issue #258):</strong> added sex-stratified NDR tables
+                <strong>December 2026 (v1.0.0 snapshot):</strong> added sex-stratified NDR tables
                 (<code>t1d-ndr-trends-by-sex</code>, <code>t1d-ndr-by-region-sex</code>,
                 <code>t1d-ndr-onset-adoption-by-sex</code>) and fixed secondary
                 <code>&lt; 5</code> SDC suppression in <code>t1d-ndr-pediatric-age-bands</code> for
                 2023 (ages 10–14 suppressed, ages 0–4 released).
               </li>
               <li>
-                <strong>December 2026 (PR #220 &amp; #223):</strong> extended
+                <strong>December 2026 (small-cell protection):</strong> extended
                 <code>&lt; 5</code> small-cell suppression to <code>t1d-procedures-e10</code>,
                 <code>t1d-procedures-by-specialty</code>, and all columns of
                 <code>t1d-diabetes-types-overview</code>.
               </li>
               <li>
-                <strong>November 2026 (v1.0 snapshot):</strong> narrowed the primary pediatric
-                cohort to <code>youth_0_19_insulin_only</code>, aligned 2026 annual ÚHS limits with
+                <strong>November 2026 (initial snapshot):</strong> narrowed the primary pediatric
+                cohort to <code>youth_0_19_insulin_only</code>, aligned 2026 annual UHS caps with
                 <a
                   href="https://www.e-sbirka.cz/sb/2025/288"
                   target="_blank"
@@ -919,7 +929,7 @@
               tabindex="0"
             ><code id="duckdb-snippet">-- DuckDB Wasm Shell (directly over HTTPS without cloning the repo):
 SELECT age, sex, patient_years, pct_any_sensor, pct_pump, sensor_dropped_next_year_pct
-FROM read_parquet('https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-transition.parquet')
+FROM read_parquet('https://data.sjednickou.cz/data/parquet/t1d-ndr-transition.parquet')
 WHERE sex = 'male'
 ORDER BY age;</code></pre>
           </div>
@@ -1015,81 +1025,171 @@ ORDER BY age;</code></pre>
             </div>
           </div>
         </details>
+        <details class="tech-details" id="privacy-and-accessibility">
+          <summary>Website privacy notice (GDPR Art. 13) &amp; accessibility statement</summary>
+          <div>
+            <div class="editorial-pair">
+              <div>
+                <h3>Visitor privacy (GDPR Art. 13)</h3>
+                <ul class="gaps-list">
+                  <li>
+                    <strong>Controller &amp; contact:</strong> Sebastian Hozák (<a
+                      href="mailto:data@sjednickou.cz"
+                      >data@sjednickou.cz</a
+                    >). This portal is a non-commercial static site with zero accounts, cookies,
+                    ads, or analytics trackers.
+                  </li>
+                  <li>
+                    <strong>Hosting &amp; chart libraries:</strong> static files are served by
+                    GitHub Pages (GitHub, Inc., USA, under EU Standard Contractual Clauses, Art. 46
+                    GDPR). The interactive chart overview loads Vega / Vega-Lite bundles pinned with
+                    <code>SHA-384</code> SRI from <code>cdn.jsdelivr.net</code> (standard HTTP IP
+                    transmission). Utility and methodology pages load zero third-party origins.
+                  </li>
+                  <li>
+                    <strong>Theme preference:</strong> <code>t1d-cz-data-theme</code> is written to
+                    <code>localStorage</code> only after you explicitly click the theme toggle; zero
+                    storage is written on passive page loads.
+                  </li>
+                  <li>
+                    <strong>Data-subject rights:</strong> send Art. 15–21 GDPR inquiries to
+                    <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>; Czech supervisory
+                    authority is the Office for Personal Data Protection (<code>uoou.gov.cz</code>).
+                    Dataset-level legal details live in
+                    <a
+                      href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.en.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><code>LEGAL.en.md</code>&nbsp;↗</a
+                    >.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3>Accessibility statement (WCAG 2.2 AA)</h3>
+                <ul class="gaps-list">
+                  <li>
+                    <strong>Conformance target:</strong> designed to align with WCAG 2.2 Level AA
+                    and EN 301 549 (colorblind-safe Okabe-Ito palettes,
+                    <code>forced-colors</code> and <code>prefers-contrast</code> overrides, keyboard
+                    navigation, semantic tables, <code>aria-live</code> announcements, and static
+                    SVG fallbacks beneath every chart).
+                  </li>
+                  <li>
+                    <strong>Testing &amp; limitations:</strong> all 8 routes pass automated Chromium
+                    and WebKit audits (`320–1440 px`, light and dark modes). Manual VoiceOver and
+                    NVDA screen-reader walkthroughs are not yet complete; every chart provides
+                    direct CSV, Parquet, and Excel downloads for full tabular access.
+                  </li>
+                  <li>
+                    <strong>Report an accessibility barrier:</strong> email
+                    <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a> or open an issue on
+                    <a
+                      href="https://github.com/SheVyY/t1d-cz-data/issues"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub Issues&nbsp;↗</a
+                    >.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
       </section>
     </main>
 
     <footer>
-      <div class="wrap footer-grid">
-        <div class="footer-about">
-          <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+            <p>
+              Independent open-data publication on Czech type 1 diabetes care with zero commercial
+              sponsorship. Every figure can be recomputed from official ÚZIS ČR, CZSO, VZP ČR, and
+              SÚKL registers.
+            </p>
+            <p class="footer-review-note">
+              Feedback from clinicians and biostatisticians is welcome via
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub Issues&nbsp;↗</a
+              >
+              or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Portal</h3>
+            <ul class="footer-col-list" aria-label="Portal pages">
+              <li><a href="./index.html">Overview &amp; Charts</a></li>
+              <li><a href="./devices.html">Devices &amp; Cap</a></li>
+              <li><a href="./districts.html">77 Districts</a></li>
+              <li><a href="./methodology.html">Methodology &amp; Data</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Documentation</h3>
+            <ul class="footer-col-list" aria-label="Documentation and standards">
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Methodology (GitHub)&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Data Card&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.en.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Legal framework&nbsp;↗</a
+                >
+              </li>
+              <li><a href="#glossary">Glossary</a></li>
+              <li><a href="#privacy-and-accessibility">Privacy &amp; accessibility</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Project</h3>
+            <ul class="footer-col-list" aria-label="Citations and related sites">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Cite dataset
+                </button>
+              </li>
+              <li><a href="#press">Press</a></li>
+              <li>
+                <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
+                  >Life with T1D&nbsp;↗</a
+                >
+              </li>
+              <li><a href="../metodika.html" lang="cs" hreflang="cs">Česká verze</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>Sources: ÚZIS ČR, CZSO, VZP ČR, SÚKL · Small-cell suppression &lt;&nbsp;5 SDC</p>
           <p>
-            Independent open-data publication on Czech type 1 diabetes care with zero commercial
-            sponsorship. Primary data: ÚZIS ČR, CZSO, VZP ČR, and SÚKL. Data:
+            Data:
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
               rel="noopener noreferrer"
               >CC BY 4.0</a
-            >, code: MIT. Not medical or reimbursement advice.
-          </p>
-          <p class="footer-review-note">
-            Methodological feedback from clinicians and biostatisticians is welcome via
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub Issues ↗</a
             >
-            or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            · Code: MIT · Not medical or reimbursement advice.
           </p>
-        </div>
-        <div class="footer-nav-col">
-          <ul class="footer-links" aria-label="Footer links">
-            <li><a href="./index.html">Overview &amp; Charts</a></li>
-            <li><a href="./devices.html">Devices &amp; Cap</a></li>
-            <li><a href="./districts.html">77 Districts</a></li>
-            <li><a href="#press">Press</a></li>
-            <li><a href="#glossary">Glossary</a></li>
-            <li>
-              <button type="button" class="footer-cite-btn" data-cite-modal-open>
-                Cite (APA / BibTeX)
-              </button>
-            </li>
-          </ul>
-          <ul
-            class="footer-links footer-links-secondary"
-            aria-label="GitHub archive and companion sites"
-          >
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >DATA_CARD.en.md ↗</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.en.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LEGAL.en.md ↗</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
-                target="_blank"
-                rel="noopener noreferrer"
-                >CITATION.cff ↗</a
-              >
-            </li>
-            <li>
-              <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-                >Life with T1D ↗</a
-              >
-            </li>
-          </ul>
         </div>
       </div>
     </footer>

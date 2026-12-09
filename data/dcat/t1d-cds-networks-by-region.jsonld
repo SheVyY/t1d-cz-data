@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-cds-networks-by-region.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-cds-networks-by-region.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "ČDS ČLS JEP + ÚZIS NRPZS NR-01-06: Garantované specializované sítě v diabetologii podle krajů ČR",
@@ -10,7 +10,7 @@
     "cs": "Krajské pokrytí všech pěti odborně garantovaných sítí České diabetologické společnosti ČLS JEP ve všech 14 krajích ČR spárovaných s veřejným registrem NRPZS (NR-01-06): akreditovaná Diabetologická centra (21 dospělých + 6 dětských VSPC), podiatrické ambulance (45), edukační pracoviště (46), psychologické pevné body (29, z toho 7 i pro děti) a rozšířené diabetologické ambulance s nutričním terapeutem (11, společný projekt ČDS a VZP ČR). Referenční seznamy ČDS na diab.cz (ověřeno 2026-12-05, hlídáno přes pnpm verify:sources) jsou ručně spárovány na místo poskytování v NRPZS (NR-01-06) bez automatického scrapingu v datovém buildu a bez jakýchkoliv jmen či e-mailů fyzických osob. Dvě doslovně duplicitní karty na diab.cz (Nemocnice Jihlava v edukačních pracovištích a Masarykova nemocnice Ústí nad Labem v psychologických pevných bodech) jsou započteny jednou; u dospělých center zůstává plný počet 21 karet ze seznamu ČDS (FN Brno zde figuruje dvěma pracovišti na Jihlavské 20). Ve 4 případech u psychologie a 1 u edukace jde o poradnu mimo zdravotnický registr NRPZS nebo dřívější soukromou praxi bez aktivního záznamu v NRPZS; do krajského počtu pracovišť sítě se počítají podle adresy na diab.cz, zatímco sloupec institutional_network_sites udává počet unikátních institucionálních míst poskytování (site_id právnických osob bez titulů fyzických osob) v NRPZS.",
     "en": "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region. Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -51,17 +51,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-cds-networks-by-region.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-cds-networks-by-region.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "ČDS ČLS JEP + ÚZIS NRPZS NR-01-06: Garantované specializované sítě v diabetologii podle krajů ČR (CSV UTF-8)",
         "en": "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-cds-networks-by-region.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-cds-networks-by-region.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-cds-networks-by-region.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -71,14 +71,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-cds-networks-by-region.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-cds-networks-by-region.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "ČDS ČLS JEP + ÚZIS NRPZS NR-01-06: Garantované specializované sítě v diabetologii podle krajů ČR (Apache Parquet)",
         "en": "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-cds-networks-by-region.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-cds-networks-by-region.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -90,14 +90,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-cds-networks-by-region.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-cds-networks-by-region.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "ČDS ČLS JEP + ÚZIS NRPZS NR-01-06: Garantované specializované sítě v diabetologii podle krajů ČR (JSON)",
         "en": "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-cds-networks-by-region.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-cds-networks-by-region.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {

@@ -10,6 +10,8 @@ import {
   buildDcatApCzCatalog,
   buildDcatApCzDataset,
   buildFrictionlessPackage,
+  buildHealthDcatApCatalog,
+  buildPublisherAgent,
   DATA_LICENSE_SCOPE_URL,
   DATASET_SCHEMAS,
   datasetLicenseUri,
@@ -110,7 +112,27 @@ test("CSVW, Frictionless datapackage, and DCAT-AP-CZ builders produce valid stru
   );
   const dsIris = dcat["datová_sada"] as string[];
   assert.equal(dsIris.length, 1);
-  assert.match(dsIris[0]!, /^https:\/\/.+\/dcat\/.+\.jsonld$/);
+  assert.match(dsIris[0]!, /^https:\/\/data\.sjednickou\.cz\/data\/dcat\/.+\.jsonld$/);
+  assert.equal(dcat["poskytovatel"], "https://data.sjednickou.cz/data/publisher.jsonld#agent");
+
+  const pubAgent = buildPublisherAgent();
+  assert.equal(pubAgent["@id"], "https://data.sjednickou.cz/data/publisher.jsonld#agent");
+
+  const healthCatalog = buildHealthDcatApCatalog(
+    [
+      {
+        spec,
+        csvBytes: 1234,
+        csvSha256: "a".repeat(64),
+        parquetBytes: 456,
+        rowCount: 10,
+        sourceUrls: ["https://media.vzpstatic.cz/pzt1151p.xlsx"],
+      },
+    ],
+    "2026-11-25T12:00:00Z"
+  );
+  assert.equal(healthCatalog["@type"], "dcat:Catalog");
+  assert.equal((healthCatalog["dcat:dataset"] as unknown[]).length, 1);
 
   // Publisher attribution handles SUKL and CZSO explicitly and joins 3+ institutions cleanly.
   assert.deepEqual(publisherSummary(["sukl-erecept-vydej", "sukl-dlp"]), {

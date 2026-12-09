@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-diabetes-devices.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/vzp-diabetes-devices.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05)",
@@ -10,7 +10,7 @@
     "cs": "Aktuální Úhradový katalog VZP ČR (PZT na poukaz, skupina 05) s deterministickou klasifikací dle 4úrovňových úhradových skupin UHS. Položky UHS 05.03.04.* a 05.03.05.08–12 jsou označeny jako non_diabetes_infusion (CADD/imunoglobuliny a jehly/stříkačky pro PAH dle zákona č. 288/2025 Sb.) a nepatří do diabetologických souhrnů.",
     "en": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05). Itemized Czech health-insurance reimbursement catalog (Group 05) derived from VZP CR PZT and Act No. 288/2025 Sb., with pack size, per-unit copayment, and statutory annual UHS caps."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -54,17 +54,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-diabetes-devices.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/vzp-diabetes-devices.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05) (CSV UTF-8)",
         "en": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05) (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-diabetes-devices.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-diabetes-devices.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-diabetes-devices.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -74,14 +74,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-diabetes-devices.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/vzp-diabetes-devices.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05) (Apache Parquet)",
         "en": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05) (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/vzp-diabetes-devices.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/vzp-diabetes-devices.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/vzp-diabetes-devices.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/vzp-diabetes-devices.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -93,14 +93,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-diabetes-devices.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/vzp-diabetes-devices.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05) (JSON)",
         "en": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05) (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-diabetes-devices.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-diabetes-devices.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {

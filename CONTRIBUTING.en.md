@@ -46,12 +46,12 @@ The full list of files and fields is kept in one place, in the [Czech version of
 
 **Suggested short credit line for websites and articles (CC BY 4.0):**
 
-- **Czech:** `Zdroj: t1d-cz-data (zpracováno z otevřených dat ÚZIS ČR a VZP ČR), licence CC BY 4.0, https://github.com/SheVyY/t1d-cz-data`
-- **English:** `Source: t1d-cz-data (processed from official Czech UZIS and VZP open registers), CC BY 4.0, https://github.com/SheVyY/t1d-cz-data`
+- **Czech:** `Zdroj: t1d-cz-data (zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL), licence CC BY 4.0, https://github.com/SheVyY/t1d-cz-data`
+- **English:** `Source: t1d-cz-data (processed from official Czech ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers), CC BY 4.0, https://github.com/SheVyY/t1d-cz-data`
 
 ## 2. Where to find a first task
 
-Look at the [open Issues](https://github.com/SheVyY/t1d-cz-data/issues) (including the plan for `v1.2`: the SÚKL shortages watcher `#10` or 4-character mortality `NR-06-34` `#189`). Small fixes help too: an unclear sentence, a missing English translation or a practical analysis example for `examples/`.
+Look at the [open Issues](https://github.com/SheVyY/t1d-cz-data/issues) (including the plan for `v1.2`: the SÚKL shortages watcher `#1` or 4-character mortality `NR-06-34` `#5`). Small fixes help too: an unclear sentence, a missing English translation or a practical analysis example for `examples/`.
 
 ## 3. Rules for Pull Requests and repository protection
 

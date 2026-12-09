@@ -6,7 +6,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 ## Aktuální datový snímek (automaticky aktualizováno: 2026-12-01, otisk `d23a5fa7`)
 
-- **Rozsah dat:** **42 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **118,30 mil. vstupních řádků**, **44 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 18 listů), **25 vektorových SVG grafů** (25 CZ + 25 EN) a **223 souborů** v `data/SHA256SUMS`.
+- **Rozsah dat:** **42 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **118,30 mil. vstupních řádků**, **44 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 18 listů), **25 vektorových SVG grafů** (25 CZ + 25 EN) a **225 souborů** v `data/SHA256SUMS`.
 - **Časové pokrytí registrů:** NDR `NR-18-01` 2010–2025, ČSÚ `OBY02D` 2010–2025, NRHOSP `NR-05-01` 1994–2024, 4znakové akutní `NR-04-40` 2010–2025, úhrady 7 pojišťoven `NR-04-30` 2021–2025, pomůcky `NR-04-82` 2024–2026.
 - **Poslední měsíční změna VZP sk. 05:** `v1151 → v1152` (+7 / -1 / ~1) (detail v [`reports/vzp-monthly-diff.md`](./reports/vzp-monthly-diff.md) a [`data/processed/vzp-reimbursement-changelog.csv`](./data/processed/vzp-reimbursement-changelog.csv)).
 
@@ -18,7 +18,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 | Datum      | VZP sk. 05       | Tabulek | Vstupních řádků | Otisk zdrojů | Výstupy                      |
 | ---------- | ---------------- | ------: | --------------: | ------------ | ---------------------------- |
-| 2026-12-01 | v1152 (+7/-1/~1) |      42 |     118,30 mil. | `d23a5fa7`   | 25 grafů, 223 SHA256 souborů |
+| 2026-12-01 | v1152 (+7/-1/~1) |      42 |     118,30 mil. | `d23a5fa7`   | 25 grafů, 225 SHA256 souborů |
 | 2026-12-01 | v1152 (+7/-1/~1) |      39 |     118,30 mil. | `62d6f52a`   | 24 grafů, 208 SHA256 souborů |
 | 2026-12-01 | v1152 (+7/-1/~1) |      38 |     116,84 mil. | `e45c6877`   | 22 grafů, 203 SHA256 souborů |
 | 2026-12-01 | v1152 (+7/-1/~1) |      36 |      82,83 mil. | `a33d0575`   | 22 grafů, 193 SHA256 souborů |
@@ -34,7 +34,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 ---
 
-## Nevydáno: ženy a muži v NDR (Issue #258)
+## 2026-12-08: Snímek v1.0.0 (ženy a muži v NDR)
 
 - **Nové tabulky:** `t1d-ndr-trends-by-sex`, `t1d-ndr-by-region-sex` a `t1d-ndr-onset-adoption-by-sex` se sloupcem `sex` (`all`, `male`, `female`). Řádky `all` se shodují s `t1d-ndr-trends`, `t1d-ndr-by-region` a `t1d-ndr-onset-adoption`; tyto tabulky se nemění.
 - **Změněná čísla v `t1d-ndr-pediatric-age-bands`, rok 2023:** `with_pump_and_cgm` a `pct_pump_and_cgm` pro ženy a muže ve věku 0–4 let jsou nově vyplněné, ve věku 10–14 let nově skryté (`null`, `suppression_flag` `partial`). Ostatní roky a sloupce se nemění. Důvod je v `CHANGELOG.md` (Opraveno).
@@ -56,10 +56,10 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
   - `t1d-procedures-e10`: klíčové diabetologické výkony odb. 103, sesterské 911 (`06130`, `06131`, `06145`), VZP kódy HbA1c a AI screeningu retinopatie (`13111`–`13119`, jen VZP ČR) a 20 nejčastějších laboratorních/klinických výkonů u `E10` (`NR-04-77`, 2021–2025, 5,28 mil. řádků).
   - `t1d-diabetes-types-overview`: srovnání všech 7 diabetických kategorií MKN-10 (`E10`–`E14`, `O24` GDM, `P70` novorozenecký; vč. `E13` pro typ 3c / CFRD / PTDM / část MODY) napříč `NR-04-77` a `NR-05-01` (`2021–2025`, `< 5` SDC).
   - `t1d-clinics-by-region`, `t1d-clinics-by-district` a `t1d-clinics-sites`: 811 registrovaných diabetologických pracovišť (803 dospělých, 27 s přesným oborem dětské endokrinologie a diabetologie, 19 smíšených) z `NR-01-06` (41 136 řádků) po 14 krajích i všech 77 okresech (`21` s dětským oborem, `56` bez něj) a institucionální seznam 591 pracovišť právnických osob a nemocnic bez lékařských titulů a mobilních čísel (220 soukromých ordinací fyzických osob a pojmenovaných lékařských `s.r.o.` zůstává pouze v součtech; #107, #86, #108).
-  - `vzp-diabetes-devices` a `vzp-reimbursement-changelog` (a doplňkový přehled `vzp-monthly-diff.json`): Úhradový katalog VZP skupina 05 včetně `pack_size` (`MJD`), `unit_reimbursement_czk`, `unit_max_copay_czk`, `reimbursement_tier2_czk` (`UHR2`), `approval_flag` (`LIM1 = Z`), `quantity_limit` (`UDOKS`), `period_months` (`UDO`), čitelného výrobce (`manufacturer_name`), ročních limitů ÚHS 2026 s 12 % DPH (`36 433,84 Kč`; `05.02.05.01` standardní `53 144 Kč` ř. 7–10, ř. 11–14 `38 959,84 Kč`) a idempotentní kumulativní historie měsíčních změn úhrad (`vzp-reimbursement-changelog.csv`).
+  - `vzp-diabetes-devices` a `vzp-reimbursement-changelog` (a doplňkový přehled `vzp-monthly-diff.json`): Úhradový katalog VZP skupina 05 včetně `pack_size` (`MJD`), `unit_reimbursement_czk`, `unit_max_copay_czk`, `reimbursement_tier2_czk` (`UHR2`), `approval_flag` (`LIM1 = Z`), `quantity_limit` (`UDOKS`), `period_months` (`UDO`), čitelného výrobce (`manufacturer_name`), ročních limitů ÚHS 2026 s 12% DPH (`36 433,84 Kč`; `05.02.05.01` standardní `53 144 Kč` ř. 7–10, ř. 11–14 `38 959,84 Kč`) a idempotentní kumulativní historie měsíčních změn úhrad (`vzp-reimbursement-changelog.csv`).
 - **Klinická a metodická zpřesnění ve v1.0:**
   - Přepnutí primární dětské kohorty z `youth_0_19` na `youth_0_19_insulin_only`, stratifikace přechodu 14–25 podle pohlaví (oddělení GDM) a uzavření všech SDC `< 5` úniků včetně inverze poměrů a vnořených kohort.
   - Přesné tokenové párování oborů v NRPZS (`NR-01-06`), oprava zařazení zásobníku `5012329` na `pump_consumables` a bodových výkonů `NR-04-77` na `total_czk = null`.
-  - Sjednocení ročních limitů ÚHS 2026 ([zákon č. 288/2025 Sb.](https://www.e-sbirka.cz/sb/2025/288)) na hodnoty včetně 12 % DPH a sjednocení podmínek užití v DCAT-AP-CZ dle metodiky DIA.
+  - Sjednocení ročních limitů ÚHS 2026 ([zákon č. 288/2025 Sb.](https://www.e-sbirka.cz/sb/2025/288)) na hodnoty včetně 12% DPH a sjednocení podmínek užití v DCAT-AP-CZ dle metodiky DIA.
 - **Měsíční přehled změn VZP (`v1151 → v1152`, listopad → prosinec 2026):** +7 nových položek ve sledovaných kategoriích (včetně `5020261` Medtronic `Instinct Sensor`, úhrada 2 214,80 Kč, 0 Kč max. doplatek; `5020197` `GS3-R CGM SENSOR KIT`; a 5 infuzních setů `myOrbit Soft`).
 - **Publikované standardy:** `data/datapackage.json` (Frictionless v2), `data/catalog.dcat.jsonld` (`DCAT-AP-CZ 2024-05-28`), `data/processed/*.csv-metadata.json` (W3C CSVW), `codebook.csv`, `codelists.csv`, `data/SHA256SUMS`, `data/parquet/*.parquet`, dva tematicky uspořádané Excel sešity s klikacím obsahem (`data/excel/t1d-cz-prehled.xlsx` 14 listů + `data/excel/t1d-cz-data.xlsx` 29 listů, oba se slovníčkem sloupců) a 13 vektorových SVG grafů ve `visualizations/svg/`.

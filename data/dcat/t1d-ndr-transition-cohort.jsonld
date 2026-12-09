@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-transition-cohort.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-transition-cohort.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "ÚZIS NDR NR-18-01: Uzavřená longitudinální kohorta přechodu do dospělosti (2018–2025)",
@@ -10,7 +10,7 @@
     "cs": "Sledování fixních uzavřených kohort týchž pojištěnců čistě na inzulinu podle anonymního id_pacient napříč 8 roky (cohort_2018_age14: věk 14 až 21 let; cohort_2018_age16: věk 16 až 23 let), stratifikované podle pohlaví (all, male, female). Odděluje skutečnou individuální trajektorii přechodu od efektu ročníku narození a nově zachycených dospělých. Podíly senzorů a pump používají pevný intention-to-treat jmenovatel baseline_patients, takže neumožňují zpětný dopočet skrytých 1–4 úmrtí či odchodů z NDR (< 5 SDC).",
     "en": "UZIS NDR NR-18-01: Closed Longitudinal Transition Cohorts Followed by Patient ID (2018–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -55,17 +55,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-transition-cohort.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-transition-cohort.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NDR NR-18-01: Uzavřená longitudinální kohorta přechodu do dospělosti (2018–2025) (CSV UTF-8)",
         "en": "UZIS NDR NR-18-01: Closed Longitudinal Transition Cohorts Followed by Patient ID (2018–2025) (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-transition-cohort.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-transition-cohort.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-transition-cohort.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -79,14 +79,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-transition-cohort.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-transition-cohort.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NDR NR-18-01: Uzavřená longitudinální kohorta přechodu do dospělosti (2018–2025) (Apache Parquet)",
         "en": "UZIS NDR NR-18-01: Closed Longitudinal Transition Cohorts Followed by Patient ID (2018–2025) (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-transition-cohort.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-transition-cohort.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition-cohort.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition-cohort.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -102,14 +102,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-transition-cohort.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-transition-cohort.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NDR NR-18-01: Uzavřená longitudinální kohorta přechodu do dospělosti (2018–2025) (JSON)",
         "en": "UZIS NDR NR-18-01: Closed Longitudinal Transition Cohorts Followed by Patient ID (2018–2025) (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-transition-cohort.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-transition-cohort.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {

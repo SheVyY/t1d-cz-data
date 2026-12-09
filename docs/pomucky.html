@@ -76,6 +76,7 @@
       <div class="wrap">
         <nav aria-label="Hlavní navigace">
           <a class="brand" href="./index.html">t1d-cz-data</a>
+          <span class="nav-sep" aria-hidden="true"></span>
           <div class="nav-links nav-primary">
             <a href="./index.html"
               ><span class="label-full">Přehled a grafy</span
@@ -95,7 +96,6 @@
             >
           </div>
           <div class="nav-utils">
-            <span class="nav-sep" aria-hidden="true"></span>
             <a
               class="nav-lang"
               href="./en/devices.html"
@@ -557,68 +557,97 @@
     </main>
 
     <footer>
-      <div class="wrap footer-grid">
-        <div class="footer-about">
-          <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+            <p>
+              Nezávislá otevřená analýza péče o diabetes 1. typu v ČR bez komerčního sponzorství.
+              Každé číslo lze reprodukovat ze zdrojových sad ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
+            </p>
+            <p class="footer-review-note">
+              Připomínky lékařů a statistiků přijímáme přes
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub Issues&nbsp;↗</a
+              >
+              nebo na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Portál</h3>
+            <ul class="footer-col-list" aria-label="Stránky portálu">
+              <li><a href="./index.html">Přehled a grafy</a></li>
+              <li><a href="./pomucky.html">Pomůcky a kalkulačka</a></li>
+              <li><a href="./okresy.html">77 okresů</a></li>
+              <li><a href="./metodika.html">Metodika a data</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Dokumentace</h3>
+            <ul class="footer-col-list" aria-label="Dokumentace a standardy">
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Metodika (GitHub)&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Datová karta&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Právní rámec&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
+              <li>
+                <a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Projekt</h3>
+            <ul class="footer-col-list" aria-label="Citace a související odkazy">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Citovat data
+                </button>
+              </li>
+              <li><a href="./metodika.html#pro-media">Pro média</a></li>
+              <li>
+                <a href="https://sjednickou.cz/" target="_blank" rel="noopener noreferrer"
+                  >Život s jedničkou&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./en/devices.html" lang="en" hreflang="en">English version</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>Zdroje: ÚZIS ČR, ČSÚ, VZP ČR, SÚKL · Ochrana malých buněk &lt;&nbsp;5 SDC</p>
           <p>
-            Nezávislá otevřená analýza péče o diabetes 1. typu v ČR bez komerčního sponzorství.
-            Zdrojová data: ÚZIS ČR a VZP ČR. Licence dat:
+            Data:
             <a
               href="https://creativecommons.org/licenses/by/4.0/deed.cs"
               target="_blank"
               rel="noopener noreferrer"
               >CC BY 4.0</a
-            >, kód: MIT. Nenahrazuje lékařskou ani právní radu.
-          </p>
-          <p class="footer-review-note">
-            Odborné připomínky přijímáme přes
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub Issues ↗</a
             >
-            nebo <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            · Kód: MIT · Nenahrazuje lékařskou ani právní radu.
           </p>
-        </div>
-        <div class="footer-nav-col">
-          <ul class="footer-links" aria-label="Odkazy v patičce">
-            <li><a href="./index.html">Přehled a grafy</a></li>
-            <li><a href="./okresy.html">77 okresů</a></li>
-            <li><a href="./metodika.html">Metodika</a></li>
-            <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
-            <li>
-              <button type="button" class="footer-cite-btn" data-cite-modal-open>
-                Citovat (APA / BibTeX)
-              </button>
-            </li>
-          </ul>
-          <ul
-            class="footer-links footer-links-secondary"
-            aria-label="Archiv na GitHubu a související weby"
-          >
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >METHODOLOGY.md ↗</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/SOURCES.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >SOURCES.md ↗</a
-              >
-            </li>
-            <li>
-              <a href="https://sjednickou.cz/" target="_blank" rel="noopener noreferrer"
-                >Život s jedničkou ↗</a
-              >
-            </li>
-          </ul>
         </div>
       </div>
     </footer>

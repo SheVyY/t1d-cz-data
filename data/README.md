@@ -16,7 +16,7 @@ Všechny tabulky v této složce jsou předpočítané z veřejných registrů �
 - **Unikátní pacienty nikdy nesčítejte přes řádky** v tabulkách `t1d-devices-e10`, `t1d-devices-by-age`, `t1d-devices-quarterly`, `t1d-insulins-*`, `t1d-procedures-e10`, `t1d-procedures-by-specialty` ani `t1d-patients-by-specialty`. Naopak korunové úhrady a balení v `t1d-devices-by-insurer` (`NR-04-30`) lze sčítat.
 - **Popisy všech sloupců a číselníků:** [`processed/codebook.csv`](./processed/codebook.csv) a [`processed/codelists.csv`](./processed/codelists.csv).
 - **Licence a citace primárních dat:** [`LICENSE.md`](./LICENSE.md) (CC BY 4.0 pro odvozenou kompilaci a CC BY sady ÚZIS `NR-18-01`, `NR-05-01`, `NR-04-40`, `NR-04-30`).
-- **Ověření neporušenosti všech 223 souborů:** spustit v této složce `shasum -a 256 -c SHA256SUMS`.
+- **Ověření neporušenosti všech 225 souborů:** spustit v této složce `shasum -a 256 -c SHA256SUMS`.
 
 ## Přehled fondů prevence (ručně ověřovaný)
 

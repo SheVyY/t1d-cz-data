@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-reimbursement-changelog.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/vzp-reimbursement-changelog.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05)",
@@ -10,7 +10,7 @@
     "cs": "Idempotentní append-only historie nově zařazených, vyřazených a upravených diabetologických pomůcek skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety, proužky, pera, jehly, lancety i glukometry) v Úhradovém katalogu VZP ČR, včetně preskripčního omezení, souhlasu revizního lékaře a velikosti balení. Každý řádek zachycuje jednu změnu mezi dvěma po sobě jdoucími verzemi číselníku VZP PZT (např. v1150 -> v1151). U typů added a removed má sloupec changed_field hodnotu 'record'; u typu changed obsahuje název konkrétního sledovaného pole a hodnoty před/po změně.",
     "en": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05). Aggregated Czech public health open dataset derived from VZP CR. No directly identifiable personal data is published."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -51,17 +51,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-reimbursement-changelog.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/vzp-reimbursement-changelog.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05) (CSV UTF-8)",
         "en": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05) (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-reimbursement-changelog.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-reimbursement-changelog.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-reimbursement-changelog.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -71,14 +71,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-reimbursement-changelog.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/vzp-reimbursement-changelog.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05) (Apache Parquet)",
         "en": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05) (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/vzp-reimbursement-changelog.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/vzp-reimbursement-changelog.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/vzp-reimbursement-changelog.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/vzp-reimbursement-changelog.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -90,14 +90,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/vzp-reimbursement-changelog.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/vzp-reimbursement-changelog.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05) (JSON)",
         "en": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05) (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-reimbursement-changelog.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/vzp-reimbursement-changelog.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {

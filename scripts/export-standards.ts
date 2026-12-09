@@ -15,6 +15,8 @@ import {
   buildDcatApCzCatalog,
   buildDcatApCzDataset,
   buildFrictionlessPackage,
+  buildHealthDcatApCatalog,
+  buildPublisherAgent,
   DATA_LICENSE_SCOPE_URL,
   DATASET_SCHEMAS,
   datasetLicenseUri,
@@ -274,6 +276,16 @@ async function main() {
   }
   const dcat = buildDcatApCzCatalog(entries, prov.generatedAt);
   await writeFile(path.join(DATA_DIR, "catalog.dcat.jsonld"), `${JSON.stringify(dcat, null, 2)}\n`);
+  const publisherAgent = buildPublisherAgent();
+  await writeFile(
+    path.join(DATA_DIR, "publisher.jsonld"),
+    `${JSON.stringify(publisherAgent, null, 2)}\n`
+  );
+  const healthDcat = buildHealthDcatApCatalog(entries, prov.generatedAt);
+  await writeFile(
+    path.join(DATA_DIR, "catalog.healthdcat-ap.jsonld"),
+    `${JSON.stringify(healthDcat, null, 2)}\n`
+  );
 
   // Thematic multi-sheet Excel workbooks: lightweight reader overview + full 27-table archive
   const orderedExcelItems = orderExcelItems(excelItems);
@@ -336,6 +348,8 @@ async function main() {
     ...((await exists(path.join(DATA_DIR, "README.md"))) ? ["README.md"] : []),
     "datapackage.json",
     "catalog.dcat.jsonld",
+    "catalog.healthdcat-ap.jsonld",
+    "publisher.jsonld",
     "excel/t1d-cz-data.xlsx",
     "excel/t1d-cz-prehled.xlsx",
     "processed/codebook.csv",
