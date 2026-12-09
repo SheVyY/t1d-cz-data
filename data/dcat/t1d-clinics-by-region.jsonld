@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-clinics-by-region.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-region.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR",
@@ -10,7 +10,7 @@
     "cs": "Počty unikátních míst poskytování zdravotních služeb s přesným oborem endokrinologie a diabetologie nebo dětská endokrinologie a diabetologie po 14 krajích ČR (bez lékáren, samostatných laboratoří, lázní, psychiatrických nemocnic, LDN a samostatných fyzioterapií). Registr NRPZS eviduje registrovaná místa poskytování, nikoliv úvazky (FTE), smlouvy s pojišťovnami ani akreditovaná Diabetologická centra. Platí adult_diabetology_sites + paediatric_diabetology_sites - both_diabetology_sites = total_sites.",
     "en": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region. Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -54,17 +54,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-clinics-by-region.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-region.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR (CSV UTF-8)",
         "en": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-clinics-by-region.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-clinics-by-region.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-clinics-by-region.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -78,14 +78,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-clinics-by-region.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-region.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR (Apache Parquet)",
         "en": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-clinics-by-region.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-clinics-by-region.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -101,14 +101,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-clinics-by-region.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-region.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR (JSON)",
         "en": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-clinics-by-region.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-clinics-by-region.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {

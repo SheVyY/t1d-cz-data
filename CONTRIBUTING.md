@@ -82,12 +82,12 @@ U každého pole je datový typ. Otazník za typem znamená, že hodnota může 
 
 **Doporučená krátká citace pro weby a články (CC BY 4.0):**
 
-- **Česky:** `Zdroj: t1d-cz-data (zpracováno z otevřených dat ÚZIS ČR a VZP ČR), licence CC BY 4.0, https://github.com/SheVyY/t1d-cz-data`
-- **English:** `Source: t1d-cz-data (processed from official Czech UZIS and VZP open registers), CC BY 4.0, https://github.com/SheVyY/t1d-cz-data`
+- **Česky:** `Zdroj: t1d-cz-data (zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL), licence CC BY 4.0, https://github.com/SheVyY/t1d-cz-data`
+- **English:** `Source: t1d-cz-data (processed from official Czech ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers), CC BY 4.0, https://github.com/SheVyY/t1d-cz-data`
 
 ## 2. Kde najít první úkol
 
-Podívejte se na [otevřené Issues](https://github.com/SheVyY/t1d-cz-data/issues) (včetně plánu pro `v1.2`: hlídač výpadků SÚKL `#10` nebo 4znaková úmrtnost `NR-06-34` `#189`). Pomůže ale i jakákoliv drobná oprava nejasné věty, doplnění anglického překladu nebo praktický příklad analýzy do `examples/`.
+Podívejte se na [otevřené Issues](https://github.com/SheVyY/t1d-cz-data/issues) (včetně plánu pro `v1.2`: hlídač výpadků SÚKL `#1` nebo 4znaková úmrtnost `NR-06-34` `#5`). Pomůže ale i jakákoli drobná oprava nejasné věty, doplnění anglického překladu nebo praktický příklad analýzy do `examples/`.
 
 ## 3. Pravidla pro Pull Requesty a ochranu repozitáře
 

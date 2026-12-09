@@ -1,6 +1,6 @@
 # Katalog všech 42 datových sad (`data/CATALOG.md`)
 
-Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **42 tabulek**, **44 listů** v kompletním Excelu, **223 souborů** v `SHA256SUMS`, ze **118,30 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
+Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **42 tabulek**, **44 listů** v kompletním Excelu, **225 souborů** v `SHA256SUMS`, ze **118,30 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
 
 - **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (18 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (44 listů)
 - **Popisy všech sloupců a číselníků:** [`processed/codebook.csv`](./processed/codebook.csv) · [`processed/codelists.csv`](./processed/codelists.csv) · [`processed/summary-metrics.json`](./processed/summary-metrics.json)

@@ -45,10 +45,10 @@ export type SourceAttribution = {
   finalUrl: string;
 };
 
-const PUBLISHER_IRI = "https://github.com/SheVyY#publisher";
+const PUBLISHER_IRI = "https://data.sjednickou.cz/data/publisher.jsonld#agent";
 import { DATA_CONTACT_EMAIL, DATA_CONTACT_MAILTO, DATA_PORTAL_URL } from "./portal-constants.ts";
 export { DATA_CONTACT_EMAIL, DATA_CONTACT_MAILTO, DATA_PORTAL_URL };
-const RAW_BASE = "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data";
+const DATA_BASE = `${DATA_PORTAL_URL}/data`;
 const DCAT_CONTEXT =
   "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld";
 
@@ -304,7 +304,7 @@ export function buildDcatApCzDataset(
   const pub = publisherSummary(e.spec.sourceIds);
   const termsOfUse = dcatTermsOfUse(e.spec.name, e.spec.sourceIds);
   const temporal = dcatTemporal(e.spec.name, generatedAt, e.temporalStart, e.temporalEnd);
-  const datasetIri = `${RAW_BASE}/dcat/${e.spec.name}.jsonld`;
+  const datasetIri = `${DATA_BASE}/dcat/${e.spec.name}.jsonld`;
   return {
     "@context": DCAT_CONTEXT,
     iri: datasetIri,
@@ -336,11 +336,11 @@ export function buildDcatApCzDataset(
         iri: `${datasetIri}#dist-csv`,
         typ: "Distribuce",
         název: { cs: `${e.spec.titleCs} (CSV UTF-8)`, en: `${e.spec.titleEn} (CSV UTF-8)` },
-        přístupové_url: `${RAW_BASE}/processed/${e.spec.name}.csv`,
-        soubor_ke_stažení: `${RAW_BASE}/processed/${e.spec.name}.csv`,
+        přístupové_url: `${DATA_BASE}/processed/${e.spec.name}.csv`,
+        soubor_ke_stažení: `${DATA_BASE}/processed/${e.spec.name}.csv`,
         formát: "http://publications.europa.eu/resource/authority/file-type/CSV",
         typ_média: "http://www.iana.org/assignments/media-types/text/csv",
-        schéma: `${RAW_BASE}/processed/${e.spec.name}.csv-metadata.json`,
+        schéma: `${DATA_BASE}/processed/${e.spec.name}.csv-metadata.json`,
         podmínky_užití: termsOfUse,
       },
       {
@@ -350,8 +350,8 @@ export function buildDcatApCzDataset(
           cs: `${e.spec.titleCs} (Apache Parquet)`,
           en: `${e.spec.titleEn} (Apache Parquet)`,
         },
-        přístupové_url: `${RAW_BASE}/parquet/${e.spec.name}.parquet`,
-        soubor_ke_stažení: `${RAW_BASE}/parquet/${e.spec.name}.parquet`,
+        přístupové_url: `${DATA_BASE}/parquet/${e.spec.name}.parquet`,
+        soubor_ke_stažení: `${DATA_BASE}/parquet/${e.spec.name}.parquet`,
         formát: "http://publications.europa.eu/resource/authority/file-type/PARQUET",
         typ_média: "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
         podmínky_užití: termsOfUse,
@@ -360,13 +360,150 @@ export function buildDcatApCzDataset(
         iri: `${datasetIri}#dist-json`,
         typ: "Distribuce",
         název: { cs: `${e.spec.titleCs} (JSON)`, en: `${e.spec.titleEn} (JSON)` },
-        přístupové_url: `${RAW_BASE}/processed/${e.spec.name}.json`,
-        soubor_ke_stažení: `${RAW_BASE}/processed/${e.spec.name}.json`,
+        přístupové_url: `${DATA_BASE}/processed/${e.spec.name}.json`,
+        soubor_ke_stažení: `${DATA_BASE}/processed/${e.spec.name}.json`,
         formát: "http://publications.europa.eu/resource/authority/file-type/JSON",
         typ_média: "http://www.iana.org/assignments/media-types/application/json",
         podmínky_užití: termsOfUse,
       },
     ],
+  };
+}
+
+/**
+ * Dereferenceable FOAF Agent descriptor published at `data/publisher.jsonld` so NKOD / EU
+ * harvesters resolve `poskytovatel` / `dct:publisher` to valid JSON-LD instead of HTML.
+ */
+export function buildPublisherAgent(): Record<string, unknown> {
+  return {
+    "@context": {
+      foaf: "http://xmlns.com/foaf/0.1/",
+      dct: "http://purl.org/dc/terms/",
+    },
+    "@id": PUBLISHER_IRI,
+    "@type": ["foaf:Agent", "foaf:Person"],
+    "foaf:name": "Sebastian Hozák (t1d-cz-data)",
+    "foaf:homepage": { "@id": DATA_PORTAL_URL },
+    "foaf:mbox": { "@id": DATA_CONTACT_MAILTO },
+    "dct:type": {
+      "@id": "http://purl.org/adms/publishertype/PrivateIndividual(s)",
+    },
+  };
+}
+
+/**
+ * EU DCAT-AP 3.0 + HealthDCAT-AP companion catalog aligned with EHDS Regulation (EU) 2025/327
+ * (`data/catalog.healthdcat-ap.jsonld`), carrying byte sizes, SHA-256 checksums, coding systems,
+ * population coverage, and upstream provenance links.
+ */
+export function buildHealthDcatApCatalog(
+  entries: {
+    spec: DatasetSpec;
+    csvBytes: number;
+    csvSha256: string;
+    parquetBytes: number;
+    rowCount?: number;
+    sourceUrls: string[];
+  }[],
+  generatedAt: string
+): Record<string, unknown> {
+  const modifiedDate = generatedAt.slice(0, 10);
+  return {
+    "@context": {
+      dcat: "http://www.w3.org/ns/dcat#",
+      dcatap: "http://data.europa.eu/r5r/",
+      dct: "http://purl.org/dc/terms/",
+      foaf: "http://xmlns.com/foaf/0.1/",
+      prov: "http://www.w3.org/ns/prov#",
+      spdx: "http://spdx.org/rdf/terms#",
+      dpv: "https://w3id.org/dpv#",
+      healthdcatap: "http://healthdata.europa.eu/ns/healthdcatap#",
+    },
+    "@id": `${DATA_BASE}/catalog.healthdcat-ap.jsonld`,
+    "@type": "dcat:Catalog",
+    "dct:title": [
+      {
+        "@language": "en",
+        "@value": "t1d-cz-data: Czech Type 1 Diabetes Open Data (HealthDCAT-AP)",
+      },
+      {
+        "@language": "cs",
+        "@value": "t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (HealthDCAT-AP)",
+      },
+    ],
+    "dct:description": [
+      {
+        "@language": "en",
+        "@value":
+          "Reproducible population-wide open health datasets on type 1 diabetes (ICD-10 E10) in Czechia (~10.9M inhabitants under universal statutory health insurance), compiled from ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers under < 5 statistical disclosure control.",
+      },
+      {
+        "@language": "cs",
+        "@value":
+          "Reprodukovatelné celopopulační otevřené zdravotnické datové sady o diabetu 1. typu (MKN-10 E10) v České republice (~10,9 mil. obyvatel ve veřejném zdravotním pojištění), sestavené z registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL s ochranou malých buněk < 5 SDC.",
+      },
+    ],
+    "dct:publisher": { "@id": PUBLISHER_IRI },
+    "foaf:homepage": { "@id": DATA_PORTAL_URL },
+    "dct:modified": modifiedDate,
+    "dct:spatial": { "@id": "http://publications.europa.eu/resource/authority/country/CZE" },
+    "dcatap:applicableLegislation": [
+      { "@id": "http://data.europa.eu/eli/reg/2025/327/oj" },
+      { "@id": "http://data.europa.eu/eli/reg/2016/679/oj" },
+    ],
+    "dcat:dataset": entries.map((e) => ({
+      "@id": `${DATA_BASE}/dcat/${e.spec.name}.jsonld`,
+      "@type": "dcat:Dataset",
+      "dct:identifier": e.spec.name,
+      "dct:title": [
+        { "@language": "en", "@value": e.spec.titleEn },
+        { "@language": "cs", "@value": e.spec.titleCs },
+      ],
+      "dct:modified": modifiedDate,
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": `${DATA_PORTAL_URL}/docs/en/methodology.html?tabulka=${e.spec.name}`,
+      },
+      "dct:license": { "@id": datasetLicenseUri(e.spec.sourceIds) },
+      "dcat:theme": [{ "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL" }],
+      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:populationCoverage":
+        "Czech Republic (~10.9M residents covered by universal statutory health insurance)",
+      "healthdcatap:codingSystem": [
+        "ICD-10",
+        "WHO ATC",
+        "Eurostat NUTS-3",
+        "Eurostat LAU-1",
+        "Czech VZP PZT Group 05",
+      ],
+      ...(typeof e.rowCount === "number" ? { "healthdcatap:numberOfRecords": e.rowCount } : {}),
+      "dpv:hasPersonalData":
+        e.spec.name === "t1d-clinics-sites"
+          ? "Institutional legal-entity directory (Art. 6(1)(f) GDPR, natural-person practices excluded)"
+          : "None (aggregated or catalog open data with < 5 SDC)",
+      "prov:wasDerivedFrom": e.sourceUrls.map((u) => ({ "@id": u })),
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": { "@id": `${DATA_BASE}/processed/${e.spec.name}.csv` },
+          "dcat:downloadURL": { "@id": `${DATA_BASE}/processed/${e.spec.name}.csv` },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": e.csvBytes,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": e.csvSha256,
+          },
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": { "@id": `${DATA_BASE}/parquet/${e.spec.name}.parquet` },
+          "dcat:downloadURL": { "@id": `${DATA_BASE}/parquet/${e.spec.name}.parquet` },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": e.parquetBytes,
+        },
+      ],
+    })),
   };
 }
 
@@ -386,7 +523,7 @@ export function buildDcatApCzCatalog(
   const aggregated = entries.filter((e) => e.spec.name !== "t1d-clinics-sites").length;
   return {
     "@context": DCAT_CONTEXT,
-    iri: `${RAW_BASE}/catalog.dcat.jsonld`,
+    iri: `${DATA_BASE}/catalog.dcat.jsonld`,
     typ: "Katalog",
     název: {
       cs: "t1d-cz-data: Otevřená data o diabetu 1. typu v Česku",
@@ -394,7 +531,7 @@ export function buildDcatApCzCatalog(
     },
     popis: {
       cs: `Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v České republice ze zdrojů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL bez přímých osobních údajů pacientů (${aggregated} agregovaných/katalogových sad + adresář pracovišť právnických osob t1d-clinics-sites; aktualizace ${generatedAt.slice(0, 10)}).`,
-      en: `Reproducible open datasets on type 1 diabetes (ICD-10 E10) in Czechia derived from official UZIS CR, CZSO, VZP CR, and SUKL public registers with no directly identifiable patient personal data (${aggregated} aggregated/catalog tables + legal-entity care-site directory t1d-clinics-sites; updated ${generatedAt.slice(0, 10)}).`,
+      en: `Reproducible open datasets on type 1 diabetes (ICD-10 E10) in Czechia derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL public registers with no directly identifiable patient personal data (${aggregated} aggregated/catalog tables + legal-entity care-site directory t1d-clinics-sites; updated ${generatedAt.slice(0, 10)}).`,
     },
     poskytovatel: PUBLISHER_IRI,
     kontaktní_bod: {
@@ -403,6 +540,6 @@ export function buildDcatApCzCatalog(
       "e-mail": DATA_CONTACT_MAILTO,
     },
     domovská_stránka: DATA_PORTAL_URL,
-    datová_sada: entries.map((e) => `${RAW_BASE}/dcat/${e.spec.name}.jsonld`),
+    datová_sada: entries.map((e) => `${DATA_BASE}/dcat/${e.spec.name}.jsonld`),
   };
 }

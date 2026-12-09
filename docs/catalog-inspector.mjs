@@ -70,7 +70,7 @@ const SDC_EN_MAP = new Map([
 
 export function fmtRowsCount(n, isEn) {
   const num = Number(n);
-  if (!Number.isFinite(num)) return "-";
+  if (!Number.isFinite(num)) return "–";
   const str = num.toLocaleString(isEn ? "en-US" : "cs-CZ");
   if (isEn) return `${str} ${num === 1 ? "row" : "rows"}`;
   if (num === 1) return `${str} řádek`;
@@ -327,11 +327,17 @@ export function buildCatalogInspector({
       nameCode.textContent = f.name;
       const typeSpan = document.createElement("span");
       typeSpan.className = "catalog-col-type";
-      const req = f.constraints?.required ? (isEn ? "required" : "povinné") : "nullable";
+      const req = f.constraints?.required
+        ? isEn
+          ? "required"
+          : "povinné"
+        : isEn
+          ? "nullable"
+          : "nepovinné";
       typeSpan.textContent = `${f.type || "string"} · ${req}`;
       dt.append(nameCode, typeSpan);
       const dd = document.createElement("dd");
-      dd.textContent = f.description || "-";
+      dd.textContent = f.description || "–";
       item.append(dt, dd);
       dl.appendChild(item);
     }

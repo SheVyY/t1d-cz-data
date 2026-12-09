@@ -253,7 +253,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
     {
       href: "https://github.com/SheVyY/t1d-cz-data",
       label: "GitHub",
-      meta: isEn ? "Source code & issues" : "Zdrojový kód a issues",
+      meta: isEn ? "Source code & issues" : "Zdrojový kód a podněty",
       external: true,
     },
     {

@@ -127,7 +127,7 @@ export async function runWave2TabletDesktopChecks(
         const dlg = document.getElementById("cite-modal");
         return {
           open: Boolean(dlg?.open),
-          hasBib: (dlg?.querySelector(".cite-modal-pre")?.textContent || "").includes("@dataset{hozak2026t1dczdata"),
+          hasBib: (dlg?.querySelector(".cite-modal-pre")?.textContent || "").includes("@dataset{hozak_t1d_cz_data_2026") && (dlg?.querySelector(".cite-modal-pre")?.textContent || "").includes("Hozák, Sebastian"),
           overflow: document.documentElement.scrollWidth - window.innerWidth,
         };
       })()`

@@ -15,7 +15,7 @@ function buildFormats(isEn) {
       {
         id: "apa",
         label: "APA 7th",
-        hint: "General scientific and policy publications (also cite the primary ÚZIS/VZP dataset from provenance.json).",
+        hint: "Scientific and policy publications (also cite the primary ÚZIS ČR, CZSO, VZP ČR, or SÚKL extract from provenance.json).",
         code: false,
         text: `Hozák, S. (2026). t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia (Version ${VERSION}) [Dataset]. GitHub. ${REPO_URL}`,
       },
@@ -29,9 +29,9 @@ function buildFormats(isEn) {
       {
         id: "bibtex",
         label: "BibTeX",
-        hint: "LaTeX / R Markdown / Quarto bibliography entry (mirrors CITATION.cff).",
+        hint: "UTF-8 entry for BibLaTeX, Biber, Zotero, Quarto, and R Markdown (mirrors CITATION.cff).",
         code: true,
-        text: `@dataset{hozak2026t1dczdata,\n  author    = {Hoz{\\'a}k, Sebastian},\n  title     = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},\n  year      = {2026},\n  version   = {${VERSION}},\n  publisher = {GitHub},\n  url       = {${REPO_URL}},\n  note      = {Derived from official UZIS CR, CZSO, VZP CR, and SUKL open registers; CC BY 4.0}\n}`,
+        text: `@dataset{hozak_t1d_cz_data_2026,\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},\n  year      = {2026},\n  date      = {2026-12-08},\n  version   = {${VERSION}},\n  publisher = {GitHub},\n  url       = {${REPO_URL}},\n  note      = {Derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0}\n}`,
       },
       {
         id: "press",
@@ -46,9 +46,9 @@ function buildFormats(isEn) {
     {
       id: "apa",
       label: "APA 7",
-      hint: "Odborné texty, závěrečné práce a veřejné analýzy (uveďte i primární sadu ÚZIS/VZP z provenance.json).",
+      hint: "Odborné texty, závěrečné práce a veřejné analýzy (uveďte i primární sadu ÚZIS ČR, ČSÚ, VZP ČR či SÚKL z provenance.json).",
       code: false,
-      text: `Hozák, S. (2026). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${VERSION}) [Datová sada]. GitHub. ${REPO_URL}`,
+      text: `Hozák, S. (2026). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${VERSION}) [datová sada]. GitHub. ${REPO_URL}`,
     },
     {
       id: "vancouver",
@@ -60,13 +60,13 @@ function buildFormats(isEn) {
     {
       id: "bibtex",
       label: "BibTeX",
-      hint: "Záznam pro LaTeX, R Markdown a Quarto (odpovídá CITATION.cff v repozitáři).",
+      hint: "Záznam UTF-8 pro BibLaTeX, Biber, Zotero, Quarto a R Markdown (odpovídá CITATION.cff).",
       code: true,
-      text: `@dataset{hozak2026t1dczdata,\n  author    = {Hoz{\\'a}k, Sebastian},\n  title     = {t1d-cz-data: Otev{\\v{r}}en{\\'a} data o diabetu 1. typu v {\\v{C}}esku (MKN-10 E10)},\n  year      = {2026},\n  version   = {${VERSION}},\n  publisher = {GitHub},\n  url       = {${REPO_URL}},\n  note      = {Zpracov{\\'a}no z otev{\\v{r}}en{\\'y}ch dat UZIS CR, CSU, VZP CR a SUKL; CC BY 4.0}\n}`,
+      text: `@dataset{hozak_t1d_cz_data_2026,\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},\n  year      = {2026},\n  date      = {2026-12-08},\n  version   = {${VERSION}},\n  publisher = {GitHub},\n  url       = {${REPO_URL}},\n  note      = {Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0}\n}`,
     },
     {
       id: "press",
-      label: "Média a slajdy",
+      label: "Média a prezentace",
       hint: "Krátké uvedení zdroje pod graf, tabulku nebo prezentaci (CC BY 4.0).",
       code: false,
       text: "Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0.",

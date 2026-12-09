@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-age-sex-tech.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-age-sex-tech.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)",
@@ -10,7 +10,7 @@
     "cs": "Rozpad čistě inzulinové kohorty (ATC A10A bez A10B a GLP-1 RA) do 6 věkových pásem (0–19 až 60+) a 3 pohlavních vrstev (all, male, female). Měří přechod z FGM na rtCGM a souběh pumpy s rtCGM (proxy pro hybridní uzavřenou smyčku / AID). U mladých žen (20–39 let) může kohorta zahrnovat podíl těhotenského diabetu (GDM) na inzulinu; pro čistě ne-GDM srovnání použijte vrstvu sex = male. Všechny malé buňky (1–4), doplňky, duální překryvy i sourozenecké pohlaví jsou chráněny potlačením (< 5 SDC).",
     "en": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -55,17 +55,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025) (CSV UTF-8)",
         "en": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025) (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-age-sex-tech.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-age-sex-tech.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-age-sex-tech.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -79,14 +79,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025) (Apache Parquet)",
         "en": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025) (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-age-sex-tech.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-age-sex-tech.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-age-sex-tech.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-ndr-age-sex-tech.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -102,14 +102,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025) (JSON)",
         "en": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025) (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-age-sex-tech.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-ndr-age-sex-tech.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {

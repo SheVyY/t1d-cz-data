@@ -122,6 +122,10 @@ jobs:
           if [ -f docs/favicon.svg ]; then
             cp docs/favicon.svg _site/favicon.svg
           fi
+          if [ -f docs/.well-known/security.txt ]; then
+            mkdir -p _site/.well-known
+            cp docs/.well-known/security.txt _site/.well-known/security.txt
+          fi
           cat > _site/index.html <<EOF
           <!doctype html>
           <html lang="cs">

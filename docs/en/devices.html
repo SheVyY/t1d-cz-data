@@ -76,6 +76,7 @@
       <div class="wrap">
         <nav aria-label="Main navigation">
           <a class="brand" href="./index.html">t1d-cz-data</a>
+          <span class="nav-sep" aria-hidden="true"></span>
           <div class="nav-links nav-primary">
             <a href="./index.html"
               ><span class="label-full">Overview &amp; Charts</span
@@ -95,7 +96,6 @@
             >
           </div>
           <div class="nav-utils">
-            <span class="nav-sep" aria-hidden="true"></span>
             <a
               class="nav-lang"
               href="../pomucky.html"
@@ -522,22 +522,22 @@
             <div class="calc-results" id="calc-results" aria-live="polite" aria-atomic="true">
               <div class="calc-metric">
                 <span class="calc-label">Annual public cap (incl. VAT)</span>
-                <strong class="calc-value" id="calc-out-limit">-</strong>
+                <strong class="calc-value" id="calc-out-limit">–</strong>
                 <span class="calc-sub" id="calc-out-uhs"></span>
               </div>
               <div class="calc-metric">
                 <span class="calc-label">Covered by public cap</span>
-                <strong class="calc-value" id="calc-out-days">-</strong>
+                <strong class="calc-value" id="calc-out-days">–</strong>
                 <span class="calc-sub" id="calc-out-packs"></span>
               </div>
               <div class="calc-metric">
                 <span class="calc-label">Cap used</span>
-                <strong class="calc-value" id="calc-out-used">-</strong>
+                <strong class="calc-value" id="calc-out-used">–</strong>
                 <span class="calc-sub" id="calc-out-unused"></span>
               </div>
               <div class="calc-metric">
                 <span class="calc-label">Est. max annual out-of-pocket</span>
-                <strong class="calc-value" id="calc-out-cost">-</strong>
+                <strong class="calc-value" id="calc-out-cost">–</strong>
                 <span class="calc-sub" id="calc-out-cost-detail"></span>
               </div>
             </div>
@@ -554,68 +554,100 @@
     </main>
 
     <footer>
-      <div class="wrap footer-grid">
-        <div class="footer-about">
-          <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+            <p>
+              Independent open-data publication on Czech type 1 diabetes care with zero commercial
+              sponsorship. Every figure can be recomputed from official ÚZIS ČR, CZSO, VZP ČR, and
+              SÚKL registers.
+            </p>
+            <p class="footer-review-note">
+              Feedback from clinicians and biostatisticians is welcome via
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub Issues&nbsp;↗</a
+              >
+              or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Portal</h3>
+            <ul class="footer-col-list" aria-label="Portal pages">
+              <li><a href="./index.html">Overview &amp; Charts</a></li>
+              <li><a href="./devices.html">Devices &amp; Cap</a></li>
+              <li><a href="./districts.html">77 Districts</a></li>
+              <li><a href="./methodology.html">Methodology &amp; Data</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Documentation</h3>
+            <ul class="footer-col-list" aria-label="Documentation and standards">
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Methodology (GitHub)&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Data Card&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.en.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Legal framework&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./methodology.html#glossary">Glossary</a></li>
+              <li>
+                <a href="./methodology.html#privacy-and-accessibility"
+                  >Privacy &amp; accessibility</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Project</h3>
+            <ul class="footer-col-list" aria-label="Citations and related sites">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Cite dataset
+                </button>
+              </li>
+              <li><a href="./methodology.html#press">Press</a></li>
+              <li>
+                <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
+                  >Life with T1D&nbsp;↗</a
+                >
+              </li>
+              <li><a href="../pomucky.html" lang="cs" hreflang="cs">Česká verze</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>Sources: ÚZIS ČR, CZSO, VZP ČR, SÚKL · Small-cell suppression &lt;&nbsp;5 SDC</p>
           <p>
-            Independent open-data publication on Czech type 1 diabetes care with zero commercial
-            sponsorship. Primary data: ÚZIS ČR and VZP ČR. Data:
+            Data:
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
               rel="noopener noreferrer"
               >CC BY 4.0</a
-            >, code: MIT. Not medical or reimbursement advice.
-          </p>
-          <p class="footer-review-note">
-            Methodological feedback is welcome via
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub Issues ↗</a
             >
-            or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            · Code: MIT · Not medical or reimbursement advice.
           </p>
-        </div>
-        <div class="footer-nav-col">
-          <ul class="footer-links" aria-label="Footer links">
-            <li><a href="./index.html">Overview &amp; Charts</a></li>
-            <li><a href="./districts.html">77 Districts</a></li>
-            <li><a href="./methodology.html">Methodology</a></li>
-            <li><a href="./methodology.html#glossary">Glossary</a></li>
-            <li>
-              <button type="button" class="footer-cite-btn" data-cite-modal-open>
-                Cite (APA / BibTeX)
-              </button>
-            </li>
-          </ul>
-          <ul
-            class="footer-links footer-links-secondary"
-            aria-label="GitHub archive and companion sites"
-          >
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >METHODOLOGY.md ↗</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/SOURCES.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >SOURCES.md ↗</a
-              >
-            </li>
-            <li>
-              <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-                >Life with T1D ↗</a
-              >
-            </li>
-          </ul>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-age.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-devices-by-age.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026)",
@@ -10,7 +10,7 @@
     "cs": "Celostátní počty unikátních pojištěnců podle kódu VZP diabetologických položek skupiny 05 a 10leté věkové skupiny NZIS bez omezení na vyplnění diagnózy. Neobsahuje neinzulinové infuzní pumpy a jejich příslušenství (UHS 05.03.04.* a 05.03.05.08–12, tj. CADD/imunoglobuliny a PAH), které do skupiny 05 patří, ale s cukrovkou nesouvisejí. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč kódy. V dětských skupinách (0–9, 10–19) dominuje T1D; u dospělých zahrnuje i T2D.",
     "en": "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026). Pre-aggregated Czech open dataset derived from UZIS CR and VZP CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -53,17 +53,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-age.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-devices-by-age.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026) (CSV UTF-8)",
         "en": "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026) (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-age.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-age.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-devices-by-age.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-devices-by-age.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-age.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-devices-by-age.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -73,14 +73,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-age.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-devices-by-age.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026) (Apache Parquet)",
         "en": "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026) (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-devices-by-age.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-devices-by-age.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-age.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-age.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -92,14 +92,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-devices-by-age.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-devices-by-age.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026) (JSON)",
         "en": "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026) (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-age.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-devices-by-age.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-devices-by-age.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-devices-by-age.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {

@@ -2,7 +2,7 @@
 
 # Diabetes 1. typu v Česku: otevřená data
 
-Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Česku ze čtyř veřejných institucí (**ÚZIS ČR**, **ČSÚ**, **VZP ČR**, **SÚKL**) ve **42 tabulkách** (1994–2026; **223 kontrolovaných souborů**). Bez osobních údajů pacientů, s kryptografickou vazbou na primární zdroje přes `SHA-256`. Sada slouží také jako veřejný datový podklad pro průvodce a simulátor [Život s jedničkou (`sjednickou.cz`)](https://sjednickou.cz/).
+Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Česku ze čtyř veřejných institucí (**ÚZIS ČR**, **ČSÚ**, **VZP ČR**, **SÚKL**) ve **42 tabulkách** (1994–2026; **225 kontrolovaných souborů**). Bez osobních údajů pacientů, s kryptografickou vazbou na primární zdroje přes `SHA-256`. Sada slouží také jako veřejný datový podklad pro průvodce a simulátor [Život s jedničkou (`sjednickou.cz`)](https://sjednickou.cz/).
 
 | Odhad T1D v ČR               | Mládež 0–19 se senzorem       | Rozsah publikace               | Zdrojová data                               |
 | ---------------------------- | ----------------------------- | ------------------------------ | ------------------------------------------- |
@@ -20,7 +20,7 @@ _Snímek: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL
 | **Novinář, lékař nebo veřejnost**       | **[Webový portál](https://data.sjednickou.cz/)** ([pomůcky a kalkulačka 2026](https://data.sjednickou.cz/docs/pomucky.html), [77 okresů](https://data.sjednickou.cz/docs/okresy.html)) · **[Excel přehled (18 listů, ~257 KB)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** a [komplet (44 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx) · 1stránkový tahák ([pro lékaře](./docs/pro-lekare.md), [pro novináře](./docs/pro-novinare.md)) · [textový souhrn](./reports/cz-t1d-overview.md) a [změny VZP](./reports/vzp-monthly-diff.md) |
 | **Datový analytik nebo výzkumník**      | Všech **42 tabulek** v Apache Parquet, CSV a JSON bez Node.js: [katalog (`data/CATALOG.md`)](./data/CATALOG.md) · [složka `data/`](./data/README.md) · [skripty pro DuckDB, Python a R (`examples/`)](./examples/README.md)                                                                                                                                                                                                                                                                                                                                                                                                            |
 | **AI asistent nebo vývojář**            | Lokální read-only [MCP server](#ai-asistenti-a-mcp) (8 nástrojů nad všemi 42 tabulkami) · [`docs/llms.txt`](./docs/llms.txt) · strojová metadata [DCAT-AP-CZ](./data/catalog.dcat.jsonld) a [Frictionless v2](./data/datapackage.json)                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **Zdravotnický projekt nebo odběratel** | Kontrolní součty [`data/SHA256SUMS`](./data/SHA256SUMS) (223 souborů) a [stabilní kontrakt (`v1.x`)](./CONTRIBUTING.md#stabilní-kontrakt-pro-externí-odběratele-dat) se zaručenými názvy souborů, kohort a polí                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Zdravotnický projekt nebo odběratel** | Kontrolní součty [`data/SHA256SUMS`](./data/SHA256SUMS) (225 souborů) a [stabilní kontrakt (`v1.x`)](./CONTRIBUTING.md#stabilní-kontrakt-pro-externí-odběratele-dat) se zaručenými názvy souborů, kohort a polí                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 První dotaz v **DuckDB** přímo nad předpočítaným Parquetem (bez Node.js a bez instalace závislostí):
 
@@ -162,7 +162,7 @@ Repozitář nabízí dva strojově čitelné vstupy, aby jazykové modely vracel
 - **`llms.txt` ([`docs/llms.txt`](./docs/llms.txt), publikováno na `https://data.sjednickou.cz/llms.txt`):** deterministický přehled všech 42 tabulek, ověřených hlavních čísel, metodických pravidel a přímých odkazů na Parquet, JSON, DCAT a `SHA256SUMS`.
 - **Lokální read-only MCP server (`MCP 2025-06-18`, bez přihlášení a bez logování dotazů):** zpřístupňuje **8 nástrojů pouze pro čtení** nad všemi 42 tabulkami (`t1d_list_datasets`, `t1d_get_trends`, `t1d_get_district_care`, `t1d_search_vzp_devices`, `t1d_get_vzp_changelog`, `t1d_get_sukl_dispensing`, `t1d_find_clinics`, `t1d_query_dataset`) a **4 zdroje** (`t1d://data-gaps`, `t1d://llms.txt`, `t1d://methodology-rules`, `t1d://catalog`).
 - **Metodické a bezpečnostní pojistky:** každá odpověď obsahuje definici kohorty, licenční odkaz `source_url` (`CC BY 4.0`) a konkrétní výhrady (`caveats`). Skryté buňky `< 5` SDC zůstávají `null`, chybějící ukazatele (`HbA1c`, `TIR`, čekací doby, zahraniční srovnání, prognózy) server hlásí výslovně a odmítá dávkovací rady i žebříčky pracovišť či pomůcek.
-- **Veřejný endpoint:** bezstavový Cloudflare Worker (`workers/mcp/index.ts`, bez `node:*` závislostí, s omezenou LRU mezipamětí) je připravený v repozitáři a čeká na nasazení spolu s portálem ([#273](https://github.com/SheVyY/t1d-cz-data/issues/273)).
+- **Veřejný endpoint:** bezstavový Cloudflare Worker (`workers/mcp/index.ts`, bez `node:*` závislostí, s omezenou LRU mezipamětí) je připravený v repozitáři a čeká na nasazení spolu s portálem ([#17](https://github.com/SheVyY/t1d-cz-data/issues/17)).
 
 <details>
 <summary><strong>Připojení MCP serveru v Zed, Claude Desktop, Claude Code, Cursoru nebo Gemini CLI</strong></summary>
@@ -230,7 +230,7 @@ _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `docu
 | `t1d-regional-rates-esp2013`, `t1d-district-rates`                                | 2010–2025             | [ČSÚ OBY02D](https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv) + ÚZIS NDR                                                           | Hrubé míry na 100 000 obyvatel (95% Byar CI) a přímá věková standardizace **ESP 2013** (18 pásem, 95% Fay-Feuer CI) pro 14 krajů (2010–2025) a 77 okresů (nejnovější ročník, `< 5` SDC).                                                                                                                       |
 | `t1d-device-commuting-by-district`                                                | 2021–2025             | [ÚZIS NR-04-46](https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/) + VZP PZT                                                             | Meziokresní a mezikrajské dojíždění pacientů pro předepsání CGM senzorů a inzulinových pump napříč všemi 77 okresy ČR (v roce 2025 bylo 40,3 % balení senzorů a 54,9 % pump předepsáno v jiném okrese, než kde pacient bydlí; jde o podíl balení, ne lidí, a týká se všech diagnóz).                           |
 | `t1d-device-prescribing-by-region`, `-by-site-type`                               | 2025–2026             | [ÚZIS NR-04-68](https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/) + NRPZS + seznam center ČDS                                           | Pojištěnec-měsíce, množství a úhrada pump a CGM u `E10` podle kraje předepisujícího a podle typu pracoviště (centra ČDS, diabetologie, pediatrie, ostatní), s ochranou `< 5`.                                                                                                                                  |
-| `sukl-insulin-dispensing-by-region`, `sukl-glucagon-dispensing-by-region`         | 2018–2026             | [SÚKL eRecept výdej](https://opendata.sukl.gov.cz/katalog-otevrenych-dat) + číselník DLP                                                       | Vydaná balení inzulinu (podle skupiny a obalu, po měsících) a glukagonu (podle formy, po letech) v 14 krajích. Počítají se balení, ne lidé, a inzulin používají lidé s každým typem diabetu. Součty `1–4` jsou skryté.                                                                                         |
+| `sukl-insulin-dispensing-by-region`, `sukl-glucagon-dispensing-by-region`         | 2018–2026             | [SÚKL eRecept výdej](https://opendata.sukl.gov.cz/katalog-otevrenych-dat) + číselník DLP                                                       | Vydaná balení inzulinu (podle skupiny a obalu, po měsících) a glukagonu (podle formy, po letech) ve 14 krajích. Počítají se balení, ne lidé, a inzulin používají lidé s každým typem diabetu. Součty `1–4` jsou skryté.                                                                                        |
 | `vzp-diabetes-devices`, `vzp-reimbursement-changelog`                             | měsíčně               | [VZP ČR PZT](https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky) (skupina 05)                                                  | Aktuální úhrady (`UHR1`/`UHR2`), doplatky, RL (`LIM1 = Z`), užitná doba (`UDO`), roční limity ÚHS 2026 a měsíční historie změn.                                                                                                                                                                                |
 
 ### Strojové standardy a ověření integrity
@@ -238,7 +238,7 @@ _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `docu
 - **Frictionless Data Package v2:** [`data/datapackage.json`](./data/datapackage.json)
 - **Český NKOD / DIA (`DCAT-AP-CZ 2024-05-28` LKOD):** [`data/catalog.dcat.jsonld`](./data/catalog.dcat.jsonld) + `data/dcat/*.jsonld`
 - **W3C CSVW, Codebook a číselníky:** `data/processed/*.csv-metadata.json`, [`codebook.csv`](./data/processed/codebook.csv), [`codelists.csv`](./data/processed/codelists.csv)
-- **Kontrolní součty (`SHA-256`):** [`data/SHA256SUMS`](./data/SHA256SUMS) (223 souborů, ověření: `(cd data && shasum -a 256 -c SHA256SUMS)`)
+- **Kontrolní součty (`SHA-256`):** [`data/SHA256SUMS`](./data/SHA256SUMS) (225 souborů, ověření: `(cd data && shasum -a 256 -c SHA256SUMS)`)
 
 ### Lokální spuštění (Node 26 LTS)
 
@@ -282,9 +282,9 @@ Zdroje mění data bez ohlášení. Repozitář to pozná sám, ale bez člověk
 
 ## O projektu a upozornění
 
-Projekt vznikl původně pro vlastní orientaci v datech o péči o diabetes 1. typu v Česku, protože veřejné sady ÚZIS ČR a VZP ČR žijí každá v jiném registru s vlastní metodikou. Jde o **nezávislou komunitní iniciativu**, nikoliv oficiální výstup ÚZIS ČR ani VZP ČR. Výpočty i citace zákonů jsou automaticky ověřené, **interpretace však zatím neprošly formální odbornou recenzí**.
+Projekt vznikl původně pro vlastní orientaci v datech o péči o diabetes 1. typu v Česku, protože veřejné sady ÚZIS ČR, ČSÚ, VZP ČR a SÚKL jsou rozptýleny v různých registrech s vlastní metodikou. Jde o **nezávislou komunitní iniciativu**, nikoli oficiální výstup ÚZIS ČR, ČSÚ, VZP ČR ani SÚKL. Výpočty i citace zákonů jsou automaticky ověřené, **interpretace však zatím neprošly formální odbornou recenzí**.
 
-- **Závazné zdroje:** přednost mají vždy primární registry ÚZIS ČR a VZP ČR; data i skripty jsou poskytovány bez záruky bezchybnosti (CC BY 4.0 / MIT).
+- **Závazné zdroje:** přednost mají vždy primární registry ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; data i skripty jsou poskytovány bez záruky bezchybnosti (CC BY 4.0 / MIT).
 - **Nejde o lékařskou ani úhradovou radu:** léčbu, výběr pomůcek i nárok na úhradu vždy řešte se svým diabetologem a zdravotní pojišťovnou.
 - **Spolupráce:** opravy, připomínky a návrhy vítáme v [Issues](https://github.com/SheVyY/t1d-cz-data/issues), [Diskusích](https://github.com/SheVyY/t1d-cz-data/discussions) a podle [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
@@ -299,28 +299,28 @@ Autorská dokumentace, reporty, grafy a přidané klasifikace v `data/*` jsou po
 
 - **ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://github.com/SheVyY/t1d-cz-data. Zpracováno z otevřených dat ÚZIS ČR (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/30, NRHOSP NR-05-01, NRPZS NR-01-06), ČSÚ (OBY02D), VZP ČR (PZT sk. 05) a SÚKL (eRecept výdej, DLP).
 - **APA 7:** Hozák, S. (2026). _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ (verze 1.0.0) [datová sada]. GitHub. https://github.com/SheVyY/t1d-cz-data
-- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://github.com/SheVyY/t1d-cz-data
+- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://github.com/SheVyY/t1d-cz-data
 
-_V odborné práci vždy uveďte také konkrétní primární sadu ÚZIS ČR nebo VZP ČR včetně data změny z `data/processed/provenance.json`._
+_V odborné práci vždy uveďte také konkrétní primární sadu ÚZIS ČR, ČSÚ, VZP ČR nebo SÚKL včetně data změny z `data/processed/provenance.json`._
 
 ```bibtex
 @misc{hozak_t1d_cz_data_2026,
   author       = {Hozák, Sebastian},
-  title        = {{t1d-cz-data}: Otevřená data o diabetu 1. typu v Česku (ICD-10 E10)},
+  title        = {{t1d-cz-data}: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},
   year         = {2026},
   howpublished = {\url{https://github.com/SheVyY/t1d-cz-data}},
-  note         = {Version 1.0.0; derived from official public registers of UZIS CR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-05-01, NR-01-06), CZSO (OBY02D), VZP CR (PZT Group 05), and SUKL (eRecept/DLP). CC BY 4.0.}
+  note         = {Verze 1.0.0; zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-05-01, NR-01-06), ČSÚ (OBY02D), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 
 @dataset{hozak_t1d_cz_data_2026_biblatex,
   author       = {Hozák, Sebastian},
-  title        = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (ICD-10 E10)},
+  title        = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},
   version      = {1.0.0},
-  date         = {2026-11-30},
+  date         = {2026-12-08},
   publisher    = {GitHub},
   url          = {https://github.com/SheVyY/t1d-cz-data},
-  urldate      = {2026-11-30},
-  note         = {Derived from official public open registers of UZIS CR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-05-01, NR-01-06), CZSO (OBY02D), VZP CR (PZT Group 05), and SUKL (eRecept/DLP).}
+  urldate      = {2026-12-08},
+  note         = {Zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-05-01, NR-01-06), ČSÚ (OBY02D), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 ```
 

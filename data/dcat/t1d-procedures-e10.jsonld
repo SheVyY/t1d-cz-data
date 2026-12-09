@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-procedures-e10.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-procedures-e10.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025)",
@@ -10,7 +10,7 @@
     "cs": "Klíčové diabetologické výkony odbornosti 103 a sesterské výkony odbornosti 911 dle vyhl. č. 134/1998 Sb., VZP-specifické kódy HbA1c a AI screeningu retinopatie (13111–13119, pouze VZP ČR) a 20 nejčastějších laboratorních a klinických výkonů za rok u hlavní diagnózy E10. METODIKA ÚZIS: Unikátní pacienty (unique_patients) nikdy nesčítejte napříč různými kódy výkonů. Výkony označené (VZP) pokrývají pouze pojištěnce VZP ČR (~60 % populace). Bodové výkony mají total_czk = null (úhrada se stanovuje přes úhradovou vyhlášku / PURO). OCHRANA SOUKROMÍ (SDC): u výkonů s 1–4 pacienty v roce jsou všechny počty řádku null a suppression_flag = primary.",
     "en": "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025). Pre-aggregated Czech open dataset derived from UZIS CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -53,17 +53,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-procedures-e10.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-procedures-e10.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025) (CSV UTF-8)",
         "en": "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025) (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-procedures-e10.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-procedures-e10.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-procedures-e10.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-procedures-e10.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-procedures-e10.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-procedures-e10.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -73,14 +73,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-procedures-e10.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-procedures-e10.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025) (Apache Parquet)",
         "en": "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025) (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-procedures-e10.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-procedures-e10.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-procedures-e10.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-procedures-e10.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -92,14 +92,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-procedures-e10.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-procedures-e10.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025) (JSON)",
         "en": "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025) (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-procedures-e10.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-procedures-e10.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-procedures-e10.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-procedures-e10.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {

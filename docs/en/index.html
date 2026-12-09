@@ -165,6 +165,7 @@
       <div class="wrap">
         <nav aria-label="Main navigation">
           <a class="brand" href="./index.html">t1d-cz-data</a>
+          <span class="nav-sep" aria-hidden="true"></span>
           <div class="nav-links nav-primary">
             <a href="./index.html" aria-current="page"
               ><span class="label-full">Overview &amp; Charts</span
@@ -184,7 +185,6 @@
             >
           </div>
           <div class="nav-utils">
-            <span class="nav-sep" aria-hidden="true"></span>
             <a
               class="nav-lang"
               href="../index.html"
@@ -281,7 +281,8 @@
       <div class="wrap hero-grid">
         <div class="hero-main">
           <p class="hero-kicker">
-            Czech Republic (pop. 10.9M, universal public insurance) · 1994–2026 · CC BY 4.0
+            Czech Republic (pop. 10.9M, universal public insurance) ·
+            <span id="meta-date">Updated from ÚZIS ČR, CZSO, VZP ČR &amp; SÚKL</span> · CC BY 4.0
           </p>
           <h1>Open Data on Type 1 Diabetes in Czechia</h1>
           <p class="lead">
@@ -292,27 +293,16 @@
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Explore charts ↓</a>
-            <button type="button" class="btn-secondary" data-cite-modal-open>
-              Cite (APA / BibTeX)
-            </button>
+            <button type="button" class="btn-secondary" data-cite-modal-open>Cite dataset</button>
             <a class="dl-link" href="../../data/excel/t1d-cz-prehled.xlsx" download>
-              Excel (18 sheets)
+              Excel overview (18 sheets)
             </a>
-            <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download>Full (44)</a>
           </div>
           <p class="meta-strip">
-            <span id="meta-date"
-              >Updated from official ÚZIS ČR, CZSO, VZP ČR &amp; SÚKL registers</span
-            >
-            · <code>&lt;&nbsp;5</code> SDC disclosure control · No patient-level personal data ·
+            <code>&lt;&nbsp;5</code> SDC · No patient data ·
             <a href="./methodology.html#press">Press</a> ·
             <a href="./methodology.html#glossary">Glossary</a> ·
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub&nbsp;↗</a
-            >
+            <a href="../../data/excel/t1d-cz-data.xlsx" download>Full Excel (44 sheets)</a>
           </p>
         </div>
 
@@ -336,7 +326,7 @@
               <div class="plate-cell">
                 <dt>Strict all-age T1D</dt>
                 <dd class="plate-val">34,294</dd>
-                <dd class="plate-sub">15-yr NDR cohort vs. 66,418 billed E10</dd>
+                <dd class="plate-sub">15-yr NDR cohort vs. 66,418 E10</dd>
               </div>
               <div class="plate-cell">
                 <dt>Acute DKA (E10.1)</dt>
@@ -385,19 +375,19 @@
             </figure>
           </div>
           <p class="plate-foot">
-            GitHub:
+            GitHub archive:
             <a
               href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
               target="_blank"
               rel="noopener noreferrer"
-              >METHODOLOGY&nbsp;↗</a
+              >Methodology&nbsp;↗</a
             >
             ·
             <a
               href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
               target="_blank"
               rel="noopener noreferrer"
-              >DATA_CARD&nbsp;↗</a
+              >Data Card&nbsp;↗</a
             >
             ·
             <a
@@ -453,7 +443,7 @@
           </li>
           <li>
             <span class="finding-kicker">Acute ketoacidosis (DKA)</span>
-            <span class="finding-num">971 cases/yr</span>
+            <span class="finding-num">971 episodes</span>
             <span class="finding-text"
               >Inpatient E10.1 episodes in 2025 (395 in youth 0–19); diabetic coma (E10.0) dropped
               7.3× over 16 years.</span
@@ -475,7 +465,7 @@
       <section id="uvod-pribeh" class="story-section" aria-labelledby="story-heading">
         <div class="story-head">
           <div>
-            <h2 id="story-heading">Four key findings</h2>
+            <h2 id="story-heading">Four methodological highlights</h2>
             <p class="story-sub">
               A step-by-step briefing across ÚZIS, CZSO, and VZP registers. Navigate by clicking or
               using the keyboard arrow keys.
@@ -774,7 +764,7 @@
           tabindex="0"
           data-chart-group="featured"
         >
-          Key findings (6)
+          Highlights (6)
         </button>
         <button
           type="button"
@@ -807,7 +797,7 @@
           tabindex="-1"
           data-chart-group="pomucky"
         >
-          7-Insurer Spend &amp; Devices (4)
+          Spend &amp; Devices (4)
         </button>
         <button
           type="button"
@@ -818,7 +808,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizations, DKA &amp; Prevention (4)
+          Hospitalizations &amp; DKA (4)
         </button>
         <button
           type="button"
@@ -829,7 +819,7 @@
           tabindex="-1"
           data-chart-group="pracoviste"
         >
-          Care Sites, Specialties &amp; Commuting (6)
+          Clinics &amp; Commuting (6)
         </button>
       </div>
 
@@ -1707,7 +1697,7 @@
             <h2>Pediatric 5-year age bands: preschoolers lead in pumps (2015–2025)</h2>
             <p class="chart-deck">
               In 2015, preschoolers aged 0–4 had half the insulin pump share of teenagers. With
-              hybrid closed-loop systems, the gradient inverted: nearly three quarters of
+              hybrid closed-loop systems, the gradient inverted: nearly three-quarters of
               preschoolers now use a pump compared with half of 15–19-year-olds.
             </p>
             <ul class="chart-stats">
@@ -1914,10 +1904,10 @@
               Normalized to CZSO mid-year population denominators (OBY02D, July 1, 2025),
               insulin-only prevalence in youth aged 0–19 (T1D proxy) is uniform across all 14 Czech
               regions at
-              <strong>204 to 251 per 100,000 inhabitants</strong> (roughly 1 in 440 children and By
-              contrast, all-age insulin-only prevalence retains a pronounced west-to-east gradient
-              (Prague 441 vs. Olomouc 755 per 100,000) even after removing age-structure differences
-              via direct
+              <strong>204 to 251 per 100,000 inhabitants</strong> (roughly 1 in 440 children and
+              adolescents). By contrast, all-age insulin-only prevalence retains a pronounced
+              west-to-east gradient (Prague 441 vs. Olomouc 755 per 100,000) even after removing
+              age-structure differences via direct
               <strong>European Standard Population 2013</strong>
               standardization; this adult gradient is driven primarily by insulin-treated type 2
               diabetes, not T1D.
@@ -3394,21 +3384,21 @@
 
         <section id="section-cds-networks" class="chart-section" data-chart-group="pracoviste">
           <article class="chart-article">
-            <h2>Guaranteed ČDS care networks across 14 regions: team-care coverage &amp; gaps</h2>
+            <h2>ČDS-accredited specialist care networks across 14 regions: coverage &amp; gaps</h2>
             <p class="chart-deck">
-              While accredited podiatry clinics (45) and educational workplaces (46) operate in all
-              14 Czech regions, ČDS psychological anchor points (29) are absent in 3 regions and
-              expanded clinics with an embedded nutrition therapist (11) are still absent in 8 of 14
-              regions.
+              While accredited podiatry clinics (45) and diabetes education clinics (46) operate in
+              all 14 Czech regions, designated ČDS psychology clinics (29) are absent in 3 regions
+              and expanded clinics with an embedded nutrition therapist (11) are still absent in 8
+              of 14 regions.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">ČDS podiatry &amp; education</span>
                 <span class="chart-stat-val">45 / 46</span>
-                <span class="chart-stat-label">workplaces across all 14 Czech regions</span>
+                <span class="chart-stat-label">care sites across all 14 Czech regions</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Psychological anchor points</span>
+                <span class="chart-stat-kicker">Designated psychology clinics</span>
                 <span class="chart-stat-val">29 (11 of 14 regions)</span>
                 <span class="chart-stat-label"
                   >0 in South Bohemia, Karlovy Vary &amp; Pardubice</span
@@ -3510,78 +3500,100 @@
     </main>
 
     <footer>
-      <div class="wrap footer-grid">
-        <div class="footer-about">
-          <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+            <p>
+              Independent open-data publication on Czech type 1 diabetes care with zero commercial
+              sponsorship. Every figure can be recomputed from official ÚZIS ČR, CZSO, VZP ČR, and
+              SÚKL registers.
+            </p>
+            <p class="footer-review-note">
+              Feedback from clinicians and biostatisticians is welcome via
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub Issues&nbsp;↗</a
+              >
+              or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Portal</h3>
+            <ul class="footer-col-list" aria-label="Portal pages">
+              <li><a href="./index.html">Overview &amp; Charts</a></li>
+              <li><a href="./devices.html">Devices &amp; Cap</a></li>
+              <li><a href="./districts.html">77 Districts</a></li>
+              <li><a href="./methodology.html">Methodology &amp; Data</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Documentation</h3>
+            <ul class="footer-col-list" aria-label="Documentation and standards">
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Methodology (GitHub)&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Data Card&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.en.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Legal framework&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./methodology.html#glossary">Glossary</a></li>
+              <li>
+                <a href="./methodology.html#privacy-and-accessibility"
+                  >Privacy &amp; accessibility</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Project</h3>
+            <ul class="footer-col-list" aria-label="Citations and related sites">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Cite dataset
+                </button>
+              </li>
+              <li><a href="./methodology.html#press">Press</a></li>
+              <li>
+                <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
+                  >Life with T1D&nbsp;↗</a
+                >
+              </li>
+              <li><a href="../index.html" lang="cs" hreflang="cs">Česká verze</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>Sources: ÚZIS ČR, CZSO, VZP ČR, SÚKL · Small-cell suppression &lt;&nbsp;5 SDC</p>
           <p>
-            Independent open-data publication on Czech type 1 diabetes care with zero commercial
-            sponsorship. Primary data: ÚZIS ČR, CZSO, VZP ČR, and SÚKL. Data:
+            Data:
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
               rel="noopener noreferrer"
               >CC BY 4.0</a
-            >, code: MIT. Not medical or reimbursement advice.
-          </p>
-          <p class="footer-review-note">
-            Methodological feedback from clinicians and biostatisticians is welcome via
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub Issues ↗</a
             >
-            or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            · Code: MIT · Not medical or reimbursement advice.
           </p>
-        </div>
-        <div class="footer-nav-col">
-          <ul class="footer-links" aria-label="Footer links">
-            <li><a href="./devices.html">Devices &amp; Cap</a></li>
-            <li><a href="./districts.html">77 Districts</a></li>
-            <li><a href="./methodology.html">Methodology &amp; Data</a></li>
-            <li><a href="./methodology.html#press">Press</a></li>
-            <li><a href="./methodology.html#glossary">Glossary</a></li>
-            <li>
-              <button type="button" class="footer-cite-btn" data-cite-modal-open>
-                Cite (APA / BibTeX)
-              </button>
-            </li>
-          </ul>
-          <ul
-            class="footer-links footer-links-secondary"
-            aria-label="GitHub archive and companion sites"
-          >
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >METHODOLOGY.md ↗</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                >DATA_CARD.en.md ↗</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
-                target="_blank"
-                rel="noopener noreferrer"
-                >CITATION.cff ↗</a
-              >
-            </li>
-            <li>
-              <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-                >Life with T1D (public guide) ↗</a
-              >
-            </li>
-            <li><a href="../index.html" lang="cs" hreflang="cs">Česká verze</a></li>
-          </ul>
         </div>
       </div>
     </footer>

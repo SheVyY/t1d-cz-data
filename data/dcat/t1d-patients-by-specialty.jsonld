@@ -1,6 +1,6 @@
 {
   "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
-  "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-patients-by-specialty.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-patients-by-specialty.jsonld",
   "typ": "Datová sada",
   "název": {
     "cs": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025)",
@@ -10,7 +10,7 @@
     "cs": "16letý přehled přesného počtu unikátních pacientů, kterým byla v daném kalendářním roce vykázána hlavní diagnóza E10 v dané smluvní odbornosti (ÚZIS NRHZS NR-04-79: živá sada 2021–2025 + neměnné archivy 2020 a 2010–2019), napříč 30 ověřenými odbornostmi v 6 funkčních skupinách (diabetologie, primární péče, screening komplikací, psychologie/nutrice/gynekologie/klinická farmacie, urgentní a lůžková péče, diagnostika a ošetřovatelská péče). METODIKA ÚZIS (NR-04-79): Na rozdíl od sady NR-04-78 (která uvádí unikátní pacienty jen v rámci jednotlivého kódu výkonu) je NR-04-79 na straně ÚZIS ČR přímo deduplikována na jednoho pojištěnce v kombinaci (rok, odbornost, 3znaková hlavní diagnóza E10). Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi, protože tentýž pacient v jednom roce navštíví diabetologa i očního lékaře nebo laboratoř. U dospělých odrážejí počty pod E10 také historický překryv kódování u části inzulinem léčeného diabetu 2. typu (postupný pokles v odbornosti 103 z 86 033 v roce 2010 na 53 353 v roce 2025 odpovídá zpřesňování kódování E10 vs. E11). Nízký počet pacientů pod hlavní diagnózou E10 u klinické psychologie (901: 26 osob v roce 2025) a samostatných nutričních terapeutů (916: 91 osob v roce 2025) odráží jak úzkou síť těchto pracovišť, tak vykazování psychologické péče pod diagnózami F43/F54 a nutriční péče v rozšířených diabetologických ambulancích pod odborností 103. Všechny buňky s 1 až 4 pacienty jsou skryty na null pod < 5 SDC.",
     "en": "UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
   },
-  "poskytovatel": "https://github.com/SheVyY#publisher",
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
     "typ": "Organizace",
     "jméno": {
@@ -51,17 +51,17 @@
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "distribuce": [
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-patients-by-specialty.jsonld#dist-csv",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-patients-by-specialty.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025) (CSV UTF-8)",
         "en": "UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025) (CSV UTF-8)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-patients-by-specialty.csv",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-patients-by-specialty.csv",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.csv",
       "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
       "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
-      "schéma": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-patients-by-specialty.csv-metadata.json",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.csv-metadata.json",
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
@@ -71,14 +71,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-patients-by-specialty.jsonld#dist-parquet",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-patients-by-specialty.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025) (Apache Parquet)",
         "en": "UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025) (Apache Parquet)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-patients-by-specialty.parquet",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-patients-by-specialty.parquet",
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-patients-by-specialty.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-patients-by-specialty.parquet",
       "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
       "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
       "podmínky_užití": {
@@ -90,14 +90,14 @@
       }
     },
     {
-      "iri": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/dcat/t1d-patients-by-specialty.jsonld#dist-json",
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-patients-by-specialty.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025) (JSON)",
         "en": "UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025) (JSON)"
       },
-      "přístupové_url": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-patients-by-specialty.json",
-      "soubor_ke_stažení": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/processed/t1d-patients-by-specialty.json",
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.json",
       "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
       "typ_média": "http://www.iana.org/assignments/media-types/application/json",
       "podmínky_užití": {
