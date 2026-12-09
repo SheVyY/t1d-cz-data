@@ -171,7 +171,7 @@ const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
       figLink.textContent = IS_EN ? `Fig. ${num}` : `Obr. ${num}`;
       figLink.setAttribute(
         "aria-label",
-        IS_EN ? `Direct link to Figure ${num}` : `Přímý odkaz na obrázek ${num}`
+        IS_EN ? `Fig. ${num}: direct link` : `Obr. ${num}: přímý odkaz`
       );
       figRow.appendChild(figLink);
       article.insertBefore(figRow, h2);
@@ -180,6 +180,10 @@ const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
     const pngBtn = sec.querySelector(".png-btn");
     if (pngBtn && (pngBtn.textContent || "").trim() === "PNG") {
       pngBtn.textContent = "PNG 2×";
+      const curAria = pngBtn.getAttribute("aria-label");
+      if (curAria && !curAria.includes("PNG 2×")) {
+        pngBtn.setAttribute("aria-label", curAria.replace(/\bPNG\b/, "PNG 2×"));
+      }
     }
 
     const actions = sec.querySelector(".chart-footer .chart-actions");
@@ -210,8 +214,8 @@ const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
       ghSpec.setAttribute(
         "aria-label",
         IS_EN
-          ? `View Figure ${num} Vega-Lite specification on GitHub`
-          : `Zobrazit zdrojovou specifikaci obrázku ${num} na GitHubu`
+          ? `GitHub spec: Figure ${num} Vega-Lite specification`
+          : `GitHub: zdrojová specifikace obrázku ${num}`
       );
       const citeBtn = actions.querySelector(".cite-btn");
       if (citeBtn) {
@@ -1375,7 +1379,7 @@ function setDistrictViewMode(mode, { announce = false } = {}) {
   districtViewMode = safe;
   const workspace = document.getElementById("district-workspace");
   if (workspace) workspace.setAttribute("data-district-view", safe);
-  for (const btn of document.querySelectorAll("[data-district-view]")) {
+  for (const btn of document.querySelectorAll(".district-view-btn[data-district-view]")) {
     const selected = btn.getAttribute("data-district-view") === safe;
     btn.setAttribute("aria-selected", selected ? "true" : "false");
     btn.setAttribute("tabindex", selected ? "0" : "-1");
@@ -1671,7 +1675,7 @@ function renderDistrictRows() {
   }
 }
 
-const districtViewBtns = [...document.querySelectorAll("[data-district-view]")];
+const districtViewBtns = [...document.querySelectorAll(".district-view-btn[data-district-view]")];
 if (districtViewBtns.length > 0) {
   districtViewBtns.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
@@ -2179,7 +2183,7 @@ function enhanceCustomSelect(selectEl) {
   titleSpan.className = "cselect-trigger-title";
   const metaSpan = document.createElement("span");
   metaSpan.className = "cselect-trigger-meta";
-  labelWrap.append(titleSpan, metaSpan);
+  labelWrap.append(titleSpan, document.createTextNode(" "), metaSpan);
   trigger.append(labelWrap, createSvgIcon("M4.25 6.25L8 10L11.75 6.25", "cselect-chevron"));
 
   const popover = document.createElement("div");
@@ -2350,8 +2354,17 @@ function enhanceCustomSelect(selectEl) {
   const sync = () => {
     syncMode();
     const selectedOpt = selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
-    titleSpan.textContent = selectedOpt ? (selectedOpt.textContent || "").trim() : "";
-    metaSpan.textContent = selectedOpt ? selectedOpt.getAttribute("data-meta") || "" : "";
+    const selectedTitle = selectedOpt ? (selectedOpt.textContent || "").trim() : "";
+    const selectedMeta = selectedOpt ? selectedOpt.getAttribute("data-meta") || "" : "";
+    titleSpan.textContent = selectedTitle;
+    metaSpan.textContent = selectedMeta;
+    if (accessibleName) {
+      const visibleParts = [selectedTitle, selectedMeta].filter(Boolean).join(" ");
+      trigger.setAttribute(
+        "aria-label",
+        visibleParts ? `${accessibleName}: ${visibleParts}` : accessibleName
+      );
+    }
     trigger.disabled = Boolean(selectEl.disabled);
     if (!popover.hidden) renderOptions(searchBox.value);
   };

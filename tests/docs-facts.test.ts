@@ -11,6 +11,9 @@ const OUT_DIR = path.join(ROOT, "data", "processed");
 const text = async (rel: string) =>
   (await readFile(path.join(ROOT, rel), "utf8")).replace(/\s+/g, " ");
 
+const plainText = async (rel: string) =>
+  (await text(rel)).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
 async function table<T = Record<string, unknown>>(name: string): Promise<T[]> {
   const parsed = JSON.parse(await readFile(path.join(OUT_DIR, `${name}.json`), "utf8")) as {
     rows: T[];
@@ -61,8 +64,8 @@ test("clinic counts quoted in METHODOLOGY, SOURCES, the web and both chart 05 la
       `Mapa ${total} diabetologických pracovišť (${adult} dospělých, ${paed} s přesným`,
     ],
     ["docs/metodika.html", `${total} pracovišť diabetologie (${paed} dětských, ${both} smíšených)`],
-    ["docs/index.html", `<span class="chart-stat-val">${adult} / ${paed}</span>`],
-    ["docs/en/index.html", `<span class="chart-stat-val">${adult} / ${paed}</span>`],
+    ["docs/index.html", `${adult} / ${paed}`],
+    ["docs/en/index.html", `${adult} / ${paed}`],
     ["docs/index.html", `z toho ${both} smíšených`],
     ["docs/en/index.html", `including ${both} hospital sites serving both`],
     [
@@ -70,7 +73,8 @@ test("clinic counts quoted in METHODOLOGY, SOURCES, the web and both chart 05 la
       `**\`${total}\`** registrovaných míst (\`${adult}\` dospělých, \`${paed}\` s přesným`,
     ],
   ] as const) {
-    assert.ok((await text(file)).includes(expected), `${file} should say "${expected}"`);
+    const content = file.endsWith(".html") ? await plainText(file) : await text(file);
+    assert.ok(content.includes(expected), `${file} should say "${expected}"`);
   }
 
   // Chart 05: the Czech spec names the regions with no paediatric site; the English spec is
@@ -148,12 +152,12 @@ test("commuting shares quoted in METHODOLOGY, both READMEs and the web match t1d
     )
   );
 
-  const webCs = await text("docs/index.html");
-  const webEn = await text("docs/en/index.html");
-  assert.ok(webCs.includes(`<strong>${cs(cgm)} % balení CGM/FGM senzorů</strong>`), "web cs CGM");
-  assert.ok(webCs.includes(`<strong>${cs(pump)} % inzulinových pump</strong>`), "web cs pumps");
-  assert.ok(webEn.includes(`<strong>${en(cgm)}% of reimbursed CGM/FGM`), "web en CGM");
-  assert.ok(webEn.includes(`<strong>${en(pump)}% of insulin pumps</strong>`), "web en pumps");
+  const webCs = await plainText("docs/index.html");
+  const webEn = await plainText("docs/en/index.html");
+  assert.ok(webCs.includes(`${cs(cgm)} % balení CGM/FGM senzorů`), "web cs CGM");
+  assert.ok(webCs.includes(`${cs(pump)} % inzulinových pump`), "web cs pumps");
+  assert.ok(webEn.includes(`${en(cgm)}% of reimbursed CGM/FGM`), "web en CGM");
+  assert.ok(webEn.includes(`${en(pump)}% of insulin pumps`), "web en pumps");
   const districts: [cs: string, en: string][] = [
     ["Praha-západ", "Prague-West"],
     ["Rokycany", "Rokycany"],

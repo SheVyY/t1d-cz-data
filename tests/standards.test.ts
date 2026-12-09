@@ -230,11 +230,13 @@ test("every published CSV matches its canonical schema 1:1 and has CSVW + Parque
   const outDir = path.join(process.cwd(), "data", "processed");
   const parquetDir = path.join(process.cwd(), "data", "parquet");
   const pkgPath = path.join(process.cwd(), "data", "datapackage.json");
-  const hasExport = await exists(pkgPath);
+  assert.equal(await exists(pkgPath), true, "missing data/datapackage.json");
 
+  let checked = 0;
   for (const spec of DATASET_SCHEMAS) {
     const csvPath = path.join(outDir, `${spec.name}.csv`);
-    if (!(await exists(csvPath))) continue;
+    assert.equal(await exists(csvPath), true, `missing published CSV: ${spec.name}.csv`);
+    checked += 1;
     const firstLine = (await readFile(csvPath, "utf8")).split(/\r?\n/)[0] ?? "";
     const actualHeaders = splitCsvLine(firstLine, ",");
     const expectedHeaders = spec.fields.map((f) => f.name);
@@ -244,23 +246,21 @@ test("every published CSV matches its canonical schema 1:1 and has CSVW + Parque
       `CSV header drift detected in ${spec.name}.csv`
     );
 
-    if (hasExport) {
-      assert.equal(
-        await exists(path.join(outDir, `${spec.name}.csv-metadata.json`)),
-        true,
-        `missing CSVW sidecar for ${spec.name}`
-      );
-      assert.equal(
-        await exists(path.join(parquetDir, `${spec.name}.parquet`)),
-        true,
-        `missing Parquet file for ${spec.name}`
-      );
-      assert.equal(
-        await exists(path.join(process.cwd(), "data", "dcat", `${spec.name}.jsonld`)),
-        true,
-        `missing DCAT-AP-CZ LKOD dataset file for ${spec.name}`
-      );
-    }
+    assert.equal(
+      await exists(path.join(outDir, `${spec.name}.csv-metadata.json`)),
+      true,
+      `missing CSVW sidecar for ${spec.name}`
+    );
+    assert.equal(
+      await exists(path.join(parquetDir, `${spec.name}.parquet`)),
+      true,
+      `missing Parquet file for ${spec.name}`
+    );
+    assert.equal(
+      await exists(path.join(process.cwd(), "data", "dcat", `${spec.name}.jsonld`)),
+      true,
+      `missing DCAT-AP-CZ LKOD dataset file for ${spec.name}`
+    );
 
     // Strict DIA / data.gov.cz cell-level CSV validation:
     // - exact column count on every row
@@ -319,40 +319,42 @@ test("every published CSV matches its canonical schema 1:1 and has CSVW + Parque
 
     // Verify JSON encodes empty nullable text/date fields as `null`, matching Parquet NULL (#117).
     const jsonPath = path.join(outDir, `${spec.name}.json`);
-    if (await exists(jsonPath)) {
-      const parsed = JSON.parse(await readFile(jsonPath, "utf8")) as {
-        rows: Record<string, unknown>[];
-      };
-      const nullableTextFields = spec.fields
-        .filter((f) => f.nullable && (f.type === "string" || f.type === "date"))
-        .map((f) => f.name);
-      for (let rIdx = 0; rIdx < parsed.rows.length; rIdx++) {
-        const row = parsed.rows[rIdx]!;
-        for (const col of nullableTextFields) {
-          assert.notEqual(
-            row[col],
-            "",
-            `${spec.name}.json row ${rIdx + 1} col ${col}: nullable text must be null, not ""`
-          );
-        }
+    assert.equal(await exists(jsonPath), true, `missing published JSON: ${spec.name}.json`);
+    const parsed = JSON.parse(await readFile(jsonPath, "utf8")) as {
+      rows: Record<string, unknown>[];
+    };
+    const nullableTextFields = spec.fields
+      .filter((f) => f.nullable && (f.type === "string" || f.type === "date"))
+      .map((f) => f.name);
+    for (let rIdx = 0; rIdx < parsed.rows.length; rIdx++) {
+      const row = parsed.rows[rIdx]!;
+      for (const col of nullableTextFields) {
+        assert.notEqual(
+          row[col],
+          "",
+          `${spec.name}.json row ${rIdx + 1} col ${col}: nullable text must be null, not ""`
+        );
       }
     }
 
     // Per W3C CSVW §5.5, standalone single-table sidecars must NOT declare cross-file foreignKeys
     // pointing outside a Table Group (relational foreignKeys live in Frictionless datapackage.json).
-    if (hasExport) {
-      const csvw = JSON.parse(
-        await readFile(path.join(outDir, `${spec.name}.csv-metadata.json`), "utf8")
-      ) as { tableSchema?: { foreignKeys?: unknown[] } };
-      assert.equal(
-        csvw.tableSchema?.foreignKeys,
-        undefined,
-        `${spec.name}.csv-metadata.json must not declare cross-file foreignKeys outside a CSVW Table Group (§5.5)`
-      );
-    }
+    const csvw = JSON.parse(
+      await readFile(path.join(outDir, `${spec.name}.csv-metadata.json`), "utf8")
+    ) as { tableSchema?: { foreignKeys?: unknown[] } };
+    assert.equal(
+      csvw.tableSchema?.foreignKeys,
+      undefined,
+      `${spec.name}.csv-metadata.json must not declare cross-file foreignKeys outside a CSVW Table Group (§5.5)`
+    );
   }
+  assert.equal(
+    checked,
+    DATASET_SCHEMAS.length,
+    `expected all ${DATASET_SCHEMAS.length} datasets to be checked, checked ${checked}`
+  );
 
-  if (hasExport) {
+  {
     assert.equal(await exists(path.join(outDir, "codebook.csv")), true, "missing codebook.csv");
     assert.equal(await exists(path.join(outDir, "codelists.csv")), true, "missing codelists.csv");
 

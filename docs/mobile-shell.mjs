@@ -168,7 +168,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
   const title = document.createElement("h2");
   title.id = "mobile-more-title";
   title.className = "sheet-title";
-  title.textContent = isEn ? "More & appearance" : "Další odkazy a vzhled";
+  title.textContent = isEn ? "More" : "Více";
 
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
@@ -181,47 +181,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
   const body = document.createElement("div");
   body.className = "sheet-body";
 
-  // Appearance 3-way selector
-  const themeGroup = document.createElement("div");
-  themeGroup.className = "sheet-section";
-  const themeLbl = document.createElement("p");
-  themeLbl.className = "sheet-section-label";
-  themeLbl.textContent = isEn ? "Appearance" : "Vzhled stránky";
-  const themeRow = document.createElement("div");
-  themeRow.className = "sheet-theme-group";
-  themeRow.setAttribute("role", "group");
-  themeRow.setAttribute("aria-label", themeLbl.textContent);
-
-  const choices = isEn
-    ? [
-        ["system", "System"],
-        ["light", "Light"],
-        ["dark", "Dark"],
-      ]
-    : [
-        ["system", "Systém"],
-        ["light", "Světlý"],
-        ["dark", "Tmavý"],
-      ];
-  for (const [val, text] of choices) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "sheet-theme-btn";
-    b.setAttribute("data-theme-choice", val);
-    b.setAttribute("aria-pressed", "false");
-    b.textContent = text;
-    b.addEventListener("click", () => setThemePreference(val, { isEn, announceStatus }));
-    themeRow.appendChild(b);
-  }
-  themeGroup.append(themeLbl, themeRow);
-
-  // Links list
-  const linksSection = document.createElement("div");
-  linksSection.className = "sheet-section";
-  const linksLbl = document.createElement("p");
-  linksLbl.className = "sheet-section-label";
-  linksLbl.textContent = isEn ? "Downloads & companion links" : "Soubory a odkazy";
-
+  // Primary links & actions first so the user reaches destinations immediately.
   const ul = document.createElement("ul");
   ul.className = "sheet-links";
 
@@ -237,7 +197,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
   citeStrong.textContent = isEn ? "Cite dataset" : "Citovat datovou sadu";
   const citeSub = document.createElement("span");
   citeSub.className = "sheet-link-meta";
-  citeSub.textContent = "APA 7 · Vancouver · BibTeX";
+  citeSub.textContent = "APA · BibTeX";
   citeLeft.append(citeStrong, citeSub);
   citeRowBtn.appendChild(citeLeft);
   citeLi.appendChild(citeRowBtn);
@@ -247,41 +207,41 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
     {
       href: sisterHref,
       label: sisterLabel,
-      meta: isEn ? "Visual guide & game" : "Průvodce a hra",
+      meta: isEn ? "Guide & game" : "Průvodce",
       external: true,
     },
     {
       href: "https://github.com/SheVyY/t1d-cz-data",
       label: "GitHub",
-      meta: isEn ? "Source code & issues" : "Zdrojový kód a podněty",
+      meta: isEn ? "Code & issues" : "Kód a podněty",
       external: true,
     },
     {
       href: `${safeRoot}/data/excel/t1d-cz-prehled.xlsx`,
-      label: isEn ? "Excel Overview (.xlsx)" : "Excel přehled (.xlsx)",
+      label: isEn ? "Excel Overview" : "Excel přehled",
       meta: isEn ? "18 sheets" : "18 listů",
       download: true,
     },
     {
       href: `${safeRoot}/data/excel/t1d-cz-data.xlsx`,
-      label: isEn ? "Full Excel (.xlsx)" : "Kompletní Excel (.xlsx)",
+      label: isEn ? "Full Excel" : "Kompletní Excel",
       meta: isEn ? "44 sheets" : "44 listů",
       download: true,
     },
     {
       href: `${docsBase}/vzp-feed.xml`,
-      label: isEn ? "VZP changes RSS/Atom" : "RSS/Atom změn VZP",
-      meta: "vzp-feed.xml",
+      label: isEn ? "VZP changes RSS" : "RSS změn VZP",
+      meta: "Atom feed",
+    },
+    {
+      href: `${methodHref}#mcp`,
+      label: isEn ? "MCP server" : "MCP server pro AI",
+      meta: isEn ? "42 tables" : "42 tabulek",
     },
     {
       href: `${docsBase}/llms.txt`,
       label: "llms.txt",
-      meta: isEn ? "AI-readable index" : "Přehled pro AI",
-    },
-    {
-      href: `${methodHref}#mcp`,
-      label: isEn ? "Read-only MCP server" : "MCP server pro AI",
-      meta: isEn ? "8 tools, 42 tables" : "8 nástrojů, 42 tabulek",
+      meta: isEn ? "For AI" : "Pro AI",
     },
   ];
 
@@ -313,9 +273,42 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
     li.appendChild(a);
     ul.appendChild(li);
   }
-  linksSection.append(linksLbl, ul);
 
-  body.append(themeGroup, linksSection);
+  // Quiet appearance 3-way selector tucked at the bottom after links.
+  const themeGroup = document.createElement("div");
+  themeGroup.className = "sheet-section sheet-section-theme";
+  const themeLbl = document.createElement("p");
+  themeLbl.className = "sheet-section-label";
+  themeLbl.textContent = isEn ? "Appearance" : "Vzhled";
+  const themeRow = document.createElement("div");
+  themeRow.className = "sheet-theme-group";
+  themeRow.setAttribute("role", "group");
+  themeRow.setAttribute("aria-label", themeLbl.textContent);
+
+  const choices = isEn
+    ? [
+        ["system", "System"],
+        ["light", "Light"],
+        ["dark", "Dark"],
+      ]
+    : [
+        ["system", "Systém"],
+        ["light", "Světlý"],
+        ["dark", "Tmavý"],
+      ];
+  for (const [val, text] of choices) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sheet-theme-btn";
+    b.setAttribute("data-theme-choice", val);
+    b.setAttribute("aria-pressed", "false");
+    b.textContent = text;
+    b.addEventListener("click", () => setThemePreference(val, { isEn, announceStatus }));
+    themeRow.appendChild(b);
+  }
+  themeGroup.append(themeLbl, themeRow);
+
+  body.append(ul, themeGroup);
   surface.append(handle, header, body);
   dialog.appendChild(surface);
   document.body.appendChild(dialog);

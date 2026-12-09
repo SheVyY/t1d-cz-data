@@ -145,29 +145,27 @@ test("calculateAnnualCgmBudget accurately models Czech 2026 shared UHS caps on r
   assert.equal(g7Lower.annualLimitCzk, 38959.84);
 
   // 4. Regression for sensor wear-day fallbacks & cross-UHS rejection (#audit):
-  const ct202 = byCode.get("5014448");
-  if (ct202) assert.equal(inferSensorWearDays(ct202), 10);
-  const ican = byCode.get("5017592");
-  if (ican) assert.equal(inferSensorWearDays(ican), 15);
-  const instinct = byCode.get("5020261");
-  if (instinct) {
-    assert.equal(inferSensorWearDays(instinct), 15);
-    const fmtInstinct = formatCgmDeviceOption(instinct, "cs");
-    assert.equal(fmtInstinct.title, "Instinct Sensor (Abbott / pro MiniMed 780G)");
-    assert.match(fmtInstinct.meta, /15 dní/);
-  }
-  const hippo = byCode.get("5018755");
-  if (hippo) {
-    assert.equal(formatCgmDeviceOption(hippo, "cs").title, "Hippo CGMS H1");
-  }
-  const g4Pump = byCode.get("5014171");
-  const g4Standalone = byCode.get("5014173");
-  if (g4Pump && g4Standalone) {
-    assert.notEqual(
-      formatCgmDeviceOption(g4Pump, "cs").title,
-      formatCgmDeviceOption(g4Standalone, "cs").title
-    );
-  }
+  // Fail loudly if any expected VZP device disappears instead of silently skipping assertions.
+  const requireDevice = (code: string): VzpDeviceRow => {
+    const found = byCode.get(code);
+    assert.ok(found, `expected VZP code ${code} in vzp-diabetes-devices.json`);
+    return found;
+  };
+  assert.equal(inferSensorWearDays(requireDevice("5014448")), 10);
+  assert.equal(inferSensorWearDays(requireDevice("5017592")), 15);
+  const instinct = requireDevice("5020261");
+  assert.equal(inferSensorWearDays(instinct), 15);
+  const fmtInstinct = formatCgmDeviceOption(instinct, "cs");
+  assert.equal(fmtInstinct.title, "Instinct Sensor (Abbott / pro MiniMed 780G)");
+  assert.match(fmtInstinct.meta, /15 dní/);
+  const hippo = requireDevice("5018755");
+  assert.equal(formatCgmDeviceOption(hippo, "cs").title, "Hippo CGMS H1");
+  const g4Pump = requireDevice("5014171");
+  const g4Standalone = requireDevice("5014173");
+  assert.notEqual(
+    formatCgmDeviceOption(g4Pump, "cs").title,
+    formatCgmDeviceOption(g4Standalone, "cs").title
+  );
   // Hardware compatibility matrix: Dexcom G7 never offers G6 transmitter; Simplera offers none;
   // Glunovo/Medtrum/G6/Guardian auto-require their matching transmitter.
   const allTx = vzp.rows.filter((r) => r.category === "cgm_transmitter_receiver");
@@ -177,23 +175,17 @@ test("calculateAnnualCgmBudget accurately models Czech 2026 shared UHS caps on r
     ["5016577"]
   );
   assert.equal(g7Compat.required, false);
-  const g6 = byCode.get("5006657");
-  if (g6) {
-    const g6Compat = getCompatibleTransmittersForSensor(g6, allTx);
-    assert.equal(g6Compat.required, true);
-    assert.equal(g6Compat.defaultCode, "5006667");
-    assert.equal(g6Compat.defaultCount, 4);
-  }
-  const medtrumA8 = byCode.get("5014467");
-  if (medtrumA8) {
-    const a8Compat = getCompatibleTransmittersForSensor(medtrumA8, allTx);
-    assert.equal(a8Compat.required, true);
-    assert.equal(a8Compat.defaultCode, "5014466");
-  }
-  const simplera = byCode.get("5017248");
-  if (simplera) {
-    assert.equal(getCompatibleTransmittersForSensor(simplera, allTx).items.length, 0);
-  }
+  const g6 = requireDevice("5006657");
+  const g6Compat = getCompatibleTransmittersForSensor(g6, allTx);
+  assert.equal(g6Compat.required, true);
+  assert.equal(g6Compat.defaultCode, "5006667");
+  assert.equal(g6Compat.defaultCount, 4);
+  const medtrumA8 = requireDevice("5014467");
+  const a8Compat = getCompatibleTransmittersForSensor(medtrumA8, allTx);
+  assert.equal(a8Compat.required, true);
+  assert.equal(a8Compat.defaultCode, "5014466");
+  const simplera = requireDevice("5017248");
+  assert.equal(getCompatibleTransmittersForSensor(simplera, allTx).items.length, 0);
   assert.equal(formatDaysCount(1, "cs"), "1 den");
   assert.equal(formatDaysCount(3, "cs"), "3 dny");
   assert.equal(formatDaysCount(5, "cs"), "5 dní");
