@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Top 15 okresů ČR podle podílu balení CGM/FGM senzorů předepsaných mimo okres bydliště pacienta v roce 2025 (ÚZIS NR-04-46), srovnáno s podílem dojíždění u inzulinových pump a s celostátními podíly ze všech 77 okresů. Skryté podíly (počty balení 1 až 4) graf nezobrazuje.",
   "title": {
     "text": "Dojíždění mimo okres za předepsáním CGM a pump (top 15, 2025)",

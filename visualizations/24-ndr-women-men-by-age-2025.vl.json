@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Ženy a muži s diabetem 1. typu podle věku (odhad, 2025)",
     "subtitle": [

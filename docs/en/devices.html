@@ -2,7 +2,8 @@
 <html lang="en" data-root-prefix="../..">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow" />
     <meta
@@ -19,7 +20,8 @@
       href="https://data.sjednickou.cz/docs/pomucky.html"
     />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b141a" />
     <meta
       name="description"
       content="2026 Czech statutory annual CGM reimbursement cap calculator, live VZP ČR Group 05 sensors, transmitters, and insulin pump copays, and monthly reimbursement changelog."
@@ -74,28 +76,86 @@
       <div class="wrap">
         <nav aria-label="Main navigation">
           <a class="brand" href="./index.html">t1d-cz-data</a>
-          <div class="nav-links">
-            <a href="./index.html">Overview &amp; Charts</a>
-            <a href="./devices.html" aria-current="page">Devices &amp; Cap</a>
-            <a href="./districts.html">77 Districts</a>
-            <a href="./methodology.html">Methodology &amp; Data</a>
+          <div class="nav-links nav-primary">
+            <a href="./index.html"
+              ><span class="label-full">Overview &amp; Charts</span
+              ><span class="label-short">Overview</span></a
+            >
+            <a href="./devices.html" aria-current="page"
+              ><span class="label-full">Devices &amp; Cap</span
+              ><span class="label-short">Devices</span></a
+            >
+            <a href="./districts.html"
+              ><span class="label-full">77 Districts</span
+              ><span class="label-short">77 Districts</span></a
+            >
+            <a href="./methodology.html"
+              ><span class="label-full">Methodology &amp; Data</span
+              ><span class="label-short">Methodology</span></a
+            >
+          </div>
+          <div class="nav-utils">
             <span class="nav-sep" aria-hidden="true"></span>
-            <a href="../pomucky.html" lang="cs" hreflang="cs" aria-label="Přepnout do české verze">
+            <a
+              class="nav-lang"
+              href="../pomucky.html"
+              lang="cs"
+              hreflang="cs"
+              aria-label="Přepnout do české verze"
+            >
               <svg
                 class="nav-icon"
                 viewBox="0 0 16 16"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.35"
+                stroke-width="1.5"
                 aria-hidden="true"
               >
                 <circle cx="8" cy="8" r="6.25" />
                 <ellipse cx="8" cy="8" rx="2.8" ry="6.25" />
                 <path d="M2 8h12M2.8 5h10.4M2.8 11h10.4" />
               </svg>
-              <span>Česky</span>
+              <span class="label-full">Česky</span>
+              <span class="label-short">CS</span>
             </a>
+            <button
+              type="button"
+              class="nav-icon-btn"
+              data-theme-toggle
+              aria-pressed="false"
+              aria-label="Toggle dark or light mode"
+            >
+              <svg
+                class="nav-icon icon-moon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M13.2 10.6A5.6 5.6 0 0 1 5.4 2.8a5.8 5.8 0 1 0 7.8 7.8Z" />
+              </svg>
+              <svg
+                class="nav-icon icon-sun"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                hidden
+              >
+                <circle cx="8" cy="8" r="3" />
+                <path
+                  d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"
+                />
+              </svg>
+            </button>
             <a
+              class="nav-github"
               href="https://github.com/SheVyY/t1d-cz-data"
               target="_blank"
               rel="noopener noreferrer"
@@ -106,8 +166,23 @@
                   d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
                 />
               </svg>
-              <span>GitHub</span>
+              <span class="label-full">GitHub</span>
             </a>
+            <button
+              type="button"
+              class="nav-more-btn"
+              data-mobile-sheet-open
+              aria-haspopup="dialog"
+              aria-controls="mobile-more-sheet"
+              aria-expanded="false"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <circle cx="3.2" cy="8" r="1.25" />
+                <circle cx="8" cy="8" r="1.25" />
+                <circle cx="12.8" cy="8" r="1.25" />
+              </svg>
+              <span>More</span>
+            </button>
           </div>
         </nav>
       </div>
@@ -142,315 +217,436 @@
       </div>
     </header>
 
-    <main id="main" class="wrap">
-      <section aria-labelledby="cgm-calc-heading">
-        <div class="calc-panel" id="cgm-kalkulacka">
-          <h2 id="cgm-calc-heading">2026 Shared Annual CGM Cap Calculator (Czech UHS)</h2>
-          <p class="calc-intro">
-            Pick a sensor (and an optional transmitter or receiver) to estimate how many days of a
-            365-day year fit within the shared annual public cap, along with the maximum
-            out-of-pocket cost at statutory ceiling prices.
-          </p>
-          <div class="calc-controls">
-            <label class="calc-field calc-field-span-4">
-              <span>CGM / FGM sensor (VZP 2026)</span>
-              <select id="calc-sensor" class="filter-select"></select>
-            </label>
-            <label class="calc-field">
-              <span>Wear per sensor (days)</span>
-              <input
-                id="calc-wear-days"
-                class="filter-input"
-                type="number"
-                min="1"
-                max="30"
-                step="1"
-                value="14"
-              />
-            </label>
-            <label class="calc-field calc-field-wide">
-              <span>Transmitter / receiver from shared cap</span>
-              <select id="calc-transmitter" class="filter-select">
-                <option value="">None (phone only / already owned)</option>
-              </select>
-            </label>
-            <label class="calc-field calc-field-narrow">
-              <span>Units / yr</span>
-              <select id="calc-tx-count" class="filter-select">
-                <option value="0" selected>0</option>
-                <option value="1">1 (annual)</option>
-                <option value="4">4 (quarterly)</option>
-              </select>
-            </label>
-            <label class="calc-field" id="calc-tier-wrap">
-              <span>Indication tier (rtCGM 05.02.05.01)</span>
-              <select id="calc-tier" class="filter-select">
-                <option value="standard">T1D &amp; post-transplant (53,144 CZK)</option>
-                <option value="lower_11_14">Non-T1D / escalation (38,959.84 CZK)</option>
-              </select>
-            </label>
-          </div>
-          <div id="calc-verdict" class="calc-verdict" aria-live="polite"></div>
-          <div class="calc-results" id="calc-results" aria-live="polite" aria-atomic="true">
-            <div class="calc-metric">
-              <span class="calc-label">Annual public cap (incl. VAT)</span>
-              <strong class="calc-value" id="calc-out-limit">-</strong>
-              <span class="calc-sub" id="calc-out-uhs"></span>
-            </div>
-            <div class="calc-metric">
-              <span class="calc-label">Covered by public cap</span>
-              <strong class="calc-value" id="calc-out-days">-</strong>
-              <span class="calc-sub" id="calc-out-packs"></span>
-            </div>
-            <div class="calc-metric">
-              <span class="calc-label">Cap used</span>
-              <strong class="calc-value" id="calc-out-used">-</strong>
-              <span class="calc-sub" id="calc-out-unused"></span>
-            </div>
-            <div class="calc-metric">
-              <span class="calc-label">Est. max annual out-of-pocket</span>
-              <strong class="calc-value" id="calc-out-cost">-</strong>
-              <span class="calc-sub" id="calc-out-cost-detail"></span>
-            </div>
-          </div>
-          <p class="calc-note">
-            Indicative estimate based on statutory maximum prices in VZP Group 05 (whole packs).
-            Actual pharmacy prices may be lower and insurers offer prevention-fund grants.
-            <strong>In the first calendar year of starting reimbursed CGM</strong>, the annual cap
-            is prorated by start month. Always confirm eligibility with your diabetologist and
-            insurer.
-          </p>
-        </div>
-      </section>
-
-      <section id="senzory-vzp" aria-labelledby="senzory-vzp-heading">
-        <h2 id="senzory-vzp-heading">Reimbursed Czech VZP Device Catalog (Group 05)</h2>
-        <p class="section-intro">
-          <strong>0 CZK per pack does not mean 0 CZK per year:</strong> the annual cap is shared
-          across sensors, transmitters, and receivers. Use the “Calculate annual cap ↑” button on
-          any sensor below to load it into the calculator above.
-        </p>
-
-        <div class="category-tabs" role="tablist" aria-label="VZP device categories">
-          <button
-            type="button"
-            class="vzp-tab"
-            role="tab"
-            aria-selected="true"
-            tabindex="0"
-            data-vzp-category="cgm_sensor"
-          >
-            CGM / FGM sensors
-          </button>
-          <button
-            type="button"
-            class="vzp-tab"
-            role="tab"
-            aria-selected="false"
-            tabindex="-1"
-            data-vzp-category="cgm_transmitter_receiver"
-          >
-            Transmitters &amp; receivers
-          </button>
-          <button
-            type="button"
-            class="vzp-tab"
-            role="tab"
-            aria-selected="false"
-            tabindex="-1"
-            data-vzp-category="insulin_pump"
-          >
-            Insulin pumps (incl. copays)
-          </button>
-        </div>
-
-        <div class="filter-bar" role="search" aria-label="Filter reimbursed VZP devices">
-          <label class="sr-only" for="vzp-search">Search device, brand, or distributor</label>
-          <input
-            id="vzp-search"
-            class="filter-input"
-            type="search"
-            placeholder="Search device, brand, or distributor (e.g. Dexcom, Libre, Tandem, MiniMed)…"
-          />
-          <label class="filter-check">
-            <input id="vzp-zero-only" type="checkbox" />
-            0 CZK pack copay only
-          </label>
-          <button type="button" id="vzp-reset-filters" class="reset-filter-btn" hidden>
-            Clear filters
-          </button>
-          <button type="button" id="vzp-export-csv" class="export-csv-btn">
-            Export selection (CSV)
-          </button>
-          <span class="filter-count" id="vzp-count" aria-live="polite"></span>
-        </div>
-        <p class="scroll-hint">Scroll horizontally to view all columns.</p>
-        <div
-          class="table-wrap table-wrap-scroll"
+    <main id="main" class="wrap wrap-devices">
+      <div class="devices-pane-switch" role="tablist" aria-label="Mobile view">
+        <button
+          type="button"
+          class="devices-pane-btn"
+          role="tab"
+          aria-selected="true"
           tabindex="0"
-          role="region"
+          data-devices-pane="catalog"
+        >
+          VZP Catalog
+        </button>
+        <button
+          type="button"
+          class="devices-pane-btn"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-devices-pane="calculator"
+        >
+          Calculator
+        </button>
+      </div>
+
+      <div class="devices-workspace" data-mobile-pane="catalog">
+        <section
+          id="senzory-vzp"
+          class="devices-catalog-pane"
           aria-labelledby="senzory-vzp-heading"
         >
-          <table aria-labelledby="senzory-vzp-heading">
-            <thead>
-              <tr>
-                <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="name">
-                    Name &amp; specification (pack / days)
-                  </button>
-                </th>
-                <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="vzp_code">VZP code</button>
-                </th>
-                <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="manufacturer_name">
-                    Manufacturer / distributor
-                  </button>
-                </th>
-                <th scope="col" aria-sort="ascending">
-                  <button type="button" class="sort-btn" data-sort="reimbursement_group">
-                    UHS / pack
-                  </button>
-                </th>
-                <th scope="col" class="num" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="reimbursement_czk">
-                    Reimbursement / pack
-                  </button>
-                </th>
-                <th scope="col" class="num" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="max_copay_czk">
-                    Max copay / pack
-                  </button>
-                </th>
-                <th scope="col" class="num" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="annual_uhs_limit_czk">
-                    Annual cap / cycle
-                  </button>
-                </th>
-              </tr>
-            </thead>
-            <tbody id="vzp-cgm-body">
-              <tr>
-                <td colspan="7">Loading VZP device catalog…</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+          <h2 id="senzory-vzp-heading">Reimbursed Czech VZP Device Catalog (Group 05)</h2>
+          <p class="section-intro">
+            <strong>0 CZK per pack does not mean 0 CZK per year:</strong> the annual cap is shared
+            across sensors, transmitters, and receivers. Use the “Calculate annual cap →” button on
+            any sensor below to load it into the calculator.
+          </p>
 
-        <details class="method-note">
-          <summary>How 2026 shared caps, prior authorization, and insulin pumps work</summary>
-          <div class="method-note-body">
-            <p>
-              <strong>Shared annual CGM caps (incl. 12% VAT):</strong> for people with T1D (adults,
-              children, and pregnant patients) and patients after pancreas, islet, or kidney
-              transplant or pancreatectomy, the statutory cap is <strong>53,144 CZK</strong> for
-              real-time CGM (<code>05.02.05.01</code>) and <strong>36,433.84 CZK</strong> for basic
-              CGM/isCGM (<code>05.02.04.02</code>). A lower <strong>38,959.84 CZK</strong> tier
-              applies to selected non-T1D indications (including non-T1D youth/pregnancy and
-              escalations). The two CGM groups cannot be combined. For T1D, the reduced annual
-              test-strip quota applies <strong>only to <code>05.02.04.02</code></strong> (FGM /
-              limited CGM: 100 strips/year for adults 19+, 300/year for children up to age 18); full
-              rtCGM (<code>05.02.05.01</code>, rows 7–10 for T1D and transplant patients)
-              <strong>does not reduce</strong> test strips (1,500/year for adults and 2,500/year for
-              children remain), while the 400 strips/year limit in <code>05.02.05.01</code> applies
-              only to adult non-T1D (T2D, rows 13–14). Note: VZP caps for 14-day sensors are
-              calibrated to 52 weeks (26 sensors = 364 days), while the calculator models a full
-              365-day year.
-            </p>
-            <p>
-              <strong
-                >Insurer medical-reviewer prior authorization (Czech RL) &amp; prescribing:</strong
-              >
-              CGM is prescribed by a diabetologist. Children and pregnant patients with T1D,
-              patients after pancreas, islet, or kidney transplant or pancreatectomy, and all
-              <code>05.02.04.02</code> T1D users need no prior authorization; adult T1D rtCGM
-              (<code>05.02.05.01</code>) requires initial prior authorization only (continuation
-              needs none); non-T1D/T2D patients need prior authorization to continue past month 8.
-              Insulin pumps are initiated by insurer-contracted adult and pediatric
-              <a
-                href="https://www.diab.cz/diabetologicka-centra/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Diabetes Centers</a
-              >
-              (reference ČDS list: 21 adult + 6 tertiary pediatric centers, plus contracted regional
-              pediatric centers in ČENDA) with prior authorization (including annual patch-pump
-              renewals, <code>LIM2 = Z</code>). Tubed pump (<code>05.03.03.01–.03</code>) prices
-              cover the 4-year pump body (consumables billed separately; actual copays may be below
-              the statutory ceiling); patch pumps (<code>05.03.03.04</code>) are billed as an
-              all-inclusive annual lump sum (year 1 and separately for years 2–4). See the
-              <a href="./methodology.html#glossary">glossary</a> for plain-language definitions of
-              UHS, RL, rtCGM, and FGM.
-            </p>
-          </div>
-        </details>
-
-        <details class="tech-details" id="vzp-historie">
-          <summary id="vzp-historie-heading">
-            Monthly VZP reimbursement changelog (CGM &amp; insulin pumps)
-          </summary>
-          <div>
-            <p class="section-intro">
-              Cumulative history of added, removed, and repriced Group 05 devices from
-              <a href="../../data/processed/vzp-reimbursement-changelog.csv"><code>CSV</code></a> /
-              <a href="../../data/parquet/vzp-reimbursement-changelog.parquet"
-                ><code>Parquet</code></a
-              >
-              (also available via <a href="../vzp-feed.xml">Atom feed (CZ)</a>).
-            </p>
-            <div
-              class="table-wrap table-wrap-scroll"
+          <div class="category-tabs" role="tablist" aria-label="VZP device categories">
+            <button
+              type="button"
+              class="vzp-tab"
+              role="tab"
+              aria-selected="true"
               tabindex="0"
-              role="region"
-              aria-labelledby="vzp-historie-heading"
+              data-vzp-category="cgm_sensor"
             >
-              <table aria-labelledby="vzp-historie-heading">
-                <thead>
-                  <tr>
-                    <th scope="col">Version</th>
-                    <th scope="col">Effective</th>
-                    <th scope="col">Change</th>
-                    <th scope="col">VZP code</th>
-                    <th scope="col">Category</th>
-                    <th scope="col">Device &amp; brand</th>
-                    <th scope="col">Detail</th>
-                    <th scope="col" class="num">Reimbursement</th>
-                    <th scope="col" class="num">Max copay</th>
-                  </tr>
-                </thead>
-                <tbody id="vzp-changelog-body">
-                  <tr>
-                    <td colspan="9">Loading VZP changelog…</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+              <span class="label-full">CGM / FGM sensors</span>
+              <span class="label-short">Sensors</span>
+            </button>
+            <button
+              type="button"
+              class="vzp-tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-vzp-category="cgm_transmitter_receiver"
+            >
+              <span class="label-full">Transmitters &amp; receivers</span>
+              <span class="label-short">Transmitters</span>
+            </button>
+            <button
+              type="button"
+              class="vzp-tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-vzp-category="insulin_pump"
+            >
+              <span class="label-full">Insulin pumps (incl. copays)</span>
+              <span class="label-short">Pumps</span>
+            </button>
           </div>
-        </details>
-      </section>
+
+          <div class="filter-bar" role="search" aria-label="Filter reimbursed VZP devices">
+            <label class="sr-only" for="vzp-search">Search device, brand, or distributor</label>
+            <input
+              id="vzp-search"
+              class="filter-input"
+              type="search"
+              placeholder="Search device, brand, or distributor (e.g. Dexcom, Libre, Tandem, MiniMed)…"
+            />
+            <label class="filter-check">
+              <input id="vzp-zero-only" type="checkbox" />
+              0 CZK pack copay only
+            </label>
+            <button type="button" id="vzp-reset-filters" class="reset-filter-btn" hidden>
+              Clear filters
+            </button>
+            <button type="button" id="vzp-export-csv" class="export-csv-btn">
+              Export selection (CSV)
+            </button>
+            <span class="filter-count" id="vzp-count" aria-live="polite"></span>
+          </div>
+
+          <ul id="vzp-cards" class="vzp-cards" aria-labelledby="senzory-vzp-heading"></ul>
+
+          <p class="scroll-hint">Scroll horizontally to view all columns.</p>
+          <div
+            class="table-wrap table-wrap-scroll desktop-table-wrap"
+            tabindex="0"
+            role="region"
+            aria-labelledby="senzory-vzp-heading"
+          >
+            <table aria-labelledby="senzory-vzp-heading">
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="name">
+                      Name &amp; specification (pack / days)
+                    </button>
+                  </th>
+                  <th scope="col" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="vzp_code">VZP code</button>
+                  </th>
+                  <th scope="col" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="manufacturer_name">
+                      Manufacturer / distributor
+                    </button>
+                  </th>
+                  <th scope="col" aria-sort="ascending">
+                    <button type="button" class="sort-btn" data-sort="reimbursement_group">
+                      UHS / pack
+                    </button>
+                  </th>
+                  <th scope="col" class="num" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="reimbursement_czk">
+                      Reimbursement / pack
+                    </button>
+                  </th>
+                  <th scope="col" class="num" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="max_copay_czk">
+                      Max copay / pack
+                    </button>
+                  </th>
+                  <th scope="col" class="num" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="annual_uhs_limit_czk">
+                      Annual cap / cycle
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="vzp-cgm-body">
+                <tr>
+                  <td colspan="7">Loading VZP device catalog…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="method-note">
+            <summary>How 2026 shared caps, prior authorization, and insulin pumps work</summary>
+            <div class="method-note-body">
+              <p>
+                <strong>Shared annual CGM caps (incl. 12% VAT):</strong> for people with T1D
+                (adults, children, and pregnant patients) and patients after pancreas, islet, or
+                kidney transplant or pancreatectomy, the statutory cap is
+                <strong>53,144 CZK</strong> for real-time CGM (<code>05.02.05.01</code>) and
+                <strong>36,433.84 CZK</strong> for basic CGM/isCGM (<code>05.02.04.02</code>). A
+                lower <strong>38,959.84 CZK</strong> tier applies to selected non-T1D indications
+                (including non-T1D youth/pregnancy and escalations). The two CGM groups cannot be
+                combined. For T1D, the reduced annual test-strip quota applies
+                <strong>only to <code>05.02.04.02</code></strong> (FGM / limited CGM: 100
+                strips/year for adults 19+, 300/year for children up to age 18); full rtCGM
+                (<code>05.02.05.01</code>, rows 7–10 for T1D and transplant patients)
+                <strong>does not reduce</strong> test strips (1,500/year for adults and 2,500/year
+                for children remain), while the 400 strips/year limit in <code>05.02.05.01</code>
+                applies only to adult non-T1D (T2D, rows 13–14). Note: VZP caps for 14-day sensors
+                are calibrated to 52 weeks (26 sensors = 364 days), while the calculator models a
+                full 365-day year.
+              </p>
+              <p>
+                <strong
+                  >Insurer medical-reviewer prior authorization (Czech RL) &amp;
+                  prescribing:</strong
+                >
+                CGM is prescribed by a diabetologist. Children and pregnant patients with T1D,
+                patients after pancreas, islet, or kidney transplant or pancreatectomy, and all
+                <code>05.02.04.02</code> T1D users need no prior authorization; adult T1D rtCGM
+                (<code>05.02.05.01</code>) requires initial prior authorization only (continuation
+                needs none); non-T1D/T2D patients need prior authorization to continue past month 8.
+                Insulin pumps are initiated by insurer-contracted adult and pediatric
+                <a
+                  href="https://www.diab.cz/diabetologicka-centra/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Diabetes Centers</a
+                >
+                (reference ČDS list: 21 adult + 6 tertiary pediatric centers, plus contracted
+                regional pediatric centers in ČENDA) with prior authorization (including annual
+                patch-pump renewals, <code>LIM2 = Z</code>). Tubed pump
+                (<code>05.03.03.01–.03</code>) prices cover the 4-year pump body (consumables billed
+                separately; actual copays may be below the statutory ceiling); patch pumps
+                (<code>05.03.03.04</code>) are billed as an all-inclusive annual lump sum (year 1
+                and separately for years 2–4). See the
+                <a href="./methodology.html#glossary">glossary</a> for plain-language definitions of
+                UHS, RL, rtCGM, and FGM.
+              </p>
+            </div>
+          </details>
+
+          <details class="tech-details" id="vzp-historie">
+            <summary id="vzp-historie-heading">
+              Monthly VZP reimbursement changelog (CGM &amp; insulin pumps)
+            </summary>
+            <div>
+              <p class="section-intro">
+                Cumulative history of added, removed, and repriced Group 05 devices from
+                <a href="../../data/processed/vzp-reimbursement-changelog.csv"><code>CSV</code></a>
+                /
+                <a href="../../data/parquet/vzp-reimbursement-changelog.parquet"
+                  ><code>Parquet</code></a
+                >
+                (also available via <a href="../vzp-feed.xml">Atom feed (CZ)</a>).
+              </p>
+              <ul
+                id="vzp-changelog-cards"
+                class="changelog-cards"
+                aria-labelledby="vzp-historie-heading"
+              ></ul>
+              <div
+                class="table-wrap table-wrap-scroll desktop-table-wrap"
+                tabindex="0"
+                role="region"
+                aria-labelledby="vzp-historie-heading"
+              >
+                <table aria-labelledby="vzp-historie-heading">
+                  <thead>
+                    <tr>
+                      <th scope="col">Version</th>
+                      <th scope="col">Effective</th>
+                      <th scope="col">Change</th>
+                      <th scope="col">VZP code</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Device &amp; brand</th>
+                      <th scope="col">Detail</th>
+                      <th scope="col" class="num">Reimbursement</th>
+                      <th scope="col" class="num">Max copay</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vzp-changelog-body">
+                    <tr>
+                      <td colspan="9">Loading VZP changelog…</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section
+          id="cgm-kalkulacka-section"
+          class="devices-calc-pane"
+          aria-labelledby="cgm-calc-heading"
+        >
+          <div class="calc-panel" id="cgm-kalkulacka">
+            <h2 id="cgm-calc-heading">2026 Shared Annual CGM Cap Calculator (Czech UHS)</h2>
+            <p class="calc-intro">
+              Pick a sensor (and an optional transmitter or receiver) to estimate how many days of a
+              365-day year fit within the shared annual public cap, along with the maximum
+              out-of-pocket cost at statutory ceiling prices.
+            </p>
+            <div class="calc-controls">
+              <label class="calc-field calc-field-span-4">
+                <span>CGM / FGM sensor (VZP 2026)</span>
+                <select id="calc-sensor" class="filter-select" data-searchable="true"></select>
+              </label>
+              <label class="calc-field">
+                <span>Wear per sensor (days)</span>
+                <input
+                  id="calc-wear-days"
+                  class="filter-input"
+                  type="number"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="14"
+                />
+              </label>
+              <label class="calc-field calc-field-wide">
+                <span>Transmitter / receiver from shared cap</span>
+                <select id="calc-transmitter" class="filter-select">
+                  <option value="">None (phone only / already owned)</option>
+                </select>
+              </label>
+              <label class="calc-field calc-field-narrow">
+                <span>Units / yr</span>
+                <select id="calc-tx-count" class="filter-select">
+                  <option value="0" selected>0</option>
+                  <option value="1">1 (annual)</option>
+                  <option value="4">4 (quarterly)</option>
+                </select>
+              </label>
+              <label class="calc-field" id="calc-tier-wrap">
+                <span>Indication tier (rtCGM 05.02.05.01)</span>
+                <select id="calc-tier" class="filter-select">
+                  <option value="standard">T1D &amp; post-transplant (53,144 CZK)</option>
+                  <option value="lower_11_14">Non-T1D / escalation (38,959.84 CZK)</option>
+                </select>
+              </label>
+            </div>
+            <div id="calc-verdict" class="calc-verdict" aria-live="polite"></div>
+            <div class="calc-results" id="calc-results" aria-live="polite" aria-atomic="true">
+              <div class="calc-metric">
+                <span class="calc-label">Annual public cap (incl. VAT)</span>
+                <strong class="calc-value" id="calc-out-limit">-</strong>
+                <span class="calc-sub" id="calc-out-uhs"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Covered by public cap</span>
+                <strong class="calc-value" id="calc-out-days">-</strong>
+                <span class="calc-sub" id="calc-out-packs"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Cap used</span>
+                <strong class="calc-value" id="calc-out-used">-</strong>
+                <span class="calc-sub" id="calc-out-unused"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Est. max annual out-of-pocket</span>
+                <strong class="calc-value" id="calc-out-cost">-</strong>
+                <span class="calc-sub" id="calc-out-cost-detail"></span>
+              </div>
+            </div>
+            <p class="calc-note">
+              Indicative estimate based on statutory maximum prices in VZP Group 05 (whole packs).
+              Actual pharmacy prices may be lower and insurers offer prevention-fund grants.
+              <strong>In the first calendar year of starting reimbursed CGM</strong>, the annual cap
+              is prorated by start month. Always confirm eligibility with your diabetologist and
+              insurer.
+            </p>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer>
-      <div class="wrap">
-        <p>
-          <strong>t1d-cz-data</strong> · Independent open-data project by Sebastian Hozák · Data:
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >CC BY 4.0</a
-          >
-          · Not medical or reimbursement advice ·
-          <a href="./index.html">Overview &amp; Charts</a> ·
-          <a href="./districts.html">77 Districts</a> ·
-          <a href="./methodology.html">Methodology</a> ·
-          <a href="./methodology.html#glossary">Glossary</a> ·
-          <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-            >Life with T1D</a
-          >
-        </p>
+      <div class="wrap footer-grid">
+        <div class="footer-about">
+          <p class="footer-brand"><strong>t1d-cz-data</strong></p>
+          <p>
+            Independent open-data project by Sebastian Hozák. Data:
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >CC BY 4.0</a
+            >. Not medical or reimbursement advice.
+          </p>
+        </div>
+        <ul class="footer-links" aria-label="Footer links">
+          <li><a href="./index.html">Overview &amp; Charts</a></li>
+          <li><a href="./districts.html">77 Districts</a></li>
+          <li><a href="./methodology.html">Methodology</a></li>
+          <li><a href="./methodology.html#glossary">Glossary</a></li>
+          <li>
+            <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
+              >Life with T1D</a
+            >
+          </li>
+        </ul>
       </div>
     </footer>
+    <nav class="bottom-nav" data-covers-bottom="true" aria-label="Primary sections">
+      <a href="./index.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3.5 15.5h13M5.5 12.5l3.2-3.5 2.8 2.4 4-5.4" />
+        </svg>
+        <span>Overview</span>
+      </a>
+      <a href="./devices.html" aria-current="page">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h12M4 10h12M4 14h12" />
+          <circle cx="7.5" cy="6" r="1.6" fill="var(--page)" />
+          <circle cx="12.5" cy="10" r="1.6" fill="var(--page)" />
+          <circle cx="8.5" cy="14" r="1.6" fill="var(--page)" />
+        </svg>
+        <span>Devices</span>
+      </a>
+      <a href="./districts.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 17s5-4.3 5-8.5a5 5 0 1 0-10 0c0 4.2 5 8.5 5 8.5Z" />
+          <circle cx="10" cy="8.5" r="1.8" />
+        </svg>
+        <span>Districts</span>
+      </a>
+      <a href="./methodology.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5.5 3.5h6l3 3v10h-9v-13Z" />
+          <path d="M11.5 3.5v3h3M7.5 10h5M7.5 13h3.5" />
+        </svg>
+        <span>Data</span>
+      </a>
+    </nav>
     <a id="back-to-top" class="back-to-top" href="#top" hidden>↑ Top</a>
   </body>
 </html>

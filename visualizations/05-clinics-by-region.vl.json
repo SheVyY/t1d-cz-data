@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Diabetologická pracoviště v krajích ČR (stav 12/2026, n = 814)",
     "subtitle": [

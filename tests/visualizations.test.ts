@@ -74,8 +74,8 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
 
     assert.equal(
       spec.$schema,
-      "https://vega.github.io/schema/vega-lite/v5.json",
-      `${file}: must use Vega-Lite v5 schema`
+      "https://vega.github.io/schema/vega-lite/v6.json",
+      `${file}: must use Vega-Lite v6 schema`
     );
     assert.ok(spec.title?.text && spec.title.text.length > 5, `${file}: missing Czech title`);
     const subtitleStr = Array.isArray(spec.title?.subtitle)

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Insulin pump issuances by model: ages 10–19 vs. 40–49 (2024–2026)",
     "subtitle": [
