@@ -6,6 +6,21 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ## [Unreleased]
 
+### Opraveno
+
+- **Příznak `active_in_current_vzp` u pomůcek (Issue #32):** v `t1d-devices-e10` je `true` jen u kódů z aktuálního vydání číselníku VZP. Dřív stačilo, že kód měl název v některém starším vydání, takže příznak byl `true` i u 348 řádků vyřazených kódů. `loadVzpCatalogueWithHistory` nově vrací kódy aktuálního vydání a `aggregateUzisDevices` je čte.
+- **Počet center ČDS (Issue #32):** seznam ČDS má k 9. 12. 2026 20 center pro dospělé a 6 dětských, ne 21 + 6. Jedno centrum pro dospělé v Jihomoravském kraji jsem odebral z `src/cds-centres.ts` i z mapování v `src/cds-networks-data.ts`, `CZ064` má proto v `t1d-cds-networks-by-region` 2 centra pro dospělé místo 3. Texty česky i anglicky a datum ověření v grafu 22 to odrážejí.
+- **Pořadí měsíců u výdejů SÚKL (Issue #32):** klíče se řadily jako text, takže měsíc 10 byl před měsícem 2. `compareKeys` v `src/sukl-dispensing-sdc.ts` porovnává čísla jako čísla. Hodnoty se nemění.
+- **Kódy neuvedeného věku ÚZIS (Issue #32):** číselník `nzis_age_group` obsahoval kód `99`, který se ve zdrojích nevyskytuje. Nově obsahuje `70001000` (`NR-04-40`) a `70002000` (`NR-04-80`), které ÚZIS používá u řádků bez věku.
+- **Typ odkazů v `CITATION.cff` (Issue #32):** 15 odkazů na zdroje mělo `type: dataset`, který schéma CFF 1.2.0 nezná. Nově mají `type: data`, hlídá to `tests/citation-reference-types.test.ts`.
+- **Metodika a popisy sloupců (Issue #32):** zlom v hospitalizacích `E10` v letech 2020–2021 bez tvrzení o příčině, pokles `O24.4` jen jako možný přesun do ambulancí, `deaths_in_year` vysvětluje rozdíl proti `NR-18-02`, `region_code` u tabulek SÚKL je okres výdeje, neznámý okres u dojíždění je jen `CZ0999` (0,1 % balení), rozdíl dívek a chlapců 0–19 let v procentních bodech, urgentní příjmy 320 až 389 pacientů ročně. Česky i anglicky, data se nemění.
+
+### Údržba (data se nemění)
+
+- **Adresa zdroje `NR-18-01` v souhrnu (Issue #32):** `resolvePrimarySourceUrl` v `src/summary-metrics.ts` bere adresu z `provenance.json` nebo `sources.json` místo napevno zapsané. Když chybí v obou, sestavení skončí chybou.
+- **Odkazy na issues a zrušenou stránku (Issue #32):** odkazy u hlídače výpadků SÚKL a u ESP 2013 vedou na správná issues, komentář ke kódům věku v `src/uzis-stream.ts` už neodkazuje na zrušenou stránku.
+- **Kontrast grafu 05 (Issue #32):** šedá řada má tmavší odstín `#64748b`, který je proti pozadí lépe čitelný.
+
 ## [1.0.0] - 2026-12-08
 
 První veřejné vydání `t1d-cz-data` (42 tabulek z 12 sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR skupina 05 a výdeje SÚKL eRecept/DLP; 50 vektorových grafů CS/EN, NKOD DCAT-AP-CZ, Parquet, 2 Excel sešity, `llms.txt`, read-only MCP server).
