@@ -1,4 +1,4 @@
-// Automated Playwright visual, mobile/tablet, WebKit, dark-mode, PNG export, and a11y audit (#33).
+// Automated Playwright visual, mobile/tablet, WebKit, dark-mode, PNG export, and WCAG 2.2 AA audit (#33).
 // Runs locally (`pnpm audit:web`) or in `.github/workflows/web-qa.yml` against an ephemeral server.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -6,15 +6,26 @@ import { readdir, readFile } from "node:fs/promises";
 import http from "node:http";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { DATASET_SCHEMAS } from "../src/schemas.ts";
 import {
+  loadAxeBuilder,
+  runAxeWcagAudit,
+  waitForChartsMounted,
+  waitForTargetReady,
+  type AxeBuilderCtor,
+} from "./audit-web-a11y.ts";
+import {
+  assertSnapContract,
   collectAuditSnap,
   runDesktopAndTabletChecks,
   runMobileInteractiveChecks,
   type AuditBrowserType,
-  type AuditPage,
+  type AuditCounts,
   type PageTarget,
+  type ViewportCase,
 } from "./audit-web-checks.ts";
-import { runWave2DeepLinkChecks } from "./audit-web-wave2.ts";
+import type { BrowserEnv } from "./audit-web-snap.ts";
+import { runWave2DeepLinkChecks } from "./audit-web-deeplinks.ts";
 
 const ROOT = process.cwd();
 const MIME: Record<string, string> = {
@@ -33,16 +44,6 @@ const MIME: Record<string, string> = {
 type PlaywrightModule = {
   chromium: AuditBrowserType;
   webkit: AuditBrowserType;
-};
-
-type ViewportCase = {
-  suffix: string;
-  width: number;
-  height: number;
-  hasTouch: boolean;
-  isMobile: boolean;
-  colorScheme?: "light" | "dark";
-  verifyAllCharts?: boolean;
 };
 
 function loadPlaywright(): PlaywrightModule {
@@ -64,6 +65,66 @@ function loadPlaywright(): PlaywrightModule {
   throw new Error(
     "Playwright není dostupný. Nainstalujte jej (např. `npm i --no-save playwright && npx playwright install chromium webkit`) nebo nastavte PLAYWRIGHT_MODULE."
   );
+}
+
+/** Derives all expected chart, dataset, district, and VZP counts dynamically from published files. */
+async function loadAuditCounts(): Promise<AuditCounts> {
+  const [visFiles, vzpRaw, distRaw, summaryRaw, indexHtml] = await Promise.all([
+    readdir(path.join(ROOT, "visualizations")),
+    readFile(path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json"), "utf8"),
+    readFile(path.join(ROOT, "data", "processed", "t1d-ndr-by-district.json"), "utf8"),
+    readFile(path.join(ROOT, "data", "processed", "summary-metrics.json"), "utf8"),
+    readFile(path.join(ROOT, "docs", "index.html"), "utf8"),
+  ]);
+  const charts = visFiles.filter((f) => f.endsWith(".vl.json")).length;
+  const featuredCharts = (indexHtml.match(/class="chart-section"[^>]*data-featured/g) ?? []).length;
+  const summary = JSON.parse(summaryRaw) as {
+    datasets: Array<{ name: string; section: string }>;
+  };
+  assert.equal(
+    summary.datasets.length,
+    DATASET_SCHEMAS.length,
+    "summary-metrics.json dataset count drifted from DATASET_SCHEMAS"
+  );
+  const vzpRows = (
+    JSON.parse(vzpRaw) as {
+      rows: Array<{
+        vzp_code: string;
+        name: string;
+        category: string;
+        reimbursement_czk: number | null;
+        annual_uhs_limit_czk: number | null;
+        reimbursement_group: string | null;
+      }>;
+    }
+  ).rows;
+  const activeCgm = vzpRows.filter(
+    (r) => r.category === "cgm_sensor" && (r.reimbursement_czk ?? 0) > 0
+  );
+  const activePumps = vzpRows.filter(
+    (r) => r.category === "insulin_pump" && (r.reimbursement_czk ?? 0) > 0
+  );
+  // Pick a non-first active reimbursed CGM sensor so ?senzor= deep-link proves it overrides default index 0.
+  const sampleSensor =
+    activeCgm.find((r) => r.reimbursement_group === "05.02.04.02") ??
+    activeCgm[activeCgm.length - 1];
+  assert.ok(sampleSensor, "vzp-diabetes-devices.json must contain at least one active CGM sensor");
+
+  const distRows = (JSON.parse(distRaw) as { rows: Array<{ cohort: string }> }).rows;
+  const districts = distRows.filter((r) => r.cohort === "youth_0_19_insulin_only").length;
+
+  return {
+    charts,
+    featuredCharts: featuredCharts || 6,
+    datasets: DATASET_SCHEMAS.length,
+    districts,
+    section3Datasets: summary.datasets.filter((s) => String(s.section) === "3").length,
+    suklDatasets: DATASET_SCHEMAS.filter((s) => s.name.includes("sukl")).length,
+    activeCgmCount: activeCgm.length,
+    activePumpCount: activePumps.length,
+    sampleSensorCode: sampleSensor.vzp_code,
+    sampleSensorName: sampleSensor.name,
+  };
 }
 
 async function startStaticServer(): Promise<{ server: http.Server; baseUrl: string }> {
@@ -94,26 +155,14 @@ async function startStaticServer(): Promise<{ server: http.Server; baseUrl: stri
   return { server, baseUrl: `http://127.0.0.1:${addr.port}` };
 }
 
-async function waitForChartsMounted(page: AuditPage, expectedCount: number): Promise<void> {
-  for (let attempt = 0; attempt < 35; attempt++) {
-    const readyCount = await page.evaluate<number>(`(() => {
-      return [...document.querySelectorAll("section.chart-section:not([hidden]) .chart-mount")].filter((el) => {
-        const svg = el.querySelector("svg");
-        return svg && svg.querySelectorAll('g.role-mark path, g[aria-roledescription="bar"], g[aria-roledescription="line mark"], g[aria-roledescription="point"]').length >= 1;
-      }).length;
-    })()`);
-    if (readyCount >= expectedCount) break;
-    await page.waitForTimeout(200);
-  }
-}
-
 async function auditTargetViewport(
   browser: Awaited<ReturnType<AuditBrowserType["launch"]>>,
   engineName: string,
   baseUrl: string,
   target: PageTarget,
   vp: ViewportCase,
-  expectedCharts: number
+  counts: AuditCounts,
+  AxeBuilder: AxeBuilderCtor | null
 ): Promise<void> {
   const name = `${engineName}/${target.label}/${vp.suffix}`;
   const context = await browser.newContext({
@@ -143,159 +192,69 @@ async function auditTargetViewport(
   });
 
   try {
-    await page.goto(`${baseUrl}${target.path}`, { waitUntil: "networkidle", timeout: 30000 });
+    await page.goto(`${baseUrl}${target.path}`, { waitUntil: "load", timeout: 30000 });
+    await waitForTargetReady(page, target, vp, counts, name);
 
-    if (target.kind === "charts") {
-      const expectedFeatured = await page.evaluate<number>(
-        'document.querySelectorAll("section.chart-section[data-featured]").length'
+    if (target.kind === "charts" && vp.verifyAllCharts) {
+      await page.click('.chart-tab[data-chart-group="ndr"]');
+      const expectedNdr = await page.evaluate<number>(
+        "document.querySelectorAll('section.chart-section[data-chart-group=\"ndr\"]').length"
       );
-      assert.equal(expectedFeatured, 6, `${name}: expected 6 featured charts`);
-      const initialVisible = await page.evaluate<number>(
-        'document.querySelectorAll("section.chart-section:not([hidden])").length'
+      await page.waitForFunction(
+        (expected: number) =>
+          (globalThis as unknown as BrowserEnv).document.querySelectorAll(
+            "section.chart-section:not([hidden])"
+          ).length === expected,
+        expectedNdr,
+        { timeout: 8000 }
       );
-      assert.equal(initialVisible, expectedFeatured, `${name}: expected 6 visible featured charts`);
-      await waitForChartsMounted(page, expectedFeatured);
-
-      if (vp.verifyAllCharts) {
-        await page.click('.chart-tab[data-chart-group="ndr"]');
-        await page.waitForTimeout(120);
-        const expectedNdr = await page.evaluate<number>(
-          "document.querySelectorAll('section.chart-section[data-chart-group=\"ndr\"]').length"
-        );
-        const ndrVisible = await page.evaluate<number>(
-          'document.querySelectorAll("section.chart-section:not([hidden])").length'
-        );
-        assert.equal(ndrVisible, expectedNdr, `${name}: NDR tab count mismatch`);
-
-        await page.click('.chart-tab[data-chart-group="all"]');
-        await waitForChartsMounted(page, expectedCharts);
-        const allVisible = await page.evaluate<number>(
-          'document.querySelectorAll("section.chart-section:not([hidden])").length'
-        );
-        assert.equal(allVisible, expectedCharts, `${name}: expected all ${expectedCharts} charts`);
-      }
-    } else {
-      await page.waitForTimeout(350);
+      await page.click('.chart-tab[data-chart-group="all"]');
+      await page.waitForFunction(
+        (expected: number) =>
+          (globalThis as unknown as BrowserEnv).document.querySelectorAll(
+            "section.chart-section:not([hidden])"
+          ).length === expected,
+        counts.charts,
+        { timeout: 8000 }
+      );
+      await waitForChartsMounted(page, counts.charts, name);
     }
 
     const snap = await collectAuditSnap(page);
     assert.equal(errors.length, 0, `${name}: browser issues: ${errors.join("; ")}`);
-    assert.equal(snap.overflow, 0, `${name}: horizontal overflow ${snap.overflow}px`);
-    assert.equal(snap.lang, target.lang, `${name}: expected lang="${target.lang}"`);
-    assert.equal(snap.h1Count, 1, `${name}: expected 1 <h1>`);
-    assert.equal(snap.hasSkipLink, true, `${name}: missing skip-link`);
-    assert.deepEqual(snap.dupIds, [], `${name}: duplicate DOM IDs`);
-    assert.equal(snap.unlabeledInputs, 0, `${name}: unlabeled inputs`);
-    assert.equal(snap.missingAlt, 0, `${name}: images missing alt`);
-    assert.ok(
-      snap.topBarH > 0 && snap.topBarH <= 64,
-      `${name}: .top-bar height ${snap.topBarH}px > 64px`
-    );
-    assert.equal(
-      snap.bottomNavVisible,
-      vp.width < 768,
-      `${name}: .bottom-nav visibility mismatch at ${vp.width}px`
-    );
-    assert.deepEqual(snap.smallInputs, [], `${name}: inputs with font-size < 16px`);
-    assert.equal(snap.storageLen, 0, `${name}: passive localStorage write detected`);
-    if (vp.colorScheme === "dark") {
-      assert.equal(snap.bodyBg, "rgb(11, 20, 26)", `${name}: dark mode body background mismatch`);
-    }
+    assertSnapContract(snap, target, vp, counts, name);
 
-    if (target.kind === "charts") {
-      const checkedMounts = vp.verifyAllCharts
-        ? snap.mounts
-        : snap.mounts.filter((m) => m.hasSvg && m.svgW > 0);
-      assert.ok(
-        checkedMounts.length >= (vp.verifyAllCharts ? expectedCharts : 6),
-        `${name}: insufficient rendered charts (${checkedMounts.length})`
-      );
-      const minSvgW = vp.width < 360 ? 220 : 240;
-      for (const m of checkedMounts) {
-        assert.ok(
-          m.hasSvg && m.svgW >= minSvgW && m.dataMarks >= 1,
-          `${name}: chart #${m.id} invalid (svgW=${m.svgW}, marks=${m.dataMarks})`
-        );
-        assert.ok(
-          m.minEffFont >= 9.5,
-          `${name}: chart #${m.id} effective font ${m.minEffFont}px < 9.5px`
-        );
-        assert.deepEqual(
-          m.clippedTexts,
-          [],
-          `${name}: chart #${m.id} clipped SVG text: ${m.clippedTexts.join(", ")}`
-        );
-      }
-      assert.ok(
-        snap.rexLineMinFont >= 9.5,
-        `${name}: region explorer effective font ${snap.rexLineMinFont}px < 9.5px`
-      );
-      assert.deepEqual(snap.rexLineClipped, [], `${name}: region explorer clipped SVG text`);
-      if (vp.width >= 768) {
-        assert.equal(snap.rexCols, 2, `${name}: .rex-grid should be 2 columns from 768px`);
-      }
-    } else if (target.kind === "devices") {
-      assert.ok(snap.vzpRows >= 15, `${name}: expected >= 15 VZP rows`);
-      assert.ok(snap.changelogRows >= 1, `${name}: expected VZP changelog rows`);
-      const expectedCur = target.lang === "en" ? "CZK" : "Kč";
-      assert.ok(snap.calcText.includes(expectedCur), `${name}: calc missing ${expectedCur}`);
-      if (vp.width < 768) {
-        assert.ok(snap.vzpCards >= 15, `${name}: expected >= 15 mobile VZP cards`);
-      } else if (vp.width >= 768 && vp.width < 960) {
-        assert.equal(
-          snap.calcCols,
-          2,
-          `${name}: tablet portrait .calc-controls should be 2 columns`
-        );
-      } else if (vp.width >= 960) {
-        assert.equal(
-          snap.devicesWorkspaceCols,
-          2,
-          `${name}: >= 960px devices workspace should be 2 columns`
-        );
-      }
-    } else if (target.kind === "districts") {
-      assert.equal(snap.districtRows, 77, `${name}: expected 77 district table rows`);
-      if (vp.width < 768) {
-        assert.equal(snap.districtCards, 77, `${name}: expected 77 mobile district cards`);
-        if (vp.width >= 375) {
-          assert.ok(
-            snap.firstDistrictCardTop < vp.height,
-            `${name}: first district card top=${snap.firstDistrictCardTop}px not visible on first screen`
-          );
-        }
-      }
-    } else if (target.kind === "methodology") {
-      assert.ok(snap.provenanceRows >= 8, `${name}: expected >= 8 provenance rows`);
-      if (vp.width >= 768) {
-        assert.equal(
-          snap.editorialCols,
-          2,
-          `${name}: .editorial-pair should be 2 columns from 768px`
-        );
-      }
+    if (vp.runAxe) {
+      await runAxeWcagAudit(AxeBuilder, page, name);
     }
 
     if (vp.colorScheme !== "dark") {
-      if (vp.width === 375 && engineName === "chromium") {
-        await runMobileInteractiveChecks(page, target, name);
-      } else if ((vp.width === 1440 || vp.width === 820) && engineName === "chromium") {
-        await runDesktopAndTabletChecks(page, target, name, vp.width);
+      if (vp.interactive === "mobile") {
+        await runMobileInteractiveChecks(page, target, name, counts);
+      } else if (vp.interactive === "tablet-desktop") {
+        await runDesktopAndTabletChecks(page, target, name, vp.width, counts);
       }
     }
 
     assert.equal(errors.length, 0, `${name}: errors after interactions: ${errors.join("; ")}`);
-    console.log(`[audit:web] ${name}: PASS (overflow=0, topBar=${snap.topBarH}px, warnings=0)`);
+    const axeTag = vp.runAxe && AxeBuilder ? ", axe=0" : "";
+    console.log(
+      `[audit:web] ${name}: PASS (overflow=0, topBar=${snap.topBarH}px, stickyTop=${snap.topStickyChromeH}px${axeTag}, warnings=0)`
+    );
   } finally {
     await context.close();
   }
 }
 
 async function main() {
-  const expectedCharts = (await readdir(path.join(ROOT, "visualizations"))).filter((f) =>
-    f.endsWith(".vl.json")
-  ).length;
+  const counts = await loadAuditCounts();
   const { chromium, webkit } = loadPlaywright();
+  const AxeBuilder = loadAxeBuilder(ROOT);
+  if (!AxeBuilder) {
+    console.warn(
+      "[audit:web] WARN: @axe-core/playwright not found, skipping axe WCAG 2.2 AA check"
+    );
+  }
   const { server, baseUrl } = await startStaticServer();
 
   const targets: PageTarget[] = [
@@ -317,18 +276,32 @@ async function main() {
       hasTouch: false,
       isMobile: false,
       verifyAllCharts: true,
+      interactive: "tablet-desktop",
+      runAxe: true,
     },
+    { suffix: "1280", width: 1280, height: 860, hasTouch: false, isMobile: false },
     { suffix: "1024", width: 1024, height: 768, hasTouch: true, isMobile: false },
-    { suffix: "820", width: 820, height: 1180, hasTouch: true, isMobile: true },
+    {
+      suffix: "820",
+      width: 820,
+      height: 1180,
+      hasTouch: true,
+      isMobile: true,
+      interactive: "tablet-desktop",
+      runAxe: true,
+    },
     { suffix: "768", width: 768, height: 1024, hasTouch: true, isMobile: true },
+    { suffix: "720x265", width: 720, height: 265, hasTouch: true, isMobile: true },
     { suffix: "430", width: 430, height: 932, hasTouch: true, isMobile: true },
     {
-      suffix: "375",
+      suffix: "375x635",
       width: 375,
-      height: 812,
+      height: 635,
       hasTouch: true,
       isMobile: true,
       verifyAllCharts: true,
+      interactive: "mobile",
+      runAxe: true,
     },
     { suffix: "320", width: 320, height: 844, hasTouch: true, isMobile: true },
   ];
@@ -337,10 +310,17 @@ async function main() {
   try {
     for (const target of targets) {
       for (const vp of chromiumViewports) {
-        await auditTargetViewport(chromiumBrowser, "chromium", baseUrl, target, vp, expectedCharts);
+        await auditTargetViewport(
+          chromiumBrowser,
+          "chromium",
+          baseUrl,
+          target,
+          vp,
+          counts,
+          AxeBuilder
+        );
       }
     }
-    // Dark-mode pass across representative CS + EN routes on phone, tablet, and desktop.
     for (const target of targets) {
       await auditTargetViewport(
         chromiumBrowser,
@@ -348,63 +328,89 @@ async function main() {
         baseUrl,
         target,
         {
-          suffix: "375-dark",
+          suffix: "375x635-dark",
           width: 375,
-          height: 812,
+          height: 635,
           hasTouch: true,
           isMobile: true,
           colorScheme: "dark",
+          runAxe: true,
         },
-        expectedCharts
+        counts,
+        AxeBuilder
       );
     }
-    await auditTargetViewport(
-      chromiumBrowser,
-      "chromium",
-      baseUrl,
-      targets[0]!,
-      {
-        suffix: "1440-dark",
-        width: 1440,
-        height: 900,
-        hasTouch: false,
-        isMobile: false,
-        colorScheme: "dark",
-      },
-      expectedCharts
-    );
-    await runWave2DeepLinkChecks(chromiumBrowser, baseUrl);
+    for (const idxTarget of [targets[0]!, targets[4]!]) {
+      await auditTargetViewport(
+        chromiumBrowser,
+        "chromium",
+        baseUrl,
+        idxTarget,
+        {
+          suffix: "1440-dark",
+          width: 1440,
+          height: 900,
+          hasTouch: false,
+          isMobile: false,
+          colorScheme: "dark",
+          runAxe: true,
+        },
+        counts,
+        AxeBuilder
+      );
+    }
+    await runWave2DeepLinkChecks(chromiumBrowser, baseUrl, counts);
   } finally {
     await chromiumBrowser.close();
   }
 
-  // Real WebKit pass (iPhone 390x844 + iPad Air 820x1180 + dark mode).
+  // Real WebKit pass: 375x635 (all charts + mobile interactive), 390, 720x265 landscape, 820 interactive, dark mode.
   const webkitBrowser = await webkit.launch();
   try {
     const wkViewports: ViewportCase[] = [
+      {
+        suffix: "375x635",
+        width: 375,
+        height: 635,
+        hasTouch: true,
+        isMobile: true,
+        verifyAllCharts: true,
+        interactive: "mobile",
+      },
       { suffix: "390", width: 390, height: 844, hasTouch: true, isMobile: true },
-      { suffix: "820", width: 820, height: 1180, hasTouch: true, isMobile: true },
+      { suffix: "720x265", width: 720, height: 265, hasTouch: true, isMobile: true },
+      {
+        suffix: "820",
+        width: 820,
+        height: 1180,
+        hasTouch: true,
+        isMobile: true,
+        interactive: "tablet-desktop",
+      },
     ];
     for (const target of targets) {
       for (const vp of wkViewports) {
-        await auditTargetViewport(webkitBrowser, "webkit", baseUrl, target, vp, expectedCharts);
+        await auditTargetViewport(webkitBrowser, "webkit", baseUrl, target, vp, counts, null);
       }
     }
-    await auditTargetViewport(
-      webkitBrowser,
-      "webkit",
-      baseUrl,
-      targets[0]!,
-      {
-        suffix: "390-dark",
-        width: 390,
-        height: 844,
-        hasTouch: true,
-        isMobile: true,
-        colorScheme: "dark",
-      },
-      expectedCharts
-    );
+    for (const idxTarget of [targets[0]!, targets[4]!]) {
+      await auditTargetViewport(
+        webkitBrowser,
+        "webkit",
+        baseUrl,
+        idxTarget,
+        {
+          suffix: "375x635-dark",
+          width: 375,
+          height: 635,
+          hasTouch: true,
+          isMobile: true,
+          colorScheme: "dark",
+        },
+        counts,
+        null
+      );
+    }
   } finally {
     await webkitBrowser.close();
     server.close();

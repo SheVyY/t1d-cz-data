@@ -170,7 +170,14 @@ test("published prescribing tables resist differencing between regions and site 
     ).rows;
   const regionRows = await read("t1d-device-prescribing-by-region").catch(() => null);
   const siteRows = await read("t1d-device-prescribing-by-site-type").catch(() => null);
-  if (!regionRows || !siteRows) return;
+  assert.ok(
+    regionRows && regionRows.length > 0,
+    "missing published t1d-device-prescribing-by-region.json"
+  );
+  assert.ok(
+    siteRows && siteRows.length > 0,
+    "missing published t1d-device-prescribing-by-site-type.json"
+  );
   assert.ok(
     regionRows.some((r) => r.person_months === null),
     "expected suppressed cells"

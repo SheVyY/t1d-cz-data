@@ -38,13 +38,28 @@ jobs:
 
       - uses: ./.github/actions/setup-node-pnpm
 
-      - name: Instalace Playwright Chromium a WebKit v izolovaném adresáři (/tmp/pw)
+      - name: Obnovení a uložení prohlížečů Playwright (~/.cache/ms-playwright)
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-1.65.2-chromium-webkit
+
+      - name: Instalace Playwright a @axe-core/playwright v izolovaném adresáři (/tmp/pw)
         run: |
           mkdir -p /tmp/pw
-          npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.65.2
-          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium webkit
+          npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.65.2 @axe-core/playwright@4.14.1
 
-      - name: Spuštění vizuálního, funkčního a a11y auditu docs/
+      - name: Instalace systémových závislostí pro prohlížeče z mezipaměti
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: /tmp/pw/node_modules/.bin/playwright install-deps chromium webkit
+
+      - name: Stažení prohlížečů Chromium a WebKit se systémovými závislostmi
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: /tmp/pw/node_modules/.bin/playwright install --with-deps chromium webkit
+
+      - name: Spuštění vizuálního, funkčního a WCAG 2.2 AA auditu docs/
         env:
           PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright
+          REQUIRE_AXE: "1"
         run: pnpm audit:web

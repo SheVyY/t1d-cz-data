@@ -402,23 +402,28 @@ body {
   }
 }
 
-/* Phone (< 768px): 48px single-row top bar + 4-item bottom tab bar */
+/* Phone (< 768px): minimal single-row top bar + 4-item bottom tab bar */
 @media (max-width: 767px) {
   html {
+    scroll-padding-top: 3.5rem;
     scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
   .top-bar .wrap {
     padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
   }
   .top-bar nav {
-    min-height: 48px;
+    min-height: 46px;
     justify-content: space-between;
     gap: 8px;
   }
   .nav-primary,
   .nav-sep,
+  .nav-icon-btn,
   .nav-github {
     display: none;
+  }
+  .nav-utils {
+    gap: 2px;
   }
   .label-full {
     display: none;
@@ -435,7 +440,7 @@ body {
   }
   .nav-more-btn {
     display: inline-flex;
-    padding: 0 8px;
+    padding: 0 6px;
   }
   .bottom-nav {
     position: fixed;
@@ -775,14 +780,16 @@ header.subpage-header .lead {
 }
 
 main a,
-header a:not(.btn-primary) {
+header a:not(.btn-primary),
+dialog a:not(.btn-primary):not(.sheet-link-row) {
   color: var(--accent);
   text-underline-offset: 3px;
   text-decoration-color: var(--accent-underline);
 }
 
 main a:hover,
-header a:not(.btn-primary):hover {
+header a:not(.btn-primary):hover,
+dialog a:not(.btn-primary):not(.sheet-link-row):hover {
   color: var(--accent-hover);
   text-decoration-color: var(--accent-hover);
 }
@@ -1845,6 +1852,8 @@ details.method-note .method-note-body p:last-child {
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(22, 24, 29, 0.04);
   transition:
@@ -1895,7 +1904,7 @@ details.method-note .method-note-body p:last-child {
   .devices-pane-switch {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 16px 0 4px;
+    margin: 12px 0 2px;
     background: var(--surface);
     border: 1px solid var(--rule-strong);
     border-radius: var(--radius-sm);
@@ -1930,11 +1939,28 @@ details.method-note .method-note-body p:last-child {
   }
   .devices-catalog-pane,
   .devices-calc-pane {
-    padding: 20px 0 36px;
+    padding: 12px 0 24px;
     border-bottom: 0;
   }
+  .devices-catalog-pane h2,
+  .devices-calc-pane h2 {
+    font-size: 1.12rem;
+    margin-bottom: 6px;
+  }
+  .devices-catalog-pane .section-intro,
+  .calc-intro {
+    font-size: 13.5px;
+    line-height: 1.46;
+    margin-bottom: 10px;
+  }
   .calc-panel {
-    padding: 18px 16px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+  .calc-panel.is-highlighted {
+    box-shadow: none;
   }
 }
 
@@ -2293,9 +2319,10 @@ tbody tr:hover {
 
 .cite-box-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 8px;
 }
 
@@ -2308,9 +2335,10 @@ tbody tr:hover {
 
 .sql-toolbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 8px;
   font-size: 13px;
   color: var(--ink-muted);
@@ -2575,18 +2603,31 @@ footer {
 
 @media (max-width: 767px) {
   footer {
-    padding: 28px 0 calc(78px + env(safe-area-inset-bottom));
+    padding: 24px 0 calc(72px + env(safe-area-inset-bottom));
+  }
+  /* Bottom tab bar already keeps the 4 primary Portal links pinned on phones. */
+  .footer-about + .footer-col {
+    display: none;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+  }
+  .footer-about {
+    padding-bottom: 12px;
+    font-size: 13px;
+  }
+  .footer-col-list {
+    gap: 0;
   }
   .footer-col-list a,
   .footer-col-list .footer-cite-btn {
     min-height: 44px;
   }
-}
-
-@media (max-width: 599px) {
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 20px;
+  .footer-legal {
+    margin-top: 18px;
+    padding-top: 12px;
+    gap: 4px 16px;
   }
 }
 
@@ -3272,7 +3313,12 @@ dialog.mobile-sheet::backdrop {
 }
 
 .sheet-section {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+}
+
+.sheet-section-theme {
+  margin-top: 14px;
+  margin-bottom: 0;
 }
 
 .sheet-section:last-child {
@@ -3280,8 +3326,8 @@ dialog.mobile-sheet::backdrop {
 }
 
 .sheet-section-label {
-  margin: 0 0 8px;
-  font-size: 12.5px;
+  margin: 0 0 6px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-muted);
 }
@@ -3303,7 +3349,7 @@ dialog.mobile-sheet::backdrop {
   border: 0;
   border-right: 1px solid var(--rule);
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-secondary);
   cursor: pointer;
@@ -3323,15 +3369,14 @@ dialog.mobile-sheet::backdrop {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--rule);
 }
 
 .sheet-link-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
-  padding: 10px 2px;
+  min-height: 44px;
+  padding: 8px 2px;
   border-bottom: 1px solid var(--rule);
   color: var(--ink);
   text-decoration: none;
@@ -3515,19 +3560,24 @@ dialog.mobile-sheet::backdrop {
 
 .sheet-link-main {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .sheet-link-title {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--ink);
 }
 
 .sheet-link-meta {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .picker-sheet-search-wrap {
@@ -3577,41 +3627,225 @@ dialog.mobile-sheet::backdrop {
 }
 
 @media (max-width: 767px) {
+  header.observatory-header {
+    padding: 16px 0 18px;
+  }
+  header.observatory-header .hero-kicker {
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  header.observatory-header h1 {
+    font-size: clamp(1.62rem, 6.2vw, 2.05rem);
+    line-height: 1.14;
+    margin-bottom: 10px;
+  }
+  header.observatory-header .lead {
+    font-size: 0.96rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  header.observatory-header .cta-row {
+    gap: 8px 12px;
+  }
+  header.observatory-header .btn-primary,
+  header.observatory-header .btn-secondary {
+    font-size: 14px;
+    padding: 9px 14px;
+  }
+  header.observatory-header .meta-strip {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .hero-grid {
+    gap: 18px;
+  }
+  .hero-plate {
+    padding: 10px 0 9px;
+  }
+  section {
+    padding: 28px 0;
+  }
+  section.findings-section,
+  section.story-section {
+    padding: 20px 0 24px;
+  }
+  .charts-intro-section {
+    padding: 22px 0 0;
+  }
+  .rex-section,
+  section.chart-section {
+    padding: 26px 0 30px;
+  }
+  .catalog-section,
+  .archive-section {
+    padding: 22px 0 28px;
+  }
+  .chart-deck {
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .chart-footer {
+    margin-top: 8px;
+    gap: 4px 12px;
+    font-size: 12.5px;
+  }
+  .chart-actions {
+    gap: 0 8px;
+  }
+  .chart-actions a,
+  .chart-actions .cite-btn,
+  .chart-actions .png-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -6px 0;
+    font-size: 12.5px;
+  }
+  .rex-toolbar {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .rex-view-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .rex-view-tab {
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .sheet-header {
+    padding: 2px 8px 6px 16px;
+  }
+  .sheet-title {
+    font-size: 1.06rem;
+    line-height: 1.24;
+  }
+  .sheet-body {
+    padding: 10px 16px 6px;
+  }
+  .cite-tabs {
+    gap: 4px 12px;
+    margin-bottom: 10px;
+  }
+  .cite-tab {
+    font-size: 13.5px;
+  }
+  .cite-modal-pre {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .cite-modal-actions {
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .district-sheet-body .district-detail-head {
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  .district-sheet-body .district-kpi-grid {
+    padding: 14px 0;
+    gap: 12px;
+  }
+  .district-sheet-body .district-kpi-big {
+    font-size: 1.42rem;
+  }
+  .district-sheet-body .district-commuting {
+    padding: 14px 0;
+  }
   header.subpage-header {
-    padding: 16px 0 14px;
+    padding: 12px 0 12px;
   }
   header.subpage-header h1 {
-    font-size: clamp(1.42rem, 6vw, 1.75rem);
+    font-size: clamp(1.36rem, 5.5vw, 1.65rem);
     margin-bottom: 6px;
   }
   header.subpage-header .lead {
-    font-size: 0.94rem;
-    line-height: 1.48;
-    margin-bottom: 8px;
+    font-size: 0.91rem;
+    line-height: 1.46;
+    margin-bottom: 6px;
   }
   header.subpage-header .meta-strip {
-    margin-top: 8px;
-    font-size: 12.5px;
-  }
-  #okresy {
-    padding-top: 16px;
-  }
-  .district-intro {
-    font-size: 13.5px;
+    margin-top: 6px;
+    font-size: 12px;
     line-height: 1.48;
-    margin-bottom: 12px;
   }
-  .district-filter-bar {
-    gap: 8px 10px;
-    padding-bottom: 12px;
+  .subpage-head-row {
+    gap: 8px 16px;
+  }
+  .subpage-head-row .btn-secondary {
+    font-size: 13.5px;
+    padding: 8px 13px;
+  }
+  /* Single-row scrollable jump bar on phones instead of a 3-row wrapped link wall. */
+  .subpage-jump-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 0 16px;
+    margin-top: 10px;
+    padding-top: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .subpage-jump-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .subpage-jump-nav a {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+  .filter-bar {
+    gap: 8px 12px;
+    padding-bottom: 10px;
     margin-bottom: 10px;
   }
-  .district-filter-bar .filter-input {
+  .filter-bar .filter-input {
     flex: 1 1 100%;
   }
-  .district-filter-bar .cselect,
+  /* Quiet inline CSV action paired on one row with item count on phones. */
+  .filter-bar .export-csv-btn {
+    padding: 0;
+    min-height: 44px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: var(--accent-underline);
+  }
+  .filter-bar .filter-count {
+    margin-left: auto;
+    width: auto;
+    font-size: 12.5px;
+  }
+  .catalog-filter-bar .filter-count {
+    margin-left: 0;
+  }
+  #okresy {
+    padding-top: 10px;
+  }
+  .district-intro {
+    font-size: 12.5px;
+    line-height: 1.42;
+    margin-bottom: 8px;
+  }
+  .district-filter-bar {
+    gap: 6px 8px;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .district-filter-bar .cselect {
+    flex: 0.92 1 128px;
+    min-width: 0;
+  }
   .district-filter-bar .filter-select {
-    flex: 1 1 calc(50% - 6px);
+    flex: 1.15 1 156px;
     min-width: 0;
   }
   .desktop-table-wrap,
@@ -3620,9 +3854,9 @@ dialog.mobile-sheet::backdrop {
   }
   .district-benchmark-legend {
     display: block;
-    margin: 0 0 10px;
-    font-size: 12.5px;
-    line-height: 1.45;
+    margin: 0 0 8px;
+    font-size: 12px;
+    line-height: 1.42;
     color: var(--ink-muted);
   }
   .district-benchmark-legend[hidden] {
@@ -3638,6 +3872,9 @@ dialog.mobile-sheet::backdrop {
     padding: 0;
     border-top: 1px solid var(--rule);
   }
+  .vzp-cards {
+    border-top: 0;
+  }
   .mobile-empty-row {
     padding: 18px 0;
     color: var(--ink-muted);
@@ -3645,7 +3882,7 @@ dialog.mobile-sheet::backdrop {
     border-bottom: 1px solid var(--rule);
   }
   .district-card {
-    padding: 14px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--rule);
   }
   .district-card-head {
@@ -3653,7 +3890,7 @@ dialog.mobile-sheet::backdrop {
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .district-card-place {
     display: flex;
@@ -3685,8 +3922,8 @@ dialog.mobile-sheet::backdrop {
   .district-card-metrics {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .district-card-foot-row {
     display: flex;
@@ -3725,7 +3962,7 @@ dialog.mobile-sheet::backdrop {
 
   /* Mobile VZP device rows */
   .vzp-card {
-    padding: 14px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--rule);
   }
   .vzp-card-head {
@@ -3752,13 +3989,14 @@ dialog.mobile-sheet::backdrop {
     align-items: center;
     gap: 5px;
     min-height: 44px;
-    padding: 0 10px;
+    padding: 0 9px;
     background: var(--surface-subtle);
     border: 1px solid var(--rule-strong);
     border-radius: var(--radius-sm);
     color: var(--ink);
     font-family: var(--mono);
     font-size: 13px;
+    white-space: nowrap;
     cursor: pointer;
     flex-shrink: 0;
     touch-action: manipulation;
@@ -3771,12 +4009,12 @@ dialog.mobile-sheet::backdrop {
   .vzp-card-meta {
     font-size: 13px;
     color: var(--ink-muted);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .vzp-metrics-strip {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.2fr);
+    gap: 6px 8px;
     padding: 8px 0;
     border-top: 1px solid var(--rule);
   }
@@ -3791,7 +4029,7 @@ dialog.mobile-sheet::backdrop {
     color: var(--ink-muted);
   }
   .vzp-metric-val {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
@@ -3842,11 +4080,76 @@ dialog.mobile-sheet::backdrop {
     font-weight: 600;
   }
   .category-tabs {
+    margin: 8px 0 10px;
     gap: 0 18px;
   }
   .vzp-tab {
     min-height: 44px;
     padding: 10px 2px;
+  }
+}
+
+@media (max-width: 599px) {
+  .chart-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin: 0 0 14px;
+  }
+  .chart-stats li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .chart-stat-kicker {
+    font-size: 11.5px;
+  }
+  .chart-stat-val {
+    font-size: 1.12rem;
+  }
+  .chart-stat-label {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+}
+
+/* Short landscape phones (e.g. 720x275): reclaim vertical space from fixed bars & sheets */
+@media (max-width: 767px) and (max-height: 440px) {
+  html {
+    scroll-padding-top: 12px;
+    scroll-padding-bottom: calc(52px + env(safe-area-inset-bottom));
+  }
+  .top-bar {
+    position: static;
+  }
+  .top-bar nav {
+    min-height: 40px;
+  }
+  .bottom-nav a {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 40px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .bottom-nav-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+  }
+  footer {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+  .sheet-surface {
+    max-height: 94dvh;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .sheet-handle {
+    display: none;
+  }
+  .sheet-header {
+    padding: 2px 8px 4px 16px;
+  }
+  .sheet-body {
+    padding: 8px 16px 6px;
   }
 }
 
@@ -4180,6 +4483,8 @@ dialog.mobile-sheet::backdrop {
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--ink);
   cursor: pointer;
   touch-action: manipulation;
@@ -4492,6 +4797,8 @@ dialog.mobile-sheet::backdrop {
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--ink);
   cursor: pointer;
   touch-action: manipulation;

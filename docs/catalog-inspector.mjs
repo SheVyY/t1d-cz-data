@@ -126,7 +126,7 @@ export function buildDownloadLinks(entry, rootPrefix, isEn) {
     a.setAttribute("download", "");
     a.setAttribute(
       "aria-label",
-      isEn ? `Download ${entry.name} (${item.label})` : `Stáhnout ${entry.name} (${item.label})`
+      isEn ? `${item.label}, download ${entry.name}` : `${item.label}, stáhnout ${entry.name}`
     );
     a.textContent = item.label;
     wrap.appendChild(a);
