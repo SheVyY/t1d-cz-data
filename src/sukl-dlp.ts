@@ -113,7 +113,7 @@ export function insulinGroup(atc: string): SuklInsulinGroup | null {
   return "other";
 }
 
-/** DLP `OBAL` first; for name-fallback codes the eRecept `FORMA` suffix (… PEP, ZVL, VIA). */
+/** DLP `OBAL` of the code (for name-fallback codes, of the same-name product); the eRecept `FORMA` suffix (… PEP, ZVL, VIA) only when `OBAL` is empty. */
 export function containerOf(obal: string | null, forma: string): SuklContainer {
   const code = obal || forma.trim().split(/\s+/).pop() || "";
   if (code === "PEP") return "pen";

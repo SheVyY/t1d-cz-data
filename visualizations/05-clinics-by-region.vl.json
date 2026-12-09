@@ -70,7 +70,7 @@
           "title": null,
           "scale": {
             "domain": ["Jen dětská", "Smíšená (oba obory)", "Jen dospělá"],
-            "range": ["#0072B2", "#B45309", "#94a3b8"]
+            "range": ["#0072B2", "#B45309", "#64748b"]
           },
           "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 260 }
         },

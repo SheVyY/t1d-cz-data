@@ -13,7 +13,7 @@
     "quoteChar": "\""
   },
   "dc:title": "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
-  "dc:description": "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku.",
+  "dc:description": "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Jen elektronické recepty (eRecept). Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku.",
   "dc:source": [
     {
       "@id": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
@@ -66,7 +66,7 @@
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko"
+        "dc:description": "NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko"
       },
       {
         "name": "region_name",

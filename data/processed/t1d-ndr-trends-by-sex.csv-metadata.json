@@ -115,7 +115,7 @@
         "titles": "deaths_in_year",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Úmrtí v daném roce bez ohledu na příčinu"
+        "dc:description": "Úmrtí v daném roce bez ohledu na příčinu. Počítá jen pacienty se záznamem v registru v roce úmrtí, proto je o něco nižší než celková úmrtnost ÚZIS NR-18-02, která zahrnuje i zemřelé léčené jen v předchozím roce."
       },
       {
         "name": "pct_pump",

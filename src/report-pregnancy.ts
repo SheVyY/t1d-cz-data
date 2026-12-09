@@ -17,7 +17,7 @@ export function renderPregnancyO24ReportLines(rows: readonly HospPregnancyO24Row
   return [
     `### Těhotenství s diabetem podle 4znakové diagnózy O24.0–O24.9 (${maxYear}, NRHZS NR-04-40, pokrytí ${minYear}–${maxYear})`,
     "",
-    "_Otevřený Národní registr rodiček (`NR-12-16`) uvádí pouze binární příznak diabetu bez rozlišení typu. Ze 4znakových akutních hospitalizací `NR-04-40` (`t1d-pregnancy-hospitalizations-o24.csv`) lze oddělit pregestační diabetes 1. typu (`O24.0`) od gestačního diabetu (`O24.4`). Jde o hospitalizační případy s hlavní diagnózou `O24` (nikoliv o všechny porody žen s T1D, protože při samotném porodu bývá na pozici hlavní diagnózy často vykázána porodnická diagnóza `O80–O84`). Výrazný pokles akutních hospitalizací pro `O24.4` od roku 2010 odráží přesun diagnostiky a titrace gestačního diabetu do ambulantní péče:_",
+    "_Otevřený Národní registr rodiček (`NR-12-16`) uvádí pouze binární příznak diabetu bez rozlišení typu. Ze 4znakových akutních hospitalizací `NR-04-40` (`t1d-pregnancy-hospitalizations-o24.csv`) lze oddělit pregestační diabetes 1. typu (`O24.0`) od gestačního diabetu (`O24.4`). Jde o hospitalizační případy s hlavní diagnózou `O24` (nikoliv o všechny porody žen s T1D, protože při samotném porodu bývá na pozici hlavní diagnózy často vykázána porodnická diagnóza `O80–O84`). Výrazný pokles akutních hospitalizací pro `O24.4` od roku 2010 může souviset s přesunem diagnostiky a titrace gestačního diabetu do ambulantní péče; registr to neměří:_",
     "",
     "| MKN-10 | Podkód | Celkem | Do 29 let | 30+ let | S operací | Podíl s operací |",
     "| --- | --- | ---: | ---: | ---: | ---: | ---: |",

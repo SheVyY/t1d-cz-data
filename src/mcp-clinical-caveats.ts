@@ -170,7 +170,7 @@ export function buildClinicalCaveats(
 
   if (dataset.startsWith("sukl-")) {
     caveats.push(
-      "SUKL eRecept DISPENSING SCOPE: SUKL eRecept counts pharmacy-dispensed packages (not unique patients; covers all diabetes types including T2D) attributed to the pharmacy region, and small-cell (< 5) plus complementary suppression is applied by t1d-cz-data."
+      "SUKL eRecept DISPENSING SCOPE: SUKL eRecept counts pharmacy-dispensed packages (not unique patients; covers all diabetes types including T2D) attributed to the region of the dispensing health facility (mostly a pharmacy), and small-cell (< 5) plus complementary suppression is applied by t1d-cz-data."
     );
   }
 
@@ -188,7 +188,7 @@ export function buildClinicalCaveats(
 
   if (dataset.startsWith("t1d-hospitalizations-")) {
     caveats.push(
-      "CODING SHIFT & EPISODE SCOPE: Rows count hospital episodes (by discharge year, not unique patients) across 3 admission types (urgent, planned, other/transfers; so 100% minus urgent is NOT planned). The decline after 2010 mainly reflects E10->E11 recoding in seniors 60+ and CZ-DRG billing changes, not a 72% drop in T1D morbidity; ages 40+ still include legacy T2D. In by-region, CZ099 hosp_per_1000_ndr is a cross-register artifact."
+      "CODING SHIFT & EPISODE SCOPE: Rows count hospital episodes (by discharge year, not unique patients) across 3 admission types (urgent, planned, other/transfers; so 100% minus urgent is NOT planned). The decline after 2010 is concentrated in seniors 60+ and likely reflects E10->E11 recoding, not a 72% drop in T1D morbidity; the 2020-2021 break coincides with COVID-19 and the CZ-DRG transition, and open data do not show its cause; ages 40+ still include legacy T2D. In by-region, CZ099 hosp_per_1000_ndr is a cross-register artifact."
     );
   }
 

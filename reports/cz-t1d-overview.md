@@ -290,7 +290,7 @@ _Pohled bez zkreslení 84,5 % chybějících diagnóz na eReceptech (`rok_nazev_
 
 ## 5. Diabetologická pracoviště v krajích ČR (ÚZIS NRPZS NR-01-06)
 
-Celkem **814** registrovaných diabetologických pracovišť (z toho **806** s oborem endokrinologie a diabetologie pro dospělé, **28** s přesným oborem dětská endokrinologie a diabetologie a **20** smíšených pracovišť s oběma obory současně; po přísném vyřazení praktiků, následné péče, lékáren, laboratoří, radiologií, lázní a center klinických studií). V okresním pohledu (`t1d-clinics-by-district.csv`, 77 okresů LAU-1 připojitelných 1:1 k `t1d-ndr-by-district.csv`) má přesný obor dětské diabetologie zapsán **22 okresů** a **55 okresů** vykazuje 0. Samostatný adresář `t1d-clinics-sites.csv` publikuje **593** pracovišť právnických osob a nemocnic (221 ordinací fyzických osob a pojmenovaných `s.r.o.` s lékařským titulem zůstává z důvodu minimalizace osobních údajů jen v součtech). Nejde o přepočtené úvazky (FTE) ani o seznam akreditovaných Diabetologických center oprávněných k indikaci inzulinových pump (dle seznamu ČDS 21 dospělých center typu 1 a 2 a 6 pediatrických Center vysoce specializované péče; v registru ČENDA je zapojeno 48 dětských pracovišť, z nichž část je v NRPZS vedena pod obecným dětským lékařstvím + diabetologií):
+Celkem **814** registrovaných diabetologických pracovišť (z toho **806** s oborem endokrinologie a diabetologie pro dospělé, **28** s přesným oborem dětská endokrinologie a diabetologie a **20** smíšených pracovišť s oběma obory současně; po přísném vyřazení praktiků, následné péče, lékáren, laboratoří, radiologií, lázní a center klinických studií). V okresním pohledu (`t1d-clinics-by-district.csv`, 77 okresů LAU-1 připojitelných 1:1 k `t1d-ndr-by-district.csv`) má přesný obor dětské diabetologie zapsán **22 okresů** a **55 okresů** vykazuje 0. Samostatný adresář `t1d-clinics-sites.csv` publikuje **593** pracovišť právnických osob a nemocnic (221 ordinací fyzických osob a pojmenovaných `s.r.o.` s lékařským titulem zůstává z důvodu minimalizace osobních údajů jen v součtech). Nejde o přepočtené úvazky (FTE) ani o seznam akreditovaných Diabetologických center oprávněných k indikaci inzulinových pump (dle seznamu ČDS 20 dospělých center typu 1 a 2 a 6 pediatrických Center vysoce specializované péče; v registru ČENDA je zapojeno 48 dětských pracovišť, z nichž část je v NRPZS vedena pod obecným dětským lékařstvím + diabetologií):
 
 | Kraj                 | Celkem unikátních pracovišť | Dospělá diabetologie | Dětská diabetologie | Smíšená (oba obory) |
 | -------------------- | --------------------------: | -------------------: | ------------------: | ------------------: |
@@ -343,7 +343,7 @@ Celostátně podle typu pracoviště (`cds_centre` = pracoviště poskytovatele,
 
 ### Garantované specializované sítě ČDS ČLS JEP podle krajů ČR (`t1d-cds-networks-by-region`)
 
-Párování pěti veřejných seznamů České diabetologické společnosti ČLS JEP na `diab.cz` s registrem `NR-01-06` (NRPZS) ukazuje rozložení multidisciplinární týmové péče (dospělá centra **21**, dětská VSPC centra **6**, podiatrie **45**, edukace **46**, psychologické pevné body **29**, rozšířené ambulance s nutričním terapeutem **11**):
+Párování pěti veřejných seznamů České diabetologické společnosti ČLS JEP na `diab.cz` s registrem `NR-01-06` (NRPZS) ukazuje rozložení multidisciplinární týmové péče (dospělá centra **20**, dětská VSPC centra **6**, podiatrie **45**, edukace **46**, psychologické pevné body **29**, rozšířené ambulance s nutričním terapeutem **11**):
 
 - **Psychologické pevné body ČDS:** chybí ve **3 ze 14 krajů** (Jihočeský kraj, Karlovarský kraj, Pardubický kraj).
 - **Rozšířené diabetologické ambulance s nutričním terapeutem (ČDS a VZP ČR):** zatím působí jen v **6 ze 14 krajů** (8 krajů má `0` pracovišť).
@@ -361,7 +361,7 @@ Párování pěti veřejných seznamů České diabetologické společnosti ČLS
 | `CZ052` | Královéhradecký kraj |              1 |             1 |         2 |       3 |                     4 (0) |       2 |                           6 |
 | `CZ053` | Pardubický kraj      |              1 |             0 |         2 |       3 |                     0 (0) |       1 |                           4 |
 | `CZ063` | Kraj Vysočina        |              1 |             0 |         3 |       4 |                     2 (0) |       1 |                           5 |
-| `CZ064` | Jihomoravský kraj    |              3 |             1 |         4 |       5 |                     3 (0) |       0 |                           7 |
+| `CZ064` | Jihomoravský kraj    |              2 |             1 |         4 |       5 |                     3 (0) |       0 |                           7 |
 | `CZ071` | Olomoucký kraj       |              1 |             1 |         1 |       4 |                     3 (1) |       0 |                           4 |
 | `CZ072` | Zlínský kraj         |              1 |             0 |         2 |       1 |                     1 (0) |       0 |                           1 |
 | `CZ080` | Moravskoslezský kraj |              2 |             0 |         7 |       6 |                     3 (1) |       0 |                           7 |
@@ -537,7 +537,7 @@ Rozdělení nově zachycených pojištěnců čistě na inzulinu (`A10A` bez `A1
 
 ## 7. Hospitalizace s hlavní diagnózou E10 (NRHOSP NR-05-01, 2010–2024)
 
-Kompletní řada 31 kalendářních let od roku 1994 je v `data/processed/t1d-hospitalizations-e10.csv`. Uvádí počty hospitalizačních případů s hlavní diagnózou E10 (nikoliv unikátních osob; hospitalizace, kde je E10 jen vedlejší diagnózou, registr NR-05-01 neobsahuje). **Pozor na interpretaci:** postupný pokles po roce 2010 odráží odklon od staršího kódování inzulinovaného T2D u seniorů 60+ jako E10, zatímco skokový zlom v letech 2020–2021 souvisí s pandemií COVID-19 a nástupem úhradového systému CZ-DRG; v roce 2024 šlo u dětí 0–19 let o 42 % neodkladných, 39,8 % plánovaných a 18,2 % ostatních či překladových přijetí (důvod přijetí registr NR-05-01 neuvádí):
+Kompletní řada 31 kalendářních let od roku 1994 je v `data/processed/t1d-hospitalizations-e10.csv`. Uvádí počty hospitalizačních případů s hlavní diagnózou E10 (nikoliv unikátních osob; hospitalizace, kde je E10 jen vedlejší diagnózou, registr NR-05-01 neobsahuje). **Pozor na interpretaci:** postupný pokles po roce 2010 se týká hlavně seniorů 60+ a nejspíš odráží odklon od staršího kódování inzulinovaného T2D jako E10. Skokový zlom v letech 2020–2021 přišel v době pandemie COVID-19 a nástupu úhradového systému CZ-DRG; skládání případů ÚZIS sjednocuje zpětně, takže zlom nevzniká ze skládání, a jeho příčinu otevřená data neukazují; v roce 2024 šlo u dětí 0–19 let o 42 % neodkladných, 39,8 % plánovaných a 18,2 % ostatních či překladových přijetí (důvod přijetí registr NR-05-01 neuvádí):
 
 | Rok  | Hospitalizace E10 celkem | Neodkladné (akutní) | Podíl akutních | Z toho 0–19 let | Akutní 0–19 let |
 | ---- | -----------------------: | ------------------: | -------------: | --------------: | --------------: |
@@ -576,7 +576,7 @@ _Akutní hospitalizační případy z NRHZS (metodika CZ-DRG; nezahrnuje násled
 
 ### Těhotenství s diabetem podle 4znakové diagnózy O24.0–O24.9 (2025, NRHZS NR-04-40, pokrytí 2010–2025)
 
-_Otevřený Národní registr rodiček (`NR-12-16`) uvádí pouze binární příznak diabetu bez rozlišení typu. Ze 4znakových akutních hospitalizací `NR-04-40` (`t1d-pregnancy-hospitalizations-o24.csv`) lze oddělit pregestační diabetes 1. typu (`O24.0`) od gestačního diabetu (`O24.4`). Jde o hospitalizační případy s hlavní diagnózou `O24` (nikoliv o všechny porody žen s T1D, protože při samotném porodu bývá na pozici hlavní diagnózy často vykázána porodnická diagnóza `O80–O84`). Výrazný pokles akutních hospitalizací pro `O24.4` od roku 2010 odráží přesun diagnostiky a titrace gestačního diabetu do ambulantní péče:_
+_Otevřený Národní registr rodiček (`NR-12-16`) uvádí pouze binární příznak diabetu bez rozlišení typu. Ze 4znakových akutních hospitalizací `NR-04-40` (`t1d-pregnancy-hospitalizations-o24.csv`) lze oddělit pregestační diabetes 1. typu (`O24.0`) od gestačního diabetu (`O24.4`). Jde o hospitalizační případy s hlavní diagnózou `O24` (nikoliv o všechny porody žen s T1D, protože při samotném porodu bývá na pozici hlavní diagnózy často vykázána porodnická diagnóza `O80–O84`). Výrazný pokles akutních hospitalizací pro `O24.4` od roku 2010 může souviset s přesunem diagnostiky a titrace gestačního diabetu do ambulantní péče; registr to neměří:_
 
 | MKN-10  | Podkód                                                  |                    Celkem |                 Do 29 let |                   30+ let |                 S operací |           Podíl s operací |
 | ------- | ------------------------------------------------------- | ------------------------: | ------------------------: | ------------------------: | ------------------------: | ------------------------: |

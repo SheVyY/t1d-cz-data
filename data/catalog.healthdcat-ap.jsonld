@@ -264,11 +264,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-devices-e10.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 1143087,
+          "dcat:byteSize": 1143435,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "6a2523d97ae133f2948ac1e4ab18f0a1854fc944766e7fbb68e59a396c87cd4e"
+            "spdx:checksumValue": "1aa86ab3f0c0db06c50452451c98b3c895cec110fe4cad2b474304a70fc6c7f3"
           }
         },
         {
@@ -280,7 +280,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-devices-e10.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 106879
+          "dcat:byteSize": 107181
         }
       ]
     },
@@ -1134,7 +1134,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 35192
+          "dcat:byteSize": 35181
         }
       ]
     },
@@ -1864,7 +1864,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region-sex.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 90707
+          "dcat:byteSize": 90696
         }
       ]
     },
@@ -2852,7 +2852,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-device-commuting-by-district.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 24443
+          "dcat:byteSize": 24516
         }
       ]
     },
@@ -3095,7 +3095,7 @@
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "34a794561ecf26e31359d814b96d6a266c1cf9dfe41d3151e9797ea8dc2eef4d"
+            "spdx:checksumValue": "ed84ac6da2d6fc5cf347330946af18c369470c66b7d4ad14a5ff318d8f0c900a"
           }
         },
         {
@@ -3107,7 +3107,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 3670
+          "dcat:byteSize": 3603
         }
       ]
     },
@@ -3168,7 +3168,7 @@
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "602101f689a0d57938f2b4a07f0610137e57baab4571c064741b70b0282523f2"
+            "spdx:checksumValue": "96ea6e3323592d20db089841cb5c37f7e91e5917c0ed5f92c1b6aea4990b9d55"
           }
         },
         {
@@ -3180,7 +3180,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/sukl-insulin-dispensing-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 57152
+          "dcat:byteSize": 56959
         }
       ]
     },

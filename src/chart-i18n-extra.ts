@@ -48,15 +48,15 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
     text: "Pregnancy hospitalizations: pre-existing T1D (O24.0) vs. GDM (O24.4)",
     subtitle: [
       "ÚZIS ČR, NRHZS (NR-04-40, 2010–2025) · Primary O24 episodes · CC BY 4.0",
-      "O24.4 drop (1,017 → 223) reflects outpatient GDM shift · Surg. 2011/24: SDC < 5",
+      "O24.4 drop (1,017 → 223): possibly outpatient GDM shift · Surg. 2011/24: SDC < 5",
     ],
     description:
-      "Sixteen-year trend of acute inpatient episodes in pregnancy, childbirth, and the puerperium with primary 4-character O24 diagnosis in Czechia (2010–2025, ÚZIS NR-04-40): top panel shows pre-existing type 1 diabetes O24.0 (down from a peak of 57 episodes in 2016 to 19 in 2025, including 8 with surgery); bottom panel shows gestational diabetes O24.4 (down from 1,017 in 2010 to 223 in 2025 as titration moved to outpatient clinics).",
+      "Sixteen-year trend of acute inpatient episodes in pregnancy, childbirth, and the puerperium with primary 4-character O24 diagnosis in Czechia (2010–2025, ÚZIS NR-04-40): top panel shows pre-existing type 1 diabetes O24.0 (down from a peak of 57 episodes in 2016 to 19 in 2025, including 8 with surgery); bottom panel shows gestational diabetes O24.4 (down from 1,017 in 2010 to 223 in 2025; possibly linked to care moving to outpatient clinics, which the register does not measure).",
   },
   "22-cds-specialized-networks-by-region.vl.json": {
     text: "Guaranteed ČDS care networks across 14 regions: team-care gaps",
     subtitle: [
-      "Czech Diabetes Society (diab.cz) + ÚZIS NRPZS (NR-01-06), verified Dec 5, 2026 · CC BY 4.0",
+      "Czech Diabetes Society (diab.cz) + ÚZIS NRPZS (NR-01-06), verified Dec 9, 2026 · CC BY 4.0",
       "Sites per region (0 = warm gray cell: no guaranteed ČDS workplace in that region)",
     ],
     description:

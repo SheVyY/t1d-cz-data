@@ -34,6 +34,14 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 ---
 
+## 2026-12-09: Opravy z auditu dat a metodiky
+
+- **Změněná čísla v `t1d-devices-e10`:** `active_in_current_vzp` je nově `false` u 348 řádků, jejichž kód není v aktuálním vydání číselníku VZP. Ostatní sloupce včetně `unique_patients_year` se nemění. Důvod je v `CHANGELOG.md` (Opraveno).
+- **Změněná čísla v `t1d-cds-networks-by-region`:** u `CZ064` (Jihomoravský kraj) klesá `adult_centres` ze 3 na 2 a `total_centres` ze 4 na 3. Seznam ČDS ověřený 9. 12. 2026 má 20 center pro dospělé a 6 dětských. Důvod je v `CHANGELOG.md` (Opraveno).
+- **Jiné pořadí řádků v `sukl-insulin-dispensing-by-region`:** měsíce jsou seřazené číselně, hodnoty se nemění.
+- **Číselník `nzis_age_group` (`codelists.csv`):** kódy neuvedeného věku `70001000` a `70002000` nahrazují kód `99`, který se ve zdrojích nevyskytuje.
+- **Jen popisy:** `deaths_in_year`, `region_code` u tabulek SÚKL, neznámý kraj a okres a další sloupce v `codebook.csv`, CSVW metadatech, DCAT, `datapackage.json`, Parquet a Excelu. Hodnoty ostatních tabulek se nemění.
+
 ## 2026-12-08: Snímek v1.0.0 (ženy a muži v NDR)
 
 - **Nové tabulky:** `t1d-ndr-trends-by-sex`, `t1d-ndr-by-region-sex` a `t1d-ndr-onset-adoption-by-sex` se sloupcem `sex` (`all`, `male`, `female`). Řádky `all` se shodují s `t1d-ndr-trends`, `t1d-ndr-by-region` a `t1d-ndr-onset-adoption`; tyto tabulky se nemění.

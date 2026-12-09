@@ -433,7 +433,7 @@ export async function toolGetSuklDispensing(
               `PROVISIONAL DATA PRESENT: ${targetYear !== undefined && typeof monthsCovered === "number" ? `Year ${targetYear} covers months 1..${monthsCovered} of 12` : "Returned rows include an incomplete year (months_covered < 12)"}; never compare provisional totals directly against full 12-month years without restricting both years to the same months.`,
             ]
           : []),
-        "Counts represent pharmacy-dispensed packages (not unique patients, all diabetes types including T2D) attributed to the pharmacy region. For brand-level patient counts (Fiasp, Baqsimi, GlucaGen), query 't1d-insulins-products-by-age' via t1d_query_dataset.",
+        "Counts represent pharmacy-dispensed packages (not unique patients, all diabetes types including T2D) attributed to the region of the dispensing health facility (mostly a pharmacy). For brand-level patient counts (Fiasp, Baqsimi, GlucaGen), query 't1d-insulins-products-by-age' via t1d_query_dataset.",
         "SUPPRESSED CELLS (SDC < 5): Null packages are suppressed for small-cell privacy; never substitute 0 or infer them by subtracting regions from CZ.",
         schemaNote(dataset),
       ].filter(Boolean),

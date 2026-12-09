@@ -495,11 +495,14 @@ async function fileExists(p: string): Promise<boolean> {
 /**
  * Loads the current VZP PZT Group 05 catalogue plus any archived editions under `rawDir`,
  * building both the Group 05 historical fallback lookup and the full-catalogue name map.
+ * `currentCatalogueCodes` lists the codes of the current edition only: the name map also holds
+ * codes that have left the catalogue, so it cannot say which codes are active now.
  */
 export async function loadVzpCatalogueWithHistory(rawDir: string): Promise<{
   vzpDevices: VzpDeviceRow[];
   vzpByCode: Map<string, VzpDeviceRow>;
   allVzpNames: Map<string, VzpBasicNameEntry>;
+  currentCatalogueCodes: Set<string>;
   historicalFallbackCount: number;
 }> {
   const currentPath = path.join(rawDir, "vzp-pzt-poukaz.xlsx");
@@ -515,12 +518,14 @@ export async function loadVzpCatalogueWithHistory(rawDir: string): Promise<{
       historicalEditions.push([]);
     }
   }
-  const allVzpNames = mergeCatalogueNames(await parseVzpAllNamesXlsx(currentPath), olderNames);
+  const currentNames = await parseVzpAllNamesXlsx(currentPath);
+  const allVzpNames = mergeCatalogueNames(currentNames, olderNames);
   const { lookup: vzpByCode, historicalFallbackCount } = buildHistoricalVzpLookup(
     vzpDevices,
     historicalEditions
   );
-  return { vzpDevices, vzpByCode, allVzpNames, historicalFallbackCount };
+  const currentCatalogueCodes = new Set(currentNames.keys());
+  return { vzpDevices, vzpByCode, allVzpNames, currentCatalogueCodes, historicalFallbackCount };
 }
 
 /**

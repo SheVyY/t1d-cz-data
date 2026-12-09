@@ -5,7 +5,12 @@ import path from "node:path";
 import { test } from "node:test";
 import zlib from "node:zlib";
 import { aggregateUzisClinics } from "../src/clinics.ts";
-import { aggregateUzisDevices, aggregateUzisInsulins, streamCsvRows } from "../src/uzis-stream.ts";
+import {
+  ageGroupLabel,
+  aggregateUzisDevices,
+  aggregateUzisInsulins,
+  streamCsvRows,
+} from "../src/uzis-stream.ts";
 import {
   buildHistoricalVzpLookup,
   extractPreviousVzpXlsxUrl,
@@ -353,4 +358,51 @@ test("streamCsvRows passes a stage error through pipeline: missing file, size li
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("active_in_current_vzp is false for a code found only in an archived edition", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "t1d-cz-test-"));
+  try {
+    const header =
+      "rok,ctvrtleti,kod,typ,vek,doklad,diagnoza,rok_kod_vek,rok_typ_vek,rok_ctvrtleti_kod_vek,rok_ctvrtleti_typ_vek,rok_kod_doklad_diagnoza,rok_typ_doklad_diagnoza,rok_ctvrtleti_kod_doklad_diagnoza,rok_ctvrtleti_typ_doklad_diagnoza";
+    const csv = [
+      header,
+      "2025,4,4100001,07,66010019,13,E10,10,0,0,0,10,0,10,0",
+      "2025,4,4100002,07,66010019,13,E10,10,0,0,0,10,0,10,0",
+      "2025,4,5012345,05,66010019,13,E10,10,0,0,0,10,0,10,0",
+    ].join("\n");
+    const file = path.join(dir, "d.csv.gz");
+    await writeFile(file, zlib.gzipSync(csv));
+    const entry = (name: string) => ({ name, manufacturer: "", group_code: "07" });
+    const names = new Map([
+      ["4100001", entry("Current item")],
+      ["4100002", entry("Archived item")],
+    ]);
+    const vzp = new Map([
+      [
+        "5012345",
+        {
+          ...makeVzpRow({ vzp_code: "5012345", name: "Group 05 item" }),
+          active_in_current_vzp: false,
+        },
+      ],
+    ]);
+    const res = await aggregateUzisDevices(file, vzp, names, new Set(["4100001"]));
+    const flag = (code: string) =>
+      res.e10ByCode.find((r) => r.vzp_code === code)?.active_in_current_vzp;
+    assert.equal(flag("4100001"), true);
+    assert.equal(flag("4100002"), false);
+    assert.equal(flag("5012345"), false);
+    assert.equal(res.e10ByCode.find((r) => r.vzp_code === "4100002")?.vzp_name, "Archived item");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("age group labels read the unknown-age codes the UZIS files use, not 99", () => {
+  assert.equal(ageGroupLabel(66010019), "10-19");
+  assert.equal(ageGroupLabel(66090999), "90+");
+  assert.equal(ageGroupLabel(70001000), "neuvedeno");
+  assert.equal(ageGroupLabel(70002000), "neuvedeno");
+  assert.equal(ageGroupLabel(99), "skupina_99");
 });

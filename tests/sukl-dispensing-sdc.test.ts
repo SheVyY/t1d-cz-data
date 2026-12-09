@@ -83,3 +83,16 @@ test("glucagon rows carry months_covered", () => {
   assert.equal(glucagon.length, 15);
   assert.ok(glucagon.every((r) => r.months_covered === 2 && r.form === "nasal"));
 });
+
+test("rows sort by numeric month, so 2 comes before 10", () => {
+  const { insulin } = buildSuklDispensingTables(
+    agg({
+      [key("CZ", 10)]: 20000,
+      [key("CZ", 2)]: 20000,
+      [key("CZ", 1)]: 20000,
+      [key("CZ", 12)]: 20000,
+    })
+  );
+  const months = [...new Set(insulin.map((r) => r.month))];
+  assert.deepEqual(months, [1, 2, 10, 12]);
+});

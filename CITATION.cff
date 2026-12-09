@@ -28,7 +28,7 @@ keywords:
   - cgm
   - insulin-pumps
 references:
-  - type: dataset
+  - type: data
     title: "Hospitalizační případy v ČR v dlouhodobé časové řadě od roku 1994 (NR-05-01)"
     issn: "2695-0340"
     authors:
@@ -38,7 +38,7 @@ references:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://www.nzip.cz/data/2521-hospitalizacni-pripady-dlouhodoba-casova-rada-otevrena-data"
     license: "CC-BY-4.0"
-  - type: dataset
+  - type: data
     title: "Hrazené zdravotní služby: Hospitalizační případy akutní péče pro čtyřznakové diagnózy (NR-04-40)"
     issn: "2695-0340"
     authors:
@@ -50,7 +50,7 @@ references:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs"
     license: "CC-BY-4.0"
-  - type: dataset
+  - type: data
     title: "Zdravotnické prostředky – kód, měsíc, pojišťovna (NR-04-30)"
     issn: "2695-0340"
     authors:
@@ -71,7 +71,7 @@ references:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://www.nzip.cz/clanek/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data"
     license: "CC-BY-4.0"
-  - type: dataset
+  - type: data
     title: "Epidemiologie diabetes mellitus: Národní diabetologický registr (NR-18-01)"
     issn: "2695-0340"
     authors:
@@ -81,7 +81,7 @@ references:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
     license: "CC-BY-4.0"
-  - type: dataset
+  - type: data
     title: "Zdravotnické prostředky – unikátní pacienti dle věku a diagnózy (NR-04-82)"
     authors:
       - family-names: "Vysoudil"
@@ -100,7 +100,7 @@ references:
         given-names: "L."
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/"
-  - type: dataset
+  - type: data
     title: "Hromadně vyráběné léčivé přípravky – unikátní pacienti dle věku a diagnózy (NR-04-80)"
     authors:
       - family-names: "Vysoudil"
@@ -108,7 +108,7 @@ references:
       - name: "Kolektiv autorů ÚZIS ČR (et al.)"
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/"
-  - type: dataset
+  - type: data
     title: "Výkony zdravotní péče dle hlavní diagnózy (NR-04-77)"
     authors:
       - family-names: "Kyseľová"
@@ -116,27 +116,27 @@ references:
       - name: "Kolektiv autorů ÚZIS ČR (et al.)"
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/"
-  - type: dataset
+  - type: data
     title: "Výkony zdravotní péče dle hlavní diagnózy a odbornosti (NR-04-78)"
     authors:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/"
-  - type: dataset
+  - type: data
     title: "Přehled vykázaných hlavních diagnóz dle odbornosti (NR-04-79)"
     authors:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/"
-  - type: dataset
+  - type: data
     title: "Zdravotnické prostředky podle kódu, měsíce, předepisujícího a vydávajícího pracoviště (NR-04-68)"
     authors:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/"
-  - type: dataset
+  - type: data
     title: "Poukazy zdravotnických prostředků podle okresu předepsání, výdeje a bydliště (NR-04-46)"
     authors:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/"
-  - type: dataset
+  - type: data
     title: "Národní registr poskytovatelů zdravotních služeb – místa poskytování (NR-01-06)"
     authors:
       - family-names: "Zelinková"
@@ -144,17 +144,17 @@ references:
       - name: "Kolektiv autorů ÚZIS ČR (et al.)"
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/"
-  - type: dataset
+  - type: data
     title: "Střední stav obyvatel podle pohlaví a pětiletých věkových skupin (DataStat OBY02D)"
     authors:
       - name: "Český statistický úřad (ČSÚ)"
     url: "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
-  - type: dataset
+  - type: data
     title: "Úhradový katalog zdravotnických prostředků předepisovaných na poukaz (PZT, skupina 05)"
     authors:
       - name: "Všeobecná zdravotní pojišťovna ČR (VZP ČR)"
     url: "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky"
-  - type: dataset
+  - type: data
     title: "eRecept: výdej léčivých přípravků podle okresů (otevřená data SÚKL)"
     authors:
       - name: "Státní ústav pro kontrolu léčiv (SÚKL)"

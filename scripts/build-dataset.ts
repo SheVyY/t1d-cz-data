@@ -94,7 +94,7 @@ async function main() {
   }
 
   console.log("[1/13] Parsuji VZP PZT skupina 05 (aktuální + historické číselníky)…");
-  const { vzpDevices, vzpByCode, allVzpNames, historicalFallbackCount } =
+  const { vzpDevices, vzpByCode, allVzpNames, currentCatalogueCodes, historicalFallbackCount } =
     await loadVzpCatalogueWithHistory(RAW_DIR);
   for (const r of vzpDevices) VzpDeviceRowSchema.parse(r);
   assertMinimumRows(vzpDevices.length, 100, "VZP skupina 05");
@@ -112,7 +112,12 @@ async function main() {
   };
   const deviceFiles = await withArchives("uzis-nr-04-82", "uzis-nr-04-82.csv.gz");
   console.log(`[2/13] Streamuji ÚZIS NR-04-82 (${deviceFiles.length} soubory)…`);
-  const devices = await aggregateUzisDevices(deviceFiles, vzpByCode, allVzpNames);
+  const devices = await aggregateUzisDevices(
+    deviceFiles,
+    vzpByCode,
+    allVzpNames,
+    currentCatalogueCodes
+  );
   console.log(`  ok (${devices.rowsScanned.toLocaleString("cs-CZ")} řádků)`);
 
   const insulinFiles = await withArchives("uzis-nr-04-80", "uzis-nr-04-80.csv.gz");
