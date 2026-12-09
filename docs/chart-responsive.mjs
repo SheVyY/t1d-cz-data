@@ -93,6 +93,19 @@ function adaptDarkMark(node) {
       }
     }
     if (mType === "text" || mType === "rule") {
+      // Keep dark ink inside light choropleth polygons (#0f172a), but invert outside Prague callout labels in dark mode.
+      const isPragueCallout =
+        Array.isArray(node.transform) &&
+        node.transform.some(
+          (t) => typeof t?.filter === "string" && t.filter.includes("=== 'CZ010'")
+        );
+      if (
+        isPragueCallout &&
+        typeof mark.color === "string" &&
+        mark.color.toLowerCase() === "#0f172a"
+      ) {
+        mark.color = "#e9f0f2";
+      }
       if (typeof mark.color === "string") {
         const mapped = DARK_INK_SWAP.get(mark.color.toLowerCase());
         if (mapped) mark.color = mapped;
@@ -345,6 +358,10 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
   adaptNodeEncoding(clone, { isCompact, isDark, mountWidth: safeW, yLabelLimit, plotAvail });
 
   if (isVconcat) {
+    const hasMaps = clone.vconcat.some(isMapNode);
+    if (isCompact && hasMaps) {
+      clone.spacing = Math.max(24, Number(clone.spacing) || 20);
+    }
     const titleMaxChars = isCompact ? Math.max(22, Math.floor((safeW - 20) / 6.9)) : 82;
     clone.vconcat = clone.vconcat.map((panel) => {
       const next = { ...panel };
@@ -360,6 +377,7 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
             ...next.title,
             text: wrapLines(next.title.text, titleMaxChars),
             fontSize: Math.min(11.5, Number(next.title.fontSize) || 11.5),
+            lineHeight: 15,
           };
         }
       }
@@ -367,7 +385,7 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
         const mapW = Math.max(220, Math.min(580, safeW - 18));
         next.width = mapW;
         if (isCompact) {
-          next.height = Math.max(150, Math.round(mapW * 0.56));
+          next.height = Math.max(166, Math.round(mapW * 0.6));
         }
       } else if (hasNominalY(next)) {
         const reservedY = isCompact ? yLabelLimit + 56 : 210;

@@ -6,6 +6,7 @@
 // - provides live 77-district Czech explorer with accurate SDC labels, sorting & cohort warning
 // - validates official HTTPS allowlist before rendering provenance links (XSS / open-redirect defense)
 // - wires 1-click citation buttons with aria-live status announcements
+import { initCatalogExplorer } from "./catalog-view.mjs";
 import {
   adaptChartSpecForViewport,
   attachChartTapReadout,
@@ -13,8 +14,15 @@ import {
   fitSvgTextsToViewport,
 } from "./chart-responsive.mjs";
 import {
+  enrichDistrictRows,
+  isDistrictSheetOpen,
+  openDistrictSheet,
+  renderDistrictDetailContent,
+  renderDistrictMasterRail,
+  updateDistrictSheetBody,
+} from "./districts-detail.mjs";
+import {
   calculateAnnualCgmBudget,
-  compareNullableNum,
   filterAndSortDistrictRows,
   filterAndSortVzpRows,
   fmtCzk,
@@ -27,7 +35,6 @@ import {
   getCompatibleTransmittersForSensor,
   inferSensorWearDays,
   isSafeOfficialUrl,
-  mergeDistrictClinics,
   normQuery,
   serializeSafeCsv,
   translateProvenanceField,
@@ -1002,8 +1009,17 @@ function populateCgmCalculator() {
     }
     sensorSelect.appendChild(optgroup);
   }
-  // Default to Dexcom G7 (5016549) when present for an immediately recognizable baseline.
-  if (sensors.some(({ row: s }) => s.vzp_code === "5016549")) {
+  // Honor ?senzor= / ?sensor= deep-link, else default to Dexcom G7 (5016549) when present.
+  const urlParams = new URLSearchParams(window.location.search);
+  const requestedSensor = (urlParams.get("senzor") || urlParams.get("sensor") || "").trim();
+  const hasRequestedSensor =
+    requestedSensor && sensors.some(({ row: s }) => s.vzp_code === requestedSensor);
+  if (hasRequestedSensor) {
+    sensorSelect.value = requestedSensor;
+    if (devicesPane && window.matchMedia("(max-width: 767px)").matches) {
+      devicesPane.setPane("calculator", { announce: false, scrollTop: false });
+    }
+  } else if (sensors.some(({ row: s }) => s.vzp_code === "5016549")) {
     sensorSelect.value = "5016549";
   }
 
@@ -1069,6 +1085,13 @@ function populateCgmCalculator() {
       wearInput.value = String(inferSensorWearDays(chosen));
     }
   };
+  const syncSensorUrl = (code) => {
+    if (!code || !window.history || typeof window.history.replaceState !== "function") return;
+    const u = new URL(window.location.href);
+    u.searchParams.set("senzor", code);
+    u.searchParams.delete("sensor");
+    window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+  };
   syncCustomSelect(sensorSelect);
   syncCompatibleTransmitters();
   syncDefaultWear();
@@ -1076,6 +1099,7 @@ function populateCgmCalculator() {
     syncCustomSelect(sensorSelect);
     syncCompatibleTransmitters();
     syncDefaultWear();
+    syncSensorUrl(sensorSelect.value);
     renderCgmCalculator();
   });
   txSelect.addEventListener("change", () => {
@@ -1248,12 +1272,174 @@ if (document.getElementById("vzp-cgm-body") || document.getElementById("calc-sen
     });
 }
 
-// 4. Load interactive 77-district Czech explorer (t1d-ndr-by-district + t1d-clinics-by-district)
+// 4. Load interactive 77-district Czech explorer (NDR + NRPZS clinics + NR-04-46 commuting + CZSO rates)
 let allDistrictRows = [];
 let lastFilteredDistrictRows = [];
 let districtsLoaded = false;
 let districtSort = { key: "district_name", dir: "asc" };
 const districtBenchmarks = new Map();
+let districtCzRates = null;
+let districtCommutingYear = 2025;
+let districtCommutingBenchmarks = { cgm: null, pump: null };
+let selectedDistrictCode = "";
+let pinnedDistrictCodes = [];
+let districtViewMode = window.matchMedia("(min-width: 768px) and (max-width: 1199px)").matches
+  ? "detail"
+  : "table";
+
+function syncDistrictUrl(code) {
+  if (!window.history || typeof window.history.replaceState !== "function") return;
+  const u = new URL(window.location.href);
+  if (code) u.searchParams.set("okres", code);
+  else u.searchParams.delete("okres");
+  u.searchParams.delete("district");
+  window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+}
+
+function setDistrictViewMode(mode, { announce = false } = {}) {
+  const safe = mode === "detail" ? "detail" : "table";
+  districtViewMode = safe;
+  const workspace = document.getElementById("district-workspace");
+  if (workspace) workspace.setAttribute("data-district-view", safe);
+  for (const btn of document.querySelectorAll("[data-district-view]")) {
+    const selected = btn.getAttribute("data-district-view") === safe;
+    btn.setAttribute("aria-selected", selected ? "true" : "false");
+    btn.setAttribute("tabindex", selected ? "0" : "-1");
+  }
+  if (announce) {
+    announceStatus(
+      safe === "detail"
+        ? IS_EN
+          ? "Showing district detail split view."
+          : "Zobrazen detail okresu vedle seznamu."
+        : IS_EN
+          ? "Showing full 77-district table."
+          : "Zobrazena celá tabulka 77 okresů."
+    );
+  }
+}
+
+function copyDistrictShareLink(code, btnEl) {
+  if (!code) return;
+  const u = new URL(window.location.href);
+  u.searchParams.set("okres", code);
+  u.searchParams.delete("district");
+  const urlText = u.toString();
+  const orig = btnEl ? btnEl.textContent : "";
+  const done = () => {
+    if (btnEl) {
+      btnEl.textContent = IS_EN ? "Copied" : "Zkopírováno";
+      setTimeout(() => {
+        btnEl.textContent = orig;
+      }, 1600);
+    }
+    announceStatus(
+      IS_EN ? `Link to district ${code} copied.` : `Odkaz na okres ${code} zkopírován do schránky.`
+    );
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(urlText).then(done, () => {
+      window.prompt(IS_EN ? "Copy district link:" : "Zkopírujte odkaz na okres:", urlText);
+    });
+  } else {
+    window.prompt(IS_EN ? "Copy district link:" : "Zkopírujte odkaz na okres:", urlText);
+  }
+}
+
+function getActiveDistrictCohort() {
+  const cohortEl = document.getElementById("district-cohort");
+  return cohortEl && cohortEl.value ? cohortEl.value : "youth_0_19_insulin_only";
+}
+
+function buildSelectedDistrictNode(code, { hideHeading = false } = {}) {
+  const cohort = getActiveDistrictCohort();
+  const allCohortRows = allDistrictRows.filter((r) => r.cohort === cohort);
+  const row = allCohortRows.find((r) => r.district_code === code) || null;
+  return {
+    row,
+    content: renderDistrictDetailContent({
+      row,
+      allCohortRows,
+      benchmark: districtBenchmarks.get(cohort) || null,
+      czRates: districtCzRates,
+      commutingYear: districtCommutingYear,
+      commutingBenchmarks: districtCommutingBenchmarks,
+      pinnedCodes: pinnedDistrictCodes,
+      isEn: IS_EN,
+      locale: LOCALE,
+      formatExactDistrictPct,
+      translateRegionName,
+      onCopyLink: copyDistrictShareLink,
+      onTogglePin: (pinCode) => {
+        if (pinnedDistrictCodes.includes(pinCode)) {
+          pinnedDistrictCodes = pinnedDistrictCodes.filter((c) => c !== pinCode);
+        } else if (pinnedDistrictCodes.length < 3) {
+          pinnedDistrictCodes = [...pinnedDistrictCodes, pinCode];
+        }
+        renderDistrictDetailSurfaces();
+      },
+      onClearPins: () => {
+        pinnedDistrictCodes = [];
+        renderDistrictDetailSurfaces();
+      },
+      onSelectDistrict: (targetCode) => {
+        selectDistrictCode(targetCode, { syncUrl: true, openSheetIfMobile: isDistrictSheetOpen() });
+      },
+      hideHeading,
+    }),
+  };
+}
+
+function renderDistrictDetailSurfaces() {
+  const detailPanel = document.getElementById("district-detail-panel");
+  if (detailPanel) {
+    const { content } = buildSelectedDistrictNode(selectedDistrictCode, { hideHeading: false });
+    detailPanel.replaceChildren(content);
+  }
+  const railEl = document.getElementById("district-rail");
+  if (railEl) {
+    for (const item of railEl.querySelectorAll(".district-rail-item")) {
+      item.setAttribute(
+        "aria-current",
+        item.getAttribute("data-district-code") === selectedDistrictCode ? "true" : "false"
+      );
+    }
+  }
+  if (isDistrictSheetOpen()) {
+    const { row, content } = buildSelectedDistrictNode(selectedDistrictCode, { hideHeading: true });
+    updateDistrictSheetBody(row ? row.district_name || row.district_code : "", content);
+  }
+}
+
+function openMobileDistrictInspector(code, triggerEl, { syncUrl = true } = {}) {
+  selectedDistrictCode = code;
+  if (syncUrl) syncDistrictUrl(code);
+  const { row, content } = buildSelectedDistrictNode(code, { hideHeading: true });
+  if (!row) return;
+  openDistrictSheet({
+    title: row.district_name || row.district_code,
+    content,
+    isEn: IS_EN,
+    triggerEl,
+    onClose: () => {
+      syncDistrictUrl("");
+    },
+  });
+}
+
+function selectDistrictCode(
+  code,
+  { syncUrl = true, openSheetIfMobile = false, triggerEl = null } = {}
+) {
+  if (!code) return;
+  selectedDistrictCode = code;
+  if (syncUrl) syncDistrictUrl(code);
+  if (openSheetIfMobile && window.matchMedia("(max-width: 767px)").matches) {
+    openMobileDistrictInspector(code, triggerEl, { syncUrl: false });
+    return;
+  }
+  renderDistrictDetailSurfaces();
+}
 
 function renderDistrictRows() {
   const tbody = document.getElementById("district-body");
@@ -1282,6 +1468,18 @@ function renderDistrictRows() {
   });
   lastFilteredDistrictRows = filtered;
 
+  if (filtered.length > 0 && !filtered.some((r) => r.district_code === selectedDistrictCode)) {
+    const firstAlpha = [...filtered].sort((a, b) =>
+      String(a.district_name || "").localeCompare(
+        String(b.district_name || ""),
+        IS_EN ? "en" : "cs"
+      )
+    )[0];
+    selectedDistrictCode = firstAlpha ? firstAlpha.district_code : "";
+  } else if (filtered.length === 0) {
+    selectedDistrictCode = "";
+  }
+
   updateSortAria("#okresy table", districtSort);
 
   const districtResetBtn = document.getElementById("district-reset-filters");
@@ -1302,7 +1500,20 @@ function renderDistrictRows() {
     locale: LOCALE,
     formatExactDistrictPct,
     translateRegionName,
+    onOpenDistrict: (code, triggerEl) =>
+      openMobileDistrictInspector(code, triggerEl, { syncUrl: true }),
   });
+  renderDistrictMasterRail({
+    rows: filtered,
+    selectedCode: selectedDistrictCode,
+    benchmark: districtBenchmarks.get(cohort) || null,
+    isEn: IS_EN,
+    locale: LOCALE,
+    translateRegionName,
+    container: document.getElementById("district-rail"),
+    onSelect: (code) => selectDistrictCode(code, { syncUrl: true }),
+  });
+  renderDistrictDetailSurfaces();
   if (filtered.length === 0) {
     setStatusRow(
       tbody,
@@ -1331,7 +1542,7 @@ function renderDistrictRows() {
         : `${r.clinics_adult ?? 0} dosp. · ${r.clinics_paediatric ?? 0} dět.`
       : "";
     const cells = [
-      { text: r.district_name || r.district_code },
+      { text: r.district_name || r.district_code, districtCode: r.district_code },
       { text: translateRegionName(r.region_name || r.region_code, LOCALE) },
       {
         text:
@@ -1359,7 +1570,17 @@ function renderDistrictRows() {
     for (const c of cells) {
       const td = document.createElement("td");
       if (c.num) td.className = "num";
-      if (c.sub) {
+      if (c.districtCode) {
+        const nameBtn = document.createElement("button");
+        nameBtn.type = "button";
+        nameBtn.className = "table-district-btn";
+        nameBtn.textContent = c.text;
+        nameBtn.addEventListener("click", () => {
+          setDistrictViewMode("detail", { announce: true });
+          selectDistrictCode(c.districtCode, { syncUrl: true });
+        });
+        td.appendChild(nameBtn);
+      } else if (c.sub) {
         const primary = document.createElement("span");
         primary.className = "cell-primary";
         primary.textContent = c.text;
@@ -1374,6 +1595,29 @@ function renderDistrictRows() {
     }
     tbody.appendChild(tr);
   }
+}
+
+const districtViewBtns = [...document.querySelectorAll("[data-district-view]")];
+if (districtViewBtns.length > 0) {
+  districtViewBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      setDistrictViewMode(btn.getAttribute("data-district-view") || "table", { announce: true });
+    });
+    btn.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % districtViewBtns.length;
+      else if (e.key === "ArrowLeft")
+        next = (idx - 1 + districtViewBtns.length) % districtViewBtns.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = districtViewBtns.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      const target = districtViewBtns[next];
+      setDistrictViewMode(target.getAttribute("data-district-view") || "table", { announce: true });
+      target.focus();
+    });
+  });
+  setDistrictViewMode(districtViewMode, { announce: false });
 }
 
 const districtSearchInput = document.getElementById("district-search");
@@ -1456,11 +1700,17 @@ if (document.getElementById("district-body")) {
     fetch(`${ROOT_PREFIX}/data/processed/t1d-clinics-by-district.json`)
       .then((r) => (r.ok ? r.json() : { rows: [] }))
       .catch(() => ({ rows: [] })),
+    fetch(`${ROOT_PREFIX}/data/processed/t1d-device-commuting-by-district.json`)
+      .then((r) => (r.ok ? r.json() : { rows: [] }))
+      .catch(() => ({ rows: [] })),
+    fetch(`${ROOT_PREFIX}/data/processed/t1d-district-rates.json`)
+      .then((r) => (r.ok ? r.json() : { rows: [] }))
+      .catch(() => ({ rows: [] })),
     fetch(`${ROOT_PREFIX}/data/processed/t1d-ndr-trends.json`)
       .then((r) => (r.ok ? r.json() : { rows: [] }))
       .catch(() => ({ rows: [] })),
   ])
-    .then(([dist, clinicsDist, trendsData]) => {
+    .then(([dist, clinicsDist, commutingDist, ratesDist, trendsData]) => {
       if (!Array.isArray(dist.rows)) return;
       const trendRows = Array.isArray(trendsData?.rows) ? trendsData.rows : [];
       for (const coh of ["youth_0_19_insulin_only", "insulin_only_all"]) {
@@ -1474,7 +1724,17 @@ if (document.getElementById("district-body")) {
           });
         }
       }
-      allDistrictRows = mergeDistrictClinics(dist.rows, clinicsDist.rows || []);
+      const enriched = enrichDistrictRows(
+        dist.rows,
+        clinicsDist.rows || [],
+        commutingDist.rows || [],
+        ratesDist.rows || []
+      );
+      allDistrictRows = enriched.rows;
+      districtCzRates = enriched.czRates;
+      districtCommutingYear = enriched.commutingYear || 2025;
+      districtCommutingBenchmarks = enriched.commutingBenchmarks;
+
       if (districtRegionSelect) {
         const regions = new Map();
         for (const r of allDistrictRows) {
@@ -1490,8 +1750,32 @@ if (document.getElementById("district-body")) {
         }
         syncCustomSelect(districtRegionSelect);
       }
+
+      const params = new URLSearchParams(window.location.search);
+      const rawOkres = (params.get("okres") || params.get("district") || "").trim().toUpperCase();
+      const matched = rawOkres
+        ? allDistrictRows.find((r) => String(r.district_code || "").toUpperCase() === rawOkres)
+        : null;
+      if (matched) {
+        selectedDistrictCode = matched.district_code;
+        setDistrictViewMode("detail", { announce: false });
+      }
+
       districtsLoaded = true;
       renderDistrictRows();
+
+      if (matched) {
+        if (window.matchMedia("(max-width: 767px)").matches) {
+          openMobileDistrictInspector(matched.district_code, null, { syncUrl: false });
+        } else {
+          const activeBtn = document.querySelector(
+            `#district-rail [data-district-code="${matched.district_code}"]`
+          );
+          if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+            activeBtn.scrollIntoView({ block: "nearest" });
+          }
+        }
+      }
     })
     .catch(() => {
       const tbody = document.getElementById("district-body");
@@ -2091,5 +2375,12 @@ initIntroStoryStepper({
 initRegionExplorer({
   rootPrefix: ROOT_PREFIX,
   locale: LOCALE,
+  announceStatus,
+});
+
+initCatalogExplorer({
+  rootPrefix: ROOT_PREFIX,
+  isEn: IS_EN,
+  normQuery,
   announceStatus,
 });

@@ -1,0 +1,432 @@
+// Interactive 42-dataset catalog controller for metodika.html / en/methodology.html.
+// Reads data/processed/summary-metrics.json on load and lazy-loads data/datapackage.json
+// only when inspecting a table's column schema. Strict CSP, zero innerHTML.
+import {
+  buildCatalogInspector,
+  buildDownloadLinks,
+  CATALOG_SECTION_META,
+  fmtRowsCount,
+  sdcLabelFor,
+} from "./catalog-inspector.mjs";
+import { makeCloseSvg } from "./districts-detail-parts.mjs";
+
+export function initCatalogExplorer({
+  rootPrefix = "..",
+  isEn = false,
+  normQuery,
+  announceStatus,
+}) {
+  const sectionEl = document.getElementById("katalog-dat");
+  if (!sectionEl) return;
+
+  const searchInput = document.getElementById("catalog-search");
+  const resetBtn = document.getElementById("catalog-reset-filters");
+  const countEl = document.getElementById("catalog-count");
+  const tabsWrap = document.getElementById("catalog-tabs");
+  const listEl = document.getElementById("catalog-list");
+  const railEl = document.getElementById("catalog-rail");
+  const inspectorEl = document.getElementById("catalog-inspector");
+
+  let datasets = [];
+  let activeSection = "all";
+  let selectedId = "";
+  let dpPromise = null;
+  let dpMap = null;
+  let sheetDialog = null;
+  let sheetOpener = null;
+
+  const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
+
+  const syncUrl = ({ sectionChanged = false, tableChanged = false } = {}) => {
+    if (!window.history || typeof window.history.replaceState !== "function") return;
+    const u = new URL(window.location.href);
+    if (sectionChanged) {
+      if (activeSection === "all") u.searchParams.delete("sekce");
+      else u.searchParams.set("sekce", activeSection);
+      u.searchParams.delete("section");
+    }
+    if (tableChanged) {
+      if (selectedId) u.searchParams.set("tabulka", selectedId);
+      else u.searchParams.delete("tabulka");
+      u.searchParams.delete("table");
+    }
+    window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+  };
+
+  const loadDatapackage = () => {
+    if (dpMap) return Promise.resolve(dpMap);
+    if (!dpPromise) {
+      dpPromise = fetch(`${rootPrefix}/data/datapackage.json`)
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .then((pkg) => {
+          const map = new Map();
+          for (const res of pkg?.resources || []) {
+            if (res && res.name) map.set(res.name, res);
+          }
+          dpMap = map;
+          return map;
+        })
+        .catch(() => {
+          dpPromise = null;
+          return null;
+        });
+    }
+    return dpPromise;
+  };
+
+  const getFiltered = () => {
+    const q = normQuery(searchInput ? searchInput.value : "");
+    return datasets.filter((d) => {
+      if (activeSection !== "all" && String(d.section) !== activeSection) return false;
+      if (!q) return true;
+      const resDesc = dpMap?.get(d.name)?.description || "";
+      const hay = normQuery(
+        `${d.titleCs} ${d.titleEn} ${d.name} ${d.excelSheetName || ""} ${(d.sourceIds || []).join(" ")} ${resDesc}`
+      );
+      return hay.includes(q);
+    });
+  };
+
+  const renderDesktopInspector = (entry) => {
+    if (!inspectorEl) return;
+    if (!entry) {
+      inspectorEl.replaceChildren(
+        buildCatalogInspector({
+          entry: null,
+          resource: null,
+          loadingSchema: false,
+          rootPrefix,
+          isEn,
+          announceStatus,
+        })
+      );
+      return;
+    }
+    const needLoad = !dpMap;
+    inspectorEl.replaceChildren(
+      buildCatalogInspector({
+        entry,
+        resource: dpMap?.get(entry.name) || null,
+        loadingSchema: needLoad,
+        rootPrefix,
+        isEn,
+        announceStatus,
+      })
+    );
+    if (needLoad) {
+      loadDatapackage().then((map) => {
+        if (selectedId !== entry.name) return;
+        inspectorEl.replaceChildren(
+          buildCatalogInspector({
+            entry,
+            resource: map?.get(entry.name) || null,
+            loadingSchema: false,
+            rootPrefix,
+            isEn,
+            announceStatus,
+          })
+        );
+      });
+    }
+  };
+
+  const openMobileInspector = (entry, triggerEl) => {
+    if (!entry) return;
+    sheetOpener = triggerEl || null;
+    if (!sheetDialog) {
+      const dlg = document.createElement("dialog");
+      dlg.id = "catalog-inspector-sheet";
+      dlg.className = "mobile-sheet catalog-sheet";
+      dlg.setAttribute("aria-labelledby", "catalog-sheet-title");
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+      dlg.addEventListener("close", () => {
+        if (sheetOpener && typeof sheetOpener.focus === "function") sheetOpener.focus();
+        sheetOpener = null;
+      });
+      document.body.appendChild(dlg);
+      sheetDialog = dlg;
+    }
+
+    const renderSheet = (loadingSchema) => {
+      const titleText = isEn ? entry.titleEn || entry.titleCs : entry.titleCs;
+      const surface = document.createElement("div");
+      surface.className = "sheet-surface";
+      const handle = document.createElement("div");
+      handle.className = "sheet-handle";
+      handle.setAttribute("aria-hidden", "true");
+      const header = document.createElement("div");
+      header.className = "sheet-header";
+      const h2 = document.createElement("h2");
+      h2.id = "catalog-sheet-title";
+      h2.className = "sheet-title";
+      h2.textContent = titleText;
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "sheet-close";
+      closeBtn.setAttribute("aria-label", isEn ? "Close table schema" : "Zavřít schéma tabulky");
+      closeBtn.appendChild(makeCloseSvg());
+      closeBtn.addEventListener("click", () => sheetDialog.close());
+      header.append(h2, closeBtn);
+      const body = document.createElement("div");
+      body.className = "sheet-body";
+      body.appendChild(
+        buildCatalogInspector({
+          entry,
+          resource: dpMap?.get(entry.name) || null,
+          loadingSchema,
+          rootPrefix,
+          isEn,
+          announceStatus,
+          hideTitle: true,
+        })
+      );
+      surface.append(handle, header, body);
+      sheetDialog.replaceChildren(surface);
+    };
+
+    const needLoad = !dpMap;
+    renderSheet(needLoad);
+    if (!sheetDialog.open) sheetDialog.showModal();
+    if (needLoad) {
+      loadDatapackage().then(() => {
+        if (sheetDialog.open && selectedId === entry.name) renderSheet(false);
+      });
+    }
+  };
+
+  const renderAll = () => {
+    const filtered = getFiltered();
+    const qRaw = searchInput ? searchInput.value.trim() : "";
+    if (resetBtn) resetBtn.hidden = !qRaw && activeSection === "all";
+    if (countEl) {
+      countEl.textContent = isEn
+        ? `Showing ${filtered.length} of ${datasets.length} tables`
+        : `Zobrazeno ${filtered.length} ze ${datasets.length} tabulek`;
+    }
+
+    if (filtered.length > 0 && !filtered.some((d) => d.name === selectedId)) {
+      selectedId = filtered[0].name;
+    } else if (filtered.length === 0) {
+      selectedId = "";
+    }
+    const activeEntry = filtered.find((d) => d.name === selectedId) || null;
+
+    if (listEl) {
+      listEl.replaceChildren();
+      if (!filtered.length) {
+        const li = document.createElement("li");
+        li.className = "mobile-empty-row";
+        li.textContent = isEn
+          ? "No tables match your search."
+          : "Žádná tabulka neodpovídá hledání.";
+        listEl.appendChild(li);
+      } else {
+        for (const d of filtered) {
+          const li = document.createElement("li");
+          li.className = "catalog-row";
+          const title = document.createElement("strong");
+          title.className = "catalog-row-title";
+          title.textContent = isEn ? d.titleEn || d.titleCs : d.titleCs;
+
+          const meta = document.createElement("div");
+          meta.className = "catalog-row-meta";
+          const code = document.createElement("code");
+          code.textContent = d.name;
+          meta.append(
+            code,
+            document.createTextNode(
+              ` · ${d.timeRange} · ${fmtRowsCount(d.rowCount, isEn)} · ${sdcLabelFor(d, isEn)}`
+            )
+          );
+
+          const foot = document.createElement("div");
+          foot.className = "catalog-row-foot";
+          foot.appendChild(buildDownloadLinks(d, rootPrefix, isEn));
+
+          const schemaBtn = document.createElement("button");
+          schemaBtn.type = "button";
+          schemaBtn.className = "catalog-schema-btn";
+          schemaBtn.setAttribute("data-catalog-open", d.name);
+          schemaBtn.textContent = isEn ? "Schema & SQL" : "Schéma & SQL";
+          schemaBtn.addEventListener("click", () => {
+            selectedId = d.name;
+            syncUrl({ tableChanged: true });
+            openMobileInspector(d, schemaBtn);
+          });
+          foot.appendChild(schemaBtn);
+          li.append(title, meta, foot);
+          listEl.appendChild(li);
+        }
+      }
+    }
+
+    if (railEl) {
+      railEl.replaceChildren();
+      if (!filtered.length) {
+        const p = document.createElement("p");
+        p.className = "mobile-empty-row";
+        p.textContent = isEn ? "No tables match your search." : "Žádná tabulka neodpovídá hledání.";
+        railEl.appendChild(p);
+      } else {
+        for (const d of filtered) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "catalog-rail-item";
+          btn.setAttribute("data-catalog-id", d.name);
+          btn.setAttribute("aria-current", d.name === selectedId ? "true" : "false");
+
+          const title = document.createElement("strong");
+          title.className = "catalog-rail-title";
+          title.textContent = isEn ? d.titleEn || d.titleCs : d.titleCs;
+
+          const sub = document.createElement("span");
+          sub.className = "catalog-rail-sub";
+          const code = document.createElement("code");
+          code.textContent = d.name;
+          sub.append(
+            code,
+            document.createTextNode(` · ${d.timeRange} · ${fmtRowsCount(d.rowCount, isEn)}`)
+          );
+
+          btn.append(title, sub);
+          btn.addEventListener("click", () => {
+            selectedId = d.name;
+            for (const sib of railEl.querySelectorAll(".catalog-rail-item")) {
+              sib.setAttribute(
+                "aria-current",
+                sib.getAttribute("data-catalog-id") === selectedId ? "true" : "false"
+              );
+            }
+            syncUrl({ tableChanged: true });
+            renderDesktopInspector(d);
+          });
+          railEl.appendChild(btn);
+        }
+      }
+    }
+
+    if (!isPhone()) renderDesktopInspector(activeEntry);
+  };
+
+  const buildTabs = () => {
+    if (!tabsWrap) return;
+    tabsWrap.replaceChildren();
+    const counts = new Map([["all", datasets.length]]);
+    for (const d of datasets) {
+      const k = String(d.section);
+      counts.set(k, (counts.get(k) || 0) + 1);
+    }
+    const buttons = [];
+    for (const sec of CATALOG_SECTION_META) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "catalog-tab";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("data-catalog-section", sec.id);
+      const selected = sec.id === activeSection;
+      btn.setAttribute("aria-selected", selected ? "true" : "false");
+      btn.setAttribute("tabindex", selected ? "0" : "-1");
+      btn.title = isEn ? sec.fullEn : sec.fullCs;
+      const cnt = counts.get(sec.id) || 0;
+      btn.textContent =
+        sec.id === "all"
+          ? isEn
+            ? `All ${cnt}`
+            : `Všech ${cnt}`
+          : `${isEn ? sec.shortEn : sec.shortCs} (${cnt})`;
+      tabsWrap.appendChild(btn);
+      buttons.push(btn);
+    }
+
+    const selectTab = (secId) => {
+      activeSection = secId;
+      for (const b of buttons) {
+        const sel = b.getAttribute("data-catalog-section") === secId;
+        b.setAttribute("aria-selected", sel ? "true" : "false");
+        b.setAttribute("tabindex", sel ? "0" : "-1");
+      }
+      syncUrl({ sectionChanged: true });
+      renderAll();
+    };
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener("click", () =>
+        selectTab(btn.getAttribute("data-catalog-section") || "all")
+      );
+      btn.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = (idx + 1) % buttons.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + buttons.length) % buttons.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = buttons.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        const t = buttons[next];
+        selectTab(t.getAttribute("data-catalog-section") || "all");
+        t.focus();
+      });
+    });
+  };
+
+  if (searchInput) searchInput.addEventListener("input", renderAll);
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      activeSection = "all";
+      if (tabsWrap) {
+        for (const b of tabsWrap.querySelectorAll(".catalog-tab")) {
+          const sel = b.getAttribute("data-catalog-section") === "all";
+          b.setAttribute("aria-selected", sel ? "true" : "false");
+          b.setAttribute("tabindex", sel ? "0" : "-1");
+        }
+      }
+      syncUrl({ sectionChanged: true });
+      renderAll();
+      if (searchInput) searchInput.focus();
+    });
+  }
+
+  fetch(`${rootPrefix}/data/processed/summary-metrics.json`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((summary) => {
+      datasets = Array.isArray(summary?.datasets) ? summary.datasets : [];
+      const params = new URLSearchParams(window.location.search);
+      const reqSec = params.get("sekce") || params.get("section") || "";
+      const reqTable = params.get("tabulka") || params.get("table") || "";
+      const validSec = CATALOG_SECTION_META.some((s) => s.id === reqSec) ? reqSec : "all";
+      const matchedTable = datasets.find((d) => d.name === reqTable) || null;
+      activeSection = matchedTable ? "all" : validSec;
+      selectedId = matchedTable ? matchedTable.name : datasets[0]?.name || "";
+
+      buildTabs();
+      renderAll();
+
+      if (matchedTable) {
+        if (isPhone()) {
+          openMobileInspector(matchedTable, null);
+        } else {
+          const activeBtn = railEl?.querySelector(`[data-catalog-id="${matchedTable.name}"]`);
+          if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+            activeBtn.scrollIntoView({ block: "nearest" });
+          }
+        }
+      } else if (validSec !== "all" && !window.location.hash) {
+        sectionEl.scrollIntoView({ block: "start" });
+      }
+    })
+    .catch(() => {
+      if (countEl) {
+        countEl.textContent = isEn
+          ? "Open this page over HTTP to browse all 42 tables."
+          : "Pro interaktivní katalog 42 tabulek otevřete stránku přes HTTP.";
+      }
+    });
+}

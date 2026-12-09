@@ -1,5 +1,6 @@
 // Shared browser assertions & DOM snapshot evaluators for scripts/audit-web.ts (#33).
 import assert from "node:assert/strict";
+import { runWave2MobileChecks, runWave2TabletDesktopChecks } from "./audit-web-wave2.ts";
 
 export type PageTarget = {
   label: string;
@@ -294,6 +295,7 @@ export async function runMobileInteractiveChecks(
       `${vpName}: expected >= 8 mobile provenance records, got ${provCards}`
     );
   }
+  await runWave2MobileChecks(page, target, vpName);
 }
 
 export async function runDesktopAndTabletChecks(
@@ -364,4 +366,5 @@ export async function runDesktopAndTabletChecks(
     );
     assert.ok(pumpCount >= 6, `${vpName}: expected >= 6 insulin pumps, got ${pumpCount}`);
   }
+  await runWave2TabletDesktopChecks(page, target, vpName, vpWidth);
 }

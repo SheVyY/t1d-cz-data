@@ -196,9 +196,10 @@
         </p>
         <p class="meta-strip">
           <span id="meta-date">Updated from official ÚZIS ČR &amp; VZP ČR registers</span> ·
-          <a href="#press">Press &amp; corrections</a> · <a href="#glossary">Glossary</a> ·
-          <a href="#pro-analytiky">Downloads &amp; SQL</a> · <a href="#mcp">MCP &amp; llms.txt</a> ·
-          <a href="#puvod">SHA-256 provenance</a> · Data license:
+          <a href="#katalog-dat">42 tables</a> · <a href="#pravidla">Rules</a> ·
+          <a href="#glossary">Glossary</a> · <a href="#puvod">Provenance</a> ·
+          <a href="#press">Press</a> · <a href="#pro-analytiky">Downloads &amp; MCP</a> · Data
+          license:
           <a
             href="https://creativecommons.org/licenses/by/4.0/"
             target="_blank"
@@ -210,6 +211,50 @@
     </header>
 
     <main id="main" class="wrap">
+      <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
+        <h2 id="katalog-heading">Interactive catalog of all 42 tables</h2>
+        <p class="section-intro">
+          Search across all 42 published tables in 6 topic groups, download CSV, JSON, or Parquet
+          directly, and copy ready-to-run DuckDB SQL queries and CC BY 4.0 citations.
+        </p>
+        <div
+          class="filter-bar catalog-filter-bar"
+          role="search"
+          aria-label="Search all 42 published tables"
+        >
+          <label class="sr-only" for="catalog-search">Search tables by title or identifier</label>
+          <input
+            id="catalog-search"
+            class="filter-input"
+            type="search"
+            placeholder="Search tables (DKA, district, VZP…)"
+          />
+          <button type="button" id="catalog-reset-filters" class="reset-filter-btn" hidden>
+            Clear filter
+          </button>
+          <span class="filter-count" id="catalog-count" aria-live="polite"></span>
+        </div>
+        <div
+          id="catalog-tabs"
+          class="catalog-tabs"
+          role="tablist"
+          aria-label="Filter catalog by topic section"
+        ></div>
+        <ul id="catalog-list" class="catalog-list" aria-labelledby="katalog-heading"></ul>
+        <div class="catalog-layout">
+          <aside class="catalog-rail-wrap" aria-label="Published tables list">
+            <div id="catalog-rail" class="catalog-rail"></div>
+          </aside>
+          <div
+            id="catalog-inspector"
+            class="catalog-inspector"
+            role="region"
+            aria-live="polite"
+            aria-label="Selected table schema and SQL"
+          ></div>
+        </div>
+      </section>
+
       <section aria-label="Interpretation rules and data gaps">
         <div class="editorial-pair">
           <div id="pravidla">
@@ -714,6 +759,57 @@ SELECT age, sex, patient_years, pct_any_sensor, pct_pump, sensor_dropped_next_ye
 FROM read_parquet('https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-transition.parquet')
 WHERE sex = 'male'
 ORDER BY age;</code></pre>
+          </div>
+        </details>
+
+        <details class="tech-details" id="architektura">
+          <summary>Czech public data sources and processing architecture</summary>
+          <div>
+            <p class="section-intro">
+              Full cadence and polite fetching rules (<code>ETag</code>/<code>304</code>, 1.5 s
+              per-host pacing) are documented in
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/SOURCES.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>SOURCES.md</code></a
+              >.
+            </p>
+            <ol class="arch-steps arch-steps-always" aria-label="Three stages of the data pipeline">
+              <li>
+                <span class="arch-step-num" aria-hidden="true">01</span>
+                <div>
+                  <strong>Public Czech registers</strong>
+                  <p>
+                    12 open datasets from 4 registers at ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), CZSO
+                    <code>OBY02D</code>, SÚKL (<code>eRecept</code>, <code>DLP</code>), and monthly
+                    VZP ČR Group 05 catalogs over an allowlisted HTTPS fetcher.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="arch-step-num" aria-hidden="true">02</span>
+                <div>
+                  <strong>Verified pipeline (Node 26, SDC &lt; 5)</strong>
+                  <p>
+                    Polite caching (<code>ETag</code>/<code>304</code>, 1.5 s delay, SHA-256
+                    verification), streamed deduplication without summing unique patients, and
+                    primary plus secondary small-cell suppression (<code>&lt; 5</code>).
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="arch-step-num" aria-hidden="true">03</span>
+                <div>
+                  <strong>Open standards (Parquet, DCAT, MCP)</strong>
+                  <p>
+                    42 tables published as CSV, JSON, Apache Parquet, and Excel (18 / 44 sheets),
+                    Frictionless v2, W3C CSVW, NKOD DCAT-AP-CZ, 25 charts (50 SVGs), and a read-only
+                    MCP server.
+                  </p>
+                </div>
+              </li>
+            </ol>
           </div>
         </details>
 
