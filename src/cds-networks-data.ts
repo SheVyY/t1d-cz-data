@@ -1,9 +1,9 @@
 // Hand-checked, dated reference codelist of the four specialised care networks maintained by the
-// Czech Diabetes Society (ČDS ČLS JEP) on diab.cz (#242), plus NRPZS site_id mapping for the 27
+// Czech Diabetes Society (ČDS ČLS JEP) on diab.cz, plus NRPZS site_id mapping for the 26
 // ČDS Diabetes Centres in src/cds-centres.ts. Natural-person names, academic titles, and e-mail
 // addresses are intentionally never stored here; provider IČOs stay in code only.
 
-export const CDS_NETWORKS_VERIFIED_AT = "2026-12-05";
+export const CDS_NETWORKS_VERIFIED_AT = "2026-12-09";
 
 export type CdsSpecializedNetworkId = "podiatry" | "education" | "psychology" | "nutrition";
 export type CdsPageId = "centres" | CdsSpecializedNetworkId;
@@ -21,9 +21,9 @@ export const CDS_NETWORK_PAGES: readonly CdsPageSpec[] = [
   {
     id: "centres",
     url: "https://www.diab.cz/diabetologicka-centra/",
-    expectedCardCount: 27,
+    expectedCardCount: 26,
     verifiedAt: CDS_NETWORKS_VERIFIED_AT,
-    labelCs: "Diabetologická centra ČDS (21 dospělých + 6 dětských VSPC)",
+    labelCs: "Diabetologická centra ČDS (20 dospělých + 6 dětských VSPC)",
   },
   {
     id: "podiatry",
@@ -66,7 +66,6 @@ export const CDS_CENTRE_SITE_MAP: Readonly<
   "diabetologicke-centrum-karlovarske-krajske-nemocnice": ["135525", "CZ041", "CZ0412"],
   "diabetologicke-centrum-mestske-nemocnice-ostrava": ["47909", "CZ080", "CZ0806"],
   "nemocnice-pardubickeho-kraje-a-s": ["143517", "CZ053", "CZ0532"],
-  "fakultni-nemocnice-brno-bohunice": ["207238", "CZ064", "CZ0642"],
   "oblastni-nemocnice-mlada-boleslav": ["147975", "CZ020", "CZ0207"],
   "fakultni-nemocnice-brno-3": ["207238", "CZ064", "CZ0642"],
   "centrum-diabetologie-ikem": ["121971", "CZ010", "CZ0100"],

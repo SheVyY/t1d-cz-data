@@ -94,13 +94,16 @@ test("loadProviderRegions indexes NRPZS sites per provider and per prescribing s
   }
 });
 
-test("ČDS centre codelist: 21 adult + 6 paediatric centres, dated, matched to 21 provider IČOs", () => {
-  assert.equal(CDS_CENTRES.length, 27);
-  assert.equal(CDS_CENTRES.filter((c) => c.group === "adult").length, 21);
+test("ČDS centre codelist: 20 adult + 6 paediatric centres, dated, matched to 21 provider IČOs", () => {
+  assert.equal(CDS_CENTRES.length, 26);
+  assert.equal(CDS_CENTRES.filter((c) => c.group === "adult").length, 20);
   assert.equal(CDS_CENTRES.filter((c) => c.group === "paediatric").length, 6);
   assert.match(CDS_LIST_VERIFIED_AT, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(new Set(CDS_CENTRES.map((c) => c.slug)).size, 27);
+  assert.equal(new Set(CDS_CENTRES.map((c) => c.slug)).size, 26);
   assert.equal(CDS_PROVIDER_ICOS.size, 21);
+  // One provider can run several centres, but never twice in the same group and city (a listing duplicate).
+  const keys = CDS_CENTRES.map((c) => `${c.providerIco}|${c.group}|${c.city}`);
+  assert.equal(new Set(keys).size, keys.length);
   for (const c of CDS_CENTRES) {
     assert.match(c.providerIco, /^\d{8}$/, c.slug);
     assert.match(c.evidence, /^NRPZS: .+; místo .+/, c.slug);

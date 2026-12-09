@@ -1,11 +1,11 @@
 // Hand-checked, dated codelist of the diabetology centres listed by the Czech Diabetes Society (ČDS)
-// at https://www.diab.cz/diabetologicka-centra/ (21 adult + 6 paediatric centres of highly
+// at https://www.diab.cz/diabetologicka-centra/ (20 adult + 6 paediatric centres of highly
 // specialised care, conditions in Věstník MZ 8/2019). Each centre is matched to the IČO of the
 // provider that runs it in NRPZS (NR-01-06); the IČO stays in code and is never published,
 // because the site-type table only says "a site of a provider that runs a ČDS centre".
 
 export const CDS_LIST_URL = "https://www.diab.cz/diabetologicka-centra/";
-export const CDS_LIST_VERIFIED_AT = "2026-12-02";
+export const CDS_LIST_VERIFIED_AT = "2026-12-09";
 
 export type CdsCentre = {
   /** Slug of the centre page under https://www.diab.cz/pracoviste/. */
@@ -21,7 +21,7 @@ export type CdsCentre = {
   readonly evidence: string;
 };
 
-/** The 27 centres on the ČDS page (verified {@link CDS_LIST_VERIFIED_AT}); all matched in NRPZS. */
+/** The 26 centres on the ČDS page (verified {@link CDS_LIST_VERIFIED_AT}); all matched in NRPZS. */
 export const CDS_CENTRES: readonly CdsCentre[] = [
   {
     slug: "nemocnice-jihlava-3",
@@ -85,15 +85,6 @@ export const CDS_CENTRES: readonly CdsCentre[] = [
     city: "Pardubice",
     providerIco: "27520536",
     evidence: "NRPZS: Nemocnice Pardubického kraje, a.s.; místo Kyjevská 44, Pardubice",
-  },
-  {
-    slug: "fakultni-nemocnice-brno-bohunice",
-    group: "adult",
-    name: "Fakultní nemocnice Brno – Bohunice",
-    hospital: "Fakultní nemocnice Brno, Interní hepatogastroenterologická klinika",
-    city: "Brno",
-    providerIco: "65269705",
-    evidence: "NRPZS: Fakultní nemocnice Brno; místo Jihlavská 340/20",
   },
   {
     slug: "oblastni-nemocnice-mlada-boleslav",
