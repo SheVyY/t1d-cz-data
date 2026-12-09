@@ -225,6 +225,24 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
   const ul = document.createElement("ul");
   ul.className = "sheet-links";
 
+  const citeLi = document.createElement("li");
+  const citeRowBtn = document.createElement("button");
+  citeRowBtn.type = "button";
+  citeRowBtn.className = "sheet-link-row sheet-link-btn";
+  citeRowBtn.setAttribute("data-cite-modal-open", "");
+  const citeLeft = document.createElement("span");
+  citeLeft.className = "sheet-link-main";
+  const citeStrong = document.createElement("span");
+  citeStrong.className = "sheet-link-title";
+  citeStrong.textContent = isEn ? "Cite dataset" : "Citovat datovou sadu";
+  const citeSub = document.createElement("span");
+  citeSub.className = "sheet-link-meta";
+  citeSub.textContent = "APA 7 · Vancouver · BibTeX";
+  citeLeft.append(citeStrong, citeSub);
+  citeRowBtn.appendChild(citeLeft);
+  citeLi.appendChild(citeRowBtn);
+  ul.appendChild(citeLi);
+
   const items = [
     {
       href: sisterHref,
@@ -358,14 +376,21 @@ export function initMobileShell({ isEn = false, rootPrefix = "..", announceStatu
     });
   }
 
-  // Collapse long technical methodology disclosures on phones by default unless hash-targeted.
-  if (window.matchMedia("(max-width: 767px)").matches) {
+  // Auto-open any enclosing or nested <details> when a hash targets an anchor inside it.
+  const openDetailsForHash = () => {
     const hashId = (window.location.hash || "").replace(/^#/, "");
-    for (const id of ["opravy", "corrections", "puvod"]) {
-      const detailsEl = document.getElementById(id);
-      if (detailsEl && detailsEl.tagName === "DETAILS" && hashId !== id) {
-        detailsEl.open = false;
-      }
+    if (!hashId) return;
+    const target = document.getElementById(hashId);
+    if (!target) return;
+    if (target.tagName === "DETAILS") {
+      target.open = true;
+      return;
     }
-  }
+    const parentDetails = target.closest("details");
+    if (parentDetails) parentDetails.open = true;
+    const childDetails = target.querySelector("details");
+    if (childDetails) childDetails.open = true;
+  };
+  openDetailsForHash();
+  window.addEventListener("hashchange", openDetailsForHash);
 }

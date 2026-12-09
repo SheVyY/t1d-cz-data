@@ -183,16 +183,13 @@
         </p>
         <p class="meta-strip">
           <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS a VZP</span> ·
-          <a href="#katalog-dat">42 tabulek</a> · <a href="#pravidla">Pravidla</a> ·
-          <a href="#slovnicek">Slovníček</a> · <a href="#puvod">Původ</a> ·
-          <a href="#pro-media">Pro média</a> · <a href="#pro-analytiky">Ke stažení a MCP</a> ·
-          Licence dat:
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/deed.cs"
-            target="_blank"
-            rel="noopener noreferrer"
-            >CC BY 4.0</a
-          >
+          <a href="#katalog-dat">42 tabulek</a> · <a href="#github-archiv">Archiv GitHub</a> ·
+          <a href="#pravidla">Pravidla</a> · <a href="#slovnicek">Slovníček</a> ·
+          <a href="#puvod">SHA-256 původ</a> · <a href="#pro-media">Pro média</a> ·
+          <a href="#pro-analytiky">Ke stažení a MCP</a> ·
+          <button type="button" class="inline-cite-btn" data-cite-modal-open>
+            Citovat (APA / BibTeX)
+          </button>
         </p>
       </div>
     </header>
@@ -239,6 +236,154 @@
             aria-live="polite"
             aria-label="Detail vybrané datové tabulky"
           ></div>
+        </div>
+      </section>
+
+      <section id="github-archiv" class="archive-section" aria-labelledby="github-archiv-heading">
+        <div class="archive-head">
+          <div>
+            <h2 id="github-archiv-heading">Web a reprodukovatelný archiv na GitHubu</h2>
+            <p class="section-intro">
+              Tento portál slouží pro rychlou orientaci v datech, grafech a okresech. Úplná
+              biostatistická metodika, zdrojový kód, kontrolní skripty a kryptografické otisky
+              každého vydání žijí veřejně v repozitáři
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>SheVyY/t1d-cz-data</code> ↗</a
+              >.
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" data-cite-modal-open>
+            Citovat (APA / Vancouver / BibTeX)
+          </button>
+        </div>
+
+        <div class="archive-grid">
+          <article class="archive-track">
+            <h3>Diabetologové a klinici</h3>
+            <p>
+              Přesné definice kohort NDR, limity kódování <code>E10</code>/<code>E11</code>,
+              rozdělení pediatrických center ČDS/ČENDA a inventář toho, co v registrech chybí.
+            </p>
+            <p class="archive-links">
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Stručný průvodce pro lékaře ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/GAPS.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Mezery v datech (GAPS.md) ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/reports/cz-t1d-overview.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Souhrnná zpráva ↗</a
+              >
+            </p>
+          </article>
+
+          <article class="archive-track">
+            <h3>Biostatistici a datoví vědci</h3>
+            <p>
+              Pravidla ochrany malých buněk (<code>&lt; 5</code> SDC), 95% Wilsonovy intervaly,
+              standardizace ESP 2013 a připravené analytické skripty nad Apache Parquet.
+            </p>
+            <p class="archive-links">
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >METHODOLOGY.md ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DATA_CARD.md ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/tree/main/examples"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DuckDB / Python / R skripty ↗</a
+              >
+            </p>
+          </article>
+
+          <article class="archive-track">
+            <h3>Novináři, pojišťovny a zdravotní politika</h3>
+            <p>
+              Seznam všech oficiálních zdrojů, licenční a právní rámec (<a
+                href="https://www.e-sbirka.cz/sb/2025/288"
+                target="_blank"
+                rel="noopener noreferrer"
+                >zákon č. 288/2025 Sb.</a
+              >, GDPR) a měsíční přehledy změn úhrad VZP skupiny 05.
+            </p>
+            <p class="archive-links">
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-novinare.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Podklady pro novináře ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/SOURCES.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SOURCES.md ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LEGAL.md ↗</a
+              >
+            </p>
+          </article>
+
+          <article class="archive-track">
+            <h3>Nezávislé ověření a odborná recenze</h3>
+            <p>
+              Každé publikované číslo lze přepočítat z původních CSV/ZIP souborů a ověřit přes
+              <code>SHA256SUMS</code>. Připomínky a opravy vedeme transparentně na GitHubu.
+            </p>
+            <p class="archive-links">
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/data/SHA256SUMS"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SHA256SUMS ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CHANGELOG.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DATA_CHANGELOG.md ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Nahlásit podnět (Issues) ↗</a
+              >
+            </p>
+          </article>
         </div>
       </section>
 
@@ -427,7 +572,7 @@
           </div>
         </div>
 
-        <details class="tech-details" id="opravy" open>
+        <details class="tech-details" id="opravy">
           <summary>Přehled posledních metodických a datových oprav</summary>
           <div>
             <p class="section-intro">
@@ -482,170 +627,184 @@
       <section id="slovnicek" class="glossary-section" aria-labelledby="slovnicek-heading">
         <h2 id="slovnicek-heading">Slovníček pojmů a zkratek</h2>
         <p class="section-intro">
-          Stručné vysvětlení lékařských, úhradových a statistických pojmů používaných v grafech,
-          kalkulačce doplatků a přehledu 77 okresů.
-        </p>
-
-        <h3 class="glossary-group-heading">Diabetes, technologie a úhrady pojišťoven</h3>
-        <dl class="glossary-grid">
-          <div class="glossary-item">
-            <dt>T1D / MKN-10 <code>E10</code></dt>
-            <dd>
-              Diabetes mellitus 1. typu (autoimunitní onemocnění vyžadující celoživotní léčbu
-              inzulinem). Kód <code>E11</code> označuje diabetes 2. typu, <code>E13</code> jiný
-              určený diabetes (např. po operaci slinivky) a <code>O24</code> diabetes v těhotenství.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>CGM / rtCGM vs. FGM</dt>
-            <dd>
-              <strong>rtCGM</strong> (<code>05.02.05.01</code>) průběžně posílá hodnoty glykémie do
-              telefonu, přijímače či pumpy včetně výstražných alarmů. <strong>FGM</strong>
-              (<code>05.02.04.02</code>, dříve „skenovací“ senzory jako FreeStyle Libre) tvoří
-              samostatnou úhradovou skupinu s nižším ročním limitem.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>AID / HCL (uzavřená smyčka)</dt>
-            <dd>
-              Automatické dávkování inzulinu (hybridní uzavřená smyčka): inzulinová pumpa sama
-              upravuje dávky inzulinu podle hodnot ze senzoru (např. MiniMed 780G, Tandem
-              Control-IQ, YpsoPump CamAPS FX, Medtrum A8 Nano).
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>DKA (<code>E10.1</code>) a kóma (<code>E10.0</code>)</dt>
-            <dd>
-              <strong>DKA</strong> je akutní diabetická ketoacidóza při nedostatku inzulinu (u dětí
-              často při prvním záchytu T1D). <strong><code>E10.0</code></strong> zahrnuje diabetické
-              kóma včetně těžkého hypoglykemického kómatu.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>HbA1c a TIR (čas v cíli)</dt>
-            <dd>
-              <strong>HbA1c</strong> (glykovaný hemoglobin, „dlouhý cukr“) ukazuje průměrnou
-              kompenzaci za 2–3 měsíce; <strong>TIR</strong> je podíl času v cílovém rozmezí
-              glykémie (obvykle 3,9–10,0 mmol/l). V otevřených datech ÚZIS celostátně chybí.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>ÚHS a sdružený roční limit</dt>
-            <dd>
-              Úhradová skupina zdravotnických prostředků dle
-              <a
-                href="https://www.e-sbirka.cz/sb/2025/288"
-                target="_blank"
-                rel="noopener noreferrer"
-                >zákona č. 288/2025 Sb.</a
-              >
-              (platí stejně u všech 7 českých pojišťoven). Roční limit se čerpá sdruženě za senzory,
-              vysílač i přijímač, takže nulový doplatek za jedno balení ještě neznamená nulový
-              doplatek za celý rok.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>RL (revizní lékař, <code>LIM1 = Z</code>)</dt>
-            <dd>
-              Předchozí schválení pojišťovnou. Povinné u všech inzulinových pump (indikují je
-              smluvní dospělá a dětská diabetologická centra; u náplasťových pump i při ročních
-              obnovách), při první preskripci dospělého s T1D na <code>05.02.05.01</code> a po 8.
-              měsíci u non-T1D/T2D. Děti a těhotné s T1D, pacienti po transplantaci či
-              pankreatektomii a celá skupina <code>05.02.04.02</code> pro T1D souhlas RL u CGM
-              nepotřebují.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>GDM (<code>O24.4</code>; 3zn. <code>O24</code>) a LADA</dt>
-            <dd>
-              <strong>GDM</strong> je těhotenský diabetes (<code>O24.4</code>; 3znakový kód
-              <code>O24</code> zahrnuje i pregestační T1D/T2D; po porodu GDM obvykle odezní a
-              ovlivňuje statistiky žen 20–39 let v NDR). <strong>LADA</strong> je pomalu nastupující
-              autoimunitní diabetes dospělých bez samostatného kódu MKN-10.
-            </dd>
-          </div>
-        </dl>
-
-        <h3 class="glossary-group-heading">České zdravotní registry a statistika</h3>
-        <dl class="glossary-grid">
-          <div class="glossary-item">
-            <dt>NDR (<code>NR-18-01</code>) a paciento-rok</dt>
-            <dd>
-              Národní diabetologický registr (2010–2025). Jeden <strong>paciento-rok</strong> je
-              jeden člověk sledovaný v jednom kalendářním roce (5 let sledování = 5 paciento-roků).
-              Příznak senzoru či pumpy znamená alespoň 1 vykázaný poukaz za rok.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>NRHZS (<code>NR-04-82 / 80 / 77 / 40 / 30</code>)</dt>
-            <dd>
-              Národní registr hrazených zdravotních služeb: souhrny vydaných pomůcek
-              (<code>82</code>), léčiv (<code>80</code>), ambulantních výkonů (<code>77</code>),
-              4znakových akutních hospitalizací (<code>40</code>) a úhrad 7 pojišťoven v Kč
-              (<code>30</code>).
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>NRHOSP (<code>NR-05-01</code>) a CZ-DRG</dt>
-            <dd>
-              Národní registr hospitalizovaných (1994–2024): počítá ukončené hospitalizační případy,
-              nikoli unikátní lidi (překlad tvoří 2 případy). <strong>CZ-DRG</strong> je systém
-              úhrady akutních lůžek zavedený v letech 2020–2021.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>NRPZS (<code>NR-01-06</code>) a FTE</dt>
-            <dd>
-              Registr poskytovatelů zdravotních služeb: seznam registrovaných ordinací a pracovišť.
-              Neobsahuje přepočtené plné úvazky lékařů (<strong>FTE</strong>), smlouvy s
-              pojišťovnami ani volnou kapacitu pro nové pacienty.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>Ochrana malých buněk (<code>SDC &lt; 5</code>)</dt>
-            <dd>
-              Statistická ochrana soukromí ve vlastních agregacích: počty 1–4 osob jsou nahrazeny
-              prázdnou hodnotou včetně ochrany doplňků a nadřazených součtů proti zpětnému dopočtu.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>95% Wilsonův interval spolehlivosti</dt>
-            <dd>
-              Statistické rozpětí nejistoty u procent (zobrazujeme jej pod podíly u všech 77
-              okresů). U menších okresů (např. 20–40 dětí) ukazuje, že rozdíl několika dětí posune
-              procento o desítky procentních bodů.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>Průřezový vs. longitudinální údaj</dt>
-            <dd>
-              <strong>Průřezový</strong> pohled srovnává různé věkové ročníky v jednom období.
-              <strong>Longitudinální</strong> pohled sleduje stejné lidi z roku <code>y</code> do
-              roku <code>y+1</code> (včetně 3–5letého očistného období <em>washout</em> při záchytu
-              nových případů).
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>Apache Parquet a SHA-256</dt>
-            <dd>
-              <strong>Parquet</strong> je rychlý sloupcový datový formát zachovávající datové typy a
-              prázdné hodnoty <code>NULL</code> (vhodný pro DuckDB, Python a R).
-              <strong>SHA-256</strong> je kryptografický otisk pro ověření neporušenosti každého
-              souboru.
-            </dd>
-          </div>
-        </dl>
-
-        <p class="glossary-more">
-          Další méně časté typy diabetu (MODY, typ 3c, CFRD, PTDM, neonatální diabetes) a kompletní
-          seznam kódů výkonů SZV a dokladů NRHZS najdete v souboru
+          Stručné vysvětlení 16 lékařských, úhradových a statistických pojmů používaných v grafech,
+          kalkulačce doplatků a přehledu 77 okresů. Úplný seznam výkonů SZV je v
           <a
             href="https://github.com/SheVyY/t1d-cz-data/blob/main/GLOSSARY.md"
             target="_blank"
             rel="noopener noreferrer"
-            ><code>GLOSSARY.md</code> na GitHubu</a
+            ><code>GLOSSARY.md</code> na GitHubu ↗</a
           >.
         </p>
+
+        <details class="tech-details" id="slovnicek-details">
+          <summary>Zobrazit 16 pojmů (diabetes, technologie, úhrady a české registry)</summary>
+          <div>
+            <h3 class="glossary-group-heading">Diabetes, technologie a úhrady pojišťoven</h3>
+            <dl class="glossary-grid">
+              <div class="glossary-item">
+                <dt>T1D / MKN-10 <code>E10</code></dt>
+                <dd>
+                  Diabetes mellitus 1. typu (autoimunitní onemocnění vyžadující celoživotní léčbu
+                  inzulinem). Kód <code>E11</code> označuje diabetes 2. typu, <code>E13</code> jiný
+                  určený diabetes (např. po operaci slinivky) a <code>O24</code> diabetes v
+                  těhotenství.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>CGM / rtCGM vs. FGM</dt>
+                <dd>
+                  <strong>rtCGM</strong> (<code>05.02.05.01</code>) průběžně posílá hodnoty glykémie
+                  do telefonu, přijímače či pumpy včetně výstražných alarmů. <strong>FGM</strong>
+                  (<code>05.02.04.02</code>, dříve „skenovací“ senzory jako FreeStyle Libre) tvoří
+                  samostatnou úhradovou skupinu s nižším ročním limitem.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>AID / HCL (uzavřená smyčka)</dt>
+                <dd>
+                  Automatické dávkování inzulinu (hybridní uzavřená smyčka): inzulinová pumpa sama
+                  upravuje dávky inzulinu podle hodnot ze senzoru (např. MiniMed 780G, Tandem
+                  Control-IQ, YpsoPump CamAPS FX, Medtrum A8 Nano).
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>DKA (<code>E10.1</code>) a kóma (<code>E10.0</code>)</dt>
+                <dd>
+                  <strong>DKA</strong> je akutní diabetická ketoacidóza při nedostatku inzulinu (u
+                  dětí často při prvním záchytu T1D). <strong><code>E10.0</code></strong> zahrnuje
+                  diabetické kóma včetně těžkého hypoglykemického kómatu.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>HbA1c a TIR (čas v cíli)</dt>
+                <dd>
+                  <strong>HbA1c</strong> (glykovaný hemoglobin, „dlouhý cukr“) ukazuje průměrnou
+                  kompenzaci za 2–3 měsíce; <strong>TIR</strong> je podíl času v cílovém rozmezí
+                  glykémie (obvykle 3,9–10,0 mmol/l). V otevřených datech ÚZIS celostátně chybí.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>ÚHS a sdružený roční limit</dt>
+                <dd>
+                  Úhradová skupina zdravotnických prostředků dle
+                  <a
+                    href="https://www.e-sbirka.cz/sb/2025/288"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >zákona č. 288/2025 Sb.</a
+                  >
+                  (platí stejně u všech 7 českých pojišťoven). Roční limit se čerpá sdruženě za
+                  senzory, vysílač i přijímač, takže nulový doplatek za jedno balení ještě neznamená
+                  nulový doplatek za celý rok.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>RL (revizní lékař, <code>LIM1 = Z</code>)</dt>
+                <dd>
+                  Předchozí schválení pojišťovnou. Povinné u všech inzulinových pump (indikují je
+                  smluvní dospělá a dětská diabetologická centra; u náplasťových pump i při ročních
+                  obnovách), při první preskripci dospělého s T1D na <code>05.02.05.01</code> a po
+                  8. měsíci u non-T1D/T2D. Děti a těhotné s T1D, pacienti po transplantaci či
+                  pankreatektomii a celá skupina <code>05.02.04.02</code> pro T1D souhlas RL u CGM
+                  nepotřebují.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>GDM (<code>O24.4</code>; 3zn. <code>O24</code>) a LADA</dt>
+                <dd>
+                  <strong>GDM</strong> je těhotenský diabetes (<code>O24.4</code>; 3znakový kód
+                  <code>O24</code> zahrnuje i pregestační T1D/T2D; po porodu GDM obvykle odezní a
+                  ovlivňuje statistiky žen 20–39 let v NDR). <strong>LADA</strong> je pomalu
+                  nastupující autoimunitní diabetes dospělých bez samostatného kódu MKN-10.
+                </dd>
+              </div>
+            </dl>
+
+            <h3 class="glossary-group-heading">České zdravotní registry a statistika</h3>
+            <dl class="glossary-grid">
+              <div class="glossary-item">
+                <dt>NDR (<code>NR-18-01</code>) a paciento-rok</dt>
+                <dd>
+                  Národní diabetologický registr (2010–2025). Jeden <strong>paciento-rok</strong> je
+                  jeden člověk sledovaný v jednom kalendářním roce (5 let sledování = 5
+                  paciento-roků). Příznak senzoru či pumpy znamená alespoň 1 vykázaný poukaz za rok.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>NRHZS (<code>NR-04-82 / 80 / 77 / 40 / 30</code>)</dt>
+                <dd>
+                  Národní registr hrazených zdravotních služeb: souhrny vydaných pomůcek
+                  (<code>82</code>), léčiv (<code>80</code>), ambulantních výkonů (<code>77</code>),
+                  4znakových akutních hospitalizací (<code>40</code>) a úhrad 7 pojišťoven v Kč
+                  (<code>30</code>).
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>NRHOSP (<code>NR-05-01</code>) a CZ-DRG</dt>
+                <dd>
+                  Národní registr hospitalizovaných (1994–2024): počítá ukončené hospitalizační
+                  případy, nikoli unikátní lidi (překlad tvoří 2 případy).
+                  <strong>CZ-DRG</strong> je systém úhrady akutních lůžek zavedený v letech
+                  2020–2021.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>NRPZS (<code>NR-01-06</code>) a FTE</dt>
+                <dd>
+                  Registr poskytovatelů zdravotních služeb: seznam registrovaných ordinací a
+                  pracovišť. Neobsahuje přepočtené plné úvazky lékařů (<strong>FTE</strong>),
+                  smlouvy s pojišťovnami ani volnou kapacitu pro nové pacienty.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>Ochrana malých buněk (<code>SDC &lt; 5</code>)</dt>
+                <dd>
+                  Statistická ochrana soukromí ve vlastních agregacích: počty 1–4 osob jsou
+                  nahrazeny prázdnou hodnotou včetně ochrany doplňků a nadřazených součtů proti
+                  zpětnému dopočtu.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>95% Wilsonův interval spolehlivosti</dt>
+                <dd>
+                  Statistické rozpětí nejistoty u procent (zobrazujeme jej pod podíly u všech 77
+                  okresů). U menších okresů (např. 20–40 dětí) ukazuje, že rozdíl několika dětí
+                  posune procento o desítky procentních bodů.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>Průřezový vs. longitudinální údaj</dt>
+                <dd>
+                  <strong>Průřezový</strong> pohled srovnává různé věkové ročníky v jednom období.
+                  <strong>Longitudinální</strong> pohled sleduje stejné lidi z roku
+                  <code>y</code> do roku <code>y+1</code> (včetně 3–5letého očistného období
+                  <em>washout</em> při záchytu nových případů).
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>Apache Parquet a SHA-256</dt>
+                <dd>
+                  <strong>Parquet</strong> je rychlý sloupcový datový formát zachovávající datové
+                  typy a prázdné hodnoty <code>NULL</code> (vhodný pro DuckDB, Python a R).
+                  <strong>SHA-256</strong> je kryptografický otisk pro ověření neporušenosti každého
+                  souboru.
+                </dd>
+              </div>
+            </dl>
+
+            <p class="glossary-more">
+              Další méně časté typy diabetu (MODY, typ 3c, CFRD, PTDM, neonatální diabetes) a
+              kompletní seznam kódů výkonů SZV a dokladů NRHZS najdete v souboru
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/GLOSSARY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>GLOSSARY.md</code> na GitHubu</a
+              >.
+            </p>
+          </div>
+        </details>
       </section>
 
       <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
@@ -1019,7 +1178,7 @@ ORDER BY age;</code></pre>
           </div>
         </details>
 
-        <details class="tech-details" id="puvod" open>
+        <details class="tech-details" id="puvod">
           <summary id="puvod-heading">Ověření původu dat (SHA-256 všech vstupních souborů)</summary>
           <div>
             <p class="section-intro">
@@ -1062,53 +1221,76 @@ ORDER BY age;</code></pre>
     <footer>
       <div class="wrap footer-grid">
         <div class="footer-about">
-          <p class="footer-brand"><strong>t1d-cz-data</strong></p>
+          <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
           <p>
-            Nezávislý komunitní projekt z veřejných dat ÚZIS ČR a VZP ČR. Licence dat:
+            Nezávislá otevřená analýza péče o diabetes 1. typu v ČR bez komerčního sponzorství.
+            Zdrojová data: ÚZIS ČR, ČSÚ, VZP ČR a SÚKL. Licence dat:
             <a
               href="https://creativecommons.org/licenses/by/4.0/deed.cs"
               target="_blank"
               rel="noopener noreferrer"
               >CC BY 4.0</a
-            >. Nenahrazuje lékařskou ani právní radu.
+            >, kód: MIT. Nenahrazuje lékařskou ani právní radu.
+          </p>
+          <p class="footer-review-note">
+            Odborné připomínky diabetologů a statistiků přijímáme přes
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub Issues ↗</a
+            >
+            nebo na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
           </p>
         </div>
-        <ul class="footer-links" aria-label="Odkazy v patičce">
-          <li><a href="./index.html">Přehled a grafy</a></li>
-          <li><a href="./pomucky.html">Pomůcky a kalkulačka</a></li>
-          <li><a href="./okresy.html">77 okresů</a></li>
-          <li><a href="#pro-media">Pro média</a></li>
-          <li><a href="#slovnicek">Slovníček pojmů</a></li>
-          <li>
-            <a href="https://sjednickou.cz/" target="_blank" rel="noopener noreferrer"
-              >Život s jedničkou</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Informační list dat</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Právní rámec</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Citace (CFF)</a
-            >
-          </li>
-        </ul>
+        <div class="footer-nav-col">
+          <ul class="footer-links" aria-label="Odkazy v patičce">
+            <li><a href="./index.html">Přehled a grafy</a></li>
+            <li><a href="./pomucky.html">Pomůcky a kalkulačka</a></li>
+            <li><a href="./okresy.html">77 okresů</a></li>
+            <li><a href="#pro-media">Pro média</a></li>
+            <li><a href="#slovnicek">Slovníček pojmů</a></li>
+            <li>
+              <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                Citovat (APA / BibTeX)
+              </button>
+            </li>
+          </ul>
+          <ul
+            class="footer-links footer-links-secondary"
+            aria-label="Archiv na GitHubu a související weby"
+          >
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DATA_CARD.md ↗</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LEGAL.md ↗</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
+                target="_blank"
+                rel="noopener noreferrer"
+                >CITATION.cff ↗</a
+              >
+            </li>
+            <li>
+              <a href="https://sjednickou.cz/" target="_blank" rel="noopener noreferrer"
+                >Život s jedničkou ↗</a
+              >
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
     <nav class="bottom-nav" data-covers-bottom="true" aria-label="Hlavní sekce">

@@ -104,7 +104,40 @@ export async function runWave2TabletDesktopChecks(
   vpName: string,
   vpWidth: number
 ): Promise<void> {
-  if (target.kind === "charts" && vpWidth === 820) {
+  if (target.kind === "charts" && vpWidth === 1440) {
+    const obs = await page.evaluate<{
+      hasPlateSvg: boolean;
+      figCount: number;
+      ghLinks: number;
+    }>(`(() => ({
+      hasPlateSvg: Boolean(document.querySelector(".hero-plate svg path.spark-line-cgm")),
+      figCount: document.querySelectorAll("#charts-panel .chart-fig-num").length,
+      ghLinks: document.querySelectorAll("#charts-panel .chart-gh-link").length,
+    }))()`);
+    assert.equal(obs.hasPlateSvg, true, `${vpName}: missing hero national snapshot sparkline`);
+    assert.equal(obs.figCount, 25, `${vpName}: expected 25 figure numbers (Obr./Fig. 1..25)`);
+    assert.equal(obs.ghLinks, 25, `${vpName}: expected 25 GitHub spec links on charts`);
+
+    await page.click("header [data-cite-modal-open]");
+    await page.waitForTimeout(80);
+    await page.click('#cite-modal .cite-tab[data-cite-fmt="bibtex"]');
+    await page.waitForTimeout(60);
+    const citeState = await page.evaluate<{ open: boolean; hasBib: boolean; overflow: number }>(
+      `(() => {
+        const dlg = document.getElementById("cite-modal");
+        return {
+          open: Boolean(dlg?.open),
+          hasBib: (dlg?.querySelector(".cite-modal-pre")?.textContent || "").includes("@dataset{hozak2026t1dczdata"),
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+        };
+      })()`
+    );
+    assert.equal(citeState.open, true, `${vpName}: citation modal <dialog> failed to open`);
+    assert.equal(citeState.hasBib, true, `${vpName}: BibTeX tab missing @dataset entry`);
+    assert.equal(citeState.overflow, 0, `${vpName}: overflow with citation modal open`);
+    await page.click("#cite-modal .sheet-close");
+    await page.waitForTimeout(60);
+  } else if (target.kind === "charts" && vpWidth === 820) {
     const pos = await page.evaluate<string>(
       'getComputedStyle(document.querySelector(".chart-tabs")).position'
     );
@@ -167,17 +200,24 @@ export async function runWave2TabletDesktopChecks(
       schemaCols: number;
       hasSql: boolean;
       overflow: number;
+      tabsClip: number;
+      archiveTracks: number;
+      docHeight: number;
     }>(`(() => {
       const layout = document.querySelector(".catalog-layout");
       const cols = layout ? getComputedStyle(layout).gridTemplateColumns.trim().split(/\\s+/).length : 0;
       const insp = document.getElementById("catalog-inspector");
       const sql = insp?.querySelector(".catalog-code-pre")?.textContent || "";
+      const tabs = document.getElementById("catalog-tabs");
       return {
         railCount: document.querySelectorAll("#catalog-rail .catalog-rail-item").length,
         cols,
         schemaCols: insp ? insp.querySelectorAll(".catalog-schema-item").length : 0,
         hasSql: sql.includes("https://data.sjednickou.cz/data/parquet/"),
         overflow: document.documentElement.scrollWidth - window.innerWidth,
+        tabsClip: tabs ? Math.max(0, tabs.scrollWidth - tabs.clientWidth) : 0,
+        archiveTracks: document.querySelectorAll(".archive-track").length,
+        docHeight: document.documentElement.scrollHeight,
       };
     })()`);
     assert.equal(catState.railCount, 42, `${vpName}: catalog rail expected 42 tables`);
@@ -185,6 +225,17 @@ export async function runWave2TabletDesktopChecks(
     assert.ok(catState.schemaCols >= 3, `${vpName}: catalog inspector missing schema columns`);
     assert.equal(catState.hasSql, true, `${vpName}: catalog inspector missing DuckDB SQL`);
     assert.equal(catState.overflow, 0, `${vpName}: overflow in catalog Master-Detail`);
+    assert.equal(catState.archiveTracks, 4, `${vpName}: expected 4 GitHub archive audience tracks`);
+    if (vpWidth === 1440) {
+      assert.ok(
+        catState.tabsClip <= 2,
+        `${vpName}: .catalog-tabs clipped by ${catState.tabsClip}px at 1440px`
+      );
+      assert.ok(
+        catState.docHeight < 5000,
+        `${vpName}: methodology page height ${catState.docHeight}px >= 5000px`
+      );
+    }
 
     await page.fill("#catalog-search", "sukl");
     await page.waitForTimeout(100);
