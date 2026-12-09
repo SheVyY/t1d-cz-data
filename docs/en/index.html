@@ -2419,10 +2419,11 @@
           <article class="chart-article">
             <h2>31 years of primary ICD-10 E10 hospitalizations (1994–2024)</h2>
             <p class="chart-deck">
-              Total primary E10 hospitalizations fell from 13,199 in 2010 to 3,673 in 2024 largely
-              due to cleaner recoding of older T2D patients (60+) to E11 and the CZ-DRG transition.
-              Youth episodes (0–19) have not declined, with ~40% being planned admissions (e.g. pump
-              starts).
+              Total primary E10 hospitalizations fell from 13,199 in 2010 to 3,673 in 2024, mostly
+              among people aged 60+, likely as older T2D patients were recoded to E11. The 2020–2021
+              break coincides with COVID-19 and the CZ-DRG transition; the data do not show its
+              cause. Youth episodes (0–19) have not declined, with ~40% being planned admissions
+              (e.g. pump starts).
             </p>
             <ul class="chart-stats">
               <li>
@@ -2505,8 +2506,9 @@
             <details class="method-note">
               <summary>Methodology &amp; coding-shift caveats</summary>
               <div class="method-note-body">
-                The post-2010 decline reflects cleaner recoding of insulin-treated T2D in seniors
-                60+ from E10 to E11 plus the 2020–2021 COVID-19 and CZ-DRG transition.
+                The post-2010 decline is concentrated in seniors 60+ and likely reflects recoding of
+                insulin-treated T2D from E10 to E11. The 2020–2021 break coincides with COVID-19 and
+                the CZ-DRG transition; the open data do not show its cause.
                 <code>NR-05-01</code> counts discharged episodes with primary <code>E10</code> (not
                 unique individuals or secondary diagnoses; inter-hospital transfers count as 2
                 episodes), truncated to 3 ICD-10 characters for privacy protection (GDPR).
@@ -2618,7 +2620,7 @@
                 Compiled from ÚZIS <code>NR-04-40</code> (6.90M acute inpatient episodes, not unique
                 patients; inter-hospital transfers count as 2 episodes). In 2010, adults 60+
                 represented 46.5% of <code>E10.0</code> and 63.2% of <code>E10.7</code>, so part of
-                the decline reflects T2D recoding to <code>E11</code> and CZ-DRG. Without a patient
+                the decline likely reflects T2D recoding to <code>E11</code>. Without a patient
                 identifier, open claims cannot separate DKA at initial onset from recurrent DKA.
               </div>
             </details>
@@ -2630,9 +2632,9 @@
             <h2>Pregnancy hospitalizations: pre-existing T1D (O24.0) vs. GDM (O24.4)</h2>
             <p class="chart-deck">
               Czechia's open maternal register does not distinguish diabetes subtypes.
-              Four-character acute inpatient claims reveal a steep shift of gestational diabetes
-              (O24.4) titration to outpatient clinics alongside declining primary diabetes
-              hospitalizations in pregnant women with T1D (O24.0).
+              Four-character acute inpatient claims show a steep drop in gestational diabetes
+              (O24.4) admissions, possibly as care moved to outpatient clinics, alongside declining
+              primary diabetes hospitalizations in pregnant women with T1D (O24.0).
             </p>
             <ul class="chart-stats">
               <li>
@@ -2643,7 +2645,7 @@
               <li>
                 <span class="chart-stat-kicker">Gestational DM O24.4 (2010 → 2025)</span>
                 <span class="chart-stat-val">1,017 → 223</span>
-                <span class="chart-stat-label">4.6× drop as titration moved outpatient</span>
+                <span class="chart-stat-label">4.6× drop, possibly outpatient shift</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -2838,7 +2840,7 @@
               The National Register of Health Care Providers lists 814 diabetology sites (without
               FTE staffing or open-slot capacity), including 28 registered specifically under
               pediatric diabetology. Insulin pumps are initiated by insurer-contracted adult and
-              pediatric Diabetes Centers (reference ČDS network: 21 adult + 6 tertiary pediatric
+              pediatric Diabetes Centers (reference ČDS network: 20 adult + 6 tertiary pediatric
               centers).
             </p>
             <ul class="chart-stats" aria-label="Key care-site figures">
@@ -2931,7 +2933,7 @@
                   rel="noopener noreferrer"
                   >Czech Diabetes Society</a
                 >
-                list covers 21 adult centers and 6 tertiary pediatric centers; regional pediatric
+                list covers 20 adult centers and 6 tertiary pediatric centers; regional pediatric
                 centers among the 48 clinics in
                 <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
                   >ČENDA</a
@@ -3485,7 +3487,7 @@
             <details class="method-note">
               <summary>NRPZS matching methodology &amp; privacy safeguards</summary>
               <div class="method-note-body">
-                All five public ČDS directories on <code>diab.cz</code> (verified Dec 5, 2026 and
+                All five public ČDS directories on <code>diab.cz</code> (verified Dec 9, 2026 and
                 guarded via <code>pnpm verify:sources</code>) are matched to
                 <code>NR-01-06</code> without build-time scraping and without natural-person names
                 or emails. Two literal duplicate cards on <code>diab.cz</code> (Jihlava in education

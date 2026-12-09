@@ -1001,7 +1001,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         name: "deaths_in_year",
         type: "integer",
         nullable: true,
-        descriptionCs: "Úmrtí v daném roce bez ohledu na příčinu (prázdné při potlačení 1–4 osob)",
+        descriptionCs:
+          "Úmrtí v daném roce bez ohledu na příčinu (prázdné při potlačení 1–4 osob). Počítá jen pacienty se záznamem v registru v roce úmrtí, proto je o něco nižší než celková úmrtnost ÚZIS NR-18-02, která zahrnuje i zemřelé léčené jen v předchozím roce.",
       },
       {
         name: "pct_pump",
@@ -1025,8 +1026,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025)",
     descriptionCs:
       "Podíly pacientů se senzory CGM/FGM a inzulinovými pumpami napříč 14 kraji ČR pro mládež 0–19 let a čistě inzulinové kohorty.",
-    methodologyNoteCs:
-      "Kraj odpovídá kraji bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno / mimo ČR).",
+    methodologyNoteCs: "Kraj odpovídá kraji bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno).",
     sourceIds: ["uzis-nr-18-01"],
     primaryKey: ["year", "region_code", "cohort"],
     foreignKeys: [
@@ -1972,7 +1972,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         name: "deaths_in_year",
         type: "integer",
         nullable: true,
-        descriptionCs: "Úmrtí v daném roce bez ohledu na příčinu",
+        descriptionCs:
+          "Úmrtí v daném roce bez ohledu na příčinu. Počítá jen pacienty se záznamem v registru v roce úmrtí, proto je o něco nižší než celková úmrtnost ÚZIS NR-18-02, která zahrnuje i zemřelé léčené jen v předchozím roce.",
       },
       {
         name: "pct_pump",
@@ -1998,7 +1999,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Tabulka t1d-ndr-by-region rozdělená na ženy a muže: 14 krajů bydliště a CZ099, 4 kohorty. Řádky sex = all se přesně shodují s t1d-ndr-by-region.",
     methodologyNoteCs:
-      "Kraj je kraj bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno / mimo ČR), pohlaví je pohlaví uvedené v záznamu daného roku. Po rozdělení na pohlaví bývají počty v menších krajích a kohortách malé, proto je zde skrytých buněk víc než v t1d-ndr-by-region a součet krajů jednoho pohlaví často nejde sečíst. Ochrana malých buněk a výhrady ke kohortám jako v t1d-ndr-trends-by-sex. Intervaly spolehlivosti se počítají jen ze zveřejněných počtů.",
+      "Kraj je kraj bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno), pohlaví je pohlaví uvedené v záznamu daného roku. Po rozdělení na pohlaví bývají počty v menších krajích a kohortách malé, proto je zde skrytých buněk víc než v t1d-ndr-by-region a součet krajů jednoho pohlaví často nejde sečíst. Ochrana malých buněk a výhrady ke kohortám jako v t1d-ndr-trends-by-sex. Intervaly spolehlivosti se počítají jen ze zveřejněných počtů.",
     sourceIds: ["uzis-nr-18-01"],
     primaryKey: ["year", "region_code", "cohort", "sex"],
     foreignKeys: [
@@ -3155,7 +3156,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Podíl vykázaných balení CGM/FGM senzorů a inzulinových pump předepsaných v jiném okrese nebo jiném kraji, než kde pacient bydlí, pro všech 77 okresů ČR (LAU-1), včetně nejčastějšího cílového okresu předepsání, podílu výdeje mimo okres a celostátního podílu za rok a kategorii. Počty balení 1 až 4 a podíly, ze kterých by šly dopočítat, jsou skryté.",
     methodologyNoteCs:
-      "METODIKA ÚZIS (NR-04-46): Všechny podíly jsou počítány ze sčitatelného objemu vykázaných balení (mnozstvi) bez duplicitního sčítání unikátních pacientů napříč kódy VZP. Zahrnuje všechny pojištěnce s vykázanými CGM/FGM senzory (vč. části T2D) a inzulinovými pumpami napříč všemi 7 pojišťovnami. Balení bez známého okresu předepsání (prázdný kód, CZ0999) nejsou v žádném sloupci; v datech 2021–2025 jich je nejvýš 0,11 %. OCHRANA MALÝCH BUNĚK: počet balení je horní mez počtu lidí, proto se skrývá každý počet 1 až 4, podíl, který po vynásobení celkem dá počet 1 až 4, a doplňkově i další řádky, aby se skryté počty nedaly dopočítat z celostátního podílu.",
+      "METODIKA ÚZIS (NR-04-46): Všechny podíly jsou počítány ze sčitatelného objemu vykázaných balení (mnozstvi) bez duplicitního sčítání unikátních pacientů napříč kódy VZP. Zahrnuje všechny pojištěnce s vykázanými CGM/FGM senzory (vč. části T2D) a inzulinovými pumpami napříč všemi 7 pojišťovnami. Balení bez známého okresu předepsání ani balení s neurčeným bydlištěm pacienta (obojí kód CZ0999) nejsou v žádném sloupci; balení bez okresu předepsání je v datech 2021–2025 méně než 0,1 %. OCHRANA MALÝCH BUNĚK: počet balení je horní mez počtu lidí, proto se skrývá každý počet 1 až 4, podíl, který po vynásobení celkem dá počet 1 až 4, a doplňkově i další řádky, aby se skryté počty nedaly dopočítat z celostátního podílu.",
     sourceIds: [
       "uzis-nr-04-46",
       "vzp-pzt-poukaz",
@@ -3400,7 +3401,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Celostátní pojištěnec-měsíce, množství a úhrada pump a CGM u diagnózy E10 podle typu pracoviště: poskytovatelé center ČDS, ostatní diabetologie, ostatní dětské lékařství a ostatní odbornosti.",
     methodologyNoteCs:
-      "cds_centre znamená pracoviště poskytovatele, který provozuje některé z 27 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-02, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+      "cds_centre znamená pracoviště poskytovatele, který provozuje některé z 26 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-09, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
     sourceIds: [
       "uzis-nr-04-68",
       "uzis-nr-01-06",
@@ -3504,9 +3505,9 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region",
     descriptionCs:
-      "Krajské pokrytí všech pěti odborně garantovaných sítí České diabetologické společnosti ČLS JEP ve všech 14 krajích ČR spárovaných s veřejným registrem NRPZS (NR-01-06): akreditovaná Diabetologická centra (21 dospělých + 6 dětských VSPC), podiatrické ambulance (45), edukační pracoviště (46), psychologické pevné body (29, z toho 7 i pro děti) a rozšířené diabetologické ambulance s nutričním terapeutem (11, společný projekt ČDS a VZP ČR).",
+      "Krajské pokrytí všech pěti odborně garantovaných sítí České diabetologické společnosti ČLS JEP ve všech 14 krajích ČR spárovaných s veřejným registrem NRPZS (NR-01-06): akreditovaná Diabetologická centra (20 dospělých + 6 dětských VSPC), podiatrické ambulance (45), edukační pracoviště (46), psychologické pevné body (29, z toho 7 i pro děti) a rozšířené diabetologické ambulance s nutričním terapeutem (11, společný projekt ČDS a VZP ČR).",
     methodologyNoteCs:
-      "Referenční seznamy ČDS na diab.cz (ověřeno 2026-12-05, hlídáno přes pnpm verify:sources) jsou ručně spárovány na místo poskytování v NRPZS (NR-01-06) bez automatického scrapingu v datovém buildu a bez jakýchkoliv jmen či e-mailů fyzických osob. Dvě doslovně duplicitní karty na diab.cz (Nemocnice Jihlava v edukačních pracovištích a Masarykova nemocnice Ústí nad Labem v psychologických pevných bodech) jsou započteny jednou; u dospělých center zůstává plný počet 21 karet ze seznamu ČDS (FN Brno zde figuruje dvěma pracovišti na Jihlavské 20). Ve 4 případech u psychologie a 1 u edukace jde o poradnu mimo zdravotnický registr NRPZS nebo dřívější soukromou praxi bez aktivního záznamu v NRPZS; do krajského počtu pracovišť sítě se počítají podle adresy na diab.cz, zatímco sloupec institutional_network_sites udává počet unikátních institucionálních míst poskytování (site_id právnických osob bez titulů fyzických osob) v NRPZS.",
+      "Referenční seznamy ČDS na diab.cz (ověřeno 2026-12-09, hlídáno přes pnpm verify:sources) jsou ručně spárovány na místo poskytování v NRPZS (NR-01-06) bez automatického scrapingu v datovém buildu a bez jakýchkoliv jmen či e-mailů fyzických osob. Dvě doslovně duplicitní karty na diab.cz (Nemocnice Jihlava v edukačních pracovištích a Masarykova nemocnice Ústí nad Labem v psychologických pevných bodech) jsou započteny jednou; u dospělých center se počítá všech 20 karet ze seznamu ČDS. Ve 4 případech u psychologie a 1 u edukace jde o poradnu mimo zdravotnický registr NRPZS nebo dřívější soukromou praxi bez aktivního záznamu v NRPZS; do krajského počtu pracovišť sítě se počítají podle adresy na diab.cz, zatímco sloupec institutional_network_sites udává počet unikátních institucionálních míst poskytování (site_id právnických osob bez titulů fyzických osob) v NRPZS.",
     sourceIds: ["uzis-nr-01-06"],
     primaryKey: ["region_code"],
     foreignKeys: [
@@ -3590,7 +3591,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     titleCs: "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
     titleEn: "SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards)",
     descriptionCs:
-      "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách v 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, patrona, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu.",
+      "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách v 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, patrona, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Jen elektronické recepty (eRecept). Poslední rok je neúplný, dokud SÚKL nezveřejní všech 12 měsíců; jeho součet proto nesrovnávejte s celými roky.",
     methodologyNoteCs:
       "Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí. Inzulin používají lidé se všemi typy diabetu, proto tabulka popisuje všechny uživatele inzulinu. Množství může být zlomek balení; sčítá se přesně a zaokrouhluje se až při zveřejnění. Kraj určuje okres výdeje (ČSÚ kód okresu); řádky bez okresu jsou jen v celostátním součtu. Přípravek se zařazuje podle ATC z číselníku DLP; kódy, které v aktuálním DLP chybí, se zařadí podle shodného názvu, jen když se ATC všech shodných názvů shoduje. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku. Publikují se jen kombinace, které mají v měsíci celostátně nenulový součet.",
     sourceIds: ["sukl-erecept-vydej", "sukl-dlp"],
@@ -3622,7 +3623,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "region_code",
         type: "string",
-        descriptionCs: "NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko",
+        descriptionCs:
+          "NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko",
       },
       {
         name: "region_name",
@@ -3652,7 +3654,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     titleCs: "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
     titleEn: "SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards)",
     descriptionCs:
-      "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje.",
+      "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Jen elektronické recepty (eRecept).",
     methodologyNoteCs:
       "Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku.",
     sourceIds: ["sukl-erecept-vydej", "sukl-dlp"],
@@ -3674,7 +3676,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "region_code",
         type: "string",
-        descriptionCs: "NUTS-3 kód kraje výdeje (okres lékárny) nebo CZ pro celé Česko",
+        descriptionCs:
+          "NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko",
       },
       {
         name: "region_name",
