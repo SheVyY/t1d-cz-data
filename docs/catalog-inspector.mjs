@@ -106,10 +106,11 @@ export function buildDownloadLinks(entry, rootPrefix, isEn) {
   wrap.className = "catalog-dl-links";
   if (!SAFE_DATASET_ID.test(entry.name)) return wrap;
 
+  const safeRoot = rootPrefix === "../.." ? "../.." : "..";
   const links = [
-    { label: "CSV", href: `${rootPrefix}/data/processed/${entry.name}.csv` },
-    { label: "JSON", href: `${rootPrefix}/data/processed/${entry.name}.json` },
-    { label: "Parquet", href: `${rootPrefix}/data/parquet/${entry.name}.parquet` },
+    { label: "CSV", href: `${safeRoot}/data/processed/${entry.name}.csv` },
+    { label: "JSON", href: `${safeRoot}/data/processed/${entry.name}.json` },
+    { label: "Parquet", href: `${safeRoot}/data/parquet/${entry.name}.parquet` },
   ];
   links.forEach((item, idx) => {
     if (idx > 0) {
