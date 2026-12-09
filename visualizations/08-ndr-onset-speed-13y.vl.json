@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Nasazení senzoru a pumpy v roce prvního záznamu (0–19 let, 2013–2025)",
     "subtitle": [

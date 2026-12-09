@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Acute hospitalizations by 4-character ICD-10 E10 subcode (2010–2025)",
     "subtitle": [

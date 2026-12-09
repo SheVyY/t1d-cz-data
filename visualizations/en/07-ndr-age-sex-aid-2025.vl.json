@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Diabetes technologies and AID proxy (pump + rtCGM) by age and sex (2025)",
     "subtitle": [

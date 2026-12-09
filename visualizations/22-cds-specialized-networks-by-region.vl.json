@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Maticový přehled všech 6 garantovaných sítí České diabetologické společnosti ČLS JEP napříč 14 kraji ČR (spárovaných s registrem NRPZS NR-01-06): dospělá Diabetologická centra (21), dětská VSPC centra (6), podiatrické ambulance (45), edukační pracoviště (46), psychologické pevné body (29, s 0 pracovišti v Jihočeském, Karlovarském a Pardubickém kraji) a rozšířené ambulance s nutričním terapeutem (11, s 0 pracovišti v 8 ze 14 krajů).",
   "title": {
     "text": "Garantované sítě ČDS v 14 krajích: kde chybí psychologie a nutrice",

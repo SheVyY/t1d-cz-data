@@ -1,6 +1,7 @@
 // Interactive OWID-style Czech Region Explorer (Line | Map | Table) + 4-step intro story strip
 // and inline glossary popovers for data.sjednickou.cz (#283). Strict CSP-safe (zero unsafe-eval).
 import { serializeSafeCsv } from "./explorer-logic.mjs";
+import { isDarkTheme, onThemeChange } from "./mobile-shell.mjs";
 import {
   buildCzMapPaths,
   buildMetricSeries,
@@ -302,16 +303,37 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
   }
 
   function renderLineView(series) {
-    const W = 680;
-    const H = 340;
-    const padL = 52;
-    const padR = 148;
+    const dark = isDarkTheme();
+    const measuredW = Math.round(stageEl.clientWidth || 0);
+    const isCompact = measuredW > 0 && measuredW < 600;
+    const W = measuredW > 0 ? Math.max(296, Math.min(720, measuredW)) : 680;
+    const H = isCompact ? Math.max(236, Math.min(280, Math.round(W * 0.72))) : 340;
+    const padL = isCompact ? 42 : 52;
+    const padR = isCompact ? 14 : 148;
     const padT = 18;
-    const padB = 34;
+    const padB = 32;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const years = series.years;
     const [yMin, yMax] = series.metric.domain;
+
+    const palette = dark
+      ? {
+          axisLine: "#354e5e",
+          gridLine: "#253844",
+          axisText: "#a4b5be",
+          crosshair: "#537388",
+          bench: "#c0ced5",
+          dotStroke: "#132028",
+        }
+      : {
+          axisLine: "#b8b4a8",
+          gridLine: "#e2dfd6",
+          axisText: "#4b5563",
+          crosshair: "#cbd5e1",
+          bench: "#334155",
+          dotStroke: "#ffffff",
+        };
 
     const xForYear = (yr) => {
       const i = years.indexOf(yr);
@@ -321,7 +343,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     const yForVal = (val) => padT + plotH - ((val - yMin) / Math.max(1e-9, yMax - yMin)) * plotH;
 
     const svg = svgEl("svg", {
-      class: "explorer-svg",
+      class: "explorer-svg explorer-line-svg",
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
       "aria-label": isEn ? series.metric.labelEn : series.metric.labelCs,
@@ -338,8 +360,8 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
           x2: W - padR,
           y1: y,
           y2: y,
-          stroke: i === 0 ? "#b8b4a8" : "#e2dfd6",
-          "stroke-width": i === 0 ? 1 : 1,
+          stroke: i === 0 ? palette.axisLine : palette.gridLine,
+          "stroke-width": 1,
           "stroke-dasharray": i === 0 ? null : "2 3",
         })
       );
@@ -353,10 +375,10 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         svgEl(
           "text",
           {
-            x: padL - 8,
+            x: padL - 7,
             y: y + 4,
             "text-anchor": "end",
-            fill: "#4b5563",
+            fill: palette.axisText,
             "font-size": 11,
           },
           tickLabel
@@ -364,24 +386,23 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       );
     }
 
-    // X-axis year labels (skip penultimate year when dense so final year never crowds).
+    // X-axis year labels (adapt density cleanly on narrow phone viewports).
+    const xStep = isCompact ? (W < 360 ? 4 : 3) : years.length > 10 ? 2 : 1;
     years.forEach((yr, idx) => {
-      if (
-        years.length > 10 &&
-        idx !== years.length - 1 &&
-        (idx % 2 === 1 || idx === years.length - 2)
-      ) {
+      const isLast = idx === years.length - 1;
+      if (!isLast && (idx % xStep !== 0 || years.length - 1 - idx < xStep * 0.6)) {
         return;
       }
       const x = Math.round(xForYear(yr) * 10) / 10;
+      const anchor = idx === 0 && isCompact ? "start" : isLast && isCompact ? "end" : "middle";
       svg.appendChild(
         svgEl(
           "text",
           {
             x,
             y: H - 10,
-            "text-anchor": "middle",
-            fill: "#4b5563",
+            "text-anchor": anchor,
+            fill: palette.axisText,
             "font-size": 11,
           },
           String(yr)
@@ -389,19 +410,18 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       );
     });
 
-    // Focus-year subtle vertical hairline.
+    // Focus-year subtle vertical hairline (updated in-place during scrubbing/hover).
     const focusX = Math.round(xForYear(state.focusYear) * 10) / 10;
-    svg.appendChild(
-      svgEl("line", {
-        x1: focusX,
-        x2: focusX,
-        y1: padT,
-        y2: padT + plotH,
-        stroke: "#cbd5e1",
-        "stroke-width": 1,
-        "stroke-dasharray": "3 3",
-      })
-    );
+    const focusLine = svgEl("line", {
+      x1: focusX,
+      x2: focusX,
+      y1: padT,
+      y2: padT + plotH,
+      stroke: palette.crosshair,
+      "stroke-width": 1.2,
+      "stroke-dasharray": "3 3",
+    });
+    svg.appendChild(focusLine);
 
     // Helper to split polyline into clean contiguous segments (never bridges null < 5 SDC gaps).
     function drawSeriesPath(getVal, stroke, dash, widthPx) {
@@ -439,17 +459,18 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       }
     }
 
-    // Official CZ national average benchmark (dashed charcoal).
-    drawSeriesPath((yr) => series.czByYear.get(yr) ?? null, "#334155", "5 4", 1.8);
+    // Official CZ national average benchmark (dashed line).
+    drawSeriesPath((yr) => series.czByYear.get(yr) ?? null, palette.bench, "5 4", 1.8);
 
-    // Selected regions + collect right-end direct labels.
+    // Selected regions + track focus-year dots for zero-DOM-rebuild in-place scrubbing.
+    const focusDots = [];
     const endLabelInputs = [];
     const czLast = series.czByYear.get(series.latestYear);
-    if (czLast !== null && czLast !== undefined) {
+    if (!isCompact && czLast !== null && czLast !== undefined) {
       endLabelInputs.push({
         id: "CZ",
         targetY: yForVal(czLast),
-        color: "#334155",
+        color: palette.bench,
         text: `${benchmarkLabel(series, true)}: ${formatMetricValue(czLast, series.metric.unit, locale)}`,
         isBenchmark: true,
       });
@@ -460,113 +481,179 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       if (!reg) continue;
       const color = colorForRegion(code);
       drawSeriesPath((yr) => reg.points.get(yr)?.value ?? null, color, null, 2.5);
-      // Draw focus-year point marker.
       const fPt = reg.points.get(state.focusYear);
-      if (fPt && fPt.value !== null) {
+      const hasVal = Boolean(fPt && fPt.value !== null);
+      const dot = svgEl("circle", {
+        cx: focusX,
+        cy: hasVal ? Math.round(yForVal(fPt.value) * 10) / 10 : padT,
+        r: 4.5,
+        fill: color,
+        stroke: palette.dotStroke,
+        "stroke-width": 1.6,
+        visibility: hasVal ? "visible" : "hidden",
+      });
+      svg.appendChild(dot);
+      focusDots.push({ reg, dot });
+
+      if (!isCompact) {
+        let lastPt = null;
+        for (let i = years.length - 1; i >= 0; i--) {
+          const pt = reg.points.get(years[i]);
+          if (pt && pt.value !== null) {
+            lastPt = pt;
+            break;
+          }
+        }
+        if (lastPt) {
+          const latestIsHidden = reg.points.get(series.latestYear)?.value === null;
+          const shortName = abbrMap[code] || reg.name;
+          const valText = latestIsHidden
+            ? `${shortName} (${lastPt.year}: ${formatMetricValue(lastPt.value, series.metric.unit, locale)})`
+            : `${shortName}: ${formatMetricValue(lastPt.value, series.metric.unit, locale)}`;
+          endLabelInputs.push({
+            id: code,
+            targetY: yForVal(lastPt.value),
+            anchorX: xForYear(lastPt.year),
+            color,
+            text: valText,
+            isBenchmark: false,
+          });
+        }
+      }
+    }
+
+    // Non-overlapping right-end direct labels on tablet/desktop (>= 600px).
+    // On phones (< 600px) values live in .rex-readout above so plot text stays true 11px.
+    if (!isCompact && endLabelInputs.length > 0) {
+      const resolvedLabels = resolveDirectLabelY(endLabelInputs, {
+        minY: padT + 4,
+        maxY: padT + plotH - 4,
+        minGap: 16,
+      });
+      const labelStartX = W - padR + 10;
+      for (const lbl of resolvedLabels) {
+        const startX = lbl.anchorX ?? W - padR;
+        if (lbl.shifted || startX < W - padR - 2) {
+          svg.appendChild(
+            svgEl("path", {
+              d: `M${Math.round(startX) + 3},${Math.round(lbl.targetY * 10) / 10} L${labelStartX - 3},${lbl.labelY}`,
+              fill: "none",
+              stroke: lbl.color,
+              "stroke-opacity": 0.45,
+              "stroke-width": 1,
+            })
+          );
+        }
         svg.appendChild(
-          svgEl("circle", {
-            cx: focusX,
-            cy: Math.round(yForVal(fPt.value) * 10) / 10,
-            r: 4,
-            fill: color,
-            stroke: "#ffffff",
-            "stroke-width": 1.5,
-          })
+          svgEl(
+            "text",
+            {
+              x: labelStartX,
+              y: lbl.labelY + 4,
+              fill: lbl.color,
+              "font-size": lbl.isBenchmark ? 11 : 11.5,
+              "font-weight": lbl.isBenchmark ? 600 : 700,
+            },
+            lbl.text
+          )
         );
       }
-      // Find latest non-null point for direct right-end label.
-      let lastPt = null;
-      for (let i = years.length - 1; i >= 0; i--) {
-        const pt = reg.points.get(years[i]);
+    }
+
+    const updateFocusInPlace = (nextYr) => {
+      if (state.focusYear === nextYr) return;
+      state.focusYear = nextYr;
+      const nx = Math.round(xForYear(nextYr) * 10) / 10;
+      focusLine.setAttribute("x1", String(nx));
+      focusLine.setAttribute("x2", String(nx));
+      for (const { reg, dot } of focusDots) {
+        const pt = reg.points.get(nextYr);
         if (pt && pt.value !== null) {
-          lastPt = pt;
-          break;
+          dot.setAttribute("cx", String(nx));
+          dot.setAttribute("cy", String(Math.round(yForVal(pt.value) * 10) / 10));
+          dot.setAttribute("visibility", "visible");
+        } else {
+          dot.setAttribute("visibility", "hidden");
         }
       }
-      if (lastPt) {
-        const latestIsHidden = reg.points.get(series.latestYear)?.value === null;
-        const shortName = abbrMap[code] || reg.name;
-        const valText = latestIsHidden
-          ? `${shortName} (${lastPt.year}: ${formatMetricValue(lastPt.value, series.metric.unit, locale)})`
-          : `${shortName}: ${formatMetricValue(lastPt.value, series.metric.unit, locale)}`;
-        endLabelInputs.push({
-          id: code,
-          targetY: yForVal(lastPt.value),
-          anchorX: xForYear(lastPt.year),
-          color,
-          text: valText,
-          isBenchmark: false,
-        });
-      }
-    }
+      renderReadout(series);
+    };
 
-    // Non-overlapping right-end direct labels + subtle leader connectors.
-    const resolvedLabels = resolveDirectLabelY(endLabelInputs, {
-      minY: padT + 4,
-      maxY: padT + plotH - 4,
-      minGap: 16,
+    const yearFromClientX = (clientX) => {
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || years.length === 0) return state.focusYear;
+      const svgX = ((clientX - rect.left) / rect.width) * W;
+      const ratio = Math.max(0, Math.min(1, (svgX - padL) / Math.max(1, plotW)));
+      const idx = Math.round(ratio * (years.length - 1));
+      return years[Math.max(0, Math.min(years.length - 1, idx))];
+    };
+
+    // Single transparent interaction overlay: in-place hover on fine pointers + gesture-locked
+    // horizontal touch scrubbing (leaves vertical scroll and 20px Safari edge-swipe intact).
+    const hitLayer = svgEl("rect", {
+      x: padL,
+      y: padT,
+      width: plotW,
+      height: plotH,
+      fill: "transparent",
+      class: "rex-scrub-hit",
     });
-    const labelStartX = W - padR + 10;
-    for (const lbl of resolvedLabels) {
-      const startX = lbl.anchorX ?? W - padR;
-      if (lbl.shifted || startX < W - padR - 2) {
-        svg.appendChild(
-          svgEl("path", {
-            d: `M${Math.round(startX) + 3},${Math.round(lbl.targetY * 10) / 10} L${labelStartX - 3},${lbl.labelY}`,
-            fill: "none",
-            stroke: lbl.color,
-            "stroke-opacity": 0.45,
-            "stroke-width": 1,
-          })
-        );
-      }
-      svg.appendChild(
-        svgEl(
-          "text",
-          {
-            x: labelStartX,
-            y: lbl.labelY + 4,
-            fill: lbl.color,
-            "font-size": lbl.isBenchmark ? 11 : 11.5,
-            "font-weight": lbl.isBenchmark ? 600 : 700,
-          },
-          lbl.text
-        )
-      );
-    }
 
-    // Transparent hover/click columns per year for smooth inspection.
-    const colW = years.length > 1 ? plotW / (years.length - 1) : plotW;
-    years.forEach((yr) => {
-      const cx = xForYear(yr);
-      const hit = svgEl("rect", {
-        x: Math.max(padL, cx - colW / 2),
-        y: padT,
-        width: colW,
-        height: plotH,
-        fill: "transparent",
-        style: "cursor:crosshair",
-      });
-      hit.addEventListener("mouseenter", () => {
-        if (state.focusYear !== yr) {
-          state.focusYear = yr;
-          renderLineView(series);
-          renderReadout(series);
+    let dragState = null;
+    hitLayer.addEventListener("pointerdown", (e) => {
+      // Preserve iOS Safari edge back-swipe within 20px of screen borders.
+      if (e.pointerType === "touch" && (e.clientX < 20 || e.clientX > window.innerWidth - 20)) {
+        return;
+      }
+      dragState = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        locked: e.pointerType !== "touch",
+      };
+      updateFocusInPlace(yearFromClientX(e.clientX));
+    });
+    hitLayer.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" && !dragState) {
+        updateFocusInPlace(yearFromClientX(e.clientX));
+        return;
+      }
+      if (!dragState || e.pointerId !== dragState.id) return;
+      const dx = Math.abs(e.clientX - dragState.startX);
+      const dy = Math.abs(e.clientY - dragState.startY);
+      if (!dragState.locked) {
+        if (dy > dx + 8) {
+          dragState = null;
+          return;
         }
-      });
-      hit.addEventListener("click", () => {
-        state.focusYear = yr;
-        renderLineView(series);
-        renderReadout(series);
-      });
-      svg.appendChild(hit);
+        if (dx > dy + 8) {
+          dragState.locked = true;
+          try {
+            hitLayer.setPointerCapture(e.pointerId);
+          } catch {
+            // Ignore capture errors on synthetic pointers.
+          }
+        } else {
+          return;
+        }
+      }
+      updateFocusInPlace(yearFromClientX(e.clientX));
     });
+    const endDrag = (e) => {
+      if (dragState && e.pointerId === dragState.id) {
+        dragState = null;
+      }
+    };
+    hitLayer.addEventListener("pointerup", endDrag);
+    hitLayer.addEventListener("pointercancel", endDrag);
+    svg.appendChild(hitLayer);
 
     stageEl.replaceChildren(svg);
   }
 
   function renderMapView(series) {
     if (!state.mapPaths) return;
+    const dark = isDarkTheme();
     const W = 640;
     const H = 374;
     const yr = state.year;
@@ -599,7 +686,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         svgEl("path", {
           d: item.d,
           fill,
-          stroke: isSelected ? "#111827" : "#ffffff",
+          stroke: isSelected ? (dark ? "#e9f0f2" : "#111827") : dark ? "#0b141a" : "#ffffff",
           "stroke-width": isSelected ? 2.2 : 1.3,
         })
       );
@@ -665,7 +752,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
           y1: pragueInfo.labelY,
           x2: pragueInfo.calloutX,
           y2: pragueInfo.calloutY,
-          stroke: "#475569",
+          stroke: dark ? "#98acb6" : "#475569",
           "stroke-width": 1,
           "pointer-events": "none",
         })
@@ -685,8 +772,8 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
           width: 84,
           height: 18,
           rx: 4,
-          fill: isSelected ? "#f1f5f9" : "transparent",
-          stroke: isSelected ? "#111827" : "none",
+          fill: isSelected ? (dark ? "#1e3240" : "#f1f5f9") : "transparent",
+          stroke: isSelected ? (dark ? "#e9f0f2" : "#111827") : "none",
           "stroke-width": isSelected ? 1.2 : 0,
         })
       );
@@ -697,7 +784,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
             x: pragueInfo.calloutX,
             y: pragueInfo.calloutY - 6,
             "text-anchor": "middle",
-            fill: "#0f172a",
+            fill: dark ? "#e9f0f2" : "#0f172a",
             "font-size": 10.5,
             "font-weight": 700,
           },
@@ -736,7 +823,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         {
           x: 16,
           y: legendY,
-          fill: "#5d6470",
+          fill: dark ? "#98acb6" : "#5d6470",
           "font-size": 10.5,
         },
         legendLabel
@@ -1039,4 +1126,26 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         : "Krajské datové tabulky se nepodařilo načíst.";
       stageEl.replaceChildren(errP);
     });
+
+  // Re-render on theme toggle or container resize / tablet rotation.
+  onThemeChange(() => {
+    if (state.raw) renderAll();
+  });
+  if (typeof ResizeObserver === "function") {
+    let lastStageW = Math.round(stageEl.clientWidth || 0);
+    let rexResizeTimer = null;
+    const ro = new ResizeObserver(() => {
+      const nextW = Math.round(stageEl.clientWidth || 0);
+      if (nextW <= 0 || Math.abs(nextW - lastStageW) < 12) return;
+      lastStageW = nextW;
+      if (rexResizeTimer) clearTimeout(rexResizeTimer);
+      rexResizeTimer = setTimeout(() => {
+        if (state.raw && state.view === "line") {
+          const series = getSeries();
+          if (series) renderLineView(series);
+        }
+      }, 140);
+    });
+    ro.observe(stageEl);
+  }
 }

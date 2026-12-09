@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Hospitalizace v těhotenství: pregestační T1D (O24.0) vs. GDM (O24.4)",
     "subtitle": [

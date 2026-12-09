@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Moderní inzuliny a hrazený glukagon podle věku (0–39 let, 2025)",
     "subtitle": [

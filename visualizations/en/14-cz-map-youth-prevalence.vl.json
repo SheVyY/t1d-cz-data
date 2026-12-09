@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows uniform youth aged 0–19 rates (204–251 per 100k, -10% to +11%); bottom map shows the eastern gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%).",
   "title": {
     "text": "Youth T1D is uniform across Czech regions; eastern gradient is adult T2D",

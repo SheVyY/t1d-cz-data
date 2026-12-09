@@ -7,6 +7,12 @@
 // - validates official HTTPS allowlist before rendering provenance links (XSS / open-redirect defense)
 // - wires 1-click citation buttons with aria-live status announcements
 import {
+  adaptChartSpecForViewport,
+  attachChartTapReadout,
+  buildVegaEmbedOpts,
+  fitSvgTextsToViewport,
+} from "./chart-responsive.mjs";
+import {
   calculateAnnualCgmBudget,
   compareNullableNum,
   filterAndSortDistrictRows,
@@ -27,6 +33,14 @@ import {
   translateProvenanceField,
   translateRegionName,
 } from "./explorer-logic.mjs";
+import { initMobileShell, isDarkTheme, onThemeChange, openPickerSheet } from "./mobile-shell.mjs";
+import {
+  initDevicesPaneSwitcher,
+  renderChangelogMobileCards,
+  renderDistrictMobileCards,
+  renderProvenanceMobileCards,
+  renderVzpMobileCards,
+} from "./mobile-views.mjs";
 import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
 
 const IS_EN = (document.documentElement.getAttribute("lang") || "").toLowerCase().startsWith("en");
@@ -75,61 +89,20 @@ const expressionInterpreter =
   window.vega && typeof window.vega.expressionInterpreter === "object"
     ? window.vega.expressionInterpreter
     : undefined;
-const embedOpts = {
-  actions: false,
-  renderer: "svg",
-  ast: Boolean(expressionInterpreter),
-  ...(expressionInterpreter ? { expr: expressionInterpreter } : {}),
-  formatLocale: CZECH_FORMAT_LOCALE,
-  config: {
-    font: PUBLICATION_FONT,
-    title: {
-      font: PUBLICATION_SERIF,
-      fontSize: 16,
-      fontWeight: 600,
-      color: "#111827",
-      subtitleFont: PUBLICATION_FONT,
-      subtitleFontSize: 11.5,
-      subtitleColor: "#4b5563",
-      subtitlePadding: 6,
-      subtitleLineHeight: 16,
-      offset: 14,
-    },
-    legend: {
-      labelFontSize: 12,
-      labelColor: "#1f2937",
-      titleLimit: 320,
-      symbolSize: 90,
-      symbolStrokeWidth: 2.5,
-      padding: 4,
-    },
-    axis: {
-      domainColor: "#b8b4a8",
-      tickColor: "#b8b4a8",
-      labelFontSize: 11.5,
-      labelLimit: 260,
-      titleFontSize: 12,
-      titleFontWeight: 500,
-      titlePadding: 10,
-      gridColor: "#e6e3da",
-      labelColor: "#374151",
-      titleColor: "#1f2937",
-    },
-    axisY: {
-      domain: false,
-      ticks: false,
-      labelPadding: 8,
-      labelLimit: 260,
-    },
-    axisBand: {
-      labelLimit: 260,
-    },
-    axisQuantitative: {
-      gridDash: [2, 3],
-      gridColor: "#e2dfd6",
-    },
-  },
-};
+function getEmbedOpts(dark) {
+  return {
+    ...buildVegaEmbedOpts({
+      expressionInterpreter,
+      formatLocale: CZECH_FORMAT_LOCALE,
+      isDark: dark,
+      font: PUBLICATION_FONT,
+      serifFont: PUBLICATION_SERIF,
+    }),
+    ast: Boolean(expressionInterpreter),
+    ...(expressionInterpreter ? { expr: expressionInterpreter } : {}),
+  };
+}
+const embedOpts = getEmbedOpts(false);
 
 const charts = [
   ["#vis-25", "../visualizations/25-t1d-prevalence-definitions-2025.vl.json", "ndr"],
@@ -161,11 +134,14 @@ const charts = [
 
 const chartViews = new Map();
 const chartFullSpecs = new Map();
-const chartMountedWidths = new Map();
+const chartMountedMeta = new Map();
 const chartLoadPromises = new Map();
 const jsonTableCache = new Map();
 const geoJsonCache = new Map();
 let activeChartGroup = "featured";
+
+initMobileShell({ isEn: IS_EN, rootPrefix: ROOT_PREFIX, announceStatus });
+const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
 
 function loadProcessedJsonRows(csvUrl) {
   const jsonUrl = csvUrl.replace(/^(?:\.\.\/)+/, `${ROOT_PREFIX}/`).replace(/\.csv$/i, ".json");
@@ -248,20 +224,22 @@ async function resolveSpecForStrictCsp(spec) {
 
 function embedChartSpec(el, resolvedSpec) {
   const mount = document.querySelector(el);
-  const mountWidth = mount ? mount.clientWidth : 0;
-  const webSpec = { ...resolvedSpec };
-  delete webSpec.title;
-  // Vega-Lite vconcat ignores width:"container" on child panels; compute exact fit from mount width.
-  if (Array.isArray(webSpec.vconcat)) {
-    const avail = mount ? Math.max(240, Math.min(820, Math.floor(mountWidth - 68))) : 680;
-    webSpec.vconcat = webSpec.vconcat.map((panel) => ({ ...panel, width: avail }));
-  }
-  return window.vegaEmbed(el, webSpec, embedOpts).then((res) => {
+  const mountWidth = mount ? Math.round(mount.clientWidth) : 0;
+  const dark = isDarkTheme();
+  const webSpec = adaptChartSpecForViewport(resolvedSpec, mountWidth, {
+    isDark: dark,
+    locale: LOCALE,
+  });
+  return window.vegaEmbed(el, webSpec, getEmbedOpts(dark)).then((res) => {
     const id = el.slice(1);
     const prev = chartViews.get(id);
     if (prev && prev !== res?.view && typeof prev.finalize === "function") prev.finalize();
-    if (res && res.view) chartViews.set(id, res.view);
-    if (mountWidth > 0) chartMountedWidths.set(id, mountWidth);
+    if (res && res.view) {
+      chartViews.set(id, res.view);
+      attachChartTapReadout(mount, res.view, { isEn: IS_EN });
+      fitSvgTextsToViewport(mount);
+    }
+    if (mountWidth > 0) chartMountedMeta.set(id, { width: mountWidth, dark });
     return res;
   });
 }
@@ -271,10 +249,15 @@ function ensureChartMounted(el, specUrl) {
   const mount = document.querySelector(el);
   if (!mount) return Promise.resolve();
   const id = el.slice(1);
+  const dark = isDarkTheme();
+  const curW = Math.round(mount.clientWidth);
   if (chartFullSpecs.has(id)) {
+    const prevMeta = chartMountedMeta.get(id);
     if (
-      mount.clientWidth > 0 &&
-      chartMountedWidths.get(id) === mount.clientWidth &&
+      curW > 0 &&
+      prevMeta &&
+      Math.abs(prevMeta.width - curW) < 12 &&
+      prevMeta.dark === dark &&
       mount.querySelector("svg")
     ) {
       return Promise.resolve();
@@ -440,26 +423,41 @@ if (chartTabButtons.length > 0) {
   }
 }
 
-// Re-fit visible vconcat charts (#vis-6, #vis-7, #vis-9, #vis-11) on viewport resize / tablet orientation change.
-let resizeTimer = null;
-window.addEventListener("resize", () => {
-  if (resizeTimer) clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    if (typeof window.vegaEmbed !== "function") return;
-    for (const [el, , chartGroup] of charts) {
-      if (!isChartVisibleForGroup(el, chartGroup, activeChartGroup)) continue;
-      const mount = document.querySelector(el);
-      const id = el.slice(1);
-      if (!mount || mount.clientWidth <= 0 || mount.clientWidth === chartMountedWidths.get(id)) {
-        continue;
-      }
-      const spec = chartFullSpecs.get(id);
-      if (spec && Array.isArray(spec.vconcat)) {
-        embedChartSpec(el, spec).catch((err) => console.error(err));
-      }
+// Re-embed ALL visible charts on container resize / orientation change or theme switch.
+function reembedVisibleCharts(force = false) {
+  if (typeof window.vegaEmbed !== "function") return;
+  const dark = isDarkTheme();
+  for (const [el, , chartGroup] of charts) {
+    if (!isChartVisibleForGroup(el, chartGroup, activeChartGroup)) continue;
+    const mount = document.querySelector(el);
+    const id = el.slice(1);
+    const curW = mount ? Math.round(mount.clientWidth) : 0;
+    const prevMeta = chartMountedMeta.get(id);
+    if (!mount || curW <= 0) continue;
+    if (!force && prevMeta && Math.abs(prevMeta.width - curW) < 12 && prevMeta.dark === dark) {
+      continue;
     }
-  }, 220);
-});
+    const spec = chartFullSpecs.get(id);
+    if (spec) {
+      embedChartSpec(el, spec).catch((err) => console.error(err));
+    }
+  }
+}
+
+let resizeTimer = null;
+const scheduleChartReembed = () => {
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => reembedVisibleCharts(false), 180);
+};
+window.addEventListener("resize", scheduleChartReembed);
+if (typeof ResizeObserver === "function") {
+  const chartDeck = document.getElementById("charts");
+  if (chartDeck) {
+    const ro = new ResizeObserver(scheduleChartReembed);
+    ro.observe(chartDeck);
+  }
+}
+onThemeChange(() => reembedVisibleCharts(true));
 
 // 1b. Wire 1-click 2x PNG download buttons preserving full title, subtitle, source & CC BY 4.0 license.
 for (const btn of document.querySelectorAll(".png-btn")) {
@@ -671,6 +669,28 @@ function getActiveVzpCategory() {
   return activeVzpCategory;
 }
 
+function selectSensorInCalculator(vzpCode) {
+  const sensorSelect = document.getElementById("calc-sensor");
+  const calcPanel = document.getElementById("cgm-kalkulacka");
+  if (sensorSelect) {
+    sensorSelect.value = vzpCode;
+    sensorSelect.dispatchEvent(new Event("change"));
+  }
+  if (devicesPane && window.matchMedia("(max-width: 767px)").matches) {
+    devicesPane.setPane("calculator", { announce: true, scrollTop: true });
+  } else if (calcPanel) {
+    const rect = calcPanel.getBoundingClientRect();
+    const alreadyInView = rect.top >= 48 && rect.top < window.innerHeight * 0.55;
+    if (!alreadyInView) {
+      calcPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  if (calcPanel) {
+    calcPanel.classList.add("is-highlighted");
+    setTimeout(() => calcPanel.classList.remove("is-highlighted"), 1200);
+  }
+}
+
 function renderVzpRows() {
   const tbody = document.getElementById("vzp-cgm-body");
   if (!tbody) return;
@@ -702,6 +722,17 @@ function renderVzpRows() {
       ? `Showing ${filtered.length} of ${inCategoryCount} ${noun}`
       : `Zobrazeno ${filtered.length} z ${inCategoryCount} ${noun}`;
   }
+  renderVzpMobileCards({
+    rows: filtered,
+    container: document.getElementById("vzp-cards"),
+    isEn: IS_EN,
+    locale: LOCALE,
+    formatVzpTableDisplay,
+    fmtCzk,
+    formatVzpLimitOrTerm,
+    onSelectForCalc: selectSensorInCalculator,
+    announceStatus,
+  });
   if (filtered.length === 0) {
     setStatusRow(
       tbody,
@@ -732,20 +763,8 @@ function renderVzpRows() {
       const calcBtn = document.createElement("button");
       calcBtn.type = "button";
       calcBtn.className = "row-calc-btn";
-      calcBtn.textContent = IS_EN ? "Calculate annual cap ↑" : "Spočítat roční limit ↑";
-      calcBtn.addEventListener("click", () => {
-        const sensorSelect = document.getElementById("calc-sensor");
-        const calcPanel = document.getElementById("cgm-kalkulacka");
-        if (sensorSelect) {
-          sensorSelect.value = s.vzp_code;
-          sensorSelect.dispatchEvent(new Event("change"));
-        }
-        if (calcPanel) {
-          calcPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-          calcPanel.classList.add("is-highlighted");
-          setTimeout(() => calcPanel.classList.remove("is-highlighted"), 1200);
-        }
-      });
+      calcBtn.textContent = IS_EN ? "Calculate annual cap →" : "Spočítat roční limit →";
+      calcBtn.addEventListener("click", () => selectSensorInCalculator(s.vzp_code));
       tdName.appendChild(calcBtn);
     }
     tr.appendChild(tdName);
@@ -1234,6 +1253,7 @@ let allDistrictRows = [];
 let lastFilteredDistrictRows = [];
 let districtsLoaded = false;
 let districtSort = { key: "district_name", dir: "asc" };
+const districtBenchmarks = new Map();
 
 function renderDistrictRows() {
   const tbody = document.getElementById("district-body");
@@ -1273,6 +1293,16 @@ function renderDistrictRows() {
       ? `Showing ${filtered.length} of ${cohortCount} districts`
       : `Zobrazeno ${filtered.length} z ${cohortCount} okresů`;
   }
+  renderDistrictMobileCards({
+    rows: filtered,
+    container: document.getElementById("district-cards"),
+    legendEl: document.getElementById("district-benchmark-legend"),
+    benchmark: districtBenchmarks.get(cohort) || null,
+    isEn: IS_EN,
+    locale: LOCALE,
+    formatExactDistrictPct,
+    translateRegionName,
+  });
   if (filtered.length === 0) {
     setStatusRow(
       tbody,
@@ -1426,9 +1456,24 @@ if (document.getElementById("district-body")) {
     fetch(`${ROOT_PREFIX}/data/processed/t1d-clinics-by-district.json`)
       .then((r) => (r.ok ? r.json() : { rows: [] }))
       .catch(() => ({ rows: [] })),
+    fetch(`${ROOT_PREFIX}/data/processed/t1d-ndr-trends.json`)
+      .then((r) => (r.ok ? r.json() : { rows: [] }))
+      .catch(() => ({ rows: [] })),
   ])
-    .then(([dist, clinicsDist]) => {
+    .then(([dist, clinicsDist, trendsData]) => {
       if (!Array.isArray(dist.rows)) return;
+      const trendRows = Array.isArray(trendsData?.rows) ? trendsData.rows : [];
+      for (const coh of ["youth_0_19_insulin_only", "insulin_only_all"]) {
+        const latest = trendRows
+          .filter((tr) => tr.cohort === coh)
+          .sort((a, b) => Number(b.year) - Number(a.year))[0];
+        if (latest) {
+          districtBenchmarks.set(coh, {
+            sensor: latest.pct_any_sensor ?? null,
+            pump: latest.pct_pump ?? null,
+          });
+        }
+      }
       allDistrictRows = mergeDistrictClinics(dist.rows, clinicsDist.rows || []);
       if (districtRegionSelect) {
         const regions = new Map();
@@ -1479,18 +1524,30 @@ if (document.getElementById("meta-date") || document.getElementById("provenance-
       const tbody = document.getElementById("provenance-body");
       if (!tbody || !prov.sources) return;
       tbody.replaceChildren();
+      const mobileProvEntries = [];
       for (const [id, s] of Object.entries(prov.sources)) {
         const tr = document.createElement("tr");
         const parsedMod = s.lastModified ? Date.parse(s.lastModified) : Number.NaN;
         const cleanMod = Number.isFinite(parsedMod)
           ? new Date(parsedMod).toISOString().slice(0, 10)
           : s.lastModified || (IS_EN ? "n/a" : "neuvedeno");
+        const publisher = translateProvenanceField(s.publisher, LOCALE);
+        const license = translateProvenanceField(s.license, LOCALE);
+        const shaPrefix = (s.sha256 || "").slice(0, 16);
+        mobileProvEntries.push({
+          id,
+          publisher,
+          license,
+          lastModified: cleanMod,
+          shaPrefix,
+          url: s.finalUrl,
+        });
         const cols = [
           { code: id },
-          { text: translateProvenanceField(s.publisher, LOCALE) },
-          { text: translateProvenanceField(s.license, LOCALE) },
+          { text: publisher },
+          { text: license },
           { text: cleanMod },
-          { code: (s.sha256 || "").slice(0, 16) },
+          { code: shaPrefix },
           { url: s.finalUrl, id },
         ];
         for (const c of cols) {
@@ -1523,6 +1580,12 @@ if (document.getElementById("meta-date") || document.getElementById("provenance-
         }
         tbody.appendChild(tr);
       }
+      renderProvenanceMobileCards({
+        entries: mobileProvEntries,
+        container: document.getElementById("provenance-cards"),
+        isEn: IS_EN,
+        isSafeOfficialUrl,
+      });
     })
     .catch(() => {
       const tbody = document.getElementById("provenance-body");
@@ -1587,6 +1650,15 @@ if (document.getElementById("vzp-changelog-body")) {
             reimbursement_group: "ÚHS",
           };
       tbody.replaceChildren();
+      renderChangelogMobileCards({
+        rows,
+        container: document.getElementById("vzp-changelog-cards"),
+        isEn: IS_EN,
+        locale: LOCALE,
+        formatVzpChangelogEntry,
+        formatVzpTableDisplay,
+        fieldLabelMap,
+      });
       for (const row of rows) {
         const fmt = formatVzpChangelogEntry(row, LOCALE);
         const niceDetail = fmt.detail.replace(
@@ -1690,9 +1762,12 @@ if (backToTopEl) {
   syncBackToTop();
 }
 
-// 8. Progressive custom accessible editorial dropdowns for all <select class="filter-select">
+// 8. Progressive custom accessible editorial dropdowns for <select class="filter-select">.
+// On phones (< 768px) or coarse pointers: keep native OS <select> for short lists (< 10 options)
+// and open a native <dialog class="picker-sheet"> bottom sheet for long searchable lists.
 const customSelectRegistry = new WeakMap();
 let openCustomSelectCloser = null;
+const TOUCH_OR_SMALL_MQ = () => window.matchMedia("(max-width: 767px), (pointer: coarse)");
 
 function syncCustomSelect(selectEl) {
   const api = selectEl ? customSelectRegistry.get(selectEl) : null;
@@ -1721,9 +1796,6 @@ function enhanceCustomSelect(selectEl) {
   wrapper.className = "cselect";
   selectEl.parentNode.insertBefore(wrapper, selectEl);
   wrapper.appendChild(selectEl);
-  selectEl.classList.add("cselect-native");
-  selectEl.setAttribute("tabindex", "-1");
-  selectEl.setAttribute("aria-hidden", "true");
 
   const trigger = document.createElement("button");
   trigger.type = "button";
@@ -1776,10 +1848,17 @@ function enhanceCustomSelect(selectEl) {
 
   let activeIndex = -1;
   let visibleButtons = [];
+  let useNativeMode = false;
+
+  const isLongSearchable = () =>
+    selectEl.options.length >= 10 ||
+    selectEl.id === "calc-sensor" ||
+    selectEl.id === "district-region";
 
   const closeMenu = (restoreFocus = false) => {
     if (popover.hidden) return;
     popover.hidden = true;
+    popover.classList.remove("open-up");
     wrapper.classList.remove("is-open");
     trigger.setAttribute("aria-expanded", "false");
     if (openCustomSelectCloser === closeMenu) openCustomSelectCloser = null;
@@ -1805,6 +1884,14 @@ function enhanceCustomSelect(selectEl) {
         activeBtn.focus();
       }
     }
+  };
+
+  const applySelection = (val) => {
+    if (selectEl.value !== val) {
+      selectEl.value = val;
+      selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    sync();
   };
 
   const renderOptions = (filterText = "") => {
@@ -1842,11 +1929,7 @@ function enhanceCustomSelect(selectEl) {
         btn.appendChild(mEl);
       }
       btn.addEventListener("click", () => {
-        if (selectEl.value !== opt.value) {
-          selectEl.value = opt.value;
-          selectEl.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-        sync();
+        applySelection(opt.value);
         closeMenu(true);
       });
       list.appendChild(btn);
@@ -1882,7 +1965,26 @@ function enhanceCustomSelect(selectEl) {
     }
   };
 
+  const syncMode = () => {
+    const touchOrSmall = TOUCH_OR_SMALL_MQ().matches;
+    useNativeMode = touchOrSmall && !isLongSearchable();
+    if (useNativeMode) {
+      closeMenu(false);
+      selectEl.classList.remove("cselect-native");
+      selectEl.removeAttribute("tabindex");
+      selectEl.removeAttribute("aria-hidden");
+      trigger.hidden = true;
+    } else {
+      selectEl.classList.add("cselect-native");
+      selectEl.setAttribute("tabindex", "-1");
+      selectEl.setAttribute("aria-hidden", "true");
+      trigger.hidden = false;
+      trigger.setAttribute("aria-haspopup", touchOrSmall ? "dialog" : "listbox");
+    }
+  };
+
   const sync = () => {
+    syncMode();
     const selectedOpt = selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
     titleSpan.textContent = selectedOpt ? (selectedOpt.textContent || "").trim() : "";
     metaSpan.textContent = selectedOpt ? selectedOpt.getAttribute("data-meta") || "" : "";
@@ -1892,6 +1994,17 @@ function enhanceCustomSelect(selectEl) {
 
   const openMenu = () => {
     if (trigger.disabled) return;
+    if (TOUCH_OR_SMALL_MQ().matches && isLongSearchable()) {
+      openPickerSheet({
+        selectEl,
+        title: accessibleName,
+        isEn: IS_EN,
+        normQuery,
+        triggerEl: trigger,
+        onSelect: applySelection,
+      });
+      return;
+    }
     if (openCustomSelectCloser && openCustomSelectCloser !== closeMenu) {
       openCustomSelectCloser(false);
     }
@@ -1900,10 +2013,16 @@ function enhanceCustomSelect(selectEl) {
     popover.hidden = false;
     wrapper.classList.add("is-open");
     trigger.setAttribute("aria-expanded", "true");
-    // Flip alignment if popover would overflow the right edge of the viewport
-    popover.classList.remove("align-right");
-    const rect = popover.getBoundingClientRect();
-    if (rect.right > window.innerWidth - 12) popover.classList.add("align-right");
+    // Flip horizontal alignment & vertical direction when close to viewport edges.
+    popover.classList.remove("align-right", "open-up");
+    const trigRect = trigger.getBoundingClientRect();
+    const popRect = popover.getBoundingClientRect();
+    if (popRect.right > window.innerWidth - 12) popover.classList.add("align-right");
+    const spaceBelow = window.innerHeight - trigRect.bottom - 12;
+    const spaceAbove = trigRect.top - 64;
+    if (spaceBelow < Math.min(260, popRect.height) && spaceAbove > spaceBelow) {
+      popover.classList.add("open-up");
+    }
     openCustomSelectCloser = closeMenu;
     if (!searchWrap.hidden) {
       searchBox.focus();
@@ -1947,6 +2066,11 @@ function enhanceCustomSelect(selectEl) {
   document.addEventListener("click", (e) => {
     if (!popover.hidden && !wrapper.contains(e.target)) closeMenu(false);
   });
+
+  const mq = TOUCH_OR_SMALL_MQ();
+  if (typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", syncMode);
+  }
 
   customSelectRegistry.set(selectEl, { sync, closeMenu });
   sync();

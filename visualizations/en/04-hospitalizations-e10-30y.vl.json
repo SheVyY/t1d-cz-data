@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Primary ICD-10 E10 inpatient hospitalizations in Czechia (1994–2024)",
     "subtitle": [

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Dvoupanelový plochojevný kartogram 14 krajů ČR pro rok 2025 (ČSÚ DataStat OBY02D + ÚZIS NDR NR-18-01) se sdílenou symetrickou barevnou škálou relativní odchylky od celostátního průměru (-35 % až +35 %): horní mapa ukazuje rovnoměrnou prevalenci mládeže 0–19 let (204–251 / 100 tis., v pásmu -10 % až +11 %), dolní mapa ukazuje výrazný východní gradient věkově standardizované prevalence všech osob na inzulinu ESP 2013 (441–755 / 100 tis., -28 % až +24 %).",
   "title": {
     "text": "Děti 0–19 let jsou po krajích rovnoměrné, u dospělých vede východ ČR",

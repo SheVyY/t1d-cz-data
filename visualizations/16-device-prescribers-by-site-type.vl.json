@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Podíl pojištěnec-měsíců se senzorem CGM nebo inzulinovou pumpou v roce 2025 podle typu předepisujícího pracoviště, zvlášť pro děti 0–19 let a dospělé 20+ (ÚZIS NR-04-68). Skryté buňky nejsou zobrazené a nejsou dopočítané.",
   "title": {
     "text": "Kdo předepisuje senzory a pumpy (2025)",

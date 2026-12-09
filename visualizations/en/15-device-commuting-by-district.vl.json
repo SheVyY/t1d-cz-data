@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Top 15 Czech LAU-1 districts by share of reimbursed CGM/FGM sensor packages prescribed outside the patient's district of residence in 2025 (ÚZIS NR-04-46), paired with insulin pump cross-district commuting shares and national shares from all 77 districts. Suppressed shares (package counts of 1 to 4) are not drawn.",
   "title": {
     "text": "Cross-district commuting for CGM & pump prescriptions (top 15, 2025)",

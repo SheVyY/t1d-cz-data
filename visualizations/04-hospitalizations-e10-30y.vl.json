@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "Vývoj hospitalizací s hlavní diagnózou MKN-10 E10 (1994–2024)",
     "subtitle": [
