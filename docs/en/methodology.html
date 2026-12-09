@@ -196,16 +196,13 @@
         </p>
         <p class="meta-strip">
           <span id="meta-date">Updated from official ÚZIS ČR &amp; VZP ČR registers</span> ·
-          <a href="#katalog-dat">42 tables</a> · <a href="#pravidla">Rules</a> ·
-          <a href="#glossary">Glossary</a> · <a href="#puvod">Provenance</a> ·
-          <a href="#press">Press</a> · <a href="#pro-analytiky">Downloads &amp; MCP</a> · Data
-          license:
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >CC BY 4.0</a
-          >
+          <a href="#katalog-dat">42 tables</a> · <a href="#github-archive">GitHub archive</a> ·
+          <a href="#pravidla">Rules</a> · <a href="#glossary">Glossary</a> ·
+          <a href="#puvod">SHA-256 provenance</a> · <a href="#press">Press</a> ·
+          <a href="#pro-analytiky">Downloads &amp; MCP</a> ·
+          <button type="button" class="inline-cite-btn" data-cite-modal-open>
+            Cite (APA / BibTeX)
+          </button>
         </p>
       </div>
     </header>
@@ -252,6 +249,154 @@
             aria-live="polite"
             aria-label="Selected table schema and SQL"
           ></div>
+        </div>
+      </section>
+
+      <section id="github-archive" class="archive-section" aria-labelledby="github-archive-heading">
+        <div class="archive-head">
+          <div>
+            <h2 id="github-archive-heading">Web explorer &amp; reproducible GitHub archive</h2>
+            <p class="section-intro">
+              This portal provides interactive browsing of charts, devices, and districts. Full
+              biostatistical methodology, build scripts, verification tests, and cryptographic
+              checksums for every release live in the public
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>SheVyY/t1d-cz-data</code> repository ↗</a
+              >.
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" data-cite-modal-open>
+            Cite (APA / Vancouver / BibTeX)
+          </button>
+        </div>
+
+        <div class="archive-grid">
+          <article class="archive-track">
+            <h3>Diabetologists &amp; clinicians</h3>
+            <p>
+              Exact NDR cohort definitions, ICD-10 <code>E10</code>/<code>E11</code> coding
+              boundaries, ČDS/ČENDA center networks, and an inventory of clinical gaps.
+            </p>
+            <p class="archive-links">
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Guide for clinicians ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/GAPS.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Data gaps (GAPS.md) ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/README.en.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >English README ↗</a
+              >
+            </p>
+          </article>
+
+          <article class="archive-track">
+            <h3>Biostatisticians &amp; data scientists</h3>
+            <p>
+              Small-cell suppression rules (<code>&lt; 5</code> SDC), 95% Wilson intervals, ESP 2013
+              age standardization, and reproducible scripts over Apache Parquet.
+            </p>
+            <p class="archive-links">
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >METHODOLOGY.md ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DATA_CARD.en.md ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/tree/main/examples"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DuckDB / Python / R examples ↗</a
+              >
+            </p>
+          </article>
+
+          <article class="archive-track">
+            <h3>Journalists, payers &amp; health policy</h3>
+            <p>
+              Full register inventory, statutory and licensing documentation (<a
+                href="https://www.e-sbirka.cz/sb/2025/288"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Act No. 288/2025 Sb.</a
+              >, GDPR), and monthly VZP Group 05 reimbursement change logs.
+            </p>
+            <p class="archive-links">
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-journalists.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Guide for journalists ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/SOURCES.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SOURCES.md ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.en.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LEGAL.en.md ↗</a
+              >
+            </p>
+          </article>
+
+          <article class="archive-track">
+            <h3>Verification &amp; peer review</h3>
+            <p>
+              Every published figure can be recomputed from official extracts and verified against
+              <code>SHA256SUMS</code>. Methodological comments and corrections are tracked publicly.
+            </p>
+            <p class="archive-links">
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/data/SHA256SUMS"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SHA256SUMS ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CHANGELOG.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DATA_CHANGELOG.md ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open an issue ↗</a
+              >
+            </p>
+          </article>
         </div>
       </section>
 
@@ -435,7 +580,7 @@
           </div>
         </div>
 
-        <details class="tech-details" id="corrections" open>
+        <details class="tech-details" id="corrections">
           <summary>Recent methodological and data corrections</summary>
           <div>
             <p class="section-intro">
@@ -489,173 +634,191 @@
       <section id="glossary" class="glossary-section" aria-labelledby="glossary-heading">
         <h2 id="glossary-heading">Glossary of medical, reimbursement &amp; statistical terms</h2>
         <p class="section-intro">
-          Plain-language definitions of the clinical, Czech insurer-reimbursement, and statistical
-          abbreviations used across the charts, 2026 cap calculator, and 77-district table.
-        </p>
-
-        <h3 class="glossary-group-heading">Diabetes, technologies &amp; Czech reimbursement</h3>
-        <dl class="glossary-grid">
-          <div class="glossary-item">
-            <dt>T1D / ICD-10 <code>E10</code></dt>
-            <dd>
-              Type 1 diabetes mellitus (autoimmune condition requiring lifelong insulin therapy).
-              ICD-10 <code>E11</code> denotes type 2 diabetes, <code>E13</code> other specified
-              diabetes (such as pancreatogenic type 3c), and <code>O24</code> diabetes in pregnancy.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>CGM / rtCGM vs. FGM</dt>
-            <dd>
-              <strong>rtCGM</strong> (reimbursement group <code>05.02.05.01</code>) streams glucose
-              readings continuously to a phone, receiver, or pump with real-time alerts.
-              <strong>FGM</strong> (<code>05.02.04.02</code>, flash/intermittent sensors such as
-              FreeStyle Libre) sits in a separate statutory reimbursement tier with a lower annual
-              cap.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>AID / HCL (automated insulin delivery)</dt>
-            <dd>
-              Hybrid closed-loop systems where an insulin pump adjusts insulin delivery
-              automatically from CGM sensor readings (e.g., MiniMed 780G, Tandem Control-IQ,
-              YpsoPump CamAPS FX, Medtrum A8 Nano).
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>DKA (<code>E10.1</code>) &amp; diabetic coma (<code>E10.0</code>)</dt>
-            <dd>
-              <strong>DKA</strong> is diabetic ketoacidosis, an acute metabolic emergency caused by
-              insulin deficiency (common at initial pediatric T1D onset).
-              <strong><code>E10.0</code></strong> covers diabetic coma, including severe
-              hypoglycemic coma.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>HbA1c &amp; TIR (Time in Range)</dt>
-            <dd>
-              <strong>HbA1c</strong> reflects average glycemia over 2–3 months; <strong>TIR</strong>
-              is the share of time spent within target glucose range (typically 3.9–10.0 mmol/L).
-              Neither metric is published nationwide in open ÚZIS registers.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>UHS &amp; combined annual cap</dt>
-            <dd>
-              Czech 4-level reimbursement group (Czech <em>ÚHS</em>) under
-              <a
-                href="https://www.e-sbirka.cz/sb/2025/288"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Act No. 288/2025 Sb.</a
-              >, uniform across all 7 Czech public health insurers. The annual ceiling is shared
-              across sensors, transmitter, and receiver, so 0 CZK per pack does not guarantee 0 CZK
-              over a full year.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>Insurer medical-reviewer approval (Czech RL, <code>LIM1 = Z</code>)</dt>
-            <dd>
-              Prior authorization by a health-insurer medical reviewer. Mandatory for all insulin
-              pumps (initiated by insurer-contracted adult and pediatric Diabetes Centers; including
-              annual patch-pump renewals), for initial adult T1D <code>05.02.05.01</code> rtCGM
-              prescriptions, and after month 8 for non-T1D/T2D. Children and pregnant patients with
-              T1D, post-transplant/pancreatectomy patients, and all <code>05.02.04.02</code> T1D
-              users need no prior authorization for CGM.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>GDM (<code>O24.4</code>; 3-char <code>O24</code>) &amp; LADA</dt>
-            <dd>
-              <strong>GDM</strong> is gestational diabetes (<code>O24.4</code>; 3-character
-              <code>O24</code> also covers pregestational T1D/T2D; GDM typically resolves after
-              delivery, affecting female NDR cohorts aged 20–39). <strong>LADA</strong> is latent
-              autoimmune diabetes in adults, which has no dedicated ICD-10 code.
-            </dd>
-          </div>
-        </dl>
-
-        <h3 class="glossary-group-heading">Czech health registers &amp; statistical terms</h3>
-        <dl class="glossary-grid">
-          <div class="glossary-item">
-            <dt>NDR (<code>NR-18-01</code>) &amp; patient-year</dt>
-            <dd>
-              National Diabetes Register (2010–2025). One <strong>patient-year</strong> represents
-              one person observed in one calendar year (5 years of follow-up = 5 patient-years). A
-              sensor or pump flag indicates at least 1 reimbursed voucher in that year.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>NRHZS (<code>NR-04-82 / 80 / 77 / 40 / 30</code>)</dt>
-            <dd>
-              National Register of Reimbursed Health Services: aggregate tables for medical devices
-              (<code>82</code>), prescription drugs (<code>80</code>), outpatient procedures
-              (<code>77</code>), 4-character acute hospitalizations (<code>40</code>), and 7-insurer
-              CZK reimbursements (<code>30</code>).
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>NRHOSP (<code>NR-05-01</code>) &amp; CZ-DRG</dt>
-            <dd>
-              National Register of Hospitalized Patients (1994–2024): counts discharged inpatient
-              episodes, not unique individuals (inter-hospital transfers count as 2 episodes).
-              <strong>CZ-DRG</strong> is the Czech acute inpatient case-mix payment system rolled
-              out in 2020–2021.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>NRPZS (<code>NR-01-06</code>) &amp; FTE</dt>
-            <dd>
-              National Register of Health Care Providers: directory of registered care sites. It
-              does not record physician full-time equivalents (<strong>FTE</strong>), insurer
-              contracts, or open slots for new patients.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>Small-cell suppression (<code>SDC &lt; 5</code>)</dt>
-            <dd>
-              Statistical disclosure control applied to custom aggregations: counts of 1–4 people
-              are replaced with <code>null</code>, along with complementary and secondary
-              suppression to prevent back-calculation from totals.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>95% Wilson confidence interval</dt>
-            <dd>
-              Uncertainty range for binomial percentages (shown below each district share across all
-              77 districts). In small districts (20–40 children), a few individuals shift
-              percentages by double-digit points.
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>Cross-sectional vs. longitudinal</dt>
-            <dd>
-              <strong>Cross-sectional</strong> views compare different age groups within the same
-              window. <strong>Longitudinal</strong> views follow the same person from year
-              <code>y</code> to year <code>y+1</code> (with a 3–5-year <em>washout</em> window to
-              separate new-onset from prevalent cases).
-            </dd>
-          </div>
-          <div class="glossary-item">
-            <dt>Apache Parquet &amp; SHA-256</dt>
-            <dd>
-              <strong>Parquet</strong> is a typed columnar file format preserving numeric types and
-              SQL <code>NULL</code> values (ideal for DuckDB, Python, and R).
-              <strong>SHA-256</strong> is a cryptographic hash verifying byte-for-byte file
-              integrity.
-            </dd>
-          </div>
-        </dl>
-
-        <p class="glossary-more">
-          Additional rare diabetes subtypes (MODY, type 3c, CFRD, PTDM, neonatal diabetes) and full
-          Czech procedure/voucher definitions are documented in
+          Plain-language definitions of 16 clinical, Czech insurer-reimbursement, and statistical
+          abbreviations used across the charts, 2026 cap calculator, and 77-district table. Full
+          code definitions live in
           <a
             href="https://github.com/SheVyY/t1d-cz-data/blob/main/GLOSSARY.en.md"
             target="_blank"
             rel="noopener noreferrer"
-            ><code>GLOSSARY.en.md</code> on GitHub</a
+            ><code>GLOSSARY.en.md</code> on GitHub ↗</a
           >.
         </p>
+
+        <details class="tech-details" id="glossary-details">
+          <summary>
+            Show all 16 terms (diabetes, devices, reimbursement &amp; Czech registers)
+          </summary>
+          <div>
+            <h3 class="glossary-group-heading">Diabetes, technologies &amp; Czech reimbursement</h3>
+            <dl class="glossary-grid">
+              <div class="glossary-item">
+                <dt>T1D / ICD-10 <code>E10</code></dt>
+                <dd>
+                  Type 1 diabetes mellitus (autoimmune condition requiring lifelong insulin
+                  therapy). ICD-10 <code>E11</code> denotes type 2 diabetes, <code>E13</code> other
+                  specified diabetes (such as pancreatogenic type 3c), and <code>O24</code> diabetes
+                  in pregnancy.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>CGM / rtCGM vs. FGM</dt>
+                <dd>
+                  <strong>rtCGM</strong> (reimbursement group <code>05.02.05.01</code>) streams
+                  glucose readings continuously to a phone, receiver, or pump with real-time alerts.
+                  <strong>FGM</strong> (<code>05.02.04.02</code>, flash/intermittent sensors such as
+                  FreeStyle Libre) sits in a separate statutory reimbursement tier with a lower
+                  annual cap.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>AID / HCL (automated insulin delivery)</dt>
+                <dd>
+                  Hybrid closed-loop systems where an insulin pump adjusts insulin delivery
+                  automatically from CGM sensor readings (e.g., MiniMed 780G, Tandem Control-IQ,
+                  YpsoPump CamAPS FX, Medtrum A8 Nano).
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>DKA (<code>E10.1</code>) &amp; diabetic coma (<code>E10.0</code>)</dt>
+                <dd>
+                  <strong>DKA</strong> is diabetic ketoacidosis, an acute metabolic emergency caused
+                  by insulin deficiency (common at initial pediatric T1D onset).
+                  <strong><code>E10.0</code></strong> covers diabetic coma, including severe
+                  hypoglycemic coma.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>HbA1c &amp; TIR (Time in Range)</dt>
+                <dd>
+                  <strong>HbA1c</strong> reflects average glycemia over 2–3 months;
+                  <strong>TIR</strong>
+                  is the share of time spent within target glucose range (typically 3.9–10.0
+                  mmol/L). Neither metric is published nationwide in open ÚZIS registers.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>UHS &amp; combined annual cap</dt>
+                <dd>
+                  Czech 4-level reimbursement group (Czech <em>ÚHS</em>) under
+                  <a
+                    href="https://www.e-sbirka.cz/sb/2025/288"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Act No. 288/2025 Sb.</a
+                  >, uniform across all 7 Czech public health insurers. The annual ceiling is shared
+                  across sensors, transmitter, and receiver, so 0 CZK per pack does not guarantee 0
+                  CZK over a full year.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>Insurer medical-reviewer approval (Czech RL, <code>LIM1 = Z</code>)</dt>
+                <dd>
+                  Prior authorization by a health-insurer medical reviewer. Mandatory for all
+                  insulin pumps (initiated by insurer-contracted adult and pediatric Diabetes
+                  Centers; including annual patch-pump renewals), for initial adult T1D
+                  <code>05.02.05.01</code> rtCGM prescriptions, and after month 8 for non-T1D/T2D.
+                  Children and pregnant patients with T1D, post-transplant/pancreatectomy patients,
+                  and all <code>05.02.04.02</code> T1D users need no prior authorization for CGM.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>GDM (<code>O24.4</code>; 3-char <code>O24</code>) &amp; LADA</dt>
+                <dd>
+                  <strong>GDM</strong> is gestational diabetes (<code>O24.4</code>; 3-character
+                  <code>O24</code> also covers pregestational T1D/T2D; GDM typically resolves after
+                  delivery, affecting female NDR cohorts aged 20–39). <strong>LADA</strong> is
+                  latent autoimmune diabetes in adults, which has no dedicated ICD-10 code.
+                </dd>
+              </div>
+            </dl>
+
+            <h3 class="glossary-group-heading">Czech health registers &amp; statistical terms</h3>
+            <dl class="glossary-grid">
+              <div class="glossary-item">
+                <dt>NDR (<code>NR-18-01</code>) &amp; patient-year</dt>
+                <dd>
+                  National Diabetes Register (2010–2025). One
+                  <strong>patient-year</strong> represents one person observed in one calendar year
+                  (5 years of follow-up = 5 patient-years). A sensor or pump flag indicates at least
+                  1 reimbursed voucher in that year.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>NRHZS (<code>NR-04-82 / 80 / 77 / 40 / 30</code>)</dt>
+                <dd>
+                  National Register of Reimbursed Health Services: aggregate tables for medical
+                  devices (<code>82</code>), prescription drugs (<code>80</code>), outpatient
+                  procedures (<code>77</code>), 4-character acute hospitalizations
+                  (<code>40</code>), and 7-insurer CZK reimbursements (<code>30</code>).
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>NRHOSP (<code>NR-05-01</code>) &amp; CZ-DRG</dt>
+                <dd>
+                  National Register of Hospitalized Patients (1994–2024): counts discharged
+                  inpatient episodes, not unique individuals (inter-hospital transfers count as 2
+                  episodes).
+                  <strong>CZ-DRG</strong> is the Czech acute inpatient case-mix payment system
+                  rolled out in 2020–2021.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>NRPZS (<code>NR-01-06</code>) &amp; FTE</dt>
+                <dd>
+                  National Register of Health Care Providers: directory of registered care sites. It
+                  does not record physician full-time equivalents (<strong>FTE</strong>), insurer
+                  contracts, or open slots for new patients.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>Small-cell suppression (<code>SDC &lt; 5</code>)</dt>
+                <dd>
+                  Statistical disclosure control applied to custom aggregations: counts of 1–4
+                  people are replaced with <code>null</code>, along with complementary and secondary
+                  suppression to prevent back-calculation from totals.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>95% Wilson confidence interval</dt>
+                <dd>
+                  Uncertainty range for binomial percentages (shown below each district share across
+                  all 77 districts). In small districts (20–40 children), a few individuals shift
+                  percentages by double-digit points.
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>Cross-sectional vs. longitudinal</dt>
+                <dd>
+                  <strong>Cross-sectional</strong> views compare different age groups within the
+                  same window. <strong>Longitudinal</strong> views follow the same person from year
+                  <code>y</code> to year <code>y+1</code> (with a 3–5-year <em>washout</em> window
+                  to separate new-onset from prevalent cases).
+                </dd>
+              </div>
+              <div class="glossary-item">
+                <dt>Apache Parquet &amp; SHA-256</dt>
+                <dd>
+                  <strong>Parquet</strong> is a typed columnar file format preserving numeric types
+                  and SQL <code>NULL</code> values (ideal for DuckDB, Python, and R).
+                  <strong>SHA-256</strong> is a cryptographic hash verifying byte-for-byte file
+                  integrity.
+                </dd>
+              </div>
+            </dl>
+
+            <p class="glossary-more">
+              Additional rare diabetes subtypes (MODY, type 3c, CFRD, PTDM, neonatal diabetes) and
+              full Czech procedure/voucher definitions are documented in
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/GLOSSARY.en.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>GLOSSARY.en.md</code> on GitHub</a
+              >.
+            </p>
+          </div>
+        </details>
       </section>
 
       <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
@@ -813,7 +976,7 @@ ORDER BY age;</code></pre>
           </div>
         </details>
 
-        <details class="tech-details" id="puvod" open>
+        <details class="tech-details" id="puvod">
           <summary id="puvod-heading">
             Live SHA-256 provenance of all primary official sources
           </summary>
@@ -858,9 +1021,10 @@ ORDER BY age;</code></pre>
     <footer>
       <div class="wrap footer-grid">
         <div class="footer-about">
-          <p class="footer-brand"><strong>t1d-cz-data</strong></p>
+          <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
           <p>
-            Independent open-data project by Sebastian Hozák. Data:
+            Independent open-data publication on Czech type 1 diabetes care with zero commercial
+            sponsorship. Primary data: ÚZIS ČR, CZSO, VZP ČR, and SÚKL. Data:
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
@@ -868,19 +1032,65 @@ ORDER BY age;</code></pre>
               >CC BY 4.0</a
             >, code: MIT. Not medical or reimbursement advice.
           </p>
-        </div>
-        <ul class="footer-links" aria-label="Footer links">
-          <li><a href="./index.html">Overview &amp; Charts</a></li>
-          <li><a href="./devices.html">Devices &amp; Cap</a></li>
-          <li><a href="./districts.html">77 Districts</a></li>
-          <li><a href="#press">Press</a></li>
-          <li><a href="#glossary">Glossary</a></li>
-          <li>
-            <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-              >Life with T1D</a
+          <p class="footer-review-note">
+            Methodological feedback from clinicians and biostatisticians is welcome via
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub Issues ↗</a
             >
-          </li>
-        </ul>
+            or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+          </p>
+        </div>
+        <div class="footer-nav-col">
+          <ul class="footer-links" aria-label="Footer links">
+            <li><a href="./index.html">Overview &amp; Charts</a></li>
+            <li><a href="./devices.html">Devices &amp; Cap</a></li>
+            <li><a href="./districts.html">77 Districts</a></li>
+            <li><a href="#press">Press</a></li>
+            <li><a href="#glossary">Glossary</a></li>
+            <li>
+              <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                Cite (APA / BibTeX)
+              </button>
+            </li>
+          </ul>
+          <ul
+            class="footer-links footer-links-secondary"
+            aria-label="GitHub archive and companion sites"
+          >
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DATA_CARD.en.md ↗</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.en.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LEGAL.en.md ↗</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
+                target="_blank"
+                rel="noopener noreferrer"
+                >CITATION.cff ↗</a
+              >
+            </li>
+            <li>
+              <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
+                >Life with T1D ↗</a
+              >
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
     <nav class="bottom-nav" data-covers-bottom="true" aria-label="Primary sections">

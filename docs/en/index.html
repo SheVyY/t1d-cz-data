@@ -277,36 +277,137 @@
       </div>
     </div>
 
-    <header>
-      <div class="wrap">
-        <h1>Open Data on Type 1 Diabetes in Czechia</h1>
-        <p class="lead">
-          An independent public overview of type 1 diabetes (ICD-10 E10) care in Czechia from
-          official ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers: 25 interactive charts, a 2026 device
-          copay calculator, and all 77 Czech districts.
-        </p>
-        <div class="cta-row">
-          <a class="btn-primary" href="../../data/excel/t1d-cz-prehled.xlsx" download>
-            Download Excel Overview (18 sheets)
-          </a>
-          <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download>
-            Full Excel Workbook (44 sheets)
-          </a>
+    <header class="observatory-header">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <p class="hero-kicker">
+            Czech Republic (pop. 10.9M, universal public insurance) · 1994–2026 · CC BY 4.0
+          </p>
+          <h1>Open Data on Type 1 Diabetes in Czechia</h1>
+          <p class="lead">
+            Reproducible national data on type 1 diabetes (ICD-10 <code>E10</code>) care in Czechia
+            from statutory ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers: 25 interactive charts, 42
+            tables (118.30M source rows), a 2026 device copay calculator, and all 77 LAU-1
+            districts.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="#grafy">Explore charts ↓</a>
+            <button type="button" class="btn-secondary" data-cite-modal-open>
+              Cite (APA / BibTeX)
+            </button>
+            <a class="dl-link" href="../../data/excel/t1d-cz-prehled.xlsx" download>
+              Excel (18 sheets)
+            </a>
+            <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download>Full (44)</a>
+          </div>
+          <p class="meta-strip">
+            <span id="meta-date"
+              >Updated from official ÚZIS ČR, CZSO, VZP ČR &amp; SÚKL registers</span
+            >
+            · <code>&lt;&nbsp;5</code> SDC disclosure control · No patient-level personal data ·
+            <a href="./methodology.html#press">Press</a> ·
+            <a href="./methodology.html#glossary">Glossary</a> ·
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub&nbsp;↗</a
+            >
+          </p>
         </div>
-        <p class="meta-strip">
-          <span id="meta-date"
-            >Updated from official ÚZIS ČR, CZSO, VZP ČR &amp; SÚKL registers</span
-          >
-          · 118.30M source rows · 42 tables · No patient-level personal data ·
-          <a href="./methodology.html#press">Press</a> ·
-          <a href="./methodology.html#glossary">Glossary</a> · License:
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >CC BY 4.0</a
-          >
-        </p>
+
+        <aside class="hero-plate" aria-labelledby="hero-plate-title">
+          <div class="plate-head">
+            <span id="hero-plate-title" class="plate-title">National snapshot · 2025</span>
+            <span class="plate-source"><code>NR-18-01</code> · <code>NR-04-40</code></span>
+          </div>
+          <div class="plate-body">
+            <dl class="plate-grid">
+              <div class="plate-cell">
+                <dt>Youth CGM/FGM (0–19)</dt>
+                <dd class="plate-val">98.6%</dd>
+                <dd class="plate-sub">n = 5,193 insulin-only (2015: 11.6%)</dd>
+              </div>
+              <div class="plate-cell">
+                <dt>Youth pumps (0–19)</dt>
+                <dd class="plate-val">55.7%</dd>
+                <dd class="plate-sub">regions 40–70% (2015: 24.3%)</dd>
+              </div>
+              <div class="plate-cell">
+                <dt>Strict all-age T1D</dt>
+                <dd class="plate-val">34,294</dd>
+                <dd class="plate-sub">15-yr NDR cohort vs. 66,418 billed E10</dd>
+              </div>
+              <div class="plate-cell">
+                <dt>Acute DKA (E10.1)</dt>
+                <dd class="plate-val">971</dd>
+                <dd class="plate-sub">inpatient episodes/yr (395 ages 0–19)</dd>
+              </div>
+            </dl>
+            <figure class="plate-spark">
+              <svg
+                viewBox="0 0 360 88"
+                role="img"
+                aria-label="Share of insulin-only youth aged 0 to 19 using CGM/FGM sensors (0% to 98.6%) and insulin pumps (25.8% to 55.7%) in Czechia, 2010 to 2025"
+              >
+                <title>Youth 0–19 CGM/FGM and insulin pump adoption (NDR, 2010–2025)</title>
+                <line class="spark-grid" x1="30" y1="10" x2="304" y2="10" />
+                <line class="spark-grid" x1="30" y1="40" x2="304" y2="40" />
+                <line class="spark-axis" x1="30" y1="70" x2="304" y2="70" />
+                <line class="spark-milestone" x1="194.4" y1="10" x2="194.4" y2="70" />
+                <path
+                  class="spark-area"
+                  d="M30,70 L48.3,70 L66.5,70 L84.8,70 L103.1,67.7 L121.3,63 L139.6,59.7 L157.9,55.4 L176.1,44.1 L194.4,24.8 L212.7,17.8 L230.9,13.9 L249.2,13 L267.5,11.7 L285.7,11.1 L304,10.8 L304,70 Z"
+                />
+                <path
+                  class="spark-line-pump"
+                  d="M30,54.5 L48.3,54.5 L66.5,55.4 L84.8,55.5 L103.1,55.8 L121.3,55.4 L139.6,54.9 L157.9,54.8 L176.1,54.5 L194.4,54 L212.7,54 L230.9,52.8 L249.2,50.7 L267.5,45.3 L285.7,41.6 L304,36.6"
+                />
+                <path
+                  class="spark-line-cgm"
+                  d="M30,70 L48.3,70 L66.5,70 L84.8,70 L103.1,67.7 L121.3,63 L139.6,59.7 L157.9,55.4 L176.1,44.1 L194.4,24.8 L212.7,17.8 L230.9,13.9 L249.2,13 L267.5,11.7 L285.7,11.1 L304,10.8"
+                />
+                <circle class="spark-dot-cgm" cx="304" cy="10.8" r="2.6" />
+                <circle class="spark-dot-pump" cx="304" cy="36.6" r="2.4" />
+                <text class="spark-tick" x="25" y="13" text-anchor="end">100</text>
+                <text class="spark-tick" x="25" y="43" text-anchor="end">50</text>
+                <text class="spark-tick" x="25" y="72" text-anchor="end">0%</text>
+                <text class="spark-tick" x="30" y="84" text-anchor="start">2010</text>
+                <text class="spark-tick-key" x="194.4" y="84" text-anchor="middle">2019</text>
+                <text class="spark-tick" x="304" y="84" text-anchor="end">2025</text>
+                <text class="spark-end-cgm" x="310" y="14" text-anchor="start">98.6%</text>
+                <text class="spark-end-pump" x="310" y="40" text-anchor="start">55.7%</text>
+              </svg>
+              <figcaption>
+                Insulin-only youth 0–19 (NDR, 2010–2025): solid CGM/FGM sensors, dashed pumps; 2019
+                = full statutory CGM coverage.
+              </figcaption>
+            </figure>
+          </div>
+          <p class="plate-foot">
+            GitHub:
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >METHODOLOGY&nbsp;↗</a
+            >
+            ·
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >DATA_CARD&nbsp;↗</a
+            >
+            ·
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >For clinicians&nbsp;↗</a
+            >
+          </p>
+        </aside>
       </div>
     </header>
 
@@ -652,7 +753,7 @@
               id="rex-search"
               type="search"
               class="filter-input rex-search-input"
-              placeholder="Filter region (e.g. Prague, South Moravia)…"
+              placeholder="Filter region (e.g. Prague)…"
             />
             <div id="rex-picker-list" class="rex-picker-list"></div>
           </aside>
@@ -3411,9 +3512,10 @@
     <footer>
       <div class="wrap footer-grid">
         <div class="footer-about">
-          <p class="footer-brand"><strong>t1d-cz-data</strong></p>
+          <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
           <p>
-            Independent open-data project by Sebastian Hozák. Data:
+            Independent open-data publication on Czech type 1 diabetes care with zero commercial
+            sponsorship. Primary data: ÚZIS ČR, CZSO, VZP ČR, and SÚKL. Data:
             <a
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
@@ -3421,20 +3523,66 @@
               >CC BY 4.0</a
             >, code: MIT. Not medical or reimbursement advice.
           </p>
-        </div>
-        <ul class="footer-links" aria-label="Footer links">
-          <li><a href="./devices.html">Devices &amp; Cap</a></li>
-          <li><a href="./districts.html">77 Districts</a></li>
-          <li><a href="./methodology.html">Methodology &amp; Data</a></li>
-          <li><a href="./methodology.html#press">Press</a></li>
-          <li><a href="./methodology.html#glossary">Glossary</a></li>
-          <li>
-            <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-              >Life with T1D (interactive game)</a
+          <p class="footer-review-note">
+            Methodological feedback from clinicians and biostatisticians is welcome via
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub Issues ↗</a
             >
-          </li>
-          <li><a href="../index.html" lang="cs" hreflang="cs">Česká verze</a></li>
-        </ul>
+            or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+          </p>
+        </div>
+        <div class="footer-nav-col">
+          <ul class="footer-links" aria-label="Footer links">
+            <li><a href="./devices.html">Devices &amp; Cap</a></li>
+            <li><a href="./districts.html">77 Districts</a></li>
+            <li><a href="./methodology.html">Methodology &amp; Data</a></li>
+            <li><a href="./methodology.html#press">Press</a></li>
+            <li><a href="./methodology.html#glossary">Glossary</a></li>
+            <li>
+              <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                Cite (APA / BibTeX)
+              </button>
+            </li>
+          </ul>
+          <ul
+            class="footer-links footer-links-secondary"
+            aria-label="GitHub archive and companion sites"
+          >
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >METHODOLOGY.md ↗</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DATA_CARD.en.md ↗</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
+                target="_blank"
+                rel="noopener noreferrer"
+                >CITATION.cff ↗</a
+              >
+            </li>
+            <li>
+              <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
+                >Life with T1D (public guide) ↗</a
+              >
+            </li>
+            <li><a href="../index.html" lang="cs" hreflang="cs">Česká verze</a></li>
+          </ul>
+        </div>
       </div>
     </footer>
     <nav class="bottom-nav" data-covers-bottom="true" aria-label="Primary sections">

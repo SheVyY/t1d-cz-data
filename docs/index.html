@@ -277,34 +277,132 @@
       </div>
     </div>
 
-    <header>
-      <div class="wrap">
-        <h1>Otevřená data o diabetu 1. typu v České republice</h1>
-        <p class="lead">
-          Nezávislý přehled péče o lidi s diabetem 1. typu v Česku z veřejných dat ÚZIS ČR, ČSÚ, VZP
-          ČR a SÚKL: 25 interaktivních grafů, kalkulačka doplatků pomůcek na rok 2026 a přehled
-          všech 77 okresů.
-        </p>
-        <div class="cta-row">
-          <a class="btn-primary" href="../data/excel/t1d-cz-prehled.xlsx" download>
-            Stáhnout Excel přehled (18 listů)
-          </a>
-          <a class="dl-link" href="../data/excel/t1d-cz-data.xlsx" download>
-            Kompletní Excel (44 listů)
-          </a>
+    <header class="observatory-header">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <p class="hero-kicker">Česká republika · 1994–2026 · Otevřená data CC BY 4.0</p>
+          <h1>Otevřená data o diabetu 1. typu v České republice</h1>
+          <p class="lead">
+            Reprodukovatelný přehled péče o lidi s diabetem 1. typu (MKN-10 <code>E10</code>) z
+            veřejných registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL: 25 grafů, 42 tabulek (118,30 mil.
+            vstupních řádků), kalkulačka doplatků 2026 a přehled všech 77 okresů.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="#grafy">Prozkoumat grafy ↓</a>
+            <button type="button" class="btn-secondary" data-cite-modal-open>
+              Citovat (APA / BibTeX)
+            </button>
+            <a class="dl-link" href="../data/excel/t1d-cz-prehled.xlsx" download>
+              Excel (18 listů)
+            </a>
+            <a class="dl-link" href="../data/excel/t1d-cz-data.xlsx" download>Komplet (44)</a>
+          </div>
+          <p class="meta-strip">
+            <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS, ČSÚ, VZP a SÚKL</span> ·
+            Ochrana malých buněk <code>&lt;&nbsp;5</code> SDC · Bez osobních údajů pacientů ·
+            <a href="./metodika.html#pro-media">Pro média</a> ·
+            <a href="./metodika.html#slovnicek">Slovníček</a> ·
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub&nbsp;↗</a
+            >
+          </p>
         </div>
-        <p class="meta-strip">
-          <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS, ČSÚ, VZP a SÚKL</span> ·
-          118,30 mil. vstupních řádků · 42 tabulek · Bez osobních údajů pacientů ·
-          <a href="./metodika.html#pro-media">Pro média</a> ·
-          <a href="./metodika.html#slovnicek">Slovníček pojmů</a> · Licence:
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/deed.cs"
-            target="_blank"
-            rel="noopener noreferrer"
-            >CC BY 4.0</a
-          >
-        </p>
+
+        <aside class="hero-plate" aria-labelledby="hero-plate-title">
+          <div class="plate-head">
+            <span id="hero-plate-title" class="plate-title">Národní snímek · 2025</span>
+            <span class="plate-source"><code>NR-18-01</code> · <code>NR-04-40</code></span>
+          </div>
+          <div class="plate-body">
+            <dl class="plate-grid">
+              <div class="plate-cell">
+                <dt>Senzory, mládež 0–19</dt>
+                <dd class="plate-val">98,6&nbsp;%</dd>
+                <dd class="plate-sub">n = 5&nbsp;193 čistě na inzulinu (2015: 11,6&nbsp;%)</dd>
+              </div>
+              <div class="plate-cell">
+                <dt>Pumpy, mládež 0–19</dt>
+                <dd class="plate-val">55,7&nbsp;%</dd>
+                <dd class="plate-sub">kraje 40–70&nbsp;% (2015: 24,3&nbsp;%)</dd>
+              </div>
+              <div class="plate-cell">
+                <dt>Přísný odhad T1D</dt>
+                <dd class="plate-val">34&nbsp;294</dd>
+                <dd class="plate-sub">15letá kohorta NDR vs. 66&nbsp;418 pod E10</dd>
+              </div>
+              <div class="plate-cell">
+                <dt>Akutní DKA (E10.1)</dt>
+                <dd class="plate-val">971</dd>
+                <dd class="plate-sub">hospitalizací/rok (395 u dětí 0–19)</dd>
+              </div>
+            </dl>
+            <figure class="plate-spark">
+              <svg
+                viewBox="0 0 360 88"
+                role="img"
+                aria-label="Vývoj podílu senzorů CGM/FGM (z 0 % na 98,6 %) a inzulinových pump (z 25,8 % na 55,7 %) u mládeže 0–19 let čistě na inzulinu v letech 2010–2025"
+              >
+                <title>Senzory a pumpy u mládeže 0–19 let (NDR, 2010–2025)</title>
+                <line class="spark-grid" x1="30" y1="10" x2="304" y2="10" />
+                <line class="spark-grid" x1="30" y1="40" x2="304" y2="40" />
+                <line class="spark-axis" x1="30" y1="70" x2="304" y2="70" />
+                <line class="spark-milestone" x1="194.4" y1="10" x2="194.4" y2="70" />
+                <path
+                  class="spark-area"
+                  d="M30,70 L48.3,70 L66.5,70 L84.8,70 L103.1,67.7 L121.3,63 L139.6,59.7 L157.9,55.4 L176.1,44.1 L194.4,24.8 L212.7,17.8 L230.9,13.9 L249.2,13 L267.5,11.7 L285.7,11.1 L304,10.8 L304,70 Z"
+                />
+                <path
+                  class="spark-line-pump"
+                  d="M30,54.5 L48.3,54.5 L66.5,55.4 L84.8,55.5 L103.1,55.8 L121.3,55.4 L139.6,54.9 L157.9,54.8 L176.1,54.5 L194.4,54 L212.7,54 L230.9,52.8 L249.2,50.7 L267.5,45.3 L285.7,41.6 L304,36.6"
+                />
+                <path
+                  class="spark-line-cgm"
+                  d="M30,70 L48.3,70 L66.5,70 L84.8,70 L103.1,67.7 L121.3,63 L139.6,59.7 L157.9,55.4 L176.1,44.1 L194.4,24.8 L212.7,17.8 L230.9,13.9 L249.2,13 L267.5,11.7 L285.7,11.1 L304,10.8"
+                />
+                <circle class="spark-dot-cgm" cx="304" cy="10.8" r="2.6" />
+                <circle class="spark-dot-pump" cx="304" cy="36.6" r="2.4" />
+                <text class="spark-tick" x="25" y="13" text-anchor="end">100</text>
+                <text class="spark-tick" x="25" y="43" text-anchor="end">50</text>
+                <text class="spark-tick" x="25" y="72" text-anchor="end">0 %</text>
+                <text class="spark-tick" x="30" y="84" text-anchor="start">2010</text>
+                <text class="spark-tick-key" x="194.4" y="84" text-anchor="middle">2019</text>
+                <text class="spark-tick" x="304" y="84" text-anchor="end">2025</text>
+                <text class="spark-end-cgm" x="310" y="14" text-anchor="start">98,6 %</text>
+                <text class="spark-end-pump" x="310" y="40" text-anchor="start">55,7 %</text>
+              </svg>
+              <figcaption>
+                Mládež 0–19 let (NDR, 2010–2025): plná křivka senzory CGM/FGM, přerušovaná pumpy;
+                2019 = rozšíření plné úhrady CGM.
+              </figcaption>
+            </figure>
+          </div>
+          <p class="plate-foot">
+            GitHub:
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >METHODOLOGY&nbsp;↗</a
+            >
+            ·
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >DATA_CARD&nbsp;↗</a
+            >
+            ·
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Pro lékaře&nbsp;↗</a
+            >
+          </p>
+        </aside>
       </div>
     </header>
 
@@ -644,7 +742,7 @@
               id="rex-search"
               type="search"
               class="filter-input rex-search-input"
-              placeholder="Hledat kraj (např. Ústecký, Praha)…"
+              placeholder="Hledat kraj (např. Praha)…"
             />
             <div id="rex-picker-list" class="rex-picker-list"></div>
           </aside>
@@ -3449,37 +3547,76 @@
     <footer>
       <div class="wrap footer-grid">
         <div class="footer-about">
-          <p class="footer-brand"><strong>t1d-cz-data</strong></p>
+          <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
           <p>
-            Nezávislý komunitní projekt z veřejných dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL. Licence dat:
+            Nezávislá otevřená analýza péče o diabetes 1. typu v ČR bez komerčního sponzorství.
+            Zdrojová data: ÚZIS ČR, ČSÚ, VZP ČR a SÚKL. Licence dat:
             <a
               href="https://creativecommons.org/licenses/by/4.0/deed.cs"
               target="_blank"
               rel="noopener noreferrer"
               >CC BY 4.0</a
-            >. Nenahrazuje lékařskou ani právní radu.
+            >, kód: MIT. Nenahrazuje lékařskou ani právní radu.
           </p>
-        </div>
-        <ul class="footer-links" aria-label="Odkazy v patičce">
-          <li><a href="./pomucky.html">Pomůcky a kalkulačka</a></li>
-          <li><a href="./okresy.html">77 okresů</a></li>
-          <li><a href="./metodika.html">Metodika a data</a></li>
-          <li><a href="./metodika.html#pro-media">Pro média</a></li>
-          <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
-          <li>
-            <a href="https://sjednickou.cz/" target="_blank" rel="noopener noreferrer"
-              >Život s jedničkou (hra a průvodce)</a
-            >
-          </li>
-          <li>
+          <p class="footer-review-note">
+            Odborné připomínky diabetologů a statistiků přijímáme přes
             <a
               href="https://github.com/SheVyY/t1d-cz-data/issues"
               target="_blank"
               rel="noopener noreferrer"
-              >Zpětná vazba (GitHub)</a
+              >GitHub Issues ↗</a
             >
-          </li>
-        </ul>
+            nebo na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+          </p>
+        </div>
+        <div class="footer-nav-col">
+          <ul class="footer-links" aria-label="Odkazy v patičce">
+            <li><a href="./pomucky.html">Pomůcky a kalkulačka</a></li>
+            <li><a href="./okresy.html">77 okresů</a></li>
+            <li><a href="./metodika.html">Metodika a data</a></li>
+            <li><a href="./metodika.html#pro-media">Pro média</a></li>
+            <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
+            <li>
+              <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                Citovat (APA / BibTeX)
+              </button>
+            </li>
+          </ul>
+          <ul
+            class="footer-links footer-links-secondary"
+            aria-label="Archiv na GitHubu a související weby"
+          >
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >METHODOLOGY.md ↗</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >DATA_CARD.md ↗</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff"
+                target="_blank"
+                rel="noopener noreferrer"
+                >CITATION.cff ↗</a
+              >
+            </li>
+            <li>
+              <a href="https://sjednickou.cz/" target="_blank" rel="noopener noreferrer"
+                >Život s jedničkou (veřejný průvodce) ↗</a
+              >
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
     <nav class="bottom-nav" data-covers-bottom="true" aria-label="Hlavní sekce">
