@@ -80,7 +80,7 @@ const publish = (
   suppression_flag: c.flag,
 });
 
-// Keys are "year|month|...": a string sort puts month 10 before 2, so numeric parts compare as numbers.
+/** Orders "year|month|..." keys numerically, so month 10 sorts after month 2, not before it. */
 export function compareKeys(a: string, b: string): number {
   const pa = a.split("|");
   const pb = b.split("|");

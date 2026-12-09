@@ -199,10 +199,6 @@ export function totalSourceRowsFromCoverage(coverage: Record<string, unknown>): 
 }
 
 /**
- * Counts ÚZIS open data sets and registers from the source ids in `sources.json`
- * (`uzis-nr-04-82` and its archive `uzis-nr-04-82-2024` are one set of register `NR-04`).
- */
-/**
  * Picks the NR-18-01 URL the build used, else the one in `sources.json`. No hardcoded fallback:
  * a stale literal once pointed at a file ÚZIS no longer serves.
  */
@@ -219,6 +215,10 @@ export function resolvePrimarySourceUrl(
   return url;
 }
 
+/**
+ * Counts ÚZIS open data sets and registers from the source ids in `sources.json`
+ * (`uzis-nr-04-82` and its archive `uzis-nr-04-82-2024` are one set of register `NR-04`).
+ */
 export function countUzisSources(sourceIds: readonly string[]): {
   datasets: number;
   registers: number;
