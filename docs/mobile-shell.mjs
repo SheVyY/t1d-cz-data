@@ -145,6 +145,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
   let dialog = document.getElementById("mobile-more-sheet");
   if (dialog) return dialog;
 
+  const safeRoot = rootPrefix === "../.." ? "../.." : "..";
   const docsBase = isEn ? ".." : ".";
   const methodHref = isEn ? "./methodology.html" : "./metodika.html";
   const sisterHref = isEn ? "https://sjednickou.cz/en" : "https://sjednickou.cz/";
@@ -238,13 +239,13 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
       external: true,
     },
     {
-      href: `${rootPrefix}/data/excel/t1d-cz-prehled.xlsx`,
+      href: `${safeRoot}/data/excel/t1d-cz-prehled.xlsx`,
       label: isEn ? "Excel Overview (.xlsx)" : "Excel přehled (.xlsx)",
       meta: isEn ? "18 sheets" : "18 listů",
       download: true,
     },
     {
-      href: `${rootPrefix}/data/excel/t1d-cz-data.xlsx`,
+      href: `${safeRoot}/data/excel/t1d-cz-data.xlsx`,
       label: isEn ? "Full Excel (.xlsx)" : "Kompletní Excel (.xlsx)",
       meta: isEn ? "44 sheets" : "44 listů",
       download: true,
