@@ -175,6 +175,74 @@ export function mergeDistrictClinics(districtRows, clinicDistrictRows) {
   });
 }
 
+export function enrichDistrictRows(ndrRows, clinicRows, commutingRows, rateRows) {
+  const clinicsByCode = new Map();
+  for (const c of clinicRows || []) {
+    if (c && c.district_code) clinicsByCode.set(c.district_code, c);
+  }
+
+  const commutingList = Array.isArray(commutingRows) ? commutingRows : [];
+  const commutingYear = commutingList.reduce((mx, r) => Math.max(mx, Number(r?.year) || 0), 0);
+  const commutingByCode = new Map();
+  const commutingBenchmarks = { cgm: null, pump: null };
+  for (const r of commutingList) {
+    if (!r || Number(r.year) !== commutingYear || !r.district_code) continue;
+    let bucket = commutingByCode.get(r.district_code);
+    if (!bucket) {
+      bucket = { cgm: null, pump: null };
+      commutingByCode.set(r.district_code, bucket);
+    }
+    if (r.category === "cgm_sensor") {
+      bucket.cgm = r;
+      if (commutingBenchmarks.cgm === null && r.national_out_of_district_prescribing_pct != null) {
+        commutingBenchmarks.cgm = Number(r.national_out_of_district_prescribing_pct);
+      }
+    } else if (r.category === "insulin_pump") {
+      bucket.pump = r;
+      if (commutingBenchmarks.pump === null && r.national_out_of_district_prescribing_pct != null) {
+        commutingBenchmarks.pump = Number(r.national_out_of_district_prescribing_pct);
+      }
+    }
+  }
+
+  const ratesByCode = new Map();
+  let sumPop = 0;
+  let sumPop019 = 0;
+  let sumYouth = 0;
+  let sumAll = 0;
+  let sumSites = 0;
+  for (const r of rateRows || []) {
+    if (!r || !r.district_code) continue;
+    ratesByCode.set(r.district_code, r);
+    if (r.pop_total != null) sumPop += Number(r.pop_total);
+    if (r.pop_0_19 != null) sumPop019 += Number(r.pop_0_19);
+    if (r.youth_0_19_patients != null) sumYouth += Number(r.youth_0_19_patients);
+    if (r.insulin_only_all_patients != null) sumAll += Number(r.insulin_only_all_patients);
+    const cl = clinicsByCode.get(r.district_code);
+    if (cl && cl.total_sites != null) sumSites += Number(cl.total_sites);
+  }
+  const czRates = {
+    youthPer100k: sumPop019 > 0 ? Math.round((sumYouth / sumPop019) * 1000000) / 10 : null,
+    allCrudePer100k: sumPop > 0 ? Math.round((sumAll / sumPop) * 1000000) / 10 : null,
+    clinicsPer100k: sumPop > 0 ? Math.round((sumSites / sumPop) * 10000000) / 100 : null,
+  };
+
+  const rows = (ndrRows || []).map((r) => {
+    const c = clinicsByCode.get(r.district_code);
+    return {
+      ...r,
+      clinics_total: c ? c.total_sites : null,
+      clinics_adult: c ? c.adult_diabetology_sites : null,
+      clinics_paediatric: c ? c.paediatric_diabetology_sites : null,
+      clinics_both: c ? c.both_diabetology_sites : null,
+      commuting: commutingByCode.get(r.district_code) || { cgm: null, pump: null },
+      rates: ratesByCode.get(r.district_code) || null,
+    };
+  });
+
+  return { rows, czRates, commutingYear, commutingBenchmarks };
+}
+
 export const CZ_REGION_NAMES_EN = {
   "Hlavní město Praha": "Prague",
   "Středočeský kraj": "Central Bohemia",

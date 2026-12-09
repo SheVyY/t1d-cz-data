@@ -175,8 +175,8 @@
         </p>
         <p class="meta-strip">
           <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS ČR</span> · Národní
-          diabetologický registr (<code>NR-18-01</code>) + registr poskytovatelů
-          (<code>NR-01-06</code>) · Přímé stažení:
+          diabetologický registr (<code>NR-18-01</code>), ambulance (<code>NR-01-06</code>),
+          dojíždění (<code>NR-04-46</code>) a ČSÚ (<code>OBY02D</code>) · Přímé stažení:
           <a href="../data/processed/t1d-ndr-by-district.csv">CSV</a> ·
           <a href="../data/parquet/t1d-ndr-by-district.parquet">Parquet</a>
         </p>
@@ -245,51 +245,99 @@
         <p id="district-benchmark-legend" class="district-benchmark-legend" hidden></p>
         <ul id="district-cards" class="district-cards" aria-labelledby="okresy-heading"></ul>
 
-        <p class="scroll-hint">Tabulku můžete posouvat do stran.</p>
-        <div
-          class="table-wrap table-wrap-scroll desktop-table-wrap"
-          tabindex="0"
-          role="region"
-          aria-labelledby="okresy-heading"
-        >
-          <table aria-labelledby="okresy-heading">
-            <thead>
-              <tr>
-                <th scope="col" aria-sort="ascending">
-                  <button type="button" class="sort-btn" data-sort="district_name">Okres</button>
-                </th>
-                <th scope="col" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="region_name">Kraj</button>
-                </th>
-                <th scope="col" class="num" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="patients">Pacienti</button>
-                </th>
-                <th scope="col" class="num" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="pct_any_sensor">
-                    Podíl senzorů (CGM/FGM)
-                  </button>
-                </th>
-                <th scope="col" class="num" aria-sort="none">
-                  <button type="button" class="sort-btn" data-sort="pct_pump">Podíl pump</button>
-                </th>
-                <th
-                  scope="col"
-                  class="num"
-                  aria-sort="none"
-                  title="Registrovaná místa poskytování v NRPZS (0 u dětského oboru neznamená chybějící péči)"
-                >
-                  <button type="button" class="sort-btn" data-sort="clinics_total">
-                    Diabetologické ambulance
-                  </button>
-                </th>
-              </tr>
-            </thead>
-            <tbody id="district-body">
-              <tr>
-                <td colspan="6">Načítám přehled 77 okresů…</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="district-toolbar">
+          <div class="district-view-switch" role="tablist" aria-label="Zobrazení 77 okresů">
+            <button
+              type="button"
+              class="district-view-btn"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-district-view="detail"
+            >
+              Detail okresu
+            </button>
+            <button
+              type="button"
+              class="district-view-btn"
+              role="tab"
+              aria-selected="true"
+              tabindex="0"
+              data-district-view="table"
+            >
+              Celá tabulka
+            </button>
+          </div>
+          <p class="district-toolbar-hint">
+            Detail okresu spojuje podíly senzorů a pump (95% Wilson CI), ambulance, míry na 100 tis.
+            obyvatel i dojíždění za předepsáním pomůcek (<code>NR-04-46</code>).
+          </p>
+        </div>
+
+        <div id="district-workspace" class="district-workspace" data-district-view="table">
+          <div id="district-master-detail" class="district-master-detail">
+            <aside class="district-rail-wrap" aria-label="Abecední seznam okresů">
+              <div class="district-rail-head">
+                <span>Okres (abecedně)</span>
+                <span>CGM · pumpa</span>
+              </div>
+              <div id="district-rail" class="district-rail"></div>
+            </aside>
+            <div
+              id="district-detail-panel"
+              class="district-detail-canvas"
+              role="region"
+              aria-live="polite"
+              aria-label="Detail vybraného okresu"
+            ></div>
+          </div>
+
+          <p class="scroll-hint">Tabulku můžete posouvat do stran.</p>
+          <div
+            class="table-wrap table-wrap-scroll desktop-table-wrap"
+            tabindex="0"
+            role="region"
+            aria-labelledby="okresy-heading"
+          >
+            <table aria-labelledby="okresy-heading">
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="ascending">
+                    <button type="button" class="sort-btn" data-sort="district_name">Okres</button>
+                  </th>
+                  <th scope="col" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="region_name">Kraj</button>
+                  </th>
+                  <th scope="col" class="num" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="patients">Pacienti</button>
+                  </th>
+                  <th scope="col" class="num" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="pct_any_sensor">
+                      Podíl senzorů (CGM/FGM)
+                    </button>
+                  </th>
+                  <th scope="col" class="num" aria-sort="none">
+                    <button type="button" class="sort-btn" data-sort="pct_pump">Podíl pump</button>
+                  </th>
+                  <th
+                    scope="col"
+                    class="num"
+                    aria-sort="none"
+                    title="Registrovaná místa poskytování v NRPZS (0 u dětského oboru neznamená chybějící péči)"
+                  >
+                    <button type="button" class="sort-btn" data-sort="clinics_total">
+                      Diabetologické ambulance
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="district-body">
+                <tr>
+                  <td colspan="6">Načítám přehled 77 okresů…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <details class="method-note">

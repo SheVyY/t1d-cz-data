@@ -46,6 +46,44 @@ export type ClinicDistrictRow = {
   total_sites: number;
   adult_diabetology_sites: number;
   paediatric_diabetology_sites: number;
+  both_diabetology_sites?: number;
+};
+
+export type DistrictCommutingRow = {
+  year: number;
+  district_code: string;
+  category: "cgm_sensor" | "insulin_pump" | string;
+  out_of_district_prescribed_packages?: number | null;
+  out_of_district_prescribing_pct?: number | null;
+  out_of_region_prescribing_pct?: number | null;
+  top_dest_district_name?: string | null;
+  top_dest_share_pct?: number | null;
+  national_out_of_district_prescribing_pct?: number | null;
+  suppression_flag?: string;
+};
+
+export type DistrictRateRow = {
+  year: number;
+  district_code: string;
+  pop_total?: number | null;
+  pop_0_19?: number | null;
+  youth_0_19_patients?: number | null;
+  youth_0_19_per_100k?: number | null;
+  youth_0_19_per_100k_ci_low?: number | null;
+  youth_0_19_per_100k_ci_high?: number | null;
+  insulin_only_all_patients?: number | null;
+  insulin_only_all_crude_per_100k?: number | null;
+  clinics_per_100k?: number | null;
+  suppression_flag?: string;
+};
+
+export type EnrichedDistrictRow = DistrictRow & {
+  clinics_total: number | null;
+  clinics_adult: number | null;
+  clinics_paediatric: number | null;
+  clinics_both: number | null;
+  commuting: { cgm: DistrictCommutingRow | null; pump: DistrictCommutingRow | null };
+  rates: DistrictRateRow | null;
 };
 
 export type SortState = { key: string; dir: "asc" | "desc" };
@@ -80,6 +118,21 @@ export function mergeDistrictClinics(
   districtRows: DistrictRow[],
   clinicDistrictRows: ClinicDistrictRow[]
 ): DistrictRow[];
+export function enrichDistrictRows(
+  ndrRows: DistrictRow[],
+  clinicRows: ClinicDistrictRow[],
+  commutingRows: DistrictCommutingRow[],
+  rateRows: DistrictRateRow[]
+): {
+  rows: EnrichedDistrictRow[];
+  czRates: {
+    youthPer100k: number | null;
+    allCrudePer100k: number | null;
+    clinicsPer100k: number | null;
+  };
+  commutingYear: number;
+  commutingBenchmarks: { cgm: number | null; pump: number | null };
+};
 export function filterAndSortDistrictRows(
   allRows: DistrictRow[],
   opts: { cohort: string; query: string; region?: string; sort: SortState; locale?: "cs" | "en" }

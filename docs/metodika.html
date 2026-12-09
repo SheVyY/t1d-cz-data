@@ -183,9 +183,10 @@
         </p>
         <p class="meta-strip">
           <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS a VZP</span> ·
-          <a href="#pro-media">Pro média a opravy</a> · <a href="#slovnicek">Slovníček pojmů</a> ·
-          <a href="#pro-analytiky">Ke stažení a SQL</a> · <a href="#mcp">MCP a llms.txt</a> ·
-          <a href="#puvod">SHA-256 původ</a> · Licence dat:
+          <a href="#katalog-dat">42 tabulek</a> · <a href="#pravidla">Pravidla</a> ·
+          <a href="#slovnicek">Slovníček</a> · <a href="#puvod">Původ</a> ·
+          <a href="#pro-media">Pro média</a> · <a href="#pro-analytiky">Ke stažení a MCP</a> ·
+          Licence dat:
           <a
             href="https://creativecommons.org/licenses/by/4.0/deed.cs"
             target="_blank"
@@ -197,6 +198,50 @@
     </header>
 
     <main id="main" class="wrap">
+      <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
+        <h2 id="katalog-heading">Interaktivní katalog všech 42 tabulek</h2>
+        <p class="section-intro">
+          Vyhledávejte ve všech 42 publikovaných tabulkách z 6 tematických okruhů, stahujte přímo
+          CSV, JSON nebo Parquet a kopírujte dotaz pro DuckDB SQL i citaci CC BY 4.0.
+        </p>
+        <div
+          class="filter-bar catalog-filter-bar"
+          role="search"
+          aria-label="Hledat v katalogu 42 tabulek"
+        >
+          <label class="sr-only" for="catalog-search">Hledat tabulku podle názvu nebo kódu</label>
+          <input
+            id="catalog-search"
+            class="filter-input"
+            type="search"
+            placeholder="Hledat tabulku (DKA, okres, VZP…)"
+          />
+          <button type="button" id="catalog-reset-filters" class="reset-filter-btn" hidden>
+            Vymazat filtr
+          </button>
+          <span class="filter-count" id="catalog-count" aria-live="polite"></span>
+        </div>
+        <div
+          id="catalog-tabs"
+          class="catalog-tabs"
+          role="tablist"
+          aria-label="Filtrovat katalog podle tematického okruhu"
+        ></div>
+        <ul id="catalog-list" class="catalog-list" aria-labelledby="katalog-heading"></ul>
+        <div class="catalog-layout">
+          <aside class="catalog-rail-wrap" aria-label="Seznam datových tabulek">
+            <div id="catalog-rail" class="catalog-rail"></div>
+          </aside>
+          <div
+            id="catalog-inspector"
+            class="catalog-inspector"
+            role="region"
+            aria-live="polite"
+            aria-label="Detail vybrané datové tabulky"
+          ></div>
+        </div>
+      </section>
+
       <section aria-label="Pravidla čtení a chybějící data">
         <div class="editorial-pair">
           <div id="pravidla">
@@ -719,6 +764,40 @@ ORDER BY age;</code></pre>
                 >mapě zdrojů (<code>SOURCES.md</code>)</a
               >.
             </p>
+            <ol class="arch-steps" aria-label="Tři kroky zpracování dat">
+              <li>
+                <span class="arch-step-num" aria-hidden="true">01</span>
+                <div>
+                  <strong>Veřejné registry ČR</strong>
+                  <p>
+                    12 otevřených sad ze 4 registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ
+                    <code>OBY02D</code>, SÚKL (<code>eRecept</code>, <code>DLP</code>) a měsíční
+                    katalog VZP ČR sk. 05 přes povolené domény HTTPS.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="arch-step-num" aria-hidden="true">02</span>
+                <div>
+                  <strong>Ověřené zpracování (Node 26, SDC &lt; 5)</strong>
+                  <p>
+                    Šetrné stahování (<code>ETag</code>/<code>304</code>, prodleva 1,5 s, SHA-256),
+                    streamovaná deduplikace bez sčítání osob a primární i sekundární ochrana malých
+                    buněk (<code>&lt; 5</code>).
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="arch-step-num" aria-hidden="true">03</span>
+                <div>
+                  <strong>Otevřené standardy (Parquet, DCAT, MCP)</strong>
+                  <p>
+                    42 tabulek v CSV, JSON, Apache Parquet a Excelu (18 / 44 listů), Frictionless
+                    v2, W3C CSVW, NKOD DCAT-AP-CZ, 25 grafů (50 SVG) a read-only MCP server.
+                  </p>
+                </div>
+              </li>
+            </ol>
             <div
               class="arch-wrap"
               tabindex="0"

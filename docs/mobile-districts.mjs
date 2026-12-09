@@ -1,12 +1,12 @@
 // Mobile-native (< 768px) vertical list view for all 77 Czech LAU-1 districts.
 // Preserves exact < 5 SDC suppression (null -> "skryto (< 5)" / "suppressed (< 5)") and zero rankings.
 
-function clampPct(v) {
+export function clampPct(v) {
   if (v === null || v === undefined || !Number.isFinite(Number(v))) return null;
   return Math.max(0, Math.min(100, Number(v)));
 }
 
-function buildIndicatorTrack({
+export function buildIndicatorTrack({
   label,
   valueText,
   pct,
@@ -15,6 +15,7 @@ function buildIndicatorTrack({
   czAvg,
   isSuppressed,
   ciText,
+  extraMeta,
 }) {
   const wrap = document.createElement("div");
   wrap.className = "district-metric";
@@ -61,10 +62,10 @@ function buildIndicatorTrack({
   }
 
   wrap.append(head, track);
-  if (ciText) {
+  if (ciText || extraMeta) {
     const sub = document.createElement("span");
     sub.className = "district-metric-ci";
-    sub.textContent = ciText;
+    sub.textContent = [ciText, extraMeta].filter(Boolean).join(" · ");
     wrap.appendChild(sub);
   }
   return wrap;
@@ -79,6 +80,7 @@ export function renderDistrictMobileCards({
   locale,
   formatExactDistrictPct,
   translateRegionName,
+  onOpenDistrict,
 }) {
   if (!container) return;
   container.replaceChildren();
@@ -121,6 +123,7 @@ export function renderDistrictMobileCards({
   for (const r of rows) {
     const li = document.createElement("li");
     li.className = "district-card";
+    li.setAttribute("data-district-code", r.district_code || "");
 
     const top = document.createElement("div");
     top.className = "district-card-head";
@@ -181,15 +184,41 @@ export function renderDistrictMobileCards({
     );
 
     const foot = document.createElement("div");
-    foot.className = "district-card-foot";
+    foot.className = "district-card-foot-row";
+    const clinicsEl = document.createElement("span");
+    clinicsEl.className = "district-card-foot";
     const hasClinics = r.clinics_total !== null && r.clinics_total !== undefined;
-    foot.textContent = hasClinics
+    clinicsEl.textContent = hasClinics
       ? isEn
-        ? `Diabetology clinics: ${r.clinics_total} (${r.clinics_adult ?? 0} adult · ${r.clinics_paediatric ?? 0} ped.)`
-        : `Diabetologické ambulance: ${r.clinics_total} (${r.clinics_adult ?? 0} dosp. · ${r.clinics_paediatric ?? 0} dět.)`
+        ? `Clinics: ${r.clinics_total} (${r.clinics_adult ?? 0} adult · ${r.clinics_paediatric ?? 0} ped.)`
+        : `Ambulance: ${r.clinics_total} (${r.clinics_adult ?? 0} dosp. · ${r.clinics_paediatric ?? 0} dět.)`
       : isEn
-        ? "Diabetology clinics: -"
-        : "Diabetologické ambulance: -";
+        ? "Clinics: -"
+        : "Ambulance: -";
+
+    const detailBtn = document.createElement("button");
+    detailBtn.type = "button";
+    detailBtn.className = "district-detail-btn";
+    detailBtn.setAttribute("data-district-open", r.district_code || "");
+    detailBtn.setAttribute(
+      "aria-label",
+      isEn
+        ? `District detail: ${r.district_name || r.district_code}`
+        : `Detail okresu: ${r.district_name || r.district_code}`
+    );
+    detailBtn.textContent = isEn ? "District detail →" : "Detail okresu →";
+    detailBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (typeof onOpenDistrict === "function") onOpenDistrict(r.district_code, detailBtn);
+    });
+
+    foot.append(clinicsEl, detailBtn);
+
+    // Let users tap anywhere on the row without double-firing the button or nesting interactive elements.
+    li.addEventListener("click", (e) => {
+      if (e.target && e.target.closest && e.target.closest("button, a")) return;
+      if (typeof onOpenDistrict === "function") onOpenDistrict(r.district_code, detailBtn);
+    });
 
     li.append(top, metrics, foot);
     container.appendChild(li);

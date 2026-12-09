@@ -5,6 +5,7 @@ import { test } from "node:test";
 import {
   calculateAnnualCgmBudget,
   compareNullableNum,
+  enrichDistrictRows,
   filterAndSortDistrictRows,
   filterAndSortVzpRows,
   fmtCzk,
@@ -24,6 +25,8 @@ import {
   translateProvenanceField,
   translateRegionName,
   type ClinicDistrictRow,
+  type DistrictCommutingRow,
+  type DistrictRateRow,
   type DistrictRow,
   type VzpChangelogRow,
   type VzpDeviceRow,
@@ -326,4 +329,33 @@ test("English explorer helpers translate Czech regions, provenance labels, and V
     "en"
   );
   assert.equal(infEn.name, "Infusion sets myOrbit Micro 5.5 mm/45 cm");
+});
+
+test("enrichDistrictRows joins all 4 published district tables and preserves < 5 SDC nulls", async () => {
+  const load = async <T>(file: string) =>
+    (
+      JSON.parse(await readFile(path.join(ROOT, "data", "processed", file), "utf8")) as {
+        rows: T[];
+      }
+    ).rows;
+  const [ndr, clinics, commuting, rates] = await Promise.all([
+    load<DistrictRow>("t1d-ndr-by-district.json"),
+    load<ClinicDistrictRow>("t1d-clinics-by-district.json"),
+    load<DistrictCommutingRow>("t1d-device-commuting-by-district.json"),
+    load<DistrictRateRow>("t1d-district-rates.json"),
+  ]);
+  const res = enrichDistrictRows(ndr, clinics, commuting, rates);
+  assert.equal(res.rows.length, 154, "expected 77 districts x 2 cohorts");
+  assert.equal(res.commutingYear, 2025);
+  assert.ok((res.commutingBenchmarks.cgm ?? 0) > 35 && (res.commutingBenchmarks.pump ?? 0) > 45);
+  assert.ok((res.czRates.youthPer100k ?? 0) > 150 && (res.czRates.clinicsPer100k ?? 0) > 5);
+
+  const brnoVenkov = res.rows.find(
+    (r) => r.district_code === "CZ0643" && r.cohort === "youth_0_19_insulin_only"
+  );
+  assert.ok(brnoVenkov);
+  assert.equal(brnoVenkov.pct_any_sensor, null, "must preserve < 5 SDC null on CZ0643 sensor");
+  assert.equal(brnoVenkov.commuting.cgm?.top_dest_district_name, "Brno-město");
+  assert.equal(brnoVenkov.commuting.pump?.top_dest_district_name, null, "must preserve SDC null");
+  assert.ok((brnoVenkov.rates?.youth_0_19_per_100k ?? 0) > 200);
 });

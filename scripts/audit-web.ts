@@ -14,6 +14,7 @@ import {
   type AuditPage,
   type PageTarget,
 } from "./audit-web-checks.ts";
+import { runWave2DeepLinkChecks } from "./audit-web-wave2.ts";
 
 const ROOT = process.cwd();
 const MIME: Record<string, string> = {
@@ -372,6 +373,7 @@ async function main() {
       },
       expectedCharts
     );
+    await runWave2DeepLinkChecks(chromiumBrowser, baseUrl);
   } finally {
     await chromiumBrowser.close();
   }
