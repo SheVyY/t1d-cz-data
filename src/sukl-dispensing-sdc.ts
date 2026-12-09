@@ -80,13 +80,28 @@ const publish = (
   suppression_flag: c.flag,
 });
 
+// Keys are "year|month|...": a string sort puts month 10 before 2, so numeric parts compare as numbers.
+export function compareKeys(a: string, b: string): number {
+  const pa = a.split("|");
+  const pb = b.split("|");
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] ?? "";
+    const y = pb[i] ?? "";
+    const nx = x !== "" ? Number(x) : NaN;
+    const ny = y !== "" ? Number(y) : NaN;
+    const c = Number.isNaN(nx) || Number.isNaN(ny) ? x.localeCompare(y) : nx - ny;
+    if (c !== 0) return c;
+  }
+  return 0;
+}
+
 export function buildSuklDispensingTables(agg: EreceptAggregate): SuklDispensingResult {
   // Lines are keyed by everything but the region; only combinations with a national total are kept.
   const insulinLines = new Map<
     string,
     { head: Omit<InsulinDispensingRow, keyof Base>; cells: Cell[] }
   >();
-  for (const [key, national] of [...agg.insulin].sort(([a], [b]) => a.localeCompare(b))) {
+  for (const [key, national] of [...agg.insulin].sort(([a], [b]) => compareKeys(a, b))) {
     const [year, month, group, container, region] = key.split("|") as [
       string,
       string,
@@ -105,7 +120,7 @@ export function buildSuklDispensingTables(agg: EreceptAggregate): SuklDispensing
     string,
     { head: Omit<GlucagonDispensingRow, keyof Base>; cells: Cell[] }
   >();
-  for (const [key, national] of [...agg.glucagon].sort(([a], [b]) => a.localeCompare(b))) {
+  for (const [key, national] of [...agg.glucagon].sort(([a], [b]) => compareKeys(a, b))) {
     const [year, form, region] = key.split("|") as [string, string, string];
     if (region !== NATIONAL || national === 0) continue;
     const prefix = `${year}|${form}|`;

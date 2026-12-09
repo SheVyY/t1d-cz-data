@@ -12,6 +12,7 @@ import {
   countUzisSources,
   KPI_SOURCE_COLUMNS,
   renderCatalogMarkdown,
+  resolvePrimarySourceUrl,
   type SummaryMetrics,
 } from "../src/summary-metrics.ts";
 import { EXCEL_SECTIONS } from "../src/xlsx-export.ts";
@@ -392,4 +393,17 @@ test("syncDataChangelog sorts the log newest first and rewrites the current fing
   assert.equal(rows[1]![5], `\`${fp}\``, "the current row leads the rows of its date");
   assert.ok(out.includes("| `ebc36ce0`"), "older fingerprints stay as written");
   assert.equal(syncDataChangelog(out, metrics, prov, vzpDiff), out, "second run changes nothing");
+});
+
+test("the primary source URL comes from provenance, then sources.json, never a literal", () => {
+  const catalog = [{ id: "uzis-nr-18-01", url: "https://example.test/catalog.csv.gz" }];
+  assert.equal(
+    resolvePrimarySourceUrl(
+      { "uzis-nr-18-01": { finalUrl: "https://example.test/final.csv.gz" } },
+      catalog
+    ),
+    "https://example.test/final.csv.gz"
+  );
+  assert.equal(resolvePrimarySourceUrl(undefined, catalog), "https://example.test/catalog.csv.gz");
+  assert.throws(() => resolvePrimarySourceUrl({}, []), /uzis-nr-18-01/);
 });

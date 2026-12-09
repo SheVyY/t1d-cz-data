@@ -27,7 +27,12 @@ import {
 } from "../src/clinics.ts";
 import { CZ_DISTRICTS, districtName } from "../src/districts.ts";
 import { pct } from "../src/regions.ts";
-import { extractLatestVzpXlsxUrl, parseVzpDiabetesXlsx, resolveVzpLatestUrl } from "../src/vzp.ts";
+import {
+  extractLatestVzpXlsxUrl,
+  loadVzpCatalogueWithHistory,
+  parseVzpDiabetesXlsx,
+  resolveVzpLatestUrl,
+} from "../src/vzp.ts";
 
 test("classifyClinicFacilityKind, parseNrpzsGps, and formatNrpzsStreet parse NRPZS site metadata (#108)", () => {
   assert.equal(classifyClinicFacilityKind("Fakultní nemocnice"), "hospital");
@@ -362,6 +367,41 @@ test("parseVzpDiabetesXlsx parses Czech string numbers/dates and fails on missin
     const blankPricePath = path.join(dir, "blank-price.xlsx");
     await writeXlsxFile([headers, ...blankPriceRows]).toFile(blankPricePath);
     await assert.rejects(() => parseVzpDiabetesXlsx(blankPricePath), /kontrakt naplnění MFC/i);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("the catalogue loader marks as current only the codes of the current edition", async () => {
+  // The name map also keeps codes that left the catalogue, so it cannot answer "active now".
+  const dir = await mkdtemp(path.join(os.tmpdir(), "vzp-history-"));
+  try {
+    const cells = (rows: string[][]): Row[] =>
+      rows.map((row) => row.map((value) => ({ type: String, value })));
+    const header = ["KOD", "TYP", "UHS", "NAZ", "VYR", "OHL", "MJD", "MFC", "UHR1", "DAT"];
+    const sensor = [
+      "5016549",
+      "05",
+      "05.02.05.01",
+      "Senzor",
+      "DXM",
+      "Dodavatel s.r.o.",
+      "1",
+      "882,56",
+      "882,56",
+      "01082026",
+    ];
+    const swabs = ["4100037", "01", "", "Tampony", "", "", "1", "10", "10", "01082026"];
+    const retired = ["4100099", "01", "", "Vyřazená položka", "", "", "1", "10", "10", "01012025"];
+    await writeXlsxFile(cells([header, sensor, swabs])).toFile(
+      path.join(dir, "vzp-pzt-poukaz.xlsx")
+    );
+    await writeXlsxFile(cells([header, sensor, retired])).toFile(
+      path.join(dir, "vzp-pzt-prev.xlsx")
+    );
+    const { allVzpNames, currentCatalogueCodes } = await loadVzpCatalogueWithHistory(dir);
+    assert.equal(allVzpNames.get("4100099")?.name, "Vyřazená položka");
+    assert.deepEqual([...currentCatalogueCodes].sort(), ["4100037", "5016549"]);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

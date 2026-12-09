@@ -24,8 +24,8 @@ import { intAt as readIntAt } from "./regions.ts";
 import { openZipEntry } from "./zip-entry.ts";
 import type { VzpBasicNameEntry, VzpDeviceRow } from "./vzp.ts";
 
-// Official NZIS 10-year age group code table (https://www.nzip.cz/data/2182):
-// codes follow 66<from3><to3>, e.g. 66000009 = 0-9, 66010019 = 10-19, 66090999 = 90+.
+// NZIS age group codes as the UZIS open data use them: 66<from3><to3>,
+// e.g. 66000009 = 0-9, 66010019 = 10-19, 66090999 = 90+.
 export const AGE_GROUP_LABELS: Record<number, string> = {
   66000009: "0-9",
   66010019: "10-19",
@@ -37,7 +37,10 @@ export const AGE_GROUP_LABELS: Record<number, string> = {
   66070079: "70-79",
   66080089: "80-89",
   66090999: "90+",
-  99: "neuvedeno",
+  // Rare rows outside the 66 range (NR-04-40 uses 70001000, NR-04-80 uses 70002000) are sparse,
+  // not totals, so they are read as unknown age.
+  70001000: "neuvedeno",
+  70002000: "neuvedeno",
 };
 
 export function ageGroupLabel(code: number): string {
@@ -196,7 +199,10 @@ const QUARTERLY_DEVICE_CATEGORIES = new Set<DeviceCategory>([
 export async function aggregateUzisDevices(
   filePaths: string | string[],
   vzpByCode: ReadonlyMap<string, VzpDeviceRow & { active_in_current_vzp?: boolean }>,
-  allCatalogueNames?: ReadonlyMap<string, VzpBasicNameEntry>
+  allCatalogueNames?: ReadonlyMap<string, VzpBasicNameEntry>,
+  // Codes of the current poukaz edition only. allCatalogueNames also holds archived editions (names
+  // only), so it cannot tell which codes are active now. Omitted = names map is all current.
+  currentCatalogueCodes?: ReadonlySet<string>
 ): Promise<{
   rowsScanned: number;
   diabetesRowsMatched: number;
@@ -274,7 +280,7 @@ export async function aggregateUzisDevices(
         const manufacturer = rawMfg;
         const activeInCurrentVzp = vzp
           ? (vzp.active_in_current_vzp ?? true)
-          : Boolean(fallbackEntry);
+          : Boolean(fallbackEntry) && (currentCatalogueCodes?.has(code) ?? true);
 
         // View 1: complete national count per (year, code, age_group) for VZP Group 05 devices.
         if (isDiabetesDevice) {

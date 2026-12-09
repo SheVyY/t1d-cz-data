@@ -202,6 +202,23 @@ export function totalSourceRowsFromCoverage(coverage: Record<string, unknown>): 
  * Counts ÚZIS open data sets and registers from the source ids in `sources.json`
  * (`uzis-nr-04-82` and its archive `uzis-nr-04-82-2024` are one set of register `NR-04`).
  */
+/**
+ * Picks the NR-18-01 URL the build used, else the one in `sources.json`. No hardcoded fallback:
+ * a stale literal once pointed at a file ÚZIS no longer serves.
+ */
+export function resolvePrimarySourceUrl(
+  provSources: Record<string, { finalUrl?: string; url?: string }> | undefined,
+  catalogSources: ReadonlyArray<{ id: string; url?: string }>
+): string {
+  const id = "uzis-nr-18-01";
+  const url =
+    provSources?.[id]?.finalUrl ??
+    provSources?.[id]?.url ??
+    catalogSources.find((src) => src.id === id)?.url;
+  if (!url) throw new Error(`No URL for ${id} in provenance.json or sources.json`);
+  return url;
+}
+
 export function countUzisSources(sourceIds: readonly string[]): {
   datasets: number;
   registers: number;
@@ -266,7 +283,7 @@ export async function collectSummaryMetrics(rootDir: string): Promise<SummaryMet
   const rowsByCounter = sourceRowsByCounter((prov.coverage ?? {}) as Record<string, unknown>);
   const totalSourceRows = Object.values(rowsByCounter).reduce((sum, v) => sum + v, 0);
   const catalog = JSON.parse(await readFile(path.join(rootDir, "sources.json"), "utf8")) as {
-    sources: Array<{ id: string }>;
+    sources: Array<{ id: string; url?: string }>;
   };
   const uzisSources = countUzisSources(catalog.sources.map((src) => src.id));
 
@@ -345,10 +362,7 @@ export async function collectSummaryMetrics(rootDir: string): Promise<SummaryMet
     0
   );
 
-  const primarySourceUrl =
-    prov.sources?.["uzis-nr-18-01"]?.finalUrl ??
-    prov.sources?.["uzis-nr-18-01"]?.url ??
-    "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-epidemiologie-diabetes-mellitus.csv.gz";
+  const primarySourceUrl = resolvePrimarySourceUrl(prov.sources, catalog.sources);
 
   return {
     generatedAt: prov.generatedAt,
