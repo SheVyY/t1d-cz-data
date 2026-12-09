@@ -27,6 +27,8 @@ on:
       - "SECURITY.md"
       - "LICENSE"
       - "CITATION.cff"
+      - "src/pages-fingerprint.ts"
+      - "scripts/fingerprint-pages.ts"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -77,23 +79,27 @@ jobs:
             exit 1
           fi
 
-  build-and-deploy:
-    name: Sestavit a nasadit statický web
+  build:
+    name: Sestavit balík GitHub Pages
     needs: check
     if: needs.check.outputs.can_deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       contents: read
-      pages: write
-      id-token: write
+      pages: read
+    outputs:
+      css_file: ${{ steps.fingerprint.outputs.css_file }}
+      js_file: ${{ steps.fingerprint.outputs.js_file }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 15
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
 
       - name: Sestavit publikovatelný balík (_site) se zachováním relativních cest
         run: |
@@ -174,19 +180,59 @@ jobs:
           </html>
           EOF
 
+      - name: Verzovat CSS/JS obsahovým hashem proti cache-skew na Fastly
+        id: fingerprint
+        run: node scripts/fingerprint-pages.ts _site
+
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
+
+  deploy:
+    name: Nasadit a ověřit GitHub Pages
+    needs: [check, build]
+    if: needs.check.outputs.can_deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-      - name: Ověřit SHA-256 klíčových souborů na živých GitHub Pages
+      - name: Ověřit živé verzované CSS/JS a SHA-256 klíčových souborů na GitHub Pages
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          CSS_FILE: ${{ needs.build.outputs.css_file }}
+          JS_FILE: ${{ needs.build.outputs.js_file }}
         run: |
           set -euo pipefail
           BASE="${PAGE_URL%/}"
+          for asset in "docs/${CSS_FILE}" "docs/${JS_FILE}"; do
+            code=""
+            for attempt in 1 2 3 4 5; do
+              code=$(curl -sS -o /dev/null -w '%{http_code}' "${BASE}/${asset}") || true
+              if [ "$code" = "200" ]; then
+                break
+              fi
+              sleep 4
+            done
+            if [ "$code" != "200" ]; then
+              echo "Verzovaný asset ${asset} nevrátil HTTP 200 (HTTP ${code})" >&2
+              exit 1
+            fi
+            echo "[pages-asset] OK ${asset} (HTTP 200)"
+          done
           for rel in data/datapackage.json data/catalog.dcat.jsonld data/excel/t1d-cz-prehled.xlsx data/excel/t1d-cz-data.xlsx data/processed/vzp-diabetes-devices.csv data/processed/t1d-devices-by-insurer.csv; do
             short="${rel#data/}"
             expected=$(awk -v f="$short" '$2 == f { print $1 }' data/SHA256SUMS)
