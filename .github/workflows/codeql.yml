@@ -6,9 +6,9 @@ on:
     paths:
       - "src/**"
       - "scripts/**"
-      - "tests/**"
       - "docs/*.js"
       - "docs/*.mjs"
+      - "workers/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - ".github/workflows/codeql.yml"
@@ -40,11 +40,34 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      # Required check on `main`, so `pull_request` cannot use workflow-level `paths:` (which would
+      # leave the check "Expected"). Instead skip the 1-minute CodeQL scan inside the job when a PR
+      # touches zero JS/TS/package/CodeQL files and exit green in seconds.
+      - name: Check whether PR touches JS/TS code
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ] || [ -z "$BASE_SHA" ]; then
+            echo "run_scan=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CHANGED=$(git diff --name-only "$BASE_SHA"...HEAD)
+          if printf '%s\n' "$CHANGED" | grep -Eq '^(src/|scripts/|tests/|workers/|docs/[^/]+\.(js|mjs)$|package\.json$|pnpm-lock\.yaml$|\.github/workflows/codeql\.yml$)'; then
+            echo "run_scan=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_scan=false" >> "$GITHUB_OUTPUT"
+            echo "PR nemění žádný JS/TS kód ani závislosti: CodeQL sken přeskočen."
+          fi
 
       # Code Scanning SARIF upload is free on public repos and requires GHAS on private repos,
       # and GitHub strips security-events: write on external fork PRs. Detect both dynamically so
       # private runs and external fork PRs still enforce local SARIF gating without 403 upload failures.
       - name: Detect repository visibility and fork status
+        if: steps.scope.outputs.run_scan == 'true'
         id: repo
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,10 +83,12 @@ jobs:
           fi
 
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        if: steps.scope.outputs.run_scan == 'true'
         with:
           languages: javascript-typescript
 
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        if: steps.scope.outputs.run_scan == 'true'
         with:
           category: "/language:javascript-typescript"
           output: ../results
@@ -71,6 +96,7 @@ jobs:
           upload-database: ${{ steps.repo.outputs.upload_db }}
 
       - name: Verify local SARIF results (always fail build on CodeQL errors)
+        if: steps.scope.outputs.run_scan == 'true'
         run: |
           node -e '
             const fs = require("node:fs");

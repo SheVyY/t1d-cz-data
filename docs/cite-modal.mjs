@@ -6,10 +6,12 @@ import { makeCloseSvg } from "./districts-detail-parts.mjs";
 const REPO_URL = "https://github.com/SheVyY/t1d-cz-data";
 const PORTAL_URL = "https://data.sjednickou.cz/";
 const CFF_URL = "https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff";
-const VERSION = "1.0.0";
 
-function buildFormats(isEn) {
+function buildFormats(isEn, meta) {
   const todayIso = new Date().toISOString().slice(0, 10);
+  const snapshotDate = meta.snapshotDate || todayIso;
+  const year = snapshotDate.slice(0, 4);
+  const version = meta.version || "1.0.0";
   if (isEn) {
     return [
       {
@@ -17,21 +19,21 @@ function buildFormats(isEn) {
         label: "APA 7th",
         hint: "Scientific and policy publications (also cite the primary ÚZIS ČR, CZSO, VZP ČR, or SÚKL extract from provenance.json).",
         code: false,
-        text: `Hozák, S. (2026). t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia (Version ${VERSION}) [Dataset]. GitHub. ${REPO_URL}`,
+        text: `Hozák, S. (${year}). t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia (Version ${version}, snapshot ${snapshotDate}) [Dataset]. GitHub. ${REPO_URL}`,
       },
       {
         id: "vancouver",
         label: "Vancouver",
         hint: "Biomedical journals following ICMJE style (Diabetologia, Diabetes Care, The Lancet).",
         code: false,
-        text: `Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes in Czechia [dataset]. Version ${VERSION}. GitHub; 2026 [cited ${todayIso}]. Available from: ${PORTAL_URL} (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`,
+        text: `Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes in Czechia [dataset]. Version ${version}. GitHub; ${year} [snapshot ${snapshotDate}; cited ${todayIso}]. Available from: ${PORTAL_URL} (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`,
       },
       {
         id: "bibtex",
         label: "BibTeX",
-        hint: "UTF-8 entry for BibLaTeX, Biber, Zotero, Quarto, and R Markdown (mirrors CITATION.cff).",
+        hint: "UTF-8 entry for BibLaTeX, Biber, Zotero, Quarto, and R Markdown (synced from provenance.json).",
         code: true,
-        text: `@dataset{hozak_t1d_cz_data_2026,\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},\n  year      = {2026},\n  date      = {2026-12-08},\n  version   = {${VERSION}},\n  publisher = {GitHub},\n  url       = {${REPO_URL}},\n  note      = {Derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0}\n}`,
+        text: `@dataset{hozak_t1d_cz_data_${year},\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},\n  year      = {${year}},\n  date      = {${snapshotDate}},\n  version   = {${version}},\n  publisher = {GitHub},\n  url       = {${REPO_URL}},\n  note      = {Derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0}\n}`,
       },
       {
         id: "press",
@@ -48,21 +50,21 @@ function buildFormats(isEn) {
       label: "APA 7",
       hint: "Odborné texty, závěrečné práce a veřejné analýzy (uveďte i primární sadu ÚZIS ČR, ČSÚ, VZP ČR či SÚKL z provenance.json).",
       code: false,
-      text: `Hozák, S. (2026). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${VERSION}) [datová sada]. GitHub. ${REPO_URL}`,
+      text: `Hozák, S. (${year}). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${version}, snímek ${snapshotDate}) [datová sada]. GitHub. ${REPO_URL}`,
     },
     {
       id: "vancouver",
       label: "Vancouver",
       hint: "Lékařské časopisy dle normy ICMJE (Diabetologia, Diabetes Care, The Lancet, DMEV).",
       code: false,
-      text: `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${VERSION}. GitHub; 2026 [cit. ${todayIso}]. Dostupné z: ${PORTAL_URL} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
+      text: `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${version}. GitHub; ${year} [snímek ${snapshotDate}; cit. ${todayIso}]. Dostupné z: ${PORTAL_URL} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
     },
     {
       id: "bibtex",
       label: "BibTeX",
-      hint: "Záznam UTF-8 pro BibLaTeX, Biber, Zotero, Quarto a R Markdown (odpovídá CITATION.cff).",
+      hint: "Záznam UTF-8 pro BibLaTeX, Biber, Zotero, Quarto a R Markdown (načteno z provenance.json).",
       code: true,
-      text: `@dataset{hozak_t1d_cz_data_2026,\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},\n  year      = {2026},\n  date      = {2026-12-08},\n  version   = {${VERSION}},\n  publisher = {GitHub},\n  url       = {${REPO_URL}},\n  note      = {Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0}\n}`,
+      text: `@dataset{hozak_t1d_cz_data_${year},\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},\n  year      = {${year}},\n  date      = {${snapshotDate}},\n  version   = {${version}},\n  publisher = {GitHub},\n  url       = {${REPO_URL}},\n  note      = {Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0}\n}`,
     },
     {
       id: "press",
@@ -78,8 +80,9 @@ export function initCitationModal({ isEn = false, announceStatus } = {}) {
   let dialog = null;
   let opener = null;
   let activeId = "apa";
-
-  const formats = buildFormats(isEn);
+  let meta = { snapshotDate: null, version: null };
+  let formats = buildFormats(isEn, meta);
+  let renderActiveRef = null;
 
   function ensureDialog() {
     if (dialog) return dialog;
@@ -163,6 +166,7 @@ export function initCitationModal({ isEn = false, announceStatus } = {}) {
       codeEl.textContent = item.text;
       preEl.classList.toggle("is-prose", !item.code);
     };
+    renderActiveRef = renderActive;
 
     formats.forEach((fmt, idx) => {
       const btn = document.createElement("button");
@@ -249,5 +253,14 @@ export function initCitationModal({ isEn = false, announceStatus } = {}) {
     openModal(trigger);
   });
 
-  return { open: openModal };
+  function setMeta(nextMeta) {
+    meta = {
+      snapshotDate: nextMeta?.snapshotDate || meta.snapshotDate,
+      version: nextMeta?.version || meta.version,
+    };
+    formats = buildFormats(isEn, meta);
+    if (typeof renderActiveRef === "function") renderActiveRef();
+  }
+
+  return { open: openModal, setMeta };
 }

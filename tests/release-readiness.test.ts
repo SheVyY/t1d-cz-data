@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { DATA_VERSION } from "../src/portal-constants.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -42,18 +43,24 @@ test("docs/robots.txt, all 8 HTML web pages, and pages.yml agree on search index
   }
 });
 
-test("release metadata (CITATION.cff, .zenodo.json, CHANGELOG.md) and release.yml stay synchronized for v1.0.0", async () => {
-  const [cffRaw, zenodoRaw, changelogRaw, releaseWorkflow] = await Promise.all([
+test("release metadata (package.json, DATA_VERSION, CITATION.cff, .zenodo.json, CHANGELOG.md) and release.yml stay synchronized", async () => {
+  const [pkgRaw, cffRaw, zenodoRaw, changelogRaw, releaseWorkflow] = await Promise.all([
+    readFile(path.join(ROOT, "package.json"), "utf8"),
     readFile(path.join(ROOT, "CITATION.cff"), "utf8"),
     readFile(path.join(ROOT, ".zenodo.json"), "utf8"),
     readFile(path.join(ROOT, "CHANGELOG.md"), "utf8"),
     readFile(path.join(ROOT, ".github", "workflows", "release.yml"), "utf8"),
   ]);
 
+  const pkg = JSON.parse(pkgRaw) as { version?: string };
+  const cffVersion = cffRaw.match(/^version:\s*"([^"]+)"/m)?.[1];
   const cffDate = cffRaw.match(/^date-released:\s*"(\d{4}-\d{2}-\d{2})"/m)?.[1];
-  const zenodo = JSON.parse(zenodoRaw) as { publication_date?: string };
+  const zenodo = JSON.parse(zenodoRaw) as { version?: string; publication_date?: string };
   const changelogDate = changelogRaw.match(/^## \[1\.0\.0\] - (\d{4}-\d{2}-\d{2})/m)?.[1];
 
+  assert.equal(DATA_VERSION, pkg.version, "DATA_VERSION must match package.json version");
+  assert.equal(cffVersion, pkg.version, "CITATION.cff version must match package.json version");
+  assert.equal(zenodo.version, pkg.version, ".zenodo.json version must match package.json version");
   assert.ok(cffDate, "CITATION.cff must declare date-released");
   assert.equal(
     zenodo.publication_date,

@@ -210,12 +210,10 @@ export function renderDistrictDetailContent({
   kpiSensor.appendChild(
     buildIndicatorTrack({
       label: isEn ? "CGM/FGM sensors" : "Senzory CGM/FGM",
-      valueText: formatExactDistrictPct(
-        row.with_any_sensor,
-        row.patients,
-        row.pct_any_sensor,
-        locale
-      ),
+      valueText:
+        row.pct_any_sensor == null
+          ? sdcLabel
+          : formatExactDistrictPct(row.with_any_sensor, row.patients, row.pct_any_sensor, locale),
       pct: row.pct_any_sensor,
       ciLow: row.cgm_share_ci_low,
       ciHigh: row.cgm_share_ci_high,
@@ -237,7 +235,10 @@ export function renderDistrictDetailContent({
   kpiPump.appendChild(
     buildIndicatorTrack({
       label: isEn ? "Insulin pumps" : "Inzulinové pumpy",
-      valueText: formatExactDistrictPct(row.with_pump, row.patients, row.pct_pump, locale),
+      valueText:
+        row.pct_pump == null
+          ? sdcLabel
+          : formatExactDistrictPct(row.with_pump, row.patients, row.pct_pump, locale),
       pct: row.pct_pump,
       ciLow: row.pct_pump_ci_low,
       ciHigh: row.pct_pump_ci_high,

@@ -2,6 +2,7 @@
 // Derives canonical column ordering and nullable-text normalization directly from DATASET_SCHEMAS
 // so JSON, CSV, and Parquet never diverge (#117, #161).
 import { writeFile } from "node:fs/promises";
+import { DATA_VERSION } from "./portal-constants.ts";
 import path from "node:path";
 import { writeExtendedBuildOutputs } from "./build-outputs-extended.ts";
 import { familyUrls } from "./source-family.ts";
@@ -36,7 +37,7 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
     `${JSON.stringify(
       {
         generatedAt,
-        pipelineVersion: "1.0.0",
+        pipelineVersion: DATA_VERSION,
         nodeVersion: process.version,
         license: "CC BY 4.0 (kód MIT, primární zdroje ÚZIS ČR a VZP ČR)",
         methodology: "METHODOLOGY.md",

@@ -45,10 +45,15 @@ export type SourceAttribution = {
   finalUrl: string;
 };
 
-const PUBLISHER_IRI = "https://data.sjednickou.cz/data/publisher.jsonld#agent";
-import { DATA_CONTACT_EMAIL, DATA_CONTACT_MAILTO, DATA_PORTAL_URL } from "./portal-constants.ts";
-export { DATA_CONTACT_EMAIL, DATA_CONTACT_MAILTO, DATA_PORTAL_URL };
+import {
+  DATA_CONTACT_EMAIL,
+  DATA_CONTACT_MAILTO,
+  DATA_PORTAL_URL,
+  DATA_VERSION,
+} from "./portal-constants.ts";
+export { DATA_CONTACT_EMAIL, DATA_CONTACT_MAILTO, DATA_PORTAL_URL, DATA_VERSION };
 const DATA_BASE = `${DATA_PORTAL_URL}/data`;
+const PUBLISHER_IRI = `${DATA_BASE}/publisher.jsonld#agent`;
 const DCAT_CONTEXT =
   "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld";
 
@@ -168,7 +173,7 @@ export function buildFrictionlessPackage(
     name: "t1d-cz-data",
     title: "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
     description: `Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (${entries.length - 1} ze ${entries.length} tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).`,
-    version: "1.0.0",
+    version: DATA_VERSION,
     created: generatedAt,
     snapshot_date: generatedAt.slice(0, 10),
     homepage: DATA_PORTAL_URL,
@@ -460,7 +465,7 @@ export function buildHealthDcatApCatalog(
         { "@language": "cs", "@value": e.spec.titleCs },
       ],
       "dct:modified": modifiedDate,
-      "dcat:version": "1.0.0",
+      "dcat:version": DATA_VERSION,
       "dcat:landingPage": {
         "@id": `${DATA_PORTAL_URL}/docs/en/methodology.html?tabulka=${e.spec.name}`,
       },

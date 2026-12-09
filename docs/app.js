@@ -149,7 +149,7 @@ const geoJsonCache = new Map();
 let activeChartGroup = "featured";
 
 initMobileShell({ isEn: IS_EN, rootPrefix: ROOT_PREFIX, announceStatus });
-initCitationModal({ isEn: IS_EN, announceStatus });
+const citationModal = initCitationModal({ isEn: IS_EN, announceStatus });
 const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
 
 // Progressive OWID/Lancet figure numbering (Obr. 1..25 / Fig. 1..25) and GitHub spec/methodology links.
@@ -1876,8 +1876,14 @@ if (document.getElementById("meta-date") || document.getElementById("provenance-
       const strip = document.getElementById("meta-date");
       if (strip && prov.generatedAt) {
         strip.textContent = IS_EN
-          ? `Updated: ${prov.generatedAt.slice(0, 10)}`
-          : `Aktualizováno: ${prov.generatedAt.slice(0, 10)}`;
+          ? `Data snapshot: ${prov.generatedAt.slice(0, 10)}`
+          : `Data k: ${prov.generatedAt.slice(0, 10)}`;
+      }
+      if (prov.generatedAt || prov.pipelineVersion) {
+        citationModal.setMeta({
+          snapshotDate: prov.generatedAt ? prov.generatedAt.slice(0, 10) : null,
+          version: prov.pipelineVersion || null,
+        });
       }
       const tbody = document.getElementById("provenance-body");
       if (!tbody || !prov.sources) return;

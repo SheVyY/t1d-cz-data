@@ -5,7 +5,7 @@
 import { readFile, stat, writeFile } from "node:fs/promises";
 import writeXlsxFile, { type Row, type Sheet } from "write-excel-file/node";
 import { buildCodelistRows, inferMissingSemantics, inferUnit } from "./codelists.ts";
-import { DATASET_SCHEMAS, REPO_URL, type DatasetSpec } from "./standards.ts";
+import { DATA_VERSION, DATASET_SCHEMAS, REPO_URL, type DatasetSpec } from "./standards.ts";
 import {
   excelNumberFormatForField,
   injectXlsxAutoFilters,
@@ -456,8 +456,8 @@ export function buildExcelCoverSheet(
       {
         value:
           orderedToc.length === 0 || orderedToc.some((e) => e.spec.name === "t1d-clinics-sites")
-            ? `5. GDPR: ${DATASET_SCHEMAS.length - 1} tabulek obsahuje výhradně anonymní agregace/katalog bez osobních údajů; list '5.3 Pracoviste seznam' (t1d-clinics-sites) uvádí veřejné údaje právnických osob a nemocnic z NRPZS (čl. 6 odst. 1 písm. f) GDPR). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze 1.0.0. 2026. Dostupné z: ${REPO_URL}`
-            : `5. GDPR: Všech ${orderedToc.length} datových listů v tomto přehledovém sešitu obsahuje výhradně anonymní agregace a úhradové katalogy bez osobních údajů (adresář t1d-clinics-sites je samostatně v kompletním sešitu t1d-cz-data.xlsx). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze 1.0.0. 2026. Dostupné z: ${REPO_URL}`,
+            ? `5. GDPR: ${DATASET_SCHEMAS.length - 1} tabulek obsahuje výhradně anonymní agregace/katalog bez osobních údajů; list '5.3 Pracoviste seznam' (t1d-clinics-sites) uvádí veřejné údaje právnických osob a nemocnic z NRPZS (čl. 6 odst. 1 písm. f) GDPR). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${DATA_VERSION}. ${generatedAt.slice(0, 4)}. Dostupné z: ${REPO_URL}`
+            : `5. GDPR: Všech ${orderedToc.length} datových listů v tomto přehledovém sešitu obsahuje výhradně anonymní agregace a úhradové katalogy bez osobních údajů (adresář t1d-clinics-sites je samostatně v kompletním sešitu t1d-cz-data.xlsx). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${DATA_VERSION}. ${generatedAt.slice(0, 4)}. Dostupné z: ${REPO_URL}`,
       },
     ],
     [{ value: "" }],
