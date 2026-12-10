@@ -96,3 +96,29 @@ test("published covers list every sheet and only the sources their tables use", 
     }
   }
 });
+
+test("the table of contents shows each table's title and source in separate columns", () => {
+  const cover = buildExcelCoverSheet(
+    "2026-12-01T00:00:00.000Z",
+    {},
+    { edition: "full", tocEntries: DATASET_SCHEMAS.map((spec) => ({ spec, rowCount: 1 })) }
+  );
+  const text = (cell: unknown) =>
+    cell && typeof cell === "object" && "value" in cell ? String(cell.value) : "";
+  const rows = cover.data.map((row) => row.map(text));
+  const header = rows.findIndex((r) => r[0] === "List");
+  assert.deepEqual(rows[header]!.slice(3, 5), ["Název tabulky", "Zdroj"]);
+  for (const spec of DATASET_SCHEMAS) {
+    const row = rows.find((r) => r[0] === spec.excelSheetName);
+    assert.ok(row, `${spec.excelSheetName}: missing from the contents`);
+    assert.equal(`${row[4]}: ${row[3]}`, spec.titleCs, `${spec.name}: title and source split`);
+    assert.equal(row[5], spec.name, `${spec.name}: CSV name column`);
+  }
+  const tocWidth = rows[header]!.length;
+  assert.equal(tocWidth, cover.columns?.length, "every contents column has a width");
+  const end = rows.findIndex((r, i) => i > header && !r[0]);
+  assert.ok(end - header > DATASET_SCHEMAS.length, "contents end after every table");
+  for (const row of rows.slice(header, end)) {
+    assert.equal(row.length, tocWidth, `contents row "${row[0]}" is short`);
+  }
+});

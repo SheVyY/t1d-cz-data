@@ -12,7 +12,7 @@ import {
   type WorksheetAutoFilterSpec,
 } from "./xlsx-format.ts";
 import { coverDay, coverSourceIds } from "./xlsx-cover-sources.ts";
-import { excelFieldLabelCs } from "./xlsx-labels.ts";
+import { excelFieldLabelCs, splitExcelTitleCs } from "./xlsx-labels.ts";
 import { normalizeZipTimestamps } from "./zip-timestamps.ts";
 
 // Cover prose names sheets through their schema, so a rename cannot leave stale text behind.
@@ -245,6 +245,7 @@ export function buildExcelCoverSheet(
       { value: "Odkaz", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Řádků", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Název tabulky", fontWeight: "bold", backgroundColor: "#F3F4F6" },
+      { value: "Zdroj", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Identifikátor (CSV/Parquet)", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Stručná metodická poznámka", fontWeight: "bold", backgroundColor: "#F3F4F6" },
     ]);
@@ -266,10 +267,11 @@ export function buildExcelCoverSheet(
         fontWeight: "bold",
         backgroundColor: "#FEFCE8",
       },
+      { value: "", backgroundColor: "#FEFCE8" },
       { value: "codebook.csv + codelists.csv", backgroundColor: "#FEFCE8" },
       {
         value:
-          "Začněte zde, pokud neznáte význam anglického názvu sloupce, kohorty (např. youth_0_19_insulin_only) nebo prázdné buňky.",
+          "Začněte zde, když není jasné, co znamená sloupec, kohorta (např. youth_0_19_insulin_only) nebo prázdná buňka.",
         backgroundColor: "#FEFCE8",
       },
     ]);
@@ -291,9 +293,11 @@ export function buildExcelCoverSheet(
         { value: "", backgroundColor: section.headerBg },
         { value: "", backgroundColor: section.headerBg },
         { value: "", backgroundColor: section.headerBg },
+        { value: "", backgroundColor: section.headerBg },
       ]);
       for (const item of sectionItems) {
         const ref = escapeExcelSheetRef(item.spec.excelSheetName);
+        const { source, title } = splitExcelTitleCs(item.spec.titleCs);
         tocRows.push([
           { value: item.spec.excelSheetName, fontWeight: "bold" },
           {
@@ -303,7 +307,8 @@ export function buildExcelCoverSheet(
             fontWeight: "bold",
           },
           { type: Number, value: item.rowCount },
-          { value: item.spec.titleCs },
+          { value: title },
+          { value: source },
           { value: item.spec.name },
           { value: item.spec.methodologyNoteCs },
         ]);
@@ -390,9 +395,10 @@ export function buildExcelCoverSheet(
       { width: 24 },
       { width: 14 },
       { width: 12 },
-      { width: 48 },
+      { width: 44 },
+      { width: 24 },
       { width: 32 },
-      { width: 68 },
+      { width: 64 },
     ],
     data: coverRows,
   };
