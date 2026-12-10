@@ -736,9 +736,22 @@ for (const btn of document.querySelectorAll(".png-btn")) {
 }
 
 // 2. Wire 1-click citation buttons with screen-reader aria-live confirmation
+// The static data-cite text names the chart; the link and access date are added on click so the
+// citation points at this exact chart and records the day it was read.
+function chartCitation(btn) {
+  const base = (btn.getAttribute("data-cite") || "").replace(/\s*https?:\/\/\S+$/, "");
+  if (!base) return "";
+  const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
+  const page = canonical.split("#")[0];
+  const id = btn.closest("section.chart-section")?.id || "";
+  const url = /^[a-z0-9-]+$/i.test(id) ? `${page}#${id}` : page;
+  const today = new Intl.DateTimeFormat("sv-SE").format(new Date());
+  return IS_EN ? `${base} ${url} (accessed ${today})` : `${base} ${url} (cit. ${today})`;
+}
+
 for (const btn of document.querySelectorAll(".cite-btn")) {
   btn.addEventListener("click", () => {
-    const text = btn.getAttribute("data-cite") || "";
+    const text = chartCitation(btn);
     if (!text) return;
     const orig = btn.textContent;
     const announce = () => {
@@ -1935,8 +1948,30 @@ if (document.getElementById("district-body")) {
     });
 }
 
+// Register snapshots (e.g. NRPZS) change monthly, so the "as of" date under a chart comes from
+// the source's own publication date in provenance.json, never from text that would go stale.
+function fillSourceDates(sources) {
+  if (!sources) return;
+  const fmt = new Intl.DateTimeFormat(IS_EN ? "en-GB" : "cs-CZ", {
+    day: "numeric",
+    month: IS_EN ? "short" : "numeric",
+    year: "numeric",
+    timeZone: "Europe/Prague",
+  });
+  for (const el of document.querySelectorAll("[data-source-date]")) {
+    const src = sources[el.getAttribute("data-source-date")];
+    const when = src && new Date(src.lastModified || src.fetchedAt);
+    if (!when || Number.isNaN(when.getTime())) continue;
+    el.textContent = IS_EN ? `(as of ${fmt.format(when)})` : `(stav k ${fmt.format(when)})`;
+  }
+}
+
 // 5. Load live SHA-256 provenance table with strict HTTPS allowlist check
-if (document.getElementById("meta-date") || document.getElementById("provenance-body")) {
+if (
+  document.getElementById("meta-date") ||
+  document.getElementById("provenance-body") ||
+  document.querySelector("[data-source-date]")
+) {
   fetch(`${ROOT_PREFIX}/data/processed/provenance.json`)
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -1949,6 +1984,7 @@ if (document.getElementById("meta-date") || document.getElementById("provenance-
           ? `Data snapshot: ${prov.generatedAt.slice(0, 10)}`
           : `Data k: ${prov.generatedAt.slice(0, 10)}`;
       }
+      fillSourceDates(prov.sources);
       if (prov.generatedAt || prov.pipelineVersion) {
         citationModal.setMeta({
           snapshotDate: prov.generatedAt ? prov.generatedAt.slice(0, 10) : null,
