@@ -56,7 +56,7 @@ test("every legal citation across reader docs is hyperlinked and registered in l
   assert.equal(registeredUrls.size, manifest.statutes.length, "duplicate statute URLs in manifest");
 
   for (const s of manifest.statutes) {
-    assert.match(s.url, /^https:\/\/(?:www\.e-sbirka\.cz\/sb\/|eur-lex\.europa\.eu\/eli\/)/);
+    assert.match(s.url, /^https:\/\/(?:e-sbirka\.gov\.cz\/sb\/|eur-lex\.europa\.eu\/eli\/)/);
     assert.ok(
       s.requiredContentPatterns.length >= 1,
       `statute ${s.id} must define >= 1 content truth pattern`
@@ -114,7 +114,7 @@ test("legal-verify helpers catch unlinked citations, repealed acts, missing sect
   // 1. Unlinked vs. linked citations
   assert.equal(
     findUnlinkedStatuteCitations(
-      "Podle [zákona č. 288/2025 Sb.](https://www.e-sbirka.cz/sb/2025/288) a [GDPR (2016/679)](https://eur-lex.europa.eu/eli/reg/2016/679/oj).",
+      "Podle [zákona č. 288/2025 Sb.](https://e-sbirka.gov.cz/sb/2025/288) a [GDPR (2016/679)](https://eur-lex.europa.eu/eli/reg/2016/679/oj).",
       "ok.md"
     ).length,
     0
@@ -130,7 +130,7 @@ test("legal-verify helpers catch unlinked citations, repealed acts, missing sect
   const spec = {
     id: "cz-288-2025",
     citation: "Zákon č. 288/2025 Sb.",
-    url: "https://www.e-sbirka.cz/sb/2025/288",
+    url: "https://e-sbirka.gov.cz/sb/2025/288",
     eSbirkaPath: "/sb/2025/288",
     lastVerifiedEffectiveFrom: "2026-01-01",
     expectedTitlePattern: "288/2025 Sb\\..*kategorizaci",
@@ -252,4 +252,55 @@ test("every source in sources.json is credited in data/LICENSE.md, CITATION.cff 
   }
   assert.ok(catalog.sources.length >= 20, `expected >= 20 sources, got ${catalog.sources.length}`);
   assert.deepEqual(missing, []);
+});
+
+test("six-table SDC exemption states review date and review triggers in CZ/EN LEGAL and DATA_CARD (#37)", async () => {
+  for (const rel of ["LEGAL.md", "DATA_CARD.md"]) {
+    const text = await readFile(path.join(ROOT, rel), "utf8");
+    assert.match(text, /Poslední posouzení výjimky:\s*\*\*\d{4}-\d{2}-\d{2}\*\*/, rel);
+    assert.match(text, /NR-04-82.*NR-04-80.*licenc.*pravidel zveřejňování ÚZIS/i, rel);
+  }
+  for (const rel of ["LEGAL.en.md", "DATA_CARD.en.md"]) {
+    const text = await readFile(path.join(ROOT, rel), "utf8");
+    assert.match(text, /Last reviewed:\s*\*\*\d{4}-\d{2}-\d{2}\*\*/, rel);
+    assert.match(text, /NR-04-82.*NR-04-80.*license.*publication rules/i, rel);
+  }
+});
+
+test("GDPR Art. 14 archiving, categories, recipients, removal steps, and CSVW dc:rights contact stay aligned (#38)", async () => {
+  const legalCs = await readFile(path.join(ROOT, "LEGAL.md"), "utf8");
+  const legalEn = await readFile(path.join(ROOT, "LEGAL.en.md"), "utf8");
+
+  assert.doesNotMatch(legalCs, /bez archivace osobních profilů/i);
+  assert.doesNotMatch(legalEn, /no archive of personal profiles/i);
+  assert.match(legalCs, /kategorie údajů/i);
+  assert.match(legalCs, /příjemci údajů/i);
+  assert.match(legalCs, /historii Gitu.*GitHubu.*Zenodo/i);
+  assert.match(legalEn, /categories of data/i);
+  assert.match(legalEn, /recipients/i);
+  assert.match(legalEn, /Git history.*GitHub Releases.*Zenodo/i);
+
+  const clinicsCsvw = JSON.parse(
+    await readFile(path.join(ROOT, "data/processed/t1d-clinics-sites.csv-metadata.json"), "utf8")
+  ) as { "dc:rights"?: string };
+  assert.match(clinicsCsvw["dc:rights"] ?? "", /data@sjednickou\.cz/);
+  assert.match(clinicsCsvw["dc:rights"] ?? "", /GitHub Security Advisories/);
+});
+
+test("legacy nzip.cz/clanek and www.e-sbirka.cz URLs are replaced with canonical URLs (#49)", async () => {
+  const filesToCheck = [
+    "CITATION.cff",
+    ".zenodo.json",
+    "legal-and-facts.json",
+    "sources.json",
+    "data/LICENSE.md",
+    ...READER_DOCS,
+  ];
+  const stale: string[] = [];
+  for (const rel of filesToCheck) {
+    const text = await readFile(path.join(ROOT, rel), "utf8");
+    if (text.includes("www.e-sbirka.cz")) stale.push(`${rel}: contains www.e-sbirka.cz`);
+    if (text.includes("nzip.cz/clanek/")) stale.push(`${rel}: contains nzip.cz/clanek/`);
+  }
+  assert.deepEqual(stale, []);
 });

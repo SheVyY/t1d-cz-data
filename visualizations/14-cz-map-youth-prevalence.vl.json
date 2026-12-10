@@ -1,11 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Dvoupanelový plochojevný kartogram 14 krajů ČR pro rok 2025 (ČSÚ DataStat OBY02D + ÚZIS NDR NR-18-01) se sdílenou symetrickou barevnou škálou relativní odchylky od celostátního průměru (-35 % až +35 %): horní mapa ukazuje rovnoměrnou prevalenci mládeže 0–19 let (204–251 / 100 tis., v pásmu -10 % až +11 %), dolní mapa ukazuje výrazný východní gradient věkově standardizované prevalence všech osob na inzulinu ESP 2013 (441–755 / 100 tis., -28 % až +24 %).",
+  "description": "Dvoupanelový plochojevný kartogram 14 krajů ČR pro rok 2025 (ČSÚ DataStat OBY02D + ÚZIS NDR NR-18-01) se sdílenou symetrickou barevnou škálou relativní odchylky od celostátního průměru (-35 % až +35 %): horní mapa ukazuje, že výskyt u mládeže 0–19 let čistě na inzulinu je napříč kraji podobný (204–251 / 100 tis., v pásmu -10 % až +11 %); dolní mapa ukazuje západo-východní gradient věkově standardizované prevalence všech osob čistě na inzulinu ESP 2013 (441–755 / 100 tis., -28 % až +24 %), který se projevuje hlavně u starších dospělých (většinou T2D léčený inzulinem).",
   "title": {
-    "text": "Děti 0–19 let jsou po krajích rovnoměrné, u dospělých vede východ ČR",
+    "text": "Výskyt u mladých 0–19 let je v krajích podobný, východní gradient je u starších dospělých",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01) + ČSÚ OBY02D (střední stav k 1. 7. 2025) · CC BY 4.0",
-      "Sdílená škála odchylky od průměru ČR · Mládež 0–19: 204–251 · ESP 2013: 441–755 / 100 tis."
+      "Sdílená odchylka od průměru ČR · Mládež 0–19: 204–251 · ESP 2013 (hlavně starší s T2D na inzulinu): 441–755 / 100 tis."
     ],
     "anchor": "start"
   },
@@ -236,7 +236,7 @@
       "width": 580,
       "height": 270,
       "title": {
-        "text": "Všichni na inzulinu: věkově standardizovaná míra ESP 2013 na 100 000 obyvatel",
+        "text": "Všichni na inzulinu (hlavně starší s T2D): míra ESP 2013 na 100 000 obyvatel",
         "anchor": "start",
         "fontSize": 12.5,
         "fontWeight": 600,

@@ -344,6 +344,50 @@ test("parallel audit regressions: Karlovy Vary, VZP clean token search, cgm_sign
     ],
     ["OZP"]
   );
+  assert.ok(
+    !(ozp.structuredContent?.["caveats"] as string[]).some((c) =>
+      c.includes("EXACT-MATCH NARROWING")
+    ),
+    "OZP has no other word-boundary partial matches so must not emit narrowing caveat"
+  );
+
+  // Exact-match narrowing discloses dropped partial matches in caveats (<= 5 and > 5 preview).
+  const fiasp = await executeMcpTool(
+    "t1d_query_dataset",
+    {
+      dataset: "t1d-insulins-products-by-age",
+      filters: { year: 2025, medicine_name: "Fiasp" },
+      limit: 20,
+    },
+    diskLoader
+  );
+  const fiaspCaveats = (fiasp.structuredContent?.["caveats"] as string[]).join(" | ");
+  assert.match(fiaspCaveats, /EXACT-MATCH NARROWING/);
+  assert.match(fiaspCaveats, /FIASP FLEXTOUCH/);
+  assert.match(fiaspCaveats, /FIASP PENFILL/);
+
+  const humalog = await executeMcpTool(
+    "t1d_query_dataset",
+    {
+      dataset: "t1d-insulins-products-by-age",
+      filters: { year: 2025, medicine_name: "Humalog" },
+      limit: 20,
+    },
+    diskLoader
+  );
+  const humalogCaveats = (humalog.structuredContent?.["caveats"] as string[]).join(" | ");
+  assert.match(humalogCaveats, /EXACT-MATCH NARROWING/);
+  assert.match(humalogCaveats, /and \d+ more/);
+
+  const pragueNarrow = await executeMcpTool(
+    "t1d_query_dataset",
+    { dataset: "t1d-ndr-by-district", filters: { district_name: "Prague" }, limit: 10 },
+    diskLoader
+  );
+  const pragueCaveats = (pragueNarrow.structuredContent?.["caveats"] as string[]).join(" | ");
+  assert.match(pragueCaveats, /EXACT-MATCH NARROWING/);
+  assert.match(pragueCaveats, /Praha-východ/);
+  assert.match(pragueCaveats, /Praha-západ/);
 
   const zeroWithValidYear = await executeMcpTool(
     "t1d_query_dataset",
@@ -463,6 +507,11 @@ test("all 8 tools conform strictly to outputSchema and all 42 datasets query cle
     assert.equal(res.isError, undefined, `${name}(${JSON.stringify(args)}) errored unexpectedly`);
     assert.ok(res.structuredContent, `${name} must return structuredContent`);
     assertMatchesOutputSchema(name, res.structuredContent);
+    assert.match(
+      String(res.structuredContent["data_generated_at"]),
+      /^\d{4}-\d{2}-\d{2}T/,
+      `${name} must populate ISO data_generated_at`
+    );
   }
 
   // 2. Sweep ALL 42 datasets through t1d_query_dataset (with sort_by on column 0)
@@ -515,16 +564,36 @@ test("all 8 tools conform strictly to outputSchema and all 42 datasets query cle
     assert.equal(gapRes.structuredContent?.["do_not_fabricate"], true);
   }
 
+  const omniActive = await executeMcpTool(
+    "t1d_search_vzp_devices",
+    { query: "Omnipod" },
+    cachedLoader
+  );
+  const omniActiveCaveats = (omniActive.structuredContent?.["caveats"] as string[]).join(" ");
+  assert.match(
+    omniActiveCaveats,
+    /products outside VZP Group 05 \(e\.g\. Omnipod\) return total_matched=0/
+  );
+  assert.ok(!omniActiveCaveats.includes("not reimbursed in Czechia"));
+
   const omniInactive = await executeMcpTool(
     "t1d_search_vzp_devices",
     { query: "Omnipod", active_only: false },
     cachedLoader
   );
-  assert.ok(
-    !(omniInactive.structuredContent?.["caveats"] as string[])
-      .join(" ")
-      .includes("active_only=false")
+  const omniInactiveCaveats = (omniInactive.structuredContent?.["caveats"] as string[]).join(" ");
+  assert.match(
+    omniInactiveCaveats,
+    /products outside VZP Group 05 \(e\.g\. Omnipod\) return total_matched=0/
   );
+  assert.ok(!omniInactiveCaveats.includes("active_only=false"));
+
+  const vzpDef = MCP_TOOLS.find((t) => t.name === "t1d_search_vzp_devices")!;
+  assert.match(
+    vzpDef.description,
+    /products outside VZP Group 05 \(e\.g\. Omnipod\) return total_matched=0/
+  );
+  assert.ok(!vzpDef.description.includes("not reimbursed in Czechia"));
 
   const chgCaveats = (
     (await executeMcpTool("t1d_get_vzp_changelog", { limit: 3 }, cachedLoader)).structuredContent?.[

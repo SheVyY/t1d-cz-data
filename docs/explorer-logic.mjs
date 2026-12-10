@@ -13,7 +13,9 @@ export const ALLOWED_SOURCE_HOSTS = new Set([
   "opendata.sukl.gov.cz",
 ]);
 
-// Statutory 2026 annual CGM/FGM caps (CZK incl. 12% VAT, Act No. 288/2025 Sb. & VZP PZT_1143).
+// Statutory 2026 annual CGM/FGM caps (CZK incl. 12% VAT, Act No. 288/2025 Sb., Annex Table 1).
+// The lower 05.02.05.01 tier (rows 11-14: 34,785.57 CZK excl. VAT = 38,959.84 CZK incl. 12% VAT)
+// comes directly from statute rather than a separate column in the VZP PZT catalog.
 export const UHS_ANNUAL_LIMITS_2026 = {
   "05.02.04.02": 36433.84,
   "05.02.05.01": 53144.0,

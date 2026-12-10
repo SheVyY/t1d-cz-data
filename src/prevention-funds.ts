@@ -8,7 +8,7 @@ import { z } from "zod";
 
 /** The year the overview covers; the January revision bumps it with a new data file. */
 export const PREVENTION_FUNDS_YEAR = 2026;
-export const PREVENTION_FUNDS_VERIFIED_AT = "2026-12-05";
+export const PREVENTION_FUNDS_VERIFIED_AT = "2026-12-09";
 
 /** Insurer code to the hosts its pages may live on. Each program must cite its own insurer. */
 export const INSURER_HOSTS: Readonly<Record<string, string>> = {

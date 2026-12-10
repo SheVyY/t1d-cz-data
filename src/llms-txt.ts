@@ -89,7 +89,7 @@ export function renderLlmsTxt(
 
   if (strictLatest && strictLatest.patients !== null) {
     lines.push(
-      `- Estimated all-age T1D population in Czechia (${strictLatest.year}, strict NDR therapy-history cohort without prior oral antidiabetics): ${fmtInt(strictLatest.patients)} people (plausible range ~32,000 to 42,000). Older headline figures around 65,000+ come from broad administrative E10 billing codes that still include older adults with insulin-treated type 2 diabetes.`
+      `- Estimated all-age T1D population in Czechia (${strictLatest.year}, strict NDR therapy-history cohort without prior oral antidiabetics): ${fmtInt(strictLatest.patients)} people (orientational range ~32,000 to 42,000 spanning cited point estimates 33,205 to 38,612 with reserve for adults outside the strict definition, not a statistical interval). Older headline figures around 65,000+ come from broad administrative E10 billing codes that still include older adults with insulin-treated type 2 diabetes.`
     );
   }
   lines.push(

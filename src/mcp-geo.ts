@@ -60,6 +60,31 @@ const REGION_ALIASES: Readonly<Record<string, string>> = {
   ostrava: "moravskoslezsky",
 };
 
+/** City/regional-capital aliases in REGION_ALIASES mapped to a broader NUTS-3 region (excludes Prague, which is NUTS-3 CZ010). */
+const CITY_TO_REGION_ALIASES: ReadonlySet<string> = new Set([
+  "ceske budejovice",
+  "budweis",
+  "pilsen",
+  "plzen",
+  "karlovy vary",
+  "carlsbad",
+  "usti nad labem",
+  "usti",
+  "liberec",
+  "hradec kralove",
+  "pardubice",
+  "jihlava",
+  "brno",
+  "olomouc",
+  "zlin",
+  "ostrava",
+]);
+
+/** Returns true when rawRegion is a city/capital alias that maps to a broader NUTS-3 region. */
+export function isRegionCityAlias(rawRegion: string): boolean {
+  return CITY_TO_REGION_ALIASES.has(norm(rawRegion));
+}
+
 const PLACE_ALIASES: Readonly<Record<string, string>> = {
   prague: "praha",
   "prague-west": "praha-zapad",

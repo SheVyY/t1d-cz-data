@@ -48,7 +48,7 @@ references:
         given-names: "K."
       - name: "Kolektiv autorů ÚZIS ČR (et al.)"
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
-    url: "https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs"
+    url: "https://www.nzip.cz/data/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-otevrena-data"
     license: "CC-BY-4.0"
   - type: data
     title: "Zdravotnické prostředky – kód, měsíc, pojišťovna (NR-04-30)"
@@ -69,7 +69,7 @@ references:
       - family-names: "Dušek"
         given-names: "L."
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
-    url: "https://www.nzip.cz/clanek/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data"
+    url: "https://www.nzip.cz/data/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data"
     license: "CC-BY-4.0"
   - type: data
     title: "Epidemiologie diabetes mellitus: Národní diabetologický registr (NR-18-01)"

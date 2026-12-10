@@ -109,7 +109,7 @@ function csvwRightsStatement(spec: DatasetSpec): string {
     return `Otevřená data SÚKL (podmínky užití: ${SUKL_TERMS_URL}, bez osobních údajů pacientů ani lékařů); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (${DATA_LICENSE_SCOPE_URL}).`;
   }
   if (spec.name === "t1d-clinics-sites") {
-    return `Veřejně přístupný registr poskytovatelů ÚZIS NRPZS NR-01-06 (§§ 74–75 zák. 372/2011 Sb., volný přístup); institucionální adresář bez titulů lékařů a mobilních čísel (čl. 6 odst. 1 písm. f) GDPR); přidaná klasifikace a schémata pod CC BY 4.0 (${DATA_LICENSE_SCOPE_URL}).`;
+    return `Veřejně přístupný registr poskytovatelů ÚZIS NRPZS NR-01-06 (§§ 74–75 zák. 372/2011 Sb., volný přístup); institucionální adresář bez titulů lékařů a mobilních čísel (čl. 6 odst. 1 písm. f) GDPR); žádosti o opravu nebo odstranění záznamu: ${DATA_CONTACT_EMAIL} nebo GitHub Security Advisories (viz LEGAL.md); přidaná klasifikace a schémata pod CC BY 4.0 (${DATA_LICENSE_SCOPE_URL}).`;
   }
   return `Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (${DATA_LICENSE_SCOPE_URL}).`;
 }

@@ -115,6 +115,7 @@ const BASE_OUTPUT_PROPS = {
   dataset: { type: "string" },
   license: { type: "string" },
   source_url: { type: "string" },
+  data_generated_at: { type: ["string", "null"] },
   caveats: { type: "array", items: { type: "string" } },
 } as const;
 
@@ -129,6 +130,7 @@ function pagedOutput(
       "dataset",
       "license",
       "source_url",
+      "data_generated_at",
       "caveats",
       ...extraRequired,
       "total_matched",
@@ -180,7 +182,15 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     },
     outputSchema: {
       type: "object",
-      required: ["dataset", "license", "source_url", "caveats", "total_matched", "datasets"],
+      required: [
+        "dataset",
+        "license",
+        "source_url",
+        "data_generated_at",
+        "caveats",
+        "total_matched",
+        "datasets",
+      ],
       properties: {
         ...BASE_OUTPUT_PROPS,
         available_in_public_registers: { type: "boolean" },
@@ -236,6 +246,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         "dataset",
         "license",
         "source_url",
+        "data_generated_at",
         "caveats",
         "cohort",
         "sex",
@@ -287,7 +298,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "t1d_search_vzp_devices",
     title: "Search VZP Group 05 Czech diabetes devices & reimbursement",
     description:
-      "Query the official VZP Group 05 reimbursement catalog (pumps, sensors, transmitters, signal codes, strips, meters, pens) sorted with primary devices ahead of consumables and newer generations first. Includes pack_size, unit_reimbursement_czk, and reimbursement_tier2_czk. Informational only; products not reimbursed in Czechia (e.g. Omnipod) return total_matched=0.",
+      "Query the official VZP Group 05 reimbursement catalog (pumps, sensors, transmitters, signal codes, strips, meters, pens) sorted with primary devices ahead of consumables and newer generations first. Includes pack_size, unit_reimbursement_czk, and reimbursement_tier2_czk. Informational only; products outside VZP Group 05 (e.g. Omnipod) return total_matched=0.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -402,9 +413,10 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         ...pageParams(150, 40, 5000),
       },
     },
-    outputSchema: pagedOutput("rows", ["kind", "region", "provisional"], {
+    outputSchema: pagedOutput("rows", ["kind", "region", "resolved_region_name", "provisional"], {
       kind: { type: "string" },
       region: { type: "string" },
+      resolved_region_name: { type: "string" },
       year: { type: "integer" },
       months_covered: { type: "integer" },
       provisional: { type: "boolean" },
@@ -469,7 +481,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         filters: {
           type: "object",
           description:
-            "Optional { column: value } map validated against src/schemas.ts (code/enum/numeric/boolean columns match strictly; name columns prefer exact match before word/substring match).",
+            "Optional { column: value } map validated against src/schemas.ts (code/enum/numeric/boolean columns match strictly; name columns prefer exact match before word/substring match and report excluded partial matches in caveats).",
         },
         sort_by: {
           type: "string",

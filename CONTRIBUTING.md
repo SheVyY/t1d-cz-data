@@ -30,15 +30,17 @@ pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier (
 ```
 
 - **K úpravě kódu, testů, dokumentace, webu (`docs/`) nebo grafů nepotřebujete stahovat surová data ÚZIS.** Zpracované tabulky jsou v repozitáři, takže `pnpm validate` i `pnpm render:charts` běží okamžitě offline.
-- **Jen když měníte parsování surových registrů ÚZIS/VZP:** spusťte `pnpm refresh` (šetrně stáhne ~485 MB oficiálních souborů do `.local/raw/`, přepočítá všech 42 tabulek, standardy, reporty i SVG grafy). Pro rychlou kontrolu změn zdrojů bez stahování použijte `pnpm probe:sources`.
+- **Jen když měníte parsování surových registrů ÚZIS/VZP/SÚKL:** spusťte `pnpm refresh` (šetrně stáhne asi 1,5 GB oficiálních souborů do `.local/raw/`, z toho asi 750 MB jen pro ÚZIS a VZP, a přepočítá všech 42 tabulek, standardy, reporty i SVG grafy). Pro rychlou kontrolu změn zdrojů bez stahování použijte `pnpm probe:sources`.
 - **Když upravíte schéma v `src/schemas.ts`:** spusťte `pnpm export:standards` (přegeneruje CSVW, `datapackage.json`, `catalog.dcat.jsonld`, Parquet, Excel a `data/SHA256SUMS`).
 - **Když upravíte graf v `visualizations/*.vl.json`:** spusťte `pnpm render:charts`.
-- **Živá kontrola zákonů a externích faktů:** spusťte `pnpm verify:sources` (ověřuje platné znění a citované paragrafy na `e-sbirka.cz` a EUR-Lex i obsah klíčových externích stránek).
+- **Živá kontrola zákonů a externích faktů:** spusťte `pnpm verify:sources` (ověřuje platné znění a citované paragrafy na `e-sbirka.gov.cz` a EUR-Lex i obsah klíčových externích stránek).
 - **Kontrola tajemství:** pokud máte lokálně `gitleaks`, můžete spustit `pnpm scan:secrets` (volitelné; v CI běží vždy automaticky).
+
+> **Poznámka k historii odkazů:** čísla Issue a Pull Requestů do `#29` uváděná ve starších záznamech `CHANGELOG.md`, `DATA_CHANGELOG.md` a dokumentaci patří do soukromé vývojové historie před veřejným vydáním `v1.0.0`.
 
 ## Stabilní kontrakt pro externí odběratele dat
 
-Externí weby, datové analýzy a aplikace mohou číst vybrané soubory přímo s ověřením kontrolního součtu proti `data/SHA256SUMS`. Soubory, pole, kohorty a konstanty v seznamu níže jsou v rámci verze `v1.x` stabilní (Issue #218). Přejmenování vyžaduje novou hlavní verzi `v2.0`. Změna typu nebo nově povolená hodnota `null` je zlomová změna: uvádí se v `CHANGELOG.md` v části Změněno (zlomové / schéma) a mění se s ní i specifikace `tests/contract-spec.ts`. Seznam odpovídá tomu, co čte web Život s jedničkou, a hlídají ho testy `tests/contracts-website.test.ts` a `tests/contracts.test.ts`.
+Externí weby, datové analýzy a aplikace mohou číst vybrané soubory přímo s ověřením kontrolního součtu proti `data/SHA256SUMS`. Soubory, pole, kohorty a konstanty v seznamu níže jsou v rámci verze `v1.x` stabilní (Issue #218). Přejmenování vyžaduje novou hlavní verzi `v2.0`. Změna typu nebo nově povolená hodnota `null` je zlomová změna: uvádí se v `CHANGELOG.md` v části Změněno (zlomové / schéma) a mění se s ní i specifikace `tests/contract-spec.ts`. Odebraný sloupec dostává před odstraněním alespoň jedno minor vydání označené jako zastaralé a každá věcná oprava publikovaného čísla se oznamuje samostatnou položkou v `DATA_CHANGELOG.md` i v poznámkách k vydání. Seznam odpovídá tomu, co čte web Život s jedničkou, a hlídají ho testy `tests/contracts-website.test.ts` a `tests/contracts.test.ts`.
 
 U každého pole je datový typ. Otazník za typem znamená, že hodnota může být `null` (skrytá buňka menší než 5 nebo údaj, který ve zdroji chybí). Typy a `null` se ověřují na každém řádku. Seznam mezi značkami se generuje ze specifikace `tests/contract-spec.ts`; když se od ní liší, test selže a vypíše správné znění.
 

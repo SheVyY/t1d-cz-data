@@ -194,7 +194,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-ndr-onset-adoption" || dataset === "t1d-ndr-onset-adoption-by-sex") {
     caveats.push(
-      "ONSET METHODOLOGY & 2022 SPIKE: Uses a 3-year washout (2010-2012); late-year diagnoses (Oct-Dec) often start pump therapy in Y+1 (2025 Y+1 is right-censored null; pct_*_y1 uses observed_y1 denominator). Year 2022 is elevated (includes Ukrainian children with pre-existing T1D entering Czech public insurance), but NDR carries no nationality field so exact share cannot be separated; never present 2022 as a pure domestic incidence surge."
+      "ONSET METHODOLOGY & 2022 SPIKE: Uses a 3-year washout (2010-2012); late-year diagnoses (Oct-Dec) often start pump therapy in Y+1 (2025 Y+1 is right-censored null; pct_*_y1 uses observed_y1 denominator). Year 2022 (n = 754) likely includes children newly entering Czech public health insurance that year, but NDR records neither reason nor nationality so this cannot be verified from register data; never present 2022 as a pure jump in new diagnoses."
     );
   }
 
@@ -206,7 +206,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-ndr-transition") {
     caveats.push(
-      "REPEATED MEASURES & PER-PROTOCOL SCOPE: Rows pool patient-years (2020-2024, same person appears up to 5 times; do not run naive independence tests). sensor_dropped_next_year_pct is per-protocol conditional on staying in NDR next year (not ITT); cross-sectional age gradients mix birth-cohort effects and newly diagnosed young adults."
+      "REPEATED MEASURES & PER-PROTOCOL SCOPE: Rows pool patient-years (2020-2024, same person appears up to 5 times; do not run naive independence tests). sensor_dropped_next_year_pct is a next year without a reimbursed sensor among patients remaining in NDR (per-protocol, not ITT; self-pay sensors are outside the data and causality is not shown); cross-sectional age gradients mix birth-cohort effects and newly diagnosed young adults."
     );
   }
 
@@ -254,7 +254,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-ndr-strict-insulin-only") {
     caveats.push(
-      "LOOKBACK ARTIFACT: The decline from 63,222 (2010, prior_history_years=0) to 34,294 (2025, prior_history_years=15) is a therapy-history lookback artifact, NOT falling T1D prevalence. Use only the latest year as the strict cross-sectional T1D estimate (plausible range ~32k-42k; excludes ~17.2% of pump users with prior oral antidiabetics/GLP-1)."
+      "LOOKBACK ARTIFACT: The decline from 63,222 (2010, prior_history_years=0) to 34,294 (2025, prior_history_years=15) is a therapy-history lookback artifact, NOT falling T1D prevalence. Use only the latest year as the strict cross-sectional T1D estimate (orientational span ~32k-42k covering cited estimates 33.2k-38.6k with reserve for adults outside the strict definition, not a statistical CI; excludes ~17.2% of pump users with prior oral antidiabetics/GLP-1)."
     );
   }
 

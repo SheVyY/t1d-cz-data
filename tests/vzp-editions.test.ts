@@ -1,18 +1,21 @@
 // The edition list of the VZP reimbursement changelog (#229): the date each edition applies from,
 // read from the codebook itself, and the merge that keeps "compared" from being lost between runs.
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import writeXlsxFile from "write-excel-file/node";
+import { diffVzpCatalogues, WATCHED_DIABETES_CATEGORIES } from "../src/vzp-diff.ts";
+import { buildVzpChangelogRows, type VzpChangelogRow } from "../src/vzp-changelog.ts";
 import {
   editionsAfterRun,
   mergeVzpEditions,
   parseKnownVzpEditions,
   type VzpEdition,
 } from "../src/vzp-editions.ts";
-import { newestVzpValidityDate, readVzpEditionDate } from "../src/vzp.ts";
+import { newestVzpValidityDate, parseVzpDiabetesXlsx, readVzpEditionDate } from "../src/vzp.ts";
 
 const url = (version: number) =>
   `https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt${version}p.xlsx`;
@@ -121,4 +124,67 @@ test("a run marks the newer file compared, and the older one only if rows or the
   assert.deepEqual(editionsAfterRun([], [], { previous: null, current: run.current }), [
     edition(1152, "2026-12-01", true),
   ]);
+});
+
+test("published VZP changelog includes edition 1150, all compared sources, and matches raw catalog diff (#42)", async () => {
+  const root = process.cwd();
+  const ch = JSON.parse(
+    await readFile(path.join(root, "data/processed/vzp-reimbursement-changelog.json"), "utf8")
+  ) as {
+    sources: string[];
+    editions: VzpEdition[];
+    rows: VzpChangelogRow[];
+  };
+
+  const editionVersions = new Set(ch.editions.map((e) => e.version));
+  for (const row of ch.rows) {
+    if (row.previous_version !== null) {
+      assert.ok(
+        editionVersions.has(row.previous_version),
+        `missing edition ${row.previous_version}`
+      );
+    }
+    if (row.current_version !== null) {
+      assert.ok(editionVersions.has(row.current_version), `missing edition ${row.current_version}`);
+    }
+  }
+  assert.equal(
+    ch.sources.length,
+    2,
+    "sources[] keeps the latest [older, newer] comparison pair (v1.x contract)"
+  );
+  for (const ed of ch.editions) {
+    assert.match(ed.url, new RegExp(`pzt${ed.version}p\\.xlsx$`));
+  }
+
+  assert.ok(editionVersions.has(1150), "edition 1150 must be present in editions[]");
+  const codes1150 = new Set(
+    ch.rows
+      .filter((r) => r.previous_version === 1150 && r.current_version === 1151)
+      .map((r) => r.vzp_code)
+  );
+  for (const code of ["5002618", "5003012", "5011839", "5014034", "5014035"]) {
+    assert.ok(codes1150.has(code), `missing 1150->1151 code ${code}`);
+  }
+
+  const prevXlsx = path.join(root, ".local/raw/vzp-pzt-prev.xlsx");
+  const currXlsx = path.join(root, ".local/raw/vzp-pzt-poukaz.xlsx");
+  if (existsSync(prevXlsx) && existsSync(currXlsx)) {
+    const [prevRows, currRows] = await Promise.all([
+      parseVzpDiabetesXlsx(prevXlsx),
+      parseVzpDiabetesXlsx(currXlsx),
+    ]);
+    const fresh = buildVzpChangelogRows(
+      diffVzpCatalogues(prevRows, currRows, WATCHED_DIABETES_CATEGORIES),
+      { previousVersion: 1151, currentVersion: 1152 }
+    );
+    const published1152 = ch.rows.filter(
+      (r) => r.previous_version === 1151 && r.current_version === 1152
+    );
+    assert.equal(published1152.length, fresh.length, "1151->1152 row count must match live diff");
+    assert.deepEqual(
+      published1152.map((r) => `${r.change_type}:${r.vzp_code}:${r.changed_field}`).sort(),
+      fresh.map((r) => `${r.change_type}:${r.vzp_code}:${r.changed_field}`).sort()
+    );
+  }
 });

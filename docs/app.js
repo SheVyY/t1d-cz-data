@@ -767,7 +767,8 @@ function selectSensorInCalculator(vzpCode) {
     const rect = calcPanel.getBoundingClientRect();
     const alreadyInView = rect.top >= 48 && rect.top < window.innerHeight * 0.55;
     if (!alreadyInView) {
-      calcPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      calcPanel.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     }
   }
   if (calcPanel) {
@@ -956,10 +957,14 @@ const vzpExportBtn = document.getElementById("vzp-export-csv");
 
 function selectVzpCategory(cat, opts = {}) {
   activeVzpCategory = cat;
+  const vzpPanel = document.getElementById("vzp-catalog-panel");
   for (const tab of vzpTabButtons) {
     const selected = tab.getAttribute("data-vzp-category") === cat;
     tab.setAttribute("aria-selected", selected ? "true" : "false");
     tab.setAttribute("tabindex", selected ? "0" : "-1");
+    if (selected && vzpPanel && tab.id) {
+      vzpPanel.setAttribute("aria-labelledby", tab.id);
+    }
   }
   if (vzpCategorySelect) vzpCategorySelect.value = cat;
   renderVzpRows();
@@ -2165,6 +2170,8 @@ function enhanceCustomSelect(selectEl) {
   selectEl.parentNode.insertBefore(wrapper, selectEl);
   wrapper.appendChild(selectEl);
 
+  const cselectBaseId = selectEl.id || `cselect-${Math.random().toString(36).slice(2, 8)}`;
+
   const trigger = document.createElement("button");
   trigger.type = "button";
   trigger.className = "cselect-trigger";
@@ -2175,16 +2182,21 @@ function enhanceCustomSelect(selectEl) {
     (selectEl.id && document.querySelector(`label[for="${selectEl.id}"]`)) ||
     selectEl.closest("label")?.querySelector("span");
   const accessibleName = labelEl ? (labelEl.textContent || "").trim() : "";
-  if (accessibleName) trigger.setAttribute("aria-label", accessibleName);
 
   const labelWrap = document.createElement("span");
   labelWrap.className = "cselect-trigger-label";
+  labelWrap.id = `${cselectBaseId}-value`;
   const titleSpan = document.createElement("span");
   titleSpan.className = "cselect-trigger-title";
   const metaSpan = document.createElement("span");
   metaSpan.className = "cselect-trigger-meta";
   labelWrap.append(titleSpan, document.createTextNode(" "), metaSpan);
   trigger.append(labelWrap, createSvgIcon("M4.25 6.25L8 10L11.75 6.25", "cselect-chevron"));
+
+  if (labelEl && accessibleName) {
+    if (!labelEl.id) labelEl.id = `${cselectBaseId}-label`;
+    trigger.setAttribute("aria-labelledby", `${labelEl.id} ${labelWrap.id}`);
+  }
 
   const popover = document.createElement("div");
   popover.className = "cselect-popover";
@@ -2232,8 +2244,6 @@ function enhanceCustomSelect(selectEl) {
     if (openCustomSelectCloser === closeMenu) openCustomSelectCloser = null;
     if (restoreFocus) trigger.focus();
   };
-
-  const cselectBaseId = selectEl.id || `cselect-${Math.random().toString(36).slice(2, 8)}`;
 
   const setActive = (idx, moveFocus = false) => {
     if (visibleButtons.length === 0) {
@@ -2358,13 +2368,6 @@ function enhanceCustomSelect(selectEl) {
     const selectedMeta = selectedOpt ? selectedOpt.getAttribute("data-meta") || "" : "";
     titleSpan.textContent = selectedTitle;
     metaSpan.textContent = selectedMeta;
-    if (accessibleName) {
-      const visibleParts = [selectedTitle, selectedMeta].filter(Boolean).join(" ");
-      trigger.setAttribute(
-        "aria-label",
-        visibleParts ? `${accessibleName}: ${visibleParts}` : accessibleName
-      );
-    }
     trigger.disabled = Boolean(selectEl.disabled);
     if (!popover.hidden) renderOptions(searchBox.value);
   };

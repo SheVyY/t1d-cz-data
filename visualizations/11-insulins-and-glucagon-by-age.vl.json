@@ -3,12 +3,12 @@
   "title": {
     "text": "Moderní inzuliny a hrazený glukagon podle věku (0–39 let, 2025)",
     "subtitle": [
-      "ÚZIS NR-04-80 (2025, jen výdeje hrazené ze ZP, bez omezení dg.) · CC BY 4.0",
-      "Hodnoty nikdy nesčítejte napříč přípravky · Dospělí často hradí Baqsimi mimo ZP (SPC 4+ let)"
+      "ÚZIS NR-04-80 (2025, jen hrazené výdeje, bez omezení dg.) · 1 název SÚKL na pruh · CC BY 4.0",
+      "Hodnoty nesčítejte napříč přípravky · Jiné formy téže značky (pero vs. lahvička) jsou zvlášť"
     ],
     "anchor": "start"
   },
-  "description": "Dvoupanelový graf hrazených moderních inzulinů a záchranného glukagonu u věkových skupin 0–9, 10–19, 20–29 a 30–39 let v roce 2025 (ÚZIS NR-04-80, rok_nazev_vek). Horní panel srovnává nejčastější moderní bazály (Tresiba, Toujeo, Lantus SoloStar) a ultra-rychlé/rychlé bolusy (Fiasp, Lyumjev, NovoRapid); dolní panel ukazuje hrazený injekční GlucaGen HypoKit vs. nosní Baqsimi (u dospělých jde většina Baqsimi na samoplátcovský recept mimo data ÚZIS).",
+  "description": "Dvoupanelový graf hrazených moderních inzulinů a záchranného glukagonu u věkových skupin 0–9, 10–19, 20–29 a 30–39 let v roce 2025 (ÚZIS NR-04-80, rok_nazev_vek). Každý pruh představuje jeden vybraný registrovaný název SÚKL (nejčastější formy podle počtu pacientů; u značek Lantus, Fiasp, Lyumjev a NovoRapid jsou jiná balení či pera vedena pod samostatnými názvy SÚKL a nejsou v pruhu sečtena, Tresiba a Toujeo sdružují 2 síly/balení pod stejným názvem SÚKL). Dolní panel ukazuje hrazený injekční GlucaGen HypoKit (1 mg, 1+1 ml) vs. nosní Baqsimi (3 mg, 1 dávka; u dospělých jde většina Baqsimi na samoplátcovský recept mimo data ÚZIS).",
   "data": {
     "url": "../data/processed/t1d-insulins-products-by-age.csv",
     "format": {
@@ -22,10 +22,8 @@
     }
   },
   "transform": [
-    { "filter": "datum.max_quarter === 4" },
-    { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_full_year" }] },
     {
-      "filter": "datum.year == datum.latest_full_year && indexof(['0-9','10-19','20-29','30-39'], datum.age_group) >= 0"
+      "filter": "datum.year === 2025 && datum.max_quarter === 4 && indexof(['0-9','10-19','20-29','30-39'], datum.age_group) >= 0"
     }
   ],
   "spacing": 22,
@@ -49,7 +47,7 @@
           "filter": "indexof(['TRESIBA','TOUJEO','LANTUS SOLOSTAR','FIASP FLEXTOUCH','FIASP PENFILL','LYUMJEV','NOVORAPID PENFILL'], datum.medicine_name) >= 0"
         },
         {
-          "calculate": "datum.medicine_name === 'TRESIBA' ? 'Tresiba' : datum.medicine_name === 'TOUJEO' ? 'Toujeo' : datum.medicine_name === 'LANTUS SOLOSTAR' ? 'Lantus SoloStar' : datum.medicine_name === 'FIASP FLEXTOUCH' ? 'Fiasp FlexTouch' : datum.medicine_name === 'FIASP PENFILL' ? 'Fiasp Penfill' : datum.medicine_name === 'LYUMJEV' ? 'Lyumjev' : 'NovoRapid Penfill'",
+          "calculate": "datum.medicine_name === 'TRESIBA' ? 'Tresiba (100/200 U/ml)' : datum.medicine_name === 'TOUJEO' ? 'Toujeo (300 U/ml)' : datum.medicine_name === 'LANTUS SOLOSTAR' ? 'Lantus SoloStar 5×3 ml' : datum.medicine_name === 'FIASP FLEXTOUCH' ? 'Fiasp FlexTouch 5×3 ml' : datum.medicine_name === 'FIASP PENFILL' ? 'Fiasp Penfill 5×3 ml' : datum.medicine_name === 'LYUMJEV' ? 'Lyumjev 1×10 ml lahv.' : 'NovoRapid Penfill 5×3 ml'",
           "as": "pripravek"
         }
       ],
@@ -59,15 +57,15 @@
           "field": "pripravek",
           "type": "nominal",
           "title": null,
-          "axis": { "labelLimit": 200 },
+          "axis": { "labelLimit": 240 },
           "sort": [
-            "Tresiba",
-            "Toujeo",
-            "Lantus SoloStar",
-            "Fiasp FlexTouch",
-            "Fiasp Penfill",
-            "Lyumjev",
-            "NovoRapid Penfill"
+            "Tresiba (100/200 U/ml)",
+            "Toujeo (300 U/ml)",
+            "Lantus SoloStar 5×3 ml",
+            "Fiasp FlexTouch 5×3 ml",
+            "Fiasp Penfill 5×3 ml",
+            "Lyumjev 1×10 ml lahv.",
+            "NovoRapid Penfill 5×3 ml"
           ]
         },
         "yOffset": {
@@ -119,7 +117,7 @@
           "filter": "indexof(['GLUCAGEN HYPOKIT','BAQSIMI'], datum.medicine_name) >= 0"
         },
         {
-          "calculate": "datum.medicine_name === 'BAQSIMI' ? 'Baqsimi (nosní, ZP)' : 'GlucaGen (injekční)'",
+          "calculate": "datum.medicine_name === 'BAQSIMI' ? 'Baqsimi 3 mg (1×, ZP)' : 'GlucaGen 1 mg (1+1 ml)'",
           "as": "glukagon"
         }
       ],
@@ -129,8 +127,8 @@
           "field": "glukagon",
           "type": "nominal",
           "title": null,
-          "axis": { "labelLimit": 220 },
-          "sort": ["GlucaGen (injekční)", "Baqsimi (nosní, ZP)"]
+          "axis": { "labelLimit": 240 },
+          "sort": ["GlucaGen 1 mg (1+1 ml)", "Baqsimi 3 mg (1×, ZP)"]
         },
         "yOffset": {
           "field": "age_group",

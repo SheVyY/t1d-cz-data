@@ -9,13 +9,13 @@ FROM read_parquet('data/parquet/t1d-ndr-transition.parquet')
 WHERE sex = 'male'
 ORDER BY age;
 
--- 2. Krajské rozdíly u dětí a dospívajících 0-19 let čistě na inzulinu v nejnovějším uzavřeném roce
-SELECT region_name, suppression_flag, patients, pct_pump, pct_any_sensor
+-- 2. Krajské přehledy u dětí a dospívajících 0-19 let čistě na inzulinu v nejnovějším uzavřeném roce (řazeno podle kraje, s 95% Wilsonovým CI bez žebříčků)
+SELECT region_name, suppression_flag, patients, pct_pump, pct_pump_ci_low, pct_pump_ci_high, pct_any_sensor
 FROM read_parquet('data/parquet/t1d-ndr-by-region.parquet')
 WHERE year = (SELECT MAX(year) FROM read_parquet('data/parquet/t1d-ndr-by-region.parquet'))
   AND cohort = 'youth_0_19_insulin_only'
   AND region_code <> 'CZ099'
-ORDER BY pct_pump DESC NULLS LAST;
+ORDER BY region_name;
 
 -- 3. Hrazené CGM senzory s přepočtem na 1 kus (pack_size = MJD) a sdruženým ročním limitem ÚHS 2026 (s 12% DPH)
 SELECT vzp_code, name, manufacturer_name, reimbursement_group, pack_size, unit_reimbursement_czk, unit_max_copay_czk, annual_uhs_limit_czk

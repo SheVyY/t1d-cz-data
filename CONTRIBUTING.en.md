@@ -32,15 +32,17 @@ pnpm validate       # tests + coverage floor + TypeScript + Prettier (about 15 s
 ```
 
 - **To change code, tests, documentation, the website (`docs/`) or charts, you do not need the raw ÚZIS data.** The processed tables are in the repository, so `pnpm validate` and `pnpm render:charts` run offline right away.
-- **Only when you change how raw ÚZIS or VZP registers are parsed:** run `pnpm refresh` (it downloads about 485 MB of official files into `.local/raw/` at a polite pace and recomputes all 42 tables, the standards, the reports and the SVG charts). To check for source changes without downloading, use `pnpm probe:sources`.
+- **Only when you change how raw ÚZIS, VZP or SÚKL registers are parsed:** run `pnpm refresh` (it downloads about 1.5 GB of official files into `.local/raw/`, roughly 750 MB for ÚZIS and VZP alone, at a polite pace and recomputes all 42 tables, the standards, the reports and the SVG charts). To check for source changes without downloading, use `pnpm probe:sources`.
 - **When you change a schema in `src/schemas.ts`:** run `pnpm export:standards` (it regenerates CSVW, `datapackage.json`, `catalog.dcat.jsonld`, Parquet, Excel and `data/SHA256SUMS`).
 - **When you change a chart in `visualizations/*.vl.json`:** run `pnpm render:charts`.
-- **Live check of laws and external facts:** run `pnpm verify:sources` (it checks the current wording and the cited sections on `e-sbirka.cz` and EUR-Lex, and the content of key external pages).
+- **Live check of laws and external facts:** run `pnpm verify:sources` (it checks the current wording and the cited sections on `e-sbirka.gov.cz` and EUR-Lex, and the content of key external pages).
 - **Secret scan:** if you have `gitleaks` installed, you can run `pnpm scan:secrets` (optional; CI always runs it).
+
+> **Note on issue history:** Issue and Pull Request numbers up to `#29` cited in older `CHANGELOG.md`, `DATA_CHANGELOG.md`, and documentation entries refer to private pre-release history before public release `v1.0.0`.
 
 ## Stable contract for data reusers
 
-External websites, analyses and apps can read selected files directly and check them against `data/SHA256SUMS`. The files, fields, cohorts and constants in the contract are stable within version `v1.x`. A rename needs a new major version `v2.0`. A type change, or a field that may newly be `null`, is a breaking change: it is listed in `CHANGELOG.md` and the specification `tests/contract-spec.ts` changes with it.
+External websites, analyses and apps can read selected files directly and check them against `data/SHA256SUMS`. The files, fields, cohorts and constants in the contract are stable within version `v1.x`. A rename needs a new major version `v2.0`. A type change, or a field that may newly be `null`, is a breaking change: it is listed in `CHANGELOG.md` and the specification `tests/contract-spec.ts` changes with it. Removed columns receive at least one minor deprecation release before removal, and every substantive correction to a published figure is announced in `DATA_CHANGELOG.md` and release notes.
 
 The full list of files and fields is kept in one place, in the [Czech version of this file](./CONTRIBUTING.md#stabilní-kontrakt-pro-externí-odběratele-dat). It is generated from `tests/contract-spec.ts`, and the file paths, field names and types are the same in every language.
 

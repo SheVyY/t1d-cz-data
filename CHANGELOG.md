@@ -2,7 +2,7 @@
 
 Významné změny zpracování dat, validací, standardů a infrastruktury repozitáře `t1d-cz-data` ve formátu [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/). Změny v samotných datových snímcích a verzích zdrojů ÚZIS / ČSÚ / VZP automaticky sleduje [`DATA_CHANGELOG.md`](./DATA_CHANGELOG.md).
 
-**Zásada zlomových změn pro odběratele (`v1.x`, Issue #218):** přidání nového sloupce nebo nové tabulky není zlomové. Přejmenování souboru, kohorty či sloupce nebo změna datového typu (např. `number` na `number | null` kvůli `< 5` SDC) se vždy výslovně uvádí níže v sekci **Změněno (zlomové / schéma)** a vyžaduje aktualizaci verze a testu `tests/contracts.test.ts`.
+**Zásada zlomových změn pro odběratele (`v1.x`, Issue #218):** přidání nového sloupce nebo nové tabulky není zlomové. Přejmenování souboru, kohorty či sloupce nebo změna datového typu (např. `number` na `number | null` kvůli `< 5` SDC) se vždy výslovně uvádí níže v sekci **Změněno (zlomové / schéma)** a vyžaduje aktualizaci verze a testu `tests/contracts.test.ts`. Čísla Issue a Pull Requestů do `#29` ve starších záznamech patří do soukromé historie před veřejným vydáním `v1.0.0`.
 
 ## [Unreleased]
 

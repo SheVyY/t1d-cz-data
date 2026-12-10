@@ -22,7 +22,7 @@ print(
     ].to_string(index=False)
 )
 
-# 2. Krajské rozdíly u dětí 0-19 let čistě na inzulinu v nejnovějším dostupném roce
+# 2. Krajské přehledy u dětí 0-19 let čistě na inzulinu v nejnovějším dostupném roce (řazeno abecedně, s 95% Wilsonovým CI bez žebříčků)
 # Poznámka: NaN v pct_pump / pct_any_sensor označuje ochranu malých buněk (< 5 SDC, viz suppression_flag).
 regions = pd.read_parquet(PARQUET_DIR / "t1d-ndr-by-region.parquet")
 latest_year = int(regions["year"].max())
@@ -30,12 +30,20 @@ youth = regions[
     (regions["year"] == latest_year)
     & (regions["cohort"] == "youth_0_19_insulin_only")
     & (regions["region_code"] != "CZ099")
-].sort_values("pct_pump", ascending=False, na_position="last")
+].sort_values("region_name", ascending=True, na_position="last")
 
-print(f"\n=== Krajské rozdíly u mládeže 0-19 čistě na inzulinu ({latest_year}) ===")
+print(f"\n=== Krajské přehledy u mládeže 0-19 čistě na inzulinu ({latest_year}) ===")
 print(
     youth[
-        ["region_name", "suppression_flag", "patients", "pct_pump", "pct_any_sensor"]
+        [
+            "region_name",
+            "suppression_flag",
+            "patients",
+            "pct_pump",
+            "pct_pump_ci_low",
+            "pct_pump_ci_high",
+            "pct_any_sensor",
+        ]
     ].to_string(index=False)
 )
 

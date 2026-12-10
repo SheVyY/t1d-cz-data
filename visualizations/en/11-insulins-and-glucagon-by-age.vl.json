@@ -3,12 +3,12 @@
   "title": {
     "text": "Modern insulins and reimbursed glucagon by age (ages 0–39, 2025)",
     "subtitle": [
-      "ÚZIS NR-04-80 (2025, publicly reimbursed fills only, all diagnoses) · CC BY 4.0",
-      "Never sum unique patients across brands · Adults often self-pay nasal Baqsimi (SmPC 4+ yrs)"
+      "ÚZIS NR-04-80 (2025, publicly reimbursed fills only, all diagnoses) · 1 SÚKL name per bar · CC BY 4.0",
+      "Never sum across products · Other forms of the same brand (pen vs. vial) are listed separately"
     ],
     "anchor": "start"
   },
-  "description": "Two-panel view of reimbursed modern insulins and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80): top panel shows major basal and rapid/ultra-rapid bolus insulins; bottom panel compares reimbursed injectable GlucaGen vs. nasal Baqsimi.",
+  "description": "Two-panel view of reimbursed modern insulins and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; adults mostly self-pay).",
   "data": {
     "url": "../../data/processed/t1d-insulins-products-by-age.csv",
     "format": {
@@ -23,19 +23,7 @@
   },
   "transform": [
     {
-      "filter": "datum.max_quarter === 4"
-    },
-    {
-      "joinaggregate": [
-        {
-          "op": "max",
-          "field": "year",
-          "as": "latest_full_year"
-        }
-      ]
-    },
-    {
-      "filter": "datum.year == datum.latest_full_year && indexof(['0-9','10-19','20-29','30-39'], datum.age_group) >= 0"
+      "filter": "datum.year === 2025 && datum.max_quarter === 4 && indexof(['0-9','10-19','20-29','30-39'], datum.age_group) >= 0"
     },
     {
       "calculate": "datum.substance_name === 'inzulin degludek' ? 'insulin degludec' : datum.substance_name === 'inzulin glargin' ? 'insulin glargine' : datum.substance_name === 'inzulin aspart' ? 'insulin aspart' : datum.substance_name === 'inzulin lispro' ? 'insulin lispro' : datum.substance_name === 'glukagon' ? 'glucagon' : datum.substance_name",
@@ -54,7 +42,7 @@
   "vconcat": [
     {
       "title": {
-        "text": "Major modern basal & bolus insulins (2025)",
+        "text": "Selected modern basal & bolus insulin products (2025)",
         "anchor": "start",
         "fontSize": 12.5,
         "fontWeight": 600,
@@ -67,7 +55,7 @@
           "filter": "indexof(['TRESIBA','TOUJEO','LANTUS SOLOSTAR','FIASP FLEXTOUCH','FIASP PENFILL','LYUMJEV','NOVORAPID PENFILL'], datum.medicine_name) >= 0"
         },
         {
-          "calculate": "datum.medicine_name === 'TRESIBA' ? 'Tresiba' : datum.medicine_name === 'TOUJEO' ? 'Toujeo' : datum.medicine_name === 'LANTUS SOLOSTAR' ? 'Lantus SoloStar' : datum.medicine_name === 'FIASP FLEXTOUCH' ? 'Fiasp FlexTouch' : datum.medicine_name === 'FIASP PENFILL' ? 'Fiasp Penfill' : datum.medicine_name === 'LYUMJEV' ? 'Lyumjev' : 'NovoRapid Penfill'",
+          "calculate": "datum.medicine_name === 'TRESIBA' ? 'Tresiba (100/200 U/ml)' : datum.medicine_name === 'TOUJEO' ? 'Toujeo (300 U/ml)' : datum.medicine_name === 'LANTUS SOLOSTAR' ? 'Lantus SoloStar 5×3 ml' : datum.medicine_name === 'FIASP FLEXTOUCH' ? 'Fiasp FlexTouch 5×3 ml' : datum.medicine_name === 'FIASP PENFILL' ? 'Fiasp Penfill 5×3 ml' : datum.medicine_name === 'LYUMJEV' ? 'Lyumjev 1×10 ml vial' : 'NovoRapid Penfill 5×3 ml'",
           "as": "pripravek"
         }
       ],
@@ -81,16 +69,16 @@
           "type": "nominal",
           "title": null,
           "axis": {
-            "labelLimit": 200
+            "labelLimit": 240
           },
           "sort": [
-            "Tresiba",
-            "Toujeo",
-            "Lantus SoloStar",
-            "Fiasp FlexTouch",
-            "Fiasp Penfill",
-            "Lyumjev",
-            "NovoRapid Penfill"
+            "Tresiba (100/200 U/ml)",
+            "Toujeo (300 U/ml)",
+            "Lantus SoloStar 5×3 ml",
+            "Fiasp FlexTouch 5×3 ml",
+            "Fiasp Penfill 5×3 ml",
+            "Lyumjev 1×10 ml vial",
+            "NovoRapid Penfill 5×3 ml"
           ]
         },
         "yOffset": {
@@ -100,7 +88,7 @@
         "x": {
           "field": "unique_patients_name_year",
           "type": "quantitative",
-          "title": "Unique insured (each brand separately)",
+          "title": "Unique insured (each SÚKL product separately)",
           "scale": {
             "zero": true
           },
@@ -125,7 +113,7 @@
           {
             "field": "pripravek",
             "type": "nominal",
-            "title": "Brand"
+            "title": "Product (pack)"
           },
           {
             "field": "substance_name_en",
@@ -161,7 +149,7 @@
           "filter": "indexof(['GLUCAGEN HYPOKIT','BAQSIMI'], datum.medicine_name) >= 0"
         },
         {
-          "calculate": "datum.medicine_name === 'BAQSIMI' ? 'Baqsimi (nasal, covered)' : 'GlucaGen (injectable)'",
+          "calculate": "datum.medicine_name === 'BAQSIMI' ? 'Baqsimi 3 mg (1×, cov.)' : 'GlucaGen 1 mg (1+1 ml)'",
           "as": "glukagon"
         }
       ],
@@ -175,9 +163,9 @@
           "type": "nominal",
           "title": null,
           "axis": {
-            "labelLimit": 220
+            "labelLimit": 240
           },
-          "sort": ["GlucaGen (injectable)", "Baqsimi (nasal, covered)"]
+          "sort": ["GlucaGen 1 mg (1+1 ml)", "Baqsimi 3 mg (1×, cov.)"]
         },
         "yOffset": {
           "field": "age_group",
@@ -208,7 +196,7 @@
           {
             "field": "glukagon",
             "type": "nominal",
-            "title": "Brand"
+            "title": "Product (pack)"
           },
           {
             "field": "age_group",

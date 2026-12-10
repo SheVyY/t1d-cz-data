@@ -46,14 +46,14 @@ Při převzetí nebo citování dat prosím uveďte zpracování i primární zd
      Kyseľová A., Menšíková K., Jarkovský J., Klika P., Šanca O., Benešová K., Klimeš D.,
      Mužík J., Komenda M., Dušek L., „Hrazené zdravotní služby: Hospitalizační případy akutní
      péče pro čtyřznakové diagnózy“, ÚZIS ČR / NZIP, ISSN 2695-0340
-     (https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs).
+     (https://www.nzip.cz/data/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-otevrena-data).
      Provedené úpravy: filtrování hlavní 4znakové diagnózy E10.0–E10.9, agregace podle let,
      4 věkových pásem, pohlaví a operací a statistická ochrana malých buněk (< 5).
    - ÚZIS ČR (NRHZS NR-04-30, na NZIP licencováno CC BY 4.0,
      https://creativecommons.org/licenses/by/4.0/):
      Vysoudil M., Jarkovský J., Klika P., Klimeš D., Mužík J., Komenda M., Dušek L.,
      „Zdravotnické prostředky – kód, měsíc, pojišťovna“, ÚZIS ČR / NZIP, ISSN 2695-0340
-     (https://www.nzip.cz/clanek/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data).
+     (https://www.nzip.cz/data/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data).
      Provedené úpravy: filtrování skupiny typ = 05 (bez neinzulinových infuzních pump a 0-Kč
      signálních kódů), historická klasifikace kódů dle VZP PZT 2021–2026 a roční agregace
      balení a korunových úhrad (uhrada_ZP) napříč všemi 7 zdravotními pojišťovnami.

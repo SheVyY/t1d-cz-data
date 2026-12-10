@@ -62,3 +62,15 @@ test("the overview keeps the editorial rules: no em-dash, Czech text", async () 
   assert.ok(!raw.includes("—"), "no em-dashes");
   assert.match(raw, /fondu prevence/);
 });
+
+test("ČPZP explicitly separates the 2026 general deadline from the 2027 exception for Diabetes v rovnováze (#47)", async () => {
+  const funds = await loadPreventionFunds(ROOT, YEAR);
+  const cpzp = funds.insurers.find((i) => i.code === "205");
+  assert.ok(cpzp, "ČPZP (205) missing");
+  assert.equal(cpzp.claim_deadline, "2026-11-30");
+  assert.match(cpzp.claim_window, /30\.\s*11\.\s*2026/);
+  assert.match(cpzp.claim_window, /2027/);
+  assert.ok(cpzp.note && cpzp.note.includes("2027") && cpzp.note.includes("2026-12-09"));
+  const balance = cpzp.programs.find((p) => p.program === "Diabetes v rovnováze");
+  assert.ok(balance?.conditions.some((c) => c.includes("2027") && c.includes("30. 11. 2026")));
+});

@@ -141,7 +141,7 @@
         "titles": "quantity",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Vykázané množství (balení nebo kusy, sčitatelné)"
+        "dc:description": "Vykázané množství (v baleních, součet, zaokrouhleno na celé balení)"
       },
       {
         "name": "reimbursement_czk",

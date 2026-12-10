@@ -159,7 +159,7 @@
         "Eurostat LAU-1",
         "Czech VZP PZT Group 05"
       ],
-      "healthdcatap:numberOfRecords": 19,
+      "healthdcatap:numberOfRecords": 24,
       "dpv:hasPersonalData": "None (aggregated or catalog open data with < 5 SDC)",
       "prov:wasDerivedFrom": [
         {
@@ -179,11 +179,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 4046,
+          "dcat:byteSize": 5207,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "8050afc9462abda442798f7b31aaab66eb0c6bf614f573b0b62250d9b789b6fd"
+            "spdx:checksumValue": "a1de069ac9ba206b7a923cac5bfdd16cc5320752533d4931a882b99f059c5d43"
           }
         },
         {
@@ -195,7 +195,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/vzp-reimbursement-changelog.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 5489
+          "dcat:byteSize": 6085
         }
       ]
     },
@@ -1353,7 +1353,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-district.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 10299
+          "dcat:byteSize": 10503
         }
       ]
     },
@@ -1645,7 +1645,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 3878
+          "dcat:byteSize": 3943
         }
       ]
     },
@@ -1937,7 +1937,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption-by-sex.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 5253
+          "dcat:byteSize": 5362
         }
       ]
     },
@@ -2533,7 +2533,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-regional-rates-esp2013.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 20328
+          "dcat:byteSize": 20716
         }
       ]
     },
@@ -2612,7 +2612,7 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 8084
+          "dcat:byteSize": 8345
         }
       ]
     },

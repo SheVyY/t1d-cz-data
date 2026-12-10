@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "verified_at": "2026-12-05",
+  "verified_at": "2026-12-09",
   "note": "Příspěvky jsou dobrovolné a vyplácí se z fondu prevence, dokud má pojišťovna v daném roce peníze. Nabídka se může změnit i během roku, platí vždy stránka pojišťovny.",
   "scope": "Jen příspěvky, které pojišťovna výslovně váže na diabetes nebo ho jmenuje v seznamu toho, na co příspěvek jde. Obecné příspěvky pro všechny pojištěnce tu nejsou.",
   "insurers": [
@@ -72,9 +72,9 @@
       "short": "ČPZP",
       "name": "Česká průmyslová zdravotní pojišťovna",
       "overview_url": "https://www.cpzp.cz/preventivni-programy/2",
-      "claim_window": "Do 30. 11. 2026.",
+      "claim_window": "Běžné preventivní programy za rok 2026: doklad nejpozději do 3 měsíců od vystavení, příjem dokladů končí 30. 11. 2026. Výjimka: pilotní program Diabetes v rovnováze přijímá doklady z roku 2026 i z roku 2027 (např. při registraci v říjnu 2026 probíhá čerpání v březnu 2027).",
       "claim_deadline": "2026-11-30",
-      "note": null,
+      "note": "Lhůta 30. 11. 2026 platí pro vyúčtování běžných preventivních programů za rok 2026 (Diabetes děti a dospělí, doklady do 3 měsíců od vystavení). Pro program Diabetes v rovnováze platí samostatné pravidlo s možností dokladů a čerpání i v roce 2027 (ověřeno 2026-12-09 na cpzp.cz).",
       "programs": [
         {
           "program": "Diabetes (děti)",
@@ -120,6 +120,7 @@
             "Registrace u ČPZP aspoň 3 roky a platná preventivní prohlídka.",
             "Pohyb a regenerace, ne fyzioterapie a rehabilitace.",
             "Pilotní program pro nejvýš 2 000 lidí, registrace osobně na pobočce od 16. 2. 2026.",
+            "Doklad vystavený v roce 2026 nebo v roce 2027 (při registraci např. v říjnu 2026 probíhá čerpání v březnu 2027; obecný termín 30. 11. 2026 se na tento program nevztahuje).",
             "Zpráva s hodnotou glykovaného hemoglobinu nejvýš 6 měsíců stará."
           ],
           "source_url": "https://www.cpzp.cz/diabetici"

@@ -69,7 +69,7 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
       "Top: complications & pediatrics · Bottom: emergency, pharmacy, nutrition, OB/GYN & psychology",
     ],
     description:
-      "Sixteen-year trend of deduplicated unique patients billed with primary ICD-10 diagnosis E10 by contracted medical specialty in Czechia (2010–2025, ÚZIS NRHZS NR-04-79; excluding top fields 103 diabetology 53,353 and 705 ophthalmology 15,484 in 2025): top panel shows surgery 501 (4,961 to 1,900), neurology 209 (4,480 to 1,572), stable outpatient pediatrics 301 (1,229 to 1,234), angiology 102 (614 to 611), and nephrology 108 (1,192 to 418); bottom panel shows emergency departments 719 (374 in 2025), clinical pharmacy 006 (88 in 2020 to 220), dietitians 916 (6 in 2011 to 91), gynecology 603 (33 to 84), and clinical psychology 901 (26 patients under primary E10).",
+      "Sixteen-year trend of deduplicated unique patients billed with primary ICD-10 diagnosis E10 by contracted medical specialty in Czechia (2010–2025, ÚZIS NRHZS NR-04-79; excluding top fields 103 diabetology 53,353 and 705 ophthalmology 15,484 in 2025): top panel shows surgery 501 (4,961 to 1,900, possibly reflecting a shift away from older E10 coding in ages 60+), neurology 209 (4,480 to 1,572), stable outpatient pediatrics 301 (1,229 to 1,234), angiology 102 (614 to 611), and nephrology 108 (1,192 to 418); bottom panel shows emergency departments 719 (374 in 2025), clinical pharmacy 006 (88 in 2020 to 220), dietitians 916 (6 in 2011 to 91), gynecology 603 (33 to 84), and clinical psychology 901 (26 patients under primary E10).",
   },
   "24-ndr-women-men-by-age-2025.vl.json": {
     text: "Women and men with type 1 diabetes by age (estimate, 2025)",
@@ -88,7 +88,7 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
       "Per ÚZIS OIS-14-41, 53.7% of E10 diabetology patients also carry an E11 (T2D) code",
     ],
     description:
-      "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict 15-year NDR therapy-history T1D estimate at 34,294 (with nested youth 0–19 subset of 5,100; plausible T1D range 32k–42k).",
+      "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict 15-year NDR therapy-history T1D estimate at 34,294 (with nested youth 0–19 subset of 5,100; orientational estimate span 32k–42k covers cited point estimates 33.2k–38.6k with reserve for adults outside the strict definition, not a statistical interval).",
   },
 };
 
@@ -209,7 +209,7 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   "Děti 0–19 let": "Youth 0–19",
   "Počet osob (2025)": "People (2025)",
   "Počet osob (referenční rok 2025)": "People (reference year 2025)",
-  "Realistické pásmo T1D: 32–42 tis.": "Plausible T1D range: 32k–42k",
+  "Orientační pásmo odhadů: 32–42 tis.": "Orientational estimate span: 32k–42k",
   "Podskupina v pruhu": "Nested subset in bar",
   Definice: "Definition",
 };

@@ -139,12 +139,14 @@ export const EXPLORER_METRICS = [
     unit: "rate",
     scaleMode: "diverging",
     domain: [350, 1100],
-    labelCs: "Všichni na inzulinu: ESP 2013 (na 100 tis.)",
-    labelEn: "All insulin-only: ESP 2013 ASR (per 100k)",
+    labelCs:
+      "Všichni na inzulinu: ESP 2013 (skupina podle léčby, většinou 2. typ; ne výskyt 1. typu)",
+    labelEn:
+      "All insulin-only: ESP 2013 ASR (therapy-based group, mostly type 2; not type 1 incidence)",
     unitLabelCs:
-      "Věkově standardizovaná míra ESP 2013 na 100 000 obyvatel (referenční linie: populačně vážený průměr 14 krajů)",
+      "Věkově standardizovaná míra ESP 2013 na 100 000 obyvatel (skupina podle léčby, většinou dospělí s 2. typem; ne výskyt 1. typu · referenční linie: populačně vážený průměr 14 krajů)",
     unitLabelEn:
-      "ESP 2013 age-standardized rate per 100,000 inhabitants (reference line: pop.-weighted mean of 14 regions)",
+      "ESP 2013 age-standardized rate per 100,000 inhabitants (therapy-based group, mostly adults with type 2 diabetes; not type 1 incidence · reference line: pop.-weighted mean of 14 regions)",
   },
 ];
 

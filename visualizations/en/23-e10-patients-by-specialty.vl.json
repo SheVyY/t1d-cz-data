@@ -8,7 +8,7 @@
     ],
     "anchor": "start"
   },
-  "description": "Sixteen-year trend of deduplicated unique patients billed with primary ICD-10 diagnosis E10 by contracted medical specialty in Czechia (2010–2025, ÚZIS NRHZS NR-04-79; excluding top fields 103 diabetology 53,353 and 705 ophthalmology 15,484 in 2025): top panel shows surgery 501 (4,961 to 1,900), neurology 209 (4,480 to 1,572), stable outpatient pediatrics 301 (1,229 to 1,234), angiology 102 (614 to 611), and nephrology 108 (1,192 to 418); bottom panel shows emergency departments 719 (374 in 2025), clinical pharmacy 006 (88 in 2020 to 220), dietitians 916 (6 in 2011 to 91), gynecology 603 (33 to 84), and clinical psychology 901 (26 patients under primary E10).",
+  "description": "Sixteen-year trend of deduplicated unique patients billed with primary ICD-10 diagnosis E10 by contracted medical specialty in Czechia (2010–2025, ÚZIS NRHZS NR-04-79; excluding top fields 103 diabetology 53,353 and 705 ophthalmology 15,484 in 2025): top panel shows surgery 501 (4,961 to 1,900, possibly reflecting a shift away from older E10 coding in ages 60+), neurology 209 (4,480 to 1,572), stable outpatient pediatrics 301 (1,229 to 1,234), angiology 102 (614 to 611), and nephrology 108 (1,192 to 418); bottom panel shows emergency departments 719 (374 in 2025), clinical pharmacy 006 (88 in 2020 to 220), dietitians 916 (6 in 2011 to 91), gynecology 603 (33 to 84), and clinical psychology 901 (26 patients under primary E10).",
   "data": {
     "url": "../../data/processed/t1d-patients-by-specialty.csv",
     "format": {

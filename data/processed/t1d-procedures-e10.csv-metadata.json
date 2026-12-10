@@ -58,7 +58,7 @@
         "titles": "procedure_label",
         "datatype": "string",
         "required": true,
-        "dc:description": "Oficiální název výkonu"
+        "dc:description": "Zkrácený název výkonu podle číselníku VZP"
       },
       {
         "name": "is_key_diabetology",

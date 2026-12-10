@@ -15,6 +15,7 @@ import {
 import { czkToHellers, unitPriceCzk } from "./money.ts";
 import { archiveFiles } from "./source-family.ts";
 import { assertAllowedUrl } from "./safe-fetch.ts";
+import { compareCodeUnits } from "./text-format.ts";
 
 export type VzpDeviceRow = {
   vzp_code: string;
@@ -507,7 +508,7 @@ export async function loadVzpCatalogueWithHistory(rawDir: string): Promise<{
 }> {
   const currentPath = path.join(rawDir, "vzp-pzt-poukaz.xlsx");
   const vzpDevices = await parseVzpDiabetesXlsx(currentPath);
-  vzpDevices.sort((a, b) => a.vzp_code.localeCompare(b.vzp_code));
+  vzpDevices.sort((a, b) => compareCodeUnits(a.vzp_code, b.vzp_code));
   const olderNames: Map<string, VzpBasicNameEntry>[] = [];
   const historicalEditions: VzpDeviceRow[][] = [];
   for (const full of await historicalVzpFiles(rawDir)) {

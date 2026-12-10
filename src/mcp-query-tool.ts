@@ -6,6 +6,7 @@ import {
   assertAllowedKeys,
   clip,
   errorResult,
+  extractDataGeneratedAt,
   loadAllowedJson,
   MCP_LICENSE,
   okResult,
@@ -201,6 +202,18 @@ export async function toolQueryDataset(
   const normRowCol = (col: string, value: string): string =>
     col === "region_name" ? normRegion(value) : fastNorm(value);
 
+  const isExactMatch = (col: string, actNorm: string, expNorm: string): boolean =>
+    actNorm === expNorm || (isDistrictNameCol(col) && actNorm === `hlavni mesto ${expNorm}`);
+
+  const isPartialMatch = (col: string, actNorm: string, expNorm: string): boolean => {
+    if (col === "medicine_name") {
+      const compactAct = actNorm.replace(/\s+/g, "");
+      const compactExp = expNorm.replace(/\s+/g, "");
+      return actNorm.includes(expNorm) || compactAct.includes(compactExp);
+    }
+    return matchesWordOrStem(actNorm, expNorm);
+  };
+
   // For free-text string columns (such as insurer_name="OZP" vs "VoZP", or district_name="Prague"),
   // prefer exact match when one exists in the table, otherwise word-boundary/substring match.
   const exactPreferredCols = new Set<string>();
@@ -210,42 +223,60 @@ export async function toolQueryDataset(
       doc.rows.some((row) => {
         const a = row[col];
         if (a === null || a === undefined) return false;
-        const an = normRowCol(col, String(a));
-        return an === expNorm || (isDistrictNameCol(col) && an === `hlavni mesto ${expNorm}`);
+        return isExactMatch(col, normRowCol(col, String(a)), expNorm);
       })
     ) {
       exactPreferredCols.add(col);
     }
   }
 
-  const matched = doc.rows.filter((row) => {
-    for (const { col, expected, exact, expNorm } of filterEntries) {
-      const actual = row[col];
-      if (actual === null || actual === undefined) return false;
-      if (typeof expected === "string") {
-        const actNorm = normRowCol(col, String(actual));
-        if (exact) {
-          if (actNorm !== expNorm) return false;
-        } else if (exactPreferredCols.has(col)) {
-          if (!(
-            actNorm === expNorm ||
-            (isDistrictNameCol(col) && actNorm === `hlavni mesto ${expNorm}`)
-          )) {
-            return false;
-          }
-        } else if (col === "medicine_name") {
-          const compactAct = actNorm.replace(/\s+/g, "");
-          const compactExp = expNorm.replace(/\s+/g, "");
-          if (!actNorm.includes(expNorm) && !compactAct.includes(compactExp)) return false;
-        } else if (!matchesWordOrStem(actNorm, expNorm)) {
-          return false;
-        }
-      } else if (actual !== expected) {
-        return false;
+  const matchesEntry = (
+    row: Record<string, unknown>,
+    entry: (typeof filterEntries)[number],
+    exactOnly: boolean
+  ): boolean => {
+    const actual = row[entry.col];
+    if (actual === null || actual === undefined) return false;
+    if (typeof entry.expected !== "string") return actual === entry.expected;
+    const actNorm = normRowCol(entry.col, String(actual));
+    if (entry.exact) return actNorm === entry.expNorm;
+    if (exactOnly) return isExactMatch(entry.col, actNorm, entry.expNorm);
+    return isPartialMatch(entry.col, actNorm, entry.expNorm);
+  };
+
+  const matched = doc.rows.filter((row) =>
+    filterEntries.every((entry) => matchesEntry(row, entry, exactPreferredCols.has(entry.col)))
+  );
+
+  // When exact-match narrowing excluded additional partial matches under the same remaining filters,
+  // disclose them explicitly in caveats so callers never miss related variants (e.g. FIASP vs FIASP FLEXTOUCH).
+  const exactNarrowingCaveats: string[] = [];
+  for (const entry of filterEntries) {
+    if (!exactPreferredCols.has(entry.col)) continue;
+    const otherEntries = filterEntries.filter((o) => o.col !== entry.col);
+    const excluded = new Set<string>();
+    for (const row of doc.rows) {
+      if (!otherEntries.every((o) => matchesEntry(row, o, exactPreferredCols.has(o.col)))) continue;
+      const actual = row[entry.col];
+      if (actual === null || actual === undefined) continue;
+      const rawStr = String(actual);
+      const actNorm = normRowCol(entry.col, rawStr);
+      if (
+        !isExactMatch(entry.col, actNorm, entry.expNorm) &&
+        isPartialMatch(entry.col, actNorm, entry.expNorm)
+      ) {
+        excluded.add(rawStr);
       }
     }
-    return true;
-  });
+    if (excluded.size > 0) {
+      const sorted = [...excluded].sort((a, b) => a.localeCompare(b, "cs"));
+      const preview = sorted.slice(0, 5).join(", ");
+      const more = sorted.length > 5 ? `, and ${sorted.length - 5} more` : "";
+      exactNarrowingCaveats.push(
+        `EXACT-MATCH NARROWING: Filter ${entry.col}="${clip(String(entry.expected))}" matched exact value(s) only; ${sorted.length} additional partial match(es) exist and were excluded (${preview}${more}). Query those exact names if needed.`
+      );
+    }
+  }
 
   if (sortBy) {
     const mult = sortDir === "asc" ? 1 : -1;
@@ -276,11 +307,15 @@ export async function toolQueryDataset(
     title_en: spec.titleEn,
     license: MCP_LICENSE,
     source_url: portalUrl(`data/processed/${dataset}.json`),
+    data_generated_at: extractDataGeneratedAt(doc),
     columns: validCols,
     ...(allYears.length > 0
       ? { available_years: [allYears[0], allYears[allYears.length - 1]] }
       : {}),
-    caveats: buildClinicalCaveats(dataset, spec.methodologyNoteCs, safeRows, validCols, doc),
+    caveats: [
+      ...buildClinicalCaveats(dataset, spec.methodologyNoteCs, safeRows, validCols, doc),
+      ...exactNarrowingCaveats,
+    ],
     ...page.meta,
     rows: safeRows,
   });

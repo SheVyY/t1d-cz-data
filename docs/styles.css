@@ -1506,7 +1506,7 @@ details.method-note .method-note-body p:last-child {
   min-width: 0;
   padding: 9px 12px;
   background-color: var(--surface);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule-hover);
   border-radius: var(--radius-sm);
   font-family: var(--sans);
   font-size: 16px;
@@ -1535,12 +1535,12 @@ details.method-note .method-note-body p:last-child {
 
 .filter-input:hover:not(:disabled),
 .filter-select:hover:not(:disabled) {
-  border-color: var(--rule-hover);
+  border-color: var(--ink-muted);
 }
 
 .filter-input:focus-visible,
 .filter-select:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-tint);
 }
@@ -1590,7 +1590,7 @@ details.method-note .method-note-body p:last-child {
   min-height: 44px;
   padding: 9px 12px;
   background: var(--surface);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule-hover);
   border-radius: var(--radius-sm);
   font-family: var(--sans);
   font-size: 16px;
@@ -1612,12 +1612,12 @@ details.method-note .method-note-body p:last-child {
 }
 
 .cselect-trigger:hover:not(:disabled) {
-  border-color: var(--rule-hover);
+  border-color: var(--ink-muted);
 }
 
 .cselect-trigger:focus-visible,
 .cselect.is-open .cselect-trigger {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-tint);
 }
@@ -1711,7 +1711,7 @@ details.method-note .method-note-body p:last-child {
   min-height: 44px;
   padding: 8px 10px;
   background: var(--surface);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule-hover);
   border-radius: 4px;
   font-family: var(--sans);
   font-size: 16px;
@@ -1719,7 +1719,7 @@ details.method-note .method-note-body p:last-child {
 }
 
 .cselect-search:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-tint);
 }
@@ -2191,7 +2191,8 @@ tbody tr:hover {
 }
 
 @media (min-width: 900px) {
-  #senzory-vzp > .table-wrap td:nth-child(7) {
+  #senzory-vzp > .table-wrap td:nth-child(7),
+  #vzp-catalog-panel > .table-wrap td:nth-child(7) {
     white-space: nowrap;
   }
 }

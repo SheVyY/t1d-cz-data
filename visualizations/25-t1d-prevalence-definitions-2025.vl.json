@@ -8,7 +8,7 @@
     ],
     "anchor": "start"
   },
-  "description": "Srovnání čtyř hlavních definic počtu osob s diabetem 1. typu a vykázanou diagnózou E10 v českých veřejných registrech ve shodném referenčním roce 2025 (ÚZIS NDR NR-18-01 a NRHZS NR-04-77): široká 1letá kohorta jen na inzulinu 68 109 (vč. T2D 60+), signální výkon 09543 pod E10 pro dospělé 18+ 66 418, cílené vyšetření diabetologem 13022 pod E10 50 666 a přísný odhad T1D z 15leté lékové historie NDR bez A10B 34 294 (vč. vnořené podskupiny 5 100 dětí a mládeže 0–19 let; realistické pásmo T1D 32–42 tis.).",
+  "description": "Srovnání čtyř hlavních definic počtu osob s diabetem 1. typu a vykázanou diagnózou E10 v českých veřejných registrech ve shodném referenčním roce 2025 (ÚZIS NDR NR-18-01 a NRHZS NR-04-77): široká 1letá kohorta jen na inzulinu 68 109 (vč. T2D 60+), signální výkon 09543 pod E10 pro dospělé 18+ 66 418, cílené vyšetření diabetologem 13022 pod E10 50 666 a přísný odhad T1D z 15leté lékové historie NDR bez A10B 34 294 (vč. vnořené podskupiny 5 100 dětí a mládeže 0–19 let; orientační pásmo 32–42 tis. pokrývá citované odhady 33,2–38,6 tis. s rezervou pro dospělé mimo přísnou definici, nejde o statistický interval).",
   "width": "container",
   "height": 255,
   "data": {
@@ -43,7 +43,7 @@
           {
             "mid": 37000,
             "definice": "NDR: 1 rok jen inzulin (vč. T2D)",
-            "label": "Realistické pásmo T1D: 32–42 tis."
+            "label": "Orientační pásmo odhadů: 32–42 tis."
           }
         ]
       },

@@ -104,9 +104,13 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
       {}
     );
     assert.equal(okWorkerRes.status, 200);
+    const okWorkerBody = (await okWorkerRes.json()) as {
+      result: { isError?: boolean; structuredContent?: { data_generated_at?: string | null } };
+    };
+    assert.equal(okWorkerBody.result.isError, undefined);
     assert.equal(
-      ((await okWorkerRes.json()) as { result: { isError?: boolean } }).result.isError,
-      undefined
+      okWorkerBody.result.structuredContent?.data_generated_at,
+      (JSON.parse(realSummary) as { generatedAt: string }).generatedAt
     );
     assert.equal(workerFetches, 1);
 

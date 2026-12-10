@@ -135,7 +135,7 @@
         "titles": "with_surgery_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC)"
+        "dc:description": "Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10 a téměř zmizelá E10.5)"
       }
     ]
   }

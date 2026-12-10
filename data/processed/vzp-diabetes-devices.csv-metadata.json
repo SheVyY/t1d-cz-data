@@ -92,7 +92,7 @@
         "titles": "manufacturer_name",
         "datatype": "string",
         "required": false,
-        "dc:description": "Čitelný název výrobce / značky (převod kódu VYR, případně distributor OHL)"
+        "dc:description": "Čitelný název výrobce / značky (převod kódu VYR, případně distributor OHL; u fyzických osob nahrazeno kódem VYR)"
       },
       {
         "name": "distributor",

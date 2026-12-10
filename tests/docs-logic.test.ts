@@ -24,6 +24,7 @@ import {
   serializeSafeCsv,
   translateProvenanceField,
   translateRegionName,
+  UHS_ANNUAL_LIMITS_2026,
   type ClinicDistrictRow,
   type DistrictCommutingRow,
   type DistrictRateRow,
@@ -31,6 +32,7 @@ import {
   type VzpChangelogRow,
   type VzpDeviceRow,
 } from "../docs/explorer-logic.mjs";
+import { annualUhsLimitCzk } from "../src/vzp.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -350,4 +352,50 @@ test("enrichDistrictRows joins all 4 published district tables and preserves < 5
   assert.equal(brnoVenkov.commuting.cgm?.top_dest_district_name, "Brno-město");
   assert.equal(brnoVenkov.commuting.pump?.top_dest_district_name, null, "must preserve SDC null");
   assert.ok((brnoVenkov.rates?.youth_0_19_per_100k ?? 0) > 200);
+});
+
+test("VZP catalog annual UHS limits match UHS_ANNUAL_LIMITS_2026 and src/vzp.ts annualUhsLimitCzk (G3-09)", async () => {
+  const vzp = JSON.parse(
+    await readFile(path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json"), "utf8")
+  ) as { rows: VzpDeviceRow[] };
+
+  assert.equal(
+    UHS_ANNUAL_LIMITS_2026["05.02.04.02"],
+    annualUhsLimitCzk("05.02.04.02", "cgm_sensor")
+  );
+  assert.equal(
+    UHS_ANNUAL_LIMITS_2026["05.02.05.01"],
+    annualUhsLimitCzk("05.02.05.01", "cgm_sensor")
+  );
+  // Statutory lower tier (Act No. 288/2025 Sb., Annex Table 1, rows 11-14): 34,785.57 CZK excl. VAT * 1.12
+  assert.equal(
+    UHS_ANNUAL_LIMITS_2026["05.02.05.01_lower"],
+    Math.round(34785.57 * 1.12 * 100) / 100
+  );
+
+  let checkedCgm = 0;
+  for (const row of vzp.rows) {
+    const uhs = row.reimbursement_group ?? "";
+    const expected = annualUhsLimitCzk(uhs, row.category as never);
+    assert.equal(
+      row.annual_uhs_limit_czk,
+      expected,
+      `${row.vzp_code} (${uhs}, ${row.category}): catalog annual_uhs_limit_czk drifted from src/vzp.ts`
+    );
+    if (
+      (row.category === "cgm_sensor" || row.category === "cgm_transmitter_receiver") &&
+      (uhs === "05.02.04.02" || uhs === "05.02.05.01")
+    ) {
+      checkedCgm += 1;
+      assert.equal(
+        row.annual_uhs_limit_czk,
+        UHS_ANNUAL_LIMITS_2026[uhs],
+        `${row.vzp_code}: catalog annual_uhs_limit_czk drifted from UHS_ANNUAL_LIMITS_2026`
+      );
+    }
+  }
+  assert.ok(
+    checkedCgm >= 30,
+    `expected >= 30 CGM sensor/transmitter rows checked, got ${checkedCgm}`
+  );
 });
