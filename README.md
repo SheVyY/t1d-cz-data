@@ -269,6 +269,16 @@ Projekt vznikl původně pro vlastní orientaci v datech o péči o diabetes 1. 
 - **Nejde o lékařskou ani úhradovou radu:** léčbu, výběr pomůcek i nárok na úhradu vždy řešte se svým diabetologem a zdravotní pojišťovnou.
 - **Spolupráce:** opravy, připomínky a návrhy vítáme v [Issues](https://github.com/SheVyY/t1d-cz-data/issues), [Diskusích](https://github.com/SheVyY/t1d-cz-data/discussions) a podle [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
+## Financování a nezávislost
+
+Projekt je komunitní a nezávislý. Aby to tak zůstalo, platí tato pravidla:
+
+- **Od koho projekt peníze nebere:** od výrobců a distributorů inzulinu, senzorů a pump, farmaceutických firem, lékáren, prodejců zdravotnických prostředků ani zdravotních pojišťoven. Pojišťovny proto, že je data srovnávají. Od nikoho z nich projekt nepřijímá peníze, sponzoring ani zadání.
+- **Na co jdou příspěvky:** provoz webu teď stojí jen doménu. Projekt může přijímat dobrovolné příspěvky jednotlivců, a to jen přes GitHub Sponsors. Jdou výhradně na údržbu: pravidelnou aktualizaci a kontrolu dat, opravy chyb a odpovědi na připomínky.
+- **Bez protislužby:** přispěvatelé nemají vliv na obsah, výběr dat ani pořadí práce a nedostávají nic na oplátku. Příspěvek od vyloučené strany se vrací.
+- **Veřejné vyúčtování:** jednou ročně projekt zveřejní, kolik přišlo, na co to šlo a co se vrátilo. Vyúčtování neuvádí jména jednotlivých přispěvatelů.
+- **Přispět jde i bez peněz:** oprava, připomínka, kontrola výpočtu nebo tip na nový zdroj pomáhají stejně. Jak na to, popisuje [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+
 ## Přístupnost
 
 Webový přehled [`data.sjednickou.cz`](https://data.sjednickou.cz/) cílí na WCAG 2.2 AA (kontrast v obou motivech, klávesnicová navigace, textové alternativy a tabulky v CSV/Excelu ke každému z 25 grafů; interaktivní grafy Vega-Lite mají jako záložní vrstvu statické SVG a přímé stažení dat). Narazíte-li na bariéru přístupnosti, napište prosím na `data@sjednickou.cz` nebo otevřete [Issue](https://github.com/SheVyY/t1d-cz-data/issues).

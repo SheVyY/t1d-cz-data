@@ -269,6 +269,16 @@ This project started as a personal effort to put Czech type 1 diabetes statistic
 - **Not medical or reimbursement advice:** always verify treatment decisions and coverage rules with a diabetologist and your health insurer.
 - **Contributions:** corrections, questions, and pull requests are welcome in [Issues](https://github.com/SheVyY/t1d-cz-data/issues), [Discussions](https://github.com/SheVyY/t1d-cz-data/discussions), and per [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md).
 
+## Funding and independence
+
+This is an independent community project. To keep it that way, these rules apply:
+
+- **Who the project takes no money from:** manufacturers and distributors of insulin, sensors, and pumps, pharmaceutical companies, pharmacies, medical-device retailers, and health insurers. Insurers are included because the data compares them. The project accepts no money, sponsorship, or commissioned work from any of them.
+- **What contributions pay for:** running the website currently costs only the domain. The project may accept voluntary contributions from individuals, only through GitHub Sponsors. They pay solely for maintenance: regular data updates and checks, bug fixes, and responses to feedback.
+- **Nothing in return:** contributors have no say over content, data selection, or priorities, and receive nothing in return. A contribution from an excluded party is refunded.
+- **Public accounts:** once a year the project publishes how much came in, what it paid for, and what was refunded. The report does not name individual contributors.
+- **Contributing without money:** a correction, a comment, a checked calculation, or a tip on a new source helps just as much. See [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md).
+
 ## License and citation
 
 Original documentation, reports, charts, and added classifications in `data/*` are licensed under **[CC BY 4.0](./data/LICENSE.md)**; code (`src/`, `scripts/`, `tests/`, `examples/`, `docs/`) under **[MIT](./LICENSE)**. Raw public statistics from ÚZIS ČR and VZP ČR / State Institute for Drug Control (`SÚKL`) remain public facts (details in [`LEGAL.en.md`](./LEGAL.en.md)). Machine-readable citation files: [`CITATION.cff`](./CITATION.cff) and [`.zenodo.json`](./.zenodo.json).
