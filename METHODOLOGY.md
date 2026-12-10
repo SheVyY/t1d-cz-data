@@ -160,7 +160,7 @@ Sada `NR-05-01` obsahuje počty **hospitalizačních případů** (`pocet_hosp`,
 
 ### Intenzivní péče a délka pobytu (`NR-23-01` NRIP a `NR-04-09`, 2010–2025)
 
-Obě sady počítají akutní hospitalizační případy s 3znakovou hlavní diagnózou `E10` (ne unikátní osoby) a `rok` je rok propuštění.
+Obě sady počítají akutní hospitalizační případy s 3znakovou hlavní diagnózou `E10` (ne unikátní osoby).
 
 - **Intenzivní péče (`t1d-hospitalizations-intensive-care`, `NR-23-01`):** `intensive_cases` jsou případy s alespoň jedním dnem na JIP nebo ARO. `intensive_days` = `icu_days` (JIP) + `resuscitation_days` (ARO). `pediatric_unit_days` (dětská JIP obou stupňů a dětské ARO) jsou podmnožinou `intensive_days`, ne další sčítanec. V roce 2025 to bylo 1 216 případů a 3 416 dnů (průměrně 2,8 dne).
 - **Délka pobytu (`t1d-hospitalizations-length-of-stay`, `NR-04-09`):** `total_bed_days` = `standard_days` + `icu_days`; `mean_length_of_stay_days` = `total_bed_days / acute_cases`. Řádky `faculty` (fakultní nemocnice, `typ_ICZ = 1`) a `other` (nemocnice a ostatní zařízení, `2` a `3`) dávají dohromady řádek `all`. V roce 2025: 3 494 případů, průměrně 4,7 dne.
