@@ -5,6 +5,8 @@ import path from "node:path";
 import { toCsv } from "./csv.ts";
 import { DATASET_SCHEMAS } from "./schemas.ts";
 import type { SuklBuild } from "./sukl-build.ts";
+import type { Nr0468MonthlyEntry } from "./uzis-device-prescribing.ts";
+import type { Nr0430MonthlyEntry } from "./uzis-insurers.ts";
 
 export type TableRow = Record<string, string | number | boolean | null | undefined>;
 
@@ -66,6 +68,7 @@ export type BuildExportPayload = {
     years: number[];
     maxMonthByYear: Record<number, number>;
     rows: TableRow[];
+    monthlyTotals?: Nr0430MonthlyEntry[];
   };
   insulins: {
     rowsScanned: number;
@@ -98,6 +101,7 @@ export type BuildExportPayload = {
     byPediatricAgeBand: TableRow[];
     onsetByAge: TableRow[];
     strictInsulinOnly: TableRow[];
+    adjunctTherapy: TableRow[];
     youthOnsetByYear: TableRow[];
     trendsBySex: TableRow[];
     byRegionSex: TableRow[];
@@ -152,5 +156,6 @@ export type BuildExportPayload = {
     stats: { primary: number; complementary: number; published: number };
     regionRows: TableRow[];
     siteTypeRows: TableRow[];
+    monthlyRaw?: Nr0468MonthlyEntry[];
   } | null;
 };

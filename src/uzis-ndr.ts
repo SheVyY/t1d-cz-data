@@ -15,6 +15,7 @@ import {
 } from "./regions.ts";
 import { attachWilsonConfidenceIntervals } from "./stats.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
+import { AdjunctTherapyAccumulator, type NdrAdjunctTherapyRow } from "./uzis-ndr-adjunct.ts";
 import {
   summarizeClosedTransitionCohorts,
   type NdrTransitionCohortRow,
@@ -272,6 +273,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
   onsetByAge: NdrOnsetByAgeRow[];
   onsetByAgeAnnualRaw: ReturnType<OnsetByAgeAccumulator["rawAnnual"]>;
   strictInsulinOnly: NdrStrictInsulinOnlyRow[];
+  adjunctTherapy: NdrAdjunctTherapyRow[];
   regionEspAgeCounts: Map<string, number[]>;
   trendsBySex: SexSplitTables["trendsBySex"];
   byRegionSex: SexSplitTables["byRegionSex"];
@@ -299,6 +301,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
   const youthOnset = new YouthOnsetAccumulator();
   const onsetByAge = new OnsetByAgeAccumulator();
   const strictCohort = new StrictInsulinOnlyAccumulator();
+  const adjunctCohort = new AdjunctTherapyAccumulator();
   // 18-band ESP 2013 age distribution per `(year, region_code)` for direct age standardization (#11).
   const regionEspAgeCounts = new Map<string, number[]>();
   const yearsSet = new Set<number>();
@@ -316,16 +319,18 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
       const distCode = strAt(row, h.get("okres_bydliste")).toUpperCase() || "CZ0999";
       const died = intAt(row, h.get("rok_umrti")) === year;
 
-      const atc = classifyAtcList(strAt(row, h.get("dm_antidiabetika_seznam")));
+      const rawAtc = strAt(row, h.get("dm_antidiabetika_seznam"));
+      const atc = classifyAtcList(rawAtc);
       const pump = intAt(row, h.get("dm_prostredky_ip")) === 1;
       const cgm = intAt(row, h.get("dm_prostredky_cgm")) === 1;
       const fgm = intAt(row, h.get("dm_prostredky_fgm")) === 1;
       const flags = { insulin: atc.hasInsulin, pump, cgm, fgm, died };
 
       rows.addTrend(year, "all_dm", sexCode, flags);
-      // Strict insulin-only cohort needs every record of every patient (whole therapy history).
+      // Strict insulin-only & adjunct therapy cohorts need every record of every patient.
       const pid = intAt(row, h.get("id_pacient"));
       strictCohort.add(pid, year, ageRange, sexCode, atc.hasInsulin, atc.hasOralNonInsulin);
+      adjunctCohort.add(pid, year, ageRange, rawAtc, atc.hasInsulin, atc.hasOralNonInsulin);
 
       const isYouth = ageRange !== null && ageRange.to <= 19;
       const isInsulinOnly = atc.hasInsulin && !atc.hasOralNonInsulin;
@@ -499,6 +504,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
     onsetByAge: onsetByAgeRows,
     onsetByAgeAnnualRaw: onsetByAge.rawAnnual(sortedYears),
     strictInsulinOnly,
+    adjunctTherapy: adjunctCohort.finalize(sortedYears),
     regionEspAgeCounts,
     trendsBySex: sexSplit.trendsBySex,
     byRegionSex: sexSplit.byRegionSex,

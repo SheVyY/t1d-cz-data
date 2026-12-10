@@ -174,6 +174,18 @@ export function buildClinicalCaveats(
     );
   }
 
+  if (dataset === "t1d-ndr-adjunct-therapy") {
+    caveats.push(
+      "ADJUNCT THERAPY & T1D/T2D BOUNDARY: Tracks insulin-treated patients who initially started on pure insulin monotherapy (within 1 year of first NR-18-01 record, zero non-insulin drugs in/before first insulin year). Drug classes overlap (a patient can take metformin + SGLT2i in the same year) and include pre-2017 WHO ATC codes (A10BX04/07/10/09/11/12) and fixed combinations (A10BD*, A10AE5*). Because NR-18-01 lacks a clinical T1D/T2D split, ages 40-59 and 60+ also include insulin-initiated T2D; ages 0-19 and 20-39 provide the cleanest T1D adjunct-therapy signal."
+    );
+  }
+
+  if (dataset === "t1d-devices-monthly") {
+    caveats.push(
+      "TWO DISTINCT MONTHLY SCOPES (DO NOT SUM TOGETHER): source_scope='all_diagnoses_nr0430' covers all 7 insurers and all diagnoses across Group 05 (2021-2025; person_months is null), while source_scope='e10_nr0468' covers explicit E10 pumps and CGM only (2025-2026; person_months counts monthly insured-person sums, not annual unique people)."
+    );
+  }
+
   if (dataset.startsWith("t1d-device-prescribing-")) {
     caveats.push(
       "PERSON-MONTHS (NOT UNIQUE PATIENTS): NR-04-68 counts insured-person-months summed across months, providers, and VZP codes; use mean_monthly_persons for incomplete years. Region reflects prescribing provider (multi-region providers sit in 'multi') and cds_centre is matched at provider ICO level (2025-2026 only). In 20+ by site type, complementary SDC prevents deriving national CDS share."

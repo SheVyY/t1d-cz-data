@@ -2,13 +2,13 @@
   "generatedAt": "2026-12-01T06:05:59.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
-    "datasetsCount": 43,
+    "datasetsCount": 45,
     "excelOverviewSheets": 18,
     "excelOverviewKb": 258,
-    "excelFullSheets": 45,
+    "excelFullSheets": 47,
     "chartsCount": 25,
     "svgCount": 50,
-    "sha256FilesCount": 230,
+    "sha256FilesCount": 240,
     "uzisOpenDatasets": 12,
     "uzisRegisters": 4,
     "sourceRowsByCounter": {
@@ -265,6 +265,19 @@
       ]
     },
     {
+      "name": "t1d-ndr-adjunct-therapy",
+      "section": "1",
+      "excelSheetName": "1.17 Pridatna lecba",
+      "titleCs": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
+      "titleEn": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025)",
+      "rowCount": 55,
+      "timeRange": "2015–2025",
+      "sdcModeCs": "Vlastní agregace (< 5 SDC)",
+      "sourceIds": [
+        "uzis-nr-18-01"
+      ]
+    },
+    {
       "name": "t1d-hospitalizations-e10",
       "section": "2",
       "excelSheetName": "2.1 Hosp E10 31 let",
@@ -478,6 +491,25 @@
         "vzp-pzt-poukaz",
         "vzp-pzt-2025",
         "vzp-pzt-2024"
+      ]
+    },
+    {
+      "name": "t1d-devices-monthly",
+      "section": "3",
+      "excelSheetName": "3.7 ZP mesicne",
+      "titleCs": "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
+      "titleEn": "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)",
+      "rowCount": 503,
+      "timeRange": "2021–2026",
+      "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
+      "sourceIds": [
+        "uzis-nr-04-30",
+        "uzis-nr-04-68",
+        "vzp-pzt-poukaz",
+        "vzp-pzt-2025",
+        "vzp-pzt-2024",
+        "vzp-pzt-2023",
+        "vzp-pzt-2021"
       ]
     },
     {

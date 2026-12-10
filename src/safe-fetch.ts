@@ -117,6 +117,7 @@ export function shouldSkipRemoteCheck({
   previousUrl,
   targetUrl,
   force = false,
+  ttlHoursOverride,
   nowMs = Date.now(),
 }: {
   policy: FetchPolicy;
@@ -125,6 +126,7 @@ export function shouldSkipRemoteCheck({
   previousUrl?: string | null;
   targetUrl: string;
   force?: boolean;
+  ttlHoursOverride?: number;
   nowMs?: number;
 }): { skip: boolean; reason: string } {
   if (force || !hasLocalFile) return { skip: false, reason: "missing_or_forced" };
@@ -139,9 +141,13 @@ export function shouldSkipRemoteCheck({
   if (!Number.isFinite(fetchedMs)) return { skip: false, reason: "invalid_timestamp" };
   const ageHours = (nowMs - fetchedMs) / (1000 * 60 * 60);
   if (ageHours < 0) return { skip: false, reason: "future_timestamp" };
-  const ttl = POLICY_TTL_HOURS[policy];
+  const ttl = ttlHoursOverride ?? POLICY_TTL_HOURS[policy];
   if (ageHours < ttl) {
-    return { skip: true, reason: `within_${policy}_ttl` };
+    return {
+      skip: true,
+      reason:
+        ttlHoursOverride !== undefined ? "within_quarterly_closed_ttl" : `within_${policy}_ttl`,
+    };
   }
   return { skip: false, reason: "ttl_expired" };
 }
@@ -277,6 +283,7 @@ export async function safeDownloadFile({
   format,
   policy = "monthly",
   force = false,
+  ttlHoursOverride,
   politenessDelayMs = 1500,
   maxBytes = 350 * 1024 * 1024,
   timeoutMs = 180_000,
@@ -289,6 +296,7 @@ export async function safeDownloadFile({
   format: ExpectedFormat;
   policy?: FetchPolicy;
   force?: boolean;
+  ttlHoursOverride?: number;
   politenessDelayMs?: number;
   maxBytes?: number;
   timeoutMs?: number;
@@ -325,6 +333,7 @@ export async function safeDownloadFile({
     previousUrl: previous?.url ?? previous?.finalUrl,
     targetUrl: url,
     force,
+    ttlHoursOverride,
   });
 
   // Verify local SHA-256 before trusting ANY cached file (including CI actions/cache restores).

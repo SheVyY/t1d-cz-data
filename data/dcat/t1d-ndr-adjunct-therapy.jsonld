@@ -1,0 +1,128 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-adjunct-therapy.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
+    "en": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025)"
+  },
+  "popis": {
+    "cs": "Longitudinální roční rozpad pacientů aktivně léčených inzulinem v letech 2015–2025, kteří do registru vstoupili čistě na inzulinu (inzulin do 1 roku od prvního záznamu a bez neinzulinových antidiabetik v roce zahájení inzulinu ani dříve), a v daném roce k inzulinu užívají přídatné neinzulinové antidiabetikum: metformin, SGLT2i, GLP-1 RA nebo jiná A10B podle věkového pásma (all, 0-19, 20-39, 40-59, 60+). Výchozí kohorta (baseline_insulin_only_patients) v roce Y zahrnuje pacienty v NR-18-01 na inzulinu v roce Y, kteří zahájili léčbu čistě inzulinem do 1 roku od prvního záznamu v registru bez předchozí či souběžné neinzulinové léčby v roce zahájení. Klasifikace přídatných lékových tříd zahrnuje i starší kódy WHO ATC před rokem 2017 (SGLT2i: A10BK* a A10BX09/11/12; GLP-1 RA: A10BJ*, fixní kombinace A10AE5*, A10BX04/07/10 a duální GIP/GLP-1 A10BX16; metformin: A10BA* a metforminové fixní kombinace A10BD* včetně A10BD15/16/20/23 počítaných do metforminu i SGLT2i). Třídy se mohou překrývat (pacient může mít současně metformin i SGLT2i), takže jejich součet může převýšit with_any_adjunct. KLÍČOVÉ OMEZENÍ: registr nerozlišuje T1D a T2D; ve věkových pásmech 40–59 a 60+ zahrnuje kohorta i pacienty s T2D zahájeným inzulinem (nejčistší signál přídatné léčby u T1D je v pásmech 0–19 a 20–39 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4, rozdíly 1–4 a provádí doplňkovou sekundární ochranu přes věková pásma proti součtu all.",
+    "en": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+  },
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2015-01-01",
+    "konec": "2025-12-31"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "NDR",
+      "CGM"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "CGM",
+      "insulin pump"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "distribuce": [
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-adjunct-therapy.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025) (CSV UTF-8)",
+        "en": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025) (CSV UTF-8)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.csv-metadata.json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-adjunct-therapy.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025) (Apache Parquet)",
+        "en": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025) (Apache Parquet)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-adjunct-therapy.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-ndr-adjunct-therapy.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-adjunct-therapy.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025) (JSON)",
+        "en": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025) (JSON)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

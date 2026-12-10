@@ -90,6 +90,16 @@ t1d-devices-by-insurer,category_label_cs,string,,false,none,false,,Český náze
 t1d-devices-by-insurer,packages,number,packages,false,none,false,,Celkový počet vykázaných balení za rok (lze sčítat),uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
 t1d-devices-by-insurer,reimbursement_czk,number,"CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)",false,none,false,,Celková úhrada zdravotní pojišťovny v Kč za rok včetně DPH platné v daném roce (uhrada_ZP; lze sčítat),uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
 t1d-devices-by-insurer,insurer_share_of_category_czk_pct,number,%,false,none,false,,Podíl dané pojišťovny na celostátní roční úhradě dané kategorie prostředků (%),uzis-nr-04-30;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,source_scope,string,,false,none,true,,"Rozsah a zdroj řady: all_diagnoses_nr0430 (všechny diagnózy sk. 05 z NR-04-30, 2021–2025) nebo e10_nr0468 (explicitní E10 pumpy/CGM z NR-04-68, 2025–2026)",uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,year,integer,calendar_year,false,none,true,,Kalendářní rok vykázání,uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,month,integer,month (1-12),false,none,true,,Kalendářní měsíc (1–12),uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,year_month,string,,false,none,false,,Měsíc ve formátu YYYY-MM,uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,category,string,,false,none,true,,Standardizovaná kategorie diabetologického prostředku VZP sk. 05,uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,category_label_cs,string,,false,none,false,,Český název kategorie prostředku,uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,suppression_flag,string,,false,none,false,,"Příznak ochrany soukromí (none = zveřejněno, primary = skryto pod < 5 / < 3 IČO SDC)",uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,packages,number,packages,true,sdc_under_5,false,,"Vykázané množství balení za měsíc (v NR-04-30 na 2 desetinná místa, v NR-04-68 zaokrouhleno na celá balení)",uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,reimbursement_czk,number,"CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)",true,sdc_under_5,false,,Celková úhrada zdravotních pojišťoven za měsíc v Kč včetně DPH platné v daném roce (uhrada_ZP),uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
+t1d-devices-monthly,person_months,integer,person_months,true,sdc_under_5_or_not_applicable,false,,Součet vykázaných pojištěnec-měsíců v daném měsíci pro e10_nr0468 (u all_diagnoses_nr0430 vždy null),uzis-nr-04-30;uzis-nr-04-68;vzp-pzt-poukaz;vzp-pzt-2025;vzp-pzt-2024;vzp-pzt-2023;vzp-pzt-2021
 t1d-insulins-e10,year,integer,calendar_year,false,none,true,,Kalendářní rok,uzis-nr-04-80;uzis-nr-04-80-2024
 t1d-insulins-e10,max_quarter,integer,quarter (1-4),false,none,false,,Nejvyšší uzavřené čtvrtletí (1–4),uzis-nr-04-80;uzis-nr-04-80-2024
 t1d-insulins-e10,provisional,boolean,,false,none,false,,Předběžný neúplný rok,uzis-nr-04-80;uzis-nr-04-80-2024
@@ -295,6 +305,19 @@ t1d-ndr-onset-rates-by-age-sex,persistent_y0_y1,integer,unique_patients,true,sdc
 t1d-ndr-onset-rates-by-age-sex,rate_persistent_per_100k,number,per_100k_inhabitants,true,sdc_under_5,false,,"Zástupná míra přetrvávajících nových případů (Y0 + Y+1) na 100 000 obyvatel ČR téhož roku, věkového pásma a pohlaví (jmenovatel csu_pop_midyear z ČSÚ OBY02D k 1. 7.)",uzis-nr-18-01;csu-oby02d
 t1d-ndr-onset-rates-by-age-sex,rate_persistent_ci_low,number,per_100k_inhabitants,true,sdc_under_5,false,,Dolní mez 95% Byarova Poissonova CI přetrvávající míry na 100 000 obyvatel,uzis-nr-18-01;csu-oby02d
 t1d-ndr-onset-rates-by-age-sex,rate_persistent_ci_high,number,per_100k_inhabitants,true,sdc_under_5,false,,Horní mez 95% Byarova Poissonova CI přetrvávající míry na 100 000 obyvatel,uzis-nr-18-01;csu-oby02d
+t1d-ndr-adjunct-therapy,year,integer,calendar_year,false,none,true,,Kalendářní rok sledování (2015–2025),uzis-nr-18-01
+t1d-ndr-adjunct-therapy,age_band,string,,false,none,true,,"Věkové pásmo pacienta v daném roce k 31. 12. (all, 0-19, 20-39, 40-59, 60+)",uzis-nr-18-01
+t1d-ndr-adjunct-therapy,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5 SDC: none, partial, primary, secondary)",uzis-nr-18-01
+t1d-ndr-adjunct-therapy,baseline_insulin_only_patients,integer,unique_patients,true,sdc_under_5,false,,"Unikátní pacienti na inzulinu v roce Y, kteří v NDR začali čistě na inzulinu bez předchozích neinzulinových antidiabetik",uzis-nr-18-01
+t1d-ndr-adjunct-therapy,with_any_adjunct,integer,unique_patients,true,sdc_under_5,false,,Počet pacientů z výchozí kohorty s alespoň jedním přídatným neinzulinovým antidiabetikem (A10B* nebo A10AE5*) v roce Y,uzis-nr-18-01
+t1d-ndr-adjunct-therapy,with_metformin,integer,unique_patients,true,sdc_under_5,false,,Pacienti s přídatným metforminem (A10BA* nebo metforminová fixní kombinace A10BD*),uzis-nr-18-01
+t1d-ndr-adjunct-therapy,with_sglt2,integer,unique_patients,true,sdc_under_5,false,,"Pacienti s přídatným inhibitorem SGLT2 (A10BK*, A10BD15/16/20/23 nebo před-2017 A10BX09/11/12)",uzis-nr-18-01
+t1d-ndr-adjunct-therapy,with_glp1,integer,unique_patients,true,sdc_under_5,false,,"Pacienti s přídatným GLP-1 RA či duálním GIP/GLP-1 (A10BJ*, A10AE5*, před-2017 A10BX04/07/10, A10BX16)",uzis-nr-18-01
+t1d-ndr-adjunct-therapy,with_other_non_insulin,integer,unique_patients,true,sdc_under_5,false,,"Pacienti s jiným neinzulinovým antidiabetikem (např. sulfonylurea A10BB*, DPP-4i A10BH*, pioglitazon A10BG*)",uzis-nr-18-01
+t1d-ndr-adjunct-therapy,pct_any_adjunct,number,%,true,sdc_under_5,false,,Podíl výchozí kohorty s jakoukoli přídatnou neinzulinovou léčbou (%),uzis-nr-18-01
+t1d-ndr-adjunct-therapy,pct_metformin,number,%,true,sdc_under_5,false,,Podíl výchozí kohorty s přídatným metforminem (%),uzis-nr-18-01
+t1d-ndr-adjunct-therapy,pct_sglt2,number,%,true,sdc_under_5,false,,Podíl výchozí kohorty s přídatným inhibitorem SGLT2 (%),uzis-nr-18-01
+t1d-ndr-adjunct-therapy,pct_glp1,number,%,true,sdc_under_5,false,,Podíl výchozí kohorty s přídatným GLP-1 RA / GIP-GLP-1 (%),uzis-nr-18-01
 t1d-ndr-strict-insulin-only,year,integer,calendar_year,false,none,true,,Kalendářní rok (2010–2025),uzis-nr-18-01
 t1d-ndr-strict-insulin-only,age_band,string,,false,none,true,,"Věkové pásmo podle věku k 31. 12. (all = všechny věky, 0-19, 20-39, 40-59, 60+)",uzis-nr-18-01
 t1d-ndr-strict-insulin-only,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = muži, female = ženy)",uzis-nr-18-01

@@ -79,6 +79,7 @@ test("1. codelists.csv covers 100% of observed codified values across published 
   const BAND_MAP: Record<string, string> = {
     "t1d-ndr-age-sex-tech": "age_band_ndr",
     "t1d-ndr-strict-insulin-only": "age_band_ndr_strict",
+    "t1d-ndr-adjunct-therapy": "age_band_ndr_strict",
   };
   const one = (name: string, kind: "codes" | "labels" = "codes"): ColRule => ({
     allowed: use(name, kind),

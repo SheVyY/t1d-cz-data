@@ -12,10 +12,13 @@ import {
   type FetchPolicy,
   type FetchResult,
 } from "../src/safe-fetch.ts";
+import { hostnameOf, runByHost } from "../src/host-queue.ts";
 import { fetchForce } from "../src/probe.ts";
 import { rawFileSpec } from "../src/source-family.ts";
 import {
   canSkipMissingYear,
+  CLOSED_SUKL_YEAR_TTL_HOURS,
+  isClosedSuklYear,
   SUKL_DLP_ID,
   SUKL_ERECEPT_ID,
   targetsFor,
@@ -62,7 +65,8 @@ async function main() {
     updatedAt: new Date().toISOString(),
     files: only ? { ...prev?.files } : {},
   };
-  const currentYear = new Date().getUTCFullYear();
+  const now = new Date();
+  const currentYear = now.getUTCFullYear();
 
   let currentVzpUrl: string | null = null;
   let currentVzpVersion: number | null = null;
@@ -82,6 +86,14 @@ async function main() {
     currentVzpUrl = currentVzpSpec.url;
     currentVzpVersion = extractVzpVersion(currentVzpSpec.url);
   }
+
+  type FetchJob = {
+    src: (typeof catalog.sources)[number];
+    format: ReturnType<typeof rawFileSpec>["format"];
+    policy: FetchPolicy;
+    target: DownloadTarget;
+  };
+  const jobs: FetchJob[] = [];
 
   for (const src of catalog.sources) {
     if (!wanted(src.id)) continue;
@@ -116,16 +128,28 @@ async function main() {
       : [{ key: src.id, filename: spec.filename, url: targetUrl, year: null }];
 
     for (const target of targets) {
+      jobs.push({ src, format: spec.format, policy, target });
+    }
+  }
+
+  // Distinct hosts (ÚZIS, ČSÚ, VZP, SÚKL) download in parallel; within one host, downloads stay
+  // strictly sequential with the full politeness delay (#16).
+  const outcomes = await runByHost(
+    jobs,
+    (job) => hostnameOf(job.target.url),
+    async ({ src, format, policy, target }) => {
       const destPath = path.join(RAW_DIR, target.filename);
+      const closedSukl = isClosedSuklYear(target, currentYear);
       console.log(`[fetch] ${target.key} (${policy}) -> ${target.filename}`);
       let res: FetchResult;
       try {
         res = await safeDownloadFile({
           url: target.url,
           destPath,
-          format: spec.format,
+          format,
           policy,
-          force: forced(target.key, Boolean(src.sha256)),
+          force: forced(target.key, Boolean(src.sha256), { year: target.year, now }),
+          ttlHoursOverride: closedSukl ? CLOSED_SUKL_YEAR_TTL_HOURS : undefined,
           timeoutMs: src.downloadTimeoutMs,
           expectedSha256: src.sha256,
           previous: prev?.files[target.key],
@@ -133,7 +157,7 @@ async function main() {
       } catch (err) {
         if (!canSkipMissingYear(target, currentYear, err)) throw err;
         console.log(`  přeskočeno: soubor za rok ${target.year} zatím neexistuje (404)`);
-        continue;
+        return null;
       }
       const mb = (res.bytes / (1024 * 1024)).toFixed(2);
       const statusLabel = res.skippedNetwork
@@ -141,23 +165,29 @@ async function main() {
         : res.notModified
           ? "304 beze změny"
           : `${mb} MB`;
-      console.log(`  ok (${statusLabel}, sha256=${res.sha256.slice(0, 12)}…)`);
-
-      next.files[target.key] = {
-        sourceId: target.key,
-        name: src.name,
-        publisher: src.publisher,
-        license: src.license,
-        filename: target.filename,
-        url: res.url,
-        finalUrl: res.finalUrl,
-        bytes: res.bytes,
-        sha256: res.sha256,
-        lastModified: res.lastModified,
-        etag: res.etag,
-        fetchedAt: res.fetchedAt,
+      console.log(`  ok (${target.key}: ${statusLabel}, sha256=${res.sha256.slice(0, 12)}…)`);
+      return {
+        key: target.key,
+        entry: {
+          sourceId: target.key,
+          name: src.name,
+          publisher: src.publisher,
+          license: src.license,
+          filename: target.filename,
+          url: res.url,
+          finalUrl: res.finalUrl,
+          bytes: res.bytes,
+          sha256: res.sha256,
+          lastModified: res.lastModified,
+          etag: res.etag,
+          fetchedAt: res.fetchedAt,
+        },
       };
     }
+  );
+
+  for (const outcome of outcomes) {
+    if (outcome) next.files[outcome.key] = outcome.entry;
   }
 
   const tmpManifest = `${MANIFEST_PATH}.${process.pid}.tmp`;

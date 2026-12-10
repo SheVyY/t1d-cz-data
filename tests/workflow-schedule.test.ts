@@ -28,18 +28,29 @@ test("the monthly full refresh sets FULL_REFRESH and the longer time limit from 
   // would quietly turn the monthly full refresh into an ordinary daily check with a short limit.
   const text = await readFile(path.join(WORKFLOWS, "refresh-data.yml"), "utf8");
   const full = /FULL_REFRESH: .*github\.event\.schedule == '([^']+)'/.exec(text)?.[1];
+  const forceMode =
+    /FORCE_MODE: .*inputs\.force_refresh == true && 'all' \|\| \(github\.event\.schedule == '([^']+)' && 'monthly'/.exec(
+      text
+    )?.[1];
   const timeout = /timeout-minutes: .*github\.event\.schedule == '([^']+)'.*&& 60 \|\| 25/.exec(
     text
   )?.[1];
   assert.ok(full, "FULL_REFRESH reads the monthly cron");
+  assert.equal(forceMode, full, "FORCE_MODE uses the same cron as FULL_REFRESH (#16)");
   assert.equal(timeout, full, "timeout-minutes uses the same cron as FULL_REFRESH");
-  // timeout-minutes cannot read env, so only these two lines may read the input directly.
+  // timeout-minutes cannot read env, so only these three job-level lines may read the input directly.
   const direct = text
     .split("\n")
     .filter(
-      (l) => l.includes("inputs.force_refresh ==") && !/^\s*(FULL_REFRESH|timeout-minutes):/.test(l)
+      (l) =>
+        l.includes("inputs.force_refresh ==") &&
+        !/^\s*(FULL_REFRESH|FORCE_MODE|timeout-minutes):/.test(l)
     );
-  assert.deepEqual(direct, [], "steps must read env.FULL_REFRESH, or the monthly run skips them");
+  assert.deepEqual(
+    direct,
+    [],
+    "steps must read env.FULL_REFRESH / env.FORCE_MODE, or the monthly run skips them"
+  );
 });
 
 test("scheduled workflows avoid minute 0", async () => {

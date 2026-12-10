@@ -1,5 +1,6 @@
 // Secondary/extended CSV + JSON table writers and SQLite table-map helper split from
 // `src/build-outputs.ts` / `scripts/build-dataset.ts` to keep modules under SLOC budgets (#161).
+import { buildDevicesMonthlyRows } from "./devices-monthly.ts";
 import { writeProcessedTable, type BuildExportPayload, type TableRow } from "./table-writer.ts";
 import { familyUrls } from "./source-family.ts";
 import { suklSqliteTables } from "./sukl-build.ts";
@@ -21,6 +22,10 @@ export function buildSqliteTableMap(
     hospSubcodes,
     procs,
   } = p;
+  const devicesMonthly = buildDevicesMonthlyRows({
+    nr0430Monthly: p.devicesByInsurer?.monthlyTotals ?? [],
+    nr0468Monthly: p.devicePrescribing?.monthlyRaw ?? [],
+  });
   return {
     "vzp-diabetes-devices": vzpDevices,
     "t1d-devices-e10": devices.e10ByCode,
@@ -43,6 +48,7 @@ export function buildSqliteTableMap(
     "t1d-ndr-onset-adoption": ndr.youthOnsetByYear,
     "t1d-ndr-onset-by-age": ndr.onsetByAge,
     "t1d-ndr-strict-insulin-only": ndr.strictInsulinOnly,
+    "t1d-ndr-adjunct-therapy": ndr.adjunctTherapy,
     "t1d-ndr-trends-by-sex": ndr.trendsBySex,
     "t1d-ndr-by-region-sex": ndr.byRegionSex,
     "t1d-ndr-onset-adoption-by-sex": ndr.youthOnsetBySex,
@@ -64,6 +70,7 @@ export function buildSqliteTableMap(
     ...(p.onsetRatesByAgeSex && p.onsetRatesByAgeSex.length > 0
       ? { "t1d-ndr-onset-rates-by-age-sex": p.onsetRatesByAgeSex }
       : {}),
+    ...(devicesMonthly.length > 0 ? { "t1d-devices-monthly": devicesMonthly } : {}),
     ...(p.specialtyProcs && p.specialtyProcs.rows.length > 0
       ? { "t1d-procedures-by-specialty": p.specialtyProcs.rows }
       : {}),
@@ -175,6 +182,26 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
     };
     await write("t1d-device-prescribing-by-region", meta, p.devicePrescribing.regionRows);
     await write("t1d-device-prescribing-by-site-type", meta, p.devicePrescribing.siteTypeRows);
+  }
+  const devicesMonthly = buildDevicesMonthlyRows({
+    nr0430Monthly: p.devicesByInsurer?.monthlyTotals ?? [],
+    nr0468Monthly: p.devicePrescribing?.monthlyRaw ?? [],
+  });
+  if (devicesMonthly.length > 0) {
+    await write(
+      "t1d-devices-monthly",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-30") || srcUrl("uzis-nr-04-68"),
+        sources: [
+          srcUrl("uzis-nr-04-30"),
+          ...familyUrls(p.sourceIds, "uzis-nr-04-68", srcUrl, true),
+          srcUrl("vzp-pzt-poukaz"),
+        ].filter(Boolean),
+        note: "Měsíční dynamika objemu balení a úhrad pomůcek sk. 05 (source_scope = all_diagnoses_nr0430: všech 7 pojišťoven 2021–2025 ze sady NR-04-30; source_scope = e10_nr0468: explicitní E10 pumpy a CGM 2025–2026 ze sady NR-04-68 s ochranou < 5 pojištěnců a < 3 IČO). Obě řady mají rozdílný rozsah diagnóz a nesčítají se.",
+      },
+      devicesMonthly
+    );
   }
   if (p.sukl) {
     await writeSuklTables(

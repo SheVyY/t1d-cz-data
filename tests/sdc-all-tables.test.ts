@@ -182,7 +182,7 @@ test("own aggregations publish no count of 1 to 4 and no hidden cell that a tota
     }
     rules[table] = { counts, ...cls.rules };
   }
-  assert.equal(Object.keys(rules).length, 30);
+  assert.equal(Object.keys(rules).length, 32);
 
   const { findings, linesPerSplit } = findDisclosures(tables, rules, keyOf);
   for (const [table, cls] of Object.entries(CLASSIFICATION)) {

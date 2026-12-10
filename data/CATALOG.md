@@ -1,8 +1,8 @@
-# Katalog všech 43 datových sad (`data/CATALOG.md`)
+# Katalog všech 45 datových sad (`data/CATALOG.md`)
 
-Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **43 tabulek**, **45 listů** v kompletním Excelu, **230 souborů** v `SHA256SUMS`, ze **118,30 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
+Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **45 tabulek**, **47 listů** v kompletním Excelu, **240 souborů** v `SHA256SUMS`, ze **118,30 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
 
-- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (18 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (45 listů)
+- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (18 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (47 listů)
 - **Popisy všech sloupců a číselníků:** [`processed/codebook.csv`](./processed/codebook.csv) · [`processed/codelists.csv`](./processed/codelists.csv) · [`processed/summary-metrics.json`](./processed/summary-metrics.json)
 
 ## 1. Epidemiologie, technologie a demografie (NDR + ČSÚ)
@@ -25,6 +25,7 @@ Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data`
 | `1.14 NDR kraje pohlavi`      | `t1d-ndr-by-region-sex`          | 2010–2025 | 2 880 | Vlastní agregace (< 5 SDC) | [CSV](./processed/t1d-ndr-by-region-sex.csv) · [Parquet](./parquet/t1d-ndr-by-region-sex.parquet) · [CSVW](./processed/t1d-ndr-by-region-sex.csv-metadata.json)                            |
 | `1.15 1. rok zachytu pohlavi` | `t1d-ndr-onset-adoption-by-sex`  | 2013–2025 |    39 | Vlastní agregace (< 5 SDC) | [CSV](./processed/t1d-ndr-onset-adoption-by-sex.csv) · [Parquet](./parquet/t1d-ndr-onset-adoption-by-sex.parquet) · [CSVW](./processed/t1d-ndr-onset-adoption-by-sex.csv-metadata.json)    |
 | `1.16 Nove pripady 100k`      | `t1d-ndr-onset-rates-by-age-sex` | 2015–2024 |   360 | Vlastní agregace (< 5 SDC) | [CSV](./processed/t1d-ndr-onset-rates-by-age-sex.csv) · [Parquet](./parquet/t1d-ndr-onset-rates-by-age-sex.parquet) · [CSVW](./processed/t1d-ndr-onset-rates-by-age-sex.csv-metadata.json) |
+| `1.17 Pridatna lecba`         | `t1d-ndr-adjunct-therapy`        | 2015–2025 |    55 | Vlastní agregace (< 5 SDC) | [CSV](./processed/t1d-ndr-adjunct-therapy.csv) · [Parquet](./parquet/t1d-ndr-adjunct-therapy.parquet) · [CSVW](./processed/t1d-ndr-adjunct-therapy.csv-metadata.json)                      |
 
 ## 2. Hospitalizace, DKA a ambulantní výkony (NRHOSP + NRHZS)
 
@@ -50,6 +51,7 @@ Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data`
 | `3.4 ZP dle veku`       | `t1d-devices-by-age`          | 2024–2026             |  7 137 | Předagregováno ÚZIS NR-04 (včetně buněk 1–4) | [CSV](./processed/t1d-devices-by-age.csv) · [Parquet](./parquet/t1d-devices-by-age.parquet) · [CSVW](./processed/t1d-devices-by-age.csv-metadata.json)                            |
 | `3.5 ZP ctvrtletne`     | `t1d-devices-quarterly`       | 2024–2026             |  7 605 | Předagregováno ÚZIS NR-04 (včetně buněk 1–4) | [CSV](./processed/t1d-devices-quarterly.csv) · [Parquet](./parquet/t1d-devices-quarterly.parquet) · [CSVW](./processed/t1d-devices-quarterly.csv-metadata.json)                   |
 | `3.6 ZP explicitni E10` | `t1d-devices-e10`             | 2024–2026             | 10 935 | Předagregováno ÚZIS NR-04 (včetně buněk 1–4) | [CSV](./processed/t1d-devices-e10.csv) · [Parquet](./parquet/t1d-devices-e10.parquet) · [CSVW](./processed/t1d-devices-e10.csv-metadata.json)                                     |
+| `3.7 ZP mesicne`        | `t1d-devices-monthly`         | 2021–2026             |    503 | Předagregováno ÚZIS NR-04 (včetně buněk 1–4) | [CSV](./processed/t1d-devices-monthly.csv) · [Parquet](./parquet/t1d-devices-monthly.parquet) · [CSVW](./processed/t1d-devices-monthly.csv-metadata.json)                         |
 
 ## 4. Inzuliny a záchranný glukagon (NR-04-80)
 

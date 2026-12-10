@@ -543,6 +543,97 @@
       ]
     },
     {
+      "@id": "https://data.sjednickou.cz/data/dcat/t1d-devices-monthly.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "t1d-devices-monthly",
+      "dct:title": [
+        {
+          "@language": "en",
+          "@value": "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)"
+        },
+        {
+          "@language": "cs",
+          "@value": "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)"
+        }
+      ],
+      "dct:modified": "2026-12-01",
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-devices-monthly"
+      },
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:populationCoverage": "Czech Republic (~10.9M residents covered by universal statutory health insurance)",
+      "healthdcatap:codingSystem": [
+        "ICD-10",
+        "WHO ATC",
+        "Eurostat NUTS-3",
+        "Eurostat LAU-1",
+        "Czech VZP PZT Group 05"
+      ],
+      "healthdcatap:numberOfRecords": 503,
+      "dpv:hasPersonalData": "None (aggregated or catalog open data with < 5 SDC)",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz"
+        },
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz"
+        },
+        {
+          "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+        },
+        {
+          "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+        },
+        {
+          "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+        },
+        {
+          "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1086p.xlsx"
+        },
+        {
+          "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-devices-monthly.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-devices-monthly.csv"
+          },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": 56784,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "aa0b2a0333fae85b385deec0450fface452ac6f5e73497bd587aecf4ad70eeb4"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-devices-monthly.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-devices-monthly.parquet"
+          },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": 11200
+        }
+      ]
+    },
+    {
       "@id": "https://data.sjednickou.cz/data/dcat/t1d-insulins-e10.jsonld",
       "@type": "dcat:Dataset",
       "dct:identifier": "t1d-insulins-e10",
@@ -1722,6 +1813,79 @@
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
           "dcat:byteSize": 16120
+        }
+      ]
+    },
+    {
+      "@id": "https://data.sjednickou.cz/data/dcat/t1d-ndr-adjunct-therapy.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "t1d-ndr-adjunct-therapy",
+      "dct:title": [
+        {
+          "@language": "en",
+          "@value": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025)"
+        },
+        {
+          "@language": "cs",
+          "@value": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)"
+        }
+      ],
+      "dct:modified": "2026-12-01",
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-ndr-adjunct-therapy"
+      },
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:populationCoverage": "Czech Republic (~10.9M residents covered by universal statutory health insurance)",
+      "healthdcatap:codingSystem": [
+        "ICD-10",
+        "WHO ATC",
+        "Eurostat NUTS-3",
+        "Eurostat LAU-1",
+        "Czech VZP PZT Group 05"
+      ],
+      "healthdcatap:numberOfRecords": 55,
+      "dpv:hasPersonalData": "None (aggregated or catalog open data with < 5 SDC)",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.csv"
+          },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": 3513,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "884973591d93d04e440741aae3d9abf45e9d22f8bcd280ae3391207040b1eecd"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-adjunct-therapy.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-adjunct-therapy.parquet"
+          },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": 5971
         }
       ]
     },
