@@ -89,8 +89,8 @@ export function renderDistrictMobileCards({
   if (legendEl) {
     // The privacy line shows even without a benchmark: "skryto" is the label people misread (#67).
     const hiddenNote = isEn
-      ? "“Hidden, not zero” protects privacy: a small number could point to specific people."
-      : "„Skryto, není nula“ chrání soukromí: malé číslo by mohlo ukázat na konkrétní lidi.";
+      ? "“Hidden, not zero” keeps small groups private."
+      : "„Skryto, není nula“ chrání soukromí malých skupin.";
     if (benchmark && (benchmark.sensor !== null || benchmark.pump !== null)) {
       const fmt1 = (n) =>
         n === null || n === undefined
