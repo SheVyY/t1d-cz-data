@@ -95,7 +95,7 @@ test("root redirect page CSP allows its own favicon", async () => {
   assert.match(csp, /img-src 'self'/);
 });
 
-test("the data site carries no promotional links to other websites", async () => {
+test("the data site carries no promotional or donation links", async () => {
   // Professionals read this site; a link to a sister site in the hero, footer or menu reads as an advert.
   const docs = path.join(ROOT, "docs");
   const files = [
@@ -107,5 +107,11 @@ test("the data site carries no promotional links to other websites", async () =>
     const text = await readFile(file, "utf8");
     const hits = text.match(/https?:\/\/(?:www\.)?sjednickou\.cz[^\s"'<)]*/g) ?? [];
     assert.deepEqual(hits, [], `${path.relative(ROOT, file)} links to sjednickou.cz`);
+    // Donations, if any, live on GitHub only; a donate button on the site reads as fundraising.
+    const donate =
+      text.match(
+        /https?:\/\/(?:www\.)?(?:github\.com\/sponsors|ko-fi\.com|patreon\.com|buymeacoffee\.com|paypal\.me|darujme\.cz|opencollective\.com)[^\s"'<)]*/gi
+      ) ?? [];
+    assert.deepEqual(donate, [], `${path.relative(ROOT, file)} links to a donation page`);
   }
 });
