@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { requiredNumber } from "../../src/csv.ts";
 import { pathExists } from "../../src/path-exists.ts";
 import { playwrightCandidates } from "../../src/playwright-loader.ts";
 import { meanOrNull, round1 } from "../../src/stats.ts";
+import { formatCzk } from "../../src/text-format.ts";
 import { grownU16, grownU8 } from "../../src/typed-array-grow.ts";
 
 test("grownU8 and grownU16 keep old values and fit the new index in whole steps", () => {
@@ -39,4 +41,21 @@ test("playwrightCandidates tries PLAYWRIGHT_MODULE first, then the package, then
     "playwright",
     "/repo/node_modules/playwright",
   ]);
+});
+
+test("requiredNumber names the source and column of a bad cell", () => {
+  assert.equal(requiredNumber(" 12.5 ", "hodnota", "ČSÚ OBY02D"), 12.5);
+  assert.throws(
+    () => requiredNumber("", "hodnota", "ČSÚ OBY02D"),
+    /ČSÚ OBY02D: prázdná .*"hodnota"/
+  );
+  assert.throws(
+    () => requiredNumber("1,5", "pocet", "ÚZIS NR-04-68"),
+    /ÚZIS NR-04-68: neplatné číslo "1,5"/
+  );
+});
+
+test("formatCzk prints Czech prices and a dash for an unknown price", () => {
+  assert.equal(formatCzk(null), "-");
+  assert.match(formatCzk(1234.567), /^1\s234,57 Kč$/);
 });

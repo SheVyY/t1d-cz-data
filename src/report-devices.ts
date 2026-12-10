@@ -7,6 +7,7 @@ import {
   type DeviceCategory,
   type InsulinGroup,
 } from "./classify.ts";
+import { formatCzk } from "./text-format.ts";
 import type { DeviceInsurerRow } from "./uzis-insurers.ts";
 import type {
   DeviceAgeRow,
@@ -19,8 +20,6 @@ import type {
 import type { VzpDeviceRow } from "./vzp.ts";
 
 const fmt = (n: number) => n.toLocaleString("cs-CZ");
-const fmtCzk = (v: number | null) =>
-  v === null ? "-" : `${v.toLocaleString("cs-CZ", { maximumFractionDigits: 2 })} Kč`;
 
 export type DevicesReportInput = {
   vzpRows: VzpDeviceRow[];
@@ -327,7 +326,7 @@ export function renderDevicesAndInsulinsSections(input: DevicesReportInput): {
     "| --- | --- | --- | --- | ---: | ---: | --- |",
     ...activeReimbursedPumps.map(
       (r) =>
-        `| \`${r.vzp_code}\` | ${r.name} | ${r.manufacturer_name || r.distributor || "-"} | \`${r.reimbursement_group || "-"}\` | ${fmtCzk(r.reimbursement_czk)} | ${fmtCzk(r.max_copay_czk)} | ${r.reimbursement_tier2_czk ? fmtCzk(r.reimbursement_tier2_czk) : r.period_months ? `1× / ${r.period_months} měs.` : "-"} |`
+        `| \`${r.vzp_code}\` | ${r.name} | ${r.manufacturer_name || r.distributor || "-"} | \`${r.reimbursement_group || "-"}\` | ${formatCzk(r.reimbursement_czk)} | ${formatCzk(r.max_copay_czk)} | ${r.reimbursement_tier2_czk ? formatCzk(r.reimbursement_tier2_czk) : r.period_months ? `1× / ${r.period_months} měs.` : "-"} |`
     ),
     "",
     `## 2. CGM senzory u dětí a dospívajících (${fullDevYear}, dle věku, bez ohledu na vyplnění diagnózy)`,

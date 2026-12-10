@@ -78,3 +78,13 @@ export function toCsv<T extends Record<string, string | number | boolean | null 
   const body = rows.map((row) => columns.map((col) => csvEscape(row[col])).join(","));
   return `${[header, ...body].join("\n")}\n`;
 }
+
+/** Reads a required numeric cell; an empty or non-numeric cell stops the build and names the source. */
+export function requiredNumber(raw: string | undefined, column: string, source: string): number {
+  const s = (raw ?? "").trim();
+  if (s === "") throw new Error(`${source}: prázdná číselná hodnota ve sloupci "${column}"`);
+  const n = Number(s);
+  if (!Number.isFinite(n))
+    throw new Error(`${source}: neplatné číslo "${s}" ve sloupci "${column}"`);
+  return n;
+}

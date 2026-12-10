@@ -4,6 +4,7 @@
 // (one month, one prescriber, one code, one age band), so sums are person-months, never people.
 import { CDS_PROVIDER_ICOS } from "./cds-centres.ts";
 import { isE10Diagnosis, normalizeVzpCode, type DeviceCategory } from "./classify.ts";
+import { requiredNumber } from "./csv.ts";
 import { parseFixedPoint } from "./money.ts";
 
 export type Nr0468MonthlyEntry = {
@@ -163,17 +164,8 @@ function addToCell(
 }
 
 /** Parses a required finite numeric cell; rejects empty/whitespace and non-finite text while keeping 0 valid. */
-const num = (raw: string | undefined, column: string): number => {
-  const s = (raw ?? "").trim();
-  if (s === "") {
-    throw new Error(`ÚZIS NR-04-68: prázdná číselná hodnota ve sloupci "${column}"`);
-  }
-  const n = Number(s);
-  if (!Number.isFinite(n)) {
-    throw new Error(`ÚZIS NR-04-68: neplatné číslo "${s}" ve sloupci "${column}"`);
-  }
-  return n;
-};
+const num = (raw: string | undefined, column: string): number =>
+  requiredNumber(raw, column, "ÚZIS NR-04-68");
 
 /**
  * Streams one or more `uzis-nr-04-68*.csv.gz` files (newest/live first, optional frozen archive

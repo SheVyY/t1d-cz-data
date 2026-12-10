@@ -41,3 +41,8 @@ export function formatMarkdownTable(
   );
   return [headerLine, sepLine, ...bodyLines];
 }
+
+/** Czech price label with up to two decimals, or "-" when the price is unknown. */
+export function formatCzk(value: number | null): string {
+  return value === null ? "-" : `${value.toLocaleString("cs-CZ", { maximumFractionDigits: 2 })} Kč`;
+}
