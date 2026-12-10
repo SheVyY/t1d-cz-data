@@ -1,6 +1,6 @@
 // Tablet/Desktop Master-Detail split pane and Phone native <dialog> Inspector for 77 Czech LAU-1 districts.
 // Joins NDR (NR-18-01), NRPZS clinics (NR-01-06), device commuting (NR-04-46), and CZSO rates (OBY02D).
-// Preserves < 5 SDC suppression everywhere and strictly avoids ranking districts.
+// Keeps hidden (suppressed) cells visible as hidden, never as zero, and strictly avoids ranking districts.
 import {
   buildCommutingBlock,
   buildComparisonStrip,
@@ -10,7 +10,11 @@ import {
   openDistrictSheet,
   updateDistrictSheetBody,
 } from "./districts-detail-parts.mjs";
-import { enrichDistrictRows } from "./explorer-logic.mjs";
+import {
+  districtHiddenLabel,
+  enrichDistrictRows,
+  formatClinicsPaediatric,
+} from "./explorer-logic.mjs";
 import { buildIndicatorTrack, clampPct } from "./mobile-districts.mjs";
 
 export { enrichDistrictRows, isDistrictSheetOpen, openDistrictSheet, updateDistrictSheetBody };
@@ -132,7 +136,7 @@ export function renderDistrictDetailContent({
     return frag;
   }
 
-  const sdcLabel = isEn ? "suppressed (< 5)" : "skryto (< 5)";
+  const sdcLabel = districtHiddenLabel(locale);
   const isYouth = row.cohort === "youth_0_19_insulin_only";
   const regionLabel = translateRegionName(row.region_name || row.region_code, locale);
 
@@ -260,15 +264,8 @@ export function renderDistrictDetailContent({
   const clSub = document.createElement("span");
   clSub.className = "district-metric-ci";
   const clParts = [];
-  if (row.clinics_total != null) {
-    clParts.push(
-      isEn
-        ? `${row.clinics_adult ?? 0} adult · ${row.clinics_paediatric ?? 0} pediatric`
-        : `${row.clinics_adult ?? 0} dospělé · ${row.clinics_paediatric ?? 0} dětské`
-    );
-    if (row.clinics_both > 0) {
-      clParts.push(isEn ? `${row.clinics_both} mixed` : `${row.clinics_both} smíšené`);
-    }
+  if (row.clinics_total != null && Number(row.clinics_total) > 0) {
+    clParts.push(formatClinicsPaediatric(row.clinics_paediatric, locale));
   }
   if (row.rates?.clinics_per_100k != null) {
     clParts.push(

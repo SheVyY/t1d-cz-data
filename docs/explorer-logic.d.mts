@@ -97,7 +97,30 @@ export function compareNullableNum(
   dir: "asc" | "desc"
 ): number;
 export function formatVzpLimitOrTerm(s: Partial<VzpDeviceRow>, locale?: "cs" | "en"): string;
+export function districtHiddenLabel(locale?: "cs" | "en"): string;
 export function formatDistrictPct(val: number | null | undefined): string;
+export function formatClinicsCount(total: number | null | undefined, locale?: "cs" | "en"): string;
+export function formatClinicsPaediatric(
+  paediatric: number | null | undefined,
+  locale?: "cs" | "en"
+): string;
+export function formatClinicsSummary(
+  total: number | null | undefined,
+  paediatric: number | null | undefined,
+  locale?: "cs" | "en"
+): string;
+export type DistrictSortKey =
+  "district_name" | "region_name" | "patients" | "pct_any_sensor" | "pct_pump" | "clinics_total";
+export interface DistrictSort {
+  key: DistrictSortKey;
+  dir: "asc" | "desc";
+}
+export const DEFAULT_DISTRICT_SORT: Readonly<DistrictSort>;
+export function defaultDistrictSortDir(key: string): "asc" | "desc";
+export function parseDistrictSort(raw: string | null | undefined): DistrictSort;
+export function serializeDistrictSort(
+  sort: { key?: string; dir?: string } | null | undefined
+): string;
 export function formatExactDistrictPct(
   numerator: number | null | undefined,
   denominator: number | null | undefined,

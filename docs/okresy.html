@@ -201,7 +201,7 @@
             >dětských pracovišť ČENDA</a
           >
           i volbu rodin. U malých okresů (&lt; 50 dětí) mění 1 až 2 děti podíl o několik procentních
-          bodů (proto uvádíme 95% interval spolehlivosti). Celostátní data pro dospělé podle věku
+          bodů (proto je uveden 95% interval spolehlivosti). Celostátní data pro dospělé podle věku
           najdete v <a href="./index.html#aid-vek-pohlavi">přehledu podle věku</a>.
         </p>
 
@@ -225,6 +225,18 @@
           <select id="district-cohort" class="filter-select">
             <option value="youth_0_19_insulin_only">Mládež 0–19 let (čistě inzulin)</option>
             <option value="insulin_only_all">Všichni čistě na inzulinu (T1D + T2D)</option>
+          </select>
+          <label class="sr-only" for="district-sort">Řadit okresy</label>
+          <select id="district-sort" class="filter-select district-sort-select">
+            <option value="district_name-asc">Řadit: název A–Z</option>
+            <option value="district_name-desc">Řadit: název Z–A</option>
+            <option value="region_name-asc">Řadit: kraj A–Z</option>
+            <option value="patients-desc">Řadit: nejvíc pacientů</option>
+            <option value="pct_any_sensor-desc">Řadit: senzory, nejvíc</option>
+            <option value="pct_any_sensor-asc">Řadit: senzory, nejméně</option>
+            <option value="pct_pump-desc">Řadit: pumpy, nejvíc</option>
+            <option value="pct_pump-asc">Řadit: pumpy, nejméně</option>
+            <option value="clinics_total-desc">Řadit: nejvíc ambulancí</option>
           </select>
           <button type="button" id="district-reset-filters" class="reset-filter-btn" hidden>
             Vymazat filtry
@@ -343,24 +355,26 @@
         </div>
 
         <details class="method-note">
-          <summary>Co znamená „skryto (&lt; 5)“, „0 dět.“ a 95% interval spolehlivosti</summary>
+          <summary>
+            Co znamená „skryto, není nula“, dětský obor a 95% interval spolehlivosti
+          </summary>
           <div class="method-note-body">
             <p>
-              <strong><code>skryto (&lt; 5)</code> (ochrana důvěrnosti):</strong> buňka je potlačena
-              primárně při 1–4 osobách s danou pomůckou nebo bez ní, anebo sekundárně tak, aby
-              skrytou hodnotu nebylo možné dopočítat z krajského či celostátního součtu. Z důvodu
-              ochrany soukromí nerozlišujeme veřejně, zda jde u konkrétního okresu o primární, nebo
-              sekundární potlačení.
+              <strong><code>skryto, není nula</code> (ochrana soukromí):</strong> číslo se
+              nezveřejňuje, protože je malé (1–4 osoby s pomůckou nebo bez ní), nebo protože by z
+              něj šlo dopočítat jiné malé číslo z krajského či celostátního součtu. Skrytý podíl tak
+              může být blízko 0 % i blízko 100 %. Který z obou důvodů u daného okresu platí, se
+              nezveřejňuje.
             </p>
             <p>
-              <strong><code>0 dět.</code> u ambulancí:</strong> neznamená chybějící dětskou péči;
-              část dětských pracovišť je v registru poskytovatelů zapsána pod obecnou pediatrií nebo
-              rodiny dojíždějí do centra v sousedním okrese.
+              <strong><code>z toho 0 s dětským oborem</code> u ambulancí:</strong> neznamená
+              chybějící dětskou péči; část dětských pracovišť je v registru poskytovatelů zapsána
+              pod obecnou pediatrií nebo rodiny dojíždějí do centra v sousedním okrese.
             </p>
             <p>
               <strong>Kohorta a interval:</strong> Národní diabetologický registr
-              (<code>NR-18-01</code>) neodděluje typ 1 od typu 2; jako přiblížení T1D používáme
-              osoby čistě na inzulinu bez neinzulinových antidiabetik (<code>ATC A10A</code> bez
+              (<code>NR-18-01</code>) neodděluje typ 1 od typu 2; jako přiblížení T1D slouží osoby
+              čistě na inzulinu bez neinzulinových antidiabetik (<code>ATC A10A</code> bez
               <code>A10B</code> a fixních kombinací <code>A10AE5*</code>). Interval pod procentem je
               95% Wilsonův interval spolehlivosti. Podrobnosti k pojmům najdete ve
               <a href="./metodika.html#slovnicek">slovníčku pojmů</a>.
@@ -441,11 +455,6 @@
                 </button>
               </li>
               <li><a href="./metodika.html#pro-media">Pro média</a></li>
-              <li>
-                <a href="https://sjednickou.cz/" target="_blank" rel="noopener noreferrer"
-                  >Život s jedničkou&nbsp;↗</a
-                >
-              </li>
               <li><a href="./en/districts.html" lang="en" hreflang="en">English version</a></li>
             </ul>
           </div>

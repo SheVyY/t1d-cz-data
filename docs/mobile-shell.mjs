@@ -144,8 +144,6 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
   const safeRoot = rootPrefix === "../.." ? "../.." : "..";
   const docsBase = isEn ? ".." : ".";
   const methodHref = isEn ? "./methodology.html" : "./metodika.html";
-  const sisterHref = isEn ? "https://sjednickou.cz/en" : "https://sjednickou.cz/";
-  const sisterLabel = isEn ? "Life with T1D" : "Život s jedničkou";
 
   dialog = document.createElement("dialog");
   dialog.id = "mobile-more-sheet";
@@ -201,12 +199,6 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
 
   const items = [
     {
-      href: sisterHref,
-      label: sisterLabel,
-      meta: isEn ? "Guide & game" : "Průvodce",
-      external: true,
-    },
-    {
       href: "https://github.com/SheVyY/t1d-cz-data",
       label: "GitHub",
       meta: isEn ? "Code & issues" : "Kód a podněty",
@@ -215,7 +207,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
     {
       href: `${safeRoot}/data/excel/t1d-cz-prehled.xlsx`,
       label: isEn ? "Excel Overview" : "Excel přehled",
-      meta: isEn ? "18 sheets" : "18 listů",
+      meta: isEn ? "20 sheets" : "20 listů",
       download: true,
     },
     {

@@ -226,6 +226,18 @@
             <option value="youth_0_19_insulin_only">Youth 0–19 (insulin-only)</option>
             <option value="insulin_only_all">All insulin-only (T1D + T2D)</option>
           </select>
+          <label class="sr-only" for="district-sort">Sort districts</label>
+          <select id="district-sort" class="filter-select district-sort-select">
+            <option value="district_name-asc">Sort: name A–Z</option>
+            <option value="district_name-desc">Sort: name Z–A</option>
+            <option value="region_name-asc">Sort: region A–Z</option>
+            <option value="patients-desc">Sort: most patients</option>
+            <option value="pct_any_sensor-desc">Sort: sensors, highest</option>
+            <option value="pct_any_sensor-asc">Sort: sensors, lowest</option>
+            <option value="pct_pump-desc">Sort: pumps, highest</option>
+            <option value="pct_pump-asc">Sort: pumps, lowest</option>
+            <option value="clinics_total-desc">Sort: most clinics</option>
+          </select>
           <button type="button" id="district-reset-filters" class="reset-filter-btn" hidden>
             Clear filters
           </button>
@@ -344,25 +356,25 @@
         </div>
 
         <details class="method-note">
-          <summary>What “suppressed (&lt; 5)”, “0 ped.”, and 95% CIs mean</summary>
+          <summary>What “hidden, not zero”, the pediatric specialty, and 95% CIs mean</summary>
           <div class="method-note-body">
             <p>
-              <strong><code>suppressed (&lt; 5)</code> (statistical disclosure control):</strong>
-              Cells are masked primarily when 1–4 people either have or lack the device, or
-              secondarily to prevent differencing against regional/national totals. To preserve
-              disclosure protection, primary and secondary suppression roles are not distinguished
-              publicly for individual districts.
+              <strong><code>hidden, not zero</code> (privacy protection):</strong> the number is not
+              published because it is small (1–4 people with or without the device) or because
+              another small number could be worked out from it using regional or national totals. A
+              hidden share can therefore be close to 0% or close to 100%. Which of the two reasons
+              applies to a given district is not published.
             </p>
             <p>
-              <strong><code>0 ped.</code> clinics:</strong> A zero count does not imply absent
-              pediatric care; many clinics are registered under general pediatrics or families
-              travel to neighboring regional centers.
+              <strong><code>0 with a pediatric specialty</code>:</strong> A zero count does not
+              imply absent pediatric care; many clinics are registered under general pediatrics or
+              families travel to neighboring regional centers.
             </p>
             <p>
               <strong>Cohort &amp; intervals:</strong> <code>NR-18-01</code> does not separate T1D
-              from T2D, so we use insulin-only monotherapy (<code>ATC A10A</code> without
-              <code>A10B</code> or fixed combinations <code>A10AE5*</code>). Ranges below shares are
-              95% Wilson confidence intervals. See the
+              from T2D, so insulin-only monotherapy serves as the T1D proxy (<code>ATC A10A</code>
+              without <code>A10B</code> or fixed combinations <code>A10AE5*</code>). Ranges below
+              shares are 95% Wilson confidence intervals. See the
               <a href="./methodology.html#glossary">glossary</a> for term definitions.
             </p>
           </div>
@@ -444,11 +456,6 @@
                 </button>
               </li>
               <li><a href="./methodology.html#press">Press</a></li>
-              <li>
-                <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-                  >Life with T1D&nbsp;↗</a
-                >
-              </li>
               <li><a href="../okresy.html" lang="cs" hreflang="cs">Česká verze</a></li>
             </ul>
           </div>

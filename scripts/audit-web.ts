@@ -24,6 +24,7 @@ import {
   type ViewportCase,
 } from "./web-audit/audit-web-checks.ts";
 import type { BrowserEnv } from "./web-audit/audit-web-snap.ts";
+import { runAnchorJumpChecks } from "./web-audit/audit-web-anchors.ts";
 import { runWave2DeepLinkChecks } from "./web-audit/audit-web-deeplinks.ts";
 
 const ROOT = process.cwd();
@@ -338,6 +339,7 @@ async function main() {
       );
     }
     await runWave2DeepLinkChecks(chromiumBrowser, baseUrl, counts);
+    await runAnchorJumpChecks(chromiumBrowser, baseUrl);
   } finally {
     await chromiumBrowser.close();
   }

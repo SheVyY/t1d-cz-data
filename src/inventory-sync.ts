@@ -416,7 +416,13 @@ const SKIP_DIRS = new Set([
   "src",
   "scripts",
 ]);
-const EXTRA_FILES = [".zenodo.json", "CITATION.cff", "data/datapackage.json"];
+// The mobile menu quotes the overview sheet count in JS, so it is checked like the prose.
+const EXTRA_FILES = [
+  ".zenodo.json",
+  "CITATION.cff",
+  "data/datapackage.json",
+  "docs/mobile-shell.mjs",
+];
 
 /**
  * Repository-relative paths of every prose file that may quote an inventory number: all Markdown

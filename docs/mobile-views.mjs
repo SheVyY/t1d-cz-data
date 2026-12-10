@@ -279,12 +279,25 @@ export function renderProvenanceMobileCards({ entries, container, isEn, isSafeOf
   }
 }
 
+// Switching a tab can shrink the page so the browser clamps the scroll and the
+// reader lands mid-block; bring the tab row back to the top so the new content starts in view.
+export function revealTablist(tablist) {
+  if (!tablist) return;
+  const bar = document.querySelector(".top-bar");
+  const barBottom = bar ? bar.getBoundingClientRect().bottom : 0;
+  const top = tablist.getBoundingClientRect().top;
+  if (top >= barBottom && top <= window.innerHeight * 0.5) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  tablist.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+
 export function initDevicesPaneSwitcher({ isEn = false, announceStatus } = {}) {
   const workspace = document.querySelector(".devices-workspace");
   const buttons = [...document.querySelectorAll("[data-devices-pane]")];
+  const tablist = document.querySelector(".devices-pane-switch");
   if (!workspace || buttons.length === 0) return null;
 
-  const setPane = (pane, { announce = false, scrollTop = false } = {}) => {
+  const setPane = (pane, { announce = false, scrollTop = false, reveal = false } = {}) => {
     const safe = pane === "calculator" ? "calculator" : "catalog";
     workspace.setAttribute("data-mobile-pane", safe);
     for (const btn of buttons) {
@@ -294,6 +307,8 @@ export function initDevicesPaneSwitcher({ isEn = false, announceStatus } = {}) {
     }
     if (scrollTop && window.matchMedia("(max-width: 767px)").matches) {
       workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (reveal) {
+      revealTablist(tablist);
     }
     if (announce && typeof announceStatus === "function") {
       announceStatus(
@@ -310,7 +325,7 @@ export function initDevicesPaneSwitcher({ isEn = false, announceStatus } = {}) {
 
   buttons.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
-      setPane(btn.getAttribute("data-devices-pane"), { announce: true });
+      setPane(btn.getAttribute("data-devices-pane"), { announce: true, reveal: true });
     });
     btn.addEventListener("keydown", (e) => {
       let next = null;
@@ -319,8 +334,8 @@ export function initDevicesPaneSwitcher({ isEn = false, announceStatus } = {}) {
       if (next === null) return;
       e.preventDefault();
       const target = buttons[next];
-      setPane(target.getAttribute("data-devices-pane"), { announce: true });
-      target.focus();
+      setPane(target.getAttribute("data-devices-pane"), { announce: true, reveal: true });
+      target.focus({ preventScroll: true });
     });
   });
 

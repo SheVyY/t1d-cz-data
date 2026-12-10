@@ -1,5 +1,6 @@
 // Shared formatting, commuting block, and side-by-side comparison strip for 77 Czech districts.
-// Preserves < 5 SDC suppression everywhere and strictly avoids ranking districts.
+// Hidden (suppressed) cells stay visible as hidden, never as zero, and districts are never ranked.
+import { districtHiddenLabel } from "./explorer-logic.mjs";
 import { buildIndicatorTrack } from "./mobile-districts.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -198,7 +199,7 @@ export function buildComparisonStrip({
   hr.appendChild(thCz);
   thead.appendChild(hr);
 
-  const sdcShort = isEn ? "suppressed (< 5)" : "skryto (< 5)";
+  const sdcShort = districtHiddenLabel(isEn ? "en" : "cs");
   const tbody = document.createElement("tbody");
   const rowsSpec = [
     {

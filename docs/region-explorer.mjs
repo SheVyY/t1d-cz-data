@@ -2,20 +2,34 @@
 // and inline glossary popovers for data.sjednickou.cz (#283). Strict CSP-safe (zero unsafe-eval).
 import { serializeSafeCsv } from "./explorer-logic.mjs";
 import { isDarkTheme, onThemeChange } from "./mobile-shell.mjs";
+import { replacePageUrl } from "./page-url.mjs";
+import {
+  composeExportSvg,
+  downloadBlob,
+  serializeSvg,
+  svgToPngBlob,
+} from "./region-explorer-export.mjs";
 import {
   buildCzMapPaths,
+  buildLineCsvRows,
   buildMetricSeries,
   buildRegionTableRows,
+  DEFAULT_METRIC_ID,
   DEFAULT_SELECTED_REGIONS,
   EXPLORER_METRICS,
+  explorerExportFilename,
+  explorerSourceLine,
   filterRegionsByQuery,
   formatBenchmarkDiff,
   formatMetricValue,
+  parseExplorerUrlState,
   REGION_ABBR_CS,
   REGION_ABBR_EN,
   REGION_SERIES_COLORS,
   resolveDirectLabelY,
   resolveMapFill,
+  shortRegionName,
+  writeExplorerUrlState,
 } from "./region-explorer-logic.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -140,6 +154,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
   const metricNoteEl = root.querySelector("#rex-metric-note");
   const glossaryPanel = root.querySelector("#rex-glossary-panel");
   const glossaryBtns = [...root.querySelectorAll(".glossary-term[data-glossary-key]")];
+  const exportBtns = [...root.querySelectorAll(".rex-export-btn[data-format]")];
 
   if (!metricSelect || !stageEl || !pickerList) return;
 
@@ -196,7 +211,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
   }
 
   const state = {
-    metricId: "youth_pump",
+    metricId: DEFAULT_METRIC_ID,
     view: "line",
     selected: [...DEFAULT_SELECTED_REGIONS],
     year: 2025,
@@ -207,7 +222,30 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     raw: null,
     mapPaths: null,
   };
+  // A shared link opens the same metric, view, regions and year (validated, unknown values dropped).
+  const urlState = parseExplorerUrlState(new URLSearchParams(window.location.search), {
+    maxSelected: MAX_SELECTED,
+  });
+  const restoredFromUrl = Object.keys(urlState).length > 0;
+  if (urlState.metricId) state.metricId = urlState.metricId;
+  if (urlState.view) state.view = urlState.view;
+  if (urlState.selected) state.selected = urlState.selected;
+  if (urlState.year) state.year = urlState.year;
   metricSelect.value = state.metricId;
+
+  function syncUrl() {
+    const series = getSeries();
+    if (!series) return;
+    replacePageUrl((params) =>
+      writeExplorerUrlState(params, {
+        metricId: state.metricId,
+        view: state.view,
+        selected: state.selected,
+        year: state.year,
+        latestYear: series.latestYear,
+      })
+    );
+  }
 
   function colorForRegion(code) {
     const idx = state.selected.indexOf(code);
@@ -240,6 +278,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       }
     }
     renderAll();
+    syncUrl();
   }
 
   function benchmarkLabel(series, short = false) {
@@ -302,15 +341,16 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     }
   }
 
-  function renderLineView(series) {
-    const dark = isDarkTheme();
-    const measuredW = Math.round(stageEl.clientWidth || 0);
+  // forExport draws a light, static copy at a fixed width with full names, for PNG/SVG files.
+  function renderLineView(series, { forExport = false } = {}) {
+    const dark = forExport ? false : isDarkTheme();
+    const measuredW = forExport ? 760 : Math.round(stageEl.clientWidth || 0);
     const isCompact = measuredW > 0 && measuredW < 600;
     // Drawn at the stage width so an 11 px label stays 11 px; a wider viewBox would be scaled down.
-    const W = measuredW > 0 ? Math.max(240, Math.min(720, measuredW)) : 680;
+    const W = forExport ? 760 : measuredW > 0 ? Math.max(240, Math.min(720, measuredW)) : 680;
     const H = isCompact ? Math.max(236, Math.min(280, Math.round(W * 0.72))) : 340;
     const padL = isCompact ? 42 : 52;
-    const padR = isCompact ? 14 : 148;
+    const padR = forExport ? 210 : isCompact ? 14 : 148;
     const padT = 18;
     const padB = 32;
     const plotW = W - padL - padR;
@@ -344,7 +384,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     const yForVal = (val) => padT + plotH - ((val - yMin) / Math.max(1e-9, yMax - yMin)) * plotH;
 
     const svg = svgEl("svg", {
-      class: "explorer-svg explorer-line-svg",
+      class: forExport ? null : "explorer-svg explorer-line-svg",
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
       "aria-label": isEn ? series.metric.labelEn : series.metric.labelCs,
@@ -422,7 +462,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       "stroke-width": 1.2,
       "stroke-dasharray": "3 3",
     });
-    svg.appendChild(focusLine);
+    if (!forExport) svg.appendChild(focusLine);
 
     // Helper to split polyline into clean contiguous segments (never bridges null < 5 SDC gaps).
     function drawSeriesPath(getVal, stroke, dash, widthPx) {
@@ -472,7 +512,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         id: "CZ",
         targetY: yForVal(czLast),
         color: palette.bench,
-        text: `${benchmarkLabel(series, true)}: ${formatMetricValue(czLast, series.metric.unit, locale)}`,
+        text: `${benchmarkLabel(series, !forExport)}: ${formatMetricValue(czLast, series.metric.unit, locale)}`,
         isBenchmark: true,
       });
     }
@@ -482,19 +522,21 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       if (!reg) continue;
       const color = colorForRegion(code);
       drawSeriesPath((yr) => reg.points.get(yr)?.value ?? null, color, null, 2.5);
-      const fPt = reg.points.get(state.focusYear);
-      const hasVal = Boolean(fPt && fPt.value !== null);
-      const dot = svgEl("circle", {
-        cx: focusX,
-        cy: hasVal ? Math.round(yForVal(fPt.value) * 10) / 10 : padT,
-        r: 4.5,
-        fill: color,
-        stroke: palette.dotStroke,
-        "stroke-width": 1.6,
-        visibility: hasVal ? "visible" : "hidden",
-      });
-      svg.appendChild(dot);
-      focusDots.push({ reg, dot });
+      if (!forExport) {
+        const fPt = reg.points.get(state.focusYear);
+        const hasVal = Boolean(fPt && fPt.value !== null);
+        const dot = svgEl("circle", {
+          cx: focusX,
+          cy: hasVal ? Math.round(yForVal(fPt.value) * 10) / 10 : padT,
+          r: 4.5,
+          fill: color,
+          stroke: palette.dotStroke,
+          "stroke-width": 1.6,
+          visibility: hasVal ? "visible" : "hidden",
+        });
+        svg.appendChild(dot);
+        focusDots.push({ reg, dot });
+      }
 
       if (!isCompact) {
         let lastPt = null;
@@ -507,7 +549,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         }
         if (lastPt) {
           const latestIsHidden = reg.points.get(series.latestYear)?.value === null;
-          const shortName = abbrMap[code] || reg.name;
+          const shortName = forExport ? shortRegionName(reg.name) : abbrMap[code] || reg.name;
           const valText = latestIsHidden
             ? `${shortName} (${lastPt.year}: ${formatMetricValue(lastPt.value, series.metric.unit, locale)})`
             : `${shortName}: ${formatMetricValue(lastPt.value, series.metric.unit, locale)}`;
@@ -560,6 +602,8 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         );
       }
     }
+
+    if (forExport) return { svg, width: W, height: H };
 
     const updateFocusInPlace = (nextYr) => {
       if (state.focusYear === nextYr) return;
@@ -650,18 +694,20 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     svg.appendChild(hitLayer);
 
     stageEl.replaceChildren(svg);
+    return null;
   }
 
-  function renderMapView(series) {
-    if (!state.mapPaths) return;
-    const dark = isDarkTheme();
+  // forExport returns a light, static copy without selection outlines or handlers.
+  function renderMapView(series, { forExport = false } = {}) {
+    if (!state.mapPaths) return null;
+    const dark = forExport ? false : isDarkTheme();
     const W = 640;
     const H = 374;
     const yr = state.year;
     const czVal = series.czByYear.get(yr) ?? null;
 
     const svg = svgEl("svg", {
-      class: "explorer-svg explorer-map-svg",
+      class: forExport ? null : "explorer-svg explorer-map-svg",
       viewBox: `0 0 ${W} ${H}`,
       role: "group",
       "aria-label": `${isEn ? series.metric.labelEn : series.metric.labelCs} (${yr})`,
@@ -674,15 +720,17 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       const pt = reg?.points.get(yr);
       const val = pt ? pt.value : null;
       const { fill, ink, suppressed } = resolveMapFill(val, czVal, series.metric);
-      const isSelected = state.selected.includes(item.code);
+      const isSelected = !forExport && state.selected.includes(item.code);
 
-      const g = svgEl("g", {
-        class: "rex-map-region",
-        tabindex: "0",
-        role: "button",
-        "aria-pressed": isSelected ? "true" : "false",
-        "aria-label": `${isEn ? item.nameEn : item.nameCs}: ${formatMetricValue(val, series.metric.unit, locale)}`,
-      });
+      const g = forExport
+        ? svgEl("g")
+        : svgEl("g", {
+            class: "rex-map-region",
+            tabindex: "0",
+            role: "button",
+            "aria-pressed": isSelected ? "true" : "false",
+            "aria-label": `${isEn ? item.nameEn : item.nameCs}: ${formatMetricValue(val, series.metric.unit, locale)}`,
+          });
       g.appendChild(
         svgEl("path", {
           d: item.d,
@@ -717,19 +765,21 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         );
       }
 
-      const setHover = () => {
-        state.hoverRegion = item.code;
-        renderReadout(series);
-      };
-      g.addEventListener("mouseenter", setHover);
-      g.addEventListener("focus", setHover);
-      g.addEventListener("click", () => toggleRegion(item.code));
-      g.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggleRegion(item.code);
-        }
-      });
+      if (!forExport) {
+        const setHover = () => {
+          state.hoverRegion = item.code;
+          renderReadout(series);
+        };
+        g.addEventListener("mouseenter", setHover);
+        g.addEventListener("focus", setHover);
+        g.addEventListener("click", () => toggleRegion(item.code));
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleRegion(item.code);
+          }
+        });
+      }
       svg.appendChild(g);
     }
 
@@ -738,7 +788,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     if (pragueInfo) {
       const pt = series.byRegion.get("CZ010")?.points.get(yr);
       const val = pt ? pt.value : null;
-      const isSelected = state.selected.includes("CZ010");
+      const isSelected = !forExport && state.selected.includes("CZ010");
       const prgVal =
         val === null
           ? "< 5"
@@ -758,14 +808,16 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
           "pointer-events": "none",
         })
       );
-      const calloutG = svgEl("g", {
-        class: "rex-map-region rex-map-callout",
-        tabindex: "0",
-        role: "button",
-        "aria-pressed": isSelected ? "true" : "false",
-        "aria-label": `${isEn ? pragueInfo.nameEn : pragueInfo.nameCs}: ${formatMetricValue(val, series.metric.unit, locale)}`,
-        style: "cursor:pointer",
-      });
+      const calloutG = forExport
+        ? svgEl("g")
+        : svgEl("g", {
+            class: "rex-map-region rex-map-callout",
+            tabindex: "0",
+            role: "button",
+            "aria-pressed": isSelected ? "true" : "false",
+            "aria-label": `${isEn ? pragueInfo.nameEn : pragueInfo.nameCs}: ${formatMetricValue(val, series.metric.unit, locale)}`,
+            style: "cursor:pointer",
+          });
       calloutG.appendChild(
         svgEl("rect", {
           x: pragueInfo.calloutX - 42,
@@ -792,19 +844,21 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
           `${isEn ? "Prague" : "Praha"} ${prgVal}`
         )
       );
-      const setPragueHover = () => {
-        state.hoverRegion = "CZ010";
-        renderReadout(series);
-      };
-      calloutG.addEventListener("mouseenter", setPragueHover);
-      calloutG.addEventListener("focus", setPragueHover);
-      calloutG.addEventListener("click", () => toggleRegion("CZ010"));
-      calloutG.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggleRegion("CZ010");
-        }
-      });
+      if (!forExport) {
+        const setPragueHover = () => {
+          state.hoverRegion = "CZ010";
+          renderReadout(series);
+        };
+        calloutG.addEventListener("mouseenter", setPragueHover);
+        calloutG.addEventListener("focus", setPragueHover);
+        calloutG.addEventListener("click", () => toggleRegion("CZ010"));
+        calloutG.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleRegion("CZ010");
+          }
+        });
+      }
       svg.appendChild(calloutG);
     }
 
@@ -831,7 +885,9 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       )
     );
 
+    if (forExport) return { svg, width: W, height: H };
     stageEl.replaceChildren(svg);
+    return null;
   }
 
   function renderTableView(series) {
@@ -847,42 +903,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     const info = document.createElement("span");
     info.className = "rex-table-meta";
     info.textContent = `${yr} · ${benchmarkLabel(series)}: ${formatMetricValue(czVal, series.metric.unit, locale)}`;
-    const dlBtn = document.createElement("button");
-    dlBtn.type = "button";
-    dlBtn.className = "export-csv-btn";
-    dlBtn.textContent = isEn ? "Download CSV" : "Stáhnout CSV";
-    dlBtn.addEventListener("click", () => {
-      const cols = [
-        { key: "year", label: "year" },
-        { key: "code", label: "region_code" },
-        { key: "name", label: isEn ? "region" : "kraj" },
-        { key: "value", label: series.metric.field },
-        { key: "ciLow", label: series.metric.ciLow },
-        { key: "ciHigh", label: series.metric.ciHigh },
-        {
-          key: "diff",
-          label:
-            series.benchmarkMode === "weighted_regional_mean"
-              ? "diff_vs_weighted_regional_mean"
-              : "diff_vs_cz",
-        },
-        { key: "patients", label: "patients" },
-      ];
-      const csv = serializeSafeCsv(cols, rows);
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `t1d-regions-${series.metric.id}-${yr}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      announceStatus(
-        isEn ? "Regional table downloaded as CSV." : "Tabulka krajů byla stažena jako CSV."
-      );
-    });
-    bar.append(info, dlBtn);
+    bar.append(info);
 
     const tableWrap = document.createElement("div");
     tableWrap.className = "table-wrap";
@@ -904,6 +925,9 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
             : isEn
               ? "vs. CZ avg"
               : "Oproti ČR",
+        // Differences of percentages are percentage points; the unit sits once in the header.
+        unitNote:
+          series.metric.unit === "pct" ? (isEn ? "percentage points" : "procentní body") : null,
         num: true,
         sortable: true,
       },
@@ -929,7 +953,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "sort-btn";
-      btn.textContent = h.label;
+      btn.textContent = h.unitNote ? `${h.label} (${h.unitNote})` : h.label;
       if (state.tableSort.key === h.key) btn.setAttribute("data-dir", state.tableSort.dir);
       btn.addEventListener("click", () => {
         if (state.tableSort.key === h.key) {
@@ -963,7 +987,9 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
           : "-";
       const tdDiff = document.createElement("td");
       tdDiff.className = "num";
-      tdDiff.textContent = formatBenchmarkDiff(r.value, czVal, series.metric.unit, locale);
+      tdDiff.textContent = formatBenchmarkDiff(r.value, czVal, series.metric.unit, locale, {
+        withUnit: series.metric.unit !== "pct",
+      });
       const tdPat = document.createElement("td");
       tdPat.className = "num";
       tdPat.textContent =
@@ -1017,6 +1043,104 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     }
   }
 
+  function exportCsv(series) {
+    const metric = series.metric;
+    const base = [
+      { key: "year", label: "year" },
+      { key: "code", label: "region_code" },
+      { key: "name", label: isEn ? "region" : "kraj" },
+      { key: "value", label: metric.field },
+      { key: "ciLow", label: metric.ciLow },
+      { key: "ciHigh", label: metric.ciHigh },
+    ];
+    // The line view exports every year of the chosen regions; map and table export one year, all regions.
+    if (state.view === "line") {
+      const rows = buildLineCsvRows(series, state.selected, benchmarkLabel(series));
+      return serializeSafeCsv([...base, { key: "patients", label: "patients" }], rows);
+    }
+    // The difference is computed from two floats; round it so the CSV shows 4.77, not 4.769999999999996.
+    const rows = buildRegionTableRows(series, state.year, state.tableSort, locale).map((row) => ({
+      ...row,
+      diff: Number.isFinite(row.diff) ? Math.round(row.diff * 100) / 100 : row.diff,
+    }));
+    const diffLabel =
+      series.benchmarkMode === "weighted_regional_mean"
+        ? "diff_vs_weighted_regional_mean"
+        : "diff_vs_cz";
+    return serializeSafeCsv(
+      [...base, { key: "diff", label: diffLabel }, { key: "patients", label: "patients" }],
+      rows
+    );
+  }
+
+  function exportChartSvg(series) {
+    const metric = series.metric;
+    const drawn =
+      state.view === "map"
+        ? renderMapView(series, { forExport: true })
+        : renderLineView(series, { forExport: true });
+    if (!drawn) return null;
+    const first = series.years[0];
+    const last = series.years[series.years.length - 1];
+    const subtitle =
+      state.view === "map"
+        ? `${isEn ? "Regions" : "Kraje"}, ${state.year}`
+        : `${isEn ? "Regions" : "Kraje"}, ${first}–${last} · ${isEn ? "dashed line" : "přerušovaná čára"}: ${benchmarkLabel(series)}`;
+    return composeExportSvg({
+      chart: drawn.svg,
+      chartWidth: drawn.width,
+      chartHeight: drawn.height,
+      title: isEn ? metric.unitLabelEn : metric.unitLabelCs,
+      subtitle,
+      source: explorerSourceLine(metric, locale),
+    });
+  }
+
+  async function handleExport(btn) {
+    const series = getSeries();
+    if (!series || btn.disabled) return;
+    const format = btn.getAttribute("data-format");
+    const filename = explorerExportFilename(
+      series.metric.id,
+      state.view,
+      { years: series.years, year: state.year },
+      format
+    );
+    const origLabel = btn.textContent;
+    btn.textContent = isEn ? "Saving…" : "Ukládám…";
+    btn.disabled = true;
+    try {
+      if (format === "csv") {
+        downloadBlob(new Blob([exportCsv(series)], { type: "text/csv;charset=utf-8" }), filename);
+      } else {
+        const composed = exportChartSvg(series);
+        if (!composed) throw new Error("nothing to export");
+        const text = serializeSvg(composed.svg);
+        const blob =
+          format === "png"
+            ? await svgToPngBlob(text, composed.width, composed.height)
+            : new Blob([text], { type: "image/svg+xml;charset=utf-8" });
+        downloadBlob(blob, filename);
+      }
+      btn.textContent = isEn ? "Saved" : "Staženo";
+      setTimeout(() => {
+        btn.textContent = origLabel;
+      }, 1600);
+      announceStatus(isEn ? `Downloaded ${filename}.` : `Staženo: ${filename}.`);
+    } catch (err) {
+      console.error(err);
+      btn.textContent = origLabel;
+      announceStatus(
+        isEn
+          ? "The download did not work. Please try again."
+          : "Stažení se nepovedlo. Zkuste to prosím znovu."
+      );
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  for (const btn of exportBtns) btn.addEventListener("click", () => handleExport(btn));
+
   function renderAll() {
     const series = getSeries();
     if (!series) return;
@@ -1039,6 +1163,10 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       tab.setAttribute("tabindex", sel ? "0" : "-1");
       if (sel && tab.id) stageEl.setAttribute("aria-labelledby", tab.id);
     });
+    // The table is already the data, so it offers only CSV.
+    for (const btn of exportBtns) {
+      btn.hidden = state.view === "table" && btn.getAttribute("data-format") !== "csv";
+    }
 
     if (state.view === "line") renderLineView(series);
     else if (state.view === "map") renderMapView(series);
@@ -1053,6 +1181,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     state.metricId = metricSelect.value;
     state.hoverRegion = null;
     renderAll();
+    syncUrl();
   });
 
   viewTabs.forEach((tab, idx) => {
@@ -1060,6 +1189,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       state.view = tab.getAttribute("data-view") || "line";
       state.hoverRegion = null;
       renderAll();
+      syncUrl();
     });
     tab.addEventListener("keydown", (e) => {
       let next = null;
@@ -1071,6 +1201,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       state.hoverRegion = null;
       viewTabs[next].focus();
       renderAll();
+      syncUrl();
     });
   });
 
@@ -1080,6 +1211,8 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       state.hoverRegion = null;
       renderAll();
     });
+    // Written once the thumb is released, not on every step of a drag.
+    yearSlider.addEventListener("change", syncUrl);
   }
   if (searchInput) {
     searchInput.addEventListener("input", () => {
@@ -1094,6 +1227,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       state.search = "";
       if (searchInput) searchInput.value = "";
       renderAll();
+      syncUrl();
     });
   }
 
@@ -1117,6 +1251,10 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         22
       );
       renderAll();
+      // A shared link without its own anchor still lands on the explorer.
+      if (restoredFromUrl && !window.location.hash) {
+        root.scrollIntoView({ block: "start", behavior: "instant" });
+      }
     })
     .catch((err) => {
       console.error(err);

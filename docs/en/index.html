@@ -285,11 +285,7 @@
           <p class="lead">
             How many people in Czechia live with type 1 diabetes, how many children wear a sensor
             and how much do people pay towards their devices? Answers from public registers: 25
-            charts, 48 tables, a copay calculator and all 77 districts. For what daily life with it
-            is like, see
-            <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-              >Život s jedničkou&nbsp;↗</a
-            >.
+            charts, 48 tables, a copay calculator and all 77 districts.
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Explore charts ↓</a>
@@ -721,7 +717,7 @@
           <div class="rex-main-card">
             <div class="rex-stage-head">
               <p id="rex-metric-note" class="rex-metric-note">
-                Share of insulin-only youth aged 0–19 with pump (%)
+                Share of insulin-only youth aged 0–19 with a pump (%)
               </p>
               <div id="rex-year-wrap" class="rex-year-wrap" hidden>
                 <label for="rex-year" class="rex-year-label"
@@ -733,6 +729,32 @@
             <div id="rex-readout" class="rex-readout" aria-live="polite"></div>
             <div id="rex-stage" class="rex-stage" role="tabpanel" aria-labelledby="rex-tab-line">
               <p class="rex-loading">Loading regional tables…</p>
+            </div>
+            <div class="chart-actions rex-actions">
+              <button
+                type="button"
+                class="rex-export-btn"
+                data-format="png"
+                aria-label="Download PNG: Region explorer"
+              >
+                PNG
+              </button>
+              <button
+                type="button"
+                class="rex-export-btn"
+                data-format="svg"
+                aria-label="Download SVG: Region explorer"
+              >
+                SVG
+              </button>
+              <button
+                type="button"
+                class="rex-export-btn"
+                data-format="csv"
+                aria-label="Download CSV: Region explorer"
+              >
+                CSV
+              </button>
             </div>
           </div>
 
@@ -884,7 +906,7 @@
                   rel="noopener noreferrer"
                   >NRHZS NR-04-77</a
                 >
-                (CC BY 4.0)
+                (2025, CC BY 4.0)
               </span>
               <span class="chart-actions">
                 <button
@@ -896,32 +918,27 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/25-t1d-prevalence-definitions-2025.svg"
                   download
                   aria-label="Download SVG: Czech T1D prevalence definitions comparison"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/25-t1d-prevalence-definitions-2025.vl.json"
                   aria-label="Vega-Lite spec: Czech T1D prevalence definitions comparison"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-strict-insulin-only.csv"
                   aria-label="CSV data: Strict NDR cohort"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-strict-insulin-only.parquet"
                   aria-label="Parquet data: Strict NDR cohort"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
@@ -1000,7 +1017,7 @@
                   rel="noopener noreferrer"
                   >ÚZIS NDR NR-18-01</a
                 >
-                (CC BY 4.0)
+                (2010–2025, CC BY 4.0)
               </span>
               <span class="chart-actions">
                 <button
@@ -1012,37 +1029,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/01-ndr-tech-adoption-15y.svg"
                   download
                   aria-label="Download SVG: 16 years of sensors and pumps"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/01-ndr-tech-adoption-15y.vl.json"
                   aria-label="Vega-Lite spec: 16 years of sensors and pumps"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-trends.csv"
                   aria-label="CSV data: 16 years of sensors and pumps"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-trends.parquet"
                   aria-label="Parquet data: 16 years of sensors and pumps"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: 16 years of sensors and pumps"
-                  data-cite="Chart: CGM/FGM sensor and insulin pump use in Czech youth aged 0–19 (2010–2025), t1d-cz-data (derived from UZIS CR NR-18-01, Benesova K. et al.), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: CGM/FGM sensor and insulin pump use in Czech youth aged 0–19 (2010–2025), t1d-cz-data (derived from UZIS CR NR-18-01, Benesova K. et al.), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1118,37 +1130,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/06-transition-14-25.svg"
                   download
                   aria-label="Download SVG: Pediatric-to-adult transition"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/06-transition-14-25.vl.json"
                   aria-label="Vega-Lite spec: Pediatric-to-adult transition"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-transition.csv"
                   aria-label="CSV data: Pediatric-to-adult transition"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-transition.parquet"
                   aria-label="Parquet data: Pediatric-to-adult transition"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Pediatric-to-adult transition"
-                  data-cite="Chart: Pediatric-to-adult transition ages 14–25 in Czechia (2020–2024), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Pediatric-to-adult transition ages 14–25 in Czechia (2020–2024), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1232,37 +1239,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/19-ndr-transition-closed-cohort.svg"
                   download
                   aria-label="Download SVG: Closed transition cohort age 14 to 21"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/19-ndr-transition-closed-cohort.vl.json"
                   aria-label="Vega-Lite spec: Closed transition cohort age 14 to 21"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-transition-cohort.csv"
                   aria-label="CSV data: Closed transition cohort"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-transition-cohort.parquet"
                   aria-label="Parquet data: Closed transition cohort"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Closed transition cohort age 14 to 21"
-                  data-cite="Chart: Closed transition cohort aged 14 to 21 in Czechia (2018–2025), t1d-cz-data (UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Closed transition cohort aged 14 to 21 in Czechia (2018–2025), t1d-cz-data (UZIS CR NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1335,37 +1337,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/24-ndr-women-men-by-age-2025.svg"
                   download
                   aria-label="Download SVG: Women and men with type 1 diabetes by age"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/24-ndr-women-men-by-age-2025.vl.json"
                   aria-label="Vega-Lite spec: Women and men with type 1 diabetes by age"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-strict-insulin-only.csv"
                   aria-label="CSV data: Women and men with type 1 diabetes by age"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-strict-insulin-only.parquet"
                   aria-label="Parquet data: Women and men with type 1 diabetes by age"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Women and men with type 1 diabetes by age"
-                  data-cite="Chart: Women and men with type 1 diabetes by age (estimate, 2025), t1d-cz-data (derived from UZIS CR NR-18-01, strict insulin-only cohort, n = 34,294), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Women and men with type 1 diabetes by age (estimate, 2025), t1d-cz-data (derived from UZIS CR NR-18-01, strict insulin-only cohort, n = 34,294), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1450,37 +1447,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/07-ndr-age-sex-aid-2025.svg"
                   download
                   aria-label="Download SVG: AID proxy and FGM vs rtCGM by age and sex"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/07-ndr-age-sex-aid-2025.vl.json"
                   aria-label="Vega-Lite spec: AID proxy and FGM vs rtCGM by age and sex"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-age-sex-tech.csv"
                   aria-label="CSV data: AID proxy and FGM vs rtCGM by age and sex"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-age-sex-tech.parquet"
                   aria-label="Parquet data: AID proxy and FGM vs rtCGM by age and sex"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: AID proxy and FGM vs rtCGM"
-                  data-cite="Chart: rtCGM, FGM, and Pump + rtCGM (AID proxy) by age band and sex (2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: rtCGM, FGM, and Pump + rtCGM (AID proxy) by age band and sex (2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1563,37 +1555,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/08-ndr-onset-speed-13y.svg"
                   download
                   aria-label="Download SVG: First-year onboarding speed"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/08-ndr-onset-speed-13y.vl.json"
                   aria-label="Vega-Lite spec: First-year onboarding speed"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-onset-adoption.csv"
                   aria-label="CSV data: First-year onboarding speed"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-onset-adoption.parquet"
                   aria-label="Parquet data: First-year onboarding speed"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: First-year onboarding speed"
-                  data-cite="Chart: First-year sensor and pump onboarding speed in Czech youth 0–19 (2013–2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: First-year sensor and pump onboarding speed in Czech youth 0–19 (2013–2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1664,37 +1651,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/10-onset-age-distribution.svg"
                   download
                   aria-label="Download SVG: Age at first insulin-only record"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/10-onset-age-distribution.vl.json"
                   aria-label="Vega-Lite spec: Age at first insulin-only record"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-onset-by-age.csv"
                   aria-label="CSV data: Age at first insulin-only record"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-onset-by-age.parquet"
                   aria-label="Parquet data: Age at first insulin-only record"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Age at first insulin-only record"
-                  data-cite="Chart: Age at first persistent insulin-only record in Czechia (2015–2024), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Age at first persistent insulin-only record in Czechia (2015–2024), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1766,37 +1748,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/18-ndr-pediatric-5y-bands.svg"
                   download
                   aria-label="Download SVG: Pediatric 5-year age bands"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/18-ndr-pediatric-5y-bands.vl.json"
                   aria-label="Vega-Lite spec: Pediatric 5-year age bands"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-pediatric-age-bands.csv"
                   aria-label="CSV data: Pediatric 5-year age bands"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-pediatric-age-bands.parquet"
                   aria-label="Parquet data: Pediatric 5-year age bands"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Pediatric 5-year age bands"
-                  data-cite="Chart: Pediatric 5-year age bands 0–4 to 15–19 in Czechia (2015–2025), t1d-cz-data (UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Pediatric 5-year age bands 0–4 to 15–19 in Czechia (2015–2025), t1d-cz-data (UZIS CR NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1870,37 +1847,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/02-ndr-regional-equity-2025.svg"
                   download
                   aria-label="Download SVG: Regional pump differences"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/02-ndr-regional-equity-2025.vl.json"
                   aria-label="Vega-Lite spec: Regional pump differences"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-ndr-by-region.csv"
                   aria-label="CSV data: Regional pump differences"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-ndr-by-region.parquet"
                   aria-label="Parquet data: Regional pump differences"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Regional pump differences"
-                  data-cite="Chart: Regional differences in insulin pump share among Czech youth 0–19 (2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Regional differences in insulin pump share among Czech youth 0–19 (2025), t1d-cz-data (derived from UZIS CR NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -1995,37 +1967,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/14-cz-map-youth-prevalence.svg"
                   download
                   aria-label="Download SVG: Czechia 14-region ESP 2013 map"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/14-cz-map-youth-prevalence.vl.json"
                   aria-label="Vega-Lite spec: Czechia 14-region ESP 2013 map"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-regional-rates-esp2013.csv"
                   aria-label="CSV data: Regional ESP 2013 rates"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-regional-rates-esp2013.parquet"
                   aria-label="Parquet data: Regional ESP 2013 rates"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Czechia 14-region ESP 2013 map"
-                  data-cite="Chart: Czechia 14-region map: youth 0–19 (T1D) vs. ESP 2013 ASR (2025), t1d-cz-data (UZIS CR NR-18-01 + CZSO OBY02D), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Czechia 14-region map: youth 0–19 (T1D) vs. ESP 2013 ASR (2025), t1d-cz-data (UZIS CR NR-18-01 + CZSO OBY02D), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2094,7 +2061,7 @@
                   rel="noopener noreferrer"
                   >ÚZIS NRHZS NR-04-30</a
                 >
-                + VZP PZT
+                + VZP PZT (2021–2025)
               </span>
               <span class="chart-actions">
                 <button
@@ -2106,37 +2073,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/13-insurers-device-spend-5y.svg"
                   download
                   aria-label="Download SVG: 7-insurer CZK reimbursements for diabetes devices"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/13-insurers-device-spend-5y.vl.json"
                   aria-label="Vega-Lite spec: 7-insurer CZK reimbursements for diabetes devices"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-devices-by-insurer.csv"
                   aria-label="CSV data: 7-insurer CZK reimbursements for diabetes devices"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-devices-by-insurer.parquet"
                   aria-label="Parquet data: 7-insurer CZK reimbursements for diabetes devices"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: 7-insurer CZK reimbursements for diabetes devices"
-                  data-cite="Chart: Annual CZK reimbursements across all 7 Czech health insurers for Group 05 diabetes devices (2021–2025), t1d-cz-data (derived from UZIS NRHZS NR-04-30, Vysoudil M. et al., and VZP PZT), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Annual CZK reimbursements across all 7 Czech health insurers for Group 05 diabetes devices (2021–2025), t1d-cz-data (derived from UZIS NRHZS NR-04-30, Vysoudil M. et al., and VZP PZT), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2190,7 +2152,7 @@
                   rel="noopener noreferrer"
                   >ÚZIS NR-04-82</a
                 >
-                + VZP PZT
+                + VZP PZT (2024–2026)
               </span>
               <span class="chart-actions">
                 <button
@@ -2202,37 +2164,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/03-cgm-migration-youth.svg"
                   download
                   aria-label="Download SVG: CGM sensor generation migration"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/03-cgm-migration-youth.vl.json"
                   aria-label="Vega-Lite spec: CGM sensor generation migration"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-devices-by-age.csv"
                   aria-label="CSV data: CGM sensor generation migration"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-devices-by-age.parquet"
                   aria-label="Parquet data: CGM sensor generation migration"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: CGM sensor generation migration"
-                  data-cite="Chart: CGM sensor generation migration in ages 10–19 (2024–2026), t1d-cz-data (derived from UZIS NR-04-82 and VZP PZT), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: CGM sensor generation migration in ages 10–19 (2024–2026), t1d-cz-data (derived from UZIS NR-04-82 and VZP PZT), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2287,7 +2244,7 @@
                   rel="noopener noreferrer"
                   >ÚZIS NR-04-82</a
                 >
-                + VZP PZT
+                + VZP PZT (2024–2026)
               </span>
               <span class="chart-actions">
                 <button
@@ -2299,37 +2256,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/09-insulin-pumps-by-age.svg"
                   download
                   aria-label="Download SVG: Insulin pump models by age"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/09-insulin-pumps-by-age.vl.json"
                   aria-label="Vega-Lite spec: Insulin pump models by age"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-devices-by-age.csv"
                   aria-label="CSV data: Insulin pump models by age"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-devices-by-age.parquet"
                   aria-label="Parquet data: Insulin pump models by age"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Insulin pump models by age"
-                  data-cite="Chart: Insulin pump models by age in Czechia (2024–2026), t1d-cz-data (derived from UZIS NR-04-82 and VZP PZT), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Insulin pump models by age in Czechia (2024–2026), t1d-cz-data (derived from UZIS NR-04-82 and VZP PZT), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2398,37 +2350,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/11-insulins-and-glucagon-by-age.svg"
                   download
                   aria-label="Download SVG: Modern insulins and rescue glucagon"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/11-insulins-and-glucagon-by-age.vl.json"
                   aria-label="Vega-Lite spec: Modern insulins and rescue glucagon"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-insulins-products-by-age.csv"
                   aria-label="CSV data: Modern insulins and rescue glucagon"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-insulins-products-by-age.parquet"
                   aria-label="Parquet data: Modern insulins and rescue glucagon"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Modern insulins and rescue glucagon"
-                  data-cite="Chart: Modern insulins and reimbursed rescue glucagon by age in Czechia (2025), t1d-cz-data (derived from UZIS NR-04-80), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Modern insulins and reimbursed rescue glucagon by age in Czechia (2025), t1d-cz-data (derived from UZIS NR-04-80), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2492,7 +2439,7 @@
                   rel="noopener noreferrer"
                   >ÚZIS NRHOSP NR-05-01</a
                 >
-                (CC BY 4.0)
+                (1994–2024, CC BY 4.0)
               </span>
               <span class="chart-actions">
                 <button
@@ -2504,37 +2451,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/04-hospitalizations-e10-30y.svg"
                   download
                   aria-label="Download SVG: 31 years of E10 hospitalizations"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/04-hospitalizations-e10-30y.vl.json"
                   aria-label="Vega-Lite spec: 31 years of E10 hospitalizations"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-hospitalizations-e10.csv"
                   aria-label="CSV data: 31 years of E10 hospitalizations"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-hospitalizations-e10.parquet"
                   aria-label="Parquet data: 31 years of E10 hospitalizations"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: 31 years of E10 hospitalizations"
-                  data-cite="Chart: 31-year trend of primary ICD-10 E10 hospitalizations in Czechia (1994–2024), t1d-cz-data (derived from UZIS NRHOSP NR-05-01, Davidova H. et al.), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: 31-year trend of primary ICD-10 E10 hospitalizations in Czechia (1994–2024), t1d-cz-data (derived from UZIS NRHOSP NR-05-01, Davidova H. et al.), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2603,7 +2545,7 @@
                   rel="noopener noreferrer"
                   >ÚZIS NRHZS NR-04-40</a
                 >
-                (CC BY 4.0)
+                (2010–2025, CC BY 4.0)
               </span>
               <span class="chart-actions">
                 <button
@@ -2615,37 +2557,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/12-dka-and-complications-16y.svg"
                   download
                   aria-label="Download SVG: 4-character acute E10 hospitalizations (DKA)"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/12-dka-and-complications-16y.vl.json"
                   aria-label="Vega-Lite spec: 4-character acute E10 hospitalizations (DKA)"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-hospitalizations-e10-subcodes.csv"
                   aria-label="CSV data: 4-character acute E10 hospitalizations (DKA)"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-hospitalizations-e10-subcodes.parquet"
                   aria-label="Parquet data: 4-character acute E10 hospitalizations (DKA)"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: 4-character acute E10 hospitalizations (DKA)"
-                  data-cite="Chart: 16-year trend of 4-character acute E10.0–E10.9 hospitalizations (DKA E10.1, coma E10.0) in Czechia (2010–2025), t1d-cz-data (derived from UZIS NRHZS NR-04-40, Kyselova A., Mensikova K. et al.), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: 16-year trend of 4-character acute E10.0–E10.9 hospitalizations (DKA E10.1, coma E10.0) in Czechia (2010–2025), t1d-cz-data (derived from UZIS NRHZS NR-04-40, Kyselova A., Mensikova K. et al.), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2703,7 +2640,7 @@
                   rel="noopener noreferrer"
                   >ÚZIS NRHZS NR-04-40</a
                 >
-                (CC BY 4.0)
+                (2010–2025, CC BY 4.0)
               </span>
               <span class="chart-actions">
                 <button
@@ -2715,37 +2652,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/21-pregnancy-hospitalizations-o24.svg"
                   download
                   aria-label="Download SVG: Pregnancy hospitalizations O24.0 vs O24.4"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/21-pregnancy-hospitalizations-o24.vl.json"
                   aria-label="Vega-Lite spec: Pregnancy hospitalizations O24.0 vs O24.4"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-pregnancy-hospitalizations-o24.csv"
                   aria-label="CSV data: Pregnancy hospitalizations O24"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-pregnancy-hospitalizations-o24.parquet"
                   aria-label="Parquet data: Pregnancy hospitalizations O24"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Pregnancy hospitalizations O24"
-                  data-cite="Chart: Pregnancy hospitalizations O24.0 vs. O24.4 in Czechia (2010–2025), t1d-cz-data (UZIS NRHZS NR-04-40), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Pregnancy hospitalizations O24.0 vs. O24.4 in Czechia (2010–2025), t1d-cz-data (UZIS NRHZS NR-04-40), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2820,37 +2752,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/17-preventive-care-and-education-e10.svg"
                   download
                   aria-label="Download SVG: Preventive screening and education in E10"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/17-preventive-care-and-education-e10.vl.json"
                   aria-label="Vega-Lite spec: Preventive screening and education in E10"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-procedures-e10.csv"
                   aria-label="CSV data: Healthcare procedures in E10"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-procedures-e10.parquet"
                   aria-label="Parquet data: Healthcare procedures in E10"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Preventive screening and education in E10"
-                  data-cite="Chart: Preventive screening and education in primary E10 in Czechia (2021–2025), t1d-cz-data (UZIS CR NR-04-77), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Preventive screening and education in primary E10 in Czechia (2021–2025), t1d-cz-data (UZIS CR NR-04-77), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -2910,6 +2837,7 @@
                   rel="noopener noreferrer"
                   >ÚZIS NRPZS NR-01-06</a
                 >
+                <span class="source-asof" data-source-date="uzis-nr-01-06"></span>
               </span>
               <span class="chart-actions">
                 <button
@@ -2921,37 +2849,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/05-clinics-by-region.svg"
                   download
                   aria-label="Download SVG: Diabetology care sites by region"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/05-clinics-by-region.vl.json"
                   aria-label="Vega-Lite spec: Diabetology care sites by region"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-clinics-by-region.csv"
                   aria-label="CSV data: Diabetology care sites by region"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-clinics-by-region.parquet"
                   aria-label="Parquet data: Diabetology care sites by region"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Diabetology care sites by region"
-                  data-cite="Chart: Registered diabetology care sites by Czech region, t1d-cz-data (derived from UZIS NRPZS NR-01-06), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Registered diabetology care sites by Czech region, t1d-cz-data (derived from UZIS NRPZS NR-01-06), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -3032,37 +2955,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/20-procedures-by-specialty-e10.svg"
                   download
                   aria-label="Download SVG: Clinical specialties for E10"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/20-procedures-by-specialty-e10.vl.json"
                   aria-label="Vega-Lite spec: Clinical specialties for E10"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-procedures-by-specialty.csv"
                   aria-label="CSV data: Procedures by specialty for E10"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-procedures-by-specialty.parquet"
                   aria-label="Parquet data: Procedures by specialty for E10"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Clinical specialties for E10"
-                  data-cite="Chart: Clinical specialties caring for primary diagnosis E10 in Czechia (2025), t1d-cz-data (UZIS CR NR-04-78), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Clinical specialties caring for primary diagnosis E10 in Czechia (2025), t1d-cz-data (UZIS CR NR-04-78), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -3144,37 +3062,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/23-e10-patients-by-specialty.svg"
                   download
                   aria-label="Download SVG: 16 years of multidisciplinary E10 care"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/23-e10-patients-by-specialty.vl.json"
                   aria-label="Vega-Lite spec: 16 years of multidisciplinary E10 care"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-patients-by-specialty.csv"
                   aria-label="CSV data: Unique E10 patients by specialty"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-patients-by-specialty.parquet"
                   aria-label="Parquet data: Unique E10 patients by specialty"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: 16 years of multidisciplinary E10 care"
-                  data-cite="Chart: 16 years of multidisciplinary E10 care by specialty (2010–2025), t1d-cz-data (UZIS CR NR-04-79), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: 16 years of multidisciplinary E10 care by specialty (2010–2025), t1d-cz-data (UZIS CR NR-04-79), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -3262,37 +3175,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/15-device-commuting-by-district.svg"
                   download
                   aria-label="Download SVG: Cross-district commuting for CGM and pumps"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/15-device-commuting-by-district.vl.json"
                   aria-label="Vega-Lite spec: Cross-district commuting for CGM and pumps"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-device-commuting-by-district.csv"
                   aria-label="CSV data: Cross-district commuting (77 districts)"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-device-commuting-by-district.parquet"
                   aria-label="Parquet data: Cross-district commuting (77 districts)"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Cross-district commuting for CGM and pumps"
-                  data-cite="Chart: Cross-district commuting for CGM & pump prescriptions (2025), t1d-cz-data (UZIS CR NR-04-46 + VZP PZT), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Cross-district commuting for CGM & pump prescriptions (2025), t1d-cz-data (UZIS CR NR-04-46 + VZP PZT), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -3373,37 +3281,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/16-device-prescribers-by-site-type.svg"
                   download
                   aria-label="Download SVG: Who prescribes sensors and pumps"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/16-device-prescribers-by-site-type.vl.json"
                   aria-label="Vega-Lite spec: Who prescribes sensors and pumps"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-device-prescribing-by-site-type.csv"
                   aria-label="CSV data: Prescribing by site type"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-device-prescribing-by-site-type.parquet"
                   aria-label="Parquet data: Prescribing by site type"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Who prescribes sensors and pumps"
-                  data-cite="Chart: Who prescribes sensors and pumps (2025), t1d-cz-data (UZIS CR NR-04-68), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Who prescribes sensors and pumps (2025), t1d-cz-data (UZIS CR NR-04-68), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -3468,15 +3371,16 @@
                   href="https://www.diab.cz/diabetologicka-centra/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >ČDS ČLS JEP (diab.cz)</a
+                  >ČDS ČLS JEP</a
                 >
-                +
+                (diab.cz, as of 9 Dec 2026) +
                 <a
                   href="https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/"
                   target="_blank"
                   rel="noopener noreferrer"
                   >ÚZIS NRPZS NR-01-06</a
                 >
+                <span class="source-asof" data-source-date="uzis-nr-01-06"></span>
               </span>
               <span class="chart-actions">
                 <button
@@ -3488,37 +3392,32 @@
                 >
                   PNG
                 </button>
-                ·
                 <a
                   href="../../visualizations/svg/en/22-cds-specialized-networks-by-region.svg"
                   download
                   aria-label="Download SVG: Guaranteed ČDS care networks by region"
                   >SVG</a
                 >
-                ·
                 <a
                   href="../../visualizations/en/22-cds-specialized-networks-by-region.vl.json"
                   aria-label="Vega-Lite spec: Guaranteed ČDS care networks by region"
                   >Vega-Lite</a
                 >
-                ·
                 <a
                   href="../../data/processed/t1d-cds-networks-by-region.csv"
                   aria-label="CSV data: Guaranteed ČDS care networks by region"
                   >CSV</a
                 >
-                ·
                 <a
                   href="../../data/parquet/t1d-cds-networks-by-region.parquet"
                   aria-label="Parquet data: Guaranteed ČDS care networks by region"
                   >Parquet</a
                 >
-                ·
                 <button
                   type="button"
                   class="cite-btn"
                   aria-label="Cite chart: Guaranteed ČDS care networks by region"
-                  data-cite="Chart: Guaranteed ČDS care networks across 14 Czech regions, t1d-cz-data (Czech Diabetes Society diab.cz + UZIS NRPZS NR-01-06), CC BY 4.0. https://github.com/SheVyY/t1d-cz-data"
+                  data-cite="Chart: Guaranteed ČDS care networks across 14 Czech regions, t1d-cz-data (Czech Diabetes Society diab.cz + UZIS NRPZS NR-01-06), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -3615,11 +3514,6 @@
                 </button>
               </li>
               <li><a href="./methodology.html#press">Press</a></li>
-              <li>
-                <a href="https://sjednickou.cz/en" target="_blank" rel="noopener noreferrer"
-                  >Life with T1D&nbsp;↗</a
-                >
-              </li>
               <li><a href="../index.html" lang="cs" hreflang="cs">Česká verze</a></li>
             </ul>
           </div>

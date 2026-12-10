@@ -1354,11 +1354,34 @@ table {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: 4px 14px;
+}
+
+/* Fingers need 44 x 44 px: phones, tablets and any touch screen get padded targets.
+   The gap replaces the old "·" separators. */
+@media (max-width: 1199px), (any-pointer: coarse) {
+  .chart-actions {
+    gap: 0 4px;
+    margin-left: -8px;
+  }
+  .chart-actions a,
+  .chart-actions button,
+  .finding-jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .finding-jump {
+    margin-left: -8px;
+  }
 }
 
 .cite-btn,
-.png-btn {
+.png-btn,
+.rex-export-btn {
   appearance: none;
   background: transparent;
   border: 0;
@@ -1374,9 +1397,23 @@ table {
 }
 
 .cite-btn:hover,
-.png-btn:hover {
+.png-btn:hover,
+.rex-export-btn:hover {
   color: var(--accent-hover);
   text-decoration-color: var(--accent-hover);
+}
+
+/* Downloads sit right under the explorer chart they export. The padded touch rule above sets
+   display, so [hidden] (PNG/SVG in the table view) needs its own rule to win. */
+.rex-actions {
+  margin-top: 8px;
+}
+.rex-export-btn[hidden] {
+  display: none;
+}
+.rex-export-btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
 }
 
 /* Hairline disclosures (<details> without filled callout boxes or native triangle) */
@@ -3711,6 +3748,22 @@ dialog.mobile-sheet::backdrop {
   display: none;
 }
 
+/* The sort menu serves the phone cards and the tablet table. The detail rail stays alphabetical
+   (never a ranking), so the menu hides there; wide screens sort by the table headers. */
+@media (min-width: 768px) {
+  #okresy:has(.district-workspace[data-district-view="detail"]) .district-sort-select,
+  #okresy:has(.district-workspace[data-district-view="detail"])
+    .cselect:has(> .district-sort-select) {
+    display: none;
+  }
+}
+@media (min-width: 1200px) {
+  .district-filter-bar .district-sort-select,
+  .district-filter-bar .cselect:has(> .district-sort-select) {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   #okresy .desktop-table-wrap th:first-child,
   #okresy .desktop-table-wrap td:first-child {
@@ -3789,18 +3842,6 @@ dialog.mobile-sheet::backdrop {
   .chart-footer {
     margin-top: 8px;
     gap: 4px 12px;
-    font-size: 12.5px;
-  }
-  .chart-actions {
-    gap: 0 8px;
-  }
-  .chart-actions a,
-  .chart-actions .cite-btn,
-  .chart-actions .png-btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin: -6px 0;
     font-size: 12.5px;
   }
   .rex-toolbar {
@@ -3946,6 +3987,20 @@ dialog.mobile-sheet::backdrop {
   .district-filter-bar .filter-select {
     flex: 1.15 1 156px;
     min-width: 0;
+  }
+  /* Sort shares the search row so the first district card stays on the first screen. */
+  .district-filter-bar > * {
+    order: 2;
+  }
+  .district-filter-bar .filter-input {
+    order: 0;
+    flex: 1.3 1 150px;
+    text-overflow: ellipsis;
+  }
+  .district-filter-bar > .district-sort-select,
+  .district-filter-bar .cselect:has(> .district-sort-select) {
+    order: 1;
+    flex: 1 1 130px;
   }
   .desktop-table-wrap,
   .scroll-hint {

@@ -87,11 +87,76 @@ export function formatVzpLimitOrTerm(s, locale = "cs") {
   return parts.length > 0 ? parts.join(" · ") : "-";
 }
 
+// A hidden cell is small or would let someone work out a small one, so it can sit near 0 % or near
+// 100 %. The label must never read as "none" (issue #67), and it does not claim "< 5".
+export function districtHiddenLabel(locale = "cs") {
+  return locale === "en" ? "hidden, not zero" : "skryto, není nula";
+}
+
 export function formatDistrictPct(val) {
   if (val !== null && val !== undefined) {
     return `${Number(val).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`;
   }
-  return "skryto (ochrana soukromí)";
+  return districtHiddenLabel("cs");
+}
+
+const CS_PLURAL = new Intl.PluralRules("cs");
+
+/** "1 ambulance", "3 ambulance", "31 ambulancí" (EN "1 clinic", "31 clinics"). */
+export function formatClinicsCount(total, locale = "cs") {
+  if (total === null || total === undefined) return "-";
+  const n = Number(total);
+  if (locale === "en") return `${n.toLocaleString("en-US")} ${n === 1 ? "clinic" : "clinics"}`;
+  const form = CS_PLURAL.select(n);
+  return `${n.toLocaleString("cs-CZ")} ${form === "one" || form === "few" ? "ambulance" : "ambulancí"}`;
+}
+
+// clinics_paediatric counts sites with a pediatric specialty and overlaps clinics_adult, so the
+// old "31 dosp. · 1 dět." summed past the total. Phrase it as a subset of the total instead.
+export function formatClinicsPaediatric(paediatric, locale = "cs") {
+  const n = Number(paediatric ?? 0);
+  return locale === "en"
+    ? `${n.toLocaleString("en-US")} with a pediatric specialty`
+    : `z toho ${n.toLocaleString("cs-CZ")} s dětským oborem`;
+}
+
+/** One-line summary for district cards: "31 ambulancí, z toho 1 s dětským oborem". */
+export function formatClinicsSummary(total, paediatric, locale = "cs") {
+  if (total === null || total === undefined) {
+    return locale === "en" ? "Clinics: not listed" : "Ambulance: neuvedeno";
+  }
+  if (Number(total) === 0) return formatClinicsCount(0, locale);
+  return `${formatClinicsCount(total, locale)}, ${formatClinicsPaediatric(paediatric, locale)}`;
+}
+
+// Sort keys the district list accepts from the address bar; anything else falls back to the default.
+const DISTRICT_SORT_KEYS = new Set([
+  "district_name",
+  "region_name",
+  "patients",
+  "pct_any_sensor",
+  "pct_pump",
+  "clinics_total",
+]);
+export const DEFAULT_DISTRICT_SORT = Object.freeze({ key: "district_name", dir: "asc" });
+
+/** Numbers start from the largest, names from A. */
+export function defaultDistrictSortDir(key) {
+  return key === "district_name" || key === "region_name" ? "asc" : "desc";
+}
+
+/** "pct_any_sensor-desc" -> { key, dir }; unknown or empty input gives the default sort. */
+export function parseDistrictSort(raw) {
+  const [key, dir] = String(raw || "").split("-");
+  if (!DISTRICT_SORT_KEYS.has(key)) return { ...DEFAULT_DISTRICT_SORT };
+  return { key, dir: dir === "asc" || dir === "desc" ? dir : defaultDistrictSortDir(key) };
+}
+
+/** The address-bar value for a sort, or "" when it is the default (keeps shared links short). */
+export function serializeDistrictSort(sort) {
+  if (!sort || !DISTRICT_SORT_KEYS.has(sort.key)) return "";
+  if (sort.key === DEFAULT_DISTRICT_SORT.key && sort.dir === DEFAULT_DISTRICT_SORT.dir) return "";
+  return `${sort.key}-${sort.dir}`;
 }
 
 /**
@@ -118,7 +183,7 @@ export function formatExactDistrictPct(numerator, denominator, fallbackPct, loca
       ? `${Number(fallbackPct).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`
       : `${Number(fallbackPct).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`;
   }
-  return isEn ? "suppressed (privacy)" : "skryto (ochrana soukromí)";
+  return districtHiddenLabel(locale);
 }
 
 export function filterAndSortVzpRows(allRows, { category, query, zeroOnly, sort, locale = "cs" }) {

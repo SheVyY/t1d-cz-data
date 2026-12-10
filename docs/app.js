@@ -29,11 +29,15 @@ import {
 } from "./districts-detail.mjs";
 import {
   calculateAnnualCgmBudget,
+  DEFAULT_DISTRICT_SORT,
+  defaultDistrictSortDir,
+  districtHiddenLabel,
   filterAndSortDistrictRows,
   filterAndSortVzpRows,
   fmtCzk,
   formatCgmDeviceOption,
   formatDaysCount,
+  formatClinicsPaediatric,
   formatExactDistrictPct,
   formatVzpChangelogEntry,
   formatVzpLimitOrTerm,
@@ -42,6 +46,8 @@ import {
   inferSensorWearDays,
   isSafeOfficialUrl,
   normQuery,
+  parseDistrictSort,
+  serializeDistrictSort,
   serializeSafeCsv,
   translateProvenanceField,
   translateRegionName,
@@ -54,6 +60,7 @@ import {
   renderDistrictMobileCards,
   renderProvenanceMobileCards,
   renderVzpMobileCards,
+  revealTablist,
 } from "./mobile-views.mjs";
 import { replacePageUrl } from "./page-url.mjs";
 import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
@@ -228,12 +235,8 @@ const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
           : `GitHub: zdrojová specifikace obrázku ${num}`
       );
       const citeBtn = actions.querySelector(".cite-btn");
-      if (citeBtn) {
-        actions.insertBefore(ghSpec, citeBtn);
-        actions.insertBefore(document.createTextNode(" · "), citeBtn);
-      } else {
-        actions.append(document.createTextNode(" · "), ghSpec);
-      }
+      // Spacing comes from the row's CSS gap, so no separator text nodes.
+      actions.insertBefore(ghSpec, citeBtn);
     }
   });
 })();
@@ -423,6 +426,26 @@ function isChartVisibleForGroup(el, chartGroup, group) {
   return chartGroup === group;
 }
 
+// Settles when every chart of the shown group has rendered; jumps wait for it (see settleOnTarget).
+let chartGroupReady = Promise.resolve();
+
+// Charts above an anchor grow when they render, so the browser's own jump lands too early.
+// Once they are drawn, place the target under the sticky bars again, unless the reader scrolled.
+function settleOnTarget(target) {
+  let cancelled = false;
+  const cancel = () => {
+    cancelled = true;
+  };
+  const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+  for (const ev of events) window.addEventListener(ev, cancel, { passive: true });
+  chartGroupReady
+    .then(() => new Promise((resolve) => window.requestAnimationFrame(resolve)))
+    .then(() => {
+      for (const ev of events) window.removeEventListener(ev, cancel);
+      if (!cancelled) target.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+}
+
 function applyChartGroup(group, opts = {}) {
   const safeGroup = VALID_CHART_GROUPS.has(group) ? group : "featured";
   activeChartGroup = safeGroup;
@@ -442,11 +465,13 @@ function applyChartGroup(group, opts = {}) {
     sec.hidden = !show;
     if (show) visibleCount += 1;
   }
+  const mounts = [];
   for (const [el, specUrl, chartGroup] of charts) {
     if (isChartVisibleForGroup(el, chartGroup, safeGroup)) {
-      ensureChartMounted(el, specUrl);
+      mounts.push(ensureChartMounted(el, specUrl));
     }
   }
+  chartGroupReady = Promise.allSettled(mounts);
   if (opts.syncUrl) {
     replacePageUrl((params) => {
       if (safeGroup === "featured") params.delete("group");
@@ -469,16 +494,19 @@ function applyChartGroup(group, opts = {}) {
   }
 }
 
-function resolveGroupForHash(hash) {
+function hashTarget(hash) {
   if (!hash || hash.length < 2) return null;
   try {
-    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-    const sec = target ? target.closest("section.chart-section[data-chart-group]") : null;
-    if (sec) return { group: sec.getAttribute("data-chart-group"), target };
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
   } catch {
     return null;
   }
-  return null;
+}
+
+function resolveGroupForHash(hash) {
+  const target = hashTarget(hash);
+  const sec = target ? target.closest("section.chart-section[data-chart-group]") : null;
+  return sec ? { group: sec.getAttribute("data-chart-group"), target } : null;
 }
 
 const chartTabButtons = [...document.querySelectorAll(".chart-tab[data-chart-group]")];
@@ -516,9 +544,8 @@ if (chartTabButtons.length > 0) {
     }
   }
   applyChartGroup(initialGroup, { syncUrl: false, announce: false });
-  if (hashMatch && hashMatch.target) {
-    window.requestAnimationFrame(() => hashMatch.target.scrollIntoView());
-  }
+  const initialTarget = hashTarget(window.location.hash);
+  if (initialTarget) settleOnTarget(initialTarget);
 
   window.addEventListener("hashchange", () => {
     const m = resolveGroupForHash(window.location.hash);
@@ -527,8 +554,9 @@ if (chartTabButtons.length > 0) {
       if (hiddenSec && hiddenSec.hidden && m.group) {
         applyChartGroup(m.group, { syncUrl: true, announce: true });
       }
-      window.requestAnimationFrame(() => m.target.scrollIntoView());
     }
+    const target = hashTarget(window.location.hash);
+    if (target) settleOnTarget(target);
   });
 } else {
   for (const [el, specUrl] of charts) {
@@ -715,9 +743,22 @@ for (const btn of document.querySelectorAll(".png-btn")) {
 }
 
 // 2. Wire 1-click citation buttons with screen-reader aria-live confirmation
+// The static data-cite text names the chart; the link and access date are added on click so the
+// citation points at this exact chart and records the day it was read.
+function chartCitation(btn) {
+  const base = (btn.getAttribute("data-cite") || "").replace(/\s*https?:\/\/\S+$/, "");
+  if (!base) return "";
+  const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
+  const page = canonical.split("#")[0];
+  const id = btn.closest("section.chart-section")?.id || "";
+  const url = /^[a-z0-9-]+$/i.test(id) ? `${page}#${id}` : page;
+  const today = new Intl.DateTimeFormat("sv-SE").format(new Date());
+  return IS_EN ? `${base} ${url} (accessed ${today})` : `${base} ${url} (cit. ${today})`;
+}
+
 for (const btn of document.querySelectorAll(".cite-btn")) {
   btn.addEventListener("click", () => {
-    const text = btn.getAttribute("data-cite") || "";
+    const text = chartCitation(btn);
     if (!text) return;
     const orig = btn.textContent;
     const announce = () => {
@@ -996,6 +1037,7 @@ function selectVzpCategory(cat, opts = {}) {
   }
   if (vzpCategorySelect) vzpCategorySelect.value = cat;
   renderVzpRows();
+  if (opts.reveal) revealTablist(document.querySelector(".category-tabs"));
   if (opts.announce) {
     const noun = VZP_CATEGORY_NOUNS[cat] || cat;
     announceStatus(IS_EN ? `Showing VZP category: ${noun}.` : `Zobrazena kategorie VZP: ${noun}.`);
@@ -1007,6 +1049,7 @@ if (vzpTabButtons.length > 0) {
     tab.addEventListener("click", () => {
       selectVzpCategory(tab.getAttribute("data-vzp-category") || "cgm_sensor", {
         announce: true,
+        reveal: true,
       });
     });
     tab.addEventListener("keydown", (e) => {
@@ -1021,8 +1064,9 @@ if (vzpTabButtons.length > 0) {
       const nextTab = vzpTabButtons[nextIdx];
       selectVzpCategory(nextTab.getAttribute("data-vzp-category") || "cgm_sensor", {
         announce: true,
+        reveal: true,
       });
-      nextTab.focus();
+      nextTab.focus({ preventScroll: true });
     });
   });
 }
@@ -1400,7 +1444,7 @@ if (
 let allDistrictRows = [];
 let lastFilteredDistrictRows = [];
 let districtsLoaded = false;
-let districtSort = { key: "district_name", dir: "asc" };
+let districtSort = { ...DEFAULT_DISTRICT_SORT };
 const districtBenchmarks = new Map();
 let districtCzRates = null;
 let districtCommutingYear = 2025;
@@ -1410,6 +1454,20 @@ let pinnedDistrictCodes = [];
 let districtViewMode = window.matchMedia("(min-width: 768px) and (max-width: 1199px)").matches
   ? "detail"
   : "table";
+
+// Search, region and sort live in the address so a shared or reloaded link shows the same list (#67).
+function syncDistrictListUrl({ query, region }) {
+  replacePageUrl((params) => {
+    const q = query.trim();
+    if (q) params.set("hledat", q);
+    else params.delete("hledat");
+    if (region) params.set("kraj", region);
+    else params.delete("kraj");
+    const sort = serializeDistrictSort(districtSort);
+    if (sort) params.set("razeni", sort);
+    else params.delete("razeni");
+  });
+}
 
 function syncDistrictUrl(code) {
   replacePageUrl((params) => {
@@ -1604,6 +1662,13 @@ function renderDistrictRows() {
   }
 
   updateSortAria("#okresy table", districtSort);
+  const sortSelect = document.getElementById("district-sort");
+  const sortValue = `${districtSort.key}-${districtSort.dir}`;
+  if (sortSelect && [...sortSelect.options].some((o) => o.value === sortValue)) {
+    sortSelect.value = sortValue;
+    syncCustomSelect(sortSelect);
+  }
+  syncDistrictListUrl({ query, region });
 
   const districtResetBtn = document.getElementById("district-reset-filters");
   if (districtResetBtn) {
@@ -1649,7 +1714,7 @@ function renderDistrictRows() {
   }
 
   tbody.replaceChildren();
-  const sdcHiddenLabel = IS_EN ? "suppressed (< 5)" : "skryto (< 5)";
+  const sdcHiddenLabel = districtHiddenLabel(LOCALE);
   for (const r of filtered) {
     const tr = document.createElement("tr");
     const fmtCi = (lo, hi) =>
@@ -1659,11 +1724,10 @@ function renderDistrictRows() {
           : `95% CI: ${Number(lo).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })}–${Number(hi).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`
         : "";
     const hasClinics = r.clinics_total !== null && r.clinics_total !== undefined;
-    const clinicsSub = hasClinics
-      ? IS_EN
-        ? `${r.clinics_adult ?? 0} adult · ${r.clinics_paediatric ?? 0} ped.`
-        : `${r.clinics_adult ?? 0} dosp. · ${r.clinics_paediatric ?? 0} dět.`
-      : "";
+    const clinicsSub =
+      hasClinics && Number(r.clinics_total) > 0
+        ? formatClinicsPaediatric(r.clinics_paediatric, LOCALE)
+        : "";
     const cells = [
       { text: r.district_name || r.district_code, districtCode: r.district_code },
       { text: translateRegionName(r.region_name || r.region_code, LOCALE) },
@@ -1750,6 +1814,13 @@ const districtExportBtn = document.getElementById("district-export-csv");
 if (districtSearchInput) districtSearchInput.addEventListener("input", renderDistrictRows);
 if (districtRegionSelect) districtRegionSelect.addEventListener("change", renderDistrictRows);
 if (districtCohortSelect) districtCohortSelect.addEventListener("change", renderDistrictRows);
+const districtSortSelect = document.getElementById("district-sort");
+if (districtSortSelect) {
+  districtSortSelect.addEventListener("change", () => {
+    districtSort = parseDistrictSort(districtSortSelect.value);
+    renderDistrictRows();
+  });
+}
 const districtResetBtn = document.getElementById("district-reset-filters");
 if (districtResetBtn) {
   districtResetBtn.addEventListener("click", () => {
@@ -1800,16 +1871,7 @@ for (const btn of document.querySelectorAll("#okresy th button[data-sort]")) {
     districtSort =
       districtSort.key === key
         ? { key, dir: districtSort.dir === "asc" ? "desc" : "asc" }
-        : {
-            key,
-            dir:
-              key === "patients" ||
-              key === "pct_any_sensor" ||
-              key === "pct_pump" ||
-              key === "clinics_total"
-                ? "desc"
-                : "asc",
-          };
+        : { key, dir: defaultDistrictSortDir(key) };
     renderDistrictRows();
   });
 }
@@ -1875,6 +1937,18 @@ if (document.getElementById("district-body")) {
       }
 
       const params = new URLSearchParams(window.location.search);
+      const urlQuery = (params.get("hledat") || "").trim();
+      if (urlQuery && districtSearchInput) districtSearchInput.value = urlQuery.slice(0, 80);
+      const urlRegion = params.get("kraj") || "";
+      if (
+        urlRegion &&
+        districtRegionSelect &&
+        [...districtRegionSelect.options].some((o) => o.value === urlRegion)
+      ) {
+        districtRegionSelect.value = urlRegion;
+        syncCustomSelect(districtRegionSelect);
+      }
+      districtSort = parseDistrictSort(params.get("razeni"));
       const rawOkres = (params.get("okres") || params.get("district") || "").trim().toUpperCase();
       const matched = rawOkres
         ? allDistrictRows.find((r) => String(r.district_code || "").toUpperCase() === rawOkres)
@@ -1914,8 +1988,30 @@ if (document.getElementById("district-body")) {
     });
 }
 
+// Register snapshots (e.g. NRPZS) change monthly, so the "as of" date under a chart comes from
+// the source's own publication date in provenance.json, never from text that would go stale.
+function fillSourceDates(sources) {
+  if (!sources) return;
+  const fmt = new Intl.DateTimeFormat(IS_EN ? "en-GB" : "cs-CZ", {
+    day: "numeric",
+    month: IS_EN ? "short" : "numeric",
+    year: "numeric",
+    timeZone: "Europe/Prague",
+  });
+  for (const el of document.querySelectorAll("[data-source-date]")) {
+    const src = sources[el.getAttribute("data-source-date")];
+    const when = src && new Date(src.lastModified || src.fetchedAt);
+    if (!when || Number.isNaN(when.getTime())) continue;
+    el.textContent = IS_EN ? `(as of ${fmt.format(when)})` : `(stav k ${fmt.format(when)})`;
+  }
+}
+
 // 5. Load live SHA-256 provenance table with strict HTTPS allowlist check
-if (document.getElementById("meta-date") || document.getElementById("provenance-body")) {
+if (
+  document.getElementById("meta-date") ||
+  document.getElementById("provenance-body") ||
+  document.querySelector("[data-source-date]")
+) {
   fetch(`${ROOT_PREFIX}/data/processed/provenance.json`)
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -1928,6 +2024,7 @@ if (document.getElementById("meta-date") || document.getElementById("provenance-
           ? `Data snapshot: ${prov.generatedAt.slice(0, 10)}`
           : `Data k: ${prov.generatedAt.slice(0, 10)}`;
       }
+      fillSourceDates(prov.sources);
       if (prov.generatedAt || prov.pipelineVersion) {
         citationModal.setMeta({
           snapshotDate: prov.generatedAt ? prov.generatedAt.slice(0, 10) : null,

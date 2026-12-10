@@ -269,6 +269,18 @@ Projekt vznikl původně pro vlastní orientaci v datech o péči o diabetes 1. 
 - **Nejde o lékařskou ani úhradovou radu:** léčbu, výběr pomůcek i nárok na úhradu vždy řešte se svým diabetologem a zdravotní pojišťovnou.
 - **Spolupráce:** opravy, připomínky a návrhy vítáme v [Issues](https://github.com/SheVyY/t1d-cz-data/issues), [Diskusích](https://github.com/SheVyY/t1d-cz-data/discussions) a podle [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
+## Financování a nezávislost
+
+Projekt je komunitní a nezávislý. Nepřijímá peníze, sponzoring ani zadání od výrobců a distributorů inzulinu, senzorů a pump, farmaceutických firem, lékáren, prodejců zdravotnických prostředků ani zdravotních pojišťoven (pojišťovny data srovnávají). **Jiné finanční příspěvky zatím také nepřijímá.** Provoz webu stojí jen doménu.
+
+Kdyby je projekt někdy přijímat začal, platí tato pravidla:
+
+- **Jen od jednotlivců a jen na údržbu:** přes veřejný kanál uvedený v této sekci, výhradně na aktualizaci a kontrolu dat, opravy chyb a odpovědi na připomínky.
+- **Bez protislužby:** přispěvatelé nemají vliv na obsah, výběr dat ani pořadí práce a nedostávají nic na oplátku. Příspěvek od vyloučené strany se vrací.
+- **Veřejné vyúčtování:** jednou ročně projekt zveřejní, kolik přišlo, na co to šlo, jak se peníze rozdělily mezi lidi, kteří se na údržbě podílejí, a co se vrátilo. Jména přispěvatelů neuvádí.
+
+Přispět jde už teď, a bez peněz: oprava, připomínka, kontrola výpočtu nebo tip na nový zdroj. Jak na to, popisuje [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+
 ## Přístupnost
 
 Webový přehled [`data.sjednickou.cz`](https://data.sjednickou.cz/) cílí na WCAG 2.2 AA (kontrast v obou motivech, klávesnicová navigace, textové alternativy a tabulky v CSV/Excelu ke každému z 25 grafů; interaktivní grafy Vega-Lite mají jako záložní vrstvu statické SVG a přímé stažení dat). Narazíte-li na bariéru přístupnosti, napište prosím na `data@sjednickou.cz` nebo otevřete [Issue](https://github.com/SheVyY/t1d-cz-data/issues).

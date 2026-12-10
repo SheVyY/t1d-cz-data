@@ -5,6 +5,11 @@ import { test } from "node:test";
 import {
   calculateAnnualCgmBudget,
   compareNullableNum,
+  DEFAULT_DISTRICT_SORT,
+  defaultDistrictSortDir,
+  formatClinicsSummary,
+  parseDistrictSort,
+  serializeDistrictSort,
   enrichDistrictRows,
   filterAndSortDistrictRows,
   filterAndSortVzpRows,
@@ -52,7 +57,7 @@ test("normQuery, fmtCzk, formatDistrictPct, and formatVzpLimitOrTerm handle Czec
   assert.equal(normQuery("  Ústecký kraj · 14denní "), "ustecky kraj · 14denni");
   assert.equal(fmtCzk(null), "-");
   assert.match(fmtCzk(53144), /53\s144\sKč/);
-  assert.equal(formatDistrictPct(null), "skryto (ochrana soukromí)");
+  assert.equal(formatDistrictPct(null), "skryto, není nula");
   assert.equal(formatDistrictPct(69.8), "69,8 %");
   assert.match(formatVzpLimitOrTerm({ annual_uhs_limit_czk: 53144 }), /53\s144\sKč \/ rok/);
   assert.equal(
@@ -311,7 +316,7 @@ test("English explorer helpers translate Czech regions, provenance labels, and V
   // Prevents display-layer double rounding (48/88 = 54.545% -> 54.5%, never 54.6%).
   assert.equal(formatExactDistrictPct(48, 88, 54.55, "cs"), "54,5 %");
   assert.equal(formatExactDistrictPct(48, 88, 54.55, "en"), "54.5%");
-  assert.equal(formatExactDistrictPct(null, 88, null, "en"), "suppressed (privacy)");
+  assert.equal(formatExactDistrictPct(null, 88, null, "en"), "hidden, not zero");
 
   // Translates infusion sets & Czech decimal commas in English VZP changelog rows.
   const infEn = formatVzpTableDisplay(
@@ -398,4 +403,42 @@ test("VZP catalog annual UHS limits match UHS_ANNUAL_LIMITS_2026 and src/vzp.ts 
     checkedCgm >= 30,
     `expected >= 30 CGM sensor/transmitter rows checked, got ${checkedCgm}`
   );
+});
+
+test("district clinics read as a subset of the total, with Czech plurals (#67)", () => {
+  assert.equal(formatClinicsSummary(31, 1), "31 ambulancí, z toho 1 s dětským oborem");
+  assert.equal(formatClinicsSummary(1, 0), "1 ambulance, z toho 0 s dětským oborem");
+  assert.equal(formatClinicsSummary(3, 2), "3 ambulance, z toho 2 s dětským oborem");
+  assert.equal(formatClinicsSummary(0, 0), "0 ambulancí");
+  assert.equal(formatClinicsSummary(null, null), "Ambulance: neuvedeno");
+  assert.equal(formatClinicsSummary(1, 1, "en"), "1 clinic, 1 with a pediatric specialty");
+  assert.equal(formatClinicsSummary(12, 0, "en"), "12 clinics, 0 with a pediatric specialty");
+});
+
+test("district sort round-trips through the address and rejects unknown keys (#67)", () => {
+  assert.deepEqual(parseDistrictSort("pct_any_sensor-asc"), { key: "pct_any_sensor", dir: "asc" });
+  assert.deepEqual(parseDistrictSort("pct_pump"), { key: "pct_pump", dir: "desc" });
+  assert.deepEqual(parseDistrictSort("region_name"), { key: "region_name", dir: "asc" });
+  assert.deepEqual(parseDistrictSort("<script>-asc"), DEFAULT_DISTRICT_SORT);
+  assert.deepEqual(parseDistrictSort(null), DEFAULT_DISTRICT_SORT);
+  assert.equal(serializeDistrictSort(DEFAULT_DISTRICT_SORT), "");
+  assert.equal(serializeDistrictSort({ key: "patients", dir: "desc" }), "patients-desc");
+  assert.equal(serializeDistrictSort({ key: "nope", dir: "asc" }), "");
+  assert.equal(defaultDistrictSortDir("clinics_total"), "desc");
+  for (const v of ["district_name-desc", "patients-desc", "pct_pump-asc", "clinics_total-desc"]) {
+    assert.equal(serializeDistrictSort(parseDistrictSort(v)), v);
+  }
+});
+
+test("every district sort option in both pages parses to itself", async () => {
+  for (const page of ["docs/okresy.html", "docs/en/districts.html"]) {
+    const html = await readFile(path.join(process.cwd(), page), "utf8");
+    const select = html.match(/<select id="district-sort"[\s\S]*?<\/select>/)?.[0] ?? "";
+    const values = [...select.matchAll(/value="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(values.length >= 9, `${page}: sort menu missing`);
+    for (const v of values) {
+      const parsed = parseDistrictSort(v);
+      assert.equal(`${parsed.key}-${parsed.dir}`, v, `${page}: ${v}`);
+    }
+  }
 });

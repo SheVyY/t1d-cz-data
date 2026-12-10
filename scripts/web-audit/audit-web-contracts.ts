@@ -44,6 +44,16 @@ export function assertSnapContract(
     );
   }
 
+  // Phones and touch tablets (iPad) are tapped with a finger, so every primary control needs 44 x 44 px.
+  // Landscape phones (height <= 440) keep a slimmer bottom bar to leave room for content.
+  if (vp.height > 440 && (vp.width < 768 || (vp.hasTouch && vp.width < 1200))) {
+    assert.deepEqual(
+      snap.smallTouchTargets,
+      [],
+      `${name}: touch targets < 44x44px: ${JSON.stringify(snap.smallTouchTargets)}`
+    );
+  }
+
   if (vp.width < 768) {
     if (vp.height <= 440) {
       assert.equal(
@@ -60,11 +70,6 @@ export function assertSnapContract(
       assert.ok(
         snap.topStickyChromeH <= 64,
         `${name}: mobile top sticky chrome ${snap.topStickyChromeH}px > 64px (${snap.topStickyEls.join(", ")})`
-      );
-      assert.deepEqual(
-        snap.smallTouchTargets,
-        [],
-        `${name}: mobile primary touch targets < 44x44px: ${JSON.stringify(snap.smallTouchTargets)}`
       );
     }
     if (snap.chartTabsPosition !== null) {
