@@ -100,7 +100,7 @@ export function renderWatchIssue(f: WatchFindings): string | null {
       f.unknown.map((u) => `- ${u}`).join("\n"),
       [
         "- [ ] Roční archiv: přidat do `sources.json` jako `<id registru>-RRRR` s `fetchPolicy: immutable`. Build ho pak najde sám.",
-        "- [ ] Doplnit ho do `sourceIds` tabulek v `src/schemas.ts`. Které to jsou, ukáže `node --test tests/source-family.test.ts`.",
+        "- [ ] Doplnit ho do `sourceIds` tabulek v `src/schemas-*.ts`. Které to jsou, ukáže `node --test tests/pipeline/source-family.test.ts`.",
         "- [ ] Soubor, který nepoužijeme, zapsat s důvodem do `.github/archive-watch.json`.",
       ].join("\n")
     );

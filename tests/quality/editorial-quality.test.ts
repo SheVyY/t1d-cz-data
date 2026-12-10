@@ -84,11 +84,13 @@ test("documentation, web UI, skills, and source code contain zero em-dashes, hyp
 
   const UK_SPELLING_RE =
     /\b(Paediatric|paediatric|programme|programmes|enquiries|enquiry|analogues|analogue|grey)\b/;
+  // Why: the schema registry is split into src/schemas-<domain>.ts, all with English titles.
+  const isSchemaSource = (rel: string): boolean => /^src\/schemas(-[a-z-]+)?\.ts$/.test(rel);
   const isEnglishDocTarget = (rel: string): boolean =>
     rel.endsWith(".en.md") ||
     /^docs\/en\/.+\.(html|md)$/.test(rel) ||
     rel === "docs/llms.txt" ||
-    rel === "src/schemas.ts";
+    isSchemaSource(rel);
 
   const violations: string[] = [];
   for (const file of targets) {
@@ -101,12 +103,11 @@ test("documentation, web UI, skills, and source code contain zero em-dashes, hyp
       violations.push(`${rel}: contains decorative hype emoji`);
     }
     if (isEnglishDocTarget(rel)) {
-      // In src/schemas.ts, strip v1.x snake_case column/codelist identifiers (e.g. paediatric_diabetology_sites)
+      // In src/schemas*.ts, strip v1.x snake_case column/codelist identifiers (e.g. paediatric_diabetology_sites)
       // while still auditing all human-readable English titles and descriptions.
-      const textToCheck =
-        rel === "src/schemas.ts"
-          ? content.replace(/\b[a-z0-9_]*paediatric[a-z0-9_]*\b/g, "")
-          : content;
+      const textToCheck = isSchemaSource(rel)
+        ? content.replace(/\b[a-z0-9_]*paediatric[a-z0-9_]*\b/g, "")
+        : content;
       const ukMatch = textToCheck.match(UK_SPELLING_RE);
       if (ukMatch) {
         violations.push(

@@ -274,7 +274,7 @@ test("the group 05 diagnosis fill rate is quoted as 99,999 % everywhere (151 514
   assert.equal(exact.toFixed(3), "99.999");
   const files = [
     ...(await listInventoryDocs(ROOT)),
-    "src/schemas.ts",
+    "src/schemas-devices.ts",
     "src/codelists.ts",
     "src/build-outputs.ts",
     "src/xlsx-export.ts",

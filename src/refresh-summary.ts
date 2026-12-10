@@ -214,7 +214,7 @@ export function renderRefreshSummary(
     ...(staleTexts.length > 0
       ? [
           "## Nový rok v datech",
-          "Tyto texty v `src/schemas.ts` zmiňují dosavadní poslední rok. Zkontrolovat, jestli mají jít dál:",
+          "Tyto texty v `src/schemas-*.ts` zmiňují dosavadní poslední rok. Zkontrolovat, jestli mají jít dál:",
           staleTexts.map((line) => `- [ ] ${line}`).join("\n"),
         ]
       : []),

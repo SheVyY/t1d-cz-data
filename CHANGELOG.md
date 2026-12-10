@@ -26,6 +26,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Údržba (data se nemění)
 
+- **Schémata tabulek po oblastech:** 4 400 řádků `src/schemas.ts` je rozdělených do 15 souborů `src/schemas-<oblast>.ts`, `src/schemas.ts` je spojuje ve stejném pořadí. Výjimka z limitu 580 logických řádků je pryč. `tests/standards/schema-registry.test.ts` hlídá, že žádný soubor nechybí a žádná tabulka se neopakuje.
 - **Adresa zdroje `NR-18-01` v souhrnu (Issue #32):** `resolvePrimarySourceUrl` v `src/summary-metrics.ts` bere adresu z `provenance.json` nebo `sources.json` místo napevno zapsané. Když chybí v obou, sestavení skončí chybou.
 - **Odkazy na issues a zrušenou stránku (Issue #32):** odkazy u hlídače výpadků SÚKL a u ESP 2013 vedou na správná issues, komentář ke kódům věku v `src/uzis-stream.ts` už neodkazuje na zrušenou stránku.
 - **Kontrast grafu 05 (Issue #32):** šedá řada má tmavší odstín `#64748b`, který je proti pozadí lépe čitelný.
