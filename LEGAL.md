@@ -49,7 +49,7 @@ Všechny vstupní datové sady pocházejí z 14 otevřených sad ze 5 registrů 
     - _Vyvážení a záruky:_ vstupní registr NRPZS je ze zákona veřejný; tabulka cíleně vyřazuje OSVČ, jednočlenná `s.r.o.` s lékařským titulem (`MUDr.`/`doc.`/`prof.`), osobní `mudr` domény, e-maily i mobilní čísla, takže riziko zásahu do soukromí fyzických osob je minimální a existuje přímá cesta k výmazu na `data@sjednickou.cz`.
     - _Závěr:_ veřejný informační zájem převažuje nad zbytkovým rizikem u obchodních firem právnických osob nesoucích jméno zakladatele.
   - Zdrojová sada `NR-18-01` jsou veřejná mikrodata s okresem, věkem po roce a pohlavím, takže buňky skryté v mých tabulkách lze ze zdroje dopočítat. Skrývání je ohled k malým skupinám a dobrá praxe, ne záruka, že údaj není veřejný jinde. Nulu a 100 % zveřejňuji záměrně (pravidlo `< 5` se týká počtů 1–4).
-- Automatické testy (`tests/data-quality.test.ts`, `tests/sdc-adversarial.test.ts`, `tests/sdc-all-tables.test.ts`, `tests/contracts.test.ts`) před každým commitem i v CI ověřují nepřítomnost vzorů rodných čísel, e-mailových adres, akademických titulů fyzických osob a mobilních čísel v `t1d-clinics-sites.csv` i dodržení ochrany `< 5` včetně 200 syntetických zátěžových testů proti zpětnému dopočtu.
+- Automatické testy (`tests/quality/data-quality.test.ts`, `tests/sdc/sdc-adversarial.test.ts`, `tests/sdc/sdc-all-tables.test.ts`, `tests/contracts/contracts.test.ts`) před každým commitem i v CI ověřují nepřítomnost vzorů rodných čísel, e-mailových adres, akademických titulů fyzických osob a mobilních čísel v `t1d-clinics-sites.csv` i dodržení ochrany `< 5` včetně 200 syntetických zátěžových testů proti zpětnému dopočtu.
 
 ## 3. Autorská práva, ochranné známky a vyloučení odpovědnosti
 

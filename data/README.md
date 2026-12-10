@@ -24,7 +24,7 @@ Všechny tabulky v této složce jsou předpočítané z veřejných registrů �
 
 - **Co v něm je:** jen příspěvky, které pojišťovna výslovně váže na diabetes nebo ho jmenuje v seznamu toho, na co příspěvek jde. Obecné příspěvky pro všechny pojištěnce v něm nejsou.
 - **Nárok není jistý:** pojišťovna platí z fondu prevence, dokud má na daný rok peníze, a nabídku může změnit i během roku. Rozhoduje vždy její stránka.
-- **Není tabulka:** proto ho nepopisuje `datapackage.json`. Kontrolní součet má v `SHA256SUMS` jako ostatní soubory, tvar hlídá schéma v [`src/prevention-funds.ts`](../src/prevention-funds.ts) a test `tests/prevention-funds.test.ts`.
+- **Není tabulka:** proto ho nepopisuje `datapackage.json`. Kontrolní součet má v `SHA256SUMS` jako ostatní soubory, tvar hlídá schéma v [`src/prevention-funds.ts`](../src/prevention-funds.ts) a test `tests/registers/prevention-funds.test.ts`.
 
 ### Lednová revize
 
