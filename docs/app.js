@@ -29,11 +29,15 @@ import {
 } from "./districts-detail.mjs";
 import {
   calculateAnnualCgmBudget,
+  DEFAULT_DISTRICT_SORT,
+  defaultDistrictSortDir,
+  districtHiddenLabel,
   filterAndSortDistrictRows,
   filterAndSortVzpRows,
   fmtCzk,
   formatCgmDeviceOption,
   formatDaysCount,
+  formatClinicsPaediatric,
   formatExactDistrictPct,
   formatVzpChangelogEntry,
   formatVzpLimitOrTerm,
@@ -42,6 +46,8 @@ import {
   inferSensorWearDays,
   isSafeOfficialUrl,
   normQuery,
+  parseDistrictSort,
+  serializeDistrictSort,
   serializeSafeCsv,
   translateProvenanceField,
   translateRegionName,
@@ -1434,7 +1440,7 @@ if (
 let allDistrictRows = [];
 let lastFilteredDistrictRows = [];
 let districtsLoaded = false;
-let districtSort = { key: "district_name", dir: "asc" };
+let districtSort = { ...DEFAULT_DISTRICT_SORT };
 const districtBenchmarks = new Map();
 let districtCzRates = null;
 let districtCommutingYear = 2025;
@@ -1444,6 +1450,20 @@ let pinnedDistrictCodes = [];
 let districtViewMode = window.matchMedia("(min-width: 768px) and (max-width: 1199px)").matches
   ? "detail"
   : "table";
+
+// Search, region and sort live in the address so a shared or reloaded link shows the same list (#67).
+function syncDistrictListUrl({ query, region }) {
+  replacePageUrl((params) => {
+    const q = query.trim();
+    if (q) params.set("hledat", q);
+    else params.delete("hledat");
+    if (region) params.set("kraj", region);
+    else params.delete("kraj");
+    const sort = serializeDistrictSort(districtSort);
+    if (sort) params.set("razeni", sort);
+    else params.delete("razeni");
+  });
+}
 
 function syncDistrictUrl(code) {
   replacePageUrl((params) => {
@@ -1638,6 +1658,13 @@ function renderDistrictRows() {
   }
 
   updateSortAria("#okresy table", districtSort);
+  const sortSelect = document.getElementById("district-sort");
+  const sortValue = `${districtSort.key}-${districtSort.dir}`;
+  if (sortSelect && [...sortSelect.options].some((o) => o.value === sortValue)) {
+    sortSelect.value = sortValue;
+    syncCustomSelect(sortSelect);
+  }
+  syncDistrictListUrl({ query, region });
 
   const districtResetBtn = document.getElementById("district-reset-filters");
   if (districtResetBtn) {
@@ -1683,7 +1710,7 @@ function renderDistrictRows() {
   }
 
   tbody.replaceChildren();
-  const sdcHiddenLabel = IS_EN ? "suppressed (< 5)" : "skryto (< 5)";
+  const sdcHiddenLabel = districtHiddenLabel(LOCALE);
   for (const r of filtered) {
     const tr = document.createElement("tr");
     const fmtCi = (lo, hi) =>
@@ -1693,11 +1720,10 @@ function renderDistrictRows() {
           : `95% CI: ${Number(lo).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })}–${Number(hi).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`
         : "";
     const hasClinics = r.clinics_total !== null && r.clinics_total !== undefined;
-    const clinicsSub = hasClinics
-      ? IS_EN
-        ? `${r.clinics_adult ?? 0} adult · ${r.clinics_paediatric ?? 0} ped.`
-        : `${r.clinics_adult ?? 0} dosp. · ${r.clinics_paediatric ?? 0} dět.`
-      : "";
+    const clinicsSub =
+      hasClinics && Number(r.clinics_total) > 0
+        ? formatClinicsPaediatric(r.clinics_paediatric, LOCALE)
+        : "";
     const cells = [
       { text: r.district_name || r.district_code, districtCode: r.district_code },
       { text: translateRegionName(r.region_name || r.region_code, LOCALE) },
@@ -1784,6 +1810,13 @@ const districtExportBtn = document.getElementById("district-export-csv");
 if (districtSearchInput) districtSearchInput.addEventListener("input", renderDistrictRows);
 if (districtRegionSelect) districtRegionSelect.addEventListener("change", renderDistrictRows);
 if (districtCohortSelect) districtCohortSelect.addEventListener("change", renderDistrictRows);
+const districtSortSelect = document.getElementById("district-sort");
+if (districtSortSelect) {
+  districtSortSelect.addEventListener("change", () => {
+    districtSort = parseDistrictSort(districtSortSelect.value);
+    renderDistrictRows();
+  });
+}
 const districtResetBtn = document.getElementById("district-reset-filters");
 if (districtResetBtn) {
   districtResetBtn.addEventListener("click", () => {
@@ -1834,16 +1867,7 @@ for (const btn of document.querySelectorAll("#okresy th button[data-sort]")) {
     districtSort =
       districtSort.key === key
         ? { key, dir: districtSort.dir === "asc" ? "desc" : "asc" }
-        : {
-            key,
-            dir:
-              key === "patients" ||
-              key === "pct_any_sensor" ||
-              key === "pct_pump" ||
-              key === "clinics_total"
-                ? "desc"
-                : "asc",
-          };
+        : { key, dir: defaultDistrictSortDir(key) };
     renderDistrictRows();
   });
 }
@@ -1909,6 +1933,18 @@ if (document.getElementById("district-body")) {
       }
 
       const params = new URLSearchParams(window.location.search);
+      const urlQuery = (params.get("hledat") || "").trim();
+      if (urlQuery && districtSearchInput) districtSearchInput.value = urlQuery.slice(0, 80);
+      const urlRegion = params.get("kraj") || "";
+      if (
+        urlRegion &&
+        districtRegionSelect &&
+        [...districtRegionSelect.options].some((o) => o.value === urlRegion)
+      ) {
+        districtRegionSelect.value = urlRegion;
+        syncCustomSelect(districtRegionSelect);
+      }
+      districtSort = parseDistrictSort(params.get("razeni"));
       const rawOkres = (params.get("okres") || params.get("district") || "").trim().toUpperCase();
       const matched = rawOkres
         ? allDistrictRows.find((r) => String(r.district_code || "").toUpperCase() === rawOkres)

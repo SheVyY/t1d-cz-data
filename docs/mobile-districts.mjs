@@ -1,5 +1,6 @@
 // Mobile-native (< 768px) vertical list view for all 77 Czech LAU-1 districts.
-// Preserves exact < 5 SDC suppression (null -> "skryto (< 5)" / "suppressed (< 5)") and zero rankings.
+// Hidden cells (null) read "skryto, není nula" / "hidden, not zero", never as a zero value.
+import { districtHiddenLabel, formatClinicsSummary } from "./explorer-logic.mjs";
 
 export function clampPct(v) {
   if (v === null || v === undefined || !Number.isFinite(Number(v))) return null;
@@ -86,6 +87,10 @@ export function renderDistrictMobileCards({
   container.replaceChildren();
 
   if (legendEl) {
+    // The privacy line shows even without a benchmark: "skryto" is the label people misread (#67).
+    const hiddenNote = isEn
+      ? "“Hidden, not zero” protects privacy: a small number could point to specific people."
+      : "„Skryto, není nula“ chrání soukromí: malé číslo by mohlo ukázat na konkrétní lidi.";
     if (benchmark && (benchmark.sensor !== null || benchmark.pump !== null)) {
       const fmt1 = (n) =>
         n === null || n === undefined
@@ -94,12 +99,12 @@ export function renderDistrictMobileCards({
             ? `${Number(n).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`
             : `${Number(n).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`;
       legendEl.textContent = isEn
-        ? `Vertical tick = Czech national average (sensors ${fmt1(benchmark.sensor)} · pumps ${fmt1(benchmark.pump)}). Shaded bar = 95% Wilson CI.`
-        : `Svislá značka = průměr ČR (senzory ${fmt1(benchmark.sensor)} · pumpy ${fmt1(benchmark.pump)}). Pruh = 95% Wilsonův interval.`;
-      legendEl.hidden = false;
+        ? `Vertical tick = Czech national average (sensors ${fmt1(benchmark.sensor)} · pumps ${fmt1(benchmark.pump)}). Shaded bar = 95% Wilson CI. ${hiddenNote}`
+        : `Svislá značka = průměr ČR (senzory ${fmt1(benchmark.sensor)} · pumpy ${fmt1(benchmark.pump)}). Pruh = 95% Wilsonův interval. ${hiddenNote}`;
     } else {
-      legendEl.hidden = true;
+      legendEl.textContent = hiddenNote;
     }
+    legendEl.hidden = false;
   }
 
   if (!rows.length) {
@@ -112,7 +117,7 @@ export function renderDistrictMobileCards({
     return;
   }
 
-  const sdcLabel = isEn ? "suppressed (< 5)" : "skryto (< 5)";
+  const sdcLabel = districtHiddenLabel(locale);
   const fmtCi = (lo, hi) =>
     lo !== null && lo !== undefined && hi !== null && hi !== undefined
       ? isEn
@@ -187,14 +192,7 @@ export function renderDistrictMobileCards({
     foot.className = "district-card-foot-row";
     const clinicsEl = document.createElement("span");
     clinicsEl.className = "district-card-foot";
-    const hasClinics = r.clinics_total !== null && r.clinics_total !== undefined;
-    clinicsEl.textContent = hasClinics
-      ? isEn
-        ? `Clinics: ${r.clinics_total} (${r.clinics_adult ?? 0} adult · ${r.clinics_paediatric ?? 0} ped.)`
-        : `Ambulance: ${r.clinics_total} (${r.clinics_adult ?? 0} dosp. · ${r.clinics_paediatric ?? 0} dět.)`
-      : isEn
-        ? "Clinics: -"
-        : "Ambulance: -";
+    clinicsEl.textContent = formatClinicsSummary(r.clinics_total, r.clinics_paediatric, locale);
 
     const detailBtn = document.createElement("button");
     detailBtn.type = "button";

@@ -3733,6 +3733,22 @@ dialog.mobile-sheet::backdrop {
   display: none;
 }
 
+/* The sort menu serves the phone cards and the tablet table. The detail rail stays alphabetical
+   (never a ranking), so the menu hides there; wide screens sort by the table headers. */
+@media (min-width: 768px) {
+  #okresy:has(.district-workspace[data-district-view="detail"]) .district-sort-select,
+  #okresy:has(.district-workspace[data-district-view="detail"])
+    .cselect:has(> .district-sort-select) {
+    display: none;
+  }
+}
+@media (min-width: 1200px) {
+  .district-filter-bar .district-sort-select,
+  .district-filter-bar .cselect:has(> .district-sort-select) {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   #okresy .desktop-table-wrap th:first-child,
   #okresy .desktop-table-wrap td:first-child {
