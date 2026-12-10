@@ -53,7 +53,7 @@ Every critical invariant in `src/` must have explicit failure-mode tests:
 - **Data cleanliness (`tests/quality/data-quality.test.ts`):** zero double or edge whitespace across all published CSVs, zero unmapped/placeholder VZP manufacturer codes (`999`, `NOO`, `A10`), and verified `SDI -> SD Biosensor` mapping.
 - **Statistics (`src/stats.ts`):** Wilson CI bounds at `k = 0`, `k = n`, `n = 0`, invalid inputs (`k > n`, negative counts), and small-sample exact values.
 - **MCP server, anti-hallucination & Edge Worker (`tests/mcp-*.test.ts`):**
-  - Sweep **all 42 of 42 datasets** through `t1d_query_dataset` (with `sort_by`, non-empty `caveats`, 32 KB response cap, and zero `"secondary"` leakage in `suppression_flag`).
+  - Sweep **every published dataset** through `t1d_query_dataset` (with `sort_by`, non-empty `caveats`, 32 KB response cap, and zero `"secondary"` leakage in `suppression_flag`).
   - Strictly validate runtime `structuredContent` against declared `outputSchema` across all 8 tools (normal, empty, gap, `null`, and truncated branches: zero missing required keys, zero undeclared extra keys, exact JSON type checks).
   - Verify anti-hallucination refusal (`t1d://data-gaps`, `available_in_public_registers=false`, `do_not_fabricate=true`, unpublished-year anti-extrapolation errors), exact-match enum/code filters (`sex="male"` never includes `female`, `insurer_name="OZP"` never mixes `VoZP`, `region_code="CZ"` never matches `CZ010`), streaming 64 KB early stream cancel (`413`), DNS-rebinding `403`, `DELETE /mcp` (`405`), live STDIO + HTTP roundtrips, Worker LRU/TTL/in-flight deduplication, and `tsc -p tsconfig.edge.json` (wired into `pnpm validate`).
 

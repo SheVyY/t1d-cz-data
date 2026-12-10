@@ -74,7 +74,7 @@ test("English geographic aliases, primary-device-first VZP sorting, and Omnipod 
   );
 });
 
-test("t1d_query_dataset queries any of the 42 tables with schema validation and NULLS LAST sorting", async () => {
+test("t1d_query_dataset queries any published table with schema validation and NULLS LAST sorting", async () => {
   // 7-insurer spending (Journalist question)
   const insurers = await executeMcpTool(
     "t1d_query_dataset",
@@ -475,7 +475,7 @@ function assertMatchesOutputSchema(toolName: string, structured: Record<string, 
   }
 }
 
-test("all 8 tools conform strictly to outputSchema and all 42 datasets query cleanly in t1d_query_dataset", async () => {
+test("all 8 tools conform strictly to outputSchema and every dataset queries cleanly in t1d_query_dataset", async () => {
   const cachedMap = new Map<string, unknown>();
   const cachedLoader: McpDataLoader = async (filename: string) => {
     if (!cachedMap.has(filename)) {

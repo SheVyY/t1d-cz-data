@@ -1,6 +1,6 @@
 // Deterministic multi-sheet Excel (.xlsx) workbook builder for t1d-cz-data.
 // Produces both the lightweight reader overview (`t1d-cz-prehled.xlsx`, 18 sheets) and the full
-// thematic workbook (`t1d-cz-data.xlsx`, 44 sheets) with clickable TOC, column glossary, and normalized
+// thematic workbook (`t1d-cz-data.xlsx`, one sheet per table) with clickable TOC, column glossary, and normalized
 // ZIP timestamps so repeated builds with the same `SOURCE_DATE_EPOCH` are bit-identical (#141).
 import { readFile, stat, writeFile } from "node:fs/promises";
 import writeXlsxFile, { type Row, type Sheet } from "write-excel-file/node";

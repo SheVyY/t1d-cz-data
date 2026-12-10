@@ -425,8 +425,8 @@ export function initCatalogExplorer({
     .catch(() => {
       if (countEl) {
         countEl.textContent = isEn
-          ? "Open this page over HTTP to browse all 42 tables."
-          : "Pro interaktivní katalog 42 tabulek otevřete stránku přes HTTP.";
+          ? "Open this page over HTTP to browse all tables."
+          : "Pro interaktivní katalog všech tabulek otevřete stránku přes HTTP.";
       }
     });
 }

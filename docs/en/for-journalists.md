@@ -13,7 +13,7 @@ A single-screen reference sheet for articles, graphics, and broadcasts citing [`
 ## Where to get current numbers and credit
 
 - **Ready-made overviews (no code required):** [`reports/cz-t1d-overview.md`](../../reports/cz-t1d-overview.md), Excel [`data/excel/t1d-cz-prehled.xlsx`](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx), and publication SVGs in [`visualizations/svg/en/`](../../visualizations/svg/en/).
-- **AI-assisted querying without hallucinated counts:** machine-readable [`docs/llms.txt`](../llms.txt) and the local read-only MCP server (`pnpm mcp:stdio` / `pnpm mcp:http`), which attaches methodological caveats and `source_url` citations to every response.
+- **AI-assisted querying without hallucinated counts:** machine-readable [`docs/llms.txt`](../llms.txt) with methodology rules and source links.
 - **Snapshot dates and source hashes:** exact upstream modification dates for every ÚZIS ČR, CZSO, VZP ČR, and SÚKL file live in [`data/processed/provenance.json`](../../data/processed/provenance.json).
 - **Short media credit (CC BY 4.0):**
   `Source: ÚZIS ČR, processed by t1d-cz-data (CC BY 4.0)`

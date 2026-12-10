@@ -227,7 +227,7 @@ async function main() {
       topMetaHtml:
         "ÚZIS&nbsp;ČR · ČSÚ · VZP&nbsp;ČR · SÚKL · CC BY 4.0 · Bez osobních údajů pacientů",
       title: "Diabetes 1. typu v Česku: otevřená data",
-      lead: `${totalSourceRowsMillionsCs} vstupních řádků (1994–${devicesYear}) ve ${datasetsCount} tabulkách (Parquet, CSV, Excel, DCAT, MCP) a ${chartsCount} vektorových grafech.`,
+      lead: `${totalSourceRowsMillionsCs} vstupních řádků (1994–${devicesYear}) ve ${datasetsCount} tabulkách (Parquet, CSV, Excel, DCAT) a ${chartsCount} vektorových grafech.`,
       kpis: [
         {
           kicker: "Senzory CGM/FGM u mládeže 0–19 let",
@@ -260,7 +260,7 @@ async function main() {
       outPath: OG_EN_PATH,
       topMetaHtml: "ÚZIS&nbsp;ČR · CZSO · VZP&nbsp;ČR · SÚKL · CC BY 4.0 · No direct patient PII",
       title: "Type 1 Diabetes in Czechia: Open Data",
-      lead: `${totalSourceRowsMillionsEn} source rows (1994–${devicesYear}) across ${datasetsCount} tables (Parquet, CSV, Excel, DCAT, MCP) and ${chartsCount} vector charts.`,
+      lead: `${totalSourceRowsMillionsEn} source rows (1994–${devicesYear}) across ${datasetsCount} tables (Parquet, CSV, Excel, DCAT) and ${chartsCount} vector charts.`,
       kpis: [
         {
           kicker: "CGM/FGM sensors in youth (0–19)",

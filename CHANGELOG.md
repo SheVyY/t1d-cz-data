@@ -11,6 +11,10 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 - **SMR úmrtnosti přísné kohorty (Issue #13):** tabulka `t1d-ndr-mortality-smr` porovnává úmrtnost kohorty z `NR-18-01` s úmrtnostními tabulkami ČSÚ `OBY04BCR` nepřímou standardizací.
 - **Intenzivní péče a délka pobytu (Issue #9):** moduly `src/uzis-intensive-care.ts` (`NR-23-01`) a `src/uzis-hospital-stay.ts` (`NR-04-09`) tvoří tabulky `t1d-hospitalizations-intensive-care` a `t1d-hospitalizations-length-of-stay`. Ochrana malých buněk pro věková pásma je v `src/band-sdc.ts`, `src/hospital-care-build.ts` zastaví build, když se dny JIP v obou registrech neshodují.
 
+### Změněno
+
+- **MCP server mimo veřejnou dokumentaci (Issue #17):** README, metodika, portál a náhledové obrázky už MCP server nenabízejí. Veřejný server připravím, pokud o něj bude zájem. Kód v `workers/mcp/` zůstává, ale není nasazený. Zastaralé počty „42 tabulek“ a „44 listů“ v portálu jsou pryč.
+
 ### Opraveno
 
 - **Příznak `active_in_current_vzp` u pomůcek (Issue #32):** v `t1d-devices-e10` je `true` jen u kódů z aktuálního vydání číselníku VZP. Dřív stačilo, že kód měl název v některém starším vydání, takže příznak byl `true` i u 348 řádků vyřazených kódů. `loadVzpCatalogueWithHistory` nově vrací kódy aktuálního vydání a `aggregateUzisDevices` je čte.
