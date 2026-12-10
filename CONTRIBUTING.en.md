@@ -17,7 +17,7 @@ This project is not meant to be a solo effort. I welcome every factual comment, 
 
 ### Path B: Data analysis without Node.js (data analysts and journalists)
 
-All 48 tables are already computed in `data/parquet/`, `data/processed/` (UTF-8 CSV) and in Excel (`data/excel/t1d-cz-prehled.xlsx` with 18 sheets and `data/excel/t1d-cz-data.xlsx` with 50 sheets, both with a `Slovníček sloupců` sheet that explains the columns). For a quick start, copy queries from [`examples/duckdb_queries.sql`](./examples/duckdb_queries.sql), [`examples/analyze_python.py`](./examples/analyze_python.py) or [`examples/analyze_r.R`](./examples/analyze_r.R).
+All 48 tables are already computed in `data/parquet/`, `data/processed/` (UTF-8 CSV) and in Excel (`data/excel/t1d-cz-prehled.xlsx` with 19 sheets and `data/excel/t1d-cz-data.xlsx` with 50 sheets, both with a `Slovníček sloupců` sheet that explains the columns). For a quick start, copy queries from [`examples/duckdb_queries.sql`](./examples/duckdb_queries.sql), [`examples/analyze_python.py`](./examples/analyze_python.py) or [`examples/analyze_r.R`](./examples/analyze_r.R).
 
 ### Path C: Local development in 2 minutes (developers)
 

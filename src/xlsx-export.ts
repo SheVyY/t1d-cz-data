@@ -1,5 +1,5 @@
 // Deterministic multi-sheet Excel (.xlsx) workbook builder for t1d-cz-data.
-// Produces both the lightweight reader overview (`t1d-cz-prehled.xlsx`, 18 sheets) and the full
+// Produces both the lightweight reader overview (`t1d-cz-prehled.xlsx`) and the full
 // thematic workbook (`t1d-cz-data.xlsx`, one sheet per table) with clickable TOC, column glossary, and normalized
 // ZIP timestamps so repeated builds with the same `SOURCE_DATE_EPOCH` are bit-identical (#141).
 import { readFile, stat, writeFile } from "node:fs/promises";
@@ -176,6 +176,8 @@ export const OVERVIEW_EXCEL_DATASETS: readonly string[] = [
   "t1d-patients-by-specialty",
   "vzp-diabetes-devices",
   "t1d-devices-by-insurer",
+  // By age, not 4.3 by E10: the e-prescription lacks a diagnosis for ~84 % of patients.
+  "t1d-insulins-by-age",
   "t1d-clinics-by-region",
   "t1d-cds-networks-by-region",
 ];

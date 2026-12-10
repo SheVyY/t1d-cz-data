@@ -161,7 +161,11 @@ test("writeDeterministicWorkbook produces bit-identical XLSX binaries and reject
     const ordered = orderExcelItems(DATASET_SCHEMAS.map((s) => ({ spec: s })));
     assert.equal(ordered[0]!.spec.excelSheetName, "1.1 NDR trendy");
     assert.equal(ordered[ordered.length - 1]!.spec.excelSheetName, "6.2 SÚKL glukagon, kraje");
-    assert.equal(OVERVIEW_EXCEL_DATASETS.length, 16);
+    // No fixed count: the overview may grow, but every entry must be a known table, once.
+    const known = new Set(DATASET_SCHEMAS.map((s) => s.name));
+    assert.equal(new Set(OVERVIEW_EXCEL_DATASETS).size, OVERVIEW_EXCEL_DATASETS.length);
+    for (const name of OVERVIEW_EXCEL_DATASETS) assert.ok(known.has(name), name);
+    assert.ok(OVERVIEW_EXCEL_DATASETS.length < DATASET_SCHEMAS.length);
     const sheet = buildExcelSheet(spec, [
       {
         region_code: "CZ010",

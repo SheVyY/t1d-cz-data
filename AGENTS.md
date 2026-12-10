@@ -22,7 +22,7 @@ Load only the skill relevant to your task:
 pnpm install           # installs dependencies and activates .githooks automatically
 pnpm validate          # all tests (unit, Zod, SDC, DIA CSV, Parquet, Vega-Lite CS+EN, examples, fresh-clone, legal, SRI, zero-PII, editorial) + coverage floor (lines 97 %, branches 85 %, functions 93 % in `package.json`; raise it, never lower it) + tsc + prettier (~15 s, no raw download needed)
 pnpm scan:secrets      # local gitleaks secret scan (optional locally; mandatory in CI)
-pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (18/50 sheets) & SHA256SUMS after schema/data edits
+pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (19/50 sheets) & SHA256SUMS after schema/data edits
 pnpm render:charts     # regenerate 50 WCAG-accessible SVG charts (25 CS + 25 EN) & visualizations/en/*.vl.json from visualizations/*.vl.json
 pnpm probe:sources     # lightweight HEAD + VZP version check (~10 KB, ~5s) against provenance.json
 pnpm verify:sources    # live content truth check of cited Czech laws (e-sbirka.cz JSON API), GDPR & external fact pages

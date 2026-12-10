@@ -329,7 +329,7 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
     }
   }
 
-  // Lightweight overview workbook (`t1d-cz-prehled.xlsx`, 18 sheets) must match its 16 curated datasets.
+  // Lightweight overview workbook (`t1d-cz-prehled.xlsx`) must match its curated datasets.
   const overviewXlsxPath = path.join(DATA_DIR, "excel", "t1d-cz-prehled.xlsx");
   const overviewWorkbook = await readXlsxFile(overviewXlsxPath);
   const overviewSet = new Set(OVERVIEW_EXCEL_DATASETS);
