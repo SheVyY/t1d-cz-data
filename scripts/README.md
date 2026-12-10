@@ -28,12 +28,12 @@ Tenké spouštěcí skripty (každý do 400 logických řádků), které propoju
 
 ### Audity, GitHub Pages a lokální MCP
 
-| Skript                 | Příkaz `pnpm`                      | Co dělá                                                                                                   |
-| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `audit-raw.ts`         | `pnpm audit:raw`                   | Nezávislá kontrola publikovaných čísel přímo proti surovým souborům v `.local/raw/`                       |
-| `audit-raw-strict.ts`  | `pnpm audit:raw`                   | Nezávislý přepočet přísné kohorty `NR-18-01`, podílů neznámých kategorií a podélné konzistence osob       |
-| `audit-web.ts`         | `pnpm audit:web`                   | Playwright (Chromium + WebKit) a `axe-core` audit všech stránek v `docs/` (pomocné moduly v `web-audit/`) |
-| `fingerprint-pages.ts` | _(volá `pages.yml`)_               | Obsahové hashování CSS/JS aktiv v `_site/` pro GitHub Pages bez cache-skew                                |
-| `mcp-server.ts`        | `pnpm mcp:stdio` / `pnpm mcp:http` | Spuštění lokálního read-only MCP serveru nad `data/processed/`                                            |
+| Skript                 | Příkaz `pnpm`                      | Co dělá                                                                                                                            |
+| ---------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `audit-raw.ts`         | `pnpm audit:raw`                   | Nezávislá kontrola publikovaných čísel přímo proti surovým souborům v `.local/raw/` (čtení CSV v `raw-audit/`, bez kódu ze `src/`) |
+| `audit-raw-strict.ts`  | `pnpm audit:raw`                   | Nezávislý přepočet přísné kohorty `NR-18-01`, podílů neznámých kategorií a podélné konzistence osob                                |
+| `audit-web.ts`         | `pnpm audit:web`                   | Playwright (Chromium + WebKit) a `axe-core` audit všech stránek v `docs/` (pomocné moduly v `web-audit/`)                          |
+| `fingerprint-pages.ts` | _(volá `pages.yml`)_               | Obsahové hashování CSS/JS aktiv v `_site/` pro GitHub Pages bez cache-skew                                                         |
+| `mcp-server.ts`        | `pnpm mcp:stdio` / `pnpm mcp:http` | Spuštění lokálního read-only MCP serveru nad `data/processed/`                                                                     |
 
 Plnou sekvenci obnovy spojuje `pnpm refresh` v [`package.json`](../package.json).

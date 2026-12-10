@@ -20,12 +20,12 @@ import {
   CODELIST_LABEL_CS,
   EXCEL_COVER_SHEET_NAME,
   MISSING_SEMANTICS_CS,
-  normalizeZipTimestamps,
   orderExcelItems,
   OVERVIEW_EXCEL_DATASETS,
   UNIT_CS,
   writeDeterministicWorkbook,
 } from "../../src/xlsx-export.ts";
+import { normalizeZipTimestamps } from "../../src/zip-timestamps.ts";
 
 test("codelists & codebook helpers infer units, missing semantics, and DIA codelists accurately", () => {
   assert.equal(

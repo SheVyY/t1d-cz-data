@@ -7,7 +7,7 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { createInterface } from "node:readline";
 import { createGunzip } from "node:zlib";
-import { splitCsvLine } from "../src/csv.ts";
+import { parseCsvRow } from "./raw-audit/raw-csv.ts";
 
 const RAW_FILE = path.join(process.cwd(), ".local", "raw", "uzis-nr-18-01.csv.gz");
 const PUBLISHED = path.join(process.cwd(), "data", "processed", "t1d-ndr-strict-insulin-only.json");
@@ -125,7 +125,7 @@ async function scanRaw(): Promise<number> {
   let records: YearRecord[] = [];
   for await (const line of rl) {
     if (!line) continue;
-    const cells = splitCsvLine(line);
+    const cells = parseCsvRow(line);
     if (!cols) {
       const header = cells.map((c) => c.replace(/^﻿/, "").trim());
       cols = [

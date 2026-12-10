@@ -2,57 +2,12 @@
 // Imports ZERO code from `src/`. Independently streams raw UZIS `.local/raw/*.csv.gz`
 // files and verifies headline figures against published `data/processed/*.json` to the exact integer.
 import assert from "node:assert/strict";
-import { createReadStream } from "node:fs";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
-import { createInterface } from "node:readline";
-import { createGunzip } from "node:zlib";
+import { streamGzCsv } from "./raw-audit/raw-csv.ts";
 
 const RAW_DIR = path.join(process.cwd(), ".local", "raw");
 const OUT_DIR = path.join(process.cwd(), "data", "processed");
-
-function parseCsvRow(line: string): string[] {
-  const out: string[] = [];
-  let cur = "";
-  let q = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i]!;
-    if (ch === '"') {
-      if (q && line[i + 1] === '"') {
-        cur += '"';
-        i += 1;
-      } else q = !q;
-    } else if (ch === "," && !q) {
-      out.push(cur);
-      cur = "";
-    } else cur += ch;
-  }
-  out.push(cur);
-  return out;
-}
-
-async function streamGzCsv(
-  filePath: string,
-  onRow: (cells: string[], idx: Map<string, number>) => void
-): Promise<number> {
-  const rl = createInterface({
-    input: createReadStream(filePath).pipe(createGunzip()),
-    crlfDelay: Infinity,
-  });
-  let hMap: Map<string, number> | null = null;
-  let rows = 0;
-  for await (const line of rl) {
-    if (!line) continue;
-    const cells = parseCsvRow(line);
-    if (!hMap) {
-      hMap = new Map(cells.map((h, i) => [h.replace(/^\uFEFF/, "").trim(), i]));
-      continue;
-    }
-    rows += 1;
-    onRow(cells, hMap);
-  }
-  return rows;
-}
 
 const upperAge = (raw: string) => {
   const n = Number(raw);
