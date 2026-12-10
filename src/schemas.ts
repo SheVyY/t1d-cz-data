@@ -247,7 +247,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "date",
         nullable: true,
         missingSemantics: "upstream_missing",
-        descriptionCs: "Datum účinnosti položky v číselníku VZP (ISO YYYY-MM-DD)",
+        descriptionCs:
+          "Datum platnosti položky ze sloupce DAT číselníku VZP (ISO YYYY-MM-DD; u vyřazených položek removed jde o původní datum nabytí platnosti položky, nikoli datum vyřazení); datum účinnosti každého vydání číselníku je v JSON metadatech v poli editions[].effective_date",
       },
       {
         name: "change_type",
@@ -423,7 +424,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "string",
         nullable: true,
         descriptionCs:
-          "Čitelný název výrobce / značky (případně distributor OHL; odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR; prázdné u nezařazených položek)",
+          "Čitelný název výrobce / značky (případně distributor OHL; odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR; u 4 nemapovaných nesledovaných položek mimo skupinu 05 s kódy 980, A93, FOT, 984, příp. u nemapovaných položek other_diabetes bez distributora, zůstává surový 3znakový kód VZP VYR; prázdné, pokud kód chybí nebo je 999)",
       },
       {
         name: "document_type",
@@ -655,12 +656,22 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "string",
         descriptionCs: "Název léčivého přípravku dle SÚKL/ÚZIS",
       },
-      { name: "document_type", type: "string", descriptionCs: "Typ dokladu (10 = recept)" },
-      { name: "icd10", type: "string", descriptionCs: "Diagnóza MKN-10 (E10 / E100–E109)" },
+      {
+        name: "document_type",
+        type: "string",
+        descriptionCs: "Typ dokladu vyúčtování ÚZIS/NRHZS (např. 10 = recept, 03 = ZULP)",
+      },
+      {
+        name: "icd10",
+        type: "string",
+        descriptionCs:
+          "Kód vykázané diagnózy MKN-10 na dokladu/řádku (E10, E100–E109, příp. 5znakové podkódy)",
+      },
       {
         name: "unique_patients_name_year",
         type: "integer",
-        descriptionCs: "Unikátní pacienti pro název přípravku (nesčítat!)",
+        descriptionCs:
+          "Unikátní pacienti pro daný název přípravku v roce, kombinaci dokladu a diagnózy (nesčítat napříč řádky!)",
       },
       {
         name: "unique_patients_atc_year",
@@ -978,19 +989,21 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "integer",
         nullable: true,
         descriptionCs:
-          "Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP; prázdné při SDC <5)",
+          "Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP dle dokumentace NZIP 1768: https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data; prázdné při SDC <5)",
       },
       {
         name: "with_cgm",
         type: "integer",
         nullable: true,
-        descriptionCs: "Pacienti s CGM (DM_prostredky_CGM; prázdné při SDC <5)",
+        descriptionCs:
+          "Pacienti s CGM (DM_prostredky_CGM dle dokumentace NZIP 1768: https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data; prázdné při SDC <5)",
       },
       {
         name: "with_fgm",
         type: "integer",
         nullable: true,
-        descriptionCs: "Pacienti s FGM (DM_prostredky_FGM; prázdné při SDC <5)",
+        descriptionCs:
+          "Pacienti s FGM (DM_prostredky_FGM dle dokumentace NZIP 1768: https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data; prázdné při SDC <5)",
       },
       {
         name: "with_any_sensor",
@@ -1825,6 +1838,121 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     ],
   },
   {
+    name: "t1d-ndr-onset-rates-by-age-sex",
+    excelSheetName: "1.16 Nove pripady 100k",
+    titleCs:
+      "ÚZIS NDR + ČSÚ OBY02D: Roční počty nových případů čistě na inzulinu a zástupná míra na 100 000 obyvatel podle věku a pohlaví (2015–2024)",
+    titleEn:
+      "UZIS NDR + CZSO OBY02D: Annual Newly Recorded Insulin-Only Cases & Proxy Rates per 100,000 Inhabitants by Age Band and Sex (2015–2024)",
+    descriptionCs:
+      "Roční celostátní počty nově zachycených osob čistě na inzulinu (po 5letém očistném okně 2010–2014) a zástupné míry incidence na 100 000 obyvatel ČR s 95% Byarovými intervaly spolehlivosti pro 12 pětiletých věkových pásem (0–4 až 55–59 let) a pohlaví (all, male, female) v letech 2015–2024.",
+    methodologyNoteCs:
+      "Čitatel pochází z ÚZIS NDR (NR-18-01, věk k 31. 12. v roce prvního záznamu Y0 po 5letém washout okně 2010–2014); jmenovatel je střední stav obyvatel ČR k 1. 7. daného roku z ČSÚ DataStat OBY02D (IndicatorType 9379, území CZ) pro shodný rok, pětileté věkové pásmo a pohlaví (od roku 2021 navazuje ČSÚ na sčítání lidu 2021). Sloupec new_patients_y0 uvádí počet nových případů v roce Y0 (u žen 20–39 let zahrnuje přechodný těhotenský diabetes); persistent_y0_y1 vyžaduje čistě inzulinovou léčbu i v roce Y+1. Jde o zástupnou míru incidence podle léčby (srov. klinický registr PMC9538386), nikoliv laboratorně potvrzený registr T1D. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4, rozdíly y0 - persistent v 1–4, zbytkové neznámé pohlaví v 1–4, párově obě pohlaví i doplňkovou sekundární ochranu přes 10leté okno proti dopočtu z t1d-ndr-onset-by-age.",
+    sourceIds: ["uzis-nr-18-01", "csu-oby02d"],
+    primaryKey: ["year", "age_band", "sex"],
+    fields: [
+      {
+        name: "year",
+        type: "integer",
+        unit: "calendar_year",
+        descriptionCs:
+          "Kalendářní rok prvního záznamu v NDR i rok jmenovatele ČSÚ OBY02D (2015–2024)",
+      },
+      {
+        name: "age_band",
+        type: "string",
+        descriptionCs:
+          "5leté věkové pásmo (0-4 až 55-59 let; věk k 31. 12. v NDR, k 1. 7. v ČSÚ OBY02D)",
+      },
+      {
+        name: "sex",
+        type: "string",
+        descriptionCs: "Pohlaví (all = celkem, male = muži, female = ženy)",
+      },
+      {
+        name: "suppression_flag",
+        type: "string",
+        descriptionCs:
+          "Neprůhledný příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skryto persistent_y0_y1 a odvozená míra, primary = skryty oba počty i míry",
+      },
+      {
+        name: "csu_pop_midyear",
+        type: "integer",
+        unit: "inhabitants",
+        descriptionCs:
+          "Jmenovatel: střední stav obyvatel ČR k 1. 7. daného roku (year) pro dané věkové pásmo a pohlaví podle ČSÚ OBY02D (IndicatorType 9379)",
+      },
+      {
+        name: "new_patients_y0",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Počet nových případů čistě na inzulinu v roce Y0 (po 5letém washoutu 2010–2014; u žen 20–39 let vč. GDM; prázdné při < 5 SDC)",
+      },
+      {
+        name: "rate_y0_per_100k",
+        type: "number",
+        nullable: true,
+        unit: "per_100k_inhabitants",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Zástupná míra nových případů Y0 na 100 000 obyvatel ČR téhož roku, věkového pásma a pohlaví (jmenovatel csu_pop_midyear z ČSÚ OBY02D k 1. 7.)",
+      },
+      {
+        name: "rate_y0_ci_low",
+        type: "number",
+        nullable: true,
+        unit: "per_100k_inhabitants",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Dolní mez 95% Byarova Poissonova CI míry Y0 na 100 000 obyvatel",
+      },
+      {
+        name: "rate_y0_ci_high",
+        type: "number",
+        nullable: true,
+        unit: "per_100k_inhabitants",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Horní mez 95% Byarova Poissonova CI míry Y0 na 100 000 obyvatel",
+      },
+      {
+        name: "persistent_y0_y1",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Počet přetrvávajících nových případů čistě na inzulinu v Y0 i Y+1 (filtruje přechodný GDM; prázdné při < 5 SDC nebo doplňkové ochraně)",
+      },
+      {
+        name: "rate_persistent_per_100k",
+        type: "number",
+        nullable: true,
+        unit: "per_100k_inhabitants",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Zástupná míra přetrvávajících nových případů (Y0 + Y+1) na 100 000 obyvatel ČR téhož roku, věkového pásma a pohlaví (jmenovatel csu_pop_midyear z ČSÚ OBY02D k 1. 7.)",
+      },
+      {
+        name: "rate_persistent_ci_low",
+        type: "number",
+        nullable: true,
+        unit: "per_100k_inhabitants",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Dolní mez 95% Byarova Poissonova CI přetrvávající míry na 100 000 obyvatel",
+      },
+      {
+        name: "rate_persistent_ci_high",
+        type: "number",
+        nullable: true,
+        unit: "per_100k_inhabitants",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Horní mez 95% Byarova Poissonova CI přetrvávající míry na 100 000 obyvatel",
+      },
+    ],
+  },
+  {
     name: "t1d-ndr-strict-insulin-only",
     excelSheetName: "1.12 Prisna kohorta inzulin",
     titleCs:
@@ -2577,7 +2705,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         unit: "%",
         missingSemantics: "sdc_under_5",
         descriptionCs:
-          "Podíl podkódu ze všech akutních hospitalizací O24 v daném roce (%; null v letech se skrytým podkódem)",
+          "Podíl podkódu ze všech akutních hospitalizací O24 v daném roce (%); sloupec je zachován pro stabilitu schématu v1.x a je vyplněn pouze v letech, kdy žádný podkód O24 není potlačen pod < 5 SDC (ve všech řádcích 2010–2025 je aktuálně null, protože v každém roce jsou vzácné podkódy O24 skryty)",
       },
       {
         name: "under_30_cases",
@@ -2622,9 +2750,9 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025)",
     descriptionCs:
-      "Klíčové diabetologické výkony odbornosti 103 a sesterské výkony odbornosti 911 dle vyhl. č. 134/1998 Sb., VZP-specifické kódy HbA1c a AI screeningu retinopatie (13111–13119, pouze VZP ČR) a 20 nejčastějších laboratorních a klinických výkonů za rok u hlavní diagnózy E10.",
+      "Klíčové diabetologické výkony odbornosti 103 (19 kódů) a sesterské výkony odbornosti 911 (3 kódy) dle vyhl. č. 134/1998 Sb., 7 VZP-specifických kódů HbA1c a AI screeningu retinopatie (13111–13114, 13117–13119, pouze VZP ČR), 20 výkonů s nejvíce pacienty v daném roce a 4 vždy ponechané rutinní screeningové kódy (81675, 81449, 09543, 01445) u hlavní diagnózy E10.",
     methodologyNoteCs:
-      "METODIKA ÚZIS: Unikátní pacienty (unique_patients) nikdy nesčítejte napříč různými kódy výkonů. Výkony označené (VZP) pokrývají pouze pojištěnce VZP ČR (~60 % populace). Bodové výkony mají total_czk = null (úhrada se stanovuje přes úhradovou vyhlášku / PURO). OCHRANA SOUKROMÍ (SDC): u výkonů s 1–4 pacienty v roce jsou všechny počty řádku null a suppression_flag = primary.",
+      "METODIKA ÚZIS: Unikátní pacienty (unique_patients) nikdy nesčítejte napříč různými kódy výkonů. Pravidlo výběru řádků za každý rok: všech 29 klíčových kódů v KEY_DIABETOLOGY_PROCEDURES (19 kódů odb. 103, 3 sesterské kódy odb. 911 a 7 kódů VZP 13111–13114, 13117–13119; is_key_diabetology = true), dále 20 výkonů s nejvyšším počtem unikátních pacientů v daném roce (včetně klíčových) a 4 vždy ponechané rutinní kódy (81675 UACR, 81449 laboratorní HbA1c, 09543 signální vyšetření specialisty, 01445 POCT HbA1c; is_key_diabetology = false). Výkony označené (VZP) pokrývají pouze pojištěnce VZP ČR (~60 % populace). Bodové výkony mají total_czk = null (úhrada se stanovuje přes úhradovou vyhlášku / PURO). OCHRANA SOUKROMÍ (SDC): u výkonů s 1–4 pacienty v roce jsou všechny počty řádku null a suppression_flag = primary.",
     sourceIds: ["uzis-nr-04-77"],
     primaryKey: ["year", "procedure_code"],
     fields: [
@@ -2642,7 +2770,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "is_key_diabetology",
         type: "boolean",
-        descriptionCs: "Zda jde o klíčový diabetologický / sesterský / VZP diabetologický výkon",
+        descriptionCs:
+          "Zda kód patří do výběru 29 klíčových diabetologických výkonů (19 kódů odb. 103, 3 sesterské kódy odb. 911 a 7 kódů VZP 13111–13114, 13117–13119); false u rutinních výkonů z roční top 20 nebo vždy ponechané čtveřice 81675, 81449, 09543, 01445",
       },
       {
         name: "suppression_flag",
@@ -3032,7 +3161,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Roční přehled vykázaných výkonů s hlavní diagnózou E10 rozdělený podle 14 ověřených odborností (103 diabetologie, 104 endokrinologie, 301 ambulantní pediatrie, 3F1 lůžková pediatrie, 705 oftalmologie, 801 biochemie aj.).",
     methodologyNoteCs:
-      "METODIKA ÚZIS (NR-04-78): Sloupec max_unique_patients_single_code udává dolní mez unikátních pacientů (maximum přes kódy v dané odbornosti); počty pacientů napříč kódy nikdy nesčítejte. Odbornost 302 v číselníku MZČR je dětská neurologie, nikoliv dětská diabetologie (dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1).",
+      "METODIKA ÚZIS (NR-04-78): Sloupec max_unique_patients_single_code udává maximum unikátních pacientů u jednoho výkonu dané odbornosti (počty pacientů napříč kódy nikdy nesčítejte). Oproti deduplikované sadě NR-04-79 (t1d-patients-by-specialty) zachytí NR-04-79 více osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), zatímco u laboratorní a vyžádané péče (801 biochemie 52 687 vs. 18 986, 818 hematologie 12 730 vs. 174) i části konziliárních či lůžkových odborností (705 oční 19 538 vs. 15 484, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie, 925 domácí péče) vykazuje nejčetnější kód v NR-04-78 vyšší počet než přímé hlavičky s hlavní E10 v NR-04-79. Odbornost 302 v číselníku MZČR je dětská neurologie, nikoliv dětská diabetologie (dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1).",
     sourceIds: ["uzis-nr-04-78"],
     primaryKey: ["year", "specialty_code"],
     fields: [
@@ -3104,7 +3233,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "16letý přehled přesného počtu unikátních pacientů, kterým byla v daném kalendářním roce vykázána hlavní diagnóza E10 v dané smluvní odbornosti (ÚZIS NRHZS NR-04-79: živá sada 2021–2025 + neměnné archivy 2020 a 2010–2019), napříč 30 ověřenými odbornostmi v 6 funkčních skupinách (diabetologie, primární péče, screening komplikací, psychologie/nutrice/gynekologie/klinická farmacie, urgentní a lůžková péče, diagnostika a ošetřovatelská péče).",
     methodologyNoteCs:
-      "METODIKA ÚZIS (NR-04-79): Na rozdíl od sady NR-04-78 (která uvádí unikátní pacienty jen v rámci jednotlivého kódu výkonu) je NR-04-79 na straně ÚZIS ČR přímo deduplikována na jednoho pojištěnce v kombinaci (rok, odbornost, 3znaková hlavní diagnóza E10). Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi, protože tentýž pacient v jednom roce navštíví diabetologa i očního lékaře nebo laboratoř. U dospělých odrážejí počty pod E10 také historický překryv kódování u části inzulinem léčeného diabetu 2. typu (postupný pokles v odbornosti 103 z 86 033 v roce 2010 na 53 353 v roce 2025 odpovídá zpřesňování kódování E10 vs. E11). Nízký počet pacientů pod hlavní diagnózou E10 u klinické psychologie (901: 26 osob v roce 2025) a samostatných nutričních terapeutů (916: 91 osob v roce 2025) odráží jak úzkou síť těchto pracovišť, tak vykazování psychologické péče pod diagnózami F43/F54 a nutriční péče v rozšířených diabetologických ambulancích pod odborností 103. Všechny buňky s 1 až 4 pacienty jsou skryty na null pod < 5 SDC.",
+      "METODIKA ÚZIS (NR-04-79): Sada NR-04-79 je na straně ÚZIS ČR deduplikována na jednoho pojištěnce v kombinaci (rok, vykazující odbornost, 3znaková hlavní diagnóza E10). Oproti výkonové sadě NR-04-78 (t1d-procedures-by-specialty) zachytí NR-04-79 více unikátních osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), kdežto u laboratorních oborů a vyžádané či části konziliární péče (801 biochemie 18 986 vs. 52 687, 818 hematologie 174 vs. 12 730, 705 oční 15 484 vs. 19 538, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie) má NR-04-79 nižší počty, protože zahrnuje jen doklady vyúčtované přímo danou odborností s hlavní diagnózou E10. Názvy odborností vycházejí z vyhlášky č. 134/1998 Sb. a číselníku VZP ODBORN; zkrácená upřesnění v závorce (specialty_name_cs), anglické názvy (specialty_name_en) a 6 skupin péče (specialty_group) přiřazuje repozitář. Chybějící kombinace (rok, odbornost) v tabulce znamená buď 0 vykázaných pacientů pod hlavní diagnózou E10 v daném roce, nebo neaktivní/neexistující kód odbornosti v číselníku ODBORN v daném roce (např. 719 od 2021, 006 od 2018, 911 jen 2010–2014). Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi. U dospělých odrážejí počty pod E10 také historický překryv kódování u části inzulinem léčeného diabetu 2. typu (pokles v odb. 103 z 86 033 v roce 2010 na 53 353 v roce 2025 odpovídá zpřesňování kódování E10 vs. E11). Nízký počet pod hlavní dg. E10 u klinické psychologie (901: 26 osob v roce 2025) a samostatných nutričních terapeutů (916: 91 osob v roce 2025) odráží jak úzkou síť těchto pracovišť, tak vykazování psychologické péče pod diagnózami F43/F54 a nutriční péče pod odborností 103. Všechny buňky s 1 až 4 pacienty jsou skryty na null pod < 5 SDC.",
     sourceIds: ["uzis-nr-04-79", "uzis-nr-04-79-2020", "uzis-nr-04-79-2010-2019"],
     primaryKey: ["year", "specialty_code"],
     fields: [
@@ -3118,24 +3247,25 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         name: "specialty_code",
         type: "string",
         descriptionCs:
-          "3znakový kód smluvní odbornosti dle číselníku VZP/MZČR (např. 103, 301, 705, 901, 916)",
+          "3znakový kód smluvní odbornosti dle vyhl. č. 134/1998 Sb. a číselníku VZP ODBORN (např. 103, 301, 705, 901, 916)",
       },
       {
         name: "specialty_name_cs",
         type: "string",
         descriptionCs:
-          "Oficiální český název smluvní odbornosti (vyhl. č. 134/1998 Sb. a číselník VZP)",
+          "Český název smluvní odbornosti podle vyhl. č. 134/1998 Sb. / číselníku VZP ODBORN se zkráceným zobrazovacím upřesněním repozitáře v závorce (např. ambulantní/lůžková péče, oční)",
       },
       {
         name: "specialty_name_en",
         type: "string",
-        descriptionCs: "Anglický klinický název odbornosti",
+        descriptionCs:
+          "Anglický zobrazovací název odbornosti přiřazený repozitářem podle českého číselníku VZP ODBORN",
       },
       {
         name: "specialty_group",
         type: "string",
         descriptionCs:
-          "Funkční skupina péče (codelist e10_specialty_group): core_diabetes, primary_care, screening_complications, multidisciplinary, inpatient_acute, diagnostics_nursing",
+          "Zkrácená funkční skupina péče přiřazená repozitářem (číselník e10_specialty_group; není součástí VZP ODBORN): core_diabetes, primary_care, screening_complications, multidisciplinary, inpatient_acute, diagnostics_nursing",
       },
       {
         name: "suppression_flag",

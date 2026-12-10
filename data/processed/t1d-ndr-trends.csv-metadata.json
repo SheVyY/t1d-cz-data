@@ -72,21 +72,21 @@
         "titles": "with_pump",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP; prázdné při SDC <5)"
+        "dc:description": "Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP dle dokumentace NZIP 1768: https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data; prázdné při SDC <5)"
       },
       {
         "name": "with_cgm",
         "titles": "with_cgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s CGM (DM_prostredky_CGM; prázdné při SDC <5)"
+        "dc:description": "Pacienti s CGM (DM_prostredky_CGM dle dokumentace NZIP 1768: https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data; prázdné při SDC <5)"
       },
       {
         "name": "with_fgm",
         "titles": "with_fgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s FGM (DM_prostredky_FGM; prázdné při SDC <5)"
+        "dc:description": "Pacienti s FGM (DM_prostredky_FGM dle dokumentace NZIP 1768: https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data; prázdné při SDC <5)"
       },
       {
         "name": "with_any_sensor",

@@ -2,13 +2,13 @@
   "generatedAt": "2026-12-01T06:05:59.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
-    "datasetsCount": 42,
+    "datasetsCount": 43,
     "excelOverviewSheets": 18,
-    "excelOverviewKb": 257,
-    "excelFullSheets": 44,
+    "excelOverviewKb": 258,
+    "excelFullSheets": 45,
     "chartsCount": 25,
     "svgCount": 50,
-    "sha256FilesCount": 225,
+    "sha256FilesCount": 230,
     "uzisOpenDatasets": 12,
     "uzisRegisters": 4,
     "sourceRowsByCounter": {
@@ -248,6 +248,20 @@
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
+      ]
+    },
+    {
+      "name": "t1d-ndr-onset-rates-by-age-sex",
+      "section": "1",
+      "excelSheetName": "1.16 Nove pripady 100k",
+      "titleCs": "ÚZIS NDR + ČSÚ OBY02D: Roční počty nových případů čistě na inzulinu a zástupná míra na 100 000 obyvatel podle věku a pohlaví (2015–2024)",
+      "titleEn": "UZIS NDR + CZSO OBY02D: Annual Newly Recorded Insulin-Only Cases & Proxy Rates per 100,000 Inhabitants by Age Band and Sex (2015–2024)",
+      "rowCount": 360,
+      "timeRange": "2015–2024",
+      "sdcModeCs": "Vlastní agregace (< 5 SDC)",
+      "sourceIds": [
+        "uzis-nr-18-01",
+        "csu-oby02d"
       ]
     },
     {

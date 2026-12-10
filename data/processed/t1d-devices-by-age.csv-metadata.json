@@ -40,7 +40,7 @@
   "dc:license": {
     "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
   },
-  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup; VZP ČR jako povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb., úhradové údaje ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
   "dc:modified": {
     "@value": "2026-12-01T06:05:59.000Z",
     "@type": "xsd:dateTime"

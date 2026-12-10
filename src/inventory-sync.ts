@@ -150,6 +150,11 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
     expected: (m) => String(m.inventory.datasetsCount - 1),
   },
   {
+    id: "tables-without-personal-data-jsonld-cs",
+    re: /(^|[^\d,.])(\d+)(\s+agregovaných\/katalogových\s+tabulek(?![\p{L}\p{N}]))/gmu,
+    expected: (m) => String(m.inventory.datasetsCount - 1),
+  },
+  {
     id: "tables-without-personal-data-en",
     re: /(^|[^\d,.])(\d+)(\s+of\s+the\s+\d+\s+(?:published\s+)?tables(?![\p{L}\p{N}]))/gmu,
     expected: (m) => String(m.inventory.datasetsCount - 1),

@@ -514,8 +514,8 @@ test("all 8 tools conform strictly to outputSchema and all 42 datasets query cle
     );
   }
 
-  // 2. Sweep ALL 42 datasets through t1d_query_dataset (with sort_by on column 0)
-  assert.equal(ALL_DATASET_NAMES.length, 42);
+  // 2. Sweep ALL published datasets through t1d_query_dataset (with sort_by on column 0)
+  assert.equal(ALL_DATASET_NAMES.length, DATASET_SCHEMAS.length);
   const schemaMap = new Map(DATASET_SCHEMAS.map((s) => [s.name, s]));
   for (const ds of ALL_DATASET_NAMES) {
     const firstCol = schemaMap.get(ds)!.fields[0]!.name;

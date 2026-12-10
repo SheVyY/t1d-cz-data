@@ -22,10 +22,30 @@ type PublishedRow = {
   insulin_only_patients: number | null;
 };
 
-type YearRecord = { year: number; age: number; sex: string; insulin: boolean; nonInsulin: boolean };
+type YearRecord = {
+  year: number;
+  age: number;
+  ageHigh: number;
+  sex: string;
+  insulin: boolean;
+  nonInsulin: boolean;
+};
 type Tally = { strict: number; insulinOnly: number; allDm: number };
+type UnknownYear = {
+  total: number;
+  unknownSex: number;
+  unknownRegion: number;
+  unknownDistrict: number;
+};
 
+const MAX_LONGITUDINAL_ANOMALIES = 100;
 const tallies = new Map<string, Tally>();
+const unknownByYear = new Map<number, UnknownYear>();
+let totalPatients = 0;
+let sexFlipPatients = 0;
+let sexFlipTransitions = 0;
+let ageJumpPatients = 0;
+let ageJumpTransitions = 0;
 function bump(year: number, band: string, sex: string, field: keyof Tally): void {
   for (const key of [
     `${year}|all|all`,
@@ -61,9 +81,10 @@ function splitCsvLine(line: string): string[] {
 const bandOf = (age: number): string =>
   age < 20 ? BANDS[0] : age < 40 ? BANDS[1] : age < 60 ? BANDS[2] : BANDS[3];
 
-/** Applies the three rules to the complete record list of one person. */
+/** Applies the three rules and longitudinal consistency checks to one person's complete history. */
 function closePatient(records: YearRecord[]): void {
   if (records.length === 0) return;
+  totalPatients += 1;
   const firstYear = Math.min(...records.map((r) => r.year));
   const insulinYears = records.filter((r) => r.insulin).map((r) => r.year);
   const everNonInsulin = records.some((r) => r.nonInsulin);
@@ -76,6 +97,35 @@ function closePatient(records: YearRecord[]): void {
     if (!r.insulin || r.nonInsulin) continue;
     bump(r.year, band, sex, "insulinOnly");
     if (strictHistory) bump(r.year, band, sex, "strict");
+  }
+  if (records.length > 1) {
+    const ordered = [...records].sort((a, b) => a.year - b.year);
+    let prevKnownSex = "";
+    let hasSexFlip = false;
+    let hasAgeJump = false;
+    for (let i = 0; i < ordered.length; i++) {
+      const r = ordered[i]!;
+      if (r.sex === "1" || r.sex === "2") {
+        if (prevKnownSex && prevKnownSex !== r.sex) {
+          hasSexFlip = true;
+          sexFlipTransitions += 1;
+        }
+        prevKnownSex = r.sex;
+      }
+      if (i > 0) {
+        const p = ordered[i - 1]!;
+        const yDiff = r.year - p.year;
+        // Exact single-year codes reduce to |age_diff - year_diff| <= 1; open-ended 66085999 (85+)
+        // stays consistent whenever the shifted age interval overlaps [85, 999].
+        const ageOk = p.age + yDiff - 1 <= r.ageHigh && r.age <= p.ageHigh + yDiff + 1;
+        if (!ageOk) {
+          hasAgeJump = true;
+          ageJumpTransitions += 1;
+        }
+      }
+    }
+    if (hasSexFlip) sexFlipPatients += 1;
+    if (hasAgeJump) ageJumpPatients += 1;
   }
 }
 
@@ -93,7 +143,15 @@ async function scanRaw(): Promise<number> {
     const cells = splitCsvLine(line);
     if (!cols) {
       const header = cells.map((c) => c.replace(/^﻿/, "").trim());
-      cols = ["id_pacient", "rok", "pohlavi", "vek_kod", "DM_antidiabetika_seznam"].map((name) => {
+      cols = [
+        "id_pacient",
+        "rok",
+        "pohlavi",
+        "vek_kod",
+        "DM_antidiabetika_seznam",
+        "kraj_bydliste",
+        "okres_bydliste",
+      ].map((name) => {
         const i = header.indexOf(name);
         assert.ok(i >= 0, `NR-18-01: chybí sloupec ${name}`);
         return i;
@@ -101,7 +159,15 @@ async function scanRaw(): Promise<number> {
       continue;
     }
     rows += 1;
-    const [iId, iYear, iSex, iAge, iAtc] = cols as [number, number, number, number, number];
+    const [iId, iYear, iSex, iAge, iAtc, iRegion, iDistrict] = cols as [
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+    ];
     const id = Number(cells[iId]);
     if (id !== currentId) {
       closePatient(records);
@@ -111,13 +177,27 @@ async function scanRaw(): Promise<number> {
       currentId = id;
       records = [];
     }
+    const year = Number(cells[iYear]);
+    const sex = cells[iSex]!;
+    const region = cells[iRegion]!.trim();
+    const district = cells[iDistrict]!.trim();
+    let uy = unknownByYear.get(year);
+    if (!uy) {
+      uy = { total: 0, unknownSex: 0, unknownRegion: 0, unknownDistrict: 0 };
+      unknownByYear.set(year, uy);
+    }
+    uy.total += 1;
+    if (sex !== "1" && sex !== "2") uy.unknownSex += 1;
+    if (region === "CZ099" || region === "") uy.unknownRegion += 1;
+    if (district === "CZ0999" || district === "") uy.unknownDistrict += 1;
     const codes = cells[iAtc]!.split(",").map((c) => c.trim());
     const ageCode = cells[iAge]!;
     assert.match(ageCode, /^66\d{6}$/, `NR-18-01: neznámý vek_kod ${ageCode}`);
     records.push({
-      year: Number(cells[iYear]),
+      year,
       age: Number(ageCode.slice(2, 5)),
-      sex: cells[iSex]!,
+      ageHigh: Number(ageCode.slice(5, 8)),
+      sex,
       insulin: codes.some((c) => c.startsWith("A10A")),
       nonInsulin: codes.some((c) => c.startsWith("A10B") || c.startsWith("A10AE5")),
     });
@@ -181,6 +261,39 @@ async function main() {
   assert.ok(checks >= years.length * 4, `too few comparisons ran (${checks})`);
   console.log(
     `  ok (${scanned.toLocaleString("cs-CZ")} řádků; ${checks} porovnání sedí na 1 pacienta přesně, ${hidden} skrytých buněk přeskočeno)`
+  );
+
+  // Unknown-category shares by year (pohlavi unknown, kraj_bydliste=CZ099, okres_bydliste=CZ0999).
+  console.log("[strict] Podíl neznámých kategorií v NR-18-01 podle roku:");
+  assert.equal(unknownByYear.size, years.length, "unknown-category coverage must span every year");
+  for (const y of years) {
+    const u = unknownByYear.get(y)!;
+    const sexPct = (u.unknownSex * 100) / u.total;
+    const regPct = (u.unknownRegion * 100) / u.total;
+    const distPct = (u.unknownDistrict * 100) / u.total;
+    assert.ok(sexPct <= 1, `NR-18-01 ${y}: unknown pohlavi share ${sexPct.toFixed(3)}% > 1%`);
+    assert.ok(regPct <= 5, `NR-18-01 ${y}: CZ099 share ${regPct.toFixed(3)}% > 5%`);
+    assert.ok(distPct <= 5, `NR-18-01 ${y}: CZ0999 share ${distPct.toFixed(3)}% > 5%`);
+    console.log(
+      `  ${y}: pohlavi=${sexPct.toFixed(3)}% (${u.unknownSex}), CZ099=${regPct.toFixed(2)}% (${u.unknownRegion}), CZ0999=${distPct.toFixed(2)}% (${u.unknownDistrict})`
+    );
+  }
+
+  // Longitudinal id_pacient checks: cross-year sex-flips and anomalous age jumps.
+  console.log(
+    `[strict] Podélná konzistence id_pacient (${totalPatients.toLocaleString("cs-CZ")} osob / ${scanned.toLocaleString("cs-CZ")} osoboroků): ` +
+      `sex-flips=${sexFlipPatients} osob (${sexFlipTransitions} přechodů), ` +
+      `age-jumps=${ageJumpPatients} osob (${ageJumpTransitions} přechodů)`
+  );
+  assert.ok(
+    sexFlipPatients <= MAX_LONGITUDINAL_ANOMALIES &&
+      sexFlipTransitions <= MAX_LONGITUDINAL_ANOMALIES,
+    `NR-18-01 sex-flips překročily mez ${MAX_LONGITUDINAL_ANOMALIES}: ${sexFlipPatients}/${sexFlipTransitions}`
+  );
+  assert.ok(
+    ageJumpPatients <= MAX_LONGITUDINAL_ANOMALIES &&
+      ageJumpTransitions <= MAX_LONGITUDINAL_ANOMALIES,
+    `NR-18-01 age-jumps překročily mez ${MAX_LONGITUDINAL_ANOMALIES}: ${ageJumpPatients}/${ageJumpTransitions}`
   );
 }
 

@@ -294,10 +294,15 @@ async function createSyntheticRawFixtures(tmpRoot: string) {
   ];
   const csuLines = ['"IndicatorType","POHL2","VEK5C","UZ01234596D","CASRB","HODNOTA"'];
   for (let yr = 2018; yr <= 2025; yr++) {
-    for (const area of ["CZ010", "CZ064", "CZ0642"]) {
-      csuLines.push(`"9379","0","VEKC","${area}","${yr}","180000"`);
-      for (const band of csuBands) {
-        csuLines.push(`"9379","0","${band}","${area}","${yr}","10000"`);
+    for (const area of ["CZ", "CZ010", "CZ064", "CZ0642"]) {
+      const sexes = area === "CZ" ? (["0", "1", "2"] as const) : (["0"] as const);
+      for (const pohl of sexes) {
+        const tot = pohl === "0" ? "180000" : "90000";
+        const perBand = pohl === "0" ? "10000" : "5000";
+        csuLines.push(`"9379","${pohl}","VEKC","${area}","${yr}","${tot}"`);
+        for (const band of csuBands) {
+          csuLines.push(`"9379","${pohl}","${band}","${area}","${yr}","${perBand}"`);
+        }
       }
     }
   }

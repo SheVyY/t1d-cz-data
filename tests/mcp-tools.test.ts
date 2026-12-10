@@ -6,6 +6,7 @@ import { renderLlmsTxt, type StrictAllAgeSnapshot } from "../src/llms-txt.ts";
 import { sanitizeSuppressionFlag } from "../src/mcp-helpers.ts";
 import { MCP_ALLOWED_FILES, MCP_RESOURCES, MCP_TOOLS } from "../src/mcp-tool-defs.ts";
 import { executeMcpTool, readMcpResource, type McpDataLoader } from "../src/mcp-tools.ts";
+import { DATASET_SCHEMAS } from "../src/schemas.ts";
 import type { SummaryMetrics } from "../src/summary-metrics.ts";
 
 const ROOT = process.cwd();
@@ -33,7 +34,10 @@ test("docs/llms.txt matches deterministic generator and carries verified figures
   assert.equal(committed, generated, "docs/llms.txt is out of sync; run pnpm sync:docs");
   assert.ok(committed.includes("34,294"), "expected strict 2025 all-age T1D figure");
   assert.ok(committed.includes("5,193"), "expected 2025 youth insulin-only figure");
-  assert.ok(committed.includes("42 datasets"), "expected 42 dataset count");
+  assert.ok(
+    committed.includes(`${DATASET_SCHEMAS.length} datasets`),
+    `expected ${DATASET_SCHEMAS.length} dataset count`
+  );
   const llmsHosts = new Set(
     (committed.match(/https:\/\/[^\s)`"'>]+/g) ?? []).map((u) => {
       return new URL(u.replace(/[.,;:]+$/, "")).host;
@@ -80,13 +84,13 @@ test("MCP tool definitions comply with Anthropic read-only best practices and st
     });
   }
   assert.equal(MCP_RESOURCES.length, 4);
-  assert.equal(MCP_ALLOWED_FILES.size, 43);
+  assert.equal(MCP_ALLOWED_FILES.size, DATASET_SCHEMAS.length + 1);
 });
 
 test("t1d_list_datasets filters by section and keyword and rejects unknown params", async () => {
   const all = await executeMcpTool("t1d_list_datasets", {}, diskLoader);
   assert.equal(all.isError, undefined);
-  assert.equal(all.structuredContent?.["total_matched"], 42);
+  assert.equal(all.structuredContent?.["total_matched"], DATASET_SCHEMAS.length);
   assert.ok(
     Buffer.byteLength(all.content[0]!.text, "utf8") < 16_000,
     "full dataset listing must stay compact (< 16 KB) to protect agent context budget"
@@ -449,7 +453,7 @@ test("MCP error handling guards invalid types, unknown tools, and resources", as
   const r2 = await readMcpResource("t1d://llms.txt", diskLoader);
   assert.ok(r2.contents[0]!.text.includes("34,294"));
   const r3 = await readMcpResource("t1d://catalog", diskLoader);
-  assert.equal(JSON.parse(r3.contents[0]!.text).inventory.datasetsCount, 42);
+  assert.equal(JSON.parse(r3.contents[0]!.text).inventory.datasetsCount, DATASET_SCHEMAS.length);
   await assert.rejects(() => readMcpResource("t1d://unknown", diskLoader), /Unknown resource URI/);
   assert.deepEqual(sanitizeSuppressionFlag({ suppression_flag: "secondary", n: null }), {
     suppression_flag: "primary",

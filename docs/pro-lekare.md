@@ -4,7 +4,7 @@ Jednostránkový průvodce daty [`t1d-cz-data`](../README.md) pro diabetology, d
 
 ## 1. Kam sáhnout podle klinické otázky
 
-Pro práci bez programování stáhněte **[Excel přehled (`t1d-cz-prehled.xlsx`, 18 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** (obsahuje klikací obsah i český slovníček sloupců a jednotek) nebo kompletní sešit **[`t1d-cz-data.xlsx` (44 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx)**. Všech **25 vektorových grafů** (`.svg`) připravených do prezentací najdete ve [`visualizations/README.md`](../visualizations/README.md).
+Pro práci bez programování stáhněte **[Excel přehled (`t1d-cz-prehled.xlsx`, 18 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** (obsahuje klikací obsah i český slovníček sloupců a jednotek) nebo kompletní sešit **[`t1d-cz-data.xlsx` (45 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx)**. Všech **25 vektorových grafů** (`.svg`) připravených do prezentací najdete ve [`visualizations/README.md`](../visualizations/README.md).
 
 | Klinická nebo výzkumná otázka                                                                    | List v Excelu                                            | Tabulka (`data/processed/`)                                                                                            | Vektorový graf (`.svg`)                                                                                                                                                                                                                                                                                   |
 | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -34,7 +34,7 @@ Pro přesnou reprodukovatelnost v odborném textu vždy uvádějte také konkré
   `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (CC BY 4.0)`
 - **Vancouver / ICMJE:**
   `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://github.com/SheVyY/t1d-cz-data`
-- **ČSN ISO 690 a BibTeX:** kompletní šablony jsou v [`README.md`](../README.md#licence-a-citace) a strojově v [`CITATION.cff`](../CITATION.cff).
+- **APA 7, ČSN ISO 690 a BibTeX:** kompletní šablony jsou v [`README.md`](../README.md#licence-a-citace) a strojově v [`CITATION.cff`](../CITATION.cff).
 
 ## 4. Zpětná vazba a odborná recenze
 

@@ -7,8 +7,8 @@
     "en": "t1d-cz-data: Czech Type 1 Diabetes Open Data"
   },
   "popis": {
-    "cs": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v České republice ze zdrojů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL bez přímých osobních údajů pacientů (41 agregovaných/katalogových sad + adresář pracovišť právnických osob t1d-clinics-sites; aktualizace 2026-12-01).",
-    "en": "Reproducible open datasets on type 1 diabetes (ICD-10 E10) in Czechia derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL public registers with no directly identifiable patient personal data (41 aggregated/catalog tables + legal-entity care-site directory t1d-clinics-sites; updated 2026-12-01)."
+    "cs": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v České republice ze zdrojů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL bez přímých osobních údajů pacientů (42 agregovaných/katalogových sad + adresář pracovišť právnických osob t1d-clinics-sites; aktualizace 2026-12-01).",
+    "en": "Reproducible open datasets on type 1 diabetes (ICD-10 E10) in Czechia derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL public registers with no directly identifiable patient personal data (42 aggregated/catalog tables + legal-entity care-site directory t1d-clinics-sites; updated 2026-12-01)."
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
@@ -42,6 +42,7 @@
     "https://data.sjednickou.cz/data/dcat/t1d-ndr-pediatric-age-bands.jsonld",
     "https://data.sjednickou.cz/data/dcat/t1d-ndr-onset-by-age.jsonld",
     "https://data.sjednickou.cz/data/dcat/t1d-ndr-onset-adoption.jsonld",
+    "https://data.sjednickou.cz/data/dcat/t1d-ndr-onset-rates-by-age-sex.jsonld",
     "https://data.sjednickou.cz/data/dcat/t1d-ndr-strict-insulin-only.jsonld",
     "https://data.sjednickou.cz/data/dcat/t1d-ndr-trends-by-sex.jsonld",
     "https://data.sjednickou.cz/data/dcat/t1d-ndr-by-region-sex.jsonld",

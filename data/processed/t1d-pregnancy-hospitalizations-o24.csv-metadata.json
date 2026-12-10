@@ -86,7 +86,7 @@
         "titles": "share_of_year_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl podkódu ze všech akutních hospitalizací O24 v daném roce (%; null v letech se skrytým podkódem)"
+        "dc:description": "Podíl podkódu ze všech akutních hospitalizací O24 v daném roce (%); sloupec je zachován pro stabilitu schématu v1.x a je vyplněn pouze v letech, kdy žádný podkód O24 není potlačen pod < 5 SDC (ve všech řádcích 2010–2025 je aktuálně null, protože v každém roce jsou vzácné podkódy O24 skryty)"
       },
       {
         "name": "under_30_cases",

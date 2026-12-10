@@ -32,7 +32,7 @@
     />
     <meta
       property="og:description"
-      content="42 processed tables from 118.30M public register rows (ÚZIS ČR, CZSO, VZP ČR, SÚKL, 1994–2026): 98.6% CGM/FGM in youth 0–19, 4-character E10.1 DKA series, 7-insurer device reimbursements (2.68B CZK), live 2026 VZP copay explorer & 77 Czech districts. CC BY 4.0."
+      content="43 processed tables from 118.30M public register rows (ÚZIS ČR, CZSO, VZP ČR, SÚKL, 1994–2026): 98.6% CGM/FGM in youth 0–19, 4-character E10.1 DKA series, 7-insurer device reimbursements (2.68B CZK), live 2026 VZP copay explorer & 77 Czech districts. CC BY 4.0."
     />
     <meta property="og:url" content="https://data.sjednickou.cz/docs/en/" />
     <meta property="og:image" content="https://data.sjednickou.cz/docs/en/og.png" />
@@ -111,7 +111,7 @@
           },
           {
             "@type": "DataDownload",
-            "name": "Full Excel Workbook (44 sheets)",
+            "name": "Full Excel Workbook (45 sheets)",
             "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "contentUrl": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx"
           },
@@ -281,7 +281,7 @@
           <h1>Open Data on Type 1 Diabetes in Czechia</h1>
           <p class="lead">
             Reproducible national data on type 1 diabetes (ICD-10 <code>E10</code>) care in Czechia
-            from statutory ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers: 25 interactive charts, 42
+            from statutory ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers: 25 interactive charts, 43
             tables (118.30M source rows), a 2026 device copay calculator, and all 77 LAU-1
             districts.
           </p>
@@ -296,7 +296,7 @@
             <code>&lt;&nbsp;5</code> SDC · No patient data ·
             <a href="./methodology.html#press">Press</a> ·
             <a href="./methodology.html#glossary">Glossary</a> ·
-            <a href="../../data/excel/t1d-cz-data.xlsx" download>Full Excel (44 sheets)</a>
+            <a href="../../data/excel/t1d-cz-data.xlsx" download>Full Excel (45 sheets)</a>
           </p>
         </div>
 
@@ -1596,11 +1596,12 @@
             <details class="method-note">
               <summary>Methodology &amp; 2022 cohort note</summary>
               <div class="method-note-body">
-                First-ever <code>NR-18-01</code> record in insulin-only youth (0–19) after a 3-year
-                2010–2012 washout. Year 2022 (<code>n = 754</code> vs. 606 in 2021 and 540 in 2023)
-                likely includes children newly entering Czech public health insurance that year; the
-                register records neither reason nor nationality, so this cannot be verified from the
-                data. Details in <code>t1d-ndr-onset-adoption.csv</code>.
+                Count of new cases (therapy-based proxy from first-ever <code>NR-18-01</code> record
+                in insulin-only youth aged 0–19 after a 3-year 2010–2012 washout; not a clinical T1D
+                incidence register). Year 2022 (<code>n = 754</code> vs. 606 in 2021 and 540 in
+                2023) likely includes children newly entering Czech public health insurance that
+                year; the register records neither reason nor nationality, so this cannot be
+                verified from the data. Details in <code>t1d-ndr-onset-adoption.csv</code>.
               </div>
             </details>
           </article>
@@ -1699,8 +1700,11 @@
                 Pooled 10-year window 2015–2024 after a 5-year washout (2010–2014). Requiring
                 insulin-only therapy in both <code>Y0</code> and <code>Y+1</code> removes ~80% of
                 new female records in ages 20–39 (chiefly transient gestational diabetes). Shares
-                are crude counts without age standardization. Five-year pediatric pump bands (73.7%
-                in 0–4 down to 50.5% in 15–19) live in <code>t1d-ndr-pediatric-age-bands.csv</code>.
+                are crude counts of new cases without age standardization; annual proxy rates per
+                100,000 inhabitants by age band and sex (CZSO <code>OBY02D</code>) live in
+                <code>t1d-ndr-onset-rates-by-age-sex.csv</code>. Five-year pediatric pump bands
+                (73.7% in 0–4 down to 50.5% in 15–19) live in
+                <code>t1d-ndr-pediatric-age-bands.csv</code>.
               </div>
             </details>
           </article>

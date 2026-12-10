@@ -4,7 +4,7 @@
 
 ## Pro pacienty a rodiče jednoduše
 
-- **Bez přímých osobních údajů pacientů:** v publikovaných tabulkách nejsou žádná data konkrétních pacientů (rodná čísla, adresy bydliště ani zdravotní karty). Ve 41 ze 42 tabulek jsou výhradně hromadné statistiky a úhradové katalogy bez osobních údajů (dodavatelé VZP vedení jako fyzické osoby jsou nahrazeni kódem `VYR`). Doplňkový adresář `t1d-clinics-sites` z veřejného registru NRPZS publikuje pouze institucionální pracoviště právnických osob a nemocnic (bez OSVČ, bez pojmenovaných jednočlenných ordinací s lékařskými tituly `MUDr.`/`doc.`/`prof.` a bez mobilních čísel).
+- **Bez přímých osobních údajů pacientů:** v publikovaných tabulkách nejsou žádná data konkrétních pacientů (rodná čísla, adresy bydliště ani zdravotní karty). Ve 42 ze 43 tabulek jsou výhradně hromadné statistiky a úhradové katalogy bez osobních údajů (dodavatelé VZP vedení jako fyzické osoby jsou nahrazeni kódem `VYR`). Doplňkový adresář `t1d-clinics-sites` z veřejného registru NRPZS publikuje pouze institucionální pracoviště právnických osob a nemocnic (bez OSVČ, bez pojmenovaných jednočlenných ordinací s lékařskými tituly `MUDr.`/`doc.`/`prof.` a bez mobilních čísel).
 - **Pouze veřejné státní a pojišťovenské zdroje:** pracujeme výhradně se sadami, které ze zákona zveřejňuje ÚZIS ČR, Český statistický úřad (ČSÚ), zdravotní pojišťovna VZP ČR a Státní ústav pro kontrolu léčiv (SÚKL).
 - **Ochrana malých skupin (`< 5`):** pokud je ve vlastních agregacích z NDR nebo NRHOSP v některém kraji, okrese či věku 1 až 4 osoby, číslo nezobrazujeme a chráníme jej i proti zpětnému dopočtu z nadřazeného součtu nebo z poměrů.
 - **Nezávislý projekt, ne lékařská rada:** projekt vychází z veřejných dat, ale není oficiálním výstupem státu ani pojišťovny, nemůže zaručit bezchybnost a nenahrazuje radu vašeho diabetologa. Pokud najdete chybu, budeme rádi za upozornění.
@@ -32,7 +32,7 @@ Všechny vstupní datové sady pocházejí z 12 otevřených sad ze 4 registrů 
 
 ## 2. Ochrana soukromí, GDPR a statistická důvěrnost (SDC)
 
-- **41 ze 42 publikovaných tabulek** tvoří výhradně hromadné statistiky a úhradové katalogy bez osobních údajů ve smyslu **[nařízení (EU) 2016/679 (GDPR, recitál 26)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)**. Riziko re-identifikace minimalizujeme u vlastních agregací statistickou ochranou malých buněk (`< 5`), zatímco u předagregovaných sad ÚZIS `NR-04-*` přebíráme zveřejněnou granularitu ÚZIS (viz níže).
+- **42 ze 43 publikovaných tabulek** tvoří výhradně hromadné statistiky a úhradové katalogy bez osobních údajů ve smyslu **[nařízení (EU) 2016/679 (GDPR, recitál 26)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)**. Riziko re-identifikace minimalizujeme u vlastních agregací statistickou ochranou malých buněk (`< 5`), zatímco u předagregovaných sad ÚZIS `NR-04-*` přebíráme zveřejněnou granularitu ÚZIS (viz níže).
 - **Přechodné lokální vstupy (`.local/raw/`, v `.gitignore`):**
   - Zdroje `NR-04-82`, `NR-04-80`, `NR-04-77`, `NR-04-78`, `NR-04-79`, `NR-04-68`, `NR-04-46`, `NR-04-40`, `NR-04-30` a `NR-05-01` jsou předem agregované veřejné statistiky.
   - Zdroj `NR-18-01` (NDR) publikuje ÚZIS jako anonymizovaná paciento-roční mikrodata se zástupným `id_pacient` dle [§ 73 odst. 8 zák. č. 372/2011 Sb.](https://e-sbirka.gov.cz/sb/2011/372) a [§ 16 zák. č. 110/2019 Sb.](https://e-sbirka.gov.cz/sb/2019/110). Surová mikrodata se nikdy neukládají do Gitu ani do lokální SQLite databáze a nikdy se dále nešíří; slouží výhradně k výpočtu hromadných agregací.

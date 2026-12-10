@@ -218,9 +218,9 @@ vzp_pack_type,sys,Kompletní systém / souprava (TBAL)
 vzp_unit,ks,Kus (měrná jednotka MJ)
 vzp_unit,set,Sada / set (měrná jednotka MJ)
 document_type,03,Doklad 03 – zvlášť účtovaný léčivý přípravek (ZULP) nebo materiál (ZUM)
-document_type,10,Doklad 10 – recept na léčivý přípravek (eRecept; diagnóza často nevyplněna)
+document_type,10,"Doklad 10 – recept na léčivý přípravek (eRecept; diagnóza často nevyplněna; jde o položkovou diagnózu na receptu, nikoli nutně hlavní klinickou diagnózu)"
 document_type,12,Doklad 12 – poukaz na brýle a optické pomůcky
-document_type,13,"Doklad 13 – poukaz na léčebnou a ortopedickou pomůcku (ePoukaz ZP; sk. 05 má 99,999 % diagnóz)"
+document_type,13,"Doklad 13 – poukaz na léčebnou a ortopedickou pomůcku (ePoukaz ZP; sk. 05 má 99,999 % diagnóz; jde o položkovou diagnózu na poukazu, nikoli nutně hlavní klinickou diagnózu)"
 document_type,14,Doklad 14 – poukaz na foniatrickou pomůcku
 document_type,99,Doklad 99 – ostatní / jiný typ dokladu v NRHZS
 transition_sex,all,Všichni pojištěnci (muži i ženy)

@@ -17,6 +17,21 @@
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    },
+    {
+      "@id": "https://www.diab.cz/diabetologicka-centra/"
+    },
+    {
+      "@id": "https://www.diab.cz/sekce-cds/podiatrie/podiatricke-ambulance/"
+    },
+    {
+      "@id": "https://www.diab.cz/edukacni-pracoviste/"
+    },
+    {
+      "@id": "https://www.diab.cz/sekce-cds/psychologie/seznam-pevnych-bodu/"
+    },
+    {
+      "@id": "https://www.diab.cz/nutricni-pece-v-diabetologii/"
     }
   ],
   "dc:publisher": {

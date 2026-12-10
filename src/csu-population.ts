@@ -76,8 +76,10 @@ export async function loadCsuMidYearPopulation(
   rowsScanned: number;
   years: number[];
   byYearArea: Map<string, CsuAreaPop>;
+  czByYearAgeSex: Map<string, number>;
 }> {
   const byYearArea = new Map<string, CsuAreaPop>();
+  const czByYearAgeSex = new Map<string, number>();
   const yearsSet = new Set<number>();
 
   const rowsScanned = await streamCsvRows(
@@ -87,7 +89,8 @@ export async function loadCsuMidYearPopulation(
       // Mid-year (July 1) population is the standard epidemiological denominator for annual rates.
       if (ind !== "9379") return;
       const sex = (cols[h.get("pohl2")!] ?? "").trim();
-      if (sex !== "0") return;
+      const sexStr = sex === "0" ? "all" : sex === "1" ? "male" : sex === "2" ? "female" : null;
+      if (!sexStr) return;
 
       const rawYear = (cols[h.get("casrb")!] ?? "").trim();
       const year = rawYear === "" ? NaN : Number(rawYear);
@@ -96,10 +99,11 @@ export async function loadCsuMidYearPopulation(
       const area = (cols[h.get("uz01234596d")!] ?? "").trim().toUpperCase();
       // Keep only Czechia (`CZ`), 14 NUTS-3 regions (`CZ010..CZ080`), and LAU-1 districts (`CZ0201..CZ0806`).
       if (area !== "CZ" && !/^CZ0\d{2}$/.test(area) && !/^CZ0\d{2}[0-9A-Z]$/.test(area)) return;
+      if (sex !== "0" && area !== "CZ") return;
 
       const ageCode = (cols[h.get("vek5c")!] ?? "").trim();
       const bandIdx = ageCode === "VEKC" ? null : CSU_VEK5C_TO_ESP_IDX[ageCode];
-      if (ageCode !== "VEKC" && bandIdx === undefined) return;
+      if (bandIdx === undefined) return;
 
       const val = Math.round(num(cols[h.get("hodnota")!], "hodnota"));
       if (val < 0) {
@@ -107,6 +111,13 @@ export async function loadCsuMidYearPopulation(
           `ČSÚ OBY02D: záporná hodnota populace (${val}) pro ${year}/${area}/${ageCode}`
         );
       }
+
+      if (area === "CZ" && bandIdx !== null) {
+        const bandLabel = ESP_2013_BANDS[bandIdx]!.label;
+        const czKey = `${year}|${bandLabel}|${sexStr}`;
+        czByYearAgeSex.set(czKey, (czByYearAgeSex.get(czKey) ?? 0) + val);
+      }
+      if (sex !== "0") return;
 
       yearsSet.add(year);
       const key = `${year}|${area}`;
@@ -146,5 +157,6 @@ export async function loadCsuMidYearPopulation(
     rowsScanned,
     years: [...yearsSet].sort((a, b) => a - b),
     byYearArea,
+    czByYearAgeSex,
   };
 }

@@ -121,6 +121,34 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
   "t1d-clinics-by-district": noPeople("counts of care sites from the provider register"),
   "t1d-clinics-sites": noPeople("list of care sites run by legal entities"),
   "t1d-cds-networks-by-region": noPeople("counts of specialised ČDS care sites by region"),
+  "t1d-ndr-onset-rates-by-age-sex": own(NDR, {
+    subsets: [["persistent_y0_y1", "new_patients_y0"]],
+    splits: [
+      {
+        name: "sexes add up to all",
+        groupBy: ["year", "age_band"],
+        parts: SEXES,
+        total: ALL_SEXES,
+        columns: same(["new_patients_y0", "persistent_y0_y1"]),
+        minLines: 10 * 12 * 2,
+      },
+      {
+        name: "annual years add up to pooled onset-by-age window",
+        groupBy: ["age_band", "sex"],
+        total: { table: "t1d-ndr-onset-by-age", where: { window: ["2015-2024"] } },
+        columns: same(["new_patients_y0", "persistent_y0_y1"]),
+        minLines: 12 * 3 * 2,
+      },
+      {
+        name: "pediatric five-year bands add up to onset-adoption-by-sex",
+        groupBy: ["year", "sex"],
+        parts: { age_band: ["0-4", "5-9", "10-14", "15-19"] },
+        total: { table: "t1d-ndr-onset-adoption-by-sex" },
+        columns: { new_patients_y0: "new_patients" },
+        minLines: 10 * 3,
+      },
+    ],
+  }),
   "t1d-devices-by-insurer": noPeople("packages and CZK by insurer (NR-04-30), no people"),
   // The national share column is checked in tests/commuting-sdc.test.ts: the net has no rule for
   // percentages.
