@@ -4,6 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { syncDataChangelog, type ProvenanceLike, type VzpDiffLike } from "../src/changelog-sync.ts";
 import { renderLlmsTxt, type StrictAllAgeSnapshot } from "../src/llms-txt.ts";
+import { parseChecksums, renderChecksums } from "../src/checksums.ts";
 import { sha256File } from "../src/safe-fetch.ts";
 import { listInventoryDocs, syncInventoryText } from "../src/inventory-sync.ts";
 import { collectSummaryMetrics, renderCatalogMarkdown } from "../src/summary-metrics.ts";
@@ -22,19 +23,11 @@ const GENERATED = new Set([
 
 async function refreshDataChecksums(relDataPaths: string[]): Promise<void> {
   const shaPath = path.join(ROOT, "data", "SHA256SUMS");
-  const existing = (await readFile(shaPath, "utf8")).trim().split("\n").filter(Boolean);
-  const byFile = new Map<string, string>();
-  for (const line of existing) {
-    const idx = line.indexOf("  ");
-    if (idx > 0) byFile.set(line.slice(idx + 2), line.slice(0, idx));
-  }
+  const byFile = parseChecksums(await readFile(shaPath, "utf8"));
   for (const rel of relDataPaths) {
     byFile.set(rel, await sha256File(path.join(ROOT, "data", rel)));
   }
-  const nextLines = [...byFile.entries()]
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([file, hash]) => `${hash}  ${file}`);
-  await writeFile(shaPath, `${nextLines.join("\n")}\n`);
+  await writeFile(shaPath, renderChecksums(byFile));
 }
 
 async function main() {

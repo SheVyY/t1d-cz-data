@@ -10,6 +10,7 @@ import { buildCodebookRows, buildCodelistRows } from "../src/codelists.ts";
 import { ProvenanceSchema } from "../src/contracts.ts";
 import { toCsv } from "../src/csv.ts";
 import { listPreventionFundFiles } from "../src/prevention-funds.ts";
+import { renderChecksums } from "../src/checksums.ts";
 import { sha256File } from "../src/safe-fetch.ts";
 import {
   buildCsvwMetadata,
@@ -362,11 +363,11 @@ async function main() {
       `parquet/${e.spec.name}.parquet`,
     ]),
   ].sort();
-  const sumLines: string[] = [];
+  const sums = new Map<string, string>();
   for (const rel of checksumTargets) {
-    sumLines.push(`${await sha256File(path.join(DATA_DIR, rel))}  ${rel}`);
+    sums.set(rel, await sha256File(path.join(DATA_DIR, rel)));
   }
-  await writeFile(path.join(DATA_DIR, "SHA256SUMS"), `${sumLines.join("\n")}\n`);
+  await writeFile(path.join(DATA_DIR, "SHA256SUMS"), renderChecksums(sums));
 
   console.log(
     `[standards] Vygenerováno pro ${entries.length} datových sad:\n` +
@@ -376,7 +377,7 @@ async function main() {
       `  - data/parquet/*.parquet (${entries.length} souborů)\n` +
       `  - data/excel/t1d-cz-prehled.xlsx (${(overviewXlsxBytes / 1024).toFixed(1)} KB, ${overviewExcelSheets.length} listů, přehled)\n` +
       `  - data/excel/t1d-cz-data.xlsx (${(xlsxBytes / 1024).toFixed(1)} KB, ${fullExcelSheets.length} listů, komplet)\n` +
-      `  - data/SHA256SUMS (${sumLines.length} ověřitelných výstupů)`
+      `  - data/SHA256SUMS (${sums.size} ověřitelných výstupů)`
   );
 }
 
