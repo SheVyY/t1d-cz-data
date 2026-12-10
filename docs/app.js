@@ -419,6 +419,26 @@ function isChartVisibleForGroup(el, chartGroup, group) {
   return chartGroup === group;
 }
 
+// Settles when every chart of the shown group has rendered; jumps wait for it (see settleOnTarget).
+let chartGroupReady = Promise.resolve();
+
+// Charts above an anchor grow when they render, so the browser's own jump lands too early.
+// Once they are drawn, place the target under the sticky bars again, unless the reader scrolled.
+function settleOnTarget(target) {
+  let cancelled = false;
+  const cancel = () => {
+    cancelled = true;
+  };
+  const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+  for (const ev of events) window.addEventListener(ev, cancel, { passive: true });
+  chartGroupReady
+    .then(() => new Promise((resolve) => window.requestAnimationFrame(resolve)))
+    .then(() => {
+      for (const ev of events) window.removeEventListener(ev, cancel);
+      if (!cancelled) target.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+}
+
 function applyChartGroup(group, opts = {}) {
   const safeGroup = VALID_CHART_GROUPS.has(group) ? group : "featured";
   activeChartGroup = safeGroup;
@@ -438,11 +458,13 @@ function applyChartGroup(group, opts = {}) {
     sec.hidden = !show;
     if (show) visibleCount += 1;
   }
+  const mounts = [];
   for (const [el, specUrl, chartGroup] of charts) {
     if (isChartVisibleForGroup(el, chartGroup, safeGroup)) {
-      ensureChartMounted(el, specUrl);
+      mounts.push(ensureChartMounted(el, specUrl));
     }
   }
+  chartGroupReady = Promise.allSettled(mounts);
   if (opts.syncUrl) {
     replacePageUrl((params) => {
       if (safeGroup === "featured") params.delete("group");
@@ -465,16 +487,19 @@ function applyChartGroup(group, opts = {}) {
   }
 }
 
-function resolveGroupForHash(hash) {
+function hashTarget(hash) {
   if (!hash || hash.length < 2) return null;
   try {
-    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-    const sec = target ? target.closest("section.chart-section[data-chart-group]") : null;
-    if (sec) return { group: sec.getAttribute("data-chart-group"), target };
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
   } catch {
     return null;
   }
-  return null;
+}
+
+function resolveGroupForHash(hash) {
+  const target = hashTarget(hash);
+  const sec = target ? target.closest("section.chart-section[data-chart-group]") : null;
+  return sec ? { group: sec.getAttribute("data-chart-group"), target } : null;
 }
 
 const chartTabButtons = [...document.querySelectorAll(".chart-tab[data-chart-group]")];
@@ -512,9 +537,8 @@ if (chartTabButtons.length > 0) {
     }
   }
   applyChartGroup(initialGroup, { syncUrl: false, announce: false });
-  if (hashMatch && hashMatch.target) {
-    window.requestAnimationFrame(() => hashMatch.target.scrollIntoView());
-  }
+  const initialTarget = hashTarget(window.location.hash);
+  if (initialTarget) settleOnTarget(initialTarget);
 
   window.addEventListener("hashchange", () => {
     const m = resolveGroupForHash(window.location.hash);
@@ -523,8 +547,9 @@ if (chartTabButtons.length > 0) {
       if (hiddenSec && hiddenSec.hidden && m.group) {
         applyChartGroup(m.group, { syncUrl: true, announce: true });
       }
-      window.requestAnimationFrame(() => m.target.scrollIntoView());
     }
+    const target = hashTarget(window.location.hash);
+    if (target) settleOnTarget(target);
   });
 } else {
   for (const [el, specUrl] of charts) {
