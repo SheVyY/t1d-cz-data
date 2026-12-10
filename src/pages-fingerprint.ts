@@ -45,10 +45,17 @@ function rewriteRelativeMjsImports(source: string, hash: string): string {
   return source.replace(RELATIVE_MJS_FROM_RE, `from $1./$2.${hash}.mjs$1`);
 }
 
+// repoRoot decides the repo: a hook in a linked worktree exports GIT_DIR, and inherited it
+// would make Git read the real checkout instead of the folder asked for.
+const CWD_GIT_ENV = Object.fromEntries(
+  Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_"))
+);
+
 function runGit(repoRoot: string, args: string[]): string | null {
   try {
     return execFileSync("git", args, {
       cwd: repoRoot,
+      env: CWD_GIT_ENV,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
