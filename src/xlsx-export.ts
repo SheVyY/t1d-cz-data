@@ -11,6 +11,7 @@ import {
   injectXlsxAutoFilters,
   type WorksheetAutoFilterSpec,
 } from "./xlsx-format.ts";
+import { coverDay, coverSourceIds } from "./xlsx-cover-sources.ts";
 import { normalizeZipTimestamps } from "./zip-timestamps.ts";
 
 export const EXCEL_COVER_SHEET_NAME = "Obsah a metodika";
@@ -114,38 +115,37 @@ export type ExcelSection = {
 export const EXCEL_SECTIONS: readonly ExcelSection[] = [
   {
     id: "1",
-    labelCs: "1. Technologie a Národní diabetologický registr (ÚZIS NDR NR-18-01)",
+    labelCs: "1. Technologie a Národní diabetologický registr",
     headerBg: "#E6F4F3",
     accentColor: "#0F766E",
   },
   {
     id: "2",
-    labelCs: "2. Hospitalizace, 4znaková DKA a zdravotní výkony (NR-05-01, NR-04-40, NR-04-77)",
+    labelCs: "2. Hospitalizace, 4znaková DKA a zdravotní výkony",
     headerBg: "#FBECE8",
     accentColor: "#9A3412",
   },
   {
     id: "3",
-    labelCs:
-      "3. Úhrady VZP, 7 zdravotních pojišťoven a pomůcky sk. 05 (VZP PZT, NR-04-30, NR-04-82)",
+    labelCs: "3. Úhrady VZP, 7 zdravotních pojišťoven a pomůcky sk. 05",
     headerBg: "#EAF1FA",
     accentColor: "#1D4ED8",
   },
   {
     id: "4",
-    labelCs: "4. Inzuliny (ATC A10A) a záchranný glukagon (ÚZIS NR-04-80)",
+    labelCs: "4. Inzuliny (ATC A10A) a záchranný glukagon",
     headerBg: "#F1EEF8",
     accentColor: "#5B21B6",
   },
   {
     id: "5",
-    labelCs: "5. Pracoviště diabetologie, sítě ČDS a preskripce (NRPZS, NR-04-46, NR-04-68)",
+    labelCs: "5. Pracoviště diabetologie, sítě ČDS a preskripce",
     headerBg: "#EDF5EC",
     accentColor: "#166534",
   },
   {
     id: "6",
-    labelCs: "6. Výdej inzulinu a glukagonu v lékárnách (SÚKL eRecept + DLP)",
+    labelCs: "6. Výdej inzulinu a glukagonu v lékárnách",
     headerBg: "#FEF3C7",
     accentColor: "#92400E",
   },
@@ -256,7 +256,7 @@ export function buildExcelCoverSheet(
   const subtitle =
     edition === "overview"
       ? `Přehledový sešit (${orderedToc.length} klíčových tabulek pro lékaře, novináře a pacienty) · Kompletní verze se všemi ${DATASET_SCHEMAS.length} tabulkami: data/excel/t1d-cz-data.xlsx`
-      : `Kompletní sešit (všech ${orderedToc.length || DATASET_SCHEMAS.length} tabulek rozdělených do ${EXCEL_SECTIONS.length} tematických sekcí 1.1–6.2) · Lehký přehled: data/excel/t1d-cz-prehled.xlsx`;
+      : `Kompletní sešit (všech ${orderedToc.length || DATASET_SCHEMAS.length} tabulek v ${EXCEL_SECTIONS.length} tematických sekcích) · Lehký přehled: data/excel/t1d-cz-prehled.xlsx`;
 
   const tocRows: Row[] = [];
   if (orderedToc.length > 0) {
@@ -345,7 +345,7 @@ export function buildExcelCoverSheet(
     [{ value: subtitle }],
     [
       {
-        value: `Vygenerováno: ${generatedAt.slice(0, 10)} · Licence: CC BY 4.0 (kompilace a NR-18-01 / NR-05-01 / NR-04-40 / NR-04-30) + volný přístup (§ 14c zák. 106/1999 Sb. pro ostatní ÚZIS/VZP) · Repozitář: ${REPO_URL}`,
+        value: `Vygenerováno: ${generatedAt.slice(0, 10)} · Licence kompilace: CC BY 4.0 · Licence každého zdroje je v tabulce zdrojů na konci listu · Repozitář: ${REPO_URL}`,
       },
     ],
     [{ value: "" }],
@@ -392,14 +392,20 @@ export function buildExcelCoverSheet(
       { value: "SHA-256", fontWeight: "bold", backgroundColor: "#E8F4F4" },
       { value: "Oficiální URL", fontWeight: "bold", backgroundColor: "#E8F4F4" },
     ],
-    ...Object.entries(sources).map(([id, s]): Row => [
-      { value: id },
-      { value: s.publisher },
-      { value: s.license },
-      { value: s.lastModified ?? "neuvedeno" },
-      { value: s.sha256 },
-      { value: s.finalUrl },
-    ]),
+    ...coverSourceIds(
+      Object.keys(sources),
+      orderedToc.map((e) => e.spec)
+    ).map((id): Row => {
+      const s = sources[id]!;
+      return [
+        { value: id },
+        { value: s.publisher },
+        { value: s.license },
+        { value: coverDay(s.lastModified) },
+        { value: s.sha256 },
+        { value: s.finalUrl },
+      ];
+    }),
   ];
 
   return {

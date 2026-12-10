@@ -280,7 +280,7 @@ async function main() {
     `${JSON.stringify(healthDcat, null, 2)}\n`
   );
 
-  // Thematic multi-sheet Excel workbooks: lightweight reader overview + full 27-table archive
+  // Thematic multi-sheet Excel workbooks: lightweight reader overview + full workbook, one sheet per table
   const orderedExcelItems = orderExcelItems(excelItems);
   const overviewSet = new Set(OVERVIEW_EXCEL_DATASETS);
   const overviewExcelItems = orderedExcelItems.filter((item) => overviewSet.has(item.spec.name));
