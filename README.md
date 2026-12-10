@@ -251,10 +251,11 @@ Zdroje mění data bez ohlášení. Repozitář to pozná sám, ale bez člověk
 
 | Kdy              | Co se stane samo                                                                                                                               |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Každý den        | Krátká kontrola zjistí, jestli ÚZIS, ČSÚ, VZP nebo SÚKL něco změnily. Když ano, přepočítá tabulky a otevře návrh změn se souhrnem, co se liší. |
-| 1. den v měsíci  | Všechny živé zdroje se stáhnou znovu, kdyby zdroj opravil soubor tak, že to denní kontrola nepozná.                                            |
-| 3. den v měsíci  | Znovu se přečtou citované zákony a stránky pojišťoven. Nové znění otevře úkol.                                                                 |
-| Když něco nesedí | Nový soubor, nedostupný zdroj nebo chyba v běhu otevře úkol. Úkol o zdrojích se sám zavře, až zase všechno odpovídá.                           |
+| Každých 6 hodin  | Krátká kontrola zjistí, jestli ÚZIS, ČSÚ, VZP nebo SÚKL něco změnily. Když ano, přepočítá tabulky a otevře návrh změn se souhrnem, co se liší. |
+| 1. den v měsíci  | Všechny živé zdroje se stáhnou znovu, kdyby zdroj opravil soubor tak, že to běžná kontrola nepozná.                                            |
+| Každé pondělí    | Znovu se přečtou citované zákony a stránky pojišťoven. Nové znění otevře úkol.                                                                 |
+| Každý den        | Hlídání ověří, že kontroly opravdu běží. Když se zastaví, otevře úkol.                                                                         |
+| Když něco nesedí | Nový soubor, nedostupný zdroj, chyba nebo nedokončený běh otevře úkol. Úkol se sám zavře, až zase všechno odpovídá.                            |
 
 **Co potřebuje člověka:** schválit návrh změn, rozhodnout o novém souboru ze zdroje a v lednu přepsat přehled fondů prevence 7 pojišťoven ([postup](./data/README.md#lednová-revize)).
 

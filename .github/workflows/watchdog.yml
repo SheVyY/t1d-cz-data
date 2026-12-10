@@ -1,0 +1,84 @@
+name: Hlídání automatických kontrol
+
+# The other workflows report their own failures, but not a run that never starts: GitHub turns off
+# scheduled workflows after 60 days without repository activity and sometimes skips a schedule.
+on:
+  schedule:
+    - cron: "41 12 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Ověřit, že kontrola zdrojů a zákonů pravidelně běží
+    if: github.repository == 'SheVyY/t1d-cz-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - name: Zkontrolovat stav a poslední běhy, otevřít nebo zavřít issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "[watchdog]: Automatická kontrola zdrojů neběží"
+        run: |
+          set -euo pipefail
+          NOW=$(date +%s)
+          PROBLEMS=""
+          # workflow file : longest allowed gap in hours (the probe runs every 6 h, the legal check weekly)
+          for ENTRY in refresh-data.yml:30 verify-sources.yml:200; do
+            WF=${ENTRY%%:*}
+            MAX_HOURS=${ENTRY##*:}
+            STATE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF" --jq '.state')
+            if [ "$STATE" != "active" ]; then
+              PROBLEMS="${PROBLEMS}- \`${WF}\` je vypnutý (stav \`${STATE}\`). Zapnout: Actions, vybrat workflow, Enable workflow."$'\n'
+              continue
+            fi
+            LAST=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs?event=schedule&per_page=1" \
+              --jq '.workflow_runs[0].created_at // ""')
+            if [ -z "$LAST" ]; then
+              PROBLEMS="${PROBLEMS}- \`${WF}\` zatím nemá žádný plánovaný běh."$'\n'
+              continue
+            fi
+            AGE_HOURS=$(( (NOW - $(date -d "$LAST" +%s)) / 3600 ))
+            if [ "$AGE_HOURS" -gt "$MAX_HOURS" ]; then
+              PROBLEMS="${PROBLEMS}- \`${WF}\` naposledy běžel před ${AGE_HOURS} h (${LAST}), čekal bych nejpozději po ${MAX_HOURS} h."$'\n'
+            fi
+          done
+
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
+          if [ -z "$PROBLEMS" ]; then
+            echo "Obě kontroly běží podle plánu."
+            if [ -n "$EXISTING" ]; then
+              gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "Kontroly znovu běží podle plánu: ${RUN_URL}"
+            fi
+            exit 0
+          fi
+
+          {
+            echo "Plánované kontroly neběží, takže změnu u zdroje dat nebo zákona by nikdo nezachytil."
+            echo
+            printf '%s' "$PROBLEMS"
+            echo
+            echo "Běh hlídání: ${RUN_URL}"
+            echo
+            echo "Issue se zavře samo, až kontroly zase poběží."
+          } > /tmp/watchdog.md
+          cat /tmp/watchdog.md
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/watchdog.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "$TITLE" \
+              --label "data-refresh" \
+              --assignee "SheVyY" \
+              --body-file /tmp/watchdog.md
+          fi

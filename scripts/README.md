@@ -4,7 +4,7 @@ Tenké spouštěcí skripty (každý do 400 logických řádků), které propoju
 
 ## Přehled příkazů
 
-### Stahování a denní kontrola zdrojů
+### Stahování a pravidelná kontrola zdrojů
 
 | Skript              | Příkaz `pnpm`         | Co dělá                                                                                           |
 | ------------------- | --------------------- | ------------------------------------------------------------------------------------------------- |

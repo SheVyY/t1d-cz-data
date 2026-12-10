@@ -2,10 +2,10 @@ name: Kontrola a aktualizace dat ÚZIS a VZP
 
 on:
   schedule:
-    # Denní lehká kontrola (~1 minuta Actions): změnu u zdroje chytí do 24 hodin.
+    # Lehká kontrola každých 6 hodin (~1 minuta Actions, jen hlavičky): změnu u zdroje chytí do 6 hodin.
     # Plné stažení a přepočet se spustí pouze tehdy, když se některý zdroj skutečně změnil.
     # Minuty mimo celou hodinu: GitHub plány na celou hodinu často odkládá o mnoho hodin.
-    - cron: "17 6 * * *"
+    - cron: "17 */6 * * *"
     # Měsíční plná obnova (~40 minut, hlavně roční soubory SÚKL): pojistka pro zdroj, který opraví
     # soubor a nezmění ETag, Last-Modified ani velikost. Řetězec musí sedět s FULL_REFRESH a s
     # timeout-minutes v úloze build (hlídá tests/pipeline/workflow-schedule.test.ts).
@@ -28,8 +28,10 @@ jobs:
     name: Ověřit zdroje a přepočítat T1D data (jen čtení)
     if: github.repository == 'SheVyY/t1d-cz-data'
     runs-on: ubuntu-latest
-    # Plná obnova stahuje všechny roky SÚKL po ~60 MB a potřebuje víc času než denní kontrola (#263).
-    timeout-minutes: ${{ (inputs.force_refresh == true || github.event.schedule == '23 7 1 * *') && 60 || 25 }}
+    # Plná obnova stahuje všechny roky SÚKL po ~60 MB a potřebuje víc času než běžná kontrola (#263).
+    # I běžná změna musí stihnout studenou cache (~25 minut stahování + přepočet), jinak se cache
+    # nikdy neuloží a každý další běh skončí stejně (9. 12. 2026). Krok obnovy má vlastní kratší limit.
+    timeout-minutes: ${{ (inputs.force_refresh == true || github.event.schedule == '23 7 1 * *') && 90 || 60 }}
     permissions:
       contents: read
       issues: read
@@ -45,6 +47,8 @@ jobs:
       needs_narrative_update: ${{ steps.parity.outputs.needs_narrative_update }}
       watch: ${{ steps.probe.outputs.watch }}
       watch_issue: ${{ steps.watch_issue.outputs.number }}
+      reasons: ${{ steps.probe.outputs.reasons }}
+      refreshed: ${{ steps.refresh.outcome == 'success' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,13 +80,18 @@ jobs:
             --json number,title --jq '[.[] | select(.title == env.WATCH_TITLE)] | .[0].number // ""')
           echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # Restore and save are split: the combined action saves only after a fully green job, so one
+      # failed or timed-out run left the next one with a cold cache again.
+      - name: Obnovit stažené zdroje z cache
+        id: raw_cache
         if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .local/raw
-          key: raw-registers-v2-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}
+          key: raw-registers-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-${{ github.run_id }}
           restore-keys: |
-            raw-registers-v2-
+            raw-registers-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-
+            raw-registers-v3-
 
       - name: Instalace Playwright Chromium pro generování OG karet (/tmp/pw)
         if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
@@ -92,12 +101,25 @@ jobs:
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
 
       - name: Stáhnout změněné zdroje a přepočítat data
+        id: refresh
         if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        # Below the job limit, so a slow run fails here and the cache save and the issue still run.
+        timeout-minutes: ${{ env.FULL_REFRESH == 'true' && 75 || 45 }}
         env:
           # The restored cache would otherwise keep a file the probe saw change for up to 30 days.
           FETCH_FORCE: ${{ env.FORCE_MODE != '' && (steps.probe.outputs.changed_ids != '' && format('{0},{1}', env.FORCE_MODE, steps.probe.outputs.changed_ids) || env.FORCE_MODE) || steps.probe.outputs.changed_ids }}
           PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright
         run: pnpm refresh
+
+      # Files are trusted on the next run only when their SHA-256 matches the manifest, so a cache
+      # saved after a failed build is safe; without a manifest the fetch did not finish and nothing is saved.
+      - name: Uložit stažené zdroje do cache (i po selhání)
+        if: always() && steps.refresh.outcome != 'skipped' && hashFiles('.local/raw/manifest.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .local/raw
+          key: ${{ steps.raw_cache.outputs.cache-primary-key }}
+
       - name: Zformátovat výstupy
         if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
         run: pnpm format
@@ -322,7 +344,7 @@ jobs:
           TITLE: "[refresh]: Kontrola zdrojů našla nové soubory nebo nedostupný zdroj"
         run: |
           if [ "$WATCH" != "true" ]; then
-            gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "Dnešní kontrola už nic nenašla."
+            gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "Poslední kontrola už nic nenašla."
             exit 0
           fi
           BODY=/tmp/watch/source-watch.md
@@ -341,7 +363,8 @@ jobs:
   notify-failure:
     name: Upozornit na selhání aktualizace (jedno otevřené issue)
     needs: [build, open-pr, source-watch]
-    if: failure() && github.repository == 'SheVyY/t1d-cz-data'
+    # A timed-out or cancelled job is not a failure() to GitHub, so it needs its own check (9. 12. 2026).
+    if: always() && github.repository == 'SheVyY/t1d-cz-data' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -352,14 +375,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REASONS: ${{ needs.build.outputs.reasons }}
           TITLE: "[refresh]: Automatická aktualizace dat selhala: zkontrolovat zdroje ÚZIS / ČSÚ / VZP / SÚKL"
         run: |
           # The failed step tells where to look: a source, the build, the checks or the PR.
           FAILED=$(gh run view "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json jobs \
-            --jq '[.jobs[] | .name as $job | .steps[]? | select(.conclusion == "failure") | "- \($job): \(.name)"] | join("\n")' || true)
+            --jq '[.jobs[] | .name as $job | .steps[]? | select(.conclusion == "failure" or .conclusion == "cancelled") | "- \($job): \(.name)"] | join("\n")' || true)
           {
-            echo "Běh \`refresh-data.yml\` selhal, data na \`main\` zůstala beze změny."
+            echo "Běh \`refresh-data.yml\` selhal nebo nedoběhl v časovém limitu, data na \`main\` zůstala beze změny."
             echo
+            if [ -n "$REASONS" ] && [ "$REASONS" != "none" ]; then
+              echo "Kontrola zdrojů hlásila změnu: \`${REASONS}\`"
+              echo
+            fi
             echo "Selhalo:"
             echo "${FAILED:-- krok se nepodařilo zjistit, viz odkaz na běh}"
             echo
@@ -369,7 +397,10 @@ jobs:
             echo "- **Kontrola zdrojů:** zdroj neodpovídá nebo vrací něco jiného než dřív."
             echo "- **Stažení a přepočet:** zdroj změnil sloupce, kódy nebo formát, nebo soubor nedorazil celý. Chybová hláška jmenuje soubor a sloupec."
             echo "- **Tvrdá kontrola:** data se spočítala, ale neprošla kontrolou (malé buňky, součty, schémata). Lokálně: \`pnpm refresh && pnpm validate\`."
+            echo "- **Časový limit:** běh nestihl doběhnout. Stažené soubory zůstaly v cache, ruční spuštění (Actions, Run workflow) bývá rychlejší."
             echo "- **Pull Request:** push nebo vytvoření PR."
+            echo
+            echo "Issue se zavře samo, až další obnova dat doběhne."
           } > /tmp/failure.md
           EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
             --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
@@ -382,4 +413,26 @@ jobs:
               --label "data-refresh" \
               --assignee "SheVyY" \
               --body-file /tmp/failure.md
+          fi
+
+  clear-failure:
+    name: Zavřít issue o selhání, když obnova znovu prošla
+    needs: [build, open-pr, source-watch]
+    # Only a run that really rebuilt the data proves the fix; a quiet header check proves nothing.
+    if: always() && github.repository == 'SheVyY/t1d-cz-data' && needs.build.outputs.refreshed == 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Zavřít otevřené issue o selhání
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "[refresh]: Automatická aktualizace dat selhala: zkontrolovat zdroje ÚZIS / ČSÚ / VZP / SÚKL"
+        run: |
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "Obnova dat znovu prošla: ${RUN_URL}"
           fi

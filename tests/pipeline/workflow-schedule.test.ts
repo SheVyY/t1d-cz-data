@@ -32,7 +32,7 @@ test("the monthly full refresh sets FULL_REFRESH and the longer time limit from 
     /FORCE_MODE: .*inputs\.force_refresh == true && 'all' \|\| \(github\.event\.schedule == '([^']+)' && 'monthly'/.exec(
       text
     )?.[1];
-  const timeout = /timeout-minutes: .*github\.event\.schedule == '([^']+)'.*&& 60 \|\| 25/.exec(
+  const timeout = /timeout-minutes: .*github\.event\.schedule == '([^']+)'.*&& 90 \|\| 60/.exec(
     text
   )?.[1];
   assert.ok(full, "FULL_REFRESH reads the monthly cron");
