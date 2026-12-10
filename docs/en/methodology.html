@@ -207,12 +207,12 @@
           <button type="button" class="btn-secondary" data-cite-modal-open>Cite dataset</button>
         </div>
         <nav class="subpage-jump-nav" aria-label="Methodology page sections">
-          <a href="#katalog-dat">45 tables</a>
+          <a href="#katalog-dat">48 tables</a>
           <a href="#github-archive">GitHub archive</a>
           <a href="#pravidla">Rules</a>
           <a href="#press">Press</a>
           <a href="#glossary">Glossary</a>
-          <a href="#pro-analytiky">Downloads &amp; MCP</a>
+          <a href="#pro-analytiky">Downloads</a>
           <a href="#puvod">SHA-256 provenance</a>
           <a href="#privacy-and-accessibility">Privacy &amp; accessibility</a>
         </nav>
@@ -221,15 +221,15 @@
 
     <main id="main" class="wrap">
       <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
-        <h2 id="katalog-heading">Interactive catalog of all 45 tables</h2>
+        <h2 id="katalog-heading">Interactive catalog of all 48 tables</h2>
         <p class="section-intro">
-          Search across all 45 published tables in 6 topic groups, download CSV, JSON, or Parquet
+          Search across all 48 published tables in 6 topic groups, download CSV, JSON, or Parquet
           directly, and copy ready-to-run DuckDB SQL queries and CC BY 4.0 citations.
         </p>
         <div
           class="filter-bar catalog-filter-bar"
           role="search"
-          aria-label="Search all 45 published tables"
+          aria-label="Search all 48 published tables"
         >
           <label class="sr-only" for="catalog-search">Search tables by title or identifier</label>
           <input
@@ -553,10 +553,10 @@
             </div>
             <div class="tech-links">
               <a class="dl-link" href="../../data/excel/t1d-cz-prehled.xlsx" download
-                >Excel Overview (18 sheets)</a
+                >Excel Overview (20 sheets)</a
               >
               <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download
-                >Full Excel Workbook (47 sheets)</a
+                >Full Excel Workbook (51 sheets)</a
               >
               <a class="dl-link" href="./index.html">Interactive &amp; SVG charts</a>
               <a
@@ -836,7 +836,7 @@
       <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
         <h2 id="pro-analytiky-heading">Downloads, open-data standards &amp; SQL quickstart</h2>
         <p class="section-intro">
-          All 45 processed tables (from 118.30M source rows) ship in Excel, UTF-8 CSV, JSON, and
+          All 48 processed tables (from 118.30M source rows) ship in Excel, UTF-8 CSV, JSON, and
           Apache Parquet. Starter scripts for
           <a href="../../examples/duckdb_queries.sql"><code>DuckDB</code></a
           >, <a href="../../examples/analyze_python.py"><code>Python</code></a
@@ -853,10 +853,10 @@
 
         <div class="cta-row">
           <a class="btn-primary" href="../../data/excel/t1d-cz-prehled.xlsx" download>
-            Excel Overview (18 sheets)
+            Excel Overview (20 sheets)
           </a>
           <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download>
-            Full Excel Workbook (47 sheets)
+            Full Excel Workbook (51 sheets)
           </a>
           <a
             class="dl-link"
@@ -882,41 +882,6 @@
           <a class="dl-link" href="../../data/SHA256SUMS">SHA256SUMS</a>
           <a class="dl-link" href="../llms.txt">llms.txt (for AI)</a>
         </div>
-
-        <details class="tech-details" id="mcp">
-          <summary>Read-only MCP server for AI assistants (8 tools over 45 tables)</summary>
-          <div>
-            <p class="section-intro">
-              The repository ships a stateless <strong>read-only MCP server</strong> (<code
-                >MCP 2025-06-18</code
-              >, zero authentication, zero query logging) for Zed, Claude Desktop, Claude Code,
-              Cursor, and Gemini CLI. All 8 tools return exact cohort denominators, methodological
-              caveats, and <code>source_url</code> citations while preserving
-              <code>&lt; 5</code> SDC suppressed <code>null</code> cells, with zero medical advice
-              and zero rankings. General AI tools can also read
-              <a href="../llms.txt"><code>llms.txt</code></a
-              >.
-            </p>
-            <div class="sql-toolbar">
-              <span
-                >Local connection via STDIO (<code>pnpm mcp:stdio</code>) or HTTP (<code
-                  >pnpm mcp:http</code
-                >):</span
-              >
-              <button type="button" class="export-csv-btn" data-copy-target="#mcp-snippet">
-                Copy config
-              </button>
-            </div>
-            <pre tabindex="0"><code id="mcp-snippet">{
-  "mcpServers": {
-    "t1d-cz-data": {
-      "command": "node",
-      "args": ["/path/to/t1d-cz-data/scripts/mcp-server.ts", "--stdio"]
-    }
-  }
-}</code></pre>
-          </div>
-        </details>
 
         <details class="tech-details">
           <summary>DuckDB SQL query over remote Parquet (no local install needed)</summary>
@@ -956,7 +921,7 @@ ORDER BY age;</code></pre>
                 <div>
                   <strong>Public Czech registers</strong>
                   <p>
-                    12 open datasets from 4 registers at ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), CZSO
+                    14 open datasets from 5 registers at ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), CZSO
                     <code>OBY02D</code>, SÚKL (<code>eRecept</code>, <code>DLP</code>), and monthly
                     VZP ČR Group 05 catalogs over an allowlisted HTTPS fetcher.
                   </p>
@@ -976,11 +941,10 @@ ORDER BY age;</code></pre>
               <li>
                 <span class="arch-step-num" aria-hidden="true">03</span>
                 <div>
-                  <strong>Open standards (Parquet, DCAT, MCP)</strong>
+                  <strong>Open standards (Parquet, DCAT)</strong>
                   <p>
-                    45 tables published as CSV, JSON, Apache Parquet, and Excel (18 / 47 sheets),
-                    Frictionless v2, W3C CSVW, NKOD DCAT-AP-CZ, 25 charts (50 SVGs), and a read-only
-                    MCP server.
+                    48 tables published as CSV, JSON, Apache Parquet, and Excel (20 / 51 sheets),
+                    Frictionless v2, W3C CSVW, NKOD DCAT-AP-CZ, and 25 charts (50 SVGs).
                   </p>
                 </div>
               </li>

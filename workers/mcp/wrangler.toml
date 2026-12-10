@@ -5,9 +5,10 @@ compatibility_date = "2026-12-01"
 # the production custom domain mcp.data.sjednickou.cz.
 workers_dev = true
 
-# Cold-parsing 4 MB JSON snapshots (t1d-devices-e10.json, sukl-insulin-dispensing-by-region.json)
-# can exceed the Cloudflare Workers Free tier 10 ms CPU limit; deploy on Cloudflare Workers Paid
-# for production traffic on mcp.data.sjednickou.cz.
+# Not deployed: the public server ships only if people ask for it (#17), and only on the
+# Workers Free plan. Before that, the 2-4 MB tables (t1d-devices-e10.json,
+# sukl-insulin-dispensing-by-region.json) need smaller per-year files, because one cold
+# JSON.parse of them can exceed the Free 10 ms CPU limit.
 
 [vars]
 DATA_BASE_URL = "https://data.sjednickou.cz"

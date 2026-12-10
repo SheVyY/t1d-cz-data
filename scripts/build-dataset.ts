@@ -1,11 +1,14 @@
 // Thin CLI orchestrator for streaming aggregation across all 8 Czech public registers,
 // local SQLite persistence (.local/t1d-cz.sqlite), and deterministic JSON + CSV export (#161).
-import { access, mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
+import { pathExists } from "../src/path-exists.ts";
 import path from "node:path";
 import { exportBuildOutputs, type BuildExportPayload } from "../src/build-outputs.ts";
 import { buildSqliteTableMap } from "../src/build-outputs-extended.ts";
 import { resolveBuildTimestamp } from "../src/build-timestamp.ts";
 import { buildDevicePrescribing } from "../src/device-prescribing-tables.ts";
+import { loadAndBuildMortalitySmr } from "../src/mortality-smr.ts";
+import { loadHospitalCareTables } from "../src/hospital-care-build.ts";
 import { loadCsuMidYearPopulation } from "../src/csu-population.ts";
 import { aggregateCdsNetworksFromNrpzs, writeCdsNetworksOutput } from "../src/cds-networks.ts";
 import { aggregateUzisClinics } from "../src/clinics.ts";
@@ -48,8 +51,7 @@ import { mergeDiabetesTypeOverview } from "../src/uzis-diabetes-types.ts";
 import { aggregateUzisHospSubcodes, EMPTY_NR0440_RESULT } from "../src/uzis-hosp-4char.ts";
 import { aggregateUzisHospitalizations } from "../src/uzis-hospitalizations.ts";
 import { aggregateUzisDevicesByInsurer } from "../src/uzis-insurers.ts";
-import { aggregateUzisNdr } from "../src/uzis-ndr.ts";
-import { emptySexSplit } from "../src/uzis-ndr-sex.ts";
+import { aggregateUzisNdr, emptyNdrAggregate } from "../src/uzis-ndr.ts";
 import { aggregateUzisProcedures } from "../src/uzis-procedures.ts";
 import { aggregateUzisSpecialtyPatients } from "../src/uzis-specialty-patients.ts";
 import { aggregateUzisSpecialtyProcedures } from "../src/uzis-specialty-procedures.ts";
@@ -60,15 +62,6 @@ const ROOT = process.cwd();
 const RAW_DIR = path.join(ROOT, ".local", "raw");
 const OUT_DIR = path.join(ROOT, "data", "processed");
 const SQLITE_PATH = path.join(ROOT, ".local", "t1d-cz.sqlite");
-
-async function fileExists(p: string): Promise<boolean> {
-  try {
-    await access(p);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
@@ -81,7 +74,7 @@ async function main() {
   // Verify every raw file matches its recorded SHA-256 on disk before propagating provenance (#140).
   for (const [id, entry] of Object.entries(rawManifest.files)) {
     const rawFilePath = path.join(RAW_DIR, entry.filename);
-    if (!(await fileExists(rawFilePath))) {
+    if (!(await pathExists(rawFilePath))) {
       throw new Error(
         `Chybí surový soubor ${entry.filename} uvedený v manifest.json pro zdroj ${id}.`
       );
@@ -146,24 +139,7 @@ async function main() {
     path.join(RAW_DIR, "uzis-nr-18-01.csv.gz"),
     "NDR NR-18-01",
     aggregateUzisNdr,
-    {
-      rowsScanned: 0,
-      years: [],
-      byYearCohort: [],
-      byRegionYearCohort: [],
-      transitionByAge: [],
-      transitionCohort: [],
-      byDistrictLatest: [],
-      byAgeSexTech: [],
-      youthOnsetByYear: [],
-      byPediatricAgeBand: [],
-      onsetByAge: [],
-      onsetByAgeAnnualRaw: [],
-      strictInsulinOnly: [],
-      adjunctTherapy: [],
-      regionEspAgeCounts: new Map<string, number[]>(),
-      ...emptySexSplit(),
-    }
+    emptyNdrAggregate()
   );
   if (ndr.rowsScanned > 0) {
     assertMinimumRows(ndr.byYearCohort.length, 20, "ÚZIS NDR NR-18-01");
@@ -230,6 +206,7 @@ async function main() {
     for (const r of hospSubcodes.pregnancyRows) HospPregnancyO24RowSchema.parse(r);
   }
   console.log(`  ok (${hospSubcodes.rowsScanned.toLocaleString("cs-CZ")} řádků)`);
+  const hospitalCare = await loadHospitalCareTables(RAW_DIR);
 
   console.log(
     "[9/13] Streamuji ÚZIS NR-04-30 (úhrady a balení pomůcek sk. 05 podle 7 zdravotních pojišťoven)…"
@@ -305,6 +282,7 @@ async function main() {
     csu.czByYearAgeSex.size > 0 && ndr.onsetByAgeAnnualRaw.length > 0
       ? buildOnsetRatesByAgeSex(ndr.onsetByAgeAnnualRaw, csu.czByYearAgeSex)
       : [];
+  const mortalitySmr = await loadAndBuildMortalitySmr(RAW_DIR, ndr.strictMortalityRaw);
 
   const specialtyProcs = await loadOptionalSource(
     path.join(RAW_DIR, "uzis-nr-04-78.csv.gz"),
@@ -369,7 +347,7 @@ async function main() {
   const generatedAt = resolveBuildTimestamp(rawManifest, process.env);
   const provenanceSources = { ...rawManifest.files };
   const sourcesCatalogPath = path.join(ROOT, "sources.json");
-  if (await fileExists(sourcesCatalogPath)) {
+  if (await pathExists(sourcesCatalogPath)) {
     const catalog = SourcesCatalogSchema.parse(
       JSON.parse(await readFile(sourcesCatalogPath, "utf8"))
     );
@@ -407,6 +385,8 @@ async function main() {
     regionalRatesEsp,
     districtRatesLatest,
     onsetRatesByAgeSex,
+    mortalitySmr: mortalitySmr.rows,
+    ...hospitalCare,
     specialtyProcs,
     specialtyPatients,
     deviceCommuting,

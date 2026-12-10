@@ -221,18 +221,13 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
     {
       href: `${safeRoot}/data/excel/t1d-cz-data.xlsx`,
       label: isEn ? "Full Excel" : "Kompletní Excel",
-      meta: isEn ? "44 sheets" : "44 listů",
+      meta: isEn ? "All tables" : "Všechny tabulky",
       download: true,
     },
     {
       href: `${docsBase}/vzp-feed.xml`,
       label: isEn ? "VZP changes RSS" : "RSS změn VZP",
       meta: "Atom feed",
-    },
-    {
-      href: `${methodHref}#mcp`,
-      label: isEn ? "MCP server" : "MCP server pro AI",
-      meta: isEn ? "42 tables" : "42 tabulek",
     },
     {
       href: `${docsBase}/llms.txt`,

@@ -5,7 +5,7 @@ import {
   VZP_MANUFACTURER_LABELS,
   type DeviceCategory,
 } from "./classify.ts";
-import { escapeXml } from "./text-format.ts";
+import { escapeXml, formatCzk } from "./text-format.ts";
 import type { VzpDeviceRow } from "./vzp.ts";
 
 export const WATCHED_ECOSYSTEM_CATEGORIES: readonly DeviceCategory[] = [
@@ -187,9 +187,6 @@ export function findUnmappedWatchedManufacturers(
   return [...found.values()].sort((a, b) => a.vyr_code.localeCompare(b.vyr_code));
 }
 
-const fmtCzk = (v: number | null) =>
-  v === null ? "-" : `${v.toLocaleString("cs-CZ", { maximumFractionDigits: 2 })} Kč`;
-
 const FIELD_LABELS_CS: Record<VzpFieldDelta["field"], string> = {
   name: "název",
   supplement: "doplněk",
@@ -278,7 +275,7 @@ export function renderVzpDiffMarkdown(
       "| --- | --- | --- | --- | --- | --- | --- | --- | ---: | ---: |",
       ...diff.added.map(
         (r) =>
-          `| \`${escapeMarkdownCell(r.vzp_code)}\` | \`${escapeMarkdownCell(r.reimbursement_group || "-")}\` | ${DEVICE_CATEGORY_LABELS_CS[r.category]} | ${escapeMarkdownCell(r.name)} | ${escapeMarkdownCell(r.supplement || "-")} | ${escapeMarkdownCell(r.prescription_limit || "-")} | ${escapeMarkdownCell(r.unit || "-")} | ${escapeMarkdownCell(r.distributor || r.manufacturer || "-")} | ${fmtCzk(r.reimbursement_czk)} | ${fmtCzk(r.max_copay_czk)} |`
+          `| \`${escapeMarkdownCell(r.vzp_code)}\` | \`${escapeMarkdownCell(r.reimbursement_group || "-")}\` | ${DEVICE_CATEGORY_LABELS_CS[r.category]} | ${escapeMarkdownCell(r.name)} | ${escapeMarkdownCell(r.supplement || "-")} | ${escapeMarkdownCell(r.prescription_limit || "-")} | ${escapeMarkdownCell(r.unit || "-")} | ${escapeMarkdownCell(r.distributor || r.manufacturer || "-")} | ${formatCzk(r.reimbursement_czk)} | ${formatCzk(r.max_copay_czk)} |`
       )
     );
   }
@@ -292,7 +289,7 @@ export function renderVzpDiffMarkdown(
       "| --- | --- | --- | --- | --- | ---: |",
       ...diff.removed.map(
         (r) =>
-          `| \`${escapeMarkdownCell(r.vzp_code)}\` | ${DEVICE_CATEGORY_LABELS_CS[r.category]} | ${escapeMarkdownCell(r.name)} | ${escapeMarkdownCell(r.supplement || "-")} | ${escapeMarkdownCell(r.manufacturer || "-")} | ${fmtCzk(r.reimbursement_czk)} |`
+          `| \`${escapeMarkdownCell(r.vzp_code)}\` | ${DEVICE_CATEGORY_LABELS_CS[r.category]} | ${escapeMarkdownCell(r.name)} | ${escapeMarkdownCell(r.supplement || "-")} | ${escapeMarkdownCell(r.manufacturer || "-")} | ${formatCzk(r.reimbursement_czk)} |`
       )
     );
   }
@@ -312,7 +309,7 @@ export function renderVzpDiffMarkdown(
               d.field === "max_price_czk" ||
               d.field === "reimbursement_czk" ||
               d.field === "reimbursement_tier2_czk"
-                ? fmtCzk(v as number | null)
+                ? formatCzk(v as number | null)
                 : escapeMarkdownCell(String(v ?? "-"));
             return `${label}: ${formatVal(d.before)} → ${formatVal(d.after)}`;
           })
@@ -382,7 +379,7 @@ export function renderVzpAtomFeed(
     summaryLines.push(
       `Novinky: ${diff.added
         .slice(0, 8)
-        .map((r) => `${r.vzp_code} ${r.name} (${fmtCzk(r.reimbursement_czk)})`)
+        .map((r) => `${r.vzp_code} ${r.name} (${formatCzk(r.reimbursement_czk)})`)
         .join("; ")}.`
     );
   }
@@ -401,7 +398,7 @@ export function renderVzpAtomFeed(
   // 2. Individual entries for newly added items
   for (const r of diff.added) {
     const title = `Nově hrazeno VZP (${currLabel}): ${r.name} (${r.vzp_code})`;
-    const body = `${DEVICE_CATEGORY_LABELS_CS[r.category]} · ÚHS ${r.reimbursement_group || "-"} · výrobce ${r.manufacturer_name || r.manufacturer || "-"} · úhrada ${fmtCzk(r.reimbursement_czk)} · max. doplatek ${fmtCzk(r.max_copay_czk)}${r.supplement ? ` · ${r.supplement}` : ""}.`;
+    const body = `${DEVICE_CATEGORY_LABELS_CS[r.category]} · ÚHS ${r.reimbursement_group || "-"} · výrobce ${r.manufacturer_name || r.manufacturer || "-"} · úhrada ${formatCzk(r.reimbursement_czk)} · max. doplatek ${formatCzk(r.max_copay_czk)}${r.supplement ? ` · ${r.supplement}` : ""}.`;
     const entryUrl = POMUCKY_CATALOG_TAB_CATEGORIES.has(r.category) ? siteUrl : reportUrl;
     entries.push(
       [
@@ -419,7 +416,7 @@ export function renderVzpAtomFeed(
   // 3. Individual entries for removed items
   for (const r of diff.removed) {
     const title = `Vyřazeno z úhrad VZP (${currLabel}): ${r.name} (${r.vzp_code})`;
-    const body = `${DEVICE_CATEGORY_LABELS_CS[r.category]} · výrobce ${r.manufacturer_name || r.manufacturer || "-"} · původní úhrada ${fmtCzk(r.reimbursement_czk)}.`;
+    const body = `${DEVICE_CATEGORY_LABELS_CS[r.category]} · výrobce ${r.manufacturer_name || r.manufacturer || "-"} · původní úhrada ${formatCzk(r.reimbursement_czk)}.`;
     entries.push(
       [
         "  <entry>",

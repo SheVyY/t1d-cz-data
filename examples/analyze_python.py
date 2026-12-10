@@ -1,7 +1,7 @@
 """Ukázka rychlé analýzy dat t1d-cz-data v Pythonu (pandas / pyarrow).
 
 Instalace: pip install pandas pyarrow
-Spuštění z kořene repozitáře: python examples/analyze_python.py
+Spuštění z kořene repozitáře: python3 examples/analyze_python.py
 """
 
 from pathlib import Path

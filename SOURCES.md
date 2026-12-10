@@ -17,9 +17,11 @@ flowchart TD
         NR46["ÚZIS NRHZS NR-04-46\nDojíždění za ZP 2021–2025\n(okres bydliště vs. předepsání)"]
         NR68["ÚZIS NRHZS NR-04-68\nPreskripce pump a CGM 2025–2026\n(kraj a typ pracoviště, pojištěnec-měsíce)"]
         NR40["ÚZIS NRHZS NR-04-40\n4znakové akutní hosp. 2010–2025\n(DKA E10.1, kóma E10.0, 6,9 mil. ř.)"]
+        NR2301["ÚZIS NRIP NR-23-01\nIntenzivní péče 2010–2025\n(dny JIP a ARO u E10)"]
+        NR0409["ÚZIS NRHZS NR-04-09\nDélka pobytu 2010–2025\n(fakultní a ostatní nemocnice)"]
         NR30["ÚZIS NRHZS NR-04-30\nÚhrady 7 pojišťoven 2021–2025\n(sk. 05 v Kč, 2,63 mil. ř.)"]
         NRPZS["ÚZIS NRPZS NR-01-06\nPracoviště diabetologie\n(814 míst, 28 dětských)"]
-        CSU["ČSÚ DataStat OBY02D\nDemografie 2010–2025\n(14 krajů, 77 okresů, ESP 2013)"]
+        CSU["ČSÚ DataStat OBY02D + OBY04BCR\nDemografie a úmrtnostní tabulky 2010–2025\n(ESP 2013, míry na 100 000, SMR)"]
         VZP["VZP ČR PZT skupina 05\nAktuální + předchozí + 2021–2025\n(úhrady, UHS, historický překlad)"]
         SUKL["SÚKL eRecept + DLP\nVýdej inzulinu a glukagonu 2018–2026\n(balení po krajích, ATC A10A/H04AA)"]
     end
@@ -49,6 +51,8 @@ flowchart TD
     NR46 --> POL
     NR68 --> POL
     NR40 --> POL
+    NR2301 --> POL
+    NR0409 --> POL
     NR30 --> POL
     NRPZS --> POL
     CSU --> POL
@@ -81,6 +85,7 @@ flowchart TD
 | `uzis-nr-04-68` (+ lokální archivy `YYYY`) | ÚZIS ČR (NRHZS)  | 2025–2026 | čtvrtletně          | `quarterly` (TTL 7 dní)   | Volný přístup (`data.gov.cz`)                                                                                                                                                                            | Pumpy a CGM u `E10` po měsících a předepisujících pracovištích (137 MB `.gz`, klouzavých 24 měsíců); rok, který ÚZIS ze živého souboru vyřadí, doplní volitelný lokální archiv `uzis-nr-04-68-YYYY.csv.gz` (najde se podle názvu) bez dvojího sčítání (#222); publikováno jen po krajích a typech pracoviště, bez IČP, IČZ a IČO |
 | `uzis-nr-01-06`                            | ÚZIS ČR (NRPZS)  | aktuální  | měsíčně             | `monthly` (TTL 24 h)      | Volný přístup (`data.gov.cz`)                                                                                                                                                                            | Mapa 814 diabetologických pracovišť (806 dospělých, 28 s přesným oborem dětské endokrinologie a diabetologie, 20 smíšených) po 14 krajích i 77 okresech ČR + párování 5 garantovaných sítí ČDS ČLS JEP (`t1d-cds-networks-by-region`).                                                                                           |
 | `csu-oby02d`                               | ČSÚ (DataStat)   | 2010–2025 | ročně               | `yearly` (TTL 30 dní)     | Volný přístup (`data.gov.cz` / [zák. č. 89/1995 Sb.](https://e-sbirka.gov.cz/sb/1995/89))                                                                                                                | Střední stav obyvatel k 1. 7. podle pětiletých věkových skupin pro ČR, 14 krajů (`NUTS-3`) a 77 okresů (`LAU-1`); jmenovatel pro přepočty na 100 000 obyvatel a přímou standardizaci ESP 2013.                                                                                                                                   |
+| `csu-oby04bcr`                             | ČSÚ (DataStat)   | 2010–2025 | ročně               | `yearly` (TTL 30 dní)     | Volný přístup (`data.gov.cz` / [zák. č. 89/1995 Sb.](https://e-sbirka.gov.cz/sb/1995/89))                                                                                                                | Národní úmrtnostní tabulky za ČR podle jednoletého věku (`0–105+`) a pohlaví (`qx` `5500UT`, `Px` `9379UT`): srovnávací pravděpodobnosti úmrtí pro výpočet standardizovaného poměru úmrtnosti (`SMR`) přísné kohorty NDR.                                                                                                        |
 | `vzp-pzt-poukaz` + `prev` + `2025`–`2021`  | VZP ČR           | 2021–2026 | měsíčně (k 1.)      | `monthly` / `immutable`   | Provozní katalog (§ 2 odst. 1 a § 14c [zák. 106/1999 Sb.](https://e-sbirka.gov.cz/sb/1999/106), [48/1997 Sb.](https://e-sbirka.gov.cz/sb/1997/48) a [288/2025 Sb.](https://e-sbirka.gov.cz/sb/2025/288)) | Aktuální úhrady sk. 05 (`UHR1`/`UHR2`, `MJD`, `LIM1`, `UDO`), roční limity ÚHS 2026 s DPH, historický překlad 2021–2025 a měsíční přehled změn (Seed URL v `sources.json`, aktuální verze v `provenance.json`).                                                                                                                  |
 | `sukl-erecept-vydej` + `sukl-dlp`          | SÚKL             | 2018–2026 | měsíčně             | `monthly` (ETag)          | Uvést SÚKL jako zdroj, nezměnit význam dat ([podmínky](https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat))                                                                                      | Vydaná balení inzulinu a glukagonu v lékárnách podle kraje. Roční soubory eRecept se spojují s číselníkem léčiv DLP, který určuje ATC skupinu (`A10A` inzulin, `H04AA` glukagon).                                                                                                                                                |
 
@@ -117,7 +122,7 @@ Automatizované stahování je navrženo tak, aby nezatěžovalo servery ÚZIS, 
 
 ## 4. Co se stane, když zdroj změní data
 
-Lehká kontrola běží každý den v 6:17 UTC. Žádná změna u zdroje nezůstane bez reakce: buď vznikne pull request, nebo issue. Jednou měsíčně (1. den v 7:23 UTC) se navíc živé zdroje stáhnou znovu (`FETCH_FORCE=monthly`) a vše se přepočítá, i když kontrola žádnou změnu nehlásí; uzavřené roční soubory eReceptu SÚKL starší než aktuální a předchozí rok se touto pojistkou přetahují jen čtvrtletně (leden, duben, červenec, říjen), zatímco jakákoli změna hlaviček v denní kontrole je stáhne okamžitě. To zachytí opravu souboru, u které zdroj nezmění hlavičky ani velikost, bez zbytečného opakovaného stahování stovek MB každý měsíc. Uzavřené archivy s pevným otiskem SHA-256 se znovu nestahují.
+Lehká kontrola běží každých 6 hodin (0:17, 6:17, 12:17 a 18:17 UTC). Žádná změna u zdroje nezůstane bez reakce: buď vznikne pull request, nebo issue. Jednou měsíčně (1. den v 7:23 UTC) se navíc živé zdroje stáhnou znovu (`FETCH_FORCE=monthly`) a vše se přepočítá, i když kontrola žádnou změnu nehlásí; uzavřené roční soubory eReceptu SÚKL starší než aktuální a předchozí rok se touto pojistkou přetahují jen čtvrtletně (leden, duben, červenec, říjen), zatímco jakákoli změna hlaviček v běžné kontrole je stáhne okamžitě. To zachytí opravu souboru, u které zdroj nezmění hlavičky ani velikost, bez zbytečného opakovaného stahování stovek MB každý měsíc. Uzavřené archivy s pevným otiskem SHA-256 se znovu nestahují.
 
 | Co se u zdroje stalo                                                                                    | Reakce                                                                                                                                       |
 | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -128,6 +133,28 @@ Lehká kontrola běží každý den v 6:17 UTC. Žádná změna u zdroje nezůst
 | Uzavřený roční archiv má u zdroje jiný obsah                                                            | Stejné issue; schválení = nový otisk `sha256` v `sources.json`, další běh archiv stáhne znovu                                                |
 | V lednu chybí závěrečný číselník VZP za minulý rok                                                      | Stejné issue s návodem přidat zdroj `vzp-pzt-RRRR`                                                                                           |
 | Zdroj je nedostupný nebo se přesunul                                                                    | Stejné issue; když zdroj znovu odpovídá a nic jiného nezbývá, issue se samo zavře                                                            |
-| Zákon nebo citovaná stránka má nové znění                                                               | Měsíční kontrola (`verify-sources.yml`) otevře issue „[verify]: …“                                                                           |
+| Zákon nebo citovaná stránka má nové znění                                                               | Týdenní kontrola v pondělí (`verify-sources.yml`) otevře issue „[verify]: …“                                                                 |
+| Obnova selže nebo nestihne časový limit                                                                 | Issue „[refresh]: …“ jmenuje krok i hlášenou změnu; stažené soubory zůstanou v cache a issue se zavře, až obnova znovu projde                |
+| Plánované kontroly přestanou běžet (GitHub je vypne nebo vynechá)                                       | Denní hlídání (`watchdog.yml`) otevře issue „[watchdog]: …“ a zavře ho, až kontroly zase běží                                                |
 
 Kód nemá v sobě napevno žádný rok: nové roky, měsíce a soubory se poznají samy. Počty řádků jednotlivých registrů v README a na webu dopočítává `pnpm sync:docs`; nový registr v takovém textu je potřeba přidat do `REGISTER_ROW_COUNTERS` v `src/inventory-sync.ts` (test na to upozorní).
+
+## 5. Kdy zdroje obvykle vycházejí
+
+Zjištěno 10. 12. 2026 z hlaviček `Last-Modified` a výpisů složek, nic se nestahovalo. Časy jsou v UTC. Kde je jen jedno nebo dvě pozorování, je to odhad, ne pravidlo.
+
+| Zdroj                                | Obvykle vychází                                                         | Pozorováno                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `uzis-nr-01-06`                      | 1. den v měsíci v 6:06, i o víkendu                                     | každý měsíc od února 2026; dříve 6:46 až 10:28, dvakrát o 1 až 2 dny později   |
+| `vzp-pzt-poukaz`                     | 27. až 31. den nebo 1. až 2. den měsíce, mezi 9:00 a 12:30              | 2022 až 2026; 1 až 3 opravy ročně uprostřed měsíce; čísla verzí občas přeskočí |
+| `sukl-erecept-vydej`                 | kolem 9. dne v měsíci večer (17:56, 18:32)                              | odhad ze 2 pozorování; staré roky SÚKL 25. 8. 2026 přepsal všechny najednou    |
+| `sukl-dlp`                           | 25. až 27. den v měsíci odpoledne, každý měsíc pod novou adresou        | 2026; v červnu a červenci navíc opravy; za prosinec 2025 soubor nenalezen      |
+| `uzis-nr-04-82`, `-68`, `-80`, `-77` | nepravidelně: konec ledna až začátek února, červenec, říjen až listopad | data končí asi 4 měsíce před vydáním; jarní vydání nenalezeno                  |
+| `uzis-nr-18-01`                      | červenec                                                                | 9. 7. 2026, data za předchozí rok                                              |
+| nemocniční a výkonové sady `NR-04-*` | listopad                                                                | 4. až 18. 11. 2026; archivy 2010 až 2019 přepsané 11. 8. 2026                  |
+| `uzis-nr-05-01`                      | podle loňska konec října                                                | poslední soubor 31. 10. 2025, do 10. 12. 2026 nový nevyšel                     |
+| `csu-oby02d`, `csu-oby04bcr`         | podzim, v 6:01 pražského času                                           | odhad z 1 pozorování: 16. 9. a 27. 10. 2026                                    |
+
+Kontrola každých 6 hodin tomu stačí: měsíční soubor ÚZIS zachytí 11 minut po vydání, ostatní do 6 hodin. Hustší kontroly by u měsíčních a ročních dat nic nezměnily.
+
+U čtyř měsíčních zdrojů (první čtyři řádky tabulky) denní kontrola hlídá i opak: když nový soubor nevyjde do 35 dní u `uzis-nr-01-06` nebo do 40 dní u ostatních, otevře úkol. Lhůty jsou v `src/source-overdue.ts`.

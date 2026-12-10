@@ -478,6 +478,20 @@
       "etag": "\"6aaa14a8-ba5718d\"",
       "fetchedAt": "2026-12-01T10:55:24.003Z"
     },
+    "csu-oby04bcr": {
+      "sourceId": "csu-oby04bcr",
+      "name": "ČSÚ DataStat OBY04BCR: Úmrtnostní tabulky za ČR podle věku a pohlaví (1920–2025)",
+      "publisher": "Český statistický úřad (ČSÚ)",
+      "license": "Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138)",
+      "filename": "csu-oby04bcr.csv",
+      "url": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
+      "finalUrl": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
+      "bytes": 28379980,
+      "sha256": "b9534272718a1b0292b9ac1ce2d2c6e53913624a78bfc5b5e82fd2424ab20dbf",
+      "lastModified": "Tue, 27 Oct 2026 05:01:03 GMT",
+      "etag": "\"6ae0300f-1b10b4c\"",
+      "fetchedAt": "2026-12-10T09:03:41.203Z"
+    },
     "vzp-pzt-poukaz": {
       "sourceId": "vzp-pzt-poukaz",
       "name": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05)",
@@ -701,6 +715,34 @@
       "lastModified": "Fri, 27 Nov 2026 18:45:45 GMT",
       "etag": "\"94cd08-6614677cfed44\"",
       "fetchedAt": "2026-12-05T00:36:35.802Z"
+    },
+    "uzis-nr-23-01": {
+      "sourceId": "uzis-nr-23-01",
+      "name": "ÚZIS NRIP NR-23-01: Hospitalizační případy akutní a intenzivní péče a jejich charakteristiky (2010–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "CC BY 4.0",
+      "filename": "uzis-nr-23-01.csv.gz",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz",
+      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz",
+      "bytes": 11937090,
+      "sha256": "258e455c4f9b101b9a7375ba20f7a0185f06c5ca5fc205fa678281225dd7f017",
+      "lastModified": "Wed, 04 Nov 2026 10:01:37 GMT",
+      "etag": "\"b62542-65f7076f4e240\"",
+      "fetchedAt": "2026-12-10T10:31:03.748Z"
+    },
+    "uzis-nr-04-09": {
+      "sourceId": "uzis-nr-04-09",
+      "name": "ÚZIS NRHZS NR-04-09: Hospitalizační případy akutní lůžkové péče dle typu zařízení (2010–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "CC BY 4.0",
+      "filename": "uzis-nr-04-09.csv.gz",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
+      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
+      "bytes": 31042810,
+      "sha256": "ac43f8b242d915082ba4b9c253e8658bbd11995f635d32e97b041ace3dc5815f",
+      "lastModified": "Mon, 09 Nov 2026 12:37:52 GMT",
+      "etag": "\"1d9acfa-65fd73af4e800\"",
+      "fetchedAt": "2026-12-10T10:31:06.484Z"
     }
   }
 }

@@ -17,7 +17,7 @@ This project is not meant to be a solo effort. I welcome every factual comment, 
 
 ### Path B: Data analysis without Node.js (data analysts and journalists)
 
-All 45 tables are already computed in `data/parquet/`, `data/processed/` (UTF-8 CSV) and in Excel (`data/excel/t1d-cz-prehled.xlsx` with 18 sheets and `data/excel/t1d-cz-data.xlsx` with 47 sheets, both with a `Slovníček sloupců` sheet that explains the columns). For a quick start, copy queries from [`examples/duckdb_queries.sql`](./examples/duckdb_queries.sql), [`examples/analyze_python.py`](./examples/analyze_python.py) or [`examples/analyze_r.R`](./examples/analyze_r.R).
+All 48 tables are already computed in `data/parquet/`, `data/processed/` (UTF-8 CSV) and in Excel (`data/excel/t1d-cz-prehled.xlsx` with 20 sheets and `data/excel/t1d-cz-data.xlsx` with 51 sheets, both with a `Slovníček sloupců` sheet that explains the columns). For a quick start, copy queries from [`examples/duckdb_queries.sql`](./examples/duckdb_queries.sql), [`examples/analyze_python.py`](./examples/analyze_python.py) or [`examples/analyze_r.R`](./examples/analyze_r.R).
 
 ### Path C: Local development in 2 minutes (developers)
 
@@ -32,8 +32,8 @@ pnpm validate       # tests + coverage floor + TypeScript + Prettier (about 15 s
 ```
 
 - **To change code, tests, documentation, the website (`docs/`) or charts, you do not need the raw ÚZIS data.** The processed tables are in the repository, so `pnpm validate` and `pnpm render:charts` run offline right away.
-- **Only when you change how raw ÚZIS, VZP or SÚKL registers are parsed:** run `pnpm refresh` (it downloads about 1.5 GB of official files into `.local/raw/`, roughly 750 MB for ÚZIS and VZP alone, at a polite pace and recomputes all 45 tables, the standards, the reports and the SVG charts). To check for source changes without downloading, use `pnpm probe:sources`.
-- **When you change a schema in `src/schemas.ts`:** run `pnpm export:standards` (it regenerates CSVW, `datapackage.json`, `catalog.dcat.jsonld`, Parquet, Excel and `data/SHA256SUMS`).
+- **Only when you change how raw ÚZIS, VZP or SÚKL registers are parsed:** run `pnpm refresh` (it downloads about 1.5 GB of official files into `.local/raw/`, roughly 750 MB for ÚZIS and VZP alone, at a polite pace and recomputes all 48 tables, the standards, the reports and the SVG charts). To check for source changes without downloading, use `pnpm probe:sources`.
+- **When you change a schema in `src/schemas-*.ts`:** run `pnpm export:standards` (it regenerates CSVW, `datapackage.json`, `catalog.dcat.jsonld`, Parquet, Excel and `data/SHA256SUMS`).
 - **When you change a chart in `visualizations/*.vl.json`:** run `pnpm render:charts`.
 - **Live check of laws and external facts:** run `pnpm verify:sources` (it checks the current wording and the cited sections on `e-sbirka.gov.cz` and EUR-Lex, and the content of key external pages).
 - **Secret scan:** if you have `gitleaks` installed, you can run `pnpm scan:secrets` (optional; CI always runs it).
@@ -42,9 +42,9 @@ pnpm validate       # tests + coverage floor + TypeScript + Prettier (about 15 s
 
 ## Stable contract for data reusers
 
-External websites, analyses and apps can read selected files directly and check them against `data/SHA256SUMS`. The files, fields, cohorts and constants in the contract are stable within version `v1.x`. A rename needs a new major version `v2.0`. A type change, or a field that may newly be `null`, is a breaking change: it is listed in `CHANGELOG.md` and the specification `tests/contract-spec.ts` changes with it. Removed columns receive at least one minor deprecation release before removal, and every substantive correction to a published figure is announced in `DATA_CHANGELOG.md` and release notes.
+External websites, analyses and apps can read selected files directly and check them against `data/SHA256SUMS`. The files, fields, cohorts and constants in the contract are stable within version `v1.x`. A rename needs a new major version `v2.0`. A type change, or a field that may newly be `null`, is a breaking change: it is listed in `CHANGELOG.md` and the specification `tests/contracts/contract-spec.ts` changes with it. Removed columns receive at least one minor deprecation release before removal, and every substantive correction to a published figure is announced in `DATA_CHANGELOG.md` and release notes.
 
-The full list of files and fields is kept in one place, in the [Czech version of this file](./CONTRIBUTING.md#stabilní-kontrakt-pro-externí-odběratele-dat). It is generated from `tests/contract-spec.ts`, and the file paths, field names and types are the same in every language.
+The full list of files and fields is kept in one place, in the [Czech version of this file](./CONTRIBUTING.md#stabilní-kontrakt-pro-externí-odběratele-dat). It is generated from `tests/contracts/contract-spec.ts`, and the file paths, field names and types are the same in every language.
 
 **Suggested short credit line for websites and articles (CC BY 4.0):**
 
@@ -67,7 +67,7 @@ Every contribution goes through automated CI checks and a manual review by the m
 6. **Method and writing rules:**
    - Never add up unique patients (`rok_kod_vek`, `rok_kod_doklad_diagnoza`, `pocet_pacientu`) across different codes, medicines or procedures.
    - Never add rankings of specific clinics or treatment advice.
-   - Register every new output table in `src/schemas.ts` and run `pnpm export:standards`.
+   - Register every new output table in the matching `src/schemas-<domain>.ts` (add a new file to `src/schemas.ts`) and run `pnpm export:standards`.
    - Write plainly and clearly, without stock phrases (checked by `tests/quality/editorial-quality.test.ts`).
 
 ## 4. Standard for commits, comments and tests

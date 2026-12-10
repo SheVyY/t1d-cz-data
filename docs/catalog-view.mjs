@@ -373,7 +373,17 @@ export function initCatalogExplorer({
     });
   };
 
-  if (searchInput) searchInput.addEventListener("input", renderAll);
+  // Descriptions live in datapackage.json, loaded lazily. Without this, a search such as "DKA"
+  // finds nothing until someone happens to open a table, so load it on the first query.
+  const onSearchInput = () => {
+    renderAll();
+    if (!dpMap && searchInput?.value.trim()) {
+      loadDatapackage().then((map) => {
+        if (map) renderAll();
+      });
+    }
+  };
+  if (searchInput) searchInput.addEventListener("input", onSearchInput);
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       if (searchInput) searchInput.value = "";
@@ -425,8 +435,8 @@ export function initCatalogExplorer({
     .catch(() => {
       if (countEl) {
         countEl.textContent = isEn
-          ? "Open this page over HTTP to browse all 42 tables."
-          : "Pro interaktivní katalog 42 tabulek otevřete stránku přes HTTP.";
+          ? "Open this page over HTTP to browse all tables."
+          : "Pro interaktivní katalog všech tabulek otevřete stránku přes HTTP.";
       }
     });
 }

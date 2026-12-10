@@ -470,6 +470,7 @@ export {
   NdrTransitionCohortRowSchema,
   SpecialtyPatientRowSchema,
 } from "./contracts-extended.ts";
+export { HospitalStayRowSchema, IntensiveCareRowSchema } from "./contracts-hospital-care.ts";
 
 export type HeaderRequirement = string | readonly string[];
 

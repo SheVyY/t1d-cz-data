@@ -376,7 +376,7 @@ async function collectTsFiles(baseDir: string, relPrefix = ""): Promise<string[]
 
 test("src/ modules (<= 580 SLOC), scripts/ CLI orchestrators (<= 400 SLOC), and tests/ suites (<= 550 SLOC) stay compact and modular (#161)", async () => {
   const srcDir = path.join(ROOT, "src");
-  const srcFiles = (await collectTsFiles(srcDir)).filter((f) => f !== "schemas.ts");
+  const srcFiles = await collectTsFiles(srcDir);
   for (const file of srcFiles) {
     const sloc = countLogicalLines(await readFile(path.join(srcDir, file), "utf8"));
     assert.ok(

@@ -30,8 +30,8 @@ import {
   type McpToolResult,
 } from "./mcp-helpers.ts";
 import { toolQueryDataset } from "./mcp-query-tool.ts";
+import { toolFindClinics } from "./mcp-market-clinics.ts";
 import {
-  toolFindClinics,
   toolGetSuklDispensing,
   toolGetVzpChangelog,
   toolSearchVzpDevices,
@@ -139,7 +139,6 @@ async function toolListDatasets(
       row_count: ds.rowCount,
       time_range: formatTimeRangeEn(ds.timeRange),
       sdc_mode: ds.sdcModeCs,
-      parquet_url: portalUrl(`data/parquet/${ds.name}.parquet`),
       ...(includeDetails
         ? {
             title_cs: ds.titleCs,
@@ -147,6 +146,7 @@ async function toolListDatasets(
             methodology_note_cs: schemaNote(ds.name),
             json_url: portalUrl(`data/processed/${ds.name}.json`),
             csv_url: portalUrl(`data/processed/${ds.name}.csv`),
+            parquet_url: portalUrl(`data/parquet/${ds.name}.parquet`),
           }
         : {}),
     };
@@ -158,6 +158,8 @@ async function toolListDatasets(
       dataset: "summary-metrics",
       license: MCP_LICENSE,
       source_url: portalUrl("data/CATALOG.md"),
+      // One pattern instead of a URL per entry keeps the full listing under the 16 KB guard.
+      parquet_url_pattern: portalUrl("data/parquet/{name}.parquet"),
       data_generated_at: extractDataGeneratedAt(metrics),
       caveats: [
         "Pass include_details=true or query a specific table via t1d_query_dataset to read full methodological caveats before citing counts.",

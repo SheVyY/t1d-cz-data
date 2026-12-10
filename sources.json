@@ -100,6 +100,34 @@
       "t1dFilter": "hlavní 4znaková diagnóza akutní hospitalizace zdg = E100–E109 (kóma E10.0, DKA E10.1, ledvinné/oční/neurologické/cévní komplikace E10.2–E10.5, bez komplikací E10.9)"
     },
     {
+      "id": "uzis-nr-23-01",
+      "name": "ÚZIS NRIP NR-23-01: Hospitalizační případy akutní a intenzivní péče a jejich charakteristiky (2010–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "landingPageUrl": "https://www.nzip.cz/data/2225-hospitalizacni-pripady-akutni-intezivni-pece-otevrena-data",
+      "format": "csv.gz",
+      "cadence": "ročně",
+      "fetchPolicy": "yearly",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz",
+      "metadataUrl": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv-metadata.json",
+      "t1dFilter": "hlavní třímístná diagnóza ZDG = E10: hospitalizační případy (pocet_hosp) a ošetřovací dny intenzivní (OD_JIP) a resuscitační péče (OD_ARO), z toho dětská JIP (OD_JIP5, OD_JIP6) a dětské ARO (OD_ARO4)"
+    },
+    {
+      "id": "uzis-nr-04-09",
+      "name": "ÚZIS NRHZS NR-04-09: Hospitalizační případy akutní lůžkové péče dle typu zařízení (2010–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "landingPageUrl": "https://www.nzip.cz/data/1752-hospitalizacni-pripady-akutni-pece-typ-zz-otevrena-data",
+      "format": "csv.gz",
+      "cadence": "ročně",
+      "fetchPolicy": "yearly",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
+      "metadataUrl": "https://data.mzcr.cz/data/schemata/365/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv-metadata.json",
+      "t1dFilter": "hlavní třímístná diagnóza ZDG = E10: hospitalizační případy (pocet_hosp) a ošetřovací dny na standardním lůžku (sum_OD_standard) a na JIP (sum_OD_JIP) podle typu zařízení (typ_ICZ)"
+    },
+    {
       "id": "uzis-nr-04-30",
       "name": "ÚZIS NRHZS NR-04-30: Zdravotnické prostředky podle kódu, měsíce a zdravotní pojišťovny (2021–2025)",
       "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
@@ -226,6 +254,17 @@
       "fetchPolicy": "yearly",
       "url": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
       "t1dFilter": "střední stav obyvatel k 1. 7. (IndicatorType=9379, POHL2=0) pro ČR, 14 krajů a 77 okresů v 18 pětiletých věkových pásmech ESP 2013"
+    },
+    {
+      "id": "csu-oby04bcr",
+      "name": "ČSÚ DataStat OBY04BCR: Úmrtnostní tabulky za ČR podle věku a pohlaví (1920–2025)",
+      "publisher": "Český statistický úřad (ČSÚ)",
+      "license": "Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138)",
+      "format": "csv",
+      "cadence": "ročně",
+      "fetchPolicy": "yearly",
+      "url": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
+      "t1dFilter": "roční pravděpodobnost úmrtí qx (IndicatorType=5500UT) pro jednoleté věky 0–84 let a Px-vážený průměr 85+ (9379UT) podle pohlaví v ČR (2010–2025) pro výpočet SMR přísné kohorty NDR"
     },
     {
       "id": "vzp-pzt-poukaz",

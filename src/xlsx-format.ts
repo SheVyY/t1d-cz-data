@@ -10,6 +10,7 @@ const PLAIN_INTEGER_FIELDS = new Set([
   "cohort_start_year",
   "start_year",
   "end_year",
+  "entry_year",
   "month",
   "quarter",
   "age",
@@ -23,7 +24,8 @@ export function excelNumberFormatForField(field: FieldSpec): string | undefined 
   if (field.type !== "integer" && field.type !== "number") return undefined;
   const name = field.name.toLowerCase();
   if (field.type === "integer") {
-    if (PLAIN_INTEGER_FIELDS.has(name) || name.endsWith("_year") || name.endsWith("_edition")) {
+    // Explicit list: a suffix rule also caught counts such as deaths_in_year.
+    if (PLAIN_INTEGER_FIELDS.has(name)) {
       return "0";
     }
     return "#,##0";
@@ -230,6 +232,66 @@ export function injectXlsxAutoFilters(
     if (xml.includes("<autoFilter") || !xml.includes("</sheetData>")) continue;
     entry.uncompressed = Buffer.from(
       xml.replace("</sheetData>", `</sheetData><autoFilter ref="${ref}"/>`),
+      "utf8"
+    );
+  }
+  return writeZipEntries(entries);
+}
+
+// write-excel-file stores formulas without a result. Excel recalculates on open, but Numbers and
+// LibreOffice (default settings) show the stored result, so every link cell looked empty there.
+// Internal links as real sheet hyperlinks on a plain text cell: Numbers recalculates
+// HYPERLINK("#List!A1") formulas and shows them blank, a <hyperlink location> works everywhere.
+const INTERNAL_LINK_CELL =
+  /<c r="([A-Z]+\d+)"((?:(?!t=)[^>])*)><f>HYPERLINK\("#([^"]*)",\s*"((?:[^"]|"")*)"\)<\/f><\/c>/g;
+// Elements the OOXML schema places after <hyperlinks>; the list goes before the first one found.
+const AFTER_HYPERLINKS =
+  /<(?:printOptions|pageMargins|pageSetup|headerFooter|drawing|legacyDrawing|tableParts|extLst)\b|<\/worksheet>/;
+
+/** Rewrites every `HYPERLINK("#Sheet!A1", text)` formula cell into a text cell with a sheet hyperlink. */
+export function convertXlsxInternalLinks(xlsxBuf: Buffer): Buffer {
+  const entries = readZipEntries(xlsxBuf);
+  for (const entry of entries) {
+    if (!/^xl\/worksheets\/sheet\d+\.xml$/.test(entry.name)) continue;
+    const xml = entry.uncompressed.toString("utf8");
+    if (!xml.includes('<f>HYPERLINK("#')) continue;
+    const links: string[] = [];
+    const body = xml.replace(
+      INTERNAL_LINK_CELL,
+      (_, ref: string, attrs: string, target: string, text: string) => {
+        const display = text.replaceAll('""', "&quot;");
+        links.push(
+          `<hyperlink ref="${ref}" location="${target.replaceAll('"', "&quot;")}" display="${display}"/>`
+        );
+        return `<c r="${ref}"${attrs} t="inlineStr"><is><t>${text.replaceAll('""', '"')}</t></is></c>`;
+      }
+    );
+    if (links.length === 0) continue;
+    const at = body.search(AFTER_HYPERLINKS);
+    entry.uncompressed = Buffer.from(
+      `${body.slice(0, at)}<hyperlinks>${links.join("")}</hyperlinks>${body.slice(at)}`,
+      "utf8"
+    );
+  }
+  return writeZipEntries(entries);
+}
+
+/**
+ * Marks landscape sheets to print one page wide: a printed summary that spills a column onto a
+ * second sheet of paper is useless at a doctor's desk. Height stays free (fitToHeight="0").
+ */
+export function injectXlsxFitToWidth(xlsxBuf: Buffer, sheetIndices: readonly number[]): Buffer {
+  if (sheetIndices.length === 0) return xlsxBuf;
+  const paths = new Set(sheetIndices.map((i) => `xl/worksheets/sheet${i}.xml`));
+  const entries = readZipEntries(xlsxBuf);
+  for (const entry of entries) {
+    if (!paths.has(entry.name)) continue;
+    const xml = entry.uncompressed.toString("utf8");
+    if (xml.includes("<sheetPr") || !xml.includes("<pageSetup ")) continue;
+    entry.uncompressed = Buffer.from(
+      xml
+        .replace(/(<worksheet\b[^>]*>)/, `$1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>`)
+        .replace("<pageSetup ", `<pageSetup fitToWidth="1" fitToHeight="0" `),
       "utf8"
     );
   }

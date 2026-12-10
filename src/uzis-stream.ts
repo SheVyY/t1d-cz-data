@@ -20,7 +20,7 @@ import {
 } from "./classify.ts";
 import { assertRequiredHeaders, type HeaderRequirement } from "./contracts.ts";
 import { detectDelimiter, splitCsvLine, stripBom } from "./csv.ts";
-import { intAt as readIntAt } from "./regions.ts";
+import { intAt as readIntAt, strAt } from "./regions.ts";
 import { openZipEntry } from "./zip-entry.ts";
 import type { VzpBasicNameEntry, VzpDeviceRow } from "./vzp.ts";
 
@@ -138,11 +138,6 @@ function intAt(row: string[], idx: number | undefined): number {
   const n = readIntAt(row, idx);
   if (n < 0) throw new Error(`intAt: záporná hodnota ${n} ve sloupci ${idx}`);
   return n;
-}
-
-function strAt(row: string[], idx: number | undefined): string {
-  if (idx === undefined || idx < 0) return "";
-  return (row[idx] ?? "").trim();
 }
 
 export type DeviceE10Row = {

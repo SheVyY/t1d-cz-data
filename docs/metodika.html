@@ -192,12 +192,12 @@
           <button type="button" class="btn-secondary" data-cite-modal-open>Citovat data</button>
         </div>
         <nav class="subpage-jump-nav" aria-label="Sekce stránky metodika">
-          <a href="#katalog-dat">45 tabulek</a>
+          <a href="#katalog-dat">48 tabulek</a>
           <a href="#github-archiv">Archiv GitHub</a>
           <a href="#pravidla">Pravidla čtení</a>
           <a href="#pro-media">Pro média</a>
           <a href="#slovnicek">Slovníček</a>
-          <a href="#pro-analytiky">Ke stažení a MCP</a>
+          <a href="#pro-analytiky">Ke stažení</a>
           <a href="#puvod">SHA-256 původ</a>
           <a href="#soukromi-a-pristupnost">Soukromí a přístupnost</a>
         </nav>
@@ -206,15 +206,15 @@
 
     <main id="main" class="wrap">
       <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
-        <h2 id="katalog-heading">Interaktivní katalog všech 45 tabulek</h2>
+        <h2 id="katalog-heading">Interaktivní katalog všech 48 tabulek</h2>
         <p class="section-intro">
-          Vyhledávejte ve všech 45 publikovaných tabulkách z 6 tematických okruhů, stahujte přímo
+          Vyhledávejte ve všech 48 publikovaných tabulkách z 6 tematických okruhů, stahujte přímo
           CSV, JSON nebo Parquet a kopírujte dotaz pro DuckDB SQL i citaci CC BY 4.0.
         </p>
         <div
           class="filter-bar catalog-filter-bar"
           role="search"
-          aria-label="Hledat v katalogu 45 tabulek"
+          aria-label="Hledat v katalogu 48 tabulek"
         >
           <label class="sr-only" for="catalog-search">Hledat tabulku podle názvu nebo kódu</label>
           <input
@@ -542,10 +542,10 @@
             </div>
             <div class="tech-links">
               <a class="dl-link" href="../data/excel/t1d-cz-prehled.xlsx" download
-                >Přehledový Excel (18 listů)</a
+                >Přehledový Excel (20 listů)</a
               >
               <a class="dl-link" href="../data/excel/t1d-cz-data.xlsx" download
-                >Kompletní Excel (47 listů)</a
+                >Kompletní Excel (51 listů)</a
               >
               <a class="dl-link" href="./index.html">Interaktivní a SVG grafy</a>
               <a
@@ -820,7 +820,7 @@
       <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
         <h2 id="pro-analytiky-heading">Ke stažení, datové standardy a SQL pro analytiky</h2>
         <p class="section-intro">
-          Všech 45 zpracovaných tabulek (ze 118,30 mil. vstupních řádků) je k dispozici v Excelu,
+          Všech 48 zpracovaných tabulek (ze 118,30 mil. vstupních řádků) je k dispozici v Excelu,
           UTF-8 CSV, JSON a Apache Parquet. Skripty pro
           <a href="../examples/duckdb_queries.sql"><code>DuckDB</code></a
           >, <a href="../examples/analyze_python.py"><code>Python</code></a> a
@@ -837,10 +837,10 @@
 
         <div class="cta-row">
           <a class="btn-primary" href="../data/excel/t1d-cz-prehled.xlsx" download>
-            Excel přehled (18 listů)
+            Excel přehled (20 listů)
           </a>
           <a class="dl-link" href="../data/excel/t1d-cz-data.xlsx" download>
-            Kompletní Excel (47 listů)
+            Kompletní Excel (51 listů)
           </a>
           <a
             class="dl-link"
@@ -866,40 +866,6 @@
           <a class="dl-link" href="../data/SHA256SUMS">SHA256SUMS</a>
           <a class="dl-link" href="./llms.txt">llms.txt (pro AI)</a>
         </div>
-
-        <details class="tech-details" id="mcp">
-          <summary>Read-only MCP server pro AI asistenty (8 nástrojů nad 45 tabulkami)</summary>
-          <div>
-            <p class="section-intro">
-              Repozitář obsahuje bezstavový <strong>MCP server pouze pro čtení</strong> (specifikace
-              <code>MCP 2025-06-18</code>, bez přihlášení a bez logování dotazů) pro Zed, Claude
-              Desktop, Claude Code, Cursor a Gemini CLI. Všech 8 nástrojů vrací přesný jmenovatel
-              kohorty, metodické výhrady, licenční odkaz <code>source_url</code> a zachovává skryté
-              buňky <code>&lt; 5</code> SDC (<code>null</code>), bez lékařských rad a bez žebříčků.
-              Pro obecné AI nástroje je navíc připraven strojový souhrn
-              <a href="./llms.txt"><code>llms.txt</code></a
-              >.
-            </p>
-            <div class="sql-toolbar">
-              <span
-                >Lokální připojení přes STDIO (<code>pnpm mcp:stdio</code>) nebo HTTP (<code
-                  >pnpm mcp:http</code
-                >):</span
-              >
-              <button type="button" class="export-csv-btn" data-copy-target="#mcp-snippet">
-                Zkopírovat konfiguraci
-              </button>
-            </div>
-            <pre tabindex="0"><code id="mcp-snippet">{
-  "mcpServers": {
-    "t1d-cz-data": {
-      "command": "node",
-      "args": ["/cesta/k/t1d-cz-data/scripts/mcp-server.ts", "--stdio"]
-    }
-  }
-}</code></pre>
-          </div>
-        </details>
 
         <details class="tech-details">
           <summary>Ukázka SQL dotazu (DuckDB nad Parquet bez instalace databáze)</summary>
@@ -939,7 +905,7 @@ ORDER BY age;</code></pre>
                 <div>
                   <strong>Veřejné registry ČR</strong>
                   <p>
-                    12 otevřených sad ze 4 registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ
+                    14 otevřených sad ze 5 registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ
                     <code>OBY02D</code>, SÚKL (<code>eRecept</code>, <code>DLP</code>) a měsíční
                     katalog VZP ČR sk. 05 přes povolené domény HTTPS.
                   </p>
@@ -959,10 +925,10 @@ ORDER BY age;</code></pre>
               <li>
                 <span class="arch-step-num" aria-hidden="true">03</span>
                 <div>
-                  <strong>Otevřené standardy (Parquet, DCAT, MCP)</strong>
+                  <strong>Otevřené standardy (Parquet, DCAT)</strong>
                   <p>
-                    45 tabulek v CSV, JSON, Apache Parquet a Excelu (18 / 47 listů), Frictionless
-                    v2, W3C CSVW, NKOD DCAT-AP-CZ, 25 grafů (50 SVG) a read-only MCP server.
+                    48 tabulek v CSV, JSON, Apache Parquet a Excelu (20 / 51 listů), Frictionless
+                    v2, W3C CSVW, NKOD DCAT-AP-CZ a 25 grafů (50 SVG).
                   </p>
                 </div>
               </li>
@@ -983,7 +949,7 @@ ORDER BY age;</code></pre>
               >
                 <title>Schéma zpracování dat t1d-cz-data</title>
                 <desc>
-                  12 otevřených sad ze 4 registrů ÚZIS ČR, demografická data ČSÚ, otevřená data SÚKL
+                  14 otevřených sad ze 5 registrů ÚZIS ČR, demografická data ČSÚ, otevřená data SÚKL
                   a katalog VZP ČR se šetrně stahují a v Node 26 agregují do standardů CSV, Parquet,
                   Excel, Frictionless v2, W3C CSVW a NKOD DCAT-AP-CZ.
                 </desc>
@@ -1169,7 +1135,7 @@ ORDER BY age;</code></pre>
 
                   <text x="751" y="248" font-weight="700">Lékaři, novináři a rodiny</text>
                   <text x="751" y="266" fill="#4b5563" font-size="11.5">
-                    Excel (.xlsx): Přehled (18 listů) + Komplet (47 listů)
+                    Excel (.xlsx): Přehled (20 listů) + Komplet (51 listů)
                   </text>
                   <text x="751" y="282" fill="#4b5563" font-size="11.5">
                     Souhrnný přehled + měsíční přehled změn VZP

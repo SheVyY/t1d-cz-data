@@ -10,6 +10,7 @@ import { CZ_REGIONS } from "./regions.ts";
 import type { DatasetSpec, FieldSpec } from "./standards.ts";
 import { PRESCRIBER_REGION_EXTRA_LABELS_CS } from "./prescriber-region.ts";
 import { SITE_TYPE_LABELS_CS } from "./uzis-device-prescribing.ts";
+import { HOSPITAL_TYPES } from "./uzis-hospital-stay.ts";
 import { NDR_COHORT_LABELS_CS } from "./uzis-ndr.ts";
 import { KEY_DIABETOLOGY_PROCEDURES } from "./uzis-procedures.ts";
 import { SPECIALTY_GROUP_LABELS_CS } from "./uzis-specialty-patients.ts";
@@ -334,6 +335,21 @@ export function buildCodelistRows(): { codelist: string; code: string; label_cs:
       codelist: "age_band_ndr_strict",
       code: code!,
       label_cs: label_cs!,
+    })),
+    ...[
+      ["all", "Všechny věky (t1d-ndr-mortality-smr)"],
+      ["0-39", "Děti a mladí dospělí 0–39 let (t1d-ndr-mortality-smr)"],
+      ["40-59", "Dospělí 40–59 let (t1d-ndr-mortality-smr)"],
+      ["60+", "Dospělí a senioři 60+ let (t1d-ndr-mortality-smr)"],
+    ].map(([code, label_cs]) => ({
+      codelist: "age_band_ndr_smr",
+      code: code!,
+      label_cs: label_cs!,
+    })),
+    ...HOSPITAL_TYPES.map((t) => ({
+      codelist: "hospital_type",
+      code: t.code,
+      label_cs: t.labelCs,
     })),
     ...[
       "0-4",

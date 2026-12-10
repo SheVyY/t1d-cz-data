@@ -1,0 +1,130 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-mortality-smr.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025)",
+    "en": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025)"
+  },
+  "popis": {
+    "cs": "Roční celková úmrtnost přísné kohorty jen na inzulinu v NR-18-01 (bez neinzulinových antidiabetik od roku 2010, start inzulinu do 1 roku, prior_history_years >= 5) porovnaná s očekávanými úmrtími podle oficiálních úmrtnostních tabulek ČSÚ OBY04BCR (roční pravděpodobnost úmrtí qx pro jednoleté věky 0–84 let a Px-vážený průměr 85+ podle pohlaví) jako poměr SMR = O/E s 95% Byarovými Poissonovými CI pro pásma all, 0-39, 40-59 a 60+ a pohlaví. Nepřímá standardizace (SMR = observed_deaths / expected_deaths): pro každou osobu v přísné kohortě jen na inzulinu (se známým jednoletým věkem či 85+ a pohlavím 1/2) se přičítá roční pravděpodobnost úmrtí qx (IndicatorType 5500UT) z úmrtnostních tabulek ČSÚ OBY04BCR pro týž rok, věk a pohlaví (u 85+ váženo populací Px 9379UT). DVĚ ZKRESLENÍ OPAČNÝM SMĚREM: observed_deaths vychází z příznaku rok_umrti === rok v NR-18-01, který zachycuje jen zemřelé se záznamem v registru v samotném roce úmrtí (o 4,3–7,0 % méně než celková úmrtnost NR-18-02), což SMR snižuje. Přísná kohorta se ale vymezuje za celé období 2010–2025: kdo zemřel, už nemůže být později vyřazen kvůli neinzulinovému antidiabetiku, kdežto přeživší ano, což SMR zvyšuje, nejvíc v prvních letech. Roky proto nesrovnávejte jako trend. Na rozdíl od prvotní příčiny smrti E10 (NR-06-34) jde o celkovou úmrtnost ze všech příčin (vč. kardiovaskulárních). Ve věku 60+ kohorta obsahuje i starší pacienty s inzulinovaným T2D (čistší odhad T1D poskytuje pásmo 0–39 a 40–59 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4 u observed_deaths i patients, rozdíly 1–4, párově obě pohlaví i sekundární věkové pásmo proti součtu all.",
+    "en": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025). Aggregated Czech open dataset derived from UZIS CR and CZSO (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+  },
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2015-01-01",
+    "konec": "2025-12-31"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "ČSÚ",
+      "NDR",
+      "CGM"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "CZSO",
+      "CGM",
+      "insulin pump"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "distribuce": [
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-mortality-smr.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025) (CSV UTF-8)",
+        "en": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025) (CSV UTF-8)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.csv-metadata.json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-mortality-smr.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025) (Apache Parquet)",
+        "en": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025) (Apache Parquet)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-mortality-smr.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-ndr-mortality-smr.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-mortality-smr.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025) (JSON)",
+        "en": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025) (JSON)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Benešová K. a kol. (ÚZIS ČR, NR-18-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Benešová K. et al. (UZIS CR, NR-18-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

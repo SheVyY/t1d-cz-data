@@ -8,11 +8,12 @@ import readXlsxFile from "read-excel-file/node";
 import { splitCsvLine } from "../../src/csv.ts";
 import { DATASET_SCHEMAS } from "../../src/schemas.ts";
 import {
-  EXCEL_COVER_SHEET_NAME,
   EXCEL_GLOSSARY_SHEET_NAME,
+  EXCEL_SUPPORT_SHEET_NAMES,
   orderExcelItems,
   OVERVIEW_EXCEL_DATASETS,
 } from "../../src/xlsx-export.ts";
+import { EXCEL_DATA_HEADER_ROWS } from "../../src/xlsx-sheet.ts";
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");
@@ -278,18 +279,17 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
   const xlsxPath = path.join(DATA_DIR, "excel", "t1d-cz-data.xlsx");
   const fullWorkbook = await readXlsxFile(xlsxPath);
   const expectedFullOrder = [
-    EXCEL_COVER_SHEET_NAME,
-    EXCEL_GLOSSARY_SHEET_NAME,
+    ...EXCEL_SUPPORT_SHEET_NAMES,
     ...orderExcelItems(DATASET_SCHEMAS.map((spec) => ({ spec }))).map((x) => x.spec.excelSheetName),
   ];
   assert.deepEqual(
     fullWorkbook.map((s) => s.sheet),
     expectedFullOrder,
-    "t1d-cz-data.xlsx sheet order must follow cover + glossary + thematic 1.1..5.3 ordering"
+    "t1d-cz-data.xlsx sheet order must follow cover + coverage + glossary + thematic 1.1..5.3 ordering"
   );
   const coverSheet = fullWorkbook[0]!.data;
   assert.ok(coverSheet.length >= 25, "Excel cover sheet 'Obsah a metodika' is unexpectedly short");
-  const glossarySheet = fullWorkbook[1]!.data;
+  const glossarySheet = fullWorkbook.find((x) => x.sheet === EXCEL_GLOSSARY_SHEET_NAME)!.data;
   const totalSchemaFields = DATASET_SCHEMAS.reduce((acc, s) => acc + s.fields.length, 0);
   assert.ok(
     glossarySheet.length >= totalSchemaFields + 10,
@@ -300,14 +300,15 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
     const csvLines = (await readFile(path.join(OUT_DIR, `${spec.name}.csv`), "utf8"))
       .trim()
       .split(/\r?\n/);
+    // Data sheets carry title, source line, machine names and Czech header above the CSV rows.
     assert.equal(
       sheetRows.length,
-      csvLines.length,
+      csvLines.length - 1 + EXCEL_DATA_HEADER_ROWS,
       `Excel sheet '${spec.excelSheetName}' row count (${sheetRows.length}) != ${spec.name}.csv (${csvLines.length})`
     );
     if (spec.name === "vzp-diabetes-devices") {
       const zeroPrefixedVzp = sheetRows
-        .slice(1)
+        .slice(EXCEL_DATA_HEADER_ROWS)
         .map((r) => String(r[0] ?? ""))
         .filter((code) => /^0\d{6}$/.test(code));
       assert.ok(
@@ -317,7 +318,7 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
     }
     if (spec.name === "t1d-procedures-e10") {
       const zeroPrefixedProc = sheetRows
-        .slice(1)
+        .slice(EXCEL_DATA_HEADER_ROWS)
         .map((r) => String(r[1] ?? ""))
         .filter((code) => code === "06130" || code === "06131");
       assert.ok(
@@ -327,13 +328,12 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
     }
   }
 
-  // Lightweight overview workbook (`t1d-cz-prehled.xlsx`, 18 sheets) must match its 16 curated datasets.
+  // Lightweight overview workbook (`t1d-cz-prehled.xlsx`) must match its curated datasets.
   const overviewXlsxPath = path.join(DATA_DIR, "excel", "t1d-cz-prehled.xlsx");
   const overviewWorkbook = await readXlsxFile(overviewXlsxPath);
   const overviewSet = new Set(OVERVIEW_EXCEL_DATASETS);
   const expectedOverviewOrder = [
-    EXCEL_COVER_SHEET_NAME,
-    EXCEL_GLOSSARY_SHEET_NAME,
+    ...EXCEL_SUPPORT_SHEET_NAMES,
     ...orderExcelItems(
       DATASET_SCHEMAS.filter((spec) => overviewSet.has(spec.name)).map((spec) => ({ spec }))
     ).map((x) => x.spec.excelSheetName),
@@ -377,7 +377,7 @@ test("rendered SVGs, Excel/SHA256SUMS inventory counts, overview report sections
   ]);
 
   // Inventory count parity across READMEs, docs/index.html, and DATA_CHANGELOG.md (#118).
-  const expectedSheets = DATASET_SCHEMAS.length + 2;
+  const expectedSheets = DATASET_SCHEMAS.length + EXCEL_SUPPORT_SHEET_NAMES.length;
   const shaLines = (await readFile(path.join(DATA_DIR, "SHA256SUMS"), "utf8"))
     .trim()
     .split(/\r?\n/).length;
@@ -492,95 +492,4 @@ test("rendered SVGs, Excel/SHA256SUMS inventory counts, overview report sections
     /kalkulačka limitu CGM|RSS\/Atom feed změn VZP|Wilsonovy intervaly spolehlivosti/,
     "CONTRIBUTING.md should not list already-shipped v1.0 features as future open tasks"
   );
-});
-
-test("published metadata (Schema.org JSON-LD, sitemap, CITATION.cff, .zenodo.json, package.json) stays in sync with sources.json", async () => {
-  const [pkgRaw, sourcesRaw, cffRaw, zenodoRaw, sitemapRaw, docsCsHtml, docsEnHtml] =
-    await Promise.all([
-      readFile(path.join(ROOT, "package.json"), "utf8"),
-      readFile(path.join(ROOT, "sources.json"), "utf8"),
-      readFile(path.join(ROOT, "CITATION.cff"), "utf8"),
-      readFile(path.join(ROOT, ".zenodo.json"), "utf8"),
-      readFile(path.join(ROOT, "docs", "sitemap.xml"), "utf8"),
-      readFile(path.join(ROOT, "docs", "index.html"), "utf8"),
-      readFile(path.join(ROOT, "docs", "en", "index.html"), "utf8"),
-    ]);
-
-  const pkg = JSON.parse(pkgRaw) as { version: string };
-  const zenodo = JSON.parse(zenodoRaw) as {
-    version: string;
-    related_identifiers: Array<{ identifier: string; relation: string }>;
-  };
-  const catalog = JSON.parse(sourcesRaw) as {
-    sources: Array<{
-      id: string;
-      url: string;
-      license: string;
-      fetchPolicy: string;
-      landingPageUrl?: string;
-    }>;
-  };
-
-  assert.equal(zenodo.version, pkg.version, ".zenodo.json version must match package.json");
-  assert.ok(
-    cffRaw.includes(`version: "${pkg.version}"`),
-    "CITATION.cff version must match package.json"
-  );
-
-  // Every CC BY 4.0 UZIS source in sources.json must be cited in CITATION.cff and .zenodo.json.
-  const ccByUzis = catalog.sources.filter(
-    (s) => s.id.startsWith("uzis-") && s.license.includes("CC BY")
-  );
-  const zenodoIds = new Set(zenodo.related_identifiers.map((r) => r.identifier));
-  for (const s of ccByUzis) {
-    assert.ok(zenodoIds.has(s.url), `.zenodo.json missing isDerivedFrom for ${s.id}`);
-    if (s.landingPageUrl) {
-      assert.ok(zenodoIds.has(s.landingPageUrl), `.zenodo.json missing isDocumentedBy for ${s.id}`);
-      assert.ok(cffRaw.includes(s.landingPageUrl), `CITATION.cff missing citation URL for ${s.id}`);
-    }
-  }
-
-  // Sitemap must expose all Czech and English web explorer routes.
-  for (const route of [
-    "/docs/",
-    "/docs/pomucky.html",
-    "/docs/okresy.html",
-    "/docs/metodika.html",
-    "/docs/en/",
-    "/docs/en/devices.html",
-    "/docs/en/districts.html",
-    "/docs/en/methodology.html",
-  ]) {
-    assert.ok(sitemapRaw.includes(`${route}</loc>`), `docs/sitemap.xml missing ${route}`);
-  }
-
-  // Both CS and EN web explorers must carry valid Schema.org Dataset JSON-LD referencing all active UZIS sources and both Excel workbooks.
-  const activeUzisUrls = catalog.sources
-    .filter((s) => s.id.startsWith("uzis-") && s.fetchPolicy !== "immutable")
-    .map((s) => s.url);
-  for (const [label, html] of [
-    ["docs/index.html", docsCsHtml],
-    ["docs/en/index.html", docsEnHtml],
-  ] as const) {
-    const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-    assert.ok(m, `${label}: missing Schema.org JSON-LD block`);
-    const ld = JSON.parse(m[1]!) as {
-      "@type": string;
-      isBasedOn: string[];
-      distribution: Array<{ contentUrl: string }>;
-    };
-    assert.equal(ld["@type"], "Dataset", `${label}: JSON-LD @type must be Dataset`);
-    for (const u of activeUzisUrls) {
-      assert.ok(ld.isBasedOn.includes(u), `${label}: JSON-LD isBasedOn missing active source ${u}`);
-    }
-    const distUrls = ld.distribution.map((d) => d.contentUrl);
-    assert.ok(
-      distUrls.some((u) => u.endsWith("/data/excel/t1d-cz-prehled.xlsx")),
-      `${label}: JSON-LD distribution missing t1d-cz-prehled.xlsx`
-    );
-    assert.ok(
-      distUrls.some((u) => u.endsWith("/data/excel/t1d-cz-data.xlsx")),
-      `${label}: JSON-LD distribution missing t1d-cz-data.xlsx`
-    );
-  }
 });

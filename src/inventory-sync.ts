@@ -19,6 +19,8 @@ type InventoryRule = {
   readonly alsoAllowed?: (metrics: SummaryMetrics) => readonly string[];
   /** A rule without rewrite only reports: the right value depends on which source is meant. */
   readonly reportOnly?: boolean;
+  /** Picks the value from the words around the number, when one wording serves two metrics. */
+  readonly inContext?: (metrics: SummaryMetrics, before: string, after: string) => string | null;
 };
 
 export type InventoryMismatch = {
@@ -75,6 +77,27 @@ const svgs = (m: SummaryMetrics) => String(m.inventory.svgCount);
 const shaFiles = (m: SummaryMetrics) => String(m.inventory.sha256FilesCount);
 const fullSheets = (m: SummaryMetrics) => String(m.inventory.excelFullSheets);
 const overviewSheets = (m: SummaryMetrics) => String(m.inventory.excelOverviewSheets);
+
+// "N listů" serves both workbooks. Accepting either count let a grown overview (18 -> 19) be
+// rewritten to the full count, so the workbook is read from the words: the one right after the
+// number's own phrase ("18listý přehled", "50 listů v kompletním Excelu") wins, then the nearest
+// name before it on the line. No name at all keeps the old rule: either count is accepted.
+const OVERVIEW_WORD = /přehled|prehled|overview/iu;
+const WORKBOOK_WORD = /přehled|prehled|overview|komplet|full|t1d-cz-data\.xlsx/giu;
+export function sheetCountWorkbook(before: string, after: string): "overview" | "full" | null {
+  const phrase = after.slice(0, 40).split(/[,;()[\]+|`\n]| (?:and|a|i|with|s) /u)[0]!;
+  const own = phrase.match(WORKBOOK_WORD)?.[0];
+  if (own) return OVERVIEW_WORD.test(own) ? "overview" : "full";
+  const line = before.slice(before.lastIndexOf("\n") + 1);
+  const last = [...line.matchAll(WORKBOOK_WORD)].at(-1)?.[0];
+  if (!last) return null;
+  return OVERVIEW_WORD.test(last) ? "overview" : "full";
+}
+const sheetsInContext = (m: SummaryMetrics, before: string, after: string) => {
+  const workbook = sheetCountWorkbook(before, after);
+  if (workbook == null) return null;
+  return workbook === "overview" ? overviewSheets(m) : fullSheets(m);
+};
 const overviewKb = (m: SummaryMetrics) =>
   m.inventory.excelOverviewKb != null ? String(m.inventory.excelOverviewKb) : null;
 const rowsCs = (m: SummaryMetrics) =>
@@ -180,13 +203,18 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
     re: /(^|[^\d,.\/])(\d+)((?:\s*(?:listů|listý|listech|sheets)|-sheet)(?![\p{L}\p{N}]))/gmu,
     expected: fullSheets,
     alsoAllowed: (m) => [overviewSheets(m)],
+    inContext: sheetsInContext,
   },
   {
     id: "sheets-pair-overview",
-    re: /(^|[^\d,.])(\d+)(\/\d+\s+sheets(?![\p{L}\p{N}]))/gmu,
+    re: /(^|[^\d,.])(\d+)(\s*\/\s*\d+\s+(?:sheets|listů)(?![\p{L}\p{N}]))/gmu,
     expected: overviewSheets,
   },
-  { id: "sheets-pair-full", re: /(\d\/)(\d+)(\s+sheets(?![\p{L}\p{N}]))/gu, expected: fullSheets },
+  {
+    id: "sheets-pair-full",
+    re: /(\d\s*\/\s*)(\d+)(\s+(?:sheets|listů)(?![\p{L}\p{N}]))/gu,
+    expected: fullSheets,
+  },
   {
     id: "excel-overview-kb",
     re: /((?:listů|sheets),\s*~)(\d+)(\s*KB(?![\p{L}\p{N}]))/gu,
@@ -332,8 +360,14 @@ export function syncInventoryText(content: string, metrics: SummaryMetrics): str
     const expected = rule.expected(metrics);
     if (expected === null) continue;
     const allowed = allowedValues(rule, metrics, expected);
-    out = out.replace(rule.re, (match: string, pre: string, num: string, post: string) =>
-      allowed.has(num) ? match : `${pre}${expected}${post}`
+    out = out.replace(
+      rule.re,
+      (match: string, pre: string, num: string, post: string, at: number, all: string) => {
+        const end = at + match.length;
+        const want = rule.inContext?.(metrics, all.slice(0, at + pre.length), all.slice(end));
+        if (want != null) return num === want ? match : `${pre}${want}${post}`;
+        return allowed.has(num) ? match : `${pre}${expected}${post}`;
+      }
     );
   }
   return out;
@@ -351,13 +385,15 @@ export function findInventoryMismatches(
     const allowed = allowedValues(rule, metrics, expected);
     for (const m of content.matchAll(rule.re)) {
       const num = m[2]!;
-      if (allowed.has(num)) continue;
       const at = (m.index ?? 0) + m[1]!.length;
+      const end = (m.index ?? 0) + m[0].length;
+      const want = rule.inContext?.(metrics, content.slice(0, at), content.slice(end));
+      if (want != null ? num === want : allowed.has(num)) continue;
       found.push({
         rule: rule.id,
         line: content.slice(0, at).split("\n").length,
         found: num,
-        expected,
+        expected: want ?? expected,
         snippet: content.slice(Math.max(0, at - 40), at + num.length + 40).replace(/\s+/g, " "),
       });
     }

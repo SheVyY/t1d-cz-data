@@ -67,6 +67,7 @@ export function missingVzpYear(ids: readonly string[], today: Date): number | nu
 /** What the watch found, in the order the issue shows it. */
 export type WatchFindings = {
   problems: readonly string[];
+  overdue: readonly string[];
   revised: readonly string[];
   unknown: readonly string[];
   vzpYear: number | null;
@@ -80,6 +81,16 @@ export function renderWatchIssue(f: WatchFindings): string | null {
       "## Zdroj neodpovídá",
       f.problems.map((p) => `- ${p}`).join("\n"),
       "Data z těchto zdrojů se dnes neověřila. Ostatní zdroje se zkontrolovaly normálně.\n\n- [ ] Otevřít adresu v prohlížeči. Pokud se soubor přesunul, opravit `url` v `sources.json`."
+    );
+  }
+  if (f.overdue.length > 0) {
+    parts.push(
+      "## Zdroj nevyšel v obvyklém termínu",
+      f.overdue.map((line) => `- ${line}`).join("\n"),
+      [
+        "- [ ] Otevřít stránku zdroje. Pokud se soubor přesunul, opravit `url` v `sources.json`.",
+        "- [ ] Pokud zdroj jen vydání vynechal, není co dělat. Úkol se zavře sám, až nový soubor vyjde.",
+      ].join("\n")
     );
   }
   if (f.revised.length > 0) {
@@ -100,7 +111,7 @@ export function renderWatchIssue(f: WatchFindings): string | null {
       f.unknown.map((u) => `- ${u}`).join("\n"),
       [
         "- [ ] Roční archiv: přidat do `sources.json` jako `<id registru>-RRRR` s `fetchPolicy: immutable`. Build ho pak najde sám.",
-        "- [ ] Doplnit ho do `sourceIds` tabulek v `src/schemas.ts`. Které to jsou, ukáže `node --test tests/source-family.test.ts`.",
+        "- [ ] Doplnit ho do `sourceIds` tabulek v `src/schemas-*.ts`. Které to jsou, ukáže `node --test tests/pipeline/source-family.test.ts`.",
         "- [ ] Soubor, který nepoužijeme, zapsat s důvodem do `.github/archive-watch.json`.",
       ].join("\n")
     );

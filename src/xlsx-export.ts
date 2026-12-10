@@ -1,19 +1,38 @@
 // Deterministic multi-sheet Excel (.xlsx) workbook builder for t1d-cz-data.
-// Produces both the lightweight reader overview (`t1d-cz-prehled.xlsx`, 18 sheets) and the full
-// thematic workbook (`t1d-cz-data.xlsx`, 44 sheets) with clickable TOC, column glossary, and normalized
+// Produces both the lightweight reader overview (`t1d-cz-prehled.xlsx`) and the full
+// thematic workbook (`t1d-cz-data.xlsx`, one sheet per table) with clickable TOC, column glossary, and normalized
 // ZIP timestamps so repeated builds with the same `SOURCE_DATE_EPOCH` are bit-identical (#141).
 import { readFile, stat, writeFile } from "node:fs/promises";
 import writeXlsxFile, { type Row, type Sheet } from "write-excel-file/node";
 import { buildCodelistRows, inferMissingSemantics, inferUnit } from "./codelists.ts";
 import { DATA_VERSION, DATASET_SCHEMAS, REPO_URL, type DatasetSpec } from "./standards.ts";
 import {
-  excelNumberFormatForField,
+  convertXlsxInternalLinks,
   injectXlsxAutoFilters,
+  injectXlsxFitToWidth,
   type WorksheetAutoFilterSpec,
 } from "./xlsx-format.ts";
+import { coverDay, coverSourceIds } from "./xlsx-cover-sources.ts";
+import { excelFieldLabelCs, splitExcelTitleCs } from "./xlsx-labels.ts";
+import { normalizeZipTimestamps } from "./zip-timestamps.ts";
 
+// Cover prose names sheets through their schema, so a rename cannot leave stale text behind.
+const sheetNameOf = (dataset: string): string => {
+  const schema = DATASET_SCHEMAS.find((s) => s.name === dataset);
+  if (!schema) throw new Error(`Unknown dataset in cover text: ${dataset}`);
+  return schema.excelSheetName;
+};
+const CLINICS_SHEET_NAME = sheetNameOf("t1d-clinics-sites");
+const INSURER_SHEET_NAME = sheetNameOf("t1d-devices-by-insurer");
 export const EXCEL_COVER_SHEET_NAME = "Obsah a metodika";
 export const EXCEL_GLOSSARY_SHEET_NAME = "Slovníček sloupců";
+export const EXCEL_COVERAGE_SHEET_NAME = "Co hradí pojišťovna";
+/** Reader sheets in front of the data tables, in workbook order; sheet counts derive from this. */
+export const EXCEL_SUPPORT_SHEET_NAMES = [
+  EXCEL_COVER_SHEET_NAME,
+  EXCEL_COVERAGE_SHEET_NAME,
+  EXCEL_GLOSSARY_SHEET_NAME,
+] as const;
 
 // Explicit Czech mappings for every missing-value code, physical unit, and codelist name
 // emitted by `src/codelists.ts` so the Excel glossary never leaks raw English snake_case tokens.
@@ -49,6 +68,8 @@ export const UNIT_CS: Record<string, string> = {
   sites_per_1000_patients: "pracoviště na 1 000 pacientů",
   sites_per_100k_inhabitants: "pracoviště na 100 000 obyvatel",
   hospitalization_cases: "hospitalizační případy",
+  bed_days: "ošetřovací dny",
+  days_per_case: "dny na 1 hospitalizaci",
   cases_per_1000_patients: "případy na 1 000 pacientů",
   cases_per_100k_inhabitants: "případy na 100 000 obyvatel",
   inhabitants: "obyvatelé (střední stav k 1. 7.)",
@@ -64,6 +85,8 @@ export const UNIT_CS: Record<string, string> = {
   degrees_north: "stupně severní šířky (°N)",
   degrees_east: "stupně východní délky (°E)",
   vzp_catalogue_version: "číslo verze katalogu VZP",
+  expected_deaths: "očekávaná úmrtí podle úmrtnostních tabulek ČSÚ",
+  ratio: "poměr (pozorované / očekávané)",
 };
 
 export const CODELIST_LABEL_CS: Record<string, string> = {
@@ -76,6 +99,8 @@ export const CODELIST_LABEL_CS: Record<string, string> = {
   nzis_age_group: "Věková skupina NZIS (NRHZS)",
   age_band_ndr: "Věkové pásmo NDR",
   age_band_ndr_strict: "Věkové pásmo NDR (přísná kohorta jen na inzulinu)",
+  age_band_ndr_smr: "Věkové pásmo NDR pro SMR (0–39, 40–59, 60+)",
+  hospital_type: "Typ zařízení akutní lůžkové péče (all, faculty, other)",
   age_band_hosp: "Věkové pásmo hospitalizací",
   region_nuts3: "Kraj ČR (NUTS-3)",
   district_lau1: "Okres ČR (LAU-1)",
@@ -107,38 +132,37 @@ export type ExcelSection = {
 export const EXCEL_SECTIONS: readonly ExcelSection[] = [
   {
     id: "1",
-    labelCs: "1. Technologie a Národní diabetologický registr (ÚZIS NDR NR-18-01)",
+    labelCs: "1. Technologie a Národní diabetologický registr",
     headerBg: "#E6F4F3",
     accentColor: "#0F766E",
   },
   {
     id: "2",
-    labelCs: "2. Hospitalizace, 4znaková DKA a zdravotní výkony (NR-05-01, NR-04-40, NR-04-77)",
+    labelCs: "2. Hospitalizace, 4znaková DKA a zdravotní výkony",
     headerBg: "#FBECE8",
     accentColor: "#9A3412",
   },
   {
     id: "3",
-    labelCs:
-      "3. Úhrady VZP, 7 zdravotních pojišťoven a pomůcky sk. 05 (VZP PZT, NR-04-30, NR-04-82)",
+    labelCs: "3. Úhrady VZP, 7 zdravotních pojišťoven a pomůcky sk. 05",
     headerBg: "#EAF1FA",
     accentColor: "#1D4ED8",
   },
   {
     id: "4",
-    labelCs: "4. Inzuliny (ATC A10A) a záchranný glukagon (ÚZIS NR-04-80)",
+    labelCs: "4. Inzuliny (ATC A10A) a záchranný glukagon",
     headerBg: "#F1EEF8",
     accentColor: "#5B21B6",
   },
   {
     id: "5",
-    labelCs: "5. Pracoviště diabetologie, sítě ČDS a preskripce (NRPZS, NR-04-46, NR-04-68)",
+    labelCs: "5. Pracoviště diabetologie, sítě ČDS a preskripce",
     headerBg: "#EDF5EC",
     accentColor: "#166534",
   },
   {
     id: "6",
-    labelCs: "6. Výdej inzulinu a glukagonu v lékárnách (SÚKL eRecept + DLP)",
+    labelCs: "6. Výdej inzulinu a glukagonu v lékárnách",
     headerBg: "#FEF3C7",
     accentColor: "#92400E",
   },
@@ -160,6 +184,8 @@ export const OVERVIEW_EXCEL_DATASETS: readonly string[] = [
   "t1d-patients-by-specialty",
   "vzp-diabetes-devices",
   "t1d-devices-by-insurer",
+  // By age, not 4.3 by E10: the e-prescription lacks a diagnosis for ~84 % of patients.
+  "t1d-insulins-by-age",
   "t1d-clinics-by-region",
   "t1d-cds-networks-by-region",
 ];
@@ -201,124 +227,8 @@ export function orderExcelItems<T extends { spec: DatasetSpec }>(items: readonly
   });
 }
 
-/**
- * Overwrites DOS and Info-ZIP Extended Timestamp headers inside a ZIP/XLSX buffer
- * with `date` so `.xlsx` exports are bit-reproducible across builds (#141).
- */
-export function normalizeZipTimestamps(buf: Buffer, date: Date): Buffer {
-  const out = Buffer.from(buf);
-  const year = Math.min(2107, Math.max(1980, date.getUTCFullYear()));
-  const dosTime =
-    ((date.getUTCHours() & 0x1f) << 11) |
-    ((date.getUTCMinutes() & 0x3f) << 5) |
-    ((Math.floor(date.getUTCSeconds() / 2) & 0x1f) << 0);
-  const dosDate =
-    (((year - 1980) & 0x7f) << 9) |
-    (((date.getUTCMonth() + 1) & 0x0f) << 5) |
-    (date.getUTCDate() & 0x1f);
-  const unixSeconds = Math.floor(date.getTime() / 1000) >>> 0;
-
-  const patchExtraTimestamp = (extraStart: number, extraLen: number) => {
-    let pos = extraStart;
-    const end = Math.min(out.length, extraStart + extraLen);
-    while (pos + 4 <= end) {
-      const headerId = out.readUInt16LE(pos);
-      const dataSize = out.readUInt16LE(pos + 2);
-      if (headerId === 0x5455 && dataSize >= 5 && pos + 4 + dataSize <= end) {
-        const flags = out[pos + 4]!;
-        let fieldPos = pos + 5;
-        for (const bit of [1, 2, 4]) {
-          if ((flags & bit) !== 0 && fieldPos + 4 <= pos + 4 + dataSize) {
-            out.writeUInt32LE(unixSeconds, fieldPos);
-            fieldPos += 4;
-          }
-        }
-      }
-      pos += 4 + dataSize;
-    }
-  };
-
-  let eocdOffset = -1;
-  for (let i = out.length - 22; i >= Math.max(0, out.length - 65557); i--) {
-    if (out.readUInt32LE(i) === 0x06054b50 && out.readUInt16LE(i + 20) === out.length - i - 22) {
-      eocdOffset = i;
-      break;
-    }
-  }
-  if (eocdOffset < 0) {
-    throw new Error("Neplatný ZIP/XLSX soubor: chybí záznam End of Central Directory.");
-  }
-
-  const cdCount = out.readUInt16LE(eocdOffset + 10);
-  let cdOffset = out.readUInt32LE(eocdOffset + 16);
-  if (cdCount === 0xffff || cdOffset === 0xffffffff) {
-    throw new Error("ZIP64 archivy nejsou v normalizeZipTimestamps podporovány.");
-  }
-  for (let i = 0; i < cdCount; i++) {
-    if (cdOffset + 46 > out.length || out.readUInt32LE(cdOffset) !== 0x02014b50) {
-      throw new Error("Neplatný ZIP/XLSX soubor: poškozený Central Directory záznam.");
-    }
-    out.writeUInt16LE(dosTime, cdOffset + 12);
-    out.writeUInt16LE(dosDate, cdOffset + 14);
-    const nameLen = out.readUInt16LE(cdOffset + 28);
-    const extraLen = out.readUInt16LE(cdOffset + 30);
-    const commentLen = out.readUInt16LE(cdOffset + 32);
-    const lfhOffset = out.readUInt32LE(cdOffset + 42);
-    if (lfhOffset === 0xffffffff) {
-      throw new Error("ZIP64 Local File Header offset není podporován.");
-    }
-    patchExtraTimestamp(cdOffset + 46 + nameLen, extraLen);
-
-    if (lfhOffset + 30 > out.length || out.readUInt32LE(lfhOffset) !== 0x04034b50) {
-      throw new Error(
-        `Neplatný ZIP/XLSX soubor: neplatný Local File Header na pozici ${lfhOffset}.`
-      );
-    }
-    out.writeUInt16LE(dosTime, lfhOffset + 10);
-    out.writeUInt16LE(dosDate, lfhOffset + 12);
-    const lfhNameLen = out.readUInt16LE(lfhOffset + 26);
-    const lfhExtraLen = out.readUInt16LE(lfhOffset + 28);
-    patchExtraTimestamp(lfhOffset + 30 + lfhNameLen, lfhExtraLen);
-
-    cdOffset += 46 + nameLen + extraLen + commentLen;
-  }
-  return out;
-}
-
-/** Builds a typed Excel worksheet for a single dataset preserving leading-zero string codes. */
-export function buildExcelSheet(spec: DatasetSpec, rows: Record<string, unknown>[]): Sheet<never> {
-  const section = getExcelSectionForSpec(spec);
-  const headerRow: Row = spec.fields.map((f) => ({
-    value: f.name,
-    fontWeight: "bold" as const,
-    backgroundColor: section.headerBg,
-  }));
-  const dataRows: Row[] = rows.map((r) =>
-    spec.fields.map((f) => {
-      const v = r[f.name];
-      if (v === null || v === undefined) return { value: "" };
-      if (f.type === "boolean") return { type: Boolean, value: Boolean(v) };
-      if (f.type === "integer" || f.type === "number") {
-        const format = excelNumberFormatForField(f);
-        return format
-          ? { type: Number, value: Number(v), format }
-          : { type: Number, value: Number(v) };
-      }
-      return { type: String, value: String(v) };
-    })
-  );
-
-  return {
-    sheet: spec.excelSheetName,
-    stickyRowsCount: 1,
-    columns: spec.fields.map((f) => ({
-      width: Math.min(Math.max(f.name.length + 4, f.type === "string" ? 26 : 14), 48),
-    })),
-    data: [headerRow, ...dataRows],
-  };
-}
-
-function escapeExcelSheetRef(sheetName: string): string {
+/** Quotes a sheet name for a `#'Sheet'!A1` hyperlink. */
+export function escapeExcelSheetRef(sheetName: string): string {
   return sheetName.replaceAll("'", "''");
 }
 
@@ -333,7 +243,7 @@ export function buildExcelCoverSheet(
   const subtitle =
     edition === "overview"
       ? `Přehledový sešit (${orderedToc.length} klíčových tabulek pro lékaře, novináře a pacienty) · Kompletní verze se všemi ${DATASET_SCHEMAS.length} tabulkami: data/excel/t1d-cz-data.xlsx`
-      : `Kompletní sešit (všech ${orderedToc.length || DATASET_SCHEMAS.length} tabulek rozdělených do ${EXCEL_SECTIONS.length} tematických sekcí 1.1–6.2) · Lehký přehled: data/excel/t1d-cz-prehled.xlsx`;
+      : `Kompletní sešit (všech ${orderedToc.length || DATASET_SCHEMAS.length} tabulek v ${EXCEL_SECTIONS.length} tematických sekcích) · Lehký přehled: data/excel/t1d-cz-prehled.xlsx`;
 
   const tocRows: Row[] = [];
   if (orderedToc.length > 0) {
@@ -345,9 +255,38 @@ export function buildExcelCoverSheet(
       { value: "Odkaz", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Řádků", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Název tabulky", fontWeight: "bold", backgroundColor: "#F3F4F6" },
+      { value: "Zdroj", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Identifikátor (CSV/Parquet)", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Stručná metodická poznámka", fontWeight: "bold", backgroundColor: "#F3F4F6" },
     ]);
+
+    const coverageRef = escapeExcelSheetRef(EXCEL_COVERAGE_SHEET_NAME);
+    const coverageBg = { backgroundColor: "#FEF3C7" } as const;
+    // The coverage sheet exists exactly when the device catalog does (see export-standards).
+    const hasDevices = orderedToc.some((e) => e.spec.name === "vzp-diabetes-devices");
+    if (hasDevices)
+      tocRows.push([
+        { value: EXCEL_COVERAGE_SHEET_NAME, fontWeight: "bold", ...coverageBg },
+        {
+          type: "Formula",
+          value: `HYPERLINK("#'${coverageRef}'!A1", "Otevřít")`,
+          textColor: "#0F766E",
+          fontWeight: "bold",
+          ...coverageBg,
+        },
+        { value: "", ...coverageBg },
+        {
+          value: "Přehled úhrad pomůcek pro diabetes na jednu stránku",
+          fontWeight: "bold",
+          ...coverageBg,
+        },
+        { value: "VZP", ...coverageBg },
+        { value: "vzp-diabetes-devices", ...coverageBg },
+        {
+          value: "Neoficiální orientační přehled k tisku. Vše ověřte u pojišťovny.",
+          ...coverageBg,
+        },
+      ]);
 
     const totalFields = orderedToc.reduce((acc, e) => acc + e.spec.fields.length, 0);
     const glossaryRef = escapeExcelSheetRef(EXCEL_GLOSSARY_SHEET_NAME);
@@ -366,10 +305,11 @@ export function buildExcelCoverSheet(
         fontWeight: "bold",
         backgroundColor: "#FEFCE8",
       },
+      { value: "", backgroundColor: "#FEFCE8" },
       { value: "codebook.csv + codelists.csv", backgroundColor: "#FEFCE8" },
       {
         value:
-          "Začněte zde, pokud neznáte význam anglického názvu sloupce, kohorty (např. youth_0_19_insulin_only) nebo prázdné buňky.",
+          "Začněte zde, když není jasné, co znamená sloupec, kohorta (např. youth_0_19_insulin_only) nebo prázdná buňka.",
         backgroundColor: "#FEFCE8",
       },
     ]);
@@ -391,9 +331,11 @@ export function buildExcelCoverSheet(
         { value: "", backgroundColor: section.headerBg },
         { value: "", backgroundColor: section.headerBg },
         { value: "", backgroundColor: section.headerBg },
+        { value: "", backgroundColor: section.headerBg },
       ]);
       for (const item of sectionItems) {
         const ref = escapeExcelSheetRef(item.spec.excelSheetName);
+        const { source, title } = splitExcelTitleCs(item.spec.titleCs);
         tocRows.push([
           { value: item.spec.excelSheetName, fontWeight: "bold" },
           {
@@ -403,7 +345,8 @@ export function buildExcelCoverSheet(
             fontWeight: "bold",
           },
           { type: Number, value: item.rowCount },
-          { value: item.spec.titleCs },
+          { value: title },
+          { value: source },
           { value: item.spec.name },
           { value: item.spec.methodologyNoteCs },
         ]);
@@ -422,7 +365,7 @@ export function buildExcelCoverSheet(
     [{ value: subtitle }],
     [
       {
-        value: `Vygenerováno: ${generatedAt.slice(0, 10)} · Licence: CC BY 4.0 (kompilace a NR-18-01 / NR-05-01 / NR-04-40 / NR-04-30) + volný přístup (§ 14c zák. 106/1999 Sb. pro ostatní ÚZIS/VZP) · Repozitář: ${REPO_URL}`,
+        value: `Vygenerováno: ${generatedAt.slice(0, 10)} · Licence kompilace: CC BY 4.0 · Licence každého zdroje je v tabulce zdrojů na konci listu · Repozitář: ${REPO_URL}`,
       },
     ],
     [{ value: "" }],
@@ -430,8 +373,7 @@ export function buildExcelCoverSheet(
     [{ value: "ZÁSADNÍ METODICKÁ PRAVIDLA (ÚZIS ČR)", fontWeight: "bold" }],
     [
       {
-        value:
-          "1. Počty unikátních pacientů v NR-04-82, NR-04-80 a NR-04-77 NIKDY nesčítejte napříč kódy, léky ani výkony. Naopak korunové úhrady a balení v 3.3 Uhrady pojistoven (NR-04-30) lze sčítat.",
+        value: `1. Počty unikátních pacientů v NR-04-82, NR-04-80 a NR-04-77 NIKDY nesčítejte napříč kódy, léky ani výkony. Naopak korunové úhrady a balení v listu '${INSURER_SHEET_NAME}' (NR-04-30) lze sčítat.`,
       },
     ],
     [
@@ -456,7 +398,7 @@ export function buildExcelCoverSheet(
       {
         value:
           orderedToc.length === 0 || orderedToc.some((e) => e.spec.name === "t1d-clinics-sites")
-            ? `5. GDPR: ${DATASET_SCHEMAS.length - 1} tabulek obsahuje výhradně anonymní agregace/katalog bez osobních údajů; list '5.3 Pracoviste seznam' (t1d-clinics-sites) uvádí veřejné údaje právnických osob a nemocnic z NRPZS (čl. 6 odst. 1 písm. f) GDPR). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${DATA_VERSION}. ${generatedAt.slice(0, 4)}. Dostupné z: ${REPO_URL}`
+            ? `5. GDPR: ${DATASET_SCHEMAS.length - 1} tabulek obsahuje výhradně anonymní agregace/katalog bez osobních údajů; list '${CLINICS_SHEET_NAME}' (t1d-clinics-sites) uvádí veřejné údaje právnických osob a nemocnic z NRPZS (čl. 6 odst. 1 písm. f) GDPR). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${DATA_VERSION}. ${generatedAt.slice(0, 4)}. Dostupné z: ${REPO_URL}`
             : `5. GDPR: Všech ${orderedToc.length} datových listů v tomto přehledovém sešitu obsahuje výhradně anonymní agregace a úhradové katalogy bez osobních údajů (adresář t1d-clinics-sites je samostatně v kompletním sešitu t1d-cz-data.xlsx). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${DATA_VERSION}. ${generatedAt.slice(0, 4)}. Dostupné z: ${REPO_URL}`,
       },
     ],
@@ -469,14 +411,20 @@ export function buildExcelCoverSheet(
       { value: "SHA-256", fontWeight: "bold", backgroundColor: "#E8F4F4" },
       { value: "Oficiální URL", fontWeight: "bold", backgroundColor: "#E8F4F4" },
     ],
-    ...Object.entries(sources).map(([id, s]): Row => [
-      { value: id },
-      { value: s.publisher },
-      { value: s.license },
-      { value: s.lastModified ?? "neuvedeno" },
-      { value: s.sha256 },
-      { value: s.finalUrl },
-    ]),
+    ...coverSourceIds(
+      Object.keys(sources),
+      orderedToc.map((e) => e.spec)
+    ).map((id): Row => {
+      const s = sources[id]!;
+      return [
+        { value: id },
+        { value: s.publisher },
+        { value: s.license },
+        { value: coverDay(s.lastModified) },
+        { value: s.sha256 },
+        { value: s.finalUrl },
+      ];
+    }),
   ];
 
   return {
@@ -485,9 +433,10 @@ export function buildExcelCoverSheet(
       { width: 24 },
       { width: 14 },
       { width: 12 },
-      { width: 48 },
+      { width: 44 },
+      { width: 24 },
       { width: 32 },
-      { width: 68 },
+      { width: 64 },
     ],
     data: coverRows,
   };
@@ -506,13 +455,14 @@ export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<ne
     [
       {
         value:
-          "Datové listy záměrně ponechávají přesné strojové hlavičky v řádku 1, aby v Excelu bezchybně fungovaly filtry, řazení, kontingenční tabulky i import do Power BI / Pythonu.",
+          "Každý datový list má nahoře český název sloupce (tučně) a nad ním šedě strojový název z CSV. Kódy jsou v listech přeložené do češtiny, CSV a Parquet je drží beze změny.",
       },
     ],
     [{ value: "" }],
     [
       { value: "List", fontWeight: "bold", backgroundColor: "#E6F4F3" },
-      { value: "Sloupec (hlavička)", fontWeight: "bold", backgroundColor: "#E6F4F3" },
+      { value: "Sloupec v Excelu", fontWeight: "bold", backgroundColor: "#E6F4F3" },
+      { value: "Název v CSV", fontWeight: "bold", backgroundColor: "#E6F4F3" },
       { value: "Typ", fontWeight: "bold", backgroundColor: "#E6F4F3" },
       { value: "Jednotka", fontWeight: "bold", backgroundColor: "#E6F4F3" },
       { value: "Co sloupec znamená (česky)", fontWeight: "bold", backgroundColor: "#E6F4F3" },
@@ -526,7 +476,8 @@ export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<ne
       const rawMissing = inferMissingSemantics(spec.name, f);
       rows.push([
         { value: spec.excelSheetName },
-        { value: f.name, fontWeight: "bold" },
+        { value: excelFieldLabelCs(spec.name, f.name), fontWeight: "bold" },
+        { value: f.name, textColor: "#6B7280" },
         { value: f.type },
         { value: UNIT_CS[rawUnit] ?? rawUnit },
         { value: f.descriptionCs },
@@ -564,6 +515,7 @@ export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<ne
     columns: [
       { width: 24 },
       { width: 28 },
+      { width: 28 },
       { width: 12 },
       { width: 22 },
       { width: 66 },
@@ -582,9 +534,11 @@ export async function writeDeterministicWorkbook(
   await writeXlsxFile(sheets).toFile(xlsxPath);
   const rawXlsx = await readFile(xlsxPath);
   const autoFilters: WorksheetAutoFilterSpec[] = [];
+  const landscape: number[] = [];
   for (let i = 0; i < sheets.length; i++) {
     const s = sheets[i]!;
-    if (s.sheet === EXCEL_COVER_SHEET_NAME) continue;
+    if (s.orientation === "landscape") landscape.push(i + 1);
+    if (s.sheet === EXCEL_COVER_SHEET_NAME || s.sheet === EXCEL_COVERAGE_SHEET_NAME) continue;
     const headerRow = s.stickyRowsCount ?? 1;
     const colCount = s.columns?.length ?? s.data[headerRow - 1]?.length ?? 0;
     if (colCount > 0 && s.data.length >= headerRow) {
@@ -596,7 +550,9 @@ export async function writeDeterministicWorkbook(
       });
     }
   }
-  const withFilters = injectXlsxAutoFilters(rawXlsx, autoFilters);
+  const withFilters = convertXlsxInternalLinks(
+    injectXlsxFitToWidth(injectXlsxAutoFilters(rawXlsx, autoFilters), landscape)
+  );
   const deterministicDate = new Date(generatedAt);
   await writeFile(
     xlsxPath,

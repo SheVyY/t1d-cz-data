@@ -2,6 +2,7 @@
 // until someone decides which disclosure rule applies to it. The focused suites
 // (sdc-adversarial, prescribing-sdc-adversarial, procedures-sdc, diabetes-types-sdc) test how the
 // pipeline hides cells; this file only reads what was published and tries to undo the hiding.
+import { AGE_BAND_CLASSIFICATION } from "./sdc-all-tables-rules-age.ts";
 import { SEX_SPLIT_CLASSIFICATION } from "./sdc-all-tables-rules-sex.ts";
 import {
   ALL_SEXES,
@@ -52,6 +53,11 @@ export const OTHER_UNITS = new Set([
   "sites_per_1000_patients",
   "patients_per_year",
   "persons_per_month",
+  "expected_deaths",
+  "ratio",
+  // Bed days count days, not people; the columns that bound people are listed in EXTRA_COUNTS.
+  "bed_days",
+  "days_per_case",
 ]);
 // Numeric columns without a unit: codes, not measures.
 export const CODE_COLUMNS = new Set(["age_group_code"]);
@@ -67,7 +73,23 @@ export const EXTRA_COUNTS: Readonly<Record<string, readonly string[]>> = {
   ],
   "sukl-insulin-dispensing-by-region": ["packages"],
   "sukl-glucagon-dispensing-by-region": ["packages"],
+  // Bed days: every case lies at least 1 day, so 1 to 4 days means 1 to 4 cases.
+  "t1d-hospitalizations-intensive-care": [
+    "intensive_days",
+    "icu_days",
+    "resuscitation_days",
+    "pediatric_unit_days",
+  ],
+  "t1d-hospitalizations-length-of-stay": ["standard_days", "icu_days", "total_bed_days"],
 };
+/** Case columns of the four NZIS age bands in the NR-23-01 and NR-04-09 tables. */
+const HOSP_BAND_CASES = [
+  "youth_0_19_cases",
+  "young_adult_20_39_cases",
+  "adult_40_59_cases",
+  "senior_60_plus_cases",
+];
+const STAY_DAYS = ["standard_days", "icu_days", "total_bed_days"];
 
 const UZIS_CELLS_WHY =
   "ÚZIS publishes these cells itself, including 1 to 4, in a free-access open dataset; each row here is one ÚZIS cell, never a sum";
@@ -115,6 +137,7 @@ const kraje = (groupBy: string[], minLines: number) => ({
 
 export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
   ...SEX_SPLIT_CLASSIFICATION,
+  ...AGE_BAND_CLASSIFICATION,
   "vzp-diabetes-devices": noPeople("VZP reimbursement catalogue: codes, prices and limits"),
   "vzp-reimbursement-changelog": noPeople("differences between two catalogue editions"),
   "t1d-clinics-by-region": noPeople("counts of care sites from the provider register"),
@@ -305,81 +328,6 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
       },
     ],
   }),
-  "t1d-ndr-age-sex-tech": own(NDR, {
-    subsets: [
-      ...within([...NDR_TECH, "with_pump_and_cgm"], "patients"),
-      ...within(["with_cgm", "with_fgm"], "with_any_sensor"),
-      ["with_pump_and_cgm", "with_pump"],
-      ["with_pump_and_cgm", "with_cgm"],
-    ],
-    splits: [
-      {
-        name: "sexes add up to all",
-        groupBy: ["year", "age_band"],
-        parts: SEXES,
-        total: ALL_SEXES,
-        columns: same(["patients", ...NDR_TECH, "with_pump_and_cgm"]),
-        minLines: 8 * 6 * 6,
-      },
-      {
-        name: "band 0-19 equals the national youth cohort",
-        groupBy: ["year"],
-        parts: { sex: ["all"], age_band: ["0-19"] },
-        total: { table: "t1d-ndr-trends", where: { cohort: ["youth_0_19_insulin_only"] } },
-        columns: same(["patients", ...NDR_TECH]),
-        minLines: 8 * 5,
-      },
-      {
-        name: "bands to 39 add up to the national cohort to 39",
-        groupBy: ["year"],
-        parts: { sex: ["all"], age_band: ["0-19", "20-29", "30-39"] },
-        total: { table: "t1d-ndr-trends", where: { cohort: ["insulin_only_0_39"] } },
-        columns: same(["patients", ...NDR_TECH]),
-        minLines: 8 * 5,
-      },
-      {
-        name: "all bands add up to the national cohort",
-        groupBy: ["year"],
-        parts: { sex: ["all"] },
-        total: { table: "t1d-ndr-trends", where: { cohort: ["insulin_only_all"] } },
-        columns: same(["patients", ...NDR_TECH]),
-        minLines: 8 * 5,
-      },
-    ],
-  }),
-  "t1d-ndr-pediatric-age-bands": own(NDR, {
-    subsets: [
-      ...within([...NDR_TECH, "with_pump_and_cgm"], "patients"),
-      ...within(["with_cgm", "with_fgm"], "with_any_sensor"),
-      ["with_pump_and_cgm", "with_pump"],
-      ["with_pump_and_cgm", "with_cgm"],
-    ],
-    splits: [
-      {
-        name: "sexes add up to all",
-        groupBy: ["year", "age_band"],
-        parts: SEXES,
-        total: ALL_SEXES,
-        columns: same(["patients", ...NDR_TECH, "with_pump_and_cgm"]),
-        minLines: 11 * 4 * 6,
-      },
-      {
-        name: "five-year bands add up to band 0-19 by sex",
-        groupBy: ["year", "sex"],
-        total: { table: "t1d-ndr-age-sex-tech", where: { age_band: ["0-19"] } },
-        columns: same(["patients", ...NDR_TECH, "with_pump_and_cgm"]),
-        minLines: 8 * 3 * 6,
-      },
-      {
-        name: "five-year bands add up to the national youth cohort",
-        groupBy: ["year"],
-        parts: { sex: ["all"] },
-        total: { table: "t1d-ndr-trends", where: { cohort: ["youth_0_19_insulin_only"] } },
-        columns: same(["patients", ...NDR_TECH]),
-        minLines: 11 * 5,
-      },
-    ],
-  }),
   "t1d-ndr-onset-by-age": own(NDR, {
     subsets: within(["persistent_y0_y1", "with_sensor_y0", "with_pump_y0"], "new_patients_y0"),
     splits: [
@@ -507,6 +455,45 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
         exhaustive: true,
       },
       { parts: ["male_cases", "female_cases"], total: "total_cases", exhaustive: false },
+    ],
+  }),
+  "t1d-hospitalizations-intensive-care": own("summed here from NR-23-01 NRIP rows", {
+    subsets: [
+      ...within(HOSP_BAND_CASES, "intensive_cases"),
+      ...within(["icu_days", "resuscitation_days", "pediatric_unit_days"], "intensive_days"),
+    ],
+    rowLines: [
+      // 2010 has 1 case of unknown age; that year every band is withheld, so the line never closes.
+      { parts: HOSP_BAND_CASES, total: "intensive_cases", exhaustive: true },
+      { parts: ["icu_days", "resuscitation_days"], total: "intensive_days", exhaustive: true },
+    ],
+  }),
+  "t1d-hospitalizations-length-of-stay": own("summed here from NR-04-09 acute stays", {
+    subsets: [
+      ...within(HOSP_BAND_CASES, "acute_cases"),
+      ...within(["standard_days", "icu_days"], "total_bed_days"),
+    ],
+    rowLines: [
+      { parts: HOSP_BAND_CASES, total: "acute_cases", exhaustive: true },
+      { parts: ["standard_days", "icu_days"], total: "total_bed_days", exhaustive: true },
+    ],
+    splits: [
+      {
+        name: "faculty and other hospitals add up to all hospitals",
+        groupBy: ["year"],
+        parts: { hospital_type: ["faculty", "other"] },
+        total: { where: { hospital_type: ["all"] } },
+        columns: same([...STAY_DAYS, ...HOSP_BAND_CASES, "acute_cases"]),
+        minLines: 16 * 8,
+      },
+      {
+        name: "ICU days of all hospitals equal the NRIP intensive days",
+        groupBy: ["year"],
+        parts: { hospital_type: ["all"] },
+        total: { table: "t1d-hospitalizations-intensive-care" },
+        columns: { icu_days: "intensive_days" },
+        minLines: 16,
+      },
     ],
   }),
   "t1d-pregnancy-hospitalizations-o24": own("summed here from NR-04-40 acute episodes", {

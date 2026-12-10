@@ -6,7 +6,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { DATASET_SCHEMAS, type DatasetSpec } from "./schemas.ts";
 import { formatMarkdownTable } from "./text-format.ts";
-import { OVERVIEW_EXCEL_DATASETS } from "./xlsx-export.ts";
+import { EXCEL_SUPPORT_SHEET_NAMES, OVERVIEW_EXCEL_DATASETS } from "./xlsx-export.ts";
 
 export type CatalogSectionId = "1" | "2" | "3" | "4" | "5" | "6";
 
@@ -369,9 +369,9 @@ export async function collectSummaryMetrics(rootDir: string): Promise<SummaryMet
     source: primarySourceUrl,
     inventory: {
       datasetsCount: DATASET_SCHEMAS.length,
-      excelOverviewSheets: OVERVIEW_EXCEL_DATASETS.length + 2,
+      excelOverviewSheets: OVERVIEW_EXCEL_DATASETS.length + EXCEL_SUPPORT_SHEET_NAMES.length,
       excelOverviewKb,
-      excelFullSheets: DATASET_SCHEMAS.length + 2,
+      excelFullSheets: DATASET_SCHEMAS.length + EXCEL_SUPPORT_SHEET_NAMES.length,
       chartsCount: vlFiles.length,
       svgCount: vlFiles.length * 2,
       sha256FilesCount: shaLines,

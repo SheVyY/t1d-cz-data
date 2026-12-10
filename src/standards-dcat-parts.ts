@@ -129,6 +129,8 @@ export function dcatTemporal(
   }
   if (
     name === "t1d-hospitalizations-e10-subcodes" ||
+    name === "t1d-hospitalizations-intensive-care" ||
+    name === "t1d-hospitalizations-length-of-stay" ||
     name === "t1d-pregnancy-hospitalizations-o24"
   ) {
     return {
@@ -148,7 +150,11 @@ export function dcatTemporal(
       konec: temporalEndOverride ?? "2025-12-31",
     };
   }
-  if (name === "t1d-ndr-pediatric-age-bands" || name === "t1d-ndr-adjunct-therapy") {
+  if (
+    name === "t1d-ndr-pediatric-age-bands" ||
+    name === "t1d-ndr-adjunct-therapy" ||
+    name === "t1d-ndr-mortality-smr"
+  ) {
     return {
       začátek: temporalStartOverride ?? "2015-01-01",
       konec: temporalEndOverride ?? "2025-12-31",

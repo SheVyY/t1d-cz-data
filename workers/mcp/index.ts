@@ -2,10 +2,8 @@
 // Stateless, zero auth, zero PII, zero query logging; reads only allowlisted JSON snapshots
 // from https://data.sjednickou.cz/data/processed/ with bounded in-isolate LRU TTL caching,
 // concurrent in-flight deduplication, and 1-hour Cloudflare edge caching.
-// Production deployment note: cold-parsing 4 MB JSON snapshots (t1d-devices-e10.json,
-// sukl-insulin-dispensing-by-region.json) can exceed Cloudflare Workers Free tier 10 ms CPU;
-// deploy on Cloudflare Workers Paid for production, set workers_dev = false in wrangler.toml,
-// and attach a Cloudflare WAF rate-limit rule when binding mcp.data.sjednickou.cz.
+// Not deployed yet: it ships only on demand (#17) and only on the Workers Free plan, after the
+// 2-4 MB tables get smaller per-year files (see wrangler.toml).
 import { handleMcpHttpRequest } from "../../src/mcp-protocol.ts";
 import { MCP_ALLOWED_FILES } from "../../src/mcp-tool-defs.ts";
 import type { McpDataLoader } from "../../src/mcp-tools.ts";
@@ -42,8 +40,8 @@ const UTF8_ENCODER = new TextEncoder();
 /**
  * Creates an edge-safe JSON loader with byte-budgeted LRU TTL caching and in-flight Promise
  * deduplication so 3-4 MB snapshots (t1d-devices-e10.json, sukl-insulin-dispensing-by-region.json)
- * stay inside the 128 MB isolate memory cap and avoid repeated cold JSON.parse CPU spikes
- * (Cloudflare Workers Paid CPU limit recommended for production) without caching failed responses.
+ * stay inside the 128 MB isolate memory cap and avoid repeated cold JSON.parse CPU spikes,
+ * without caching failed responses.
  */
 export function createEdgeLoader(baseUrl: string, options: EdgeLoaderOptions = {}): McpDataLoader {
   const ttlMs = options.ttlMs ?? DEFAULT_CACHE_TTL_MS;

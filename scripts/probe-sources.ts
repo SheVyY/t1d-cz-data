@@ -17,6 +17,7 @@ import { ProvenanceSchema, SourcesCatalogSchema } from "../src/contracts.ts";
 import { hostnameOf, runByHost } from "../src/host-queue.ts";
 import { evaluateSourceProbe, frozenArchiveState, safeHeadRequest } from "../src/probe.ts";
 import { safeFetchText } from "../src/safe-fetch.ts";
+import { overdueSources } from "../src/source-overdue.ts";
 import {
   canSkipMissingYear,
   SUKL_DLP_ID,
@@ -86,6 +87,8 @@ async function main() {
   const changed: { id: string; reason: string }[] = [];
   const problems: string[] = [];
   const revised: string[] = [];
+  // Every file's Last-Modified per catalogue id, for the monthly rhythm check.
+  const dates = new Map<string, (string | null)[]>();
 
   const probeJobs: Array<{ src: Source; target: DownloadTarget }> = [];
   for (const src of catalog.sources) {
@@ -129,6 +132,7 @@ async function main() {
       }
       continue;
     }
+    dates.set(src.id, [...(dates.get(src.id) ?? []), head.lastModified]);
     const res = evaluateSourceProbe(prov.sources[target.key], head);
     let mark = res.changed ? `ZMĚNA (${res.reason})` : "beze změny";
     if (src.fetchPolicy === "immutable") {
@@ -155,7 +159,13 @@ async function main() {
     new Date()
   );
   console.log(`[watch] souborů ve výpisech: ${listed.length}, neznámých: ${unknown.length}`);
-  const issue = renderWatchIssue({ problems, revised, unknown, vzpYear });
+  const issue = renderWatchIssue({
+    problems,
+    overdue: overdueSources(dates, new Date()),
+    revised,
+    unknown,
+    vzpYear,
+  });
   if (issue) {
     await mkdir(path.dirname(WATCH_PATH), { recursive: true });
     await writeFile(WATCH_PATH, issue);

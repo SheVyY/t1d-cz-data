@@ -15,7 +15,7 @@ import {
   resolvePrimarySourceUrl,
   type SummaryMetrics,
 } from "../../src/summary-metrics.ts";
-import { EXCEL_SECTIONS } from "../../src/xlsx-export.ts";
+import { EXCEL_SECTIONS, EXCEL_SUPPORT_SHEET_NAMES } from "../../src/xlsx-export.ts";
 import { renderVzpDiffMarkdown } from "../../src/vzp-diff.ts";
 
 const ROOT = process.cwd();
@@ -23,7 +23,10 @@ const ROOT = process.cwd();
 test("summary-metrics.json and data/CATALOG.md stay in exact sync with DATASET_SCHEMAS and SHA256SUMS", async () => {
   const live = await collectSummaryMetrics(ROOT);
   assert.equal(live.inventory.datasetsCount, DATASET_SCHEMAS.length);
-  assert.equal(live.inventory.excelFullSheets, DATASET_SCHEMAS.length + 2);
+  assert.equal(
+    live.inventory.excelFullSheets,
+    DATASET_SCHEMAS.length + EXCEL_SUPPORT_SHEET_NAMES.length
+  );
   assert.ok(live.inventory.totalSourceRows >= 60_000_000, "expected >= 60M total scanned rows");
   assert.equal(live.datasets.length, DATASET_SCHEMAS.length);
 

@@ -1486,6 +1486,64 @@ details.method-note .method-note-body p:last-child {
   max-width: 78ch;
 }
 
+/* "What insurance covers" summary: one ruled row per device type, short facts flow into
+   columns (two even on phones, so nine types stay a short scroll), the note takes a full row.
+   No cards, so it reads like the printed sheet. */
+.coverage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coverage-item {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.coverage-item:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.coverage-name {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.coverage-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  gap: 10px 20px;
+  margin: 0;
+}
+
+.coverage-facts [data-fact="note"] {
+  grid-column: 1 / -1;
+}
+
+.coverage-facts dt {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.coverage-facts dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.coverage-print {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
 /* Custom form inputs & selects */
 .filter-bar {
   display: flex;

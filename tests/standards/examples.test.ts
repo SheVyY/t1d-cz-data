@@ -273,3 +273,15 @@ test("examples/analyze_python.py compiles cleanly (and executes end-to-end when 
     );
   }
 });
+
+// A fixed quarter or year in a filter goes stale after the next refresh; examples pick the newest period from the data.
+test("examples filter on the newest period in the data, not on a fixed quarter or year", async () => {
+  for (const file of ["duckdb_queries.sql", "analyze_python.py", "analyze_r.R"]) {
+    const code = (await readFile(path.join(EXAMPLES_DIR, file), "utf8"))
+      .split("\n")
+      .filter((l) => !/^\s*(--|#)/.test(l))
+      .join("\n");
+    assert.doesNotMatch(code, /'\d{4}-Q[1-4]'|"\d{4}-Q[1-4]"/, `${file}: fixed quarter literal`);
+    assert.doesNotMatch(code, /\byear\s*(=|==)\s*20\d\d\b/, `${file}: fixed year filter`);
+  }
+});

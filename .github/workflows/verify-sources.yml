@@ -2,8 +2,9 @@ name: Kontrola pravdivosti zákonů a externích zdrojů
 
 on:
   schedule:
-    # Šetrná měsíční kontrola 3. den v měsíci v 06:15 UTC (po případných novelách k 1. v měsíci).
-    - cron: "15 6 3 * *"
+    # Týdenní kontrola v pondělí v 06:15 UTC (~2 minuty): novelu zákona nebo přesunutou stránku chytí
+    # do týdne, ne až za měsíc. Repozitář je veřejný, takže minuty Actions nic nestojí.
+    - cron: "15 6 * * 1"
   workflow_dispatch:
 
 permissions: {}
@@ -47,7 +48,8 @@ jobs:
   notify-failure:
     name: Upozornit na selhání kontroly (jedno otevřené issue)
     needs: verify
-    if: failure() && github.repository == 'SheVyY/t1d-cz-data'
+    # A timed-out or cancelled job is not a failure() to GitHub, so it needs its own check.
+    if: always() && github.repository == 'SheVyY/t1d-cz-data' && (needs.verify.result == 'failure' || needs.verify.result == 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -59,9 +61,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TITLE: "[verify]: Kontrola zákonů a externích zdrojů selhala"
         run: |
-          # Without an issue a failed monthly check stays unseen until the next month.
+          # Without an issue a failed check stays unseen until someone opens Actions.
           {
-            echo "Měsíční kontrola zákonů a externích zdrojů selhala."
+            echo "Týdenní kontrola zákonů a externích zdrojů selhala nebo nedoběhla v časovém limitu."
             echo
             echo "Běh: ${RUN_URL} (výpis je v souhrnu běhu)"
             echo
@@ -69,6 +71,8 @@ jobs:
             echo "- **Zákon má nové znění:** zkontrolovat citaci v \`legal-and-facts.json\` a v textech, které ji citují."
             echo "- **Stránka zdroje se změnila nebo přesunula:** opravit adresu nebo hledaný text v \`legal-and-facts.json\`."
             echo "- **Zdroj dočasně nefungoval:** spustit kontrolu znovu ručně (Actions, Run workflow)."
+            echo
+            echo "Issue se zavře samo, až kontrola znovu projde."
           } > /tmp/failure.md
           EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-quality" --limit 30 \
             --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
@@ -80,4 +84,25 @@ jobs:
               --label "data-quality" \
               --assignee "SheVyY" \
               --body-file /tmp/failure.md
+          fi
+
+  clear-failure:
+    name: Zavřít issue o selhání, když kontrola znovu prošla
+    needs: verify
+    if: needs.verify.result == 'success' && github.repository == 'SheVyY/t1d-cz-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Zavřít otevřené issue o selhání
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "[verify]: Kontrola zákonů a externích zdrojů selhala"
+        run: |
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-quality" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
+          if [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "Kontrola znovu prošla: ${RUN_URL}"
           fi

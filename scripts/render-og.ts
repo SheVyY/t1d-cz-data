@@ -2,10 +2,9 @@
 // Takes every headline figure from `data/processed/*.json` and inventory totals from
 // `summary-metrics.json` (the same source the docs and README quote) so neither card can drift
 // from published data. Embeds self-hosted Newsreader & Geist WOFF2 fonts offline as data URIs.
-import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
 import path from "node:path";
+import { loadPlaywright } from "../src/playwright-loader.ts";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "data", "processed");
@@ -48,26 +47,6 @@ type OgCardCopy = {
   footerSourceHtml: string;
   footerUrl: string;
 };
-
-function loadPlaywright(): PlaywrightMod {
-  const req = createRequire(import.meta.url);
-  const candidates = [
-    process.env.PLAYWRIGHT_MODULE ? path.resolve(ROOT, process.env.PLAYWRIGHT_MODULE) : null,
-    "playwright",
-    path.resolve(ROOT, "node_modules/playwright"),
-  ].filter((x): x is string => Boolean(x));
-  for (const mod of candidates) {
-    if (mod !== "playwright" && !existsSync(mod)) continue;
-    try {
-      return req(mod) as PlaywrightMod;
-    } catch {
-      // Try next candidate
-    }
-  }
-  throw new Error(
-    "Playwright není dostupný. Nastavte PLAYWRIGHT_MODULE nebo nainstalujte playwright."
-  );
-}
 
 async function readJson<T>(filePath: string): Promise<T> {
   return JSON.parse(await readFile(filePath, "utf8")) as T;
@@ -227,7 +206,7 @@ async function main() {
       topMetaHtml:
         "ÚZIS&nbsp;ČR · ČSÚ · VZP&nbsp;ČR · SÚKL · CC BY 4.0 · Bez osobních údajů pacientů",
       title: "Diabetes 1. typu v Česku: otevřená data",
-      lead: `${totalSourceRowsMillionsCs} vstupních řádků (1994–${devicesYear}) ve ${datasetsCount} tabulkách (Parquet, CSV, Excel, DCAT, MCP) a ${chartsCount} vektorových grafech.`,
+      lead: `${totalSourceRowsMillionsCs} vstupních řádků (1994–${devicesYear}) ve ${datasetsCount} tabulkách (Parquet, CSV, Excel, DCAT) a ${chartsCount} vektorových grafech.`,
       kpis: [
         {
           kicker: "Senzory CGM/FGM u mládeže 0–19 let",
@@ -260,7 +239,7 @@ async function main() {
       outPath: OG_EN_PATH,
       topMetaHtml: "ÚZIS&nbsp;ČR · CZSO · VZP&nbsp;ČR · SÚKL · CC BY 4.0 · No direct patient PII",
       title: "Type 1 Diabetes in Czechia: Open Data",
-      lead: `${totalSourceRowsMillionsEn} source rows (1994–${devicesYear}) across ${datasetsCount} tables (Parquet, CSV, Excel, DCAT, MCP) and ${chartsCount} vector charts.`,
+      lead: `${totalSourceRowsMillionsEn} source rows (1994–${devicesYear}) across ${datasetsCount} tables (Parquet, CSV, Excel, DCAT) and ${chartsCount} vector charts.`,
       kpis: [
         {
           kicker: "CGM/FGM sensors in youth (0–19)",
@@ -290,7 +269,7 @@ async function main() {
     },
   ];
 
-  const pw = loadPlaywright();
+  const pw = loadPlaywright<PlaywrightMod>(ROOT);
   const browser = await pw.chromium.launch();
   try {
     for (const card of cards) {

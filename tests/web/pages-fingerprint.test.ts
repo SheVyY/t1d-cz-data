@@ -6,12 +6,18 @@ import path from "node:path";
 import { test } from "node:test";
 import { fingerprintPagesSite } from "../../src/pages-fingerprint.ts";
 
+// Hooks in a linked worktree export GIT_DIR: inherited, it would point `git init` at the
+// real repo and flip its shared config to bare. The temp repo gets a clean Git environment.
+const NON_GIT_ENV = Object.fromEntries(
+  Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_"))
+);
+
 function gitIn(dir: string, args: string[]): void {
   execFileSync("git", args, {
     cwd: dir,
     stdio: "ignore",
     env: {
-      ...process.env,
+      ...NON_GIT_ENV,
       GIT_AUTHOR_NAME: "Test",
       GIT_AUTHOR_EMAIL: "test@example.invalid",
       GIT_COMMITTER_NAME: "Test",

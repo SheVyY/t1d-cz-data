@@ -2,6 +2,7 @@
 // ("Počet obyvatel podle pohlaví a pětiletých věkových skupin", mid-year July 1 population `9379`)
 // to produce exact regional (14 NUTS-3), district (77 LAU-1), and national denominators aligned 1:1
 // with our 18-band ESP 2013 age structure and youth (0-19) / young-adult (0-39) T1D cohorts.
+import { requiredNumber } from "./csv.ts";
 import { ESP_2013_BANDS } from "./esp2013.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
 
@@ -41,17 +42,8 @@ const CSU_VEK5C_TO_ESP_IDX: Readonly<Record<string, number>> = {
 };
 
 /** Parses a required finite numeric cell; rejects empty/whitespace and non-finite text while keeping 0 valid. */
-function num(raw: string | undefined, column: string): number {
-  const s = (raw ?? "").trim();
-  if (s === "") {
-    throw new Error(`ČSÚ OBY02D: prázdná číselná hodnota ve sloupci "${column}"`);
-  }
-  const n = Number(s);
-  if (!Number.isFinite(n)) {
-    throw new Error(`ČSÚ OBY02D: neplatné číslo "${s}" ve sloupci "${column}"`);
-  }
-  return n;
-}
+const num = (raw: string | undefined, column: string): number =>
+  requiredNumber(raw, column, "ČSÚ OBY02D");
 
 function createAreaPop(year: number, areaCode: string): CsuAreaPop {
   return {

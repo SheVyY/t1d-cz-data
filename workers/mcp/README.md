@@ -2,10 +2,12 @@
 
 Bezstavový Cloudflare Worker, který vystavuje read-only MCP rozhraní (`Streamable HTTP`, `MCP 2025-06-18`) nad publikovanými JSON výstupy z `https://data.sjednickou.cz/data/processed/`. Nevyžaduje přihlášení a neloguje uživatelské dotazy.
 
+**Stav:** zatím nenasazený. Veřejně ho spustím, jen pokud o něj bude zájem ([#17](https://github.com/SheVyY/t1d-cz-data/issues/17)), a jen na bezplatném tarifu Workers Free. Předtím je potřeba rozdělit 2–4 MB tabulky na menší soubory po letech, protože jejich jednorázové `JSON.parse` může překročit limit 10 ms CPU.
+
 ## Soubory
 
 - `index.ts` : HTTP vstupní bod Workeru (využívá čisté Edge moduly `src/mcp-*.ts` bez `node:*` importů).
-- `wrangler.toml` : konfigurace nasazení na Cloudflare Workers (`mcp.data.sjednickou.cz`).
+- `wrangler.toml` : konfigurace pro budoucí nasazení (`mcp.data.sjednickou.cz`).
 
 ## Kontrola a lokální testování
 

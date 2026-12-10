@@ -1,4 +1,4 @@
--- DuckDB jednořádkové dotazy nad Apache Parquet soubory z t1d-cz-data
+-- Hotové DuckDB dotazy nad Apache Parquet soubory z t1d-cz-data
 -- Spuštění lokálně: duckdb < examples/duckdb_queries.sql
 -- Nebo přímo přes HTTPS:
 --   SELECT * FROM read_parquet('https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/parquet/t1d-ndr-transition.parquet');
@@ -17,7 +17,7 @@ WHERE year = (SELECT MAX(year) FROM read_parquet('data/parquet/t1d-ndr-by-region
   AND region_code <> 'CZ099'
 ORDER BY region_name;
 
--- 3. Hrazené CGM senzory s přepočtem na 1 kus (pack_size = MJD) a sdruženým ročním limitem ÚHS 2026 (s 12% DPH)
+-- 3. Hrazené CGM senzory s přepočtem na 1 kus (pack_size = MJD) a sdruženým ročním limitem ÚHS pro aktuální rok (s 12% DPH)
 SELECT vzp_code, name, manufacturer_name, reimbursement_group, pack_size, unit_reimbursement_czk, unit_max_copay_czk, annual_uhs_limit_czk
 FROM read_parquet('data/parquet/vzp-diabetes-devices.parquet')
 WHERE category = 'cgm_sensor' AND reimbursement_czk > 0
@@ -42,25 +42,29 @@ WHERE year = (SELECT MAX(year) FROM read_parquet('data/parquet/t1d-insulins-prod
   AND product_class IN ('glucagon_nasal', 'glucagon_injectable')
 ORDER BY product_class, age_group_code;
 
--- 7. Čtvrtletní nástup moderních CGM senzorů u dospívajících 10-19 let (NR-04-82, srovnatelná 3měsíční období; nikdy nesčítat čtvrtletí do ročních!)
+-- 7. Čtvrtletní nástup moderních CGM senzorů u dospívajících 10-19 let: nejnovější čtvrtletí proti stejnému čtvrtletí o rok dřív (NR-04-82; nikdy nesčítat čtvrtletí do ročních!)
 SELECT period, vzp_code, vzp_name, unique_patients_quarter
 FROM read_parquet('data/parquet/t1d-devices-quarterly.parquet')
-WHERE category = 'cgm_sensor' AND age_group = '10-19' AND period IN ('2025-Q2', '2026-Q2')
+WHERE category = 'cgm_sensor' AND age_group = '10-19'
+  AND period IN (
+    (SELECT MAX(period) FROM read_parquet('data/parquet/t1d-devices-quarterly.parquet')),
+    (SELECT CAST(CAST(SUBSTR(MAX(period), 1, 4) AS INTEGER) - 1 AS VARCHAR) || SUBSTR(MAX(period), 5) FROM read_parquet('data/parquet/t1d-devices-quarterly.parquet'))
+  )
 ORDER BY period, unique_patients_quarter DESC;
 
--- 8. Věk při prvním záchytu čistě na inzulinu (2015-2024 po 5letém washout okně, trvalí Y0+Y+1 bez přechodného GDM)
+-- 8. Věk při prvním záchytu čistě na inzulinu (po 5letém washout okně, sledované období ve sloupci `window`; trvalí Y0+Y+1 bez přechodného GDM)
 SELECT age_band, new_patients_y0, persistent_y0_y1, annual_avg_persistent, share_of_0_39_persistent_pct
 FROM read_parquet('data/parquet/t1d-ndr-onset-by-age.parquet')
 WHERE sex = 'all'
 ORDER BY age_band;
 
--- 9. Akutní hospitalizace pro diabetickou ketoacidózu (E10.1 DKA) a kóma (E10.0) podle věku (NR-04-40, 2010-2025)
+-- 9. Akutní hospitalizace pro diabetickou ketoacidózu (E10.1 DKA) a kóma (E10.0) podle věku od roku 2020 (NR-04-40)
 SELECT year, icd10_code, subcode_label_cs, total_cases, share_of_year_pct, youth_0_19_cases, young_adult_20_39_cases
 FROM read_parquet('data/parquet/t1d-hospitalizations-e10-subcodes.parquet')
 WHERE icd10_code IN ('E10.0', 'E10.1') AND year >= 2020
 ORDER BY year, icd10_code;
 
--- 10. Roční úhrady všech 7 českých zdravotních pojišťoven za CGM senzory a pomůcky sk. 05 (NR-04-30, 2021-2025; Kč lze sčítat)
+-- 10. Roční úhrady všech 7 českých zdravotních pojišťoven za CGM senzory a pomůcky sk. 05 v nejnovějším uzavřeném roce (NR-04-30; Kč lze sčítat)
 SELECT year, insurer_code, insurer_name, category, packages, reimbursement_czk, insurer_share_of_category_czk_pct
 FROM read_parquet('data/parquet/t1d-devices-by-insurer.parquet')
 WHERE year = (SELECT MAX(year) FROM read_parquet('data/parquet/t1d-devices-by-insurer.parquet') WHERE NOT provisional)

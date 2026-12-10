@@ -1,7 +1,8 @@
 // Thin CLI orchestrator exporting standardized open-data artifacts from data/processed/:
 // W3C CSVW, Frictionless v2, Czech NKOD DCAT-AP-CZ, Apache Parquet, multi-sheet Excel workbooks,
 // codebook/codelists, and SHA256SUMS.
-import { access, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { pathExists } from "../src/path-exists.ts";
 import path from "node:path";
 import { parquetWriteFile, type BasicType, type ColumnSource } from "hyparquet-writer";
 import type { Sheet } from "write-excel-file/node";
@@ -9,6 +10,7 @@ import { buildCodebookRows, buildCodelistRows } from "../src/codelists.ts";
 import { ProvenanceSchema } from "../src/contracts.ts";
 import { toCsv } from "../src/csv.ts";
 import { listPreventionFundFiles } from "../src/prevention-funds.ts";
+import { renderChecksums } from "../src/checksums.ts";
 import { sha256File } from "../src/safe-fetch.ts";
 import {
   buildCsvwMetadata,
@@ -28,11 +30,12 @@ import {
 import {
   buildExcelCoverSheet,
   buildExcelGlossarySheet,
-  buildExcelSheet,
   orderExcelItems,
   OVERVIEW_EXCEL_DATASETS,
   writeDeterministicWorkbook,
 } from "../src/xlsx-export.ts";
+import { buildExcelCoverageSheet } from "../src/xlsx-coverage-sheet.ts";
+import { buildExcelSheet } from "../src/xlsx-sheet.ts";
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");
@@ -40,15 +43,6 @@ const OUT_DIR = path.join(DATA_DIR, "processed");
 const PARQUET_DIR = path.join(DATA_DIR, "parquet");
 const EXCEL_DIR = path.join(DATA_DIR, "excel");
 const DCAT_DIR = path.join(DATA_DIR, "dcat");
-
-async function exists(p: string): Promise<boolean> {
-  try {
-    await access(p);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function toParquetType(f: FieldSpec): BasicType {
   if (f.type === "integer") return "INT32";
@@ -151,11 +145,12 @@ async function main() {
   }[] = [];
 
   const excelItems: { spec: DatasetSpec; rowCount: number; sheet: Sheet<never> }[] = [];
+  const coverageSheets: Sheet<never>[] = []; // empty only in --allow-partial runs without devices
 
   for (const spec of DATASET_SCHEMAS) {
     const jsonPath = path.join(OUT_DIR, `${spec.name}.json`);
     const csvPath = path.join(OUT_DIR, `${spec.name}.csv`);
-    if (!(await exists(jsonPath)) || !(await exists(csvPath))) {
+    if (!(await pathExists(jsonPath)) || !(await pathExists(csvPath))) {
       if (allowPartial) {
         console.warn(`[standards] Přeskakuji chybějící sadu (--allow-partial): ${spec.name}`);
         continue;
@@ -183,6 +178,7 @@ async function main() {
     writeParquetDataset(spec, rows, parquetPath, { generatedAt: prov.generatedAt, sourceUrls });
     const parquetStat = await stat(parquetPath);
     excelItems.push({ spec, rowCount: rows.length, sheet: buildExcelSheet(spec, rows) });
+    if (spec.name === "vzp-diabetes-devices") coverageSheets.push(buildExcelCoverageSheet(rows));
 
     const csvStat = await stat(csvPath);
     const csvSha256 = await sha256File(csvPath);
@@ -287,7 +283,7 @@ async function main() {
     `${JSON.stringify(healthDcat, null, 2)}\n`
   );
 
-  // Thematic multi-sheet Excel workbooks: lightweight reader overview + full 27-table archive
+  // Thematic multi-sheet Excel workbooks: lightweight reader overview + full workbook, one sheet per table
   const orderedExcelItems = orderExcelItems(excelItems);
   const overviewSet = new Set(OVERVIEW_EXCEL_DATASETS);
   const overviewExcelItems = orderedExcelItems.filter((item) => overviewSet.has(item.spec.name));
@@ -297,6 +293,7 @@ async function main() {
       edition: "full",
       tocEntries: orderedExcelItems.map(({ spec, rowCount }) => ({ spec, rowCount })),
     }),
+    ...coverageSheets,
     buildExcelGlossarySheet(orderedExcelItems.map((i) => i.spec)),
     ...orderedExcelItems.map((i) => i.sheet),
   ];
@@ -305,6 +302,7 @@ async function main() {
       edition: "overview",
       tocEntries: overviewExcelItems.map(({ spec, rowCount }) => ({ spec, rowCount })),
     }),
+    ...coverageSheets,
     buildExcelGlossarySheet(overviewExcelItems.map((i) => i.spec)),
     ...overviewExcelItems.map((i) => i.sheet),
   ];
@@ -343,9 +341,9 @@ async function main() {
 
   // Verifiable SHA256SUMS for all published artifacts in data/
   const checksumTargets: string[] = [
-    ...((await exists(path.join(DATA_DIR, "CATALOG.md"))) ? ["CATALOG.md"] : []),
-    ...((await exists(path.join(DATA_DIR, "LICENSE.md"))) ? ["LICENSE.md"] : []),
-    ...((await exists(path.join(DATA_DIR, "README.md"))) ? ["README.md"] : []),
+    ...((await pathExists(path.join(DATA_DIR, "CATALOG.md"))) ? ["CATALOG.md"] : []),
+    ...((await pathExists(path.join(DATA_DIR, "LICENSE.md"))) ? ["LICENSE.md"] : []),
+    ...((await pathExists(path.join(DATA_DIR, "README.md"))) ? ["README.md"] : []),
     "datapackage.json",
     "catalog.dcat.jsonld",
     "catalog.healthdcat-ap.jsonld",
@@ -356,10 +354,10 @@ async function main() {
     "processed/codelists.csv",
     "processed/provenance.json",
     ...(await listPreventionFundFiles(DATA_DIR)),
-    ...((await exists(path.join(OUT_DIR, "summary-metrics.json")))
+    ...((await pathExists(path.join(OUT_DIR, "summary-metrics.json")))
       ? ["processed/summary-metrics.json"]
       : []),
-    ...((await exists(path.join(OUT_DIR, "vzp-monthly-diff.json")))
+    ...((await pathExists(path.join(OUT_DIR, "vzp-monthly-diff.json")))
       ? ["processed/vzp-monthly-diff.json"]
       : []),
     ...entries.flatMap((e) => [
@@ -370,11 +368,11 @@ async function main() {
       `parquet/${e.spec.name}.parquet`,
     ]),
   ].sort();
-  const sumLines: string[] = [];
+  const sums = new Map<string, string>();
   for (const rel of checksumTargets) {
-    sumLines.push(`${await sha256File(path.join(DATA_DIR, rel))}  ${rel}`);
+    sums.set(rel, await sha256File(path.join(DATA_DIR, rel)));
   }
-  await writeFile(path.join(DATA_DIR, "SHA256SUMS"), `${sumLines.join("\n")}\n`);
+  await writeFile(path.join(DATA_DIR, "SHA256SUMS"), renderChecksums(sums));
 
   console.log(
     `[standards] Vygenerováno pro ${entries.length} datových sad:\n` +
@@ -384,7 +382,7 @@ async function main() {
       `  - data/parquet/*.parquet (${entries.length} souborů)\n` +
       `  - data/excel/t1d-cz-prehled.xlsx (${(overviewXlsxBytes / 1024).toFixed(1)} KB, ${overviewExcelSheets.length} listů, přehled)\n` +
       `  - data/excel/t1d-cz-data.xlsx (${(xlsxBytes / 1024).toFixed(1)} KB, ${fullExcelSheets.length} listů, komplet)\n` +
-      `  - data/SHA256SUMS (${sumLines.length} ověřitelných výstupů)`
+      `  - data/SHA256SUMS (${sums.size} ověřitelných výstupů)`
   );
 }
 
