@@ -18,6 +18,8 @@ export function initMobileText({ isEn = false } = {}) {
   const more = isEn ? "Read more" : "Číst více";
   const less = isEn ? "Show less" : "Méně";
   const items = [];
+  // CSS folds text only when this class is set, so a failed script never hides facts.
+  document.documentElement.classList.add("has-text-toggles");
 
   document.querySelectorAll(".chart-deck").forEach((deck, i) => {
     deck.id ||= `deck-${i}`;

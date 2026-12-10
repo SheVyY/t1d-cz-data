@@ -5231,19 +5231,19 @@ dialog.mobile-sheet::backdrop {
 }
 
 @media (max-width: 599px) {
-  .chart-deck:not(.is-open) {
+  .has-text-toggles .chart-deck:not(.is-open) {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .chart-deck + .text-more {
+  .has-text-toggles .chart-deck + .text-more {
     margin-top: -12px;
   }
-  .chart-stats:not(.is-open) li:nth-child(n + 2) {
+  .has-text-toggles .chart-stats:not(.is-open) li:nth-child(n + 2) {
     display: none;
   }
-  .chart-stats:not(.is-open) li:first-child {
+  .has-text-toggles .chart-stats:not(.is-open) li:first-child {
     grid-column: 1 / -1;
   }
   .text-more {

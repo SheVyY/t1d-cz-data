@@ -157,10 +157,6 @@ function shortenCompactLabels(node) {
     }
     return t;
   });
-  // Callout over a rising line: lift it clear of the line and start it near the axis.
-  if (typeof mark === "object" && mark.align === "left" && mark.dy === -14 && mark.dx === -18) {
-    node.mark = { ...mark, dx: -30, dy: -36 };
-  }
 }
 
 function adaptNodeEncoding(
