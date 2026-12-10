@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -84,5 +84,28 @@ test("release metadata (package.json, DATA_VERSION, CITATION.cff, .zenodo.json, 
       releaseWorkflow.includes(doc),
       `release.yml Release ZIP should include bilingual doc ${doc}`
     );
+  }
+});
+
+test("root redirect page CSP allows its own favicon", async () => {
+  const workflow = await readFile(path.join(ROOT, ".github", "workflows", "pages.yml"), "utf8");
+  const csp = /http-equiv="Content-Security-Policy"\s+content="([^"]+)"/.exec(workflow)?.[1] ?? "";
+  assert.match(workflow, /<link rel="icon"[^>]+href="\.\/favicon\.svg"/);
+  // default-src 'none' blocks images too, so the favicon needs an explicit img-src.
+  assert.match(csp, /img-src 'self'/);
+});
+
+test("the data site carries no promotional links to other websites", async () => {
+  // Professionals read this site; a link to a sister site in the hero, footer or menu reads as an advert.
+  const docs = path.join(ROOT, "docs");
+  const files = [
+    ...(await readdir(docs)).map((f) => path.join(docs, f)),
+    ...(await readdir(path.join(docs, "en"))).map((f) => path.join(docs, "en", f)),
+  ].filter((f) => /\.(html|mjs|js)$/.test(f));
+  assert.ok(files.length >= 8, "expected the web pages and scripts under docs/");
+  for (const file of files) {
+    const text = await readFile(file, "utf8");
+    const hits = text.match(/https?:\/\/(?:www\.)?sjednickou\.cz[^\s"'<)]*/g) ?? [];
+    assert.deepEqual(hits, [], `${path.relative(ROOT, file)} links to sjednickou.cz`);
   }
 });

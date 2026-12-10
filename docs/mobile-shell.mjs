@@ -144,8 +144,6 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
   const safeRoot = rootPrefix === "../.." ? "../.." : "..";
   const docsBase = isEn ? ".." : ".";
   const methodHref = isEn ? "./methodology.html" : "./metodika.html";
-  const sisterHref = isEn ? "https://sjednickou.cz/en" : "https://sjednickou.cz/";
-  const sisterLabel = isEn ? "Life with T1D" : "Život s jedničkou";
 
   dialog = document.createElement("dialog");
   dialog.id = "mobile-more-sheet";
@@ -200,12 +198,6 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
   ul.appendChild(citeLi);
 
   const items = [
-    {
-      href: sisterHref,
-      label: sisterLabel,
-      meta: isEn ? "Guide & game" : "Průvodce",
-      external: true,
-    },
     {
       href: "https://github.com/SheVyY/t1d-cz-data",
       label: "GitHub",
