@@ -60,6 +60,7 @@ import {
   renderDistrictMobileCards,
   renderProvenanceMobileCards,
   renderVzpMobileCards,
+  revealTablist,
 } from "./mobile-views.mjs";
 import { replacePageUrl } from "./page-url.mjs";
 import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
@@ -1036,6 +1037,7 @@ function selectVzpCategory(cat, opts = {}) {
   }
   if (vzpCategorySelect) vzpCategorySelect.value = cat;
   renderVzpRows();
+  if (opts.reveal) revealTablist(document.querySelector(".category-tabs"));
   if (opts.announce) {
     const noun = VZP_CATEGORY_NOUNS[cat] || cat;
     announceStatus(IS_EN ? `Showing VZP category: ${noun}.` : `Zobrazena kategorie VZP: ${noun}.`);
@@ -1047,6 +1049,7 @@ if (vzpTabButtons.length > 0) {
     tab.addEventListener("click", () => {
       selectVzpCategory(tab.getAttribute("data-vzp-category") || "cgm_sensor", {
         announce: true,
+        reveal: true,
       });
     });
     tab.addEventListener("keydown", (e) => {
@@ -1061,8 +1064,9 @@ if (vzpTabButtons.length > 0) {
       const nextTab = vzpTabButtons[nextIdx];
       selectVzpCategory(nextTab.getAttribute("data-vzp-category") || "cgm_sensor", {
         announce: true,
+        reveal: true,
       });
-      nextTab.focus();
+      nextTab.focus({ preventScroll: true });
     });
   });
 }

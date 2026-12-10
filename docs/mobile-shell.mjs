@@ -207,7 +207,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
     {
       href: `${safeRoot}/data/excel/t1d-cz-prehled.xlsx`,
       label: isEn ? "Excel Overview" : "Excel přehled",
-      meta: isEn ? "18 sheets" : "18 listů",
+      meta: isEn ? "20 sheets" : "20 listů",
       download: true,
     },
     {
