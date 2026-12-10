@@ -1354,7 +1354,29 @@ table {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: 4px 14px;
+}
+
+/* Fingers need 44 x 44 px: phones, tablets and any touch screen get padded targets.
+   The gap replaces the old "·" separators. */
+@media (max-width: 1199px), (any-pointer: coarse) {
+  .chart-actions {
+    gap: 0 4px;
+    margin-left: -8px;
+  }
+  .chart-actions a,
+  .chart-actions button,
+  .finding-jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .finding-jump {
+    margin-left: -8px;
+  }
 }
 
 .cite-btn,
@@ -3789,18 +3811,6 @@ dialog.mobile-sheet::backdrop {
   .chart-footer {
     margin-top: 8px;
     gap: 4px 12px;
-    font-size: 12.5px;
-  }
-  .chart-actions {
-    gap: 0 8px;
-  }
-  .chart-actions a,
-  .chart-actions .cite-btn,
-  .chart-actions .png-btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin: -6px 0;
     font-size: 12.5px;
   }
   .rex-toolbar {

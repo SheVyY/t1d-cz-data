@@ -296,6 +296,9 @@ export function collectAuditSnap(page: AuditPage): Promise<AuditSnap> {
       ".sheet-close",
       ".sheet-theme-btn",
       ".sheet-link-row",
+      ".chart-actions a",
+      ".chart-actions button",
+      ".finding-jump",
     ].join(", ");
     const smallTouchTargets = [];
     for (const el of document.querySelectorAll(primarySel)) {

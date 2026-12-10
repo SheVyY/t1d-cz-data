@@ -228,12 +228,8 @@ const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
           : `GitHub: zdrojová specifikace obrázku ${num}`
       );
       const citeBtn = actions.querySelector(".cite-btn");
-      if (citeBtn) {
-        actions.insertBefore(ghSpec, citeBtn);
-        actions.insertBefore(document.createTextNode(" · "), citeBtn);
-      } else {
-        actions.append(document.createTextNode(" · "), ghSpec);
-      }
+      // Spacing comes from the row's CSS gap, so no separator text nodes.
+      actions.insertBefore(ghSpec, citeBtn);
     }
   });
 })();
