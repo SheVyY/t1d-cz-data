@@ -8,6 +8,8 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **List „Co hradí pojišťovna“ k tisku:** druhý list obou Excel sešitů shrnuje pro každý typ pomůcky počet výrobků bez doplatku, rozpětí doplatku a úhrady, kdo předepisuje, schválení revizním lékařem a množstevní limit. Nahoře je datum číselníku VZP a upozornění, že jde o neoficiální přehled bez záruky. List se tiskne na šířku a všechny sloupce se vejdou na stránku. Texty bere z `docs/coverage-logic.mjs`, hlídá to `tests/standards/xlsx-coverage-sheet.test.ts`.
+- **Stejný přehled na webu:** stránky Pomůcky a Devices mají nad katalogem rozbalovací přehled „Co hradí pojišťovna“ se stejnými čísly a upozorněním (`docs/coverage-view.mjs`). Na telefonu ve dvou sloupcích, bez vodorovného posouvání.
 - **SMR úmrtnosti přísné kohorty (Issue #13):** tabulka `t1d-ndr-mortality-smr` porovnává úmrtnost kohorty z `NR-18-01` s úmrtnostními tabulkami ČSÚ `OBY04BCR` nepřímou standardizací.
 - **Intenzivní péče a délka pobytu (Issue #9):** moduly `src/uzis-intensive-care.ts` (`NR-23-01`) a `src/uzis-hospital-stay.ts` (`NR-04-09`) tvoří tabulky `t1d-hospitalizations-intensive-care` a `t1d-hospitalizations-length-of-stay`. Ochrana malých buněk pro věková pásma je v `src/band-sdc.ts`, `src/hospital-care-build.ts` zastaví build, když se dny JIP v obou registrech neshodují.
 
@@ -21,6 +23,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Počty listů v testech odvozené, ne napevno:** test odkazů v Excelu hledal první datový list jako `sheet3.xml` a test metrik počítal s „+ 2“ pomocnými listy. Po přidání listu „Co hradí pojišťovna“ oba čtou počet z `EXCEL_SUPPORT_SHEET_NAMES`.
 - **Počet listů přehledu v dokumentaci:** `pnpm sync:docs` neuměl rozlišit přehledový a kompletní sešit. Když přehled narostl z 18 na 19 listů, přepsal jeho počet všude na 50. Nově čte, o kterém sešitu věta mluví, a kontroluje i zápis „19 / 50 listů“. Hlídá to `tests/quality/inventory-docs.test.ts`.
 - **Hlídání zdrojů bez tichých výpadků:** 9. 12. 2026 kontrola našla změnu u eReceptu SÚKL, ale stahování nestihlo 25minutový limit, GitHub běh zrušil a žádné issue nevzniklo. Prázdná cache pak každý další běh dovedla ke stejnému konci. Nově: kontrola zdrojů běží každých 6 hodin, běžná obnova má 60 minut a krok stahování vlastní kratší limit, stažené soubory se uloží do cache i po selhání, zrušený nebo nedoběhnutý běh otevře issue s hlášenou změnou a další úspěšná obnova ho zavře. Kontrola zákonů běží každé pondělí místo jednou měsíčně. Nové `watchdog.yml` denně ověří, že obě kontroly jsou zapnuté a běží, jinak otevře issue. Hlídá to `tests/pipeline/workflow-alerts.test.ts`.
 - **Příznak `active_in_current_vzp` u pomůcek (Issue #32):** v `t1d-devices-e10` je `true` jen u kódů z aktuálního vydání číselníku VZP. Dřív stačilo, že kód měl název v některém starším vydání, takže příznak byl `true` i u 348 řádků vyřazených kódů. `loadVzpCatalogueWithHistory` nově vrací kódy aktuálního vydání a `aggregateUzisDevices` je čte.

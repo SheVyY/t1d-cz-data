@@ -15,7 +15,7 @@ Tento projekt nevznikl jako sólo aktivita. Budu moc rád za každou věcnou př
 
 ### Cesta B: Analýza dat bez Node.js (datoví analytici a novináři)
 
-Všech 48 tabulek je už předpočítaných v `data/parquet/`, `data/processed/` (UTF-8 CSV) a v Excelu (`data/excel/t1d-cz-prehled.xlsx` 19 listů + `data/excel/t1d-cz-data.xlsx` 50 listů, oba s listem `Slovníček sloupců`). Pro rychlý start stačí zkopírovat dotazy z [`examples/duckdb_queries.sql`](./examples/duckdb_queries.sql), [`examples/analyze_python.py`](./examples/analyze_python.py) nebo [`examples/analyze_r.R`](./examples/analyze_r.R).
+Všech 48 tabulek je už předpočítaných v `data/parquet/`, `data/processed/` (UTF-8 CSV) a v Excelu (`data/excel/t1d-cz-prehled.xlsx` 20 listů + `data/excel/t1d-cz-data.xlsx` 51 listů, oba s listem `Slovníček sloupců`). Pro rychlý start stačí zkopírovat dotazy z [`examples/duckdb_queries.sql`](./examples/duckdb_queries.sql), [`examples/analyze_python.py`](./examples/analyze_python.py) nebo [`examples/analyze_r.R`](./examples/analyze_r.R).
 
 ### Cesta C: Lokální vývoj za 2 minuty (vývojáři)
 
