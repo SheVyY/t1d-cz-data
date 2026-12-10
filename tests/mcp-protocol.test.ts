@@ -12,6 +12,7 @@ import {
   MCP_PROTOCOL_VERSION,
 } from "../src/mcp-protocol.ts";
 import type { McpDataLoader } from "../src/mcp-tools.ts";
+import { DATASET_SCHEMAS } from "../src/schemas.ts";
 
 const ROOT = process.cwd();
 const PROCESSED = path.join(ROOT, "data", "processed");
@@ -466,7 +467,7 @@ test("live Streamable HTTP loopback server answers discovery, tools, and rejects
       result: { content: Array<{ text: string }>; structuredContent: { total_matched: number } };
     };
     assert.equal(body.id, 7);
-    assert.equal(body.result.structuredContent.total_matched, 42);
+    assert.equal(body.result.structuredContent.total_matched, DATASET_SCHEMAS.length);
     assert.ok(Buffer.byteLength(body.result.content[0]!.text, "utf8") < 16_000);
 
     // Malformed absolute-form URL over raw TCP must return clean HTTP 400 JSON-RPC without crashing server

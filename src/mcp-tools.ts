@@ -1,4 +1,4 @@
-// Catalog, NDR epidemiological trends, joined district care, generic 42-table query,
+// Catalog, NDR epidemiological trends, joined district care, generic multi-table query,
 // and top-level MCP tool/resource dispatcher. Zero Node-only imports (Edge-safe).
 import { formatTimeRangeEn, renderLlmsTxt, type LlmsSummaryInput } from "./llms-txt.ts";
 import {

@@ -278,7 +278,8 @@ export function buildCodelistRows(): { codelist: string; code: string; label_cs:
     {
       codelist: "document_type",
       code: "10",
-      label_cs: "Doklad 10 – recept na léčivý přípravek (eRecept; diagnóza často nevyplněna)",
+      label_cs:
+        "Doklad 10 – recept na léčivý přípravek (eRecept; diagnóza často nevyplněna; jde o položkovou diagnózu na receptu, nikoli nutně hlavní klinickou diagnózu)",
     },
     {
       codelist: "document_type",
@@ -289,7 +290,7 @@ export function buildCodelistRows(): { codelist: string; code: string; label_cs:
       codelist: "document_type",
       code: "13",
       label_cs:
-        "Doklad 13 – poukaz na léčebnou a ortopedickou pomůcku (ePoukaz ZP; sk. 05 má 99,999 % diagnóz)",
+        "Doklad 13 – poukaz na léčebnou a ortopedickou pomůcku (ePoukaz ZP; sk. 05 má 99,999 % diagnóz; jde o položkovou diagnózu na poukazu, nikoli nutně hlavní klinickou diagnózu)",
     },
     {
       codelist: "document_type",

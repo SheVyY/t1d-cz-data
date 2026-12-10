@@ -154,7 +154,7 @@ export function dcatTemporal(
       konec: temporalEndOverride ?? "2025-12-31",
     };
   }
-  if (name === "t1d-ndr-onset-by-age") {
+  if (name === "t1d-ndr-onset-by-age" || name === "t1d-ndr-onset-rates-by-age-sex") {
     return {
       začátek: temporalStartOverride ?? "2015-01-01",
       konec: temporalEndOverride ?? "2024-12-31",

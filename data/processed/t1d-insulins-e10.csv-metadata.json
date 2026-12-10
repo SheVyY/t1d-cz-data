@@ -99,21 +99,21 @@
         "titles": "document_type",
         "datatype": "string",
         "required": true,
-        "dc:description": "Typ dokladu (10 = recept)"
+        "dc:description": "Typ dokladu vyúčtování ÚZIS/NRHZS (např. 10 = recept, 03 = ZULP)"
       },
       {
         "name": "icd10",
         "titles": "icd10",
         "datatype": "string",
         "required": true,
-        "dc:description": "Diagnóza MKN-10 (E10 / E100–E109)"
+        "dc:description": "Kód vykázané diagnózy MKN-10 na dokladu/řádku (E10, E100–E109, příp. 5znakové podkódy)"
       },
       {
         "name": "unique_patients_name_year",
         "titles": "unique_patients_name_year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Unikátní pacienti pro název přípravku (nesčítat!)"
+        "dc:description": "Unikátní pacienti pro daný název přípravku v roce, kombinaci dokladu a diagnózy (nesčítat napříč řádky!)"
       },
       {
         "name": "unique_patients_atc_year",

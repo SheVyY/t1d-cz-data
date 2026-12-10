@@ -198,9 +198,9 @@ export function buildClinicalCaveats(
     );
   }
 
-  if (dataset === "t1d-ndr-onset-by-age") {
+  if (dataset === "t1d-ndr-onset-by-age" || dataset === "t1d-ndr-onset-rates-by-age-sex") {
     caveats.push(
-      "WASHOUT & GDM CONTAMINATION: Uses a 5-year washout (2010-2014) over pooled 2015-2024 (mixing pre- and post-2019 CGM eras). In women aged 20-39, new_patients_y0 is heavily inflated by transient gestational diabetes; use persistent_y0_y1 for true chronic insulin-only onset; pct_sensor_y0/pct_pump_y0 divide new_patients_y0. share_of_0_39_persistent_pct is structurally null for ages 40-59."
+      "WASHOUT, DENOMINATOR & GDM SCOPE: Uses a 5-year washout (2010-2014) over 2015-2024; rates per 100,000 in t1d-ndr-onset-rates-by-age-sex divide annual counts by CZSO OBY02D July 1 mid-year Czech population for the exact year, 5-year age band, and sex (proxy incidence by therapy, not a lab-confirmed T1D registry). In women aged 20-39, new_patients_y0 is heavily inflated by transient gestational diabetes; use persistent_y0_y1 for chronic insulin-only onset."
     );
   }
 

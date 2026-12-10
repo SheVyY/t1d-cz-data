@@ -1,0 +1,139 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-onset-rates-by-age-sex.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NDR + ČSÚ OBY02D: Roční počty nových případů čistě na inzulinu a zástupná míra na 100 000 obyvatel podle věku a pohlaví (2015–2024)",
+  "dc:description": "Roční celostátní počty nově zachycených osob čistě na inzulinu (po 5letém očistném okně 2010–2014) a zástupné míry incidence na 100 000 obyvatel ČR s 95% Byarovými intervaly spolehlivosti pro 12 pětiletých věkových pásem (0–4 až 55–59 let) a pohlaví (all, male, female) v letech 2015–2024. Čitatel pochází z ÚZIS NDR (NR-18-01, věk k 31. 12. v roce prvního záznamu Y0 po 5letém washout okně 2010–2014); jmenovatel je střední stav obyvatel ČR k 1. 7. daného roku z ČSÚ DataStat OBY02D (IndicatorType 9379, území CZ) pro shodný rok, pětileté věkové pásmo a pohlaví (od roku 2021 navazuje ČSÚ na sčítání lidu 2021). Sloupec new_patients_y0 uvádí počet nových případů v roce Y0 (u žen 20–39 let zahrnuje přechodný těhotenský diabetes); persistent_y0_y1 vyžaduje čistě inzulinovou léčbu i v roce Y+1. Jde o zástupnou míru incidence podle léčby (srov. klinický registr PMC9538386), nikoliv laboratorně potvrzený registr T1D. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4, rozdíly y0 - persistent v 1–4, zbytkové neznámé pohlaví v 1–4, párově obě pohlaví i doplňkovou sekundární ochranu přes 10leté okno proti dopočtu z t1d-ndr-onset-by-age.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    },
+    {
+      "@id": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a ČSÚ)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "age_band",
+      "sex"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok prvního záznamu v NDR i rok jmenovatele ČSÚ OBY02D (2015–2024)"
+      },
+      {
+        "name": "age_band",
+        "titles": "age_band",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "5leté věkové pásmo (0-4 až 55-59 let; věk k 31. 12. v NDR, k 1. 7. v ČSÚ OBY02D)"
+      },
+      {
+        "name": "sex",
+        "titles": "sex",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Pohlaví (all = celkem, male = muži, female = ženy)"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skryto persistent_y0_y1 a odvozená míra, primary = skryty oba počty i míry"
+      },
+      {
+        "name": "csu_pop_midyear",
+        "titles": "csu_pop_midyear",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Jmenovatel: střední stav obyvatel ČR k 1. 7. daného roku (year) pro dané věkové pásmo a pohlaví podle ČSÚ OBY02D (IndicatorType 9379)"
+      },
+      {
+        "name": "new_patients_y0",
+        "titles": "new_patients_y0",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet nových případů čistě na inzulinu v roce Y0 (po 5letém washoutu 2010–2014; u žen 20–39 let vč. GDM; prázdné při < 5 SDC)"
+      },
+      {
+        "name": "rate_y0_per_100k",
+        "titles": "rate_y0_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Zástupná míra nových případů Y0 na 100 000 obyvatel ČR téhož roku, věkového pásma a pohlaví (jmenovatel csu_pop_midyear z ČSÚ OBY02D k 1. 7.)"
+      },
+      {
+        "name": "rate_y0_ci_low",
+        "titles": "rate_y0_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Dolní mez 95% Byarova Poissonova CI míry Y0 na 100 000 obyvatel"
+      },
+      {
+        "name": "rate_y0_ci_high",
+        "titles": "rate_y0_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Horní mez 95% Byarova Poissonova CI míry Y0 na 100 000 obyvatel"
+      },
+      {
+        "name": "persistent_y0_y1",
+        "titles": "persistent_y0_y1",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Počet přetrvávajících nových případů čistě na inzulinu v Y0 i Y+1 (filtruje přechodný GDM; prázdné při < 5 SDC nebo doplňkové ochraně)"
+      },
+      {
+        "name": "rate_persistent_per_100k",
+        "titles": "rate_persistent_per_100k",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Zástupná míra přetrvávajících nových případů (Y0 + Y+1) na 100 000 obyvatel ČR téhož roku, věkového pásma a pohlaví (jmenovatel csu_pop_midyear z ČSÚ OBY02D k 1. 7.)"
+      },
+      {
+        "name": "rate_persistent_ci_low",
+        "titles": "rate_persistent_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Dolní mez 95% Byarova Poissonova CI přetrvávající míry na 100 000 obyvatel"
+      },
+      {
+        "name": "rate_persistent_ci_high",
+        "titles": "rate_persistent_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Horní mez 95% Byarova Poissonova CI přetrvávající míry na 100 000 obyvatel"
+      }
+    ]
+  }
+}

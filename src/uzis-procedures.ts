@@ -1,12 +1,19 @@
 // Streaming aggregator for UZIS reimbursed healthcare procedures by primary diagnosis
 // (NR-04-77, 2021-2025), filtered to ICD-10 E10 with official Czech SZV / VZP procedure labels
-// (Decree No. 134/1998 Sb. specialty 103 diabetology, specialty 911 nursing, VZP-specific codes,
-// and routine top-20 laboratory/clinical codes).
+// (Decree No. 134/1998 Sb. specialty 103 diabetology, specialty 911 nursing, VZP-specific codes
+// 13111-13114 and 13117-13119, and routine top-20 laboratory/clinical codes).
 import { parseStrictDecimal } from "./money.ts";
 import { intAt, SMALL_CELL_THRESHOLD, strAt } from "./regions.ts";
 import { DiabetesTypesProcAccumulator, type ProcTypeCounts } from "./uzis-diabetes-types.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
 
+/**
+ * 29 key diabetes procedure codes (`is_key_diabetology = true`) always retained per year:
+ * - 19 diabetology specialty 103 codes (`13021`–`13083`, Decree No. 134/1998 Sb.),
+ * - 3 diabetes nursing/podiatry specialty 911 codes (`06130`, `06131`, `06145`),
+ * - 7 VZP-specific diabetes codes: HbA1c signal bands (`13111`–`13114`) and AI diabetic
+ *   retinopathy screening (`13117`–`13119`; codes `13115`–`13116` do not belong to this set).
+ */
 export const KEY_DIABETOLOGY_PROCEDURES: Record<string, string> = {
   "13021": "Komplexní vyšetření diabetologem",
   "13022": "Cílené vyšetření diabetologem",
@@ -98,6 +105,13 @@ export function suppressSmallProcedure(row: ProcedureE10Row): ProcedureE10Row {
   };
 }
 
+/**
+ * Streams UZIS NR-04-77 and builds `t1d-procedures-e10` under primary diagnosis `E10`.
+ * Selection rule per year: keep every row matching (1) `KEY_DIABETOLOGY_PROCEDURES` (29 codes,
+ * `is_key_diabetology = true`), (2) the top 20 procedures by `unique_patients` in that year
+ * (key procedures count toward the top 20), or (3) `ALWAYS_RETAIN_ROUTINE_CODES` (`81675`,
+ * `81449`, `09543`, `01445`; `is_key_diabetology = false`) for longitudinal continuity.
+ */
 export async function aggregateUzisProcedures(filePath: string): Promise<{
   rowsScanned: number;
   e10RowsMatched: number;

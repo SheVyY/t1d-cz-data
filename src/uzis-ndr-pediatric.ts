@@ -399,6 +399,63 @@ export class OnsetByAgeAccumulator {
     return { minOnsetYear, maxOnsetYear, buckets };
   }
 
+  /** Annual unsuppressed counts per (year, 5-year age band, sex) for per-100,000 onset rates (#40). */
+  rawAnnual(sortedYears: readonly number[]): Array<{
+    year: number;
+    age_band: OnsetAgeBand;
+    sex: AgeSexStratum;
+    new_patients_y0: number;
+    persistent_y0_y1: number;
+  }> {
+    if (sortedYears.length < 2) return [];
+    const minOnsetYear = sortedYears[0]! + 5;
+    const maxOnsetYear = sortedYears[sortedYears.length - 1]! - 1;
+    if (minOnsetYear > maxOnsetYear) return [];
+
+    const buckets = new Map<
+      string,
+      {
+        year: number;
+        age_band: OnsetAgeBand;
+        sex: AgeSexStratum;
+        new_patients_y0: number;
+        persistent_y0_y1: number;
+      }
+    >();
+    for (let y = minOnsetYear; y <= maxOnsetYear; y++) {
+      for (const band of ONSET_AGE_BANDS) {
+        for (const sex of SEX_ORDER) {
+          buckets.set(`${y}|${band}|${sex}`, {
+            year: y,
+            age_band: band,
+            sex,
+            new_patients_y0: 0,
+            persistent_y0_y1: 0,
+          });
+        }
+      }
+    }
+
+    for (const [pid, list] of this.insRecords) {
+      const fy = this.minYear.get(pid);
+      if (fy === undefined || fy < minOnsetYear || fy > maxOnsetYear) continue;
+      const y0Packed = list.find((p) => ((p >> 16) & 0xff) + 2000 === fy);
+      if (y0Packed === undefined) continue;
+      const band = toOnsetBand((y0Packed >> 8) & 0x7f);
+      if (!band) continue;
+      const sexCode = (y0Packed >> 4) & 0x3;
+      const isPersistent = list.some((p) => ((p >> 16) & 0xff) + 2000 === fy + 1);
+      const targets: AgeSexStratum[] =
+        sexCode === 1 ? ["all", "male"] : sexCode === 2 ? ["all", "female"] : ["all"];
+      for (const sex of targets) {
+        const b = buckets.get(`${fy}|${band}|${sex}`)!;
+        b.new_patients_y0 += 1;
+        if (isPersistent) b.persistent_y0_y1 += 1;
+      }
+    }
+    return [...buckets.values()];
+  }
+
   finalize(sortedYears: readonly number[]): NdrOnsetByAgeRow[] {
     const window = this.raw(sortedYears);
     if (!window) return [];

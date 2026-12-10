@@ -2,6 +2,7 @@
 // - W3C CSV on the Web (`data/processed/*.csv-metadata.json`)
 // - Frictionless Data Package v2 (`data/datapackage.json`)
 // - Czech NKOD / DIA OFN DCAT-AP-CZ 2024-05-28 (`data/catalog.dcat.jsonld` + `data/dcat/*.jsonld`)
+import { CDS_NETWORK_PAGES } from "./cds-networks-data.ts";
 import {
   DATASET_SCHEMAS,
   LICENSE_CC_BY_4,
@@ -111,6 +112,9 @@ function csvwRightsStatement(spec: DatasetSpec): string {
   if (spec.name === "t1d-clinics-sites") {
     return `Veřejně přístupný registr poskytovatelů ÚZIS NRPZS NR-01-06 (§§ 74–75 zák. 372/2011 Sb., volný přístup); institucionální adresář bez titulů lékařů a mobilních čísel (čl. 6 odst. 1 písm. f) GDPR); žádosti o opravu nebo odstranění záznamu: ${DATA_CONTACT_EMAIL} nebo GitHub Security Advisories (viz LEGAL.md); přidaná klasifikace a schémata pod CC BY 4.0 (${DATA_LICENSE_SCOPE_URL}).`;
   }
+  if (spec.sourceIds.some((id) => id.startsWith("vzp-"))) {
+    return `Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup; VZP ČR jako povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb., úhradové údaje ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (${DATA_LICENSE_SCOPE_URL}).`;
+  }
   return `Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (${DATA_LICENSE_SCOPE_URL}).`;
 }
 
@@ -120,6 +124,10 @@ export function buildCsvwMetadata(
 ): Record<string, unknown> {
   const pub = publisherSummary(spec.sourceIds);
   const licenseUri = datasetLicenseUri(spec.sourceIds);
+  const csvwSourceUrls =
+    spec.name === "t1d-cds-networks-by-region"
+      ? [...new Set([...meta.sourceUrls, ...CDS_NETWORK_PAGES.map((p) => p.url)])]
+      : meta.sourceUrls;
   // Per W3C CSVW §5.5, standalone single-table sidecar descriptors MUST NOT declare cross-file
   // foreignKeys pointing outside a Table Group; relational foreignKeys live in datapackage.json.
   return {
@@ -133,7 +141,7 @@ export function buildCsvwMetadata(
     },
     "dc:title": spec.titleCs,
     "dc:description": `${spec.descriptionCs} ${spec.methodologyNoteCs}`,
-    "dc:source": meta.sourceUrls.map((id) => ({ "@id": id })),
+    "dc:source": csvwSourceUrls.map((id) => ({ "@id": id })),
     "dc:publisher": {
       "schema:name": `t1d-cz-data (z veřejných dat ${pub.cs})`,
       "schema:url": { "@id": REPO_URL },
@@ -195,7 +203,7 @@ export function buildFrictionlessPackage(
       {
         name: "cz-volny-pristup",
         title:
-          "Czech Open Data Free Access (volný přístup: primary UZIS NR-04-82/80/77, NR-01-06 statistics, CZSO OBY02D, and official SUKL/VZP tariff facts)",
+          "Czech Open Data Free Access (volný přístup: primary UZIS NR-04-82/80/77/78/79/68/46, NR-01-06 statistics, CZSO OBY02D, and official SUKL/VZP tariff facts under § 2 odst. 1 and § 14c zák. 106/1999 Sb.)",
         path: VOLNY_PRISTUP_URI,
       },
       {
@@ -225,6 +233,7 @@ export function buildFrictionlessPackage(
     resources: entries.map((e) => {
       const ccByList = findAllCcByUzisSources(e.spec.sourceIds);
       const hasSukl = e.spec.sourceIds.some((id) => id.startsWith("sukl-"));
+      const hasVzp = e.spec.sourceIds.some((id) => id.startsWith("vzp-"));
       const resourceLicenses =
         ccByList.length > 0
           ? [
@@ -246,11 +255,33 @@ export function buildFrictionlessPackage(
             : [
                 {
                   name: "cz-volny-pristup",
-                  title:
-                    "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+                  title: hasVzp
+                    ? "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking, VZP under § 2 odst. 1 and § 14c zák. 106/1999 Sb.; added schema/classification under CC BY 4.0 in data/LICENSE.md)"
+                    : "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
                   path: VOLNY_PRISTUP_URI,
                 },
               ];
+      const baseSources =
+        e.sources && e.sources.length > 0
+          ? e.sources.map((s) => {
+              const ccBy = CC_BY_UZIS_META[s.id];
+              return {
+                title: ccBy
+                  ? `${s.name} (${ccBy.authorsCs}, ${s.publisher}, ISSN 2695-0340, ${s.license})`
+                  : `${s.name} (${s.publisher}, ${s.license})`,
+                path: s.finalUrl,
+              };
+            })
+          : e.sourceUrls.map((pathUrl) => ({ title: pathUrl, path: pathUrl }));
+      const extraCdsSources =
+        e.spec.name === "t1d-cds-networks-by-region"
+          ? CDS_NETWORK_PAGES.filter((p) => !baseSources.some((s) => s.path === p.url)).map(
+              (p) => ({
+                title: `ČDS ČLS JEP: ${p.labelCs} (ověřeno ${p.verifiedAt})`,
+                path: p.url,
+              })
+            )
+          : [];
       return {
         name: e.spec.name,
         type: "table",
@@ -264,18 +295,7 @@ export function buildFrictionlessPackage(
         rowCount: e.rowCount,
         hash: `sha256:${e.csvSha256}`,
         licenses: resourceLicenses,
-        sources:
-          e.sources && e.sources.length > 0
-            ? e.sources.map((s) => {
-                const ccBy = CC_BY_UZIS_META[s.id];
-                return {
-                  title: ccBy
-                    ? `${s.name} (${ccBy.authorsCs}, ${s.publisher}, ISSN 2695-0340, ${s.license})`
-                    : `${s.name} (${s.publisher}, ${s.license})`,
-                  path: s.finalUrl,
-                };
-              })
-            : e.sourceUrls.map((pathUrl) => ({ title: pathUrl, path: pathUrl })),
+        sources: [...baseSources, ...extraCdsSources],
         schema: {
           missingValues: [""],
           primaryKey: e.spec.primaryKey,

@@ -270,6 +270,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
   byPediatricAgeBand: NdrPediatricAgeBandRow[];
   youthOnsetByYear: NdrYouthOnsetRow[];
   onsetByAge: NdrOnsetByAgeRow[];
+  onsetByAgeAnnualRaw: ReturnType<OnsetByAgeAccumulator["rawAnnual"]>;
   strictInsulinOnly: NdrStrictInsulinOnlyRow[];
   regionEspAgeCounts: Map<string, number[]>;
   trendsBySex: SexSplitTables["trendsBySex"];
@@ -496,6 +497,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
     byPediatricAgeBand,
     youthOnsetByYear,
     onsetByAge: onsetByAgeRows,
+    onsetByAgeAnnualRaw: onsetByAge.rawAnnual(sortedYears),
     strictInsulinOnly,
     regionEspAgeCounts,
     trendsBySex: sexSplit.trendsBySex,

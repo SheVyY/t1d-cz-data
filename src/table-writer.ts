@@ -127,6 +127,7 @@ export type BuildExportPayload = {
   csuCoverage?: { rowsScanned: number; years: number[] };
   regionalRatesEsp?: TableRow[];
   districtRatesLatest?: TableRow[];
+  onsetRatesByAgeSex?: TableRow[];
   specialtyProcs?: {
     rowsScanned: number;
     e10RowsMatched: number;

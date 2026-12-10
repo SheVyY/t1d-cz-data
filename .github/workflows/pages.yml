@@ -27,6 +27,7 @@ on:
       - "SECURITY.md"
       - "LICENSE"
       - "CITATION.cff"
+      - ".zenodo.json"
       - "src/pages-fingerprint.ts"
       - "scripts/fingerprint-pages.ts"
       - ".github/workflows/pages.yml"
@@ -106,7 +107,7 @@ jobs:
           mkdir -p _site
           printf '%s\n' 'data.sjednickou.cz' > _site/CNAME
           cp -r docs visualizations data reports examples _site/
-          cp README.md README.en.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTING.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md METHODOLOGY.md SOURCES.md GAPS.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md SECURITY.md LICENSE CITATION.cff _site/
+          cp README.md README.en.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTING.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md METHODOLOGY.md SOURCES.md GAPS.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md SECURITY.md LICENSE CITATION.cff .zenodo.json _site/
           if [ -f docs/robots.txt ]; then
             cp docs/robots.txt _site/robots.txt
           fi
@@ -192,7 +193,7 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
-          # Required so _site/.well-known/security.txt is not excluded by tar --exclude=.[^/]*
+          # Required so _site/.well-known/security.txt and _site/.zenodo.json are not excluded by tar --exclude=.[^/]*
           include-hidden-files: true
 
   deploy:

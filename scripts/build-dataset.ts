@@ -31,6 +31,7 @@ import {
   SpecialtyPatientRowSchema,
   VzpDeviceRowSchema,
 } from "../src/contracts.ts";
+import { buildOnsetRatesByAgeSex } from "../src/onset-rates.ts";
 import {
   buildDistrictRatesLatest,
   buildRegionalRatesEsp2013,
@@ -157,6 +158,7 @@ async function main() {
       youthOnsetByYear: [],
       byPediatricAgeBand: [],
       onsetByAge: [],
+      onsetByAgeAnnualRaw: [],
       strictInsulinOnly: [],
       regionEspAgeCounts: new Map<string, number[]>(),
       ...emptySexSplit(),
@@ -263,7 +265,7 @@ async function main() {
     path.join(RAW_DIR, "csu-oby02d.csv"),
     "ČSÚ OBY02D",
     (file) => loadCsuMidYearPopulation(file, 2010),
-    { rowsScanned: 0, years: [], byYearArea: new Map() }
+    { rowsScanned: 0, years: [], byYearArea: new Map(), czByYearAgeSex: new Map() }
   );
   if (csu.rowsScanned > 0) {
     console.log(
@@ -290,6 +292,10 @@ async function main() {
           ndrDistricts: ndr.byDistrictLatest,
           clinicsByDistrict: clinics.byDistrict,
         })
+      : [];
+  const onsetRatesByAgeSex =
+    csu.czByYearAgeSex.size > 0 && ndr.onsetByAgeAnnualRaw.length > 0
+      ? buildOnsetRatesByAgeSex(ndr.onsetByAgeAnnualRaw, csu.czByYearAgeSex)
       : [];
 
   const specialtyProcs = await loadOptionalSource(
@@ -392,6 +398,7 @@ async function main() {
     csuCoverage: { rowsScanned: csu.rowsScanned, years: csu.years },
     regionalRatesEsp,
     districtRatesLatest,
+    onsetRatesByAgeSex,
     specialtyProcs,
     specialtyPatients,
     deviceCommuting,

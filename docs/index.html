@@ -32,7 +32,7 @@
     />
     <meta
       property="og:description"
-      content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR z 12 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL (118,30 mil. řádků, 42 tabulek): 98,6 % mládeže 0–19 let se senzorem, mapa ESP 2013, 4znaková DKA E10.1, úhrady 7 pojišťoven (2,68 mld. Kč) a všech 77 okresů. CC BY 4.0."
+      content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR z 12 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL (118,30 mil. řádků, 43 tabulek): 98,6 % mládeže 0–19 let se senzorem, mapa ESP 2013, 4znaková DKA E10.1, úhrady 7 pojišťoven (2,68 mld. Kč) a všech 77 okresů. CC BY 4.0."
     />
     <meta property="og:url" content="https://data.sjednickou.cz/docs/" />
     <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
@@ -69,7 +69,7 @@
         "@type": "Dataset",
         "name": "t1d-cz-data: Otevřená data o diabetu 1. typu v České republice (MKN-10 E10)",
         "alternateName": "Czech Type 1 Diabetes Open Data (UZIS CR + CZSO + VZP CR + SUKL)",
-        "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v ČR z 12 oficiálních sad ze 4 registrů ÚZIS ČR (NDR NR-18-01 2010–2025, NRHZS NR-04-82/80/79/77/78/68/46/40/30, NRHOSP NR-05-01 1994–2024, NRPZS NR-01-06), ČSÚ DataStat OBY02D (2010–2025; celkem 118,30 mil. řádků), SÚKL (eRecept výdej a DLP) a VZP ČR (skupina 05) ve 42 tabulkách. Bez přímých osobních údajů pacientů (41 agregovaných/katalogových tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+        "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v ČR z 12 oficiálních sad ze 4 registrů ÚZIS ČR (NDR NR-18-01 2010–2025, NRHZS NR-04-82/80/79/77/78/68/46/40/30, NRHOSP NR-05-01 1994–2024, NRPZS NR-01-06), ČSÚ DataStat OBY02D (2010–2025; celkem 118,30 mil. řádků), SÚKL (eRecept výdej a DLP) a VZP ČR (skupina 05) ve 43 tabulkách. Bez přímých osobních údajů pacientů (42 agregovaných/katalogových tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
         "url": "https://github.com/SheVyY/t1d-cz-data",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
@@ -111,7 +111,7 @@
           },
           {
             "@type": "DataDownload",
-            "name": "Kompletní Excel (44 listů)",
+            "name": "Kompletní Excel (45 listů)",
             "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "contentUrl": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx"
           },
@@ -288,7 +288,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Reprodukovatelný přehled péče o lidi s diabetem 1. typu (MKN-10 <code>E10</code>) z
-            veřejných registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL: 25 grafů, 42 tabulek (118,30 mil.
+            veřejných registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL: 25 grafů, 43 tabulek (118,30 mil.
             vstupních řádků), kalkulačka doplatků 2026 a přehled všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -302,7 +302,7 @@
             Ochrana <code>&lt;&nbsp;5</code> SDC · Bez osobních údajů pacientů ·
             <a href="./metodika.html#pro-media">Pro média</a> ·
             <a href="./metodika.html#slovnicek">Slovníček</a> ·
-            <a href="../data/excel/t1d-cz-data.xlsx" download>Excel (44 listů)</a>
+            <a href="../data/excel/t1d-cz-data.xlsx" download>Excel (45 listů)</a>
           </p>
         </div>
 
@@ -1608,12 +1608,12 @@
             <details class="method-note">
               <summary>Metodika a poznámka k roku 2022</summary>
               <div class="method-note-body">
-                Incidentní kohorta dětí 0–19 let při 1. výskytu v NDR (<code>NR-18-01</code>) po
-                3letém očistném období 2010–2012. Rok 2022 (<code>n = 754</code> oproti 606 v roce
-                2021 a 540 v roce 2023) pravděpodobně zahrnuje i děti, které v tom roce nově
-                vstoupily do českého veřejného zdravotního pojištění. Registr důvod ani státní
-                příslušnost neuvádí, z dat to ověřit nejde. Detail v
-                <code>t1d-ndr-onset-adoption.csv</code>.
+                Počet nových případů (zástupná míra incidence podle léčby) u dětí 0–19 let při 1.
+                výskytu v NDR (<code>NR-18-01</code>) po 3letém očistném období 2010–2012. Rok 2022
+                (<code>n = 754</code> oproti 606 v roce 2021 a 540 v roce 2023) pravděpodobně
+                zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního
+                pojištění. Registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde.
+                Detail v <code>t1d-ndr-onset-adoption.csv</code>.
               </div>
             </details>
           </article>
@@ -1715,7 +1715,10 @@
                 <code>NR-18-01</code>. Podmínka čistě inzulinové léčby v roce záchytu i v roce
                 <code>Y+1</code> odfiltruje zhruba 80 % nových ženských záznamů ve věku 20–39 let
                 (hlavně přechodný těhotenský diabetes). Podíly 60 % / 40 % vycházejí z hrubých počtů
-                bez věkové standardizace. Detail v <code>t1d-ndr-onset-by-age.csv</code> a
+                nových případů bez věkové standardizace; roční zástupné míry na 100 000 obyvatel
+                podle věku a pohlaví (ČSÚ <code>OBY02D</code>) jsou v
+                <code>t1d-ndr-onset-rates-by-age-sex.csv</code>. Detail v
+                <code>t1d-ndr-onset-by-age.csv</code> a
                 <code>t1d-ndr-pediatric-age-bands.csv</code>.
               </div>
             </details>

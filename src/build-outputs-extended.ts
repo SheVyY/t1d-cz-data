@@ -61,6 +61,9 @@ export function buildSqliteTableMap(
     ...(p.districtRatesLatest && p.districtRatesLatest.length > 0
       ? { "t1d-district-rates": p.districtRatesLatest }
       : {}),
+    ...(p.onsetRatesByAgeSex && p.onsetRatesByAgeSex.length > 0
+      ? { "t1d-ndr-onset-rates-by-age-sex": p.onsetRatesByAgeSex }
+      : {}),
     ...(p.specialtyProcs && p.specialtyProcs.rows.length > 0
       ? { "t1d-procedures-by-specialty": p.specialtyProcs.rows }
       : {}),
@@ -107,6 +110,18 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
         note: "Okresní míry mládeže 0–19 let a diabetologických pracovišť na 100 000 obyvatel (77 okresů ČR, ČSÚ OBY02D + ÚZIS NDR/NRPZS) s 95% Byar CI a < 5 SDC.",
       },
       p.districtRatesLatest
+    );
+  }
+  if (p.onsetRatesByAgeSex && p.onsetRatesByAgeSex.length > 0) {
+    await write(
+      "t1d-ndr-onset-rates-by-age-sex",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-18-01"),
+        sources: [srcUrl("uzis-nr-18-01"), srcUrl("csu-oby02d")].filter(Boolean),
+        note: "Roční počty nových případů čistě na inzulinu a zástupné míry incidence na 100 000 obyvatel (ÚZIS NDR NR-18-01 po 5letém washoutu 2010–2014 + střední stav obyvatel ČSÚ OBY02D k 1. 7. daného roku, 2015–2024, 5letá věková pásma 0–59 let a pohlaví) s 95% Byarovými CI a < 5 SDC.",
+      },
+      p.onsetRatesByAgeSex
     );
   }
   if (p.specialtyProcs && p.specialtyProcs.rows.length > 0) {
