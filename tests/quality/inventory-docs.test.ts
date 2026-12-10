@@ -213,6 +213,25 @@ test("rules catch every stale wording that was found in the docs, and sync repai
       "33 předpočítaných Apache Parquet tabulek",
     ],
     ["Excel přehled (14 listů, ~221 KB)", "(14 listů, ~223 KB)"],
+    // A grown overview was once rewritten to the full count; the workbook comes from the words.
+    [
+      "Excel přehled (13 listů, ~223 KB)** a [komplet (34 listů)",
+      "přehled (14 listů, ~223 KB)** a [komplet (35 listů)",
+    ],
+    ["(13listý přehled i 34listý komplet)", "(14listý přehled i 35listý komplet)"],
+    [
+      "(the 13-sheet overview and the 34-sheet full set)",
+      "(the 14-sheet overview and the 35-sheet full set)",
+    ],
+    [
+      "`t1d-cz-prehled.xlsx` 13 listů + `t1d-cz-data.xlsx` 34 listů",
+      "prehled.xlsx` 14 listů + `t1d-cz-data.xlsx` 35 listů",
+    ],
+    ["Přehledový Excel (13 listů)", "Přehledový Excel (14 listů)"],
+    ["Excel Overview (13 sheets)", "Excel Overview (14 sheets)"],
+    ["Excel (13 / 34 listů)", "Excel (14 / 35 listů)"],
+    ["Excel (13 / 34 sheets)", "Excel (14 / 35 sheets)"],
+    ["celkem **33 tabulek**, **34 listů**", "**35 listů**"],
     ["Excel overview (14 sheets, ~221 KB)", "(14 sheets, ~223 KB)"],
     ["_Snímek: listopad 2026 · Automatická kontrola", "_Snímek: prosinec 2026 ·"],
     ["_Snapshot: November 2026 · Automated", "_Snapshot: December 2026 ·"],
