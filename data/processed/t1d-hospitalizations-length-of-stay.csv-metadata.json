@@ -1,0 +1,163 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-hospitalizations-length-of-stay.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)",
+  "dc:description": "Akutní hospitalizace s hlavní diagnózou E10, ošetřovací dny na standardním lůžku a na JIP a průměrná délka pobytu, pro všechna zařízení, fakultní nemocnice a ostatní nemocnice, podle 4 věkových pásem. Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-09, licence CC BY 4.0. Typy zařízení 2 a 3 (nemocnice a ostatní) slučuji do jednoho, aby žádná skupina nebyla malá. Jde o hospitalizační případy, ne unikátní osoby. Počty se liší od t1d-hospitalizations-e10 (NR-05-01), protože registry mají jiné pokrytí; dny na JIP se přesně shodují s NR-23-01. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny; když je skrytá jedna buňka z trojice všechna = fakultní + ostatní, skrývám i druhou. V roce 2010 je 1 případ s neznámým věkem ve fakultní nemocnici, proto jsou toho roku skrytá věková pásma u všech a fakultních zařízení.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "hospital_type"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Rok propuštění z hospitalizace (2010–2025)"
+      },
+      {
+        "name": "hospital_type",
+        "titles": "hospital_type",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Typ zařízení (all = všechna, faculty = fakultní nemocnice, other = nemocnice a ostatní zařízení)"
+      },
+      {
+        "name": "hospital_type_label_cs",
+        "titles": "hospital_type_label_cs",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Český název typu zařízení"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+      },
+      {
+        "name": "acute_cases",
+        "titles": "acute_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace s hlavní diagnózou E10"
+      },
+      {
+        "name": "standard_days",
+        "titles": "standard_days",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Ošetřovací dny na standardním lůžku"
+      },
+      {
+        "name": "icu_days",
+        "titles": "icu_days",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Ošetřovací dny na JIP a ARO (shodné s NR-23-01)"
+      },
+      {
+        "name": "total_bed_days",
+        "titles": "total_bed_days",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Ošetřovací dny celkem (standardní lůžko + JIP a ARO)"
+      },
+      {
+        "name": "mean_length_of_stay_days",
+        "titles": "mean_length_of_stay_days",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Průměrná délka pobytu ve dnech (ošetřovací dny celkem / hospitalizace)"
+      },
+      {
+        "name": "youth_0_19_cases",
+        "titles": "youth_0_19_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace ve věku 0–19 let"
+      },
+      {
+        "name": "youth_0_19_mean_stay_days",
+        "titles": "youth_0_19_mean_stay_days",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Průměrná délka pobytu ve dnech ve věku 0–19 let"
+      },
+      {
+        "name": "young_adult_20_39_cases",
+        "titles": "young_adult_20_39_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace ve věku 20–39 let"
+      },
+      {
+        "name": "young_adult_20_39_mean_stay_days",
+        "titles": "young_adult_20_39_mean_stay_days",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Průměrná délka pobytu ve dnech ve věku 20–39 let"
+      },
+      {
+        "name": "adult_40_59_cases",
+        "titles": "adult_40_59_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace ve věku 40–59 let"
+      },
+      {
+        "name": "adult_40_59_mean_stay_days",
+        "titles": "adult_40_59_mean_stay_days",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Průměrná délka pobytu ve dnech ve věku 40–59 let"
+      },
+      {
+        "name": "senior_60_plus_cases",
+        "titles": "senior_60_plus_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Akutní hospitalizace ve věku 60 a více let"
+      },
+      {
+        "name": "senior_60_plus_mean_stay_days",
+        "titles": "senior_60_plus_mean_stay_days",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Průměrná délka pobytu ve dnech ve věku 60 a více let"
+      }
+    ]
+  }
+}

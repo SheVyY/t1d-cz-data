@@ -4,7 +4,7 @@
   "publication_date": "2026-12-08",
   "upload_type": "dataset",
   "access_right": "open",
-  "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v České republice z 12 otevřených sad ze 4 registrů ÚZIS ČR (NDR NR-18-01 2010–2025 od Benešová K. a kol., ISSN 2695-0340 pod CC BY 4.0; NRHZS NR-04-82/80/79/77/78/68/46, 4znakové akutní hospitalizace NR-04-40 2010–2025 od Kyseľová A., Menšíková K. a kol. a úhrady pomůcek po 7 pojišťovnách NR-04-30 2021–2025 od Vysoudil M. a kol., ISSN 2695-0340 pod CC BY 4.0; NRHOSP NR-05-01 1994–2024 od Davidová H. a kol., ISSN 2695-0340 pod CC BY 4.0; NRPZS NR-01-06), demografické sady ČSÚ (DataStat OBY02D a úmrtnostní tabulky OBY04BCR), provozního úhradového katalogu VZP ČR (skupina 05) a otevřených dat SÚKL (výdej eRecept a Databáze léčivých přípravků DLP; zdroj: Státní ústav pro kontrolu léčiv). Publikováno ve formátech CSV, JSON, Apache Parquet, Excel (.xlsx), Frictionless Data Package v2, W3C CSVW, NKOD DCAT-AP-CZ 2024-05-28, HealthDCAT-AP a Vega-Lite v6. Dvojí licence: dokumentace, reporty, vizualizace, přidaná klasifikace a tabulky odvozené z NR-18-01, NR-05-01, NR-04-40 a NR-04-30 pod CC BY 4.0 (viz data/LICENSE.md), primární volně přístupné tabulky ÚZIS/ČSÚ/VZP bez autorskoprávního zamykání, tabulky SÚKL podle podmínek užití SÚKL (uvést zdroj, nezměnit význam dat) a zdrojový kód pod MIT (viz LICENSE). Bez osobních údajů pacientů.",
+  "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v České republice z 14 otevřených sad ze 5 registrů ÚZIS ČR (NDR NR-18-01 2010–2025 od Benešová K. a kol., ISSN 2695-0340 pod CC BY 4.0; NRHZS NR-04-82/80/79/77/78/68/46, 4znakové akutní hospitalizace NR-04-40 2010–2025 od Kyseľová A., Menšíková K. a kol., akutní hospitalizace dle typu zařízení NR-04-09 2010–2025 od Kyseľová A., Opatřilová K. a kol. a úhrady pomůcek po 7 pojišťovnách NR-04-30 2021–2025 od Vysoudil M. a kol., ISSN 2695-0340 pod CC BY 4.0; NRHOSP NR-05-01 1994–2024 od Davidová H. a kol., ISSN 2695-0340 pod CC BY 4.0; NRIP NR-23-01 intenzivní péče 2010–2025 od Kyseľová A., Opatřilová K. a kol., ISSN 2695-0340 pod CC BY 4.0; NRPZS NR-01-06), demografické sady ČSÚ (DataStat OBY02D a úmrtnostní tabulky OBY04BCR), provozního úhradového katalogu VZP ČR (skupina 05) a otevřených dat SÚKL (výdej eRecept a Databáze léčivých přípravků DLP; zdroj: Státní ústav pro kontrolu léčiv). Publikováno ve formátech CSV, JSON, Apache Parquet, Excel (.xlsx), Frictionless Data Package v2, W3C CSVW, NKOD DCAT-AP-CZ 2024-05-28, HealthDCAT-AP a Vega-Lite v6. Dvojí licence: dokumentace, reporty, vizualizace, přidaná klasifikace a tabulky odvozené z NR-18-01, NR-05-01, NR-04-40, NR-04-30, NR-23-01 a NR-04-09 pod CC BY 4.0 (viz data/LICENSE.md), primární volně přístupné tabulky ÚZIS/ČSÚ/VZP bez autorskoprávního zamykání, tabulky SÚKL podle podmínek užití SÚKL (uvést zdroj, nezměnit význam dat) a zdrojový kód pod MIT (viz LICENSE). Bez osobních údajů pacientů.",
   "creators": [
     {
       "name": "Hozák, Sebastian"
@@ -48,6 +48,16 @@
       "resource_type": "publication-technicalnote"
     },
     {
+      "identifier": "https://www.nzip.cz/data/2225-hospitalizacni-pripady-akutni-intezivni-pece-otevrena-data",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "https://www.nzip.cz/data/1752-hospitalizacni-pripady-akutni-pece-typ-zz-otevrena-data",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-technicalnote"
+    },
+    {
       "identifier": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
       "relation": "isDerivedFrom",
       "resource_type": "dataset"
@@ -84,6 +94,16 @@
     },
     {
       "identifier": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
       "relation": "isDerivedFrom",
       "resource_type": "dataset"
     },

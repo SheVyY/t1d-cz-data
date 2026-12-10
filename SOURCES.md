@@ -17,6 +17,8 @@ flowchart TD
         NR46["ÚZIS NRHZS NR-04-46\nDojíždění za ZP 2021–2025\n(okres bydliště vs. předepsání)"]
         NR68["ÚZIS NRHZS NR-04-68\nPreskripce pump a CGM 2025–2026\n(kraj a typ pracoviště, pojištěnec-měsíce)"]
         NR40["ÚZIS NRHZS NR-04-40\n4znakové akutní hosp. 2010–2025\n(DKA E10.1, kóma E10.0, 6,9 mil. ř.)"]
+        NR2301["ÚZIS NRIP NR-23-01\nIntenzivní péče 2010–2025\n(dny JIP a ARO u E10)"]
+        NR0409["ÚZIS NRHZS NR-04-09\nDélka pobytu 2010–2025\n(fakultní a ostatní nemocnice)"]
         NR30["ÚZIS NRHZS NR-04-30\nÚhrady 7 pojišťoven 2021–2025\n(sk. 05 v Kč, 2,63 mil. ř.)"]
         NRPZS["ÚZIS NRPZS NR-01-06\nPracoviště diabetologie\n(814 míst, 28 dětských)"]
         CSU["ČSÚ DataStat OBY02D + OBY04BCR\nDemografie a úmrtnostní tabulky 2010–2025\n(ESP 2013, míry na 100 000, SMR)"]
@@ -49,6 +51,8 @@ flowchart TD
     NR46 --> POL
     NR68 --> POL
     NR40 --> POL
+    NR2301 --> POL
+    NR0409 --> POL
     NR30 --> POL
     NRPZS --> POL
     CSU --> POL

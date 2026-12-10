@@ -2550,6 +2550,152 @@
       ]
     },
     {
+      "@id": "https://data.sjednickou.cz/data/dcat/t1d-hospitalizations-intensive-care.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "t1d-hospitalizations-intensive-care",
+      "dct:title": [
+        {
+          "@language": "en",
+          "@value": "UZIS NRIP NR-23-01: E10 Hospitalizations with Intensive Care in ICU and ARO Units (2010–2025)"
+        },
+        {
+          "@language": "cs",
+          "@value": "ÚZIS NRIP NR-23-01: Hospitalizace E10 s intenzivní péčí na JIP a ARO (2010–2025)"
+        }
+      ],
+      "dct:modified": "2026-12-01",
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-hospitalizations-intensive-care"
+      },
+      "dct:license": {
+        "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:populationCoverage": "Czech Republic (~10.9M residents covered by universal statutory health insurance)",
+      "healthdcatap:codingSystem": [
+        "ICD-10",
+        "WHO ATC",
+        "Eurostat NUTS-3",
+        "Eurostat LAU-1",
+        "Czech VZP PZT Group 05"
+      ],
+      "healthdcatap:numberOfRecords": 16,
+      "dpv:hasPersonalData": "None (aggregated or catalog open data with < 5 SDC)",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-intensive-care.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-intensive-care.csv"
+          },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": 1420,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "77923106ce3c40d0e06bc86af14690b28ef049c70fb0bd02272c39429a0bed70"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-intensive-care.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-intensive-care.parquet"
+          },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": 4480
+        }
+      ]
+    },
+    {
+      "@id": "https://data.sjednickou.cz/data/dcat/t1d-hospitalizations-length-of-stay.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "t1d-hospitalizations-length-of-stay",
+      "dct:title": [
+        {
+          "@language": "en",
+          "@value": "UZIS NRHZS NR-04-09: Acute E10 Hospitalizations, Bed Days and Length of Stay by Hospital Type (2010–2025)"
+        },
+        {
+          "@language": "cs",
+          "@value": "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)"
+        }
+      ],
+      "dct:modified": "2026-12-01",
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-hospitalizations-length-of-stay"
+      },
+      "dct:license": {
+        "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:populationCoverage": "Czech Republic (~10.9M residents covered by universal statutory health insurance)",
+      "healthdcatap:codingSystem": [
+        "ICD-10",
+        "WHO ATC",
+        "Eurostat NUTS-3",
+        "Eurostat LAU-1",
+        "Czech VZP PZT Group 05"
+      ],
+      "healthdcatap:numberOfRecords": 48,
+      "dpv:hasPersonalData": "None (aggregated or catalog open data with < 5 SDC)",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-length-of-stay.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-length-of-stay.csv"
+          },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": 5461,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "692f761a21b1c62a71bbcd01f669cbac4daf057ff1eafded56fb694c40069d0e"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-length-of-stay.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-length-of-stay.parquet"
+          },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": 6426
+        }
+      ]
+    },
+    {
       "@id": "https://data.sjednickou.cz/data/dcat/t1d-pregnancy-hospitalizations-o24.jsonld",
       "@type": "dcat:Dataset",
       "dct:identifier": "t1d-pregnancy-hospitalizations-o24",

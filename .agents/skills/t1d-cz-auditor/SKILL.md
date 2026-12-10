@@ -22,7 +22,7 @@ Run the relevant pillars (or all 6 before a public release / major refresh):
 ### Pillar 1: Independent Calculation & Rounding Verification
 
 - Run `pnpm audit:raw` (standalone zero-trust verifier importing zero code from `src/`) to recompute headline counts directly from `.local/raw/` (`NR-18-01`, `NR-05-01`, `NR-04-77`, `NR-04-82` annual + quarterly, `NR-04-80`, `NR-04-40`, `NR-04-30`) and verify exact 1-patient match against `data/processed/*.json`.
-- Compare cell-by-cell against `data/processed/*.csv`, `data/processed/*.json`, `data/parquet/*.parquet`, and both Excel workbooks (`data/excel/t1d-cz-prehled.xlsx` 18 sheets + `data/excel/t1d-cz-data.xlsx` 48 sheets, both with `Slovníček sloupců`):
+- Compare cell-by-cell against `data/processed/*.csv`, `data/processed/*.json`, `data/parquet/*.parquet`, and both Excel workbooks (`data/excel/t1d-cz-prehled.xlsx` 18 sheets + `data/excel/t1d-cz-data.xlsx` 50 sheets, both with `Slovníček sloupců`):
   - Exact integer counts match (`0` tolerance).
   - Percentages match integer-scaled rounding (`Math.round((part * 10000) / total) / 100`) with zero half-way float drift.
   - Headline figures in `README.md`, `README.en.md`, `docs/index.html`, `reports/cz-t1d-overview.md`, and `visualizations/*.vl.json` (titles, subtitles, descriptions) match raw counts directly (catch double rounding like `95.0476% -> 95.05% -> 95.1%` instead of `95.0%`).

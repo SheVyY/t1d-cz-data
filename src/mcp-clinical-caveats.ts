@@ -180,6 +180,15 @@ export function buildClinicalCaveats(
     );
   }
 
+  if (
+    dataset === "t1d-hospitalizations-intensive-care" ||
+    dataset === "t1d-hospitalizations-length-of-stay"
+  ) {
+    caveats.push(
+      "ICU AND LENGTH OF STAY SCOPE: intensive-care (NRIP NR-23-01) counts only E10 episodes with at least 1 day in ICU (JIP) or ARO, not all E10 admissions; length-of-stay (NRHZS NR-04-09) counts all acute E10 episodes and differs from t1d-hospitalizations-e10 (NR-05-01) by register coverage. ICU days match exactly between the two tables. Day counts follow the < 5 rule, and 2010 age bands are hidden because of one case with unknown age. Both count episodes, not patients."
+    );
+  }
+
   if (dataset === "t1d-ndr-adjunct-therapy") {
     caveats.push(
       "ADJUNCT THERAPY & T1D/T2D BOUNDARY: Tracks insulin-treated patients who initially started on pure insulin monotherapy (within 1 year of first NR-18-01 record, zero non-insulin drugs in/before first insulin year). Drug classes overlap (a patient can take metformin + SGLT2i in the same year) and include pre-2017 WHO ATC codes (A10BX04/07/10/09/11/12) and fixed combinations (A10BD*, A10AE5*). Because NR-18-01 lacks a clinical T1D/T2D split, ages 40-59 and 60+ also include insulin-initiated T2D; ages 0-19 and 20-39 provide the cleanest T1D adjunct-therapy signal."

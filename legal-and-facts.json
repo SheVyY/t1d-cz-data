@@ -155,6 +155,18 @@
       "claimSummary": "Katalogový záznam ÚZIS/NZIP pro NR-04-40 (4znakové akutní hospitalizace NRHZS)."
     },
     {
+      "id": "nzip-nr-23-01",
+      "url": "https://www.nzip.cz/data/2225-hospitalizacni-pripady-akutni-intezivni-pece-otevrena-data",
+      "requiredContentPatterns": ["NR-23-01|intenzivní", "CC BY 4.0"],
+      "claimSummary": "Katalogový záznam ÚZIS/NZIP pro NR-23-01 (případy akutní a intenzivní péče NRIP, CC BY 4.0)."
+    },
+    {
+      "id": "nzip-nr-04-09",
+      "url": "https://www.nzip.cz/data/1752-hospitalizacni-pripady-akutni-pece-typ-zz-otevrena-data",
+      "requiredContentPatterns": ["NR-04-09|typu zařízení", "CC BY 4.0"],
+      "claimSummary": "Katalogový záznam ÚZIS/NZIP pro NR-04-09 (akutní hospitalizace dle typu zařízení NRHZS, CC BY 4.0)."
+    },
+    {
       "id": "nzip-nr-04-30",
       "url": "https://www.nzip.cz/data/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data",
       "requiredContentPatterns": ["NR-04-30|zdravotnick", "pojišťovn|prostředk"],

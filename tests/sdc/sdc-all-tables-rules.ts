@@ -55,6 +55,9 @@ export const OTHER_UNITS = new Set([
   "persons_per_month",
   "expected_deaths",
   "ratio",
+  // Bed days count days, not people; the columns that bound people are listed in EXTRA_COUNTS.
+  "bed_days",
+  "days_per_case",
 ]);
 // Numeric columns without a unit: codes, not measures.
 export const CODE_COLUMNS = new Set(["age_group_code"]);
@@ -70,7 +73,23 @@ export const EXTRA_COUNTS: Readonly<Record<string, readonly string[]>> = {
   ],
   "sukl-insulin-dispensing-by-region": ["packages"],
   "sukl-glucagon-dispensing-by-region": ["packages"],
+  // Bed days: every case lies at least 1 day, so 1 to 4 days means 1 to 4 cases.
+  "t1d-hospitalizations-intensive-care": [
+    "intensive_days",
+    "icu_days",
+    "resuscitation_days",
+    "pediatric_unit_days",
+  ],
+  "t1d-hospitalizations-length-of-stay": ["standard_days", "icu_days", "total_bed_days"],
 };
+/** Case columns of the four NZIS age bands in the NR-23-01 and NR-04-09 tables. */
+const HOSP_BAND_CASES = [
+  "youth_0_19_cases",
+  "young_adult_20_39_cases",
+  "adult_40_59_cases",
+  "senior_60_plus_cases",
+];
+const STAY_DAYS = ["standard_days", "icu_days", "total_bed_days"];
 
 const UZIS_CELLS_WHY =
   "ÚZIS publishes these cells itself, including 1 to 4, in a free-access open dataset; each row here is one ÚZIS cell, never a sum";
@@ -436,6 +455,45 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
         exhaustive: true,
       },
       { parts: ["male_cases", "female_cases"], total: "total_cases", exhaustive: false },
+    ],
+  }),
+  "t1d-hospitalizations-intensive-care": own("summed here from NR-23-01 NRIP rows", {
+    subsets: [
+      ...within(HOSP_BAND_CASES, "intensive_cases"),
+      ...within(["icu_days", "resuscitation_days", "pediatric_unit_days"], "intensive_days"),
+    ],
+    rowLines: [
+      // 2010 has 1 case of unknown age; that year every band is withheld, so the line never closes.
+      { parts: HOSP_BAND_CASES, total: "intensive_cases", exhaustive: true },
+      { parts: ["icu_days", "resuscitation_days"], total: "intensive_days", exhaustive: true },
+    ],
+  }),
+  "t1d-hospitalizations-length-of-stay": own("summed here from NR-04-09 acute stays", {
+    subsets: [
+      ...within(HOSP_BAND_CASES, "acute_cases"),
+      ...within(["standard_days", "icu_days"], "total_bed_days"),
+    ],
+    rowLines: [
+      { parts: HOSP_BAND_CASES, total: "acute_cases", exhaustive: true },
+      { parts: ["standard_days", "icu_days"], total: "total_bed_days", exhaustive: true },
+    ],
+    splits: [
+      {
+        name: "faculty and other hospitals add up to all hospitals",
+        groupBy: ["year"],
+        parts: { hospital_type: ["faculty", "other"] },
+        total: { where: { hospital_type: ["all"] } },
+        columns: same([...STAY_DAYS, ...HOSP_BAND_CASES, "acute_cases"]),
+        minLines: 16 * 8,
+      },
+      {
+        name: "ICU days of all hospitals equal the NRIP intensive days",
+        groupBy: ["year"],
+        parts: { hospital_type: ["all"] },
+        total: { table: "t1d-hospitalizations-intensive-care" },
+        columns: { icu_days: "intensive_days" },
+        minLines: 16,
+      },
     ],
   }),
   "t1d-pregnancy-hospitalizations-o24": own("summed here from NR-04-40 acute episodes", {

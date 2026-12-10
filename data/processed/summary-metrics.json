@@ -2,15 +2,15 @@
   "generatedAt": "2026-12-01T06:05:59.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
-    "datasetsCount": 46,
+    "datasetsCount": 48,
     "excelOverviewSheets": 18,
-    "excelOverviewKb": 258,
-    "excelFullSheets": 48,
+    "excelOverviewKb": 259,
+    "excelFullSheets": 50,
     "chartsCount": 25,
     "svgCount": 50,
-    "sha256FilesCount": 245,
-    "uzisOpenDatasets": 12,
-    "uzisRegisters": 4,
+    "sha256FilesCount": 255,
+    "uzisOpenDatasets": 14,
+    "uzisRegisters": 5,
     "sourceRowsByCounter": {
       "csuPopulationRowsScanned": 1286897,
       "suklEreceptRowsScanned": 34006938,
@@ -409,6 +409,32 @@
         "uzis-nr-04-79",
         "uzis-nr-04-79-2020",
         "uzis-nr-04-79-2010-2019"
+      ]
+    },
+    {
+      "name": "t1d-hospitalizations-intensive-care",
+      "section": "2",
+      "excelSheetName": "2.10 Hosp JIP ARO",
+      "titleCs": "ÚZIS NRIP NR-23-01: Hospitalizace E10 s intenzivní péčí na JIP a ARO (2010–2025)",
+      "titleEn": "UZIS NRIP NR-23-01: E10 Hospitalizations with Intensive Care in ICU and ARO Units (2010–2025)",
+      "rowCount": 16,
+      "timeRange": "2010–2025",
+      "sdcModeCs": "Vlastní agregace (< 5 SDC)",
+      "sourceIds": [
+        "uzis-nr-23-01"
+      ]
+    },
+    {
+      "name": "t1d-hospitalizations-length-of-stay",
+      "section": "2",
+      "excelSheetName": "2.11 Hosp delka pobytu",
+      "titleCs": "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)",
+      "titleEn": "UZIS NRHZS NR-04-09: Acute E10 Hospitalizations, Bed Days and Length of Stay by Hospital Type (2010–2025)",
+      "rowCount": 48,
+      "timeRange": "2010–2025",
+      "sdcModeCs": "Vlastní agregace (< 5 SDC)",
+      "sourceIds": [
+        "uzis-nr-04-09"
       ]
     },
     {

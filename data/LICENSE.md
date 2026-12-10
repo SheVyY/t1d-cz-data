@@ -49,6 +49,18 @@ Při převzetí nebo citování dat prosím uveďte zpracování i primární zd
      (https://www.nzip.cz/data/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-otevrena-data).
      Provedené úpravy: filtrování hlavní 4znakové diagnózy E10.0–E10.9, agregace podle let,
      4 věkových pásem, pohlaví a operací a statistická ochrana malých buněk (< 5).
+   - ÚZIS ČR (NRIP NR-23-01 a NRHZS NR-04-09, na NZIP licencováno CC BY 4.0,
+     https://creativecommons.org/licenses/by/4.0/):
+     Kyseľová A., Opatřilová K., Jarkovský J., Klika P., Šanca O., Benešová K., Klimeš D.,
+     Mužík J., Komenda M., Dušek L.,
+     „Hospitalizační případy akutní a intenzivní péče v ČR a jejich charakteristiky – vývoj v čase“
+     (NR-23-01, https://www.nzip.cz/data/2225-hospitalizacni-pripady-akutni-intezivni-pece-otevrena-data)
+     a „Charakteristika hospitalizačních případů akutní lůžkové péče dle typu zařízení“
+     (NR-04-09, https://www.nzip.cz/data/1752-hospitalizacni-pripady-akutni-pece-typ-zz-otevrena-data),
+     ÚZIS ČR / NZIP, ISSN 2695-0340.
+     Provedené úpravy: filtrování hlavní diagnózy zdg = E10, agregace podle let, 4 věkových pásem
+     a typu zařízení (fakultní nemocnice zvlášť, ostatní typy dohromady), výpočet průměrné délky
+     pobytu a statistická ochrana malých buněk (< 5) u případů i ošetřovacích dnů.
    - ÚZIS ČR (NRHZS NR-04-30, na NZIP licencováno CC BY 4.0,
      https://creativecommons.org/licenses/by/4.0/):
      Vysoudil M., Jarkovský J., Klika P., Klimeš D., Mužík J., Komenda M., Dušek L.,

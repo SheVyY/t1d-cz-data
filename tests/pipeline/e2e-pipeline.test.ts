@@ -15,6 +15,7 @@ import writeXlsxFile, { type Row } from "write-excel-file/node";
 import { formatForRepo } from "../../src/format-output.ts";
 import { sha256File } from "../../src/safe-fetch.ts";
 import { DATASET_SCHEMAS } from "../../src/standards.ts";
+import { writeHospitalCareFixtures } from "./hospital-care-e2e-fixture.ts";
 import { writeSuklFixtures } from "./sukl-e2e-fixture.ts";
 
 const execFileAsync = promisify(execFile);
@@ -489,6 +490,7 @@ async function createSyntheticRawFixtures(tmpRoot: string) {
   };
 
   Object.assign(sourceEntries, await writeSuklFixtures(rawDir));
+  Object.assign(sourceEntries, await writeHospitalCareFixtures(rawDir));
   const files: Record<string, unknown> = {};
   for (const [id, info] of Object.entries(sourceEntries)) {
     const full = path.join(rawDir, info.file);

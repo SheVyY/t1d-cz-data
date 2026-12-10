@@ -49,7 +49,7 @@ const DIRECT_CODELIST = Object.fromEntries(
     "age_group_code:nzis_age_group product_class:insulin_product_class atc:insulin_atc7 " +
     "specialty_group:e10_specialty_group document_type:document_type " +
     "facility_kind:clinic_facility_kind approval_flag:vzp_approval_flag " +
-    "pack_type:vzp_pack_type unit:vzp_unit"
+    "pack_type:vzp_pack_type unit:vzp_unit hospital_type:hospital_type"
   )
     .split(" ")
     .map((pair) => pair.split(":") as [string, string])

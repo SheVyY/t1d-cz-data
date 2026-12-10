@@ -1,5 +1,6 @@
 // Streaming aggregator for UZIS NRHZS acute hospitalization cases with 4-character primary
 // ICD-10 diagnoses (NR-04-40, 2010-2025), filtered strictly to E10.0-E10.9 (#178).
+import { jointBandMask } from "./band-sdc.ts";
 import {
   intAt,
   isSmallCell,
@@ -84,10 +85,7 @@ type RawAcc = {
   surgery: number;
 };
 
-/**
- * Applies < 5 primary, complementary, and secondary SDC suppression across 4 disjoint age bands
- * summing to `total`, blocking single-cell recovery via `total - sum(other 3)`.
- */
+/** Applies the shared < 5 age-band suppression (src/band-sdc.ts) to one row of case counts. */
 function suppressAgeBands(
   total: number,
   raw: readonly [number, number, number, number]
@@ -95,43 +93,14 @@ function suppressAgeBands(
   values: [number | null, number | null, number | null, number | null];
   anySuppressed: boolean;
 } {
-  const vals: [number | null, number | null, number | null, number | null] = [...raw];
-  const ageSum = raw[0] + raw[1] + raw[2] + raw[3];
-  const unknownAge = total - ageSum;
-  // Unknown age residual in 1..4 would leak if all 4 bands remain visible.
-  if (isSmallCell(unknownAge)) {
-    return { values: [null, null, null, null], anySuppressed: true };
-  }
-  const suppressedIdx: number[] = [];
-  for (let i = 0; i < 4; i++) {
-    const v = raw[i]!;
-    if (isSmallCell(v) || isSmallCell(total - v)) {
-      vals[i] = null;
-      suppressedIdx.push(i);
-    }
-  }
-  // Secondary suppression: block both single-cell subtraction (`k = 1`) and pigeonhole
-  // narrow-interval leaks (`hiddenSum <= k + 3`, e.g., two suppressed cells summing to 5 prove both are 1..4).
-  for (let guard = 0; guard < 4; guard++) {
-    const k = vals.filter((v) => v === null).length;
-    if (k === 0 || k === 4) break;
-    const hiddenSum = raw.reduce((acc, v, i) => (vals[i] === null ? acc + v : acc), 0);
-    if (k > 1 && hiddenSum > k + 3) break;
-    let bestIdx = -1;
-    let bestVal = Infinity;
-    for (let i = 0; i < 4; i++) {
-      if (vals[i] !== null && vals[i]! > 0 && vals[i]! < bestVal) {
-        bestVal = vals[i]!;
-        bestIdx = i;
-      }
-    }
-    if (bestIdx !== -1) {
-      vals[bestIdx] = null;
-    } else {
-      return { values: [null, null, null, null], anySuppressed: true };
-    }
-  }
-  return { values: vals, anySuppressed: vals.some((v) => v === null) };
+  const mask = jointBandMask([{ total, raw }]);
+  const values = raw.map((v, i) => (mask[i] ? null : v)) as [
+    number | null,
+    number | null,
+    number | null,
+    number | null,
+  ];
+  return { values, anySuppressed: mask.some(Boolean) };
 }
 
 /**

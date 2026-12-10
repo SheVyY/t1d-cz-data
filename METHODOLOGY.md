@@ -158,6 +158,16 @@ Sada `NR-05-01` obsahuje počty **hospitalizačních případů** (`pocet_hosp`,
   - `2010–2019`: postupný pokles hospitalizací `E10` u seniorů 60+ (`7 400 -> 2 360`), nejspíš hlavně kvůli odklonu od staršího kódování inzulinovaného T2D jako „IDDM/E10“.
   - `2020–2021`: skokový pokles celkových případů (-31,9 % v roce 2020 a dalších -16,1 % v roce 2021) i operací (dvouletý pokles -80,1 % mezi lety 2019 a 2021: `797 -> 159` případů, v roce 2020 bylo `442`) přišel v době pandemie COVID-19 a zavedení úhradového systému **CZ-DRG** (v letech 2007–2019 platil IR-DRG). Skládání případů ÚZIS sjednocuje zpětně (NZIP 2521), zlom tedy nepochází ze skládání. Od roku 2021 smí být syndrom diabetické nohy (`U69.74`) hlavní diagnózou (Pravidla kódování v03, pravidlo 4.22.2.4); odpovídá tomu pokles podílu operací u `E10` a téměř zmizelá `E10.5`. Pokles v roce 2020 se týká hlavně `E10` (-31,9 %, `E11` -8,7 %), zejména lidí nad 60 let, a otevřená data jeho příčinu neukazují.
 
+### Intenzivní péče a délka pobytu (`NR-23-01` NRIP a `NR-04-09`, 2010–2025)
+
+Obě sady počítají akutní hospitalizační případy s 3znakovou hlavní diagnózou `E10` (ne unikátní osoby) a `rok` je rok propuštění.
+
+- **Intenzivní péče (`t1d-hospitalizations-intensive-care`, `NR-23-01`):** `intensive_cases` jsou případy s alespoň jedním dnem na JIP nebo ARO. `intensive_days` = `icu_days` (JIP) + `resuscitation_days` (ARO). `pediatric_unit_days` (dětská JIP obou stupňů a dětské ARO) jsou podmnožinou `intensive_days`, ne další sčítanec. V roce 2025 to bylo 1 216 případů a 3 416 dnů (průměrně 2,8 dne).
+- **Délka pobytu (`t1d-hospitalizations-length-of-stay`, `NR-04-09`):** `total_bed_days` = `standard_days` + `icu_days`; `mean_length_of_stay_days` = `total_bed_days / acute_cases`. Řádky `faculty` (fakultní nemocnice, `typ_ICZ = 1`) a `other` (nemocnice a ostatní zařízení, `2` a `3`) dávají dohromady řádek `all`. V roce 2025: 3 494 případů, průměrně 4,7 dne.
+- **Kontrola mezi registry:** dny JIP a ARO z `NR-04-09` (`icu_days` v řádku `all`) se v každém roce rovnají `intensive_days` z `NR-23-01`. Build při rozdílu skončí chybou.
+- **Proč se liší od `NR-05-01`:** `t1d-hospitalizations-e10` (NRHOSP) uvádí pro rok 2024 3 673 případů, `NR-04-09` (NRHZS) 3 590. Jde o jiný registr s jiným vymezením péče, řady proto nesměšujte a pro dlouhou řadu případů zůstaňte u `NR-05-01`.
+- **Ochrana malých buněk:** věková pásma (0–19, 20–39, 40–59, 60+) a typy zařízení s `1–4` případy skrývám i s jejich dny a průměry, včetně doplňkové buňky proti dopočtu ze součtu. V roce 2010 je celé věkové členění skryté, protože 1 případ nemá uvedený věk.
+
 ### Výkony (`NR-04-77`, 2021–2025)
 
 Z `NR-04-77` vybíráme řádky s hlavní diagnózou `diagnoza = E10` (výkony vykázané pod vedlejší diagnózou `E10`, např. oční nebo nefrologická vyšetření s hlavní diagnózou komplikace, v sadě nejsou). Výstup `t1d-procedures-e10.csv` obsahuje:

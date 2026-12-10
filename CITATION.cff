@@ -51,6 +51,30 @@ references:
     url: "https://www.nzip.cz/data/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-otevrena-data"
     license: "CC-BY-4.0"
   - type: data
+    title: "Hospitalizační případy akutní a intenzivní péče v ČR a jejich charakteristiky – vývoj v čase (NR-23-01)"
+    issn: "2695-0340"
+    authors:
+      - family-names: "Kyseľová"
+        given-names: "A."
+      - family-names: "Opatřilová"
+        given-names: "K."
+      - name: "Kolektiv autorů ÚZIS ČR (et al.)"
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://www.nzip.cz/data/2225-hospitalizacni-pripady-akutni-intezivni-pece-otevrena-data"
+    license: "CC-BY-4.0"
+  - type: data
+    title: "Charakteristika hospitalizačních případů akutní lůžkové péče dle typu zařízení (NR-04-09)"
+    issn: "2695-0340"
+    authors:
+      - family-names: "Kyseľová"
+        given-names: "A."
+      - family-names: "Opatřilová"
+        given-names: "K."
+      - name: "Kolektiv autorů ÚZIS ČR (et al.)"
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://www.nzip.cz/data/1752-hospitalizacni-pripady-akutni-pece-typ-zz-otevrena-data"
+    license: "CC-BY-4.0"
+  - type: data
     title: "Zdravotnické prostředky – kód, měsíc, pojišťovna (NR-04-30)"
     issn: "2695-0340"
     authors:

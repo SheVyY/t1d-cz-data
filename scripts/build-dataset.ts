@@ -7,6 +7,7 @@ import { buildSqliteTableMap } from "../src/build-outputs-extended.ts";
 import { resolveBuildTimestamp } from "../src/build-timestamp.ts";
 import { buildDevicePrescribing } from "../src/device-prescribing-tables.ts";
 import { loadAndBuildMortalitySmr } from "../src/mortality-smr.ts";
+import { loadHospitalCareTables } from "../src/hospital-care-build.ts";
 import { loadCsuMidYearPopulation } from "../src/csu-population.ts";
 import { aggregateCdsNetworksFromNrpzs, writeCdsNetworksOutput } from "../src/cds-networks.ts";
 import { aggregateUzisClinics } from "../src/clinics.ts";
@@ -213,6 +214,7 @@ async function main() {
     for (const r of hospSubcodes.pregnancyRows) HospPregnancyO24RowSchema.parse(r);
   }
   console.log(`  ok (${hospSubcodes.rowsScanned.toLocaleString("cs-CZ")} řádků)`);
+  const hospitalCare = await loadHospitalCareTables(RAW_DIR);
 
   console.log(
     "[9/13] Streamuji ÚZIS NR-04-30 (úhrady a balení pomůcek sk. 05 podle 7 zdravotních pojišťoven)…"
@@ -392,6 +394,7 @@ async function main() {
     districtRatesLatest,
     onsetRatesByAgeSex,
     mortalitySmr: mortalitySmr.rows,
+    ...hospitalCare,
     specialtyProcs,
     specialtyPatients,
     deviceCommuting,

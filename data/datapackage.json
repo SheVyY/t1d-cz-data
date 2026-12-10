@@ -2,7 +2,7 @@
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
   "name": "t1d-cz-data",
   "title": "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
-  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (45 ze 46 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (47 ze 48 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
   "version": "1.0.0",
   "created": "2026-12-01T06:05:59.000Z",
   "snapshot_date": "2026-12-01",
@@ -4328,6 +4328,262 @@
             "name": "with_surgery_cases",
             "type": "integer",
             "description": "Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10 a téměř zmizelá E10.5)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d-hospitalizations-intensive-care",
+      "type": "table",
+      "path": "processed/t1d-hospitalizations-intensive-care.csv",
+      "title": "ÚZIS NRIP NR-23-01: Hospitalizace E10 s intenzivní péčí na JIP a ARO (2010–2025)",
+      "description": "Kolik hospitalizací s hlavní diagnózou E10 vyžadovalo pobyt na JIP nebo ARO, kolik dnů tam pacienti strávili (z toho JIP, ARO a dětská pracoviště) a průměrný počet dnů na hospitalizaci podle 4 věkových pásem. Zdroj je Národní registr intenzivní péče (NRIP) ÚZIS, sestava NR-23-01, licence CC BY 4.0. Počítá jen hospitalizace s alespoň 1 dnem na JIP nebo ARO, ne všechny hospitalizace E10 (ty jsou v t1d-hospitalizations-length-of-stay). Jde o hospitalizační případy, ne unikátní osoby. Dny na JIP a ARO zveřejňuji jen za celou republiku; dětská pracoviště (dětská a novorozenecká JIP, dětské ARO) jsou jedno číslo. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny, protože součet dnů 1–4 prozradí malý počet případů. V roce 2010 je 1 případ s neznámým věkem, proto jsou toho roku skrytá všechna věková pásma.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1420,
+      "rowCount": 16,
+      "hash": "sha256:77923106ce3c40d0e06bc86af14690b28ef049c70fb0bd02272c39429a0bed70",
+      "licenses": [
+        {
+          "name": "cz-volny-pristup",
+          "title": "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+          "path": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ÚZIS NRIP NR-23-01: Hospitalizační případy akutní a intenzivní péče a jejich charakteristiky (2010–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Rok propuštění z hospitalizace (2010–2025)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "suppression_flag",
+            "type": "string",
+            "description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "intensive_cases",
+            "type": "integer",
+            "description": "Hospitalizace s hlavní diagnózou E10, při nichž pacient strávil alespoň 1 den na JIP nebo ARO"
+          },
+          {
+            "name": "intensive_days",
+            "type": "integer",
+            "description": "Ošetřovací dny na JIP a ARO celkem (OD_ARO_JIP)"
+          },
+          {
+            "name": "icu_days",
+            "type": "integer",
+            "description": "Z toho ošetřovací dny na JIP (jednotka intenzivní péče)"
+          },
+          {
+            "name": "resuscitation_days",
+            "type": "integer",
+            "description": "Z toho ošetřovací dny na ARO (anesteziologicko-resuscitační oddělení)"
+          },
+          {
+            "name": "pediatric_unit_days",
+            "type": "integer",
+            "description": "Z toho dny na dětských a novorozeneckých JIP a dětském ARO dohromady"
+          },
+          {
+            "name": "mean_intensive_days",
+            "type": "number",
+            "description": "Průměrný počet dnů intenzivní péče na 1 hospitalizaci"
+          },
+          {
+            "name": "youth_0_19_cases",
+            "type": "integer",
+            "description": "Hospitalizace s intenzivní péčí ve věku 0–19 let"
+          },
+          {
+            "name": "youth_0_19_mean_intensive_days",
+            "type": "number",
+            "description": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 0–19 let"
+          },
+          {
+            "name": "young_adult_20_39_cases",
+            "type": "integer",
+            "description": "Hospitalizace s intenzivní péčí ve věku 20–39 let"
+          },
+          {
+            "name": "young_adult_20_39_mean_intensive_days",
+            "type": "number",
+            "description": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 20–39 let"
+          },
+          {
+            "name": "adult_40_59_cases",
+            "type": "integer",
+            "description": "Hospitalizace s intenzivní péčí ve věku 40–59 let"
+          },
+          {
+            "name": "adult_40_59_mean_intensive_days",
+            "type": "number",
+            "description": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 40–59 let"
+          },
+          {
+            "name": "senior_60_plus_cases",
+            "type": "integer",
+            "description": "Hospitalizace s intenzivní péčí ve věku 60 a více let"
+          },
+          {
+            "name": "senior_60_plus_mean_intensive_days",
+            "type": "number",
+            "description": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 60 a více let"
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d-hospitalizations-length-of-stay",
+      "type": "table",
+      "path": "processed/t1d-hospitalizations-length-of-stay.csv",
+      "title": "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)",
+      "description": "Akutní hospitalizace s hlavní diagnózou E10, ošetřovací dny na standardním lůžku a na JIP a průměrná délka pobytu, pro všechna zařízení, fakultní nemocnice a ostatní nemocnice, podle 4 věkových pásem. Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-09, licence CC BY 4.0. Typy zařízení 2 a 3 (nemocnice a ostatní) slučuji do jednoho, aby žádná skupina nebyla malá. Jde o hospitalizační případy, ne unikátní osoby. Počty se liší od t1d-hospitalizations-e10 (NR-05-01), protože registry mají jiné pokrytí; dny na JIP se přesně shodují s NR-23-01. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny; když je skrytá jedna buňka z trojice všechna = fakultní + ostatní, skrývám i druhou. V roce 2010 je 1 případ s neznámým věkem ve fakultní nemocnici, proto jsou toho roku skrytá věková pásma u všech a fakultních zařízení.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 5461,
+      "rowCount": 48,
+      "hash": "sha256:692f761a21b1c62a71bbcd01f669cbac4daf057ff1eafded56fb694c40069d0e",
+      "licenses": [
+        {
+          "name": "cz-volny-pristup",
+          "title": "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+          "path": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ÚZIS NRHZS NR-04-09: Hospitalizační případy akutní lůžkové péče dle typu zařízení (2010–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "year",
+          "hospital_type"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Rok propuštění z hospitalizace (2010–2025)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hospital_type",
+            "type": "string",
+            "description": "Typ zařízení (all = všechna, faculty = fakultní nemocnice, other = nemocnice a ostatní zařízení)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hospital_type_label_cs",
+            "type": "string",
+            "description": "Český název typu zařízení",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "suppression_flag",
+            "type": "string",
+            "description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "acute_cases",
+            "type": "integer",
+            "description": "Akutní hospitalizace s hlavní diagnózou E10"
+          },
+          {
+            "name": "standard_days",
+            "type": "integer",
+            "description": "Ošetřovací dny na standardním lůžku"
+          },
+          {
+            "name": "icu_days",
+            "type": "integer",
+            "description": "Ošetřovací dny na JIP a ARO (shodné s NR-23-01)"
+          },
+          {
+            "name": "total_bed_days",
+            "type": "integer",
+            "description": "Ošetřovací dny celkem (standardní lůžko + JIP a ARO)"
+          },
+          {
+            "name": "mean_length_of_stay_days",
+            "type": "number",
+            "description": "Průměrná délka pobytu ve dnech (ošetřovací dny celkem / hospitalizace)"
+          },
+          {
+            "name": "youth_0_19_cases",
+            "type": "integer",
+            "description": "Akutní hospitalizace ve věku 0–19 let"
+          },
+          {
+            "name": "youth_0_19_mean_stay_days",
+            "type": "number",
+            "description": "Průměrná délka pobytu ve dnech ve věku 0–19 let"
+          },
+          {
+            "name": "young_adult_20_39_cases",
+            "type": "integer",
+            "description": "Akutní hospitalizace ve věku 20–39 let"
+          },
+          {
+            "name": "young_adult_20_39_mean_stay_days",
+            "type": "number",
+            "description": "Průměrná délka pobytu ve dnech ve věku 20–39 let"
+          },
+          {
+            "name": "adult_40_59_cases",
+            "type": "integer",
+            "description": "Akutní hospitalizace ve věku 40–59 let"
+          },
+          {
+            "name": "adult_40_59_mean_stay_days",
+            "type": "number",
+            "description": "Průměrná délka pobytu ve dnech ve věku 40–59 let"
+          },
+          {
+            "name": "senior_60_plus_cases",
+            "type": "integer",
+            "description": "Akutní hospitalizace ve věku 60 a více let"
+          },
+          {
+            "name": "senior_60_plus_mean_stay_days",
+            "type": "number",
+            "description": "Průměrná délka pobytu ve dnech ve věku 60 a více let"
           }
         ]
       }

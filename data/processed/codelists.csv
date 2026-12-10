@@ -244,6 +244,9 @@ age_band_ndr_smr,all,Všechny věky (t1d-ndr-mortality-smr)
 age_band_ndr_smr,0-39,Děti a mladí dospělí 0–39 let (t1d-ndr-mortality-smr)
 age_band_ndr_smr,40-59,Dospělí 40–59 let (t1d-ndr-mortality-smr)
 age_band_ndr_smr,60+,Dospělí a senioři 60+ let (t1d-ndr-mortality-smr)
+hospital_type,all,Všechna zařízení akutní lůžkové péče
+hospital_type,faculty,Fakultní nemocnice
+hospital_type,other,Nemocnice a ostatní zařízení
 age_band_hosp,0-4,5leté věkové pásmo hospitalizací NRHOSP (0-4 let)
 age_band_hosp,5-9,5leté věkové pásmo hospitalizací NRHOSP (5-9 let)
 age_band_hosp,10-14,5leté věkové pásmo hospitalizací NRHOSP (10-14 let)

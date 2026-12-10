@@ -428,6 +428,39 @@ t1d-hospitalizations-e10-subcodes,senior_60_plus_cases,integer,hospitalization_c
 t1d-hospitalizations-e10-subcodes,male_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace u mužů (pohlavi = 1; prázdné při < 5 SDC),uzis-nr-04-40
 t1d-hospitalizations-e10-subcodes,female_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace u žen (pohlavi = 2; prázdné při < 5 SDC),uzis-nr-04-40
 t1d-hospitalizations-e10-subcodes,with_surgery_cases,integer,hospitalization_cases,true,sdc_under_5,false,,"Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10 a téměř zmizelá E10.5)",uzis-nr-04-40
+t1d-hospitalizations-intensive-care,year,integer,calendar_year,false,none,true,,Rok propuštění z hospitalizace (2010–2025),uzis-nr-23-01
+t1d-hospitalizations-intensive-care,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-23-01
+t1d-hospitalizations-intensive-care,intensive_cases,integer,hospitalization_cases,true,sdc_under_5,false,,"Hospitalizace s hlavní diagnózou E10, při nichž pacient strávil alespoň 1 den na JIP nebo ARO",uzis-nr-23-01
+t1d-hospitalizations-intensive-care,intensive_days,integer,bed_days,true,sdc_under_5,false,,Ošetřovací dny na JIP a ARO celkem (OD_ARO_JIP),uzis-nr-23-01
+t1d-hospitalizations-intensive-care,icu_days,integer,bed_days,true,sdc_under_5,false,,Z toho ošetřovací dny na JIP (jednotka intenzivní péče),uzis-nr-23-01
+t1d-hospitalizations-intensive-care,resuscitation_days,integer,bed_days,true,sdc_under_5,false,,Z toho ošetřovací dny na ARO (anesteziologicko-resuscitační oddělení),uzis-nr-23-01
+t1d-hospitalizations-intensive-care,pediatric_unit_days,integer,bed_days,true,sdc_under_5,false,,Z toho dny na dětských a novorozeneckých JIP a dětském ARO dohromady,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,mean_intensive_days,number,days_per_case,true,sdc_under_5,false,,Průměrný počet dnů intenzivní péče na 1 hospitalizaci,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,youth_0_19_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Hospitalizace s intenzivní péčí ve věku 0–19 let,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,youth_0_19_mean_intensive_days,number,days_per_case,true,sdc_under_5,false,,Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 0–19 let,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,young_adult_20_39_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Hospitalizace s intenzivní péčí ve věku 20–39 let,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,young_adult_20_39_mean_intensive_days,number,days_per_case,true,sdc_under_5,false,,Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 20–39 let,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,adult_40_59_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Hospitalizace s intenzivní péčí ve věku 40–59 let,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,adult_40_59_mean_intensive_days,number,days_per_case,true,sdc_under_5,false,,Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 40–59 let,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,senior_60_plus_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Hospitalizace s intenzivní péčí ve věku 60 a více let,uzis-nr-23-01
+t1d-hospitalizations-intensive-care,senior_60_plus_mean_intensive_days,number,days_per_case,true,sdc_under_5,false,,Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 60 a více let,uzis-nr-23-01
+t1d-hospitalizations-length-of-stay,year,integer,calendar_year,false,none,true,,Rok propuštění z hospitalizace (2010–2025),uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,hospital_type,string,,false,none,true,,"Typ zařízení (all = všechna, faculty = fakultní nemocnice, other = nemocnice a ostatní zařízení)",uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,hospital_type_label_cs,string,,false,none,false,,Český název typu zařízení,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,suppression_flag,string,,false,none,false,,"Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,acute_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace s hlavní diagnózou E10,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,standard_days,integer,bed_days,true,sdc_under_5,false,,Ošetřovací dny na standardním lůžku,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,icu_days,integer,bed_days,true,sdc_under_5,false,,Ošetřovací dny na JIP a ARO (shodné s NR-23-01),uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,total_bed_days,integer,bed_days,true,sdc_under_5,false,,Ošetřovací dny celkem (standardní lůžko + JIP a ARO),uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,mean_length_of_stay_days,number,days_per_case,true,sdc_under_5,false,,Průměrná délka pobytu ve dnech (ošetřovací dny celkem / hospitalizace),uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,youth_0_19_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace ve věku 0–19 let,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,youth_0_19_mean_stay_days,number,days_per_case,true,sdc_under_5,false,,Průměrná délka pobytu ve dnech ve věku 0–19 let,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,young_adult_20_39_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace ve věku 20–39 let,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,young_adult_20_39_mean_stay_days,number,days_per_case,true,sdc_under_5,false,,Průměrná délka pobytu ve dnech ve věku 20–39 let,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,adult_40_59_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace ve věku 40–59 let,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,adult_40_59_mean_stay_days,number,days_per_case,true,sdc_under_5,false,,Průměrná délka pobytu ve dnech ve věku 40–59 let,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,senior_60_plus_cases,integer,hospitalization_cases,true,sdc_under_5,false,,Akutní hospitalizace ve věku 60 a více let,uzis-nr-04-09
+t1d-hospitalizations-length-of-stay,senior_60_plus_mean_stay_days,number,days_per_case,true,sdc_under_5,false,,Průměrná délka pobytu ve dnech ve věku 60 a více let,uzis-nr-04-09
 t1d-pregnancy-hospitalizations-o24,year,integer,calendar_year,false,none,true,,Rok propuštění z hospitalizace (2010–2025),uzis-nr-04-40
 t1d-pregnancy-hospitalizations-o24,icd10_code,string,,false,none,true,,"4znakový kód hlavní diagnózy MKN-10 (O24.0–O24.4, O24.9)",uzis-nr-04-40
 t1d-pregnancy-hospitalizations-o24,subcode_label_cs,string,,false,none,false,,Český název podkódu MKN-10,uzis-nr-04-40

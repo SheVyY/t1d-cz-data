@@ -1,0 +1,49 @@
+year,hospital_type,hospital_type_label_cs,suppression_flag,acute_cases,standard_days,icu_days,total_bed_days,mean_length_of_stay_days,youth_0_19_cases,youth_0_19_mean_stay_days,young_adult_20_39_cases,young_adult_20_39_mean_stay_days,adult_40_59_cases,adult_40_59_mean_stay_days,senior_60_plus_cases,senior_60_plus_mean_stay_days
+2010,all,Všechna zařízení akutní lůžkové péče,partial,12188,113970,7761,121731,10,,,,,,,,
+2010,faculty,Fakultní nemocnice,partial,3399,28461,2491,30952,9.1,,,,,,,,
+2010,other,Nemocnice a ostatní zařízení,none,8789,85509,5270,90779,10.3,630,5.7,826,5.9,1981,10.4,5352,11.5
+2011,all,Všechna zařízení akutní lůžkové péče,none,11062,102666,7345,110011,9.9,1312,5.9,1364,6,2401,9.6,5985,11.9
+2011,faculty,Fakultní nemocnice,none,2883,22873,2406,25279,8.8,652,6.2,571,5.7,631,9.1,1029,11.9
+2011,other,Nemocnice a ostatní zařízení,none,8179,79793,4939,84732,10.4,660,5.5,793,6.2,1770,9.8,4956,11.9
+2012,all,Všechna zařízení akutní lůžkové péče,none,10690,87635,7341,94976,8.9,1259,6,1382,5.4,2295,8.8,5754,10.4
+2012,faculty,Fakultní nemocnice,none,2664,18736,1962,20698,7.8,622,6.3,581,4.9,545,8.1,916,10.4
+2012,other,Nemocnice a ostatní zařízení,none,8026,68899,5379,74278,9.3,637,5.8,801,5.8,1750,9.1,4838,10.4
+2013,all,Všechna zařízení akutní lůžkové péče,none,10211,80094,6974,87068,8.5,1205,5.6,1330,5.2,2207,8.3,5469,10.1
+2013,faculty,Fakultní nemocnice,none,2553,17284,1850,19134,7.5,613,5.8,532,5,563,7.5,845,10.3
+2013,other,Nemocnice a ostatní zařízení,none,7658,62810,5124,67934,8.9,592,5.3,798,5.3,1644,8.5,4624,10.1
+2014,all,Všechna zařízení akutní lůžkové péče,none,9484,71891,5819,77710,8.2,1231,5.7,1310,4.9,2014,8.3,4929,9.7
+2014,faculty,Fakultní nemocnice,none,2413,14909,1454,16363,6.8,688,5.7,520,4.9,516,7.4,689,8.9
+2014,other,Nemocnice a ostatní zařízení,none,7071,56982,4365,61347,8.7,543,5.7,790,4.9,1498,8.6,4240,9.8
+2015,all,Všechna zařízení akutní lůžkové péče,none,8143,57759,5480,63239,7.8,1336,5.5,1268,5.1,1744,7.9,3795,9.4
+2015,faculty,Fakultní nemocnice,none,2208,12707,1537,14244,6.5,760,5.3,483,4.9,472,7.1,493,9.1
+2015,other,Nemocnice a ostatní zařízení,none,5935,45052,3943,48995,8.3,576,5.7,785,5.2,1272,8.2,3302,9.4
+2016,all,Všechna zařízení akutní lůžkové péče,none,7322,49191,5415,54606,7.5,1352,5.5,1184,5,1574,7.5,3212,9.1
+2016,faculty,Fakultní nemocnice,none,2099,11639,1531,13170,6.3,788,5.4,451,5.1,423,6.7,437,8.7
+2016,other,Nemocnice a ostatní zařízení,none,5223,37552,3884,41436,7.9,564,5.8,733,5,1151,7.8,2775,9.2
+2017,all,Všechna zařízení akutní lůžkové péče,none,6824,44626,4979,49605,7.3,1270,5.4,1133,4.8,1484,7,2937,9.2
+2017,faculty,Fakultní nemocnice,none,1903,10080,1112,11192,5.9,685,5.1,436,4.9,402,6.3,380,8
+2017,other,Nemocnice a ostatní zařízení,none,4921,34546,3867,38413,7.8,585,5.6,697,4.7,1082,7.2,2557,9.4
+2018,all,Všechna zařízení akutní lůžkové péče,none,6163,38471,4490,42961,7,1292,5.3,1055,4.6,1290,6.7,2526,9
+2018,faculty,Fakultní nemocnice,none,1807,8955,1051,10006,5.5,709,5.3,374,4.7,373,5.7,351,6.7
+2018,other,Nemocnice a ostatní zařízení,none,4356,29516,3439,32955,7.6,583,5.3,681,4.5,917,7.1,2175,9.3
+2019,all,Všechna zařízení akutní lůžkové péče,none,5688,33459,4249,37708,6.6,1400,5.3,1078,4.5,1153,6.5,2057,8.8
+2019,faculty,Fakultní nemocnice,none,1840,8910,972,9882,5.4,774,5.3,388,4.1,346,5.8,332,6.6
+2019,other,Nemocnice a ostatní zařízení,none,3848,24549,3277,27826,7.2,626,5.2,690,4.7,807,6.8,1725,9.2
+2020,all,Všechna zařízení akutní lůžkové péče,none,3990,21532,3976,25508,6.4,1296,5.6,838,4.4,795,6.8,1061,8.6
+2020,faculty,Fakultní nemocnice,none,1431,7133,1080,8213,5.7,699,5.8,272,4.4,250,6,210,6.9
+2020,other,Nemocnice a ostatní zařízení,none,2559,14399,2896,17295,6.8,597,5.3,566,4.4,545,7.2,851,9
+2021,all,Všechna zařízení akutní lůžkové péče,none,3384,15138,3581,18719,5.5,1480,5.6,789,4.5,595,5.2,520,7.1
+2021,faculty,Fakultní nemocnice,none,1426,6865,1199,8064,5.7,824,5.9,266,4.7,196,4.9,140,7
+2021,other,Nemocnice a ostatní zařízení,none,1958,8273,2382,10655,5.4,656,5.3,523,4.4,399,5.4,380,7.2
+2022,all,Všechna zařízení akutní lůžkové péče,none,3707,15722,3837,19559,5.3,1589,5.2,943,4.4,641,5.2,534,7.3
+2022,faculty,Fakultní nemocnice,none,1574,7238,1102,8340,5.3,867,5.4,341,4,222,4.8,144,8.5
+2022,other,Nemocnice a ostatní zařízení,none,2133,8484,2735,11219,5.3,722,4.9,602,4.6,419,5.5,390,6.8
+2023,all,Všechna zařízení akutní lůžkové péče,none,3775,15117,3563,18680,4.9,1708,4.7,961,3.9,619,5.4,487,7.4
+2023,faculty,Fakultní nemocnice,none,1677,7122,1049,8171,4.9,928,4.8,328,3.9,254,5.5,167,6.3
+2023,other,Nemocnice a ostatní zařízení,none,2098,7995,2514,10509,5,780,4.6,633,3.9,365,5.3,320,7.9
+2024,all,Všechna zařízení akutní lůžkové péče,none,3590,14158,3245,17403,4.8,1619,4.7,889,4.1,639,5,443,6.9
+2024,faculty,Fakultní nemocnice,none,1618,6996,1021,8017,5,920,4.9,290,4.1,229,4.7,179,7
+2024,other,Nemocnice a ostatní zařízení,none,1972,7162,2224,9386,4.8,699,4.4,599,4,410,5.1,264,6.8
+2025,all,Všechna zařízení akutní lůžkové péče,none,3494,12862,3416,16278,4.7,1690,4.3,853,4.3,526,5.1,425,6
+2025,faculty,Fakultní nemocnice,none,1616,6479,1188,7667,4.7,988,4.5,285,4.5,195,5.4,148,5.7
+2025,other,Nemocnice a ostatní zařízení,none,1878,6383,2228,8611,4.6,702,4.1,568,4.3,331,4.9,277,6.2

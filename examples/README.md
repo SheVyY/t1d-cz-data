@@ -1,6 +1,6 @@
 # Ukázky analýzy dat (`examples/`)
 
-Hotové příklady pro rychlé zpracování všech 46 předpočítaných Apache Parquet tabulek z `data/parquet/` v **DuckDB (SQL)**, **Pythonu** a **R** bez nutnosti instalovat Node.js nebo stahovat surové registry ÚZIS.
+Hotové příklady pro rychlé zpracování všech 48 předpočítaných Apache Parquet tabulek z `data/parquet/` v **DuckDB (SQL)**, **Pythonu** a **R** bez nutnosti instalovat Node.js nebo stahovat surové registry ÚZIS.
 
 ## 1. DuckDB / SQL ([`duckdb_queries.sql`](./duckdb_queries.sql))
 
@@ -47,4 +47,4 @@ Rscript examples/analyze_r.R
 
 ### Quick Start (English)
 
-All 46 published tables under `data/parquet/` can be queried directly via [`duckdb_queries.sql`](./duckdb_queries.sql), [`analyze_python.py`](./analyze_python.py) (`pandas` + `pyarrow`), or [`analyze_r.R`](./analyze_r.R) (`arrow` + `dplyr`). Every SQL query runs in CI against published Parquet files via `node:sqlite` emulation, while the Python and R scripts are validated for syntax and column/schema parity in `pnpm validate`. Never sum unique patients across rows in `NR-04-*` tables, and treat `NULL`/`NA` in NDR and NRHOSP aggregations as `< 5` small-cell suppression rather than zero.
+All 48 published tables under `data/parquet/` can be queried directly via [`duckdb_queries.sql`](./duckdb_queries.sql), [`analyze_python.py`](./analyze_python.py) (`pandas` + `pyarrow`), or [`analyze_r.R`](./analyze_r.R) (`arrow` + `dplyr`). Every SQL query runs in CI against published Parquet files via `node:sqlite` emulation, while the Python and R scripts are validated for syntax and column/schema parity in `pnpm validate`. Never sum unique patients across rows in `NR-04-*` tables, and treat `NULL`/`NA` in NDR and NRHOSP aggregations as `< 5` small-cell suppression rather than zero.

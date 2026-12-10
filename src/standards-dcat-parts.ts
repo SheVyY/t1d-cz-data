@@ -129,6 +129,8 @@ export function dcatTemporal(
   }
   if (
     name === "t1d-hospitalizations-e10-subcodes" ||
+    name === "t1d-hospitalizations-intensive-care" ||
+    name === "t1d-hospitalizations-length-of-stay" ||
     name === "t1d-pregnancy-hospitalizations-o24"
   ) {
     return {

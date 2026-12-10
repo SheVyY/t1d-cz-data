@@ -73,6 +73,12 @@ export function buildSqliteTableMap(
     ...(p.mortalitySmr && p.mortalitySmr.length > 0
       ? { "t1d-ndr-mortality-smr": p.mortalitySmr }
       : {}),
+    ...(p.intensiveCare && p.intensiveCare.length > 0
+      ? { "t1d-hospitalizations-intensive-care": p.intensiveCare }
+      : {}),
+    ...(p.hospitalStay && p.hospitalStay.length > 0
+      ? { "t1d-hospitalizations-length-of-stay": p.hospitalStay }
+      : {}),
     ...(devicesMonthly.length > 0 ? { "t1d-devices-monthly": devicesMonthly } : {}),
     ...(p.specialtyProcs && p.specialtyProcs.rows.length > 0
       ? { "t1d-procedures-by-specialty": p.specialtyProcs.rows }
@@ -144,6 +150,30 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
         note: "Standardizovaný poměr celkové úmrtnosti (SMR = O/E) přísné kohorty jen na inzulinu v NR-18-01 vůči úmrtnostním tabulkám ČSÚ OBY04BCR (qx, 2015–2025, prior_history_years >= 5, 95% Byar CI, < 5 SDC). Pozorovaná úmrtí z rok_umrti === rok jsou o 4,3–7,0 % nižší než NR-18-02; vymezení kohorty za celé období zvyšuje SMR v prvních letech, roky proto nesrovnávejte jako trend.",
       },
       p.mortalitySmr
+    );
+  }
+  if (p.intensiveCare && p.intensiveCare.length > 0) {
+    await write(
+      "t1d-hospitalizations-intensive-care",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-23-01"),
+        sources: [srcUrl("uzis-nr-23-01")].filter(Boolean),
+        note: "Hospitalizace s hlavní diagnózou E10, při nichž pacient strávil alespoň den na JIP nebo ARO (ÚZIS NRIP NR-23-01, 2010–2025): případy, dny intenzivní péče, z toho JIP, ARO a dětská pracoviště, a průměr dnů na případ podle 4 věkových pásem (< 5 SDC, dny také podle pravidla < 5).",
+      },
+      p.intensiveCare
+    );
+  }
+  if (p.hospitalStay && p.hospitalStay.length > 0) {
+    await write(
+      "t1d-hospitalizations-length-of-stay",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-09"),
+        sources: [srcUrl("uzis-nr-04-09")].filter(Boolean),
+        note: "Akutní hospitalizace s hlavní diagnózou E10 a ošetřovací dny na standardním lůžku a JIP (ÚZIS NRHZS NR-04-09, 2010–2025) podle typu zařízení (všechna, fakultní nemocnice, ostatní) a 4 věkových pásem, s průměrnou délkou pobytu (< 5 SDC). Počty se liší od NR-05-01 jiným pokrytím; dny JIP se shodují s NR-23-01.",
+      },
+      p.hospitalStay
     );
   }
   if (p.specialtyProcs && p.specialtyProcs.rows.length > 0) {
