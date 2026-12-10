@@ -182,7 +182,10 @@ test("own aggregations publish no count of 1 to 4 and no hidden cell that a tota
     }
     rules[table] = { counts, ...cls.rules };
   }
-  assert.equal(Object.keys(rules).length, 35);
+  // Derived, not fixed: a new own table must get rules without anyone updating a number here.
+  const own = Object.values(CLASSIFICATION).filter((cls) => cls.kind === "own").length;
+  assert.ok(own > 0);
+  assert.equal(Object.keys(rules).length, own);
 
   const { findings, linesPerSplit } = findDisclosures(tables, rules, keyOf);
   for (const [table, cls] of Object.entries(CLASSIFICATION)) {
