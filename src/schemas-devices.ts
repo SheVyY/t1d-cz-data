@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-devices-e10",
-    excelSheetName: "3.6 ZP explicitni E10",
+    excelSheetName: "3.6 Pomůcky s dg. E10",
     titleCs: "ÚZIS NR-04-82: Zdravotnické prostředky s explicitní diagnózou E10 (2024–2026)",
     titleEn: "UZIS NR-04-82: Medical Devices with Explicit ICD-10 E10 Diagnosis (2024–2026)",
     descriptionCs:
@@ -70,7 +70,7 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-devices-quarterly",
-    excelSheetName: "3.5 ZP ctvrtletne",
+    excelSheetName: "3.5 Pomůcky čtvrtletně",
     titleCs:
       "ÚZIS NR-04-82: Čtvrtletní vývoj CGM senzorů, pump a zásobníků podle věku (2024 Q1–2026 Q2)",
     titleEn:
@@ -123,7 +123,7 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-devices-by-age",
-    excelSheetName: "3.4 ZP dle veku",
+    excelSheetName: "3.4 Pomůcky podle věku",
     titleCs: "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026)",
     titleEn: "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026)",
     descriptionCs:
@@ -176,7 +176,7 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-devices-by-insurer",
-    excelSheetName: "3.3 Uhrady pojistoven",
+    excelSheetName: "3.3 Úhrady pojišťoven",
     titleCs:
       "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025)",
     titleEn:
@@ -252,7 +252,7 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-devices-monthly",
-    excelSheetName: "3.7 ZP mesicne",
+    excelSheetName: "3.7 Pomůcky měsíčně",
     titleCs:
       "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
     titleEn:

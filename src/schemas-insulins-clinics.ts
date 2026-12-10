@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-insulins-e10",
-    excelSheetName: "4.3 Inzuliny E10",
+    excelSheetName: "4.3 Inzuliny s dg. E10",
     titleCs: "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon (H04AA01) s diagnózou E10 (2024–2026)",
     titleEn: "UZIS NR-04-80: Insulins (A10A) & Glucagon (H04AA01) with Explicit E10 (2024–2026)",
     descriptionCs:
@@ -60,7 +60,7 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-insulins-by-age",
-    excelSheetName: "4.2 Inzuliny dle veku",
+    excelSheetName: "4.2 Inzuliny podle věku",
     titleCs: "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon podle ATC a věkových skupin (2024–2026)",
     titleEn: "UZIS NR-04-80: Insulins (A10A) & Glucagon by ATC and Age Group (2024–2026)",
     descriptionCs:
@@ -91,7 +91,7 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-insulins-products-by-age",
-    excelSheetName: "4.1 Glukagon inzuliny",
+    excelSheetName: "4.1 Glukagon a inzuliny",
     titleCs:
       "ÚZIS NR-04-80: Záchranný glukagon (nosní vs. injekční) a inzuliny podle přípravku a věku (2024–2026)",
     titleEn:
@@ -136,7 +136,7 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-clinics-by-region",
-    excelSheetName: "5.1 Pracoviste kraje",
+    excelSheetName: "5.1 Pracoviště podle krajů",
     titleCs: "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR",
     titleEn: "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region",
     descriptionCs:
@@ -184,7 +184,7 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-clinics-by-district",
-    excelSheetName: "5.2 Pracoviste okresy",
+    excelSheetName: "5.2 Pracoviště podle okresů",
     titleCs: "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště po 77 okresech ČR (LAU-1)",
     titleEn: "UZIS NRPZS NR-01-06: Diabetology Sites Across All 77 Czech Districts (LAU-1)",
     descriptionCs:
@@ -233,7 +233,7 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-clinics-sites",
-    excelSheetName: "5.3 Pracoviste seznam",
+    excelSheetName: "5.3 Seznam pracovišť",
     titleCs:
       "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
     titleEn:

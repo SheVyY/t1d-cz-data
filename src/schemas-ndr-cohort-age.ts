@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const NDR_COHORT_AGE_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-ndr-transition-cohort",
-    excelSheetName: "1.5 Tranzice kohorta",
+    excelSheetName: "1.5 Přechod, kohorta",
     titleCs:
       "ÚZIS NDR NR-18-01: Uzavřená longitudinální kohorta přechodu do dospělosti (2018–2025)",
     titleEn:
@@ -118,7 +118,7 @@ export const NDR_COHORT_AGE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-by-district",
-    excelSheetName: "1.3 NDR 77 okresu",
+    excelSheetName: "1.3 NDR 77 okresů",
     titleCs: "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1)",
     titleEn: "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression",
     descriptionCs:
@@ -225,7 +225,7 @@ export const NDR_COHORT_AGE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-age-sex-tech",
-    excelSheetName: "1.6 Vek pohlavi AID",
+    excelSheetName: "1.6 Věk, pohlaví, AID",
     titleCs:
       "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)",
     titleEn:
@@ -330,7 +330,7 @@ export const NDR_COHORT_AGE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-pediatric-age-bands",
-    excelSheetName: "1.7 Deti 5leta pasma",
+    excelSheetName: "1.7 Děti, 5letá pásma",
     titleCs:
       "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
     titleEn:

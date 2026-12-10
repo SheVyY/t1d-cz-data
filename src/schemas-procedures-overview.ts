@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const PROCEDURES_OVERVIEW_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-procedures-e10",
-    excelSheetName: "2.5 Vykony E10",
+    excelSheetName: "2.5 Výkony E10",
     titleCs: "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025)",
     titleEn:
       "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025)",
@@ -75,7 +75,7 @@ export const PROCEDURES_OVERVIEW_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-diabetes-types-overview",
-    excelSheetName: "2.6 Typy E10-P70",
+    excelSheetName: "2.6 Typy diabetu E10-P70",
     titleCs:
       "ÚZIS NRHZS + NRHOSP: Srovnání všech typů diabetu v MKN-10 (E10–E14, O24, P70; 2021–2025)",
     titleEn:

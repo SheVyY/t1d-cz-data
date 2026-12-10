@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const NDR_THERAPY_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-ndr-adjunct-therapy",
-    excelSheetName: "1.17 Pridatna lecba",
+    excelSheetName: "1.17 Přídatná léčba",
     titleCs:
       "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
     titleEn:
@@ -124,7 +124,7 @@ export const NDR_THERAPY_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-mortality-smr",
-    excelSheetName: "1.18 Nadumrtnost SMR",
+    excelSheetName: "1.18 Nadúmrtnost SMR",
     titleCs:
       "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025)",
     titleEn:
@@ -216,7 +216,7 @@ export const NDR_THERAPY_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-strict-insulin-only",
-    excelSheetName: "1.12 Prisna kohorta inzulin",
+    excelSheetName: "1.12 Přísná kohorta inzulin",
     titleCs:
       "ÚZIS NDR NR-18-01: Přísná kohorta jen na inzulinu podle věku a pohlaví (odhad diabetu 1. typu z historie léčby, 2010–2025)",
     titleEn:

@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const VZP_CATALOGUE_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "vzp-diabetes-devices",
-    excelSheetName: "3.1 VZP katalog 05",
+    excelSheetName: "3.1 VZP katalog skupiny 05",
     titleCs: "VZP ČR: Hrazené diabetologické pomůcky (skupina 05)",
     titleEn: "VZP CR: Reimbursed Diabetes Medical Devices (Group 05)",
     descriptionCs:
@@ -174,7 +174,7 @@ export const VZP_CATALOGUE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "vzp-reimbursement-changelog",
-    excelSheetName: "3.2 VZP historie zmen",
+    excelSheetName: "3.2 VZP historie změn",
     titleCs: "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05)",
     titleEn: "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05)",
     descriptionCs:

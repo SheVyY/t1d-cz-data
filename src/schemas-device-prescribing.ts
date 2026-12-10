@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-device-commuting-by-district",
-    excelSheetName: "5.4 Dojizdeni okresy",
+    excelSheetName: "5.4 Dojíždění, okresy",
     titleCs:
       "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025)",
     titleEn:
@@ -144,7 +144,7 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-device-prescribing-by-region",
-    excelSheetName: "5.5 Preskripce kraje",
+    excelSheetName: "5.5 Preskripce podle krajů",
     titleCs:
       "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle kraje předepisujícího (od 2025)",
     titleEn:
@@ -250,7 +250,7 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-device-prescribing-by-site-type",
-    excelSheetName: "5.6 Preskripce typ pracoviste",
+    excelSheetName: "5.6 Preskripce podle pracovišť",
     titleCs:
       "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025)",
     titleEn:

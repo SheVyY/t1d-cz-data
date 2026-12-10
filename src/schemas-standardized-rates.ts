@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const STANDARDIZED_RATE_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-regional-rates-esp2013",
-    excelSheetName: "1.10 Krajske miry ESP",
+    excelSheetName: "1.10 Krajské míry ESP",
     titleCs:
       "ÚZIS + ČSÚ OBY02D: Krajské míry na 100 000 obyvatel a věková standardizace ESP 2013 (2010–2025)",
     titleEn:
@@ -163,7 +163,7 @@ export const STANDARDIZED_RATE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-district-rates",
-    excelSheetName: "1.11 Okresni miry",
+    excelSheetName: "1.11 Okresní míry",
     titleCs:
       "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů)",
     titleEn:

@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-cds-networks-by-region",
-    excelSheetName: "5.7 Site CDS kraje",
+    excelSheetName: "5.7 Sítě ČDS podle krajů",
     titleCs:
       "ČDS ČLS JEP + ÚZIS NRPZS NR-01-06: Garantované specializované sítě v diabetologii podle krajů ČR",
     titleEn:
@@ -93,7 +93,7 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "sukl-insulin-dispensing-by-region",
-    excelSheetName: "6.1 SUKL inzulin kraje",
+    excelSheetName: "6.1 SÚKL inzulin, kraje",
     titleCs: "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
     titleEn: "SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards)",
     descriptionCs:
@@ -156,7 +156,7 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "sukl-glucagon-dispensing-by-region",
-    excelSheetName: "6.2 SUKL glukagon kraje",
+    excelSheetName: "6.2 SÚKL glukagon, kraje",
     titleCs: "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
     titleEn: "SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards)",
     descriptionCs:

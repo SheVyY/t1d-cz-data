@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const SPECIALTY_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-procedures-by-specialty",
-    excelSheetName: "2.7 Vykony odbornosti",
+    excelSheetName: "2.7 Výkony podle odborností",
     titleCs: "ÚZIS NR-04-78: Výkony u hlavní diagnózy E10 podle lékařských odborností (2021–2025)",
     titleEn:
       "UZIS NR-04-78: Outpatient & Hospital Procedures for Primary ICD-10 E10 by Medical Specialty (2021–2025)",
@@ -76,7 +76,7 @@ export const SPECIALTY_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-patients-by-specialty",
-    excelSheetName: "2.9 Pacienti odbornosti",
+    excelSheetName: "2.9 Pacienti podle odborností",
     titleCs:
       "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025)",
     titleEn:

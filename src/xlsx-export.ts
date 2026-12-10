@@ -15,6 +15,14 @@ import { coverDay, coverSourceIds } from "./xlsx-cover-sources.ts";
 import { excelFieldLabelCs } from "./xlsx-labels.ts";
 import { normalizeZipTimestamps } from "./zip-timestamps.ts";
 
+// Cover prose names sheets through their schema, so a rename cannot leave stale text behind.
+const sheetNameOf = (dataset: string): string => {
+  const schema = DATASET_SCHEMAS.find((s) => s.name === dataset);
+  if (!schema) throw new Error(`Unknown dataset in cover text: ${dataset}`);
+  return schema.excelSheetName;
+};
+const CLINICS_SHEET_NAME = sheetNameOf("t1d-clinics-sites");
+const INSURER_SHEET_NAME = sheetNameOf("t1d-devices-by-insurer");
 export const EXCEL_COVER_SHEET_NAME = "Obsah a metodika";
 export const EXCEL_GLOSSARY_SHEET_NAME = "Slovníček sloupců";
 
@@ -322,8 +330,7 @@ export function buildExcelCoverSheet(
     [{ value: "ZÁSADNÍ METODICKÁ PRAVIDLA (ÚZIS ČR)", fontWeight: "bold" }],
     [
       {
-        value:
-          "1. Počty unikátních pacientů v NR-04-82, NR-04-80 a NR-04-77 NIKDY nesčítejte napříč kódy, léky ani výkony. Naopak korunové úhrady a balení v 3.3 Uhrady pojistoven (NR-04-30) lze sčítat.",
+        value: `1. Počty unikátních pacientů v NR-04-82, NR-04-80 a NR-04-77 NIKDY nesčítejte napříč kódy, léky ani výkony. Naopak korunové úhrady a balení v listu '${INSURER_SHEET_NAME}' (NR-04-30) lze sčítat.`,
       },
     ],
     [
@@ -348,7 +355,7 @@ export function buildExcelCoverSheet(
       {
         value:
           orderedToc.length === 0 || orderedToc.some((e) => e.spec.name === "t1d-clinics-sites")
-            ? `5. GDPR: ${DATASET_SCHEMAS.length - 1} tabulek obsahuje výhradně anonymní agregace/katalog bez osobních údajů; list '5.3 Pracoviste seznam' (t1d-clinics-sites) uvádí veřejné údaje právnických osob a nemocnic z NRPZS (čl. 6 odst. 1 písm. f) GDPR). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${DATA_VERSION}. ${generatedAt.slice(0, 4)}. Dostupné z: ${REPO_URL}`
+            ? `5. GDPR: ${DATASET_SCHEMAS.length - 1} tabulek obsahuje výhradně anonymní agregace/katalog bez osobních údajů; list '${CLINICS_SHEET_NAME}' (t1d-clinics-sites) uvádí veřejné údaje právnických osob a nemocnic z NRPZS (čl. 6 odst. 1 písm. f) GDPR). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${DATA_VERSION}. ${generatedAt.slice(0, 4)}. Dostupné z: ${REPO_URL}`
             : `5. GDPR: Všech ${orderedToc.length} datových listů v tomto přehledovém sešitu obsahuje výhradně anonymní agregace a úhradové katalogy bez osobních údajů (adresář t1d-clinics-sites je samostatně v kompletním sešitu t1d-cz-data.xlsx). Citace (ČSN ISO 690): HOZÁK, Sebastian. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${DATA_VERSION}. ${generatedAt.slice(0, 4)}. Dostupné z: ${REPO_URL}`,
       },
     ],

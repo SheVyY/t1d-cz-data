@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-ndr-trends-by-sex",
-    excelSheetName: "1.13 NDR trendy pohlavi",
+    excelSheetName: "1.13 NDR trendy, pohlaví",
     titleCs: "ÚZIS NDR NR-18-01: Vývoj využívání CGM/FGM a pump podle pohlaví (2010–2025)",
     titleEn: "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends by Sex (2010–2025)",
     descriptionCs:
@@ -100,7 +100,7 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-by-region-sex",
-    excelSheetName: "1.14 NDR kraje pohlavi",
+    excelSheetName: "1.14 NDR kraje, pohlaví",
     titleCs: "ÚZIS NDR NR-18-01: Krajské využívání CGM/FGM a pump podle pohlaví (2010–2025)",
     titleEn: "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption by Sex (2010–2025)",
     descriptionCs:
@@ -206,7 +206,7 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-onset-adoption-by-sex",
-    excelSheetName: "1.15 1. rok zachytu pohlavi",
+    excelSheetName: "1.15 První rok záchytu, pohlaví",
     titleCs:
       "ÚZIS NDR NR-18-01: Nasazení senzoru a pumpy v roce prvního záznamu u dívek a chlapců 0–19 let (2013–2025)",
     titleEn:

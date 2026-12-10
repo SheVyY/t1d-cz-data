@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-ndr-onset-by-age",
-    excelSheetName: "1.8 Zachyt dle veku",
+    excelSheetName: "1.8 Záchyt podle věku",
     titleCs:
       "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
     titleEn:
@@ -97,7 +97,7 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-onset-adoption",
-    excelSheetName: "1.9 1. rok zachytu",
+    excelSheetName: "1.9 První rok záchytu",
     titleCs:
       "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a proxy AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
     titleEn:
@@ -212,7 +212,7 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-onset-rates-by-age-sex",
-    excelSheetName: "1.16 Nove pripady 100k",
+    excelSheetName: "1.16 Nové případy na 100 tis.",
     titleCs:
       "ÚZIS NDR + ČSÚ OBY02D: Roční počty nových případů čistě na inzulinu a zástupná míra na 100 000 obyvatel podle věku a pohlaví (2015–2024)",
     titleEn:

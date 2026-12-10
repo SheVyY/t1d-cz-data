@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-hospitalizations-intensive-care",
-    excelSheetName: "2.10 Hosp JIP ARO",
+    excelSheetName: "2.10 Hospitalizace JIP a ARO",
     titleCs: "ÚZIS NRIP NR-23-01: Hospitalizace E10 s intenzivní péčí na JIP a ARO (2010–2025)",
     titleEn:
       "UZIS NRIP NR-23-01: E10 Hospitalizations with Intensive Care in ICU and ARO Units (2010–2025)",
@@ -144,7 +144,7 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-hospitalizations-length-of-stay",
-    excelSheetName: "2.11 Hosp delka pobytu",
+    excelSheetName: "2.11 Délka hospitalizace",
     titleCs:
       "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)",
     titleEn:
@@ -286,7 +286,7 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-pregnancy-hospitalizations-o24",
-    excelSheetName: "2.8 Hosp tehotenstvi O24",
+    excelSheetName: "2.8 Hospitalizace v těhotenství",
     titleCs:
       "ÚZIS NRHZS NR-04-40: Akutní hospitalizace v těhotenství podle 4znakové diagnózy O24.0–O24.9 (2010–2025)",
     titleEn:

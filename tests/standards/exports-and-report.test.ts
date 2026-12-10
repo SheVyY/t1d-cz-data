@@ -160,7 +160,7 @@ test("writeDeterministicWorkbook produces bit-identical XLSX binaries and reject
     assert.equal(cover.sheet, EXCEL_COVER_SHEET_NAME);
     const ordered = orderExcelItems(DATASET_SCHEMAS.map((s) => ({ spec: s })));
     assert.equal(ordered[0]!.spec.excelSheetName, "1.1 NDR trendy");
-    assert.equal(ordered[ordered.length - 1]!.spec.excelSheetName, "6.2 SUKL glukagon kraje");
+    assert.equal(ordered[ordered.length - 1]!.spec.excelSheetName, "6.2 SÚKL glukagon, kraje");
     assert.equal(OVERVIEW_EXCEL_DATASETS.length, 16);
     const sheet = buildExcelSheet(spec, [
       {

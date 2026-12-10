@@ -194,7 +194,7 @@ export const NDR_PREVALENCE_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-ndr-transition",
-    excelSheetName: "1.4 Tranzice 14-25",
+    excelSheetName: "1.4 Přechod 14-25 let",
     titleCs:
       "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)",
     titleEn:

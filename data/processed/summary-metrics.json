@@ -79,7 +79,7 @@
     {
       "name": "t1d-ndr-by-district",
       "section": "1",
-      "excelSheetName": "1.3 NDR 77 okresu",
+      "excelSheetName": "1.3 NDR 77 okresů",
       "titleCs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1)",
       "titleEn": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression",
       "rowCount": 154,
@@ -92,7 +92,7 @@
     {
       "name": "t1d-ndr-transition",
       "section": "1",
-      "excelSheetName": "1.4 Tranzice 14-25",
+      "excelSheetName": "1.4 Přechod 14-25 let",
       "titleCs": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)",
       "titleEn": "UZIS NDR NR-18-01: Pediatric-to-Adult Transition (Ages 14–25, Cross-Sectional & 1-Year Follow-Up)",
       "rowCount": 36,
@@ -105,7 +105,7 @@
     {
       "name": "t1d-ndr-transition-cohort",
       "section": "1",
-      "excelSheetName": "1.5 Tranzice kohorta",
+      "excelSheetName": "1.5 Přechod, kohorta",
       "titleCs": "ÚZIS NDR NR-18-01: Uzavřená longitudinální kohorta přechodu do dospělosti (2018–2025)",
       "titleEn": "UZIS NDR NR-18-01: Closed Longitudinal Transition Cohorts Followed by Patient ID (2018–2025)",
       "rowCount": 48,
@@ -118,7 +118,7 @@
     {
       "name": "t1d-ndr-age-sex-tech",
       "section": "1",
-      "excelSheetName": "1.6 Vek pohlavi AID",
+      "excelSheetName": "1.6 Věk, pohlaví, AID",
       "titleCs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)",
       "titleEn": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025)",
       "rowCount": 144,
@@ -131,7 +131,7 @@
     {
       "name": "t1d-ndr-pediatric-age-bands",
       "section": "1",
-      "excelSheetName": "1.7 Deti 5leta pasma",
+      "excelSheetName": "1.7 Děti, 5letá pásma",
       "titleCs": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
       "titleEn": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025)",
       "rowCount": 132,
@@ -144,7 +144,7 @@
     {
       "name": "t1d-ndr-onset-by-age",
       "section": "1",
-      "excelSheetName": "1.8 Zachyt dle veku",
+      "excelSheetName": "1.8 Záchyt podle věku",
       "titleCs": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
       "titleEn": "UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1)",
       "rowCount": 36,
@@ -157,7 +157,7 @@
     {
       "name": "t1d-ndr-onset-adoption",
       "section": "1",
-      "excelSheetName": "1.9 1. rok zachytu",
+      "excelSheetName": "1.9 První rok záchytu",
       "titleCs": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a proxy AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
       "titleEn": "UZIS NDR NR-18-01: Sensor, Pump & AID-Proxy Adoption in Calendar Year of First NDR Record (Youth 0–19, 2013–2025)",
       "rowCount": 13,
@@ -170,7 +170,7 @@
     {
       "name": "t1d-regional-rates-esp2013",
       "section": "1",
-      "excelSheetName": "1.10 Krajske miry ESP",
+      "excelSheetName": "1.10 Krajské míry ESP",
       "titleCs": "ÚZIS + ČSÚ OBY02D: Krajské míry na 100 000 obyvatel a věková standardizace ESP 2013 (2010–2025)",
       "titleEn": "UZIS + CSU OBY02D: Regional Rates per 100,000 Inhabitants & Direct ESP 2013 Age Standardization (2010–2025)",
       "rowCount": 224,
@@ -186,7 +186,7 @@
     {
       "name": "t1d-district-rates",
       "section": "1",
-      "excelSheetName": "1.11 Okresni miry",
+      "excelSheetName": "1.11 Okresní míry",
       "titleCs": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů)",
       "titleEn": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)",
       "rowCount": 77,
@@ -201,7 +201,7 @@
     {
       "name": "t1d-ndr-strict-insulin-only",
       "section": "1",
-      "excelSheetName": "1.12 Prisna kohorta inzulin",
+      "excelSheetName": "1.12 Přísná kohorta inzulin",
       "titleCs": "ÚZIS NDR NR-18-01: Přísná kohorta jen na inzulinu podle věku a pohlaví (odhad diabetu 1. typu z historie léčby, 2010–2025)",
       "titleEn": "UZIS NDR NR-18-01: Strict Insulin-Only Cohort by Age Band & Sex (Type 1 Diabetes Estimate from Therapy History, 2010–2025)",
       "rowCount": 240,
@@ -214,7 +214,7 @@
     {
       "name": "t1d-ndr-trends-by-sex",
       "section": "1",
-      "excelSheetName": "1.13 NDR trendy pohlavi",
+      "excelSheetName": "1.13 NDR trendy, pohlaví",
       "titleCs": "ÚZIS NDR NR-18-01: Vývoj využívání CGM/FGM a pump podle pohlaví (2010–2025)",
       "titleEn": "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends by Sex (2010–2025)",
       "rowCount": 240,
@@ -227,7 +227,7 @@
     {
       "name": "t1d-ndr-by-region-sex",
       "section": "1",
-      "excelSheetName": "1.14 NDR kraje pohlavi",
+      "excelSheetName": "1.14 NDR kraje, pohlaví",
       "titleCs": "ÚZIS NDR NR-18-01: Krajské využívání CGM/FGM a pump podle pohlaví (2010–2025)",
       "titleEn": "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption by Sex (2010–2025)",
       "rowCount": 2880,
@@ -240,7 +240,7 @@
     {
       "name": "t1d-ndr-onset-adoption-by-sex",
       "section": "1",
-      "excelSheetName": "1.15 1. rok zachytu pohlavi",
+      "excelSheetName": "1.15 První rok záchytu, pohlaví",
       "titleCs": "ÚZIS NDR NR-18-01: Nasazení senzoru a pumpy v roce prvního záznamu u dívek a chlapců 0–19 let (2013–2025)",
       "titleEn": "UZIS NDR NR-18-01: Sensor & Pump Adoption in Year of First NDR Record by Sex (Youth 0–19, 2013–2025)",
       "rowCount": 39,
@@ -253,7 +253,7 @@
     {
       "name": "t1d-ndr-onset-rates-by-age-sex",
       "section": "1",
-      "excelSheetName": "1.16 Nove pripady 100k",
+      "excelSheetName": "1.16 Nové případy na 100 tis.",
       "titleCs": "ÚZIS NDR + ČSÚ OBY02D: Roční počty nových případů čistě na inzulinu a zástupná míra na 100 000 obyvatel podle věku a pohlaví (2015–2024)",
       "titleEn": "UZIS NDR + CZSO OBY02D: Annual Newly Recorded Insulin-Only Cases & Proxy Rates per 100,000 Inhabitants by Age Band and Sex (2015–2024)",
       "rowCount": 360,
@@ -267,7 +267,7 @@
     {
       "name": "t1d-ndr-adjunct-therapy",
       "section": "1",
-      "excelSheetName": "1.17 Pridatna lecba",
+      "excelSheetName": "1.17 Přídatná léčba",
       "titleCs": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
       "titleEn": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025)",
       "rowCount": 55,
@@ -280,7 +280,7 @@
     {
       "name": "t1d-ndr-mortality-smr",
       "section": "1",
-      "excelSheetName": "1.18 Nadumrtnost SMR",
+      "excelSheetName": "1.18 Nadúmrtnost SMR",
       "titleCs": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025)",
       "titleEn": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025)",
       "rowCount": 132,
@@ -294,7 +294,7 @@
     {
       "name": "t1d-hospitalizations-e10",
       "section": "2",
-      "excelSheetName": "2.1 Hosp E10 31 let",
+      "excelSheetName": "2.1 Hospitalizace 31 let",
       "titleCs": "ÚZIS NRHOSP NR-05-01: Vývoj hospitalizací pro hlavní dg. E10 (1994–2024, 31 ročníků)",
       "titleEn": "UZIS NRHOSP NR-05-01: Hospitalization Cases for Primary ICD-10 E10 (1994–2024, 31 Years)",
       "rowCount": 31,
@@ -307,7 +307,7 @@
     {
       "name": "t1d-hospitalizations-e10-subcodes",
       "section": "2",
-      "excelSheetName": "2.2 Hosp DKA 4znaky",
+      "excelSheetName": "2.2 Hospitalizace E10.0-E10.9",
       "titleCs": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace podle 4znakové diagnózy E10.0–E10.9 (2010–2025)",
       "titleEn": "UZIS NRHZS NR-04-40: Acute Hospitalizations by 4-Character ICD-10 Subcode E10.0–E10.9 (2010–2025)",
       "rowCount": 160,
@@ -320,7 +320,7 @@
     {
       "name": "t1d-hospitalizations-by-region",
       "section": "2",
-      "excelSheetName": "2.3 Hosp kraje",
+      "excelSheetName": "2.3 Hospitalizace podle krajů",
       "titleCs": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle krajů ČR (2010–2024)",
       "titleEn": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by Czech Region (2010–2024)",
       "rowCount": 225,
@@ -333,7 +333,7 @@
     {
       "name": "t1d-hospitalizations-by-age",
       "section": "2",
-      "excelSheetName": "2.4 Hosp vek",
+      "excelSheetName": "2.4 Hospitalizace podle věku",
       "titleCs": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle 5letých věkových pásem (2015–2024)",
       "titleEn": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by 5-Year Age Band (2015–2024)",
       "rowCount": 170,
@@ -346,7 +346,7 @@
     {
       "name": "t1d-procedures-e10",
       "section": "2",
-      "excelSheetName": "2.5 Vykony E10",
+      "excelSheetName": "2.5 Výkony E10",
       "titleCs": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025)",
       "titleEn": "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025)",
       "rowCount": 228,
@@ -359,7 +359,7 @@
     {
       "name": "t1d-diabetes-types-overview",
       "section": "2",
-      "excelSheetName": "2.6 Typy E10-P70",
+      "excelSheetName": "2.6 Typy diabetu E10-P70",
       "titleCs": "ÚZIS NRHZS + NRHOSP: Srovnání všech typů diabetu v MKN-10 (E10–E14, O24, P70; 2021–2025)",
       "titleEn": "UZIS NRHZS + NRHOSP: Cross-Register Comparison of All ICD-10 Diabetes Types (E10–E14, O24, P70; 2021–2025)",
       "rowCount": 35,
@@ -373,7 +373,7 @@
     {
       "name": "t1d-procedures-by-specialty",
       "section": "2",
-      "excelSheetName": "2.7 Vykony odbornosti",
+      "excelSheetName": "2.7 Výkony podle odborností",
       "titleCs": "ÚZIS NR-04-78: Výkony u hlavní diagnózy E10 podle lékařských odborností (2021–2025)",
       "titleEn": "UZIS NR-04-78: Outpatient & Hospital Procedures for Primary ICD-10 E10 by Medical Specialty (2021–2025)",
       "rowCount": 70,
@@ -386,7 +386,7 @@
     {
       "name": "t1d-pregnancy-hospitalizations-o24",
       "section": "2",
-      "excelSheetName": "2.8 Hosp tehotenstvi O24",
+      "excelSheetName": "2.8 Hospitalizace v těhotenství",
       "titleCs": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace v těhotenství podle 4znakové diagnózy O24.0–O24.9 (2010–2025)",
       "titleEn": "UZIS NRHZS NR-04-40: Acute Pregnancy Diabetes Hospitalizations by 4-Character Subcode O24.0–O24.9 (2010–2025)",
       "rowCount": 96,
@@ -399,7 +399,7 @@
     {
       "name": "t1d-patients-by-specialty",
       "section": "2",
-      "excelSheetName": "2.9 Pacienti odbornosti",
+      "excelSheetName": "2.9 Pacienti podle odborností",
       "titleCs": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025)",
       "titleEn": "UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025)",
       "rowCount": 449,
@@ -414,7 +414,7 @@
     {
       "name": "t1d-hospitalizations-intensive-care",
       "section": "2",
-      "excelSheetName": "2.10 Hosp JIP ARO",
+      "excelSheetName": "2.10 Hospitalizace JIP a ARO",
       "titleCs": "ÚZIS NRIP NR-23-01: Hospitalizace E10 s intenzivní péčí na JIP a ARO (2010–2025)",
       "titleEn": "UZIS NRIP NR-23-01: E10 Hospitalizations with Intensive Care in ICU and ARO Units (2010–2025)",
       "rowCount": 16,
@@ -427,7 +427,7 @@
     {
       "name": "t1d-hospitalizations-length-of-stay",
       "section": "2",
-      "excelSheetName": "2.11 Hosp delka pobytu",
+      "excelSheetName": "2.11 Délka hospitalizace",
       "titleCs": "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)",
       "titleEn": "UZIS NRHZS NR-04-09: Acute E10 Hospitalizations, Bed Days and Length of Stay by Hospital Type (2010–2025)",
       "rowCount": 48,
@@ -440,7 +440,7 @@
     {
       "name": "vzp-diabetes-devices",
       "section": "3",
-      "excelSheetName": "3.1 VZP katalog 05",
+      "excelSheetName": "3.1 VZP katalog skupiny 05",
       "titleCs": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05)",
       "titleEn": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05)",
       "rowCount": 465,
@@ -453,7 +453,7 @@
     {
       "name": "vzp-reimbursement-changelog",
       "section": "3",
-      "excelSheetName": "3.2 VZP historie zmen",
+      "excelSheetName": "3.2 VZP historie změn",
       "titleCs": "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05)",
       "titleEn": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05)",
       "rowCount": 24,
@@ -467,7 +467,7 @@
     {
       "name": "t1d-devices-by-insurer",
       "section": "3",
-      "excelSheetName": "3.3 Uhrady pojistoven",
+      "excelSheetName": "3.3 Úhrady pojišťoven",
       "titleCs": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025)",
       "titleEn": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025)",
       "rowCount": 252,
@@ -485,7 +485,7 @@
     {
       "name": "t1d-devices-by-age",
       "section": "3",
-      "excelSheetName": "3.4 ZP dle veku",
+      "excelSheetName": "3.4 Pomůcky podle věku",
       "titleCs": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026)",
       "titleEn": "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026)",
       "rowCount": 7137,
@@ -502,7 +502,7 @@
     {
       "name": "t1d-devices-quarterly",
       "section": "3",
-      "excelSheetName": "3.5 ZP ctvrtletne",
+      "excelSheetName": "3.5 Pomůcky čtvrtletně",
       "titleCs": "ÚZIS NR-04-82: Čtvrtletní vývoj CGM senzorů, pump a zásobníků podle věku (2024 Q1–2026 Q2)",
       "titleEn": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2)",
       "rowCount": 7605,
@@ -519,7 +519,7 @@
     {
       "name": "t1d-devices-e10",
       "section": "3",
-      "excelSheetName": "3.6 ZP explicitni E10",
+      "excelSheetName": "3.6 Pomůcky s dg. E10",
       "titleCs": "ÚZIS NR-04-82: Zdravotnické prostředky s explicitní diagnózou E10 (2024–2026)",
       "titleEn": "UZIS NR-04-82: Medical Devices with Explicit ICD-10 E10 Diagnosis (2024–2026)",
       "rowCount": 10935,
@@ -536,7 +536,7 @@
     {
       "name": "t1d-devices-monthly",
       "section": "3",
-      "excelSheetName": "3.7 ZP mesicne",
+      "excelSheetName": "3.7 Pomůcky měsíčně",
       "titleCs": "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
       "titleEn": "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)",
       "rowCount": 503,
@@ -555,7 +555,7 @@
     {
       "name": "t1d-insulins-products-by-age",
       "section": "4",
-      "excelSheetName": "4.1 Glukagon inzuliny",
+      "excelSheetName": "4.1 Glukagon a inzuliny",
       "titleCs": "ÚZIS NR-04-80: Záchranný glukagon (nosní vs. injekční) a inzuliny podle přípravku a věku (2024–2026)",
       "titleEn": "UZIS NR-04-80: Rescue Glucagon (Nasal vs. Injectable) & Insulins by Brand and Age Group (2024–2026)",
       "rowCount": 1111,
@@ -569,7 +569,7 @@
     {
       "name": "t1d-insulins-by-age",
       "section": "4",
-      "excelSheetName": "4.2 Inzuliny dle veku",
+      "excelSheetName": "4.2 Inzuliny podle věku",
       "titleCs": "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon podle ATC a věkových skupin (2024–2026)",
       "titleEn": "UZIS NR-04-80: Insulins (A10A) & Glucagon by ATC and Age Group (2024–2026)",
       "rowCount": 415,
@@ -583,7 +583,7 @@
     {
       "name": "t1d-insulins-e10",
       "section": "4",
-      "excelSheetName": "4.3 Inzuliny E10",
+      "excelSheetName": "4.3 Inzuliny s dg. E10",
       "titleCs": "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon (H04AA01) s diagnózou E10 (2024–2026)",
       "titleEn": "UZIS NR-04-80: Insulins (A10A) & Glucagon (H04AA01) with Explicit E10 (2024–2026)",
       "rowCount": 944,
@@ -597,7 +597,7 @@
     {
       "name": "t1d-clinics-by-region",
       "section": "5",
-      "excelSheetName": "5.1 Pracoviste kraje",
+      "excelSheetName": "5.1 Pracoviště podle krajů",
       "titleCs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR",
       "titleEn": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region",
       "rowCount": 14,
@@ -611,7 +611,7 @@
     {
       "name": "t1d-clinics-by-district",
       "section": "5",
-      "excelSheetName": "5.2 Pracoviste okresy",
+      "excelSheetName": "5.2 Pracoviště podle okresů",
       "titleCs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště po 77 okresech ČR (LAU-1)",
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Sites Across All 77 Czech Districts (LAU-1)",
       "rowCount": 77,
@@ -624,7 +624,7 @@
     {
       "name": "t1d-clinics-sites",
       "section": "5",
-      "excelSheetName": "5.3 Pracoviste seznam",
+      "excelSheetName": "5.3 Seznam pracovišť",
       "titleCs": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
       "rowCount": 593,
@@ -637,7 +637,7 @@
     {
       "name": "t1d-device-commuting-by-district",
       "section": "5",
-      "excelSheetName": "5.4 Dojizdeni okresy",
+      "excelSheetName": "5.4 Dojíždění, okresy",
       "titleCs": "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025)",
       "titleEn": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025)",
       "rowCount": 770,
@@ -655,7 +655,7 @@
     {
       "name": "t1d-device-prescribing-by-region",
       "section": "5",
-      "excelSheetName": "5.5 Preskripce kraje",
+      "excelSheetName": "5.5 Preskripce podle krajů",
       "titleCs": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle kraje předepisujícího (od 2025)",
       "titleEn": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Region of the Prescriber (2025 onwards)",
       "rowCount": 250,
@@ -674,7 +674,7 @@
     {
       "name": "t1d-device-prescribing-by-site-type",
       "section": "5",
-      "excelSheetName": "5.6 Preskripce typ pracoviste",
+      "excelSheetName": "5.6 Preskripce podle pracovišť",
       "titleCs": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025)",
       "titleEn": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards)",
       "rowCount": 57,
@@ -693,7 +693,7 @@
     {
       "name": "t1d-cds-networks-by-region",
       "section": "5",
-      "excelSheetName": "5.7 Site CDS kraje",
+      "excelSheetName": "5.7 Sítě ČDS podle krajů",
       "titleCs": "ČDS ČLS JEP + ÚZIS NRPZS NR-01-06: Garantované specializované sítě v diabetologii podle krajů ČR",
       "titleEn": "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region",
       "rowCount": 14,
@@ -706,7 +706,7 @@
     {
       "name": "sukl-insulin-dispensing-by-region",
       "section": "6",
-      "excelSheetName": "6.1 SUKL inzulin kraje",
+      "excelSheetName": "6.1 SÚKL inzulin, kraje",
       "titleCs": "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
       "titleEn": "SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards)",
       "rowCount": 16905,
@@ -720,7 +720,7 @@
     {
       "name": "sukl-glucagon-dispensing-by-region",
       "section": "6",
-      "excelSheetName": "6.2 SUKL glukagon kraje",
+      "excelSheetName": "6.2 SÚKL glukagon, kraje",
       "titleCs": "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
       "titleEn": "SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards)",
       "rowCount": 240,

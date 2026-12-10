@@ -5,7 +5,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 export const HOSPITALIZATION_SCHEMAS: readonly DatasetSpec[] = [
   {
     name: "t1d-hospitalizations-e10",
-    excelSheetName: "2.1 Hosp E10 31 let",
+    excelSheetName: "2.1 Hospitalizace 31 let",
     titleCs: "ÚZIS NRHOSP NR-05-01: Vývoj hospitalizací pro hlavní dg. E10 (1994–2024, 31 ročníků)",
     titleEn:
       "UZIS NRHOSP NR-05-01: Hospitalization Cases for Primary ICD-10 E10 (1994–2024, 31 Years)",
@@ -77,7 +77,7 @@ export const HOSPITALIZATION_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-hospitalizations-by-region",
-    excelSheetName: "2.3 Hosp kraje",
+    excelSheetName: "2.3 Hospitalizace podle krajů",
     titleCs: "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle krajů ČR (2010–2024)",
     titleEn: "UZIS NRHOSP NR-05-01: E10 Hospitalizations by Czech Region (2010–2024)",
     descriptionCs:
@@ -139,7 +139,7 @@ export const HOSPITALIZATION_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-hospitalizations-by-age",
-    excelSheetName: "2.4 Hosp vek",
+    excelSheetName: "2.4 Hospitalizace podle věku",
     titleCs: "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle 5letých věkových pásem (2015–2024)",
     titleEn: "UZIS NRHOSP NR-05-01: E10 Hospitalizations by 5-Year Age Band (2015–2024)",
     descriptionCs:
@@ -200,7 +200,7 @@ export const HOSPITALIZATION_SCHEMAS: readonly DatasetSpec[] = [
   },
   {
     name: "t1d-hospitalizations-e10-subcodes",
-    excelSheetName: "2.2 Hosp DKA 4znaky",
+    excelSheetName: "2.2 Hospitalizace E10.0-E10.9",
     titleCs:
       "ÚZIS NRHZS NR-04-40: Akutní hospitalizace podle 4znakové diagnózy E10.0–E10.9 (2010–2025)",
     titleEn:
