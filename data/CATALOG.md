@@ -1,8 +1,8 @@
 # Katalog všech 48 datových sad (`data/CATALOG.md`)
 
-Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **48 tabulek**, **50 listů** v kompletním Excelu, **255 souborů** v `SHA256SUMS`, ze **118,30 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
+Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **48 tabulek**, **51 listů** v kompletním Excelu, **255 souborů** v `SHA256SUMS`, ze **118,30 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
 
-- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (19 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (50 listů)
+- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (20 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (51 listů)
 - **Popisy všech sloupců a číselníků:** [`processed/codebook.csv`](./processed/codebook.csv) · [`processed/codelists.csv`](./processed/codelists.csv) · [`processed/summary-metrics.json`](./processed/summary-metrics.json)
 
 ## 1. Epidemiologie, technologie a demografie (NDR + ČSÚ)

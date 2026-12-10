@@ -8,8 +8,8 @@ import readXlsxFile from "read-excel-file/node";
 import { splitCsvLine } from "../../src/csv.ts";
 import { DATASET_SCHEMAS } from "../../src/schemas.ts";
 import {
-  EXCEL_COVER_SHEET_NAME,
   EXCEL_GLOSSARY_SHEET_NAME,
+  EXCEL_SUPPORT_SHEET_NAMES,
   orderExcelItems,
   OVERVIEW_EXCEL_DATASETS,
 } from "../../src/xlsx-export.ts";
@@ -279,18 +279,17 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
   const xlsxPath = path.join(DATA_DIR, "excel", "t1d-cz-data.xlsx");
   const fullWorkbook = await readXlsxFile(xlsxPath);
   const expectedFullOrder = [
-    EXCEL_COVER_SHEET_NAME,
-    EXCEL_GLOSSARY_SHEET_NAME,
+    ...EXCEL_SUPPORT_SHEET_NAMES,
     ...orderExcelItems(DATASET_SCHEMAS.map((spec) => ({ spec }))).map((x) => x.spec.excelSheetName),
   ];
   assert.deepEqual(
     fullWorkbook.map((s) => s.sheet),
     expectedFullOrder,
-    "t1d-cz-data.xlsx sheet order must follow cover + glossary + thematic 1.1..5.3 ordering"
+    "t1d-cz-data.xlsx sheet order must follow cover + coverage + glossary + thematic 1.1..5.3 ordering"
   );
   const coverSheet = fullWorkbook[0]!.data;
   assert.ok(coverSheet.length >= 25, "Excel cover sheet 'Obsah a metodika' is unexpectedly short");
-  const glossarySheet = fullWorkbook[1]!.data;
+  const glossarySheet = fullWorkbook.find((x) => x.sheet === EXCEL_GLOSSARY_SHEET_NAME)!.data;
   const totalSchemaFields = DATASET_SCHEMAS.reduce((acc, s) => acc + s.fields.length, 0);
   assert.ok(
     glossarySheet.length >= totalSchemaFields + 10,
@@ -334,8 +333,7 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
   const overviewWorkbook = await readXlsxFile(overviewXlsxPath);
   const overviewSet = new Set(OVERVIEW_EXCEL_DATASETS);
   const expectedOverviewOrder = [
-    EXCEL_COVER_SHEET_NAME,
-    EXCEL_GLOSSARY_SHEET_NAME,
+    ...EXCEL_SUPPORT_SHEET_NAMES,
     ...orderExcelItems(
       DATASET_SCHEMAS.filter((spec) => overviewSet.has(spec.name)).map((spec) => ({ spec }))
     ).map((x) => x.spec.excelSheetName),
@@ -379,7 +377,7 @@ test("rendered SVGs, Excel/SHA256SUMS inventory counts, overview report sections
   ]);
 
   // Inventory count parity across READMEs, docs/index.html, and DATA_CHANGELOG.md (#118).
-  const expectedSheets = DATASET_SCHEMAS.length + 2;
+  const expectedSheets = DATASET_SCHEMAS.length + EXCEL_SUPPORT_SHEET_NAMES.length;
   const shaLines = (await readFile(path.join(DATA_DIR, "SHA256SUMS"), "utf8"))
     .trim()
     .split(/\r?\n/).length;

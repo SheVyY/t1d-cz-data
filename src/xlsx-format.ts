@@ -275,3 +275,25 @@ export function convertXlsxInternalLinks(xlsxBuf: Buffer): Buffer {
   }
   return writeZipEntries(entries);
 }
+
+/**
+ * Marks landscape sheets to print one page wide: a printed summary that spills a column onto a
+ * second sheet of paper is useless at a doctor's desk. Height stays free (fitToHeight="0").
+ */
+export function injectXlsxFitToWidth(xlsxBuf: Buffer, sheetIndices: readonly number[]): Buffer {
+  if (sheetIndices.length === 0) return xlsxBuf;
+  const paths = new Set(sheetIndices.map((i) => `xl/worksheets/sheet${i}.xml`));
+  const entries = readZipEntries(xlsxBuf);
+  for (const entry of entries) {
+    if (!paths.has(entry.name)) continue;
+    const xml = entry.uncompressed.toString("utf8");
+    if (xml.includes("<sheetPr") || !xml.includes("<pageSetup ")) continue;
+    entry.uncompressed = Buffer.from(
+      xml
+        .replace(/(<worksheet\b[^>]*>)/, `$1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>`)
+        .replace("<pageSetup ", `<pageSetup fitToWidth="1" fitToHeight="0" `),
+      "utf8"
+    );
+  }
+  return writeZipEntries(entries);
+}

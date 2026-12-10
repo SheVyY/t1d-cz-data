@@ -1,0 +1,80 @@
+// The printable "Co hradí pojišťovna" sheet: the disclaimer travels with the printout, links point
+// at real sheets, and the cells say the same as the shared summary logic.
+import assert from "node:assert/strict";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import readXlsxFile from "read-excel-file/node";
+import { coverageDisclaimer, coverageSummary } from "../../docs/coverage-logic.mjs";
+import { DATASET_SCHEMAS } from "../../src/standards.ts";
+import { buildExcelCoverageSheet, COVERAGE_HEADER_CS } from "../../src/xlsx-coverage-sheet.ts";
+import { EXCEL_COVER_SHEET_NAME, EXCEL_COVERAGE_SHEET_NAME } from "../../src/xlsx-export.ts";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const cellText = (c: unknown) =>
+  c && typeof c === "object" && "value" in c ? String((c as { value: unknown }).value) : "";
+
+const rows = [
+  {
+    category: "glucometer",
+    prescription_limit: "DIA",
+    max_copay_czk: 0,
+    reimbursement_czk: 500,
+    effective_date: "2026-11-01",
+  },
+  {
+    category: "glucometer",
+    prescription_limit: "DIA",
+    max_copay_czk: 12.5,
+    reimbursement_czk: 600,
+    effective_date: "2026-12-01",
+  },
+];
+
+test("built sheet: disclaimer on top, working links, one data row per summary item", () => {
+  const sheet = buildExcelCoverageSheet(rows);
+  assert.equal(sheet.sheet, EXCEL_COVERAGE_SHEET_NAME);
+  assert.equal(sheet.orientation, "landscape");
+  assert.equal(sheet.showGridLines, false);
+  assert.equal(sheet.columns?.length, COVERAGE_HEADER_CS.length);
+  assert.equal(cellText(sheet.data[1]![0]), coverageDisclaimer("2026-12-01", "cs"));
+
+  const devicesSheet = DATASET_SCHEMAS.find(
+    (s) => s.name === "vzp-diabetes-devices"
+  )!.excelSheetName;
+  const links = sheet.data[3]!.map(cellText).join(" ");
+  assert.ok(links.includes(`#'${EXCEL_COVER_SHEET_NAME}'!A1`), "link back to the cover");
+  assert.ok(links.includes(`#'${devicesSheet}'!A1`), "link to the full catalog sheet");
+
+  assert.deepEqual(sheet.data[4]!.map(cellText), [...COVERAGE_HEADER_CS]);
+  const [item] = coverageSummary(rows, { lang: "cs", seeAlso: `list ${devicesSheet}` });
+  assert.deepEqual(sheet.data[5]!.map(cellText), [
+    item!.label,
+    "1 z 2",
+    item!.copay,
+    item!.reimbursement,
+    "diabetolog",
+    "v číselníku neuvedeno",
+    "v číselníku neuvedeno",
+    "",
+  ]);
+  for (const r of sheet.data) for (const c of r) assert.doesNotMatch(cellText(c), /—/);
+});
+
+test("a catalog without any effective date cannot produce an undated printout", () => {
+  assert.throws(() => buildExcelCoverageSheet([{ category: "glucometer" }]), /datum účinnosti/);
+});
+
+test("both published workbooks put the summary right after the cover, with the disclaimer", async () => {
+  for (const rel of ["data/excel/t1d-cz-prehled.xlsx", "data/excel/t1d-cz-data.xlsx"]) {
+    const wb = await readXlsxFile(path.join(ROOT, rel));
+    assert.deepEqual(
+      wb.slice(0, 2).map((s) => s.sheet),
+      [EXCEL_COVER_SHEET_NAME, EXCEL_COVERAGE_SHEET_NAME],
+      rel
+    );
+    const text = wb[1]!.data.flat().map(String).join("\n");
+    assert.match(text, /Neoficiální orientační přehled bez záruky/, `${rel}: disclaimer missing`);
+    assert.match(text, /Vše ověřte u své pojišťovny nebo diabetologa\./);
+  }
+});

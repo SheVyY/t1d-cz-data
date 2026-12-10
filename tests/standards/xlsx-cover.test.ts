@@ -11,6 +11,7 @@ import { coverDay, coverSourceIds } from "../../src/xlsx-cover-sources.ts";
 import {
   buildExcelCoverSheet,
   EXCEL_COVER_SHEET_NAME,
+  EXCEL_COVERAGE_SHEET_NAME,
   EXCEL_GLOSSARY_SHEET_NAME,
   OVERVIEW_EXCEL_DATASETS,
 } from "../../src/xlsx-export.ts";
@@ -46,6 +47,7 @@ test("every cover link opens a sheet that exists in the workbook", () => {
     }
   );
   const sheets = new Set([
+    EXCEL_COVERAGE_SHEET_NAME,
     EXCEL_GLOSSARY_SHEET_NAME,
     ...DATASET_SCHEMAS.map((s) => s.excelSheetName),
   ]);

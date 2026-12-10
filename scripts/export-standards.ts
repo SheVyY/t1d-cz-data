@@ -34,6 +34,7 @@ import {
   OVERVIEW_EXCEL_DATASETS,
   writeDeterministicWorkbook,
 } from "../src/xlsx-export.ts";
+import { buildExcelCoverageSheet } from "../src/xlsx-coverage-sheet.ts";
 import { buildExcelSheet } from "../src/xlsx-sheet.ts";
 
 const ROOT = process.cwd();
@@ -144,6 +145,7 @@ async function main() {
   }[] = [];
 
   const excelItems: { spec: DatasetSpec; rowCount: number; sheet: Sheet<never> }[] = [];
+  const coverageSheets: Sheet<never>[] = []; // empty only in --allow-partial runs without devices
 
   for (const spec of DATASET_SCHEMAS) {
     const jsonPath = path.join(OUT_DIR, `${spec.name}.json`);
@@ -176,6 +178,7 @@ async function main() {
     writeParquetDataset(spec, rows, parquetPath, { generatedAt: prov.generatedAt, sourceUrls });
     const parquetStat = await stat(parquetPath);
     excelItems.push({ spec, rowCount: rows.length, sheet: buildExcelSheet(spec, rows) });
+    if (spec.name === "vzp-diabetes-devices") coverageSheets.push(buildExcelCoverageSheet(rows));
 
     const csvStat = await stat(csvPath);
     const csvSha256 = await sha256File(csvPath);
@@ -290,6 +293,7 @@ async function main() {
       edition: "full",
       tocEntries: orderedExcelItems.map(({ spec, rowCount }) => ({ spec, rowCount })),
     }),
+    ...coverageSheets,
     buildExcelGlossarySheet(orderedExcelItems.map((i) => i.spec)),
     ...orderedExcelItems.map((i) => i.sheet),
   ];
@@ -298,6 +302,7 @@ async function main() {
       edition: "overview",
       tocEntries: overviewExcelItems.map(({ spec, rowCount }) => ({ spec, rowCount })),
     }),
+    ...coverageSheets,
     buildExcelGlossarySheet(overviewExcelItems.map((i) => i.spec)),
     ...overviewExcelItems.map((i) => i.sheet),
   ];

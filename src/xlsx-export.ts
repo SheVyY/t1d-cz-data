@@ -9,6 +9,7 @@ import { DATA_VERSION, DATASET_SCHEMAS, REPO_URL, type DatasetSpec } from "./sta
 import {
   convertXlsxInternalLinks,
   injectXlsxAutoFilters,
+  injectXlsxFitToWidth,
   type WorksheetAutoFilterSpec,
 } from "./xlsx-format.ts";
 import { coverDay, coverSourceIds } from "./xlsx-cover-sources.ts";
@@ -25,6 +26,13 @@ const CLINICS_SHEET_NAME = sheetNameOf("t1d-clinics-sites");
 const INSURER_SHEET_NAME = sheetNameOf("t1d-devices-by-insurer");
 export const EXCEL_COVER_SHEET_NAME = "Obsah a metodika";
 export const EXCEL_GLOSSARY_SHEET_NAME = "Slovníček sloupců";
+export const EXCEL_COVERAGE_SHEET_NAME = "Co hradí pojišťovna";
+/** Reader sheets in front of the data tables, in workbook order; sheet counts derive from this. */
+export const EXCEL_SUPPORT_SHEET_NAMES = [
+  EXCEL_COVER_SHEET_NAME,
+  EXCEL_COVERAGE_SHEET_NAME,
+  EXCEL_GLOSSARY_SHEET_NAME,
+] as const;
 
 // Explicit Czech mappings for every missing-value code, physical unit, and codelist name
 // emitted by `src/codelists.ts` so the Excel glossary never leaks raw English snake_case tokens.
@@ -251,6 +259,34 @@ export function buildExcelCoverSheet(
       { value: "Identifikátor (CSV/Parquet)", fontWeight: "bold", backgroundColor: "#F3F4F6" },
       { value: "Stručná metodická poznámka", fontWeight: "bold", backgroundColor: "#F3F4F6" },
     ]);
+
+    const coverageRef = escapeExcelSheetRef(EXCEL_COVERAGE_SHEET_NAME);
+    const coverageBg = { backgroundColor: "#FEF3C7" } as const;
+    // The coverage sheet exists exactly when the device catalog does (see export-standards).
+    const hasDevices = orderedToc.some((e) => e.spec.name === "vzp-diabetes-devices");
+    if (hasDevices)
+      tocRows.push([
+        { value: EXCEL_COVERAGE_SHEET_NAME, fontWeight: "bold", ...coverageBg },
+        {
+          type: "Formula",
+          value: `HYPERLINK("#'${coverageRef}'!A1", "Otevřít")`,
+          textColor: "#0F766E",
+          fontWeight: "bold",
+          ...coverageBg,
+        },
+        { value: "", ...coverageBg },
+        {
+          value: "Přehled úhrad pomůcek pro diabetes na jednu stránku",
+          fontWeight: "bold",
+          ...coverageBg,
+        },
+        { value: "VZP", ...coverageBg },
+        { value: "vzp-diabetes-devices", ...coverageBg },
+        {
+          value: "Neoficiální orientační přehled k tisku. Vše ověřte u pojišťovny.",
+          ...coverageBg,
+        },
+      ]);
 
     const totalFields = orderedToc.reduce((acc, e) => acc + e.spec.fields.length, 0);
     const glossaryRef = escapeExcelSheetRef(EXCEL_GLOSSARY_SHEET_NAME);
@@ -498,9 +534,11 @@ export async function writeDeterministicWorkbook(
   await writeXlsxFile(sheets).toFile(xlsxPath);
   const rawXlsx = await readFile(xlsxPath);
   const autoFilters: WorksheetAutoFilterSpec[] = [];
+  const landscape: number[] = [];
   for (let i = 0; i < sheets.length; i++) {
     const s = sheets[i]!;
-    if (s.sheet === EXCEL_COVER_SHEET_NAME) continue;
+    if (s.orientation === "landscape") landscape.push(i + 1);
+    if (s.sheet === EXCEL_COVER_SHEET_NAME || s.sheet === EXCEL_COVERAGE_SHEET_NAME) continue;
     const headerRow = s.stickyRowsCount ?? 1;
     const colCount = s.columns?.length ?? s.data[headerRow - 1]?.length ?? 0;
     if (colCount > 0 && s.data.length >= headerRow) {
@@ -512,7 +550,9 @@ export async function writeDeterministicWorkbook(
       });
     }
   }
-  const withFilters = convertXlsxInternalLinks(injectXlsxAutoFilters(rawXlsx, autoFilters));
+  const withFilters = convertXlsxInternalLinks(
+    injectXlsxFitToWidth(injectXlsxAutoFilters(rawXlsx, autoFilters), landscape)
+  );
   const deterministicDate = new Date(generatedAt);
   await writeFile(
     xlsxPath,

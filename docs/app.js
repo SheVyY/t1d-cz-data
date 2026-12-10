@@ -14,6 +14,7 @@ import {
   fitSvgTextsToViewport,
 } from "./chart-responsive.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
+import { renderCoverageSummary } from "./coverage-view.mjs";
 import {
   enrichDistrictRows,
   isDistrictSheetOpen,
@@ -1322,7 +1323,12 @@ function renderCgmCalculator() {
   );
 }
 
-if (document.getElementById("vzp-cgm-body") || document.getElementById("calc-sensor")) {
+const coverageRoot = document.querySelector("[data-coverage-summary]");
+if (
+  document.getElementById("vzp-cgm-body") ||
+  document.getElementById("calc-sensor") ||
+  coverageRoot
+) {
   fetch(`${ROOT_PREFIX}/data/processed/vzp-diabetes-devices.json`)
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -1332,6 +1338,14 @@ if (document.getElementById("vzp-cgm-body") || document.getElementById("calc-sen
       if (!Array.isArray(vzp.rows)) return;
       allVzpRows = vzp.rows;
       vzpLoaded = true;
+      // The summary is extra: if it fails, the catalog and calculator below must still render.
+      if (coverageRoot) {
+        try {
+          renderCoverageSummary(coverageRoot, vzp.rows, IS_EN ? "en" : "cs");
+        } catch (err) {
+          console.error(err);
+        }
+      }
       renderVzpRows();
       populateCgmCalculator();
     })
