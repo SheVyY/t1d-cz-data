@@ -228,7 +228,7 @@
           }
         },
         {
-          "data": { "values": [{ "age": 16, "y": 0.45, "label": "SDC < 5" }] },
+          "data": { "values": [{ "age": 16, "y": 0.45, "compactY": 2, "label": "SDC < 5" }] },
           "mark": {
             "type": "text",
             "align": "center",

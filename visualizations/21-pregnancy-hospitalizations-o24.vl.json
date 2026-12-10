@@ -129,8 +129,8 @@
         {
           "data": {
             "values": [
-              { "year": 2011, "y": 5, "label": "SDC < 5" },
-              { "year": 2024, "y": 5, "label": "SDC < 5" }
+              { "year": 2011, "y": 5, "compactY": 1.5, "label": "SDC < 5" },
+              { "year": 2024, "y": 5, "compactY": 1.5, "label": "SDC < 5" }
             ]
           },
           "mark": { "type": "text", "fontSize": 9.5, "color": "#64748b" },

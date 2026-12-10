@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": { "compactStackLabels": ["youth_lbl", "asr_lbl"] },
   "description": "Dvoupanelový plochojevný kartogram 14 krajů ČR pro rok 2025 (ČSÚ DataStat OBY02D + ÚZIS NDR NR-18-01) se sdílenou symetrickou barevnou škálou relativní odchylky od celostátního průměru (-35 % až +35 %): horní mapa ukazuje, že výskyt u mládeže 0–19 let čistě na inzulinu je napříč kraji podobný (204–251 / 100 tis., v pásmu -10 % až +11 %); dolní mapa ukazuje západo-východní gradient věkově standardizované prevalence všech osob čistě na inzulinu ESP 2013 (441–755 / 100 tis., -28 % až +24 %), který se projevuje hlavně u starších dospělých (většinou T2D léčený inzulinem).",
   "title": {
     "text": "Výskyt u mladých 0–19 let je v krajích podobný, východní gradient je u starších dospělých",
