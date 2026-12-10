@@ -4,6 +4,7 @@ export { attachChartTapReadout, fitSvgTextsToViewport } from "./chart-touch.mjs"
 
 const DARK_INK_SWAP = new Map([
   ["#111827", "#e9f0f2"],
+  ["#1e293b", "#dce6eb"],
   ["#16181d", "#e9f0f2"],
   ["#1f2937", "#dce6eb"],
   ["#334155", "#c0ced5"],
@@ -92,7 +93,15 @@ function adaptDarkMark(node) {
         mark.stroke = "#0b141a";
       }
     }
-    if (mType === "text" || mType === "rule") {
+    // Light highlight bands (e.g. 2020-21) would glare on the dark canvas and hide the lines under them.
+    if (
+      mType === "rect" &&
+      typeof mark.color === "string" &&
+      mark.color.toLowerCase() === "#e2e8f0"
+    ) {
+      node.mark = { ...mark, color: "#64748b", opacity: 0.35 };
+    }
+    if (mType === "text" || mType === "rule" || mType === "line" || mType === "point") {
       // Keep dark ink inside light choropleth polygons (#0f172a), but invert outside Prague callout labels in dark mode.
       const isPragueCallout =
         Array.isArray(node.transform) &&
@@ -122,6 +131,65 @@ function adaptDarkMark(node) {
   }
 }
 
+function swapConfigInk(cfg) {
+  for (const [k, v] of Object.entries(cfg)) {
+    if (typeof v === "string") {
+      const mapped = DARK_INK_SWAP.get(v.toLowerCase());
+      if (mapped && /color$/i.test(k)) cfg[k] = mapped;
+    } else if (v && typeof v === "object") swapConfigInk(v);
+  }
+}
+
+// Phone-only fixes for labels that are wider than the shape they sit on. Edited on the clone only,
+// so desktop specs and the 2x PNG export keep their full labels (units stay in the axis title).
+function shortenCompactLabels(node) {
+  const mark = node.mark;
+  const markType = typeof mark === "object" ? mark.type : mark;
+  // Chart 18 hidden-years note sits on the 0-4 line at phone width; lift it into the empty band above.
+  const note = node.data?.values;
+  if (
+    markType === "text" &&
+    Array.isArray(note) &&
+    note.length === 1 &&
+    note[0].year === 2018 &&
+    note[0].y === 82
+  ) {
+    node.data = { ...node.data, values: [{ ...note[0], y: 96 }] };
+  }
+  if (markType !== "text" || !Array.isArray(node.transform)) return;
+  const inBar = typeof mark === "object" && String(mark.color).toLowerCase() === "#ffffff";
+  const inAvgLabel = typeof mark === "object" && mark.align === "right" && mark.dy === 175;
+  node.transform = node.transform.map((t) => {
+    if (inBar && typeof t?.calculate === "string") {
+      return { ...t, calculate: t.calculate.replace(/ \+ ' mld\.'/, "") };
+    }
+    // Segments under 10 % are too narrow for a printed percentage on a 375 px screen.
+    if (typeof t?.filter === "string" && /datum\.share >= 0\.07/.test(t.filter)) {
+      return { ...t, filter: t.filter.replace("datum.share >= 0.07", "datum.share >= 0.1") };
+    }
+    // Two-line callout, lifted above the first marker, so it clears the rising line and the last total.
+    if (t?.as === "real_callout" && typeof t.calculate === "string") {
+      return { ...t, calculate: `[${t.calculate.replace(/: ' \+ /, "', ")}]` };
+    }
+    // The long right-aligned average label runs over the y-axis names: split it after the colon.
+    if (inAvgLabel && t?.as === "label" && typeof t.calculate === "string") {
+      return { ...t, calculate: `[${t.calculate.replace(/: ' \+ /, ":', ")}]` };
+    }
+    // Bar-end total plus child count is too wide for the space right of the bar: break before the bracket and before the age group.
+    if (t?.as === "strict_label" && typeof t.calculate === "string") {
+      return {
+        ...t,
+        calculate: `[${t.calculate.replace(/ \+ ' \(/, ", '(").replace(/ \+ ' (děti|youth) /, ", '$1 ")}]`,
+      };
+    }
+    return t;
+  });
+  if (inAvgLabel) node.mark = { ...mark, dy: mark.dy - 10 };
+  if (typeof mark === "object" && mark.align === "left" && mark.dy === -14 && mark.dx === -18) {
+    node.mark = { ...mark, dy: -30 };
+  }
+}
+
 function adaptNodeEncoding(
   node,
   { isCompact, isDark, mountWidth, yLabelLimit, plotAvail, inLayer = false }
@@ -137,7 +205,7 @@ function adaptNodeEncoding(
         if (typeof c !== "string") return c;
         const low = c.toLowerCase();
         if (low === "#334155" || low === "#475569") return "#94a3b8";
-        if (low === "#1f2937" || low === "#111827") return "#cbd5e1";
+        if (low === "#1f2937" || low === "#111827" || low === "#1e293b") return "#cbd5e1";
         return c;
       });
     }
@@ -162,7 +230,8 @@ function adaptNodeEncoding(
               orient: "bottom",
               direction: "vertical",
               columns: 1,
-              labelLimit: Math.max(140, mountWidth - 44),
+              // Vega pushes a label that ends past the plot width back over its swatch, so cap it there.
+              labelLimit: Math.max(100, Math.min(mountWidth - 44, plotAvail - 24)),
               titleLimit: Math.max(140, mountWidth - 44),
             };
           }
@@ -205,6 +274,9 @@ function adaptNodeEncoding(
             }
           } else if (enc.x.type === "ordinal") {
             ax.labelFontSize = 10;
+            // Years such as 2015..2025 touch at 300 px; let Vega drop the ones that collide.
+            ax.labelOverlap = "greedy";
+            ax.labelSeparation = 4;
             const maxOrd = mountWidth < 360 ? 5 : 6;
             if (Array.isArray(ax.values) && ax.values.length > maxOrd) {
               ax.values = thinValues(ax.values, maxOrd);
@@ -217,9 +289,18 @@ function adaptNodeEncoding(
               ax.values = thinValues(enc.x.scale.domain, maxOrd);
             }
           }
+          // Six or more category headers (heatmap columns) cannot sit side by side on a phone.
+          if (enc.x.type === "nominal" && Array.isArray(enc.x.sort) && enc.x.sort.length >= 5) {
+            ax.labelAngle = -90;
+            ax.labelAlign = ax.orient === "top" ? "left" : "right";
+            ax.labelBaseline = "middle";
+            ax.labelLimit = 110;
+          }
           enc.x.axis = ax;
         }
       }
+
+      shortenCompactLabels(node);
 
       if (node.mark && typeof node.mark === "object" && node.mark.type === "text") {
         if (typeof node.mark.fontSize === "number" && node.mark.fontSize < 10) {
@@ -356,6 +437,8 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
     : Math.max(180, safeW - 64);
 
   adaptNodeEncoding(clone, { isCompact, isDark, mountWidth: safeW, yLabelLimit, plotAvail });
+  // The spec's own axis/legend ink is dark slate and would beat the dark theme config.
+  if (isDark && clone.config) swapConfigInk(clone.config);
 
   if (isVconcat) {
     const hasMaps = clone.vconcat.some(isMapNode);

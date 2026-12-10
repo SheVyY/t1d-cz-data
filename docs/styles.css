@@ -3393,7 +3393,7 @@ dialog.mobile-sheet::backdrop {
 
 .sheet-theme-group {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -5280,5 +5280,60 @@ dialog.mobile-sheet::backdrop {
   }
   section.chart-section[hidden] {
     display: block !important;
+  }
+}
+
+/* Phone text relief (mobile-text.mjs): short intro, one key number, the rest behind a toggle */
+.text-more {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .has-text-toggles .chart-deck:not(.is-open) {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .has-text-toggles .chart-deck + .text-more {
+    margin-top: -12px;
+  }
+  .has-text-toggles .chart-stats:not(.is-open) li:nth-child(n + 2) {
+    display: none;
+  }
+  .has-text-toggles .chart-stats:not(.is-open) li:first-child {
+    grid-column: 1 / -1;
+  }
+  .text-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 8px;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .text-more[hidden] {
+    display: none;
+  }
+}
+
+/* Chart hover cards are injected by vega-embed with a white fill, so they follow the theme here. */
+html[data-theme="dark"] #vg-tooltip-element {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #vg-tooltip-element {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--rule-strong);
   }
 }
