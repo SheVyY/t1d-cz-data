@@ -4,6 +4,7 @@ export { attachChartTapReadout, fitSvgTextsToViewport } from "./chart-touch.mjs"
 
 const DARK_INK_SWAP = new Map([
   ["#111827", "#e9f0f2"],
+  ["#1e293b", "#dce6eb"],
   ["#16181d", "#e9f0f2"],
   ["#1f2937", "#dce6eb"],
   ["#334155", "#c0ced5"],
@@ -92,6 +93,14 @@ function adaptDarkMark(node) {
         mark.stroke = "#0b141a";
       }
     }
+    // Light highlight bands (e.g. 2020-21) would glare on the dark canvas and hide the lines under them.
+    if (
+      mType === "rect" &&
+      typeof mark.color === "string" &&
+      mark.color.toLowerCase() === "#e2e8f0"
+    ) {
+      node.mark = { ...mark, color: "#64748b", opacity: 0.35 };
+    }
     if (mType === "text" || mType === "rule" || mType === "line" || mType === "point") {
       // Keep dark ink inside light choropleth polygons (#0f172a), but invert outside Prague callout labels in dark mode.
       const isPragueCallout =
@@ -169,7 +178,7 @@ function adaptNodeEncoding(
         if (typeof c !== "string") return c;
         const low = c.toLowerCase();
         if (low === "#334155" || low === "#475569") return "#94a3b8";
-        if (low === "#1f2937" || low === "#111827") return "#cbd5e1";
+        if (low === "#1f2937" || low === "#111827" || low === "#1e293b") return "#cbd5e1";
         return c;
       });
     }
