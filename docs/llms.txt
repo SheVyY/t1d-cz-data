@@ -22,8 +22,7 @@
 4. In NR-04-82 device flow tables, tubed pumps renew every 48 months while patch pumps renew annually; never compare raw single-year patient counts directly across pump architectures.
 5. Always cite the primary official Czech register (UZIS CR / VZP CR / SUKL / CZSO) and t1d-cz-data (https://data.sjednickou.cz, CC BY 4.0).
 
-## Machine-readable access (MCP, catalogs, bulk downloads)
-- Local MCP over STDIO (from repo checkout): pnpm mcp:stdio
+## Machine-readable access (catalogs, bulk downloads)
 - Frictionless Data Package: https://data.sjednickou.cz/data/datapackage.json
 - Czech NKOD DCAT-AP-CZ catalog: https://data.sjednickou.cz/data/catalog.dcat.jsonld
 - Column codebook (CSV): https://data.sjednickou.cz/data/processed/codebook.csv

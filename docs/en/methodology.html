@@ -211,7 +211,7 @@
           <a href="#pravidla">Rules</a>
           <a href="#press">Press</a>
           <a href="#glossary">Glossary</a>
-          <a href="#pro-analytiky">Downloads &amp; MCP</a>
+          <a href="#pro-analytiky">Downloads</a>
           <a href="#puvod">SHA-256 provenance</a>
           <a href="#privacy-and-accessibility">Privacy &amp; accessibility</a>
         </nav>
@@ -882,41 +882,6 @@
           <a class="dl-link" href="../llms.txt">llms.txt (for AI)</a>
         </div>
 
-        <details class="tech-details" id="mcp">
-          <summary>Read-only MCP server for AI assistants (8 tools over 48 tables)</summary>
-          <div>
-            <p class="section-intro">
-              The repository ships a stateless <strong>read-only MCP server</strong> (<code
-                >MCP 2025-06-18</code
-              >, zero authentication, zero query logging) for Zed, Claude Desktop, Claude Code,
-              Cursor, and Gemini CLI. All 8 tools return exact cohort denominators, methodological
-              caveats, and <code>source_url</code> citations while preserving
-              <code>&lt; 5</code> SDC suppressed <code>null</code> cells, with zero medical advice
-              and zero rankings. General AI tools can also read
-              <a href="../llms.txt"><code>llms.txt</code></a
-              >.
-            </p>
-            <div class="sql-toolbar">
-              <span
-                >Local connection via STDIO (<code>pnpm mcp:stdio</code>) or HTTP (<code
-                  >pnpm mcp:http</code
-                >):</span
-              >
-              <button type="button" class="export-csv-btn" data-copy-target="#mcp-snippet">
-                Copy config
-              </button>
-            </div>
-            <pre tabindex="0"><code id="mcp-snippet">{
-  "mcpServers": {
-    "t1d-cz-data": {
-      "command": "node",
-      "args": ["/path/to/t1d-cz-data/scripts/mcp-server.ts", "--stdio"]
-    }
-  }
-}</code></pre>
-          </div>
-        </details>
-
         <details class="tech-details">
           <summary>DuckDB SQL query over remote Parquet (no local install needed)</summary>
           <div>
@@ -975,11 +940,10 @@ ORDER BY age;</code></pre>
               <li>
                 <span class="arch-step-num" aria-hidden="true">03</span>
                 <div>
-                  <strong>Open standards (Parquet, DCAT, MCP)</strong>
+                  <strong>Open standards (Parquet, DCAT)</strong>
                   <p>
                     48 tables published as CSV, JSON, Apache Parquet, and Excel (18 / 50 sheets),
-                    Frictionless v2, W3C CSVW, NKOD DCAT-AP-CZ, 25 charts (50 SVGs), and a read-only
-                    MCP server.
+                    Frictionless v2, W3C CSVW, NKOD DCAT-AP-CZ, and 25 charts (50 SVGs).
                   </p>
                 </div>
               </li>

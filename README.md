@@ -11,7 +11,7 @@ Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Če
 
 _Snímek: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL · Data a grafy: [CC BY 4.0](./data/LICENSE.md) · Kód: [MIT](./LICENSE)_
 
-[Webový portál](https://data.sjednickou.cz/) · [Život s jedničkou](https://sjednickou.cz/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [48 tabulek](./data/CATALOG.md) · [MCP / AI](#ai-asistenti-a-mcp) · [Metodika](./METHODOLOGY.md) · [Citace](#licence-a-citace)
+[Webový portál](https://data.sjednickou.cz/) · [Život s jedničkou](https://sjednickou.cz/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [48 tabulek](./data/CATALOG.md) · [AI](#ai-asistenti) · [Metodika](./METHODOLOGY.md) · [Citace](#licence-a-citace)
 
 ## Začněte podle toho, kdo jste
 
@@ -19,7 +19,7 @@ _Snímek: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Novinář, lékař nebo veřejnost**       | **[Webový portál](https://data.sjednickou.cz/)** ([pomůcky a kalkulačka 2026](https://data.sjednickou.cz/docs/pomucky.html), [77 okresů](https://data.sjednickou.cz/docs/okresy.html)) · **[Excel přehled (18 listů, ~259 KB)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** a [komplet (50 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx) · 1stránkový tahák ([pro lékaře](./docs/pro-lekare.md), [pro novináře](./docs/pro-novinare.md)) · [textový souhrn](./reports/cz-t1d-overview.md) a [změny VZP](./reports/vzp-monthly-diff.md) |
 | **Datový analytik nebo výzkumník**      | Všech **48 tabulek** v Apache Parquet, CSV a JSON bez Node.js: [katalog (`data/CATALOG.md`)](./data/CATALOG.md) · [složka `data/`](./data/README.md) · [skripty pro DuckDB, Python a R (`examples/`)](./examples/README.md)                                                                                                                                                                                                                                                                                                                                                                                                            |
-| **AI asistent nebo vývojář**            | Lokální read-only [MCP server](#ai-asistenti-a-mcp) (8 nástrojů nad všemi 48 tabulkami) · [`docs/llms.txt`](./docs/llms.txt) · strojová metadata [DCAT-AP-CZ](./data/catalog.dcat.jsonld) a [Frictionless v2](./data/datapackage.json)                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **AI asistent nebo vývojář**            | [`docs/llms.txt`](./docs/llms.txt) ([AI asistenti](#ai-asistenti)) · strojová metadata [DCAT-AP-CZ](./data/catalog.dcat.jsonld) a [Frictionless v2](./data/datapackage.json)                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | **Zdravotnický projekt nebo odběratel** | Kontrolní součty [`data/SHA256SUMS`](./data/SHA256SUMS) (255 souborů) a [stabilní kontrakt (`v1.x`)](./CONTRIBUTING.md#stabilní-kontrakt-pro-externí-odběratele-dat) se zaručenými názvy souborů, kohort a polí                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 První dotaz v **DuckDB** přímo nad předpočítaným Parquetem (bez Node.js a bez instalace závislostí):
@@ -155,34 +155,11 @@ U dětí 0–19 let při prvním výskytu v `NR-18-01` (po očistném okně 2010
 
 Všech **25 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`visualizations/README.md`](./visualizations/README.md) a interaktivně na [webovém portálu](https://data.sjednickou.cz/) s exportem PNG na jedno kliknutí.
 
-## AI asistenti a MCP
+## AI asistenti
 
-Repozitář nabízí dva strojově čitelné vstupy, aby jazykové modely vracely ověřená čísla s přesným jmenovatelem místo domýšlení údajů, které v českých registrech nejsou:
+Pro jazykové modely je připravený strojový souhrn **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), publikovaný na `https://data.sjednickou.cz/llms.txt`): všech 48 tabulek, ověřená hlavní čísla, metodická pravidla a přímé odkazy na Parquet, JSON, DCAT a `SHA256SUMS`.
 
-- **`llms.txt` ([`docs/llms.txt`](./docs/llms.txt), publikováno na `https://data.sjednickou.cz/llms.txt`):** deterministický přehled všech 48 tabulek, ověřených hlavních čísel, metodických pravidel a přímých odkazů na Parquet, JSON, DCAT a `SHA256SUMS`.
-- **Lokální read-only MCP server (`MCP 2025-06-18`, bez přihlášení a bez logování dotazů):** zpřístupňuje **8 nástrojů pouze pro čtení** nad všemi 48 tabulkami (`t1d_list_datasets`, `t1d_get_trends`, `t1d_get_district_care`, `t1d_search_vzp_devices`, `t1d_get_vzp_changelog`, `t1d_get_sukl_dispensing`, `t1d_find_clinics`, `t1d_query_dataset`) a **4 zdroje** (`t1d://data-gaps`, `t1d://llms.txt`, `t1d://methodology-rules`, `t1d://catalog`).
-- **Metodické a bezpečnostní pojistky:** každá odpověď obsahuje definici kohorty, licenční odkaz `source_url` (`CC BY 4.0`) a konkrétní výhrady (`caveats`). Skryté buňky `< 5` SDC zůstávají `null`, chybějící ukazatele (`HbA1c`, `TIR`, čekací doby, zahraniční srovnání, prognózy) server hlásí výslovně a odmítá dávkovací rady i žebříčky pracovišť či pomůcek.
-- **Veřejný endpoint:** bezstavový Cloudflare Worker (`workers/mcp/index.ts`, bez `node:*` závislostí, s omezenou LRU mezipamětí) je připravený v repozitáři a čeká na nasazení spolu s portálem ([#17](https://github.com/SheVyY/t1d-cz-data/issues/17)).
-
-<details>
-<summary><strong>Připojení MCP serveru v Zed, Claude Desktop, Claude Code, Cursoru nebo Gemini CLI</strong></summary>
-
-Server čte pouze předpočítané soubory v `data/processed/` (po změně dat se sám obnoví podle `mtime`) a běží lokálně na Node 26 přes **STDIO** (`pnpm mcp:stdio`) nebo **Streamable HTTP** (`pnpm mcp:http` na `http://127.0.0.1:8787/mcp` s ochranou hlaviček `Host` a `Origin`).
-
-```json
-{
-  "mcpServers": {
-    "t1d-cz-data": {
-      "command": "node",
-      "args": ["/absolutni/cesta/k/t1d-cz-data/scripts/mcp-server.ts", "--stdio"]
-    }
-  }
-}
-```
-
-V editoru **Zed** přidejte totéž pod klíč `"context_servers"` (a pokud profil agenta omezuje MCP nástroje, povolte sadu `t1d_*`).
-
-</details>
+Veřejný MCP server pro AI asistenty připravím, pokud o něj bude zájem. Stačí se ozvat v [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
 
 ## Repozitář, 48 tabulek a dokumentace
 
@@ -193,7 +170,6 @@ V editoru **Zed** přidejte totéž pod klíč `"context_servers"` (a pokud prof
 | [`visualizations/`](./visualizations/README.md)                                             | Všech 25 vektorových grafů `.svg` a specifikací Vega-Lite                                                     | Články, prezentace, tisk  |
 | [`data/parquet/`](./data/README.md) a [`examples/`](./examples/README.md)                   | 48 tabulek v Apache Parquet / CSV + skripty pro DuckDB, Python a R                                            | Datoví analytici a výzkum |
 | [`docs/`](./docs/README.md)                                                                 | Zdrojové soubory 4stránkového [webového portálu](https://data.sjednickou.cz/) a [`llms.txt`](./docs/llms.txt) | Úpravy webu a AI agenti   |
-| [`scripts/mcp-server.ts`](./scripts/README.md), [`workers/mcp/`](./workers/mcp/README.md)   | Read-only MCP server (`MCP 2025-06-18`) s 8 nástroji (STDIO, HTTP, Worker)                                    | AI asistenti, IDE, média  |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Streamovací zpracování v Node 26 a doménově roztříděná sada automatických testů                               | Vývojáři                  |
 
 _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `document_type`, `procedure_code`) použijte výchozí formát Apache Parquet, nebo tyto sloupce v CSV načtěte jako text.
@@ -259,8 +235,6 @@ pnpm refresh           # šetrné stažení změněných zdrojů, sestavení SQL
 pnpm diff:vzp          # porovnání aktuální a předchozí měsíční verze číselníku VZP (skupina 05)
 pnpm export:standards  # přegenerování Frictionless, CSVW, DCAT-AP-CZ, Parquet, Excel a SHA256SUMS
 pnpm render:charts     # přegenerování 25 přístupných SVG grafů z Vega-Lite specifikací
-pnpm mcp:stdio         # lokální read-only MCP server přes STDIO (Zed, Claude Desktop, Cursor, Gemini CLI)
-pnpm mcp:http          # lokální Streamable HTTP MCP server na http://127.0.0.1:8787/mcp
 ```
 
 </details>

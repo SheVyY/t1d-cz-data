@@ -11,7 +11,7 @@ An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czech
 
 _Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
 
-[Web explorer](https://data.sjednickou.cz/docs/en/) · [Life with type 1](https://sjednickou.cz/en) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [48 tables](./data/CATALOG.md) · [MCP / AI](#ai-assistants-and-mcp) · [Methodology](./METHODOLOGY.md) · [Citation](#license-and-citation)
+[Web explorer](https://data.sjednickou.cz/docs/en/) · [Life with type 1](https://sjednickou.cz/en) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [48 tables](./data/CATALOG.md) · [AI](#ai-assistants) · [Methodology](./METHODOLOGY.md) · [Citation](#license-and-citation)
 
 ## Start by role
 
@@ -19,7 +19,7 @@ _Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Journalist, clinician, or reader** | **[Web explorer (EN)](https://data.sjednickou.cz/docs/en/)** ([devices & 2026 caps](https://data.sjednickou.cz/docs/en/devices.html), [77 districts](https://data.sjednickou.cz/docs/en/districts.html)) · **[Excel overview (18 sheets, ~259 KB)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** and [full workbook (50 sheets)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx) · one-page guides ([clinicians](./docs/en/for-clinicians.md), [journalists](./docs/en/for-journalists.md)) · [overview report (CZ)](./reports/cz-t1d-overview.md) and [monthly VZP diff](./reports/vzp-monthly-diff.md) |
 | **Data analyst or researcher**       | All **48 tables** in typed Apache Parquet, CSV, and JSON with no Node.js required: [catalog (`data/CATALOG.md`)](./data/CATALOG.md) · [`data/` guide](./data/README.md) · [DuckDB, Python, and R starter scripts (`examples/`)](./examples/README.md)                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| **AI assistant or developer**        | Local read-only [MCP server](#ai-assistants-and-mcp) (8 tools across all 48 tables) · [`docs/llms.txt`](./docs/llms.txt) · machine-readable [DCAT-AP-CZ](./data/catalog.dcat.jsonld) and [Frictionless v2](./data/datapackage.json) catalogs                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **AI assistant or developer**        | [`docs/llms.txt`](./docs/llms.txt) ([AI assistants](#ai-assistants)) · machine-readable [DCAT-AP-CZ](./data/catalog.dcat.jsonld) and [Frictionless v2](./data/datapackage.json) catalogs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | **Health project or data reuser**    | [`data/SHA256SUMS`](./data/SHA256SUMS) checksums (255 files) and the [stable consumer contract (`v1.x`)](./CONTRIBUTING.en.md#stable-contract-for-data-reusers) pinning file, cohort, and field names                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 Run your first **DuckDB** query directly against the pre-built Parquet output (no Node.js or build step):
@@ -155,34 +155,11 @@ Tracking insulin-only youth (0–19) at their first-ever record in `NR-18-01` (a
 
 All **25 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)) and Vega-Lite specs are live on the [web explorer](https://data.sjednickou.cz/docs/en/) with one-click PNG export.
 
-## AI assistants and MCP
+## AI assistants
 
-The repository provides two machine-readable entry points so language models cite verified Czech register figures with exact denominators rather than guessing indicators that Czech public registers do not collect:
+Language models get a machine-readable summary, **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), published at `https://data.sjednickou.cz/llms.txt`): all 48 tables, verified headline counts, methodology rules, and direct links to Parquet, JSON, DCAT, and `SHA256SUMS`.
 
-- **`llms.txt` ([`docs/llms.txt`](./docs/llms.txt), published at `https://data.sjednickou.cz/llms.txt`):** deterministic summary of all 48 tables, verified headline counts, methodology rules, and direct links to Parquet, JSON, DCAT, and `SHA256SUMS`.
-- **Local read-only MCP server (`MCP 2025-06-18`, no authentication, no query logging):** exposes **8 read-only tools** across all 48 published tables (`t1d_list_datasets`, `t1d_get_trends`, `t1d_get_district_care`, `t1d_search_vzp_devices`, `t1d_get_vzp_changelog`, `t1d_get_sukl_dispensing`, `t1d_find_clinics`, `t1d_query_dataset`) plus **4 resources** (`t1d://data-gaps`, `t1d://llms.txt`, `t1d://methodology-rules`, `t1d://catalog`).
-- **Clinical and anti-hallucination guardrails:** every response carries the exact cohort denominator, `source_url` (`CC BY 4.0`), and table-specific caveats. Suppressed `< 5` SDC cells stay `null`, missing Czech register indicators (`HbA1c`, `TIR`, waiting times, international comparisons, future forecasts) are flagged explicitly, and medical/dosing advice or clinic/device rankings are refused.
-- **Public endpoint status:** a stateless Cloudflare Worker (`workers/mcp/index.ts`, no `node:*` imports, bounded LRU cache) ships in the repository and is tracked for public deployment with the portal ([#17](https://github.com/SheVyY/t1d-cz-data/issues/17)).
-
-<details>
-<summary><strong>Connect in Zed, Claude Desktop, Claude Code, Cursor, or Gemini CLI</strong></summary>
-
-The local server reads only pre-built files in `data/processed/` (auto-reloading when `mtime` changes) and runs on Node 26 via **STDIO** (`pnpm mcp:stdio`) or **Streamable HTTP** (`pnpm mcp:http` on `http://127.0.0.1:8787/mcp` with `Host` and `Origin` DNS-rebinding guards).
-
-```json
-{
-  "mcpServers": {
-    "t1d-cz-data": {
-      "command": "node",
-      "args": ["/absolute/path/to/t1d-cz-data/scripts/mcp-server.ts", "--stdio"]
-    }
-  }
-}
-```
-
-In **Zed**, register the same command under `"context_servers"` (and enable `t1d_*` tools in your active agent profile if `enable_all_context_servers` is `false`).
-
-</details>
+A public MCP server for AI assistants will follow if there is interest. Say so in [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
 
 ## Repository map, 48 tables, and documentation
 
@@ -193,7 +170,6 @@ In **Zed**, register the same command under `"context_servers"` (and enable `t1d
 | [`visualizations/`](./visualizations/README.md)                                             | All 25 publication-ready `.svg` charts and Vega-Lite specs                                                    | Articles, talks, reports          |
 | [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md)                   | 48 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                            | Data analysts & researchers       |
 | [`docs/`](./docs/README.md)                                                                 | 4-page static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt) | Web contributors & AI agents      |
-| [`scripts/mcp-server.ts`](./scripts/README.md), [`workers/mcp/`](./workers/mcp/README.md)   | Read-only MCP server (`MCP 2025-06-18`) with 8 tools (STDIO, HTTP, Worker)                                    | AI assistants, IDEs, journalists  |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Node 26 streaming pipeline and domain-organized automated test suite                                          | Software developers               |
 
 _CSV tip:_ prefer Apache Parquet (`data/parquet/`) to preserve column types and leading zeros (`vzp_code`, `document_type`, `procedure_code`), or import those CSV columns as text.
@@ -259,8 +235,6 @@ pnpm refresh           # polite cadence-aware fetch -> SQLite -> CSV/JSON/Parque
 pnpm diff:vzp          # compare current vs. previous monthly VZP Group 05 catalog
 pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, Excel & SHA256SUMS
 pnpm render:charts     # regenerate 25 accessible SVG charts from Vega-Lite specs
-pnpm mcp:stdio         # local read-only MCP server over STDIO (Zed, Claude Desktop, Cursor, Gemini CLI)
-pnpm mcp:http          # local Streamable HTTP MCP server on http://127.0.0.1:8787/mcp
 ```
 
 </details>

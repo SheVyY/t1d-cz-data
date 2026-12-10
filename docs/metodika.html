@@ -196,7 +196,7 @@
           <a href="#pravidla">Pravidla čtení</a>
           <a href="#pro-media">Pro média</a>
           <a href="#slovnicek">Slovníček</a>
-          <a href="#pro-analytiky">Ke stažení a MCP</a>
+          <a href="#pro-analytiky">Ke stažení</a>
           <a href="#puvod">SHA-256 původ</a>
           <a href="#soukromi-a-pristupnost">Soukromí a přístupnost</a>
         </nav>
@@ -866,40 +866,6 @@
           <a class="dl-link" href="./llms.txt">llms.txt (pro AI)</a>
         </div>
 
-        <details class="tech-details" id="mcp">
-          <summary>Read-only MCP server pro AI asistenty (8 nástrojů nad 48 tabulkami)</summary>
-          <div>
-            <p class="section-intro">
-              Repozitář obsahuje bezstavový <strong>MCP server pouze pro čtení</strong> (specifikace
-              <code>MCP 2025-06-18</code>, bez přihlášení a bez logování dotazů) pro Zed, Claude
-              Desktop, Claude Code, Cursor a Gemini CLI. Všech 8 nástrojů vrací přesný jmenovatel
-              kohorty, metodické výhrady, licenční odkaz <code>source_url</code> a zachovává skryté
-              buňky <code>&lt; 5</code> SDC (<code>null</code>), bez lékařských rad a bez žebříčků.
-              Pro obecné AI nástroje je navíc připraven strojový souhrn
-              <a href="./llms.txt"><code>llms.txt</code></a
-              >.
-            </p>
-            <div class="sql-toolbar">
-              <span
-                >Lokální připojení přes STDIO (<code>pnpm mcp:stdio</code>) nebo HTTP (<code
-                  >pnpm mcp:http</code
-                >):</span
-              >
-              <button type="button" class="export-csv-btn" data-copy-target="#mcp-snippet">
-                Zkopírovat konfiguraci
-              </button>
-            </div>
-            <pre tabindex="0"><code id="mcp-snippet">{
-  "mcpServers": {
-    "t1d-cz-data": {
-      "command": "node",
-      "args": ["/cesta/k/t1d-cz-data/scripts/mcp-server.ts", "--stdio"]
-    }
-  }
-}</code></pre>
-          </div>
-        </details>
-
         <details class="tech-details">
           <summary>Ukázka SQL dotazu (DuckDB nad Parquet bez instalace databáze)</summary>
           <div>
@@ -958,10 +924,10 @@ ORDER BY age;</code></pre>
               <li>
                 <span class="arch-step-num" aria-hidden="true">03</span>
                 <div>
-                  <strong>Otevřené standardy (Parquet, DCAT, MCP)</strong>
+                  <strong>Otevřené standardy (Parquet, DCAT)</strong>
                   <p>
                     48 tabulek v CSV, JSON, Apache Parquet a Excelu (18 / 50 listů), Frictionless
-                    v2, W3C CSVW, NKOD DCAT-AP-CZ, 25 grafů (50 SVG) a read-only MCP server.
+                    v2, W3C CSVW, NKOD DCAT-AP-CZ a 25 grafů (50 SVG).
                   </p>
                 </div>
               </li>
