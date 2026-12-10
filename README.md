@@ -271,13 +271,15 @@ Projekt vznikl původně pro vlastní orientaci v datech o péči o diabetes 1. 
 
 ## Financování a nezávislost
 
-Projekt je komunitní a nezávislý. Aby to tak zůstalo, platí tato pravidla:
+Projekt je komunitní a nezávislý. Nepřijímá peníze, sponzoring ani zadání od výrobců a distributorů inzulinu, senzorů a pump, farmaceutických firem, lékáren, prodejců zdravotnických prostředků ani zdravotních pojišťoven (pojišťovny data srovnávají). **Jiné finanční příspěvky zatím také nepřijímá.** Provoz webu stojí jen doménu.
 
-- **Od koho projekt peníze nebere:** od výrobců a distributorů inzulinu, senzorů a pump, farmaceutických firem, lékáren, prodejců zdravotnických prostředků ani zdravotních pojišťoven. Pojišťovny proto, že je data srovnávají. Od nikoho z nich projekt nepřijímá peníze, sponzoring ani zadání.
-- **Na co jdou příspěvky:** provoz webu teď stojí jen doménu. Projekt může přijímat dobrovolné příspěvky jednotlivců, a to jen přes GitHub Sponsors. Jdou výhradně na údržbu: pravidelnou aktualizaci a kontrolu dat, opravy chyb a odpovědi na připomínky.
+Kdyby je projekt někdy přijímat začal, platí tato pravidla:
+
+- **Jen od jednotlivců a jen na údržbu:** přes veřejný kanál uvedený v této sekci, výhradně na aktualizaci a kontrolu dat, opravy chyb a odpovědi na připomínky.
 - **Bez protislužby:** přispěvatelé nemají vliv na obsah, výběr dat ani pořadí práce a nedostávají nic na oplátku. Příspěvek od vyloučené strany se vrací.
-- **Veřejné vyúčtování:** jednou ročně projekt zveřejní, kolik přišlo, na co to šlo a co se vrátilo. Vyúčtování neuvádí jména jednotlivých přispěvatelů.
-- **Přispět jde i bez peněz:** oprava, připomínka, kontrola výpočtu nebo tip na nový zdroj pomáhají stejně. Jak na to, popisuje [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+- **Veřejné vyúčtování:** jednou ročně projekt zveřejní, kolik přišlo, na co to šlo, jak se peníze rozdělily mezi lidi, kteří se na údržbě podílejí, a co se vrátilo. Jména přispěvatelů neuvádí.
+
+Přispět jde už teď, a bez peněz: oprava, připomínka, kontrola výpočtu nebo tip na nový zdroj. Jak na to, popisuje [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## Přístupnost
 
