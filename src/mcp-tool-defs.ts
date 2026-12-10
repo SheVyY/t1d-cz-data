@@ -176,7 +176,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         include_details: {
           type: "boolean",
           description:
-            "Include column names, full Czech methodological notes, and CSV/JSON URLs (defaults to true when <= 8 datasets match).",
+            "Include column names, full Czech methodological notes, and CSV/JSON/Parquet URLs (defaults to true when <= 8 datasets match).",
         },
       },
     },
@@ -196,6 +196,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         available_in_public_registers: { type: "boolean" },
         do_not_fabricate: { type: "boolean" },
         known_data_gaps: { type: "array", items: { type: "object" } },
+        parquet_url_pattern: { type: "string" },
         total_matched: { type: "integer" },
         datasets: { type: "array", items: { type: "object" } },
       },

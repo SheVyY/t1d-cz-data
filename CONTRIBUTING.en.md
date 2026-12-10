@@ -17,7 +17,7 @@ This project is not meant to be a solo effort. I welcome every factual comment, 
 
 ### Path B: Data analysis without Node.js (data analysts and journalists)
 
-All 45 tables are already computed in `data/parquet/`, `data/processed/` (UTF-8 CSV) and in Excel (`data/excel/t1d-cz-prehled.xlsx` with 18 sheets and `data/excel/t1d-cz-data.xlsx` with 47 sheets, both with a `Slovníček sloupců` sheet that explains the columns). For a quick start, copy queries from [`examples/duckdb_queries.sql`](./examples/duckdb_queries.sql), [`examples/analyze_python.py`](./examples/analyze_python.py) or [`examples/analyze_r.R`](./examples/analyze_r.R).
+All 46 tables are already computed in `data/parquet/`, `data/processed/` (UTF-8 CSV) and in Excel (`data/excel/t1d-cz-prehled.xlsx` with 18 sheets and `data/excel/t1d-cz-data.xlsx` with 48 sheets, both with a `Slovníček sloupců` sheet that explains the columns). For a quick start, copy queries from [`examples/duckdb_queries.sql`](./examples/duckdb_queries.sql), [`examples/analyze_python.py`](./examples/analyze_python.py) or [`examples/analyze_r.R`](./examples/analyze_r.R).
 
 ### Path C: Local development in 2 minutes (developers)
 
@@ -32,7 +32,7 @@ pnpm validate       # tests + coverage floor + TypeScript + Prettier (about 15 s
 ```
 
 - **To change code, tests, documentation, the website (`docs/`) or charts, you do not need the raw ÚZIS data.** The processed tables are in the repository, so `pnpm validate` and `pnpm render:charts` run offline right away.
-- **Only when you change how raw ÚZIS, VZP or SÚKL registers are parsed:** run `pnpm refresh` (it downloads about 1.5 GB of official files into `.local/raw/`, roughly 750 MB for ÚZIS and VZP alone, at a polite pace and recomputes all 45 tables, the standards, the reports and the SVG charts). To check for source changes without downloading, use `pnpm probe:sources`.
+- **Only when you change how raw ÚZIS, VZP or SÚKL registers are parsed:** run `pnpm refresh` (it downloads about 1.5 GB of official files into `.local/raw/`, roughly 750 MB for ÚZIS and VZP alone, at a polite pace and recomputes all 46 tables, the standards, the reports and the SVG charts). To check for source changes without downloading, use `pnpm probe:sources`.
 - **When you change a schema in `src/schemas.ts`:** run `pnpm export:standards` (it regenerates CSVW, `datapackage.json`, `catalog.dcat.jsonld`, Parquet, Excel and `data/SHA256SUMS`).
 - **When you change a chart in `visualizations/*.vl.json`:** run `pnpm render:charts`.
 - **Live check of laws and external facts:** run `pnpm verify:sources` (it checks the current wording and the cited sections on `e-sbirka.gov.cz` and EUR-Lex, and the content of key external pages).

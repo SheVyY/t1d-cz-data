@@ -65,6 +65,9 @@ Při převzetí nebo citování dat prosím uveďte zpracování i primární zd
      věkových skupin (volný přístup, https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv).
      Provedené úpravy: jmenovatele pro míry na 100 000 obyvatel a věková standardizace podle
      European Standard Population 2013.
+   - Český statistický úřad (ČSÚ): DataStat OBY04BCR, úmrtnostní tabulky za ČR podle věku a pohlaví
+     (volný přístup, https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv). Provedené
+     úpravy: očekávaná úmrtí z pravděpodobností úmrtí qx pro výpočet SMR, věk 85+ vážen populací Px.
    - Zdroj: Státní ústav pro kontrolu léčiv (SÚKL), otevřená data eRecept (výdej léčivých přípravků
      podle okresů) a Databáze léčivých přípravků (DLP), https://opendata.sukl.gov.cz/katalog-otevrenych-dat,
      podmínky užití: https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat (uvést SÚKL jako zdroj,

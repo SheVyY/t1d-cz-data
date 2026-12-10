@@ -2,6 +2,7 @@
 // until someone decides which disclosure rule applies to it. The focused suites
 // (sdc-adversarial, prescribing-sdc-adversarial, procedures-sdc, diabetes-types-sdc) test how the
 // pipeline hides cells; this file only reads what was published and tries to undo the hiding.
+import { AGE_BAND_CLASSIFICATION } from "./sdc-all-tables-rules-age.ts";
 import { SEX_SPLIT_CLASSIFICATION } from "./sdc-all-tables-rules-sex.ts";
 import {
   ALL_SEXES,
@@ -52,6 +53,8 @@ export const OTHER_UNITS = new Set([
   "sites_per_1000_patients",
   "patients_per_year",
   "persons_per_month",
+  "expected_deaths",
+  "ratio",
 ]);
 // Numeric columns without a unit: codes, not measures.
 export const CODE_COLUMNS = new Set(["age_group_code"]);
@@ -115,6 +118,7 @@ const kraje = (groupBy: string[], minLines: number) => ({
 
 export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
   ...SEX_SPLIT_CLASSIFICATION,
+  ...AGE_BAND_CLASSIFICATION,
   "vzp-diabetes-devices": noPeople("VZP reimbursement catalogue: codes, prices and limits"),
   "vzp-reimbursement-changelog": noPeople("differences between two catalogue editions"),
   "t1d-clinics-by-region": noPeople("counts of care sites from the provider register"),
@@ -302,81 +306,6 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
         total: ALL_SEXES,
         columns: same(["baseline_patients", "observed_in_ndr", "with_pump", "with_any_sensor"]),
         minLines: 16 * 4,
-      },
-    ],
-  }),
-  "t1d-ndr-age-sex-tech": own(NDR, {
-    subsets: [
-      ...within([...NDR_TECH, "with_pump_and_cgm"], "patients"),
-      ...within(["with_cgm", "with_fgm"], "with_any_sensor"),
-      ["with_pump_and_cgm", "with_pump"],
-      ["with_pump_and_cgm", "with_cgm"],
-    ],
-    splits: [
-      {
-        name: "sexes add up to all",
-        groupBy: ["year", "age_band"],
-        parts: SEXES,
-        total: ALL_SEXES,
-        columns: same(["patients", ...NDR_TECH, "with_pump_and_cgm"]),
-        minLines: 8 * 6 * 6,
-      },
-      {
-        name: "band 0-19 equals the national youth cohort",
-        groupBy: ["year"],
-        parts: { sex: ["all"], age_band: ["0-19"] },
-        total: { table: "t1d-ndr-trends", where: { cohort: ["youth_0_19_insulin_only"] } },
-        columns: same(["patients", ...NDR_TECH]),
-        minLines: 8 * 5,
-      },
-      {
-        name: "bands to 39 add up to the national cohort to 39",
-        groupBy: ["year"],
-        parts: { sex: ["all"], age_band: ["0-19", "20-29", "30-39"] },
-        total: { table: "t1d-ndr-trends", where: { cohort: ["insulin_only_0_39"] } },
-        columns: same(["patients", ...NDR_TECH]),
-        minLines: 8 * 5,
-      },
-      {
-        name: "all bands add up to the national cohort",
-        groupBy: ["year"],
-        parts: { sex: ["all"] },
-        total: { table: "t1d-ndr-trends", where: { cohort: ["insulin_only_all"] } },
-        columns: same(["patients", ...NDR_TECH]),
-        minLines: 8 * 5,
-      },
-    ],
-  }),
-  "t1d-ndr-pediatric-age-bands": own(NDR, {
-    subsets: [
-      ...within([...NDR_TECH, "with_pump_and_cgm"], "patients"),
-      ...within(["with_cgm", "with_fgm"], "with_any_sensor"),
-      ["with_pump_and_cgm", "with_pump"],
-      ["with_pump_and_cgm", "with_cgm"],
-    ],
-    splits: [
-      {
-        name: "sexes add up to all",
-        groupBy: ["year", "age_band"],
-        parts: SEXES,
-        total: ALL_SEXES,
-        columns: same(["patients", ...NDR_TECH, "with_pump_and_cgm"]),
-        minLines: 11 * 4 * 6,
-      },
-      {
-        name: "five-year bands add up to band 0-19 by sex",
-        groupBy: ["year", "sex"],
-        total: { table: "t1d-ndr-age-sex-tech", where: { age_band: ["0-19"] } },
-        columns: same(["patients", ...NDR_TECH, "with_pump_and_cgm"]),
-        minLines: 8 * 3 * 6,
-      },
-      {
-        name: "five-year bands add up to the national youth cohort",
-        groupBy: ["year"],
-        parts: { sex: ["all"] },
-        total: { table: "t1d-ndr-trends", where: { cohort: ["youth_0_19_insulin_only"] } },
-        columns: same(["patients", ...NDR_TECH]),
-        minLines: 11 * 5,
       },
     ],
   }),

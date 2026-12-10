@@ -132,6 +132,7 @@ export type BuildExportPayload = {
   regionalRatesEsp?: TableRow[];
   districtRatesLatest?: TableRow[];
   onsetRatesByAgeSex?: TableRow[];
+  mortalitySmr?: TableRow[];
   specialtyProcs?: {
     rowsScanned: number;
     e10RowsMatched: number;

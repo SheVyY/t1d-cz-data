@@ -14,7 +14,7 @@ Act as an uncompromising QA engineer and verification guardian. A green test sui
 3. **No silent passes or partial coverage:**
    - Never guard required datasets with `if (!exists) continue;` in tests. Missing files must fail loudly.
    - Loop assertions must assert a lower bound on the number of items actually checked (for example `assert.ok(checked === DATASET_SCHEMAS.length)`).
-   - Cover all published tables in `DATASET_SCHEMAS` (45 tables), not a hand-picked subset, and guard cross-table mathematical invariants (`pediatric 4-band -> trends`, `age-sex -> trends`, `clinics-district -> region`, `max_q(quarterly) <= annual <= sum_q(quarterly)`, and exact row-level `pct_*` recalculation) plus `pnpm audit:raw` when `.local/raw/` is present.
+   - Cover all published tables in `DATASET_SCHEMAS` (46 tables), not a hand-picked subset, and guard cross-table mathematical invariants (`pediatric 4-band -> trends`, `age-sex -> trends`, `clinics-district -> region`, `max_q(quarterly) <= annual <= sum_q(quarterly)`, and exact row-level `pct_*` recalculation) plus `pnpm audit:raw` when `.local/raw/` is present.
 4. **Zero-state fresh-clone guarantee:** the entire offline verification suite (`pnpm validate`) must pass from a clean checkout containing **zero** `.local/` directory and zero network calls.
 5. **Real execution over static regexes:** prefer executing artifacts directly (real Parquet rows loaded via `hyparquet` into in-memory `node:sqlite`, `python3 -B -m py_compile`, `tsc --noEmit`, Vega-Lite compilation) over superficial string checks.
 

@@ -228,6 +228,17 @@
       "t1dFilter": "střední stav obyvatel k 1. 7. (IndicatorType=9379, POHL2=0) pro ČR, 14 krajů a 77 okresů v 18 pětiletých věkových pásmech ESP 2013"
     },
     {
+      "id": "csu-oby04bcr",
+      "name": "ČSÚ DataStat OBY04BCR: Úmrtnostní tabulky za ČR podle věku a pohlaví (1920–2025)",
+      "publisher": "Český statistický úřad (ČSÚ)",
+      "license": "Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138)",
+      "format": "csv",
+      "cadence": "ročně",
+      "fetchPolicy": "yearly",
+      "url": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
+      "t1dFilter": "roční pravděpodobnost úmrtí qx (IndicatorType=5500UT) pro jednoleté věky 0–84 let a Px-vážený průměr 85+ (9379UT) podle pohlaví v ČR (2010–2025) pro výpočet SMR přísné kohorty NDR"
+    },
+    {
       "id": "vzp-pzt-poukaz",
       "name": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05)",
       "publisher": "Všeobecná zdravotní pojišťovna ČR (VZP ČR)",

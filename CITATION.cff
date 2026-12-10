@@ -150,6 +150,11 @@ references:
       - name: "Český statistický úřad (ČSÚ)"
     url: "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
   - type: data
+    title: "Úmrtnostní tabulky za ČR podle věku a pohlaví (DataStat OBY04BCR)"
+    authors:
+      - name: "Český statistický úřad (ČSÚ)"
+    url: "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv"
+  - type: data
     title: "Úhradový katalog zdravotnických prostředků předepisovaných na poukaz (PZT, skupina 05)"
     authors:
       - name: "Všeobecná zdravotní pojišťovna ČR (VZP ČR)"

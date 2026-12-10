@@ -2,13 +2,13 @@
   "generatedAt": "2026-12-01T06:05:59.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
-    "datasetsCount": 45,
+    "datasetsCount": 46,
     "excelOverviewSheets": 18,
     "excelOverviewKb": 258,
-    "excelFullSheets": 47,
+    "excelFullSheets": 48,
     "chartsCount": 25,
     "svgCount": 50,
-    "sha256FilesCount": 240,
+    "sha256FilesCount": 245,
     "uzisOpenDatasets": 12,
     "uzisRegisters": 4,
     "sourceRowsByCounter": {
@@ -275,6 +275,20 @@
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
+      ]
+    },
+    {
+      "name": "t1d-ndr-mortality-smr",
+      "section": "1",
+      "excelSheetName": "1.18 Nadumrtnost SMR",
+      "titleCs": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025)",
+      "titleEn": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025)",
+      "rowCount": 132,
+      "timeRange": "2015–2025",
+      "sdcModeCs": "Vlastní agregace (< 5 SDC)",
+      "sourceIds": [
+        "uzis-nr-18-01",
+        "csu-oby04bcr"
       ]
     },
     {

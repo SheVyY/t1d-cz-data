@@ -318,6 +318,17 @@ t1d-ndr-adjunct-therapy,pct_any_adjunct,number,%,true,sdc_under_5,false,,Podíl 
 t1d-ndr-adjunct-therapy,pct_metformin,number,%,true,sdc_under_5,false,,Podíl výchozí kohorty s přídatným metforminem (%),uzis-nr-18-01
 t1d-ndr-adjunct-therapy,pct_sglt2,number,%,true,sdc_under_5,false,,Podíl výchozí kohorty s přídatným inhibitorem SGLT2 (%),uzis-nr-18-01
 t1d-ndr-adjunct-therapy,pct_glp1,number,%,true,sdc_under_5,false,,Podíl výchozí kohorty s přídatným GLP-1 RA / GIP-GLP-1 (%),uzis-nr-18-01
+t1d-ndr-mortality-smr,year,integer,calendar_year,false,none,true,,Kalendářní rok sledování (2015–2025),uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,age_band,string,,false,none,true,,"Věkové pásmo k 31. 12. (all, 0-39, 40-59, 60+)",uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,sex,string,,false,none,true,,"Pohlaví (all, male, female)",uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,suppression_flag,string,,false,none,false,,"Příznak ochrany malých buněk (< 5 SDC: none, partial, primary)",uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,prior_history_years,integer,years,false,none,false,,Počet předchozích let lékové historie v NR-18-01 před rokem Y (>= 5 od roku 2015),uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,patients,integer,unique_patients,true,sdc_under_5,false,,Počet osob v přísné kohortě jen na inzulinu se známým věkem a pohlavím spárovaným s ČSÚ OBY04BCR,uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,observed_deaths,integer,unique_patients,true,sdc_under_5,false,,"Pozorovaný počet úmrtí ze všech příčin v daném roce (rok_umrti === rok v NR-18-01; o 4,3–7,0 % méně než NR-18-02)",uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,expected_deaths,number,expected_deaths,true,sdc_under_5,false,,"Očekávaný počet úmrtí při úmrtnosti obecné populace ČR stejného věku, pohlaví a roku (součet qx z ČSÚ OBY04BCR)",uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,smr,number,ratio,true,sdc_under_5,false,,"Standardizovaný poměr úmrtnosti SMR = observed_deaths / expected_deaths (1,00 = úroveň obecné populace ČR)",uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,smr_ci_low,number,ratio,true,sdc_under_5,false,,Dolní mez 95% Byarova Poissonova intervalu spolehlivosti pro SMR,uzis-nr-18-01;csu-oby04bcr
+t1d-ndr-mortality-smr,smr_ci_high,number,ratio,true,sdc_under_5,false,,Horní mez 95% Byarova Poissonova intervalu spolehlivosti pro SMR,uzis-nr-18-01;csu-oby04bcr
 t1d-ndr-strict-insulin-only,year,integer,calendar_year,false,none,true,,Kalendářní rok (2010–2025),uzis-nr-18-01
 t1d-ndr-strict-insulin-only,age_band,string,,false,none,true,,"Věkové pásmo podle věku k 31. 12. (all = všechny věky, 0-19, 20-39, 40-59, 60+)",uzis-nr-18-01
 t1d-ndr-strict-insulin-only,sex,string,,false,none,true,,"Pohlaví (all = celkem, male = muži, female = ženy)",uzis-nr-18-01

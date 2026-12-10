@@ -64,6 +64,8 @@ export const UNIT_CS: Record<string, string> = {
   degrees_north: "stupně severní šířky (°N)",
   degrees_east: "stupně východní délky (°E)",
   vzp_catalogue_version: "číslo verze katalogu VZP",
+  expected_deaths: "očekávaná úmrtí podle úmrtnostních tabulek ČSÚ",
+  ratio: "poměr (pozorované / očekávané)",
 };
 
 export const CODELIST_LABEL_CS: Record<string, string> = {
@@ -76,6 +78,7 @@ export const CODELIST_LABEL_CS: Record<string, string> = {
   nzis_age_group: "Věková skupina NZIS (NRHZS)",
   age_band_ndr: "Věkové pásmo NDR",
   age_band_ndr_strict: "Věkové pásmo NDR (přísná kohorta jen na inzulinu)",
+  age_band_ndr_smr: "Věkové pásmo NDR pro SMR (0–39, 40–59, 60+)",
   age_band_hosp: "Věkové pásmo hospitalizací",
   region_nuts3: "Kraj ČR (NUTS-3)",
   district_lau1: "Okres ČR (LAU-1)",

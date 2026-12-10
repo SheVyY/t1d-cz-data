@@ -336,6 +336,16 @@ export function buildCodelistRows(): { codelist: string; code: string; label_cs:
       label_cs: label_cs!,
     })),
     ...[
+      ["all", "Všechny věky (t1d-ndr-mortality-smr)"],
+      ["0-39", "Děti a mladí dospělí 0–39 let (t1d-ndr-mortality-smr)"],
+      ["40-59", "Dospělí 40–59 let (t1d-ndr-mortality-smr)"],
+      ["60+", "Dospělí a senioři 60+ let (t1d-ndr-mortality-smr)"],
+    ].map(([code, label_cs]) => ({
+      codelist: "age_band_ndr_smr",
+      code: code!,
+      label_cs: label_cs!,
+    })),
+    ...[
       "0-4",
       "5-9",
       "10-14",

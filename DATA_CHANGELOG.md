@@ -4,9 +4,9 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 <!-- AUTO:LATEST_SNAPSHOT:START -->
 
-## Aktuální datový snímek (automaticky aktualizováno: 2026-12-01, otisk `e72867a6`)
+## Aktuální datový snímek (automaticky aktualizováno: 2026-12-01, otisk `bfba86f9`)
 
-- **Rozsah dat:** **45 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **118,30 mil. vstupních řádků**, **47 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 18 listů), **25 vektorových SVG grafů** (25 CZ + 25 EN) a **240 souborů** v `data/SHA256SUMS`.
+- **Rozsah dat:** **46 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **118,30 mil. vstupních řádků**, **48 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 18 listů), **25 vektorových SVG grafů** (25 CZ + 25 EN) a **245 souborů** v `data/SHA256SUMS`.
 - **Časové pokrytí registrů:** NDR `NR-18-01` 2010–2025, ČSÚ `OBY02D` 2010–2025, NRHOSP `NR-05-01` 1994–2024, 4znakové akutní `NR-04-40` 2010–2025, úhrady 7 pojišťoven `NR-04-30` 2021–2025, pomůcky `NR-04-82` 2024–2026.
 - **Poslední měsíční změna VZP sk. 05:** `v1151 → v1152` (+7 / -1 / ~1) (detail v [`reports/vzp-monthly-diff.md`](./reports/vzp-monthly-diff.md) a [`data/processed/vzp-reimbursement-changelog.csv`](./data/processed/vzp-reimbursement-changelog.csv)).
 
@@ -18,6 +18,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 | Datum      | VZP sk. 05       | Tabulek | Vstupních řádků | Otisk zdrojů | Výstupy                      |
 | ---------- | ---------------- | ------: | --------------: | ------------ | ---------------------------- |
+| 2026-12-01 | v1152 (+7/-1/~1) |      46 |     118,30 mil. | `bfba86f9`   | 25 grafů, 245 SHA256 souborů |
 | 2026-12-01 | v1152 (+7/-1/~1) |      45 |     118,30 mil. | `e72867a6`   | 25 grafů, 240 SHA256 souborů |
 | 2026-12-01 | v1152 (+7/-1/~1) |      43 |     118,30 mil. | `83ee202a`   | 25 grafů, 230 SHA256 souborů |
 | 2026-12-01 | v1152 (+7/-1/~1) |      43 |      82,83 mil. | `db0e5938`   | 25 grafů, 230 SHA256 souborů |

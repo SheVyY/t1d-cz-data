@@ -478,6 +478,20 @@
       "etag": "\"6aaa14a8-ba5718d\"",
       "fetchedAt": "2026-12-01T10:55:24.003Z"
     },
+    "csu-oby04bcr": {
+      "sourceId": "csu-oby04bcr",
+      "name": "ČSÚ DataStat OBY04BCR: Úmrtnostní tabulky za ČR podle věku a pohlaví (1920–2025)",
+      "publisher": "Český statistický úřad (ČSÚ)",
+      "license": "Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138)",
+      "filename": "csu-oby04bcr.csv",
+      "url": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
+      "finalUrl": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
+      "bytes": 28379980,
+      "sha256": "b9534272718a1b0292b9ac1ce2d2c6e53913624a78bfc5b5e82fd2424ab20dbf",
+      "lastModified": "Tue, 27 Oct 2026 05:01:03 GMT",
+      "etag": "\"6ae0300f-1b10b4c\"",
+      "fetchedAt": "2026-12-10T09:03:41.203Z"
+    },
     "vzp-pzt-poukaz": {
       "sourceId": "vzp-pzt-poukaz",
       "name": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05)",

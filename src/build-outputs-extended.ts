@@ -70,6 +70,9 @@ export function buildSqliteTableMap(
     ...(p.onsetRatesByAgeSex && p.onsetRatesByAgeSex.length > 0
       ? { "t1d-ndr-onset-rates-by-age-sex": p.onsetRatesByAgeSex }
       : {}),
+    ...(p.mortalitySmr && p.mortalitySmr.length > 0
+      ? { "t1d-ndr-mortality-smr": p.mortalitySmr }
+      : {}),
     ...(devicesMonthly.length > 0 ? { "t1d-devices-monthly": devicesMonthly } : {}),
     ...(p.specialtyProcs && p.specialtyProcs.rows.length > 0
       ? { "t1d-procedures-by-specialty": p.specialtyProcs.rows }
@@ -129,6 +132,18 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
         note: "Roční počty nových případů čistě na inzulinu a zástupné míry incidence na 100 000 obyvatel (ÚZIS NDR NR-18-01 po 5letém washoutu 2010–2014 + střední stav obyvatel ČSÚ OBY02D k 1. 7. daného roku, 2015–2024, 5letá věková pásma 0–59 let a pohlaví) s 95% Byarovými CI a < 5 SDC.",
       },
       p.onsetRatesByAgeSex
+    );
+  }
+  if (p.mortalitySmr && p.mortalitySmr.length > 0) {
+    await write(
+      "t1d-ndr-mortality-smr",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-18-01"),
+        sources: [srcUrl("uzis-nr-18-01"), srcUrl("csu-oby04bcr")].filter(Boolean),
+        note: "Standardizovaný poměr celkové úmrtnosti (SMR = O/E) přísné kohorty jen na inzulinu v NR-18-01 vůči úmrtnostním tabulkám ČSÚ OBY04BCR (qx, 2015–2025, prior_history_years >= 5, 95% Byar CI, < 5 SDC). Pozorovaná úmrtí z rok_umrti === rok jsou o 4,3–7,0 % nižší než NR-18-02; vymezení kohorty za celé období zvyšuje SMR v prvních letech, roky proto nesrovnávejte jako trend.",
+      },
+      p.mortalitySmr
     );
   }
   if (p.specialtyProcs && p.specialtyProcs.rows.length > 0) {

@@ -15,6 +15,7 @@ import {
 } from "./regions.ts";
 import { attachWilsonConfidenceIntervals } from "./stats.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
+import { StrictMortalityAccumulator, type RawStrictMortalityAgeCell } from "./mortality-smr.ts";
 import { AdjunctTherapyAccumulator, type NdrAdjunctTherapyRow } from "./uzis-ndr-adjunct.ts";
 import {
   summarizeClosedTransitionCohorts,
@@ -37,7 +38,7 @@ import {
   StrictInsulinOnlyAccumulator,
   type NdrStrictInsulinOnlyRow,
 } from "./uzis-ndr-strict.ts";
-import { buildSexSplitTables, type SexSplitTables } from "./uzis-ndr-sex.ts";
+import { buildSexSplitTables, emptySexSplit, type SexSplitTables } from "./uzis-ndr-sex.ts";
 import { finalizeTrendRows, NdrRowAccumulator, protectRegionRows } from "./uzis-ndr-rows.ts";
 import {
   applySecondaryDistrictSuppression,
@@ -254,12 +255,7 @@ function summarizeTransition(
   return out;
 }
 
-/**
- * Streams UZIS National Diabetes Register (`NR-18-01`, ~16M patient-years) in a single pass
- * and outputs 4 aggregated tables (trends, regions, 14-25 transition, 77 districts) with full
- * primary, complementary, secondary, and cross-table `< 5` statistical disclosure control.
- */
-export async function aggregateUzisNdr(filePath: string): Promise<{
+export type NdrAggregate = {
   rowsScanned: number;
   years: number[];
   byYearCohort: NdrYearRow[];
@@ -273,13 +269,44 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
   onsetByAge: NdrOnsetByAgeRow[];
   onsetByAgeAnnualRaw: ReturnType<OnsetByAgeAccumulator["rawAnnual"]>;
   strictInsulinOnly: NdrStrictInsulinOnlyRow[];
+  strictMortalityRaw: RawStrictMortalityAgeCell[];
   adjunctTherapy: NdrAdjunctTherapyRow[];
   regionEspAgeCounts: Map<string, number[]>;
   trendsBySex: SexSplitTables["trendsBySex"];
   byRegionSex: SexSplitTables["byRegionSex"];
   youthOnsetBySex: SexSplitTables["youthOnsetBySex"];
   sexAudit: SexSplitTables["report"];
-}> {
+};
+
+/** Empty result for builds without the NR-18-01 raw file, so every downstream table stays empty. */
+export function emptyNdrAggregate(): NdrAggregate {
+  return {
+    rowsScanned: 0,
+    years: [],
+    byYearCohort: [],
+    byRegionYearCohort: [],
+    transitionByAge: [],
+    transitionCohort: [],
+    byDistrictLatest: [],
+    byAgeSexTech: [],
+    youthOnsetByYear: [],
+    byPediatricAgeBand: [],
+    onsetByAge: [],
+    onsetByAgeAnnualRaw: [],
+    strictInsulinOnly: [],
+    strictMortalityRaw: [],
+    adjunctTherapy: [],
+    regionEspAgeCounts: new Map<string, number[]>(),
+    ...emptySexSplit(),
+  };
+}
+
+/**
+ * Streams UZIS National Diabetes Register (`NR-18-01`, ~16M patient-years) in a single pass
+ * and outputs 4 aggregated tables (trends, regions, 14-25 transition, 77 districts) with full
+ * primary, complementary, secondary, and cross-table `< 5` statistical disclosure control.
+ */
+export async function aggregateUzisNdr(filePath: string): Promise<NdrAggregate> {
   const rows = new NdrRowAccumulator();
   const districtBuckets = new Map<
     string,
@@ -301,6 +328,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
   const youthOnset = new YouthOnsetAccumulator();
   const onsetByAge = new OnsetByAgeAccumulator();
   const strictCohort = new StrictInsulinOnlyAccumulator();
+  const strictMortality = new StrictMortalityAccumulator();
   const adjunctCohort = new AdjunctTherapyAccumulator();
   // 18-band ESP 2013 age distribution per `(year, region_code)` for direct age standardization (#11).
   const regionEspAgeCounts = new Map<string, number[]>();
@@ -330,6 +358,15 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
       // Strict insulin-only & adjunct therapy cohorts need every record of every patient.
       const pid = intAt(row, h.get("id_pacient"));
       strictCohort.add(pid, year, ageRange, sexCode, atc.hasInsulin, atc.hasOralNonInsulin);
+      strictMortality.add(
+        pid,
+        year,
+        ageRange,
+        sexCode,
+        atc.hasInsulin,
+        atc.hasOralNonInsulin,
+        died
+      );
       adjunctCohort.add(pid, year, ageRange, rawAtc, atc.hasInsulin, atc.hasOralNonInsulin);
 
       const isYouth = ageRange !== null && ageRange.to <= 19;
@@ -504,6 +541,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<{
     onsetByAge: onsetByAgeRows,
     onsetByAgeAnnualRaw: onsetByAge.rawAnnual(sortedYears),
     strictInsulinOnly,
+    strictMortalityRaw: strictMortality.rawAgeSexCells(sortedYears),
     adjunctTherapy: adjunctCohort.finalize(sortedYears),
     regionEspAgeCounts,
     trendsBySex: sexSplit.trendsBySex,

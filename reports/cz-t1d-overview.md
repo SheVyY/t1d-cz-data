@@ -2,7 +2,7 @@
 
 Vygenerováno automaticky: **2026-12-01** · Licence zpracování: **CC BY 4.0** (primární zdroje: ÚZIS ČR, ČSÚ, VZP ČR a SÚKL) · [Pro lékaře](../docs/pro-lekare.md) · [Metodika](../METHODOLOGY.md).
 
-Nezávislé komunitní zpracování z 118,30 mil. vstupních řádků veřejných dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL (45 tabulek, 1994–2026) bez záruky úplnosti a bezchybnosti; interpretace zatím neprošly formální odbornou recenzí klinického diabetologa ani epidemiologa a neslouží jako lékařská ani právní rada. Připomínky a opravy vítány v [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues).
+Nezávislé komunitní zpracování z 118,30 mil. vstupních řádků veřejných dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL (46 tabulek, 1994–2026) bez záruky úplnosti a bezchybnosti; interpretace zatím neprošly formální odbornou recenzí klinického diabetologa ani epidemiologa a neslouží jako lékařská ani právní rada. Připomínky a opravy vítány v [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues).
 
 > **Metodická zásada ÚZIS (NRHZS):** Počty unikátních pacientů se nikdy nesčítají napříč různými kódy, podkódy `E100`–`E109`, léky, odbornostmi ani doklady. Na eReceptech (`doklad 10`, `NR-04-80`) diagnóza chybí zhruba u 84,5 % pacientů, zatímco na poukazech sk. 05 (`doklad 13`, `NR-04-82`) je vyplněna v 99,999 % záznamů; proto uvádíme odděleně celostátní věkové pohledy a explicitní řezy `E10`. Pouze šest předagregovaných tabulek z `NR-04-82` a `NR-04-80` zachovává původní granularitu ÚZIS včetně malých buněk `1–4`; tabulky výkonů a odborností (`NR-04-77`, `NR-04-78`, `NR-04-79`), všechny vlastní agregace (`NR-18-01`, `NR-05-01`, `NR-04-40`, `NR-04-46`, `NR-04-68`, SÚKL) a přehled typů diabetu buňky `1–4` skrývají (`< 5` SDC), zatímco `NR-04-30` uvádí koruny a balení. Viz `METHODOLOGY.md`.
 
@@ -703,6 +703,7 @@ Poznámka: data za rok **2026** jsou zatím předběžná (uzavřeno po Q2).
 | `uzis-nr-04-68`           | Thu, 22 Oct 2026 06:24:09 GMT | `4cf63cb9f72896b3` |
 | `uzis-nr-01-06`           | Tue, 01 Dec 2026 06:05:59 GMT | `e13480083557c99a` |
 | `csu-oby02d`              | Wed, 16 Sep 2026 04:01:44 GMT | `882200b3273c913e` |
+| `csu-oby04bcr`            | Tue, 27 Oct 2026 05:01:03 GMT | `b9534272718a1b02` |
 | `vzp-pzt-poukaz`          | Mon, 30 Nov 2026 11:12:09 GMT | `f77958f2a41f4076` |
 | `vzp-pzt-prev`            | Fri, 30 Oct 2026 11:02:12 GMT | `b2d9137eb6552040` |
 | `vzp-pzt-2025`            | Wed, 22 Jan 2025 12:18:07 GMT | `c726d74cc6bae68a` |

@@ -308,6 +308,31 @@ async function createSyntheticRawFixtures(tmpRoot: string) {
   }
   await writeFile(path.join(rawDir, "csu-oby02d.csv"), `${csuLines.join("\n")}\n`);
 
+  // 7d2. Synthetic CSU DataStat OBY04BCR (national life tables qx & Px for 2018-2025)
+  const lifeLines = [
+    '"Ukazatel","IndicatorType","Věk (roky)","VEK1UT","Pohlaví","POHZM","Roky","CasRC","Stát","Uz0A","Hodnota","MJ_TEXT","MJ_SYMBOL"',
+  ];
+  for (let yr = 2018; yr <= 2025; yr++) {
+    for (const [pohl, pohlLabel] of [
+      ["1", "muži"],
+      ["2", "ženy"],
+    ] as const) {
+      for (const age of [10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 25, 65, 85]) {
+        const vek1 = `410${String(age).padStart(3, "0")}610${String(age + 1).padStart(3, "0")}000`;
+        const qx = age >= 85 ? "0.10" : age >= 60 ? "0.02" : "0.001";
+        lifeLines.push(
+          `"Pravděpodobnost úmrtí (qx)","5500UT","${age}","${vek1}","${pohlLabel}","${pohl}","${yr}","${yr}","Česko","CZ","${qx}","bez","bez"`
+        );
+        if (age >= 85) {
+          lifeLines.push(
+            `"Počet obyvatel (Px)","9379UT","${age}","${vek1}","${pohlLabel}","${pohl}","${yr}","${yr}","Česko","CZ","10000","osoba","os."`
+          );
+        }
+      }
+    }
+  }
+  await writeFile(path.join(rawDir, "csu-oby04bcr.csv"), `${lifeLines.join("\n")}\n`);
+
   // 7e. Synthetic UZIS NR-04-78 (procedures by specialty for E10)
   const nr78Lines = [
     '"rok","kod","diagnoza","odbornost","body","KC","mnozstvi","pocet_pacientu","pocet_kontaktu"',
@@ -452,6 +477,12 @@ async function createSyntheticRawFixtures(tmpRoot: string) {
     "csu-oby02d": {
       file: "csu-oby02d.csv",
       url: "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
+      publisher: "ČSÚ",
+      license: "Volný přístup",
+    },
+    "csu-oby04bcr": {
+      file: "csu-oby04bcr.csv",
+      url: "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
       publisher: "ČSÚ",
       license: "Volný přístup",
     },

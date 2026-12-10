@@ -4,7 +4,7 @@
   "publication_date": "2026-12-08",
   "upload_type": "dataset",
   "access_right": "open",
-  "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v České republice z 12 otevřených sad ze 4 registrů ÚZIS ČR (NDR NR-18-01 2010–2025 od Benešová K. a kol., ISSN 2695-0340 pod CC BY 4.0; NRHZS NR-04-82/80/79/77/78/68/46, 4znakové akutní hospitalizace NR-04-40 2010–2025 od Kyseľová A., Menšíková K. a kol. a úhrady pomůcek po 7 pojišťovnách NR-04-30 2021–2025 od Vysoudil M. a kol., ISSN 2695-0340 pod CC BY 4.0; NRHOSP NR-05-01 1994–2024 od Davidová H. a kol., ISSN 2695-0340 pod CC BY 4.0; NRPZS NR-01-06), demografické sady ČSÚ (DataStat OBY02D), provozního úhradového katalogu VZP ČR (skupina 05) a otevřených dat SÚKL (výdej eRecept a Databáze léčivých přípravků DLP; zdroj: Státní ústav pro kontrolu léčiv). Publikováno ve formátech CSV, JSON, Apache Parquet, Excel (.xlsx), Frictionless Data Package v2, W3C CSVW, NKOD DCAT-AP-CZ 2024-05-28, HealthDCAT-AP a Vega-Lite v6. Dvojí licence: dokumentace, reporty, vizualizace, přidaná klasifikace a tabulky odvozené z NR-18-01, NR-05-01, NR-04-40 a NR-04-30 pod CC BY 4.0 (viz data/LICENSE.md), primární volně přístupné tabulky ÚZIS/ČSÚ/VZP bez autorskoprávního zamykání, tabulky SÚKL podle podmínek užití SÚKL (uvést zdroj, nezměnit význam dat) a zdrojový kód pod MIT (viz LICENSE). Bez osobních údajů pacientů.",
+  "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v České republice z 12 otevřených sad ze 4 registrů ÚZIS ČR (NDR NR-18-01 2010–2025 od Benešová K. a kol., ISSN 2695-0340 pod CC BY 4.0; NRHZS NR-04-82/80/79/77/78/68/46, 4znakové akutní hospitalizace NR-04-40 2010–2025 od Kyseľová A., Menšíková K. a kol. a úhrady pomůcek po 7 pojišťovnách NR-04-30 2021–2025 od Vysoudil M. a kol., ISSN 2695-0340 pod CC BY 4.0; NRHOSP NR-05-01 1994–2024 od Davidová H. a kol., ISSN 2695-0340 pod CC BY 4.0; NRPZS NR-01-06), demografické sady ČSÚ (DataStat OBY02D a úmrtnostní tabulky OBY04BCR), provozního úhradového katalogu VZP ČR (skupina 05) a otevřených dat SÚKL (výdej eRecept a Databáze léčivých přípravků DLP; zdroj: Státní ústav pro kontrolu léčiv). Publikováno ve formátech CSV, JSON, Apache Parquet, Excel (.xlsx), Frictionless Data Package v2, W3C CSVW, NKOD DCAT-AP-CZ 2024-05-28, HealthDCAT-AP a Vega-Lite v6. Dvojí licence: dokumentace, reporty, vizualizace, přidaná klasifikace a tabulky odvozené z NR-18-01, NR-05-01, NR-04-40 a NR-04-30 pod CC BY 4.0 (viz data/LICENSE.md), primární volně přístupné tabulky ÚZIS/ČSÚ/VZP bez autorskoprávního zamykání, tabulky SÚKL podle podmínek užití SÚKL (uvést zdroj, nezměnit význam dat) a zdrojový kód pod MIT (viz LICENSE). Bez osobních údajů pacientů.",
   "creators": [
     {
       "name": "Hozák, Sebastian"
@@ -129,6 +129,11 @@
     },
     {
       "identifier": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
       "relation": "isDerivedFrom",
       "resource_type": "dataset"
     },

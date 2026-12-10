@@ -2157,6 +2157,98 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     ],
   },
   {
+    name: "t1d-ndr-mortality-smr",
+    excelSheetName: "1.18 Nadumrtnost SMR",
+    titleCs:
+      "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025)",
+    titleEn:
+      "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025)",
+    descriptionCs:
+      "Roční celková úmrtnost přísné kohorty jen na inzulinu v NR-18-01 (bez neinzulinových antidiabetik od roku 2010, start inzulinu do 1 roku, prior_history_years >= 5) porovnaná s očekávanými úmrtími podle oficiálních úmrtnostních tabulek ČSÚ OBY04BCR (roční pravděpodobnost úmrtí qx pro jednoleté věky 0–84 let a Px-vážený průměr 85+ podle pohlaví) jako poměr SMR = O/E s 95% Byarovými Poissonovými CI pro pásma all, 0-39, 40-59 a 60+ a pohlaví.",
+    methodologyNoteCs:
+      "Nepřímá standardizace (SMR = observed_deaths / expected_deaths): pro každou osobu v přísné kohortě jen na inzulinu (se známým jednoletým věkem či 85+ a pohlavím 1/2) se přičítá roční pravděpodobnost úmrtí qx (IndicatorType 5500UT) z úmrtnostních tabulek ČSÚ OBY04BCR pro týž rok, věk a pohlaví (u 85+ váženo populací Px 9379UT). DVĚ ZKRESLENÍ OPAČNÝM SMĚREM: observed_deaths vychází z příznaku rok_umrti === rok v NR-18-01, který zachycuje jen zemřelé se záznamem v registru v samotném roce úmrtí (o 4,3–7,0 % méně než celková úmrtnost NR-18-02), což SMR snižuje. Přísná kohorta se ale vymezuje za celé období 2010–2025: kdo zemřel, už nemůže být později vyřazen kvůli neinzulinovému antidiabetiku, kdežto přeživší ano, což SMR zvyšuje, nejvíc v prvních letech. Roky proto nesrovnávejte jako trend. Na rozdíl od prvotní příčiny smrti E10 (NR-06-34) jde o celkovou úmrtnost ze všech příčin (vč. kardiovaskulárních). Ve věku 60+ kohorta obsahuje i starší pacienty s inzulinovaným T2D (čistší odhad T1D poskytuje pásmo 0–39 a 40–59 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4 u observed_deaths i patients, rozdíly 1–4, párově obě pohlaví i sekundární věkové pásmo proti součtu all.",
+    sourceIds: ["uzis-nr-18-01", "csu-oby04bcr"],
+    primaryKey: ["year", "age_band", "sex"],
+    fields: [
+      {
+        name: "year",
+        type: "integer",
+        unit: "calendar_year",
+        descriptionCs: "Kalendářní rok sledování (2015–2025)",
+      },
+      {
+        name: "age_band",
+        type: "string",
+        descriptionCs: "Věkové pásmo k 31. 12. (all, 0-39, 40-59, 60+)",
+      },
+      { name: "sex", type: "string", descriptionCs: "Pohlaví (all, male, female)" },
+      {
+        name: "suppression_flag",
+        type: "string",
+        descriptionCs: "Příznak ochrany malých buněk (< 5 SDC: none, partial, primary)",
+      },
+      {
+        name: "prior_history_years",
+        type: "integer",
+        unit: "years",
+        descriptionCs:
+          "Počet předchozích let lékové historie v NR-18-01 před rokem Y (>= 5 od roku 2015)",
+      },
+      {
+        name: "patients",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Počet osob v přísné kohortě jen na inzulinu se známým věkem a pohlavím spárovaným s ČSÚ OBY04BCR",
+      },
+      {
+        name: "observed_deaths",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Pozorovaný počet úmrtí ze všech příčin v daném roce (rok_umrti === rok v NR-18-01; o 4,3–7,0 % méně než NR-18-02)",
+      },
+      {
+        name: "expected_deaths",
+        type: "number",
+        nullable: true,
+        unit: "expected_deaths",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Očekávaný počet úmrtí při úmrtnosti obecné populace ČR stejného věku, pohlaví a roku (součet qx z ČSÚ OBY04BCR)",
+      },
+      {
+        name: "smr",
+        type: "number",
+        nullable: true,
+        unit: "ratio",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Standardizovaný poměr úmrtnosti SMR = observed_deaths / expected_deaths (1,00 = úroveň obecné populace ČR)",
+      },
+      {
+        name: "smr_ci_low",
+        type: "number",
+        nullable: true,
+        unit: "ratio",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Dolní mez 95% Byarova Poissonova intervalu spolehlivosti pro SMR",
+      },
+      {
+        name: "smr_ci_high",
+        type: "number",
+        nullable: true,
+        unit: "ratio",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Horní mez 95% Byarova Poissonova intervalu spolehlivosti pro SMR",
+      },
+    ],
+  },
+  {
     name: "t1d-ndr-strict-insulin-only",
     excelSheetName: "1.12 Prisna kohorta inzulin",
     titleCs:

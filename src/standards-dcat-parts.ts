@@ -148,7 +148,11 @@ export function dcatTemporal(
       konec: temporalEndOverride ?? "2025-12-31",
     };
   }
-  if (name === "t1d-ndr-pediatric-age-bands" || name === "t1d-ndr-adjunct-therapy") {
+  if (
+    name === "t1d-ndr-pediatric-age-bands" ||
+    name === "t1d-ndr-adjunct-therapy" ||
+    name === "t1d-ndr-mortality-smr"
+  ) {
     return {
       začátek: temporalStartOverride ?? "2015-01-01",
       konec: temporalEndOverride ?? "2025-12-31",
