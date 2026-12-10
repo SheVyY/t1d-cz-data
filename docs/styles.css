@@ -5265,3 +5265,17 @@ dialog.mobile-sheet::backdrop {
     display: none;
   }
 }
+
+/* Chart hover cards are injected by vega-embed with a white fill, so they follow the theme here. */
+html[data-theme="dark"] #vg-tooltip-element {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #vg-tooltip-element {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--rule-strong);
+  }
+}

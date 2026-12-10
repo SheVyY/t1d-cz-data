@@ -145,8 +145,20 @@ function swapConfigInk(cfg) {
 function shortenCompactLabels(node) {
   const mark = node.mark;
   const markType = typeof mark === "object" ? mark.type : mark;
+  // Chart 18 hidden-years note sits on the 0-4 line at phone width; lift it into the empty band above.
+  const note = node.data?.values;
+  if (
+    markType === "text" &&
+    Array.isArray(note) &&
+    note.length === 1 &&
+    note[0].year === 2018 &&
+    note[0].y === 82
+  ) {
+    node.data = { ...node.data, values: [{ ...note[0], y: 96 }] };
+  }
   if (markType !== "text" || !Array.isArray(node.transform)) return;
   const inBar = typeof mark === "object" && String(mark.color).toLowerCase() === "#ffffff";
+  const inAvgLabel = typeof mark === "object" && mark.align === "right" && mark.dy === 175;
   node.transform = node.transform.map((t) => {
     if (inBar && typeof t?.calculate === "string") {
       return { ...t, calculate: t.calculate.replace(/ \+ ' mld\.'/, "") };
@@ -155,8 +167,27 @@ function shortenCompactLabels(node) {
     if (typeof t?.filter === "string" && /datum\.share >= 0\.07/.test(t.filter)) {
       return { ...t, filter: t.filter.replace("datum.share >= 0.07", "datum.share >= 0.1") };
     }
+    // Two-line callout, lifted above the first marker, so it clears the rising line and the last total.
+    if (t?.as === "real_callout" && typeof t.calculate === "string") {
+      return { ...t, calculate: `[${t.calculate.replace(/: ' \+ /, "', ")}]` };
+    }
+    // The long right-aligned average label runs over the y-axis names: split it after the colon.
+    if (inAvgLabel && t?.as === "label" && typeof t.calculate === "string") {
+      return { ...t, calculate: `[${t.calculate.replace(/: ' \+ /, ":', ")}]` };
+    }
+    // Bar-end total plus child count is too wide for the space right of the bar: break before the bracket and before the age group.
+    if (t?.as === "strict_label" && typeof t.calculate === "string") {
+      return {
+        ...t,
+        calculate: `[${t.calculate.replace(/ \+ ' \(/, ", '(").replace(/ \+ ' (děti|youth) /, ", '$1 ")}]`,
+      };
+    }
     return t;
   });
+  if (inAvgLabel) node.mark = { ...mark, dy: mark.dy - 10 };
+  if (typeof mark === "object" && mark.align === "left" && mark.dy === -14 && mark.dx === -18) {
+    node.mark = { ...mark, dy: -30 };
+  }
 }
 
 function adaptNodeEncoding(
@@ -199,7 +230,8 @@ function adaptNodeEncoding(
               orient: "bottom",
               direction: "vertical",
               columns: 1,
-              labelLimit: Math.max(140, mountWidth - 44),
+              // Vega pushes a label that ends past the plot width back over its swatch, so cap it there.
+              labelLimit: Math.max(100, Math.min(mountWidth - 44, plotAvail - 24)),
               titleLimit: Math.max(140, mountWidth - 44),
             };
           }
