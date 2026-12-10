@@ -186,15 +186,15 @@ In **Zed**, register the same command under `"context_servers"` (and enable `t1d
 
 ## Repository map, 45 tables, and documentation
 
-| Folder                                                                    | Contents                                                                                                      | Audience                          |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| [`data/excel/`](./data/README.md)                                         | 2 ready-to-open Excel workbooks with column glossary: **Overview (18 sheets)** + **Full (47 sheets)**         | Clinicians, journalists, families |
-| [`reports/`](./reports/README.md)                                         | Generated Markdown summaries (`cz-t1d-overview.md` + monthly VZP diff)                                        | Readers & media                   |
-| [`visualizations/`](./visualizations/README.md)                           | All 25 publication-ready `.svg` charts and Vega-Lite specs                                                    | Articles, talks, reports          |
-| [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md) | 45 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                            | Data analysts & researchers       |
-| `docs/`                                                                   | 4-page static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt) | Web contributors & AI agents      |
-| `scripts/mcp-server.ts`, `workers/mcp/`                                   | Read-only MCP server (`MCP 2025-06-18`) with 8 tools (STDIO, HTTP, Worker)                                    | AI assistants, IDEs, journalists  |
-| `src/`, `scripts/`, `tests/`                                              | Node 26 streaming pipeline and automated test suite                                                           | Software developers               |
+| Folder                                                                                      | Contents                                                                                                      | Audience                          |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| [`data/excel/`](./data/README.md)                                                           | 2 ready-to-open Excel workbooks with column glossary: **Overview (18 sheets)** + **Full (47 sheets)**         | Clinicians, journalists, families |
+| [`reports/`](./reports/README.md)                                                           | Generated Markdown summaries (`cz-t1d-overview.md` + monthly VZP diff)                                        | Readers & media                   |
+| [`visualizations/`](./visualizations/README.md)                                             | All 25 publication-ready `.svg` charts and Vega-Lite specs                                                    | Articles, talks, reports          |
+| [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md)                   | 45 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                            | Data analysts & researchers       |
+| [`docs/`](./docs/README.md)                                                                 | 4-page static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt) | Web contributors & AI agents      |
+| [`scripts/mcp-server.ts`](./scripts/README.md), [`workers/mcp/`](./workers/mcp/README.md)   | Read-only MCP server (`MCP 2025-06-18`) with 8 tools (STDIO, HTTP, Worker)                                    | AI assistants, IDEs, journalists  |
+| [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Node 26 streaming pipeline and domain-organized automated test suite                                          | Software developers               |
 
 _CSV tip:_ prefer Apache Parquet (`data/parquet/`) to preserve column types and leading zeros (`vzp_code`, `document_type`, `procedure_code`), or import those CSV columns as text.
 
