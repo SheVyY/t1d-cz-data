@@ -15,6 +15,7 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
     "src/mcp-clinical-caveats.ts",
     "src/mcp-geo.ts",
     "src/mcp-helpers.ts",
+    "src/mcp-market-clinics.ts",
     "src/mcp-market-tools.ts",
     "src/mcp-query-tool.ts",
     "src/mcp-tools.ts",

@@ -30,8 +30,8 @@ import {
   type McpToolResult,
 } from "./mcp-helpers.ts";
 import { toolQueryDataset } from "./mcp-query-tool.ts";
+import { toolFindClinics } from "./mcp-market-clinics.ts";
 import {
-  toolFindClinics,
   toolGetSuklDispensing,
   toolGetVzpChangelog,
   toolSearchVzpDevices,
