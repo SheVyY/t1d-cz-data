@@ -1,5 +1,6 @@
 // Mobile/tablet shell controller for t1d-cz-data:
-// - Sister dark mode (zero passive localStorage writes on load; writes only on active click)
+// - Light/dark switch: a saved choice forces it via data-theme on <html>; with nothing saved the site follows
+//   the device. Only two options: a third "system" one confused people. Zero localStorage writes on load.
 // - Native <dialog> "More" bottom sheet on phones (< 768px)
 // - Active bottom-nav smooth scroll-to-top and mobile default collapse for long methodology blocks
 export { openPickerSheet } from "./picker-sheet.mjs";
@@ -52,7 +53,7 @@ export function isDarkTheme() {
 
 function syncThemeUi(isEn) {
   const dark = isDarkTheme();
-  const pref = getThemePreference();
+  const metaColor = dark ? "#0b141a" : "#faf9f6";
 
   for (const btn of document.querySelectorAll("[data-theme-toggle]")) {
     btn.setAttribute("aria-pressed", dark ? "true" : "false");
@@ -73,7 +74,14 @@ function syncThemeUi(isEn) {
 
   for (const optBtn of document.querySelectorAll("[data-theme-choice]")) {
     const choice = optBtn.getAttribute("data-theme-choice");
-    optBtn.setAttribute("aria-pressed", choice === pref ? "true" : "false");
+    optBtn.setAttribute("aria-pressed", choice === (dark ? "dark" : "light") ? "true" : "false");
+  }
+
+  // One meta colour for the browser bar, so it matches a saved choice that differs from the device.
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  if (document.documentElement.dataset.theme) {
+    metas.forEach((m, i) => (i === 0 ? m.setAttribute("content", metaColor) : m.remove()));
+    metas[0]?.removeAttribute("media");
   }
 }
 
@@ -90,21 +98,13 @@ function notifyThemeChange() {
 }
 
 export function setThemePreference(pref, { isEn = false, announceStatus } = {}) {
-  const normalized = pref === "light" || pref === "dark" ? pref : "system";
+  const normalized = pref === "dark" ? "dark" : "light";
   try {
-    if (normalized === "system") {
-      window.localStorage.removeItem(THEME_KEY);
-    } else {
-      window.localStorage.setItem(THEME_KEY, normalized);
-    }
+    window.localStorage.setItem(THEME_KEY, normalized);
   } catch {
     // Ignore storage errors in private browsing modes.
   }
-  if (normalized === "system") {
-    delete document.documentElement.dataset.theme;
-  } else {
-    document.documentElement.dataset.theme = normalized;
-  }
+  document.documentElement.dataset.theme = normalized;
   syncThemeUi(isEn);
   notifyThemeChange();
   if (typeof announceStatus === "function") {
@@ -113,13 +113,9 @@ export function setThemePreference(pref, { isEn = false, announceStatus } = {}) 
         ? isEn
           ? "Dark theme active."
           : "Tmavý režim zapnut."
-        : normalized === "light"
-          ? isEn
-            ? "Light theme active."
-            : "Světlý režim zapnut."
-          : isEn
-            ? "Theme follows system setting."
-            : "Vzhled se řídí nastavením systému.";
+        : isEn
+          ? "Light theme active."
+          : "Světlý režim zapnut.";
     announceStatus(msg);
   }
 }
@@ -274,7 +270,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
     ul.appendChild(li);
   }
 
-  // Quiet appearance 3-way selector tucked at the bottom after links.
+  // Quiet appearance light/dark selector tucked at the bottom after links.
   const themeGroup = document.createElement("div");
   themeGroup.className = "sheet-section sheet-section-theme";
   const themeLbl = document.createElement("p");
@@ -287,12 +283,10 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
 
   const choices = isEn
     ? [
-        ["system", "System"],
         ["light", "Light"],
         ["dark", "Dark"],
       ]
     : [
-        ["system", "Systém"],
         ["light", "Světlý"],
         ["dark", "Tmavý"],
       ];

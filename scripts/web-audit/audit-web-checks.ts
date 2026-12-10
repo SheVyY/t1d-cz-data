@@ -31,7 +31,7 @@ export async function runMobileInteractiveChecks(
   vpName: string,
   counts: AuditCounts
 ): Promise<void> {
-  // 1. Mobile More sheet + scroll-lock + theme toggle + System clear + Escape focus return.
+  // 1. Mobile More sheet + scroll-lock + theme toggle + back to light + Escape focus return.
   await page.click("[data-mobile-sheet-open]");
   await assertOpenDialogContract(page, "mobile-more-sheet", vpName);
   await page.click('[data-theme-choice="dark"]');
@@ -46,11 +46,14 @@ export async function runMobileInteractiveChecks(
     undefined,
     { timeout: 5000 }
   );
-  await page.click('[data-theme-choice="system"]');
+  await page.click('[data-theme-choice="light"]');
   await page.waitForFunction(
     () => {
       const g = globalThis as unknown as BrowserEnv;
-      return g.window.localStorage.length === 0 && !g.document.documentElement.dataset.theme;
+      return (
+        g.window.localStorage.getItem("t1d-cz-data-theme") === "light" &&
+        g.document.documentElement.dataset.theme === "light"
+      );
     },
     undefined,
     { timeout: 5000 }

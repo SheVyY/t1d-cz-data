@@ -92,7 +92,7 @@ function adaptDarkMark(node) {
         mark.stroke = "#0b141a";
       }
     }
-    if (mType === "text" || mType === "rule") {
+    if (mType === "text" || mType === "rule" || mType === "line" || mType === "point") {
       // Keep dark ink inside light choropleth polygons (#0f172a), but invert outside Prague callout labels in dark mode.
       const isPragueCallout =
         Array.isArray(node.transform) &&
@@ -119,6 +119,15 @@ function adaptDarkMark(node) {
         if (mapped) mark.stroke = mapped;
       }
     }
+  }
+}
+
+function swapConfigInk(cfg) {
+  for (const [k, v] of Object.entries(cfg)) {
+    if (typeof v === "string") {
+      const mapped = DARK_INK_SWAP.get(v.toLowerCase());
+      if (mapped && /color$/i.test(k)) cfg[k] = mapped;
+    } else if (v && typeof v === "object") swapConfigInk(v);
   }
 }
 
@@ -391,6 +400,8 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
     : Math.max(180, safeW - 64);
 
   adaptNodeEncoding(clone, { isCompact, isDark, mountWidth: safeW, yLabelLimit, plotAvail });
+  // The spec's own axis/legend ink is dark slate and would beat the dark theme config.
+  if (isDark && clone.config) swapConfigInk(clone.config);
 
   if (isVconcat) {
     const hasMaps = clone.vconcat.some(isMapNode);
