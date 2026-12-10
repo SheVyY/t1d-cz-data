@@ -156,3 +156,5 @@ Zjištěno 10. 12. 2026 z hlaviček `Last-Modified` a výpisů složek, nic se n
 | `csu-oby02d`, `csu-oby04bcr`         | podzim, v 6:01 pražského času                                           | odhad z 1 pozorování: 16. 9. a 27. 10. 2026                                    |
 
 Kontrola každých 6 hodin tomu stačí: měsíční soubor ÚZIS zachytí 11 minut po vydání, ostatní do 6 hodin. Hustší kontroly by u měsíčních a ročních dat nic nezměnily.
+
+U čtyř měsíčních zdrojů (první čtyři řádky tabulky) denní kontrola hlídá i opak: když nový soubor nevyjde do 35 dní u `uzis-nr-01-06` nebo do 40 dní u ostatních, otevře úkol. Lhůty jsou v `src/source-overdue.ts`.

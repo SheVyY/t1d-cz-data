@@ -76,22 +76,38 @@ test("missingVzpYear asks for last year's closing snapshot in any year", () => {
 });
 
 test("renderWatchIssue is null when all is known and lists each finding with a checklist", () => {
-  assert.equal(renderWatchIssue({ problems: [], revised: [], unknown: [], vzpYear: null }), null);
+  assert.equal(
+    renderWatchIssue({ problems: [], overdue: [], revised: [], unknown: [], vzpYear: null }),
+    null
+  );
   const body = renderWatchIssue({
     problems: ["uzis-nr-04-82: HTTP 404"],
+    overdue: ["`sukl-dlp`: nejnovější soubor je z 27. 11. 2026"],
     revised: ["vzp-pzt-2025"],
     unknown: [`${BASE}/NR-04-82/Archiv/Otevrena-data-NR-04-82-2027.csv.gz`],
     vzpYear: 2026,
   });
   assert.ok(body);
-  const parts = ["## Zdroj", "## Zmrazený", "## Nové soubory", "## Číselník VZP"];
+  const parts = [
+    "## Zdroj neodpovídá",
+    "## Zdroj nevyšel",
+    "## Zmrazený",
+    "## Nové soubory",
+    "## Číselník VZP",
+  ];
   for (const part of parts) {
     assert.ok(body.includes(part), part);
   }
   assert.match(body, /`vzp-pzt-2026`/);
   assert.match(body, /- \[ \] /);
   assert.ok(!body.includes("—"), "bez dlouhé pomlčky");
-  const onlyVzp = renderWatchIssue({ problems: [], revised: [], unknown: [], vzpYear: 2030 });
+  const onlyVzp = renderWatchIssue({
+    problems: [],
+    overdue: [],
+    revised: [],
+    unknown: [],
+    vzpYear: 2030,
+  });
   assert.ok(onlyVzp && !onlyVzp.includes("## Zdroj") && onlyVzp.includes("vzp-pzt-2030"));
 });
 
