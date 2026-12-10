@@ -41,6 +41,7 @@ import {
   translateProvenanceField,
   translateRegionName,
 } from "./explorer-logic.mjs";
+import { initMobileText } from "./mobile-text.mjs";
 import { initMobileShell, isDarkTheme, onThemeChange, openPickerSheet } from "./mobile-shell.mjs";
 import {
   initDevicesPaneSwitcher,
@@ -149,6 +150,7 @@ const geoJsonCache = new Map();
 let activeChartGroup = "featured";
 
 initMobileShell({ isEn: IS_EN, rootPrefix: ROOT_PREFIX, announceStatus });
+initMobileText({ isEn: IS_EN });
 const citationModal = initCitationModal({ isEn: IS_EN, announceStatus });
 const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
 

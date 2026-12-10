@@ -5224,3 +5224,44 @@ dialog.mobile-sheet::backdrop {
     display: block !important;
   }
 }
+
+/* Phone text relief (mobile-text.mjs): short intro, one key number, the rest behind a toggle */
+.text-more {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .chart-deck:not(.is-open) {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .chart-deck + .text-more {
+    margin-top: -12px;
+  }
+  .chart-stats:not(.is-open) li:nth-child(n + 2) {
+    display: none;
+  }
+  .chart-stats:not(.is-open) li:first-child {
+    grid-column: 1 / -1;
+  }
+  .text-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 8px;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .text-more[hidden] {
+    display: none;
+  }
+}
