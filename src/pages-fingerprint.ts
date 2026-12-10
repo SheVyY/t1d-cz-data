@@ -45,10 +45,22 @@ function rewriteRelativeMjsImports(source: string, hash: string): string {
   return source.replace(RELATIVE_MJS_FROM_RE, `from $1./$2.${hash}.mjs$1`);
 }
 
+// Git hooks export GIT_DIR (absolute in a worktree), which beats cwd; drop it so git reads repoRoot.
+const REPO_LOCAL_GIT_ENV = [
+  "GIT_DIR",
+  "GIT_WORK_TREE",
+  "GIT_INDEX_FILE",
+  "GIT_COMMON_DIR",
+  "GIT_PREFIX",
+];
+
 function runGit(repoRoot: string, args: string[]): string | null {
+  const env = { ...process.env };
+  for (const key of REPO_LOCAL_GIT_ENV) delete env[key];
   try {
     return execFileSync("git", args, {
       cwd: repoRoot,
+      env,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
