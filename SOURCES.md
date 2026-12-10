@@ -138,3 +138,21 @@ Lehká kontrola běží každých 6 hodin (0:17, 6:17, 12:17 a 18:17 UTC). Žád
 | Plánované kontroly přestanou běžet (GitHub je vypne nebo vynechá)                                       | Denní hlídání (`watchdog.yml`) otevře issue „[watchdog]: …“ a zavře ho, až kontroly zase běží                                                |
 
 Kód nemá v sobě napevno žádný rok: nové roky, měsíce a soubory se poznají samy. Počty řádků jednotlivých registrů v README a na webu dopočítává `pnpm sync:docs`; nový registr v takovém textu je potřeba přidat do `REGISTER_ROW_COUNTERS` v `src/inventory-sync.ts` (test na to upozorní).
+
+## 5. Kdy zdroje obvykle vycházejí
+
+Zjištěno 10. 12. 2026 z hlaviček `Last-Modified` a výpisů složek, nic se nestahovalo. Časy jsou v UTC. Kde je jen jedno nebo dvě pozorování, je to odhad, ne pravidlo.
+
+| Zdroj                                | Obvykle vychází                                                         | Pozorováno                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `uzis-nr-01-06`                      | 1. den v měsíci v 6:06, i o víkendu                                     | každý měsíc od února 2026; dříve 6:46 až 10:28, dvakrát o 1 až 2 dny později   |
+| `vzp-pzt-poukaz`                     | 27. až 31. den nebo 1. až 2. den měsíce, mezi 9:00 a 12:30              | 2022 až 2026; 1 až 3 opravy ročně uprostřed měsíce; čísla verzí občas přeskočí |
+| `sukl-erecept-vydej`                 | kolem 9. dne v měsíci večer (17:56, 18:32)                              | odhad ze 2 pozorování; staré roky SÚKL 25. 8. 2026 přepsal všechny najednou    |
+| `sukl-dlp`                           | 25. až 27. den v měsíci odpoledne, každý měsíc pod novou adresou        | 2026; v červnu a červenci navíc opravy; za prosinec 2025 soubor nenalezen      |
+| `uzis-nr-04-82`, `-68`, `-80`, `-77` | nepravidelně: konec ledna až začátek února, červenec, říjen až listopad | data končí asi 4 měsíce před vydáním; jarní vydání nenalezeno                  |
+| `uzis-nr-18-01`                      | červenec                                                                | 9. 7. 2026, data za předchozí rok                                              |
+| nemocniční a výkonové sady `NR-04-*` | listopad                                                                | 4. až 18. 11. 2026; archivy 2010 až 2019 přepsané 11. 8. 2026                  |
+| `uzis-nr-05-01`                      | podle loňska konec října                                                | poslední soubor 31. 10. 2025, do 10. 12. 2026 nový nevyšel                     |
+| `csu-oby02d`, `csu-oby04bcr`         | podzim, v 6:01 pražského času                                           | odhad z 1 pozorování: 16. 9. a 27. 10. 2026                                    |
+
+Kontrola každých 6 hodin tomu stačí: měsíční soubor ÚZIS zachytí 11 minut po vydání, ostatní do 6 hodin. Hustší kontroly by u měsíčních a ročních dat nic nezměnily.
