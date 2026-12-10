@@ -7,6 +7,7 @@ import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { createInterface } from "node:readline";
 import { createGunzip } from "node:zlib";
+import { splitCsvLine } from "../src/csv.ts";
 
 const RAW_FILE = path.join(process.cwd(), ".local", "raw", "uzis-nr-18-01.csv.gz");
 const PUBLISHED = path.join(process.cwd(), "data", "processed", "t1d-ndr-strict-insulin-only.json");
@@ -60,22 +61,6 @@ function bump(year: number, band: string, sex: string, field: keyof Tally): void
     }
     t[field] += 1;
   }
-}
-
-/** Minimal quote-aware CSV splitter (NR-18-01 quotes the region, district and drug-list cells). */
-function splitCsvLine(line: string): string[] {
-  const out: string[] = [];
-  let cur = "";
-  let quoted = false;
-  for (const ch of line) {
-    if (ch === '"') quoted = !quoted;
-    else if (ch === "," && !quoted) {
-      out.push(cur);
-      cur = "";
-    } else cur += ch;
-  }
-  out.push(cur);
-  return out;
 }
 
 const bandOf = (age: number): string =>

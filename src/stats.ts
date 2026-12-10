@@ -10,6 +10,16 @@ export function round2(val: number): number {
   return Math.round(val * 100) / 100;
 }
 
+/** Rounds to one decimal (mean days per hospital case). */
+export function round1(val: number): number {
+  return Math.round(val * 10) / 10;
+}
+
+/** Mean per case rounded to one decimal; null when either count is missing or there is no case. */
+export function meanOrNull(total: number | null, cases: number | null): number | null {
+  return total === null || cases === null || cases === 0 ? null : round1(total / cases);
+}
+
 /**
  * Computes the 95% Wilson score confidence interval (in percentages `0..100`, rounded to 2 decimals)
  * for `k` successes out of `n` trials. Remains well-behaved for small denominators (e.g. n = 18)

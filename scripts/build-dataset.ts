@@ -1,6 +1,7 @@
 // Thin CLI orchestrator for streaming aggregation across all 8 Czech public registers,
 // local SQLite persistence (.local/t1d-cz.sqlite), and deterministic JSON + CSV export (#161).
-import { access, mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
+import { pathExists } from "../src/path-exists.ts";
 import path from "node:path";
 import { exportBuildOutputs, type BuildExportPayload } from "../src/build-outputs.ts";
 import { buildSqliteTableMap } from "../src/build-outputs-extended.ts";
@@ -62,15 +63,6 @@ const RAW_DIR = path.join(ROOT, ".local", "raw");
 const OUT_DIR = path.join(ROOT, "data", "processed");
 const SQLITE_PATH = path.join(ROOT, ".local", "t1d-cz.sqlite");
 
-async function fileExists(p: string): Promise<boolean> {
-  try {
-    await access(p);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
   const rawManifestJson = await readManifestIfExists<unknown>(path.join(RAW_DIR, "manifest.json"));
@@ -82,7 +74,7 @@ async function main() {
   // Verify every raw file matches its recorded SHA-256 on disk before propagating provenance (#140).
   for (const [id, entry] of Object.entries(rawManifest.files)) {
     const rawFilePath = path.join(RAW_DIR, entry.filename);
-    if (!(await fileExists(rawFilePath))) {
+    if (!(await pathExists(rawFilePath))) {
       throw new Error(
         `Chybí surový soubor ${entry.filename} uvedený v manifest.json pro zdroj ${id}.`
       );
@@ -355,7 +347,7 @@ async function main() {
   const generatedAt = resolveBuildTimestamp(rawManifest, process.env);
   const provenanceSources = { ...rawManifest.files };
   const sourcesCatalogPath = path.join(ROOT, "sources.json");
-  if (await fileExists(sourcesCatalogPath)) {
+  if (await pathExists(sourcesCatalogPath)) {
     const catalog = SourcesCatalogSchema.parse(
       JSON.parse(await readFile(sourcesCatalogPath, "utf8"))
     );

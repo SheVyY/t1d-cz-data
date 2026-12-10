@@ -3,6 +3,7 @@
 // because by age band they fall to 1-4 days in several years.
 import { type BandQuad, jointBandMask, nzisBand4 } from "./band-sdc.ts";
 import { intAt, isSmallCell, strAt, type SuppressionFlag } from "./regions.ts";
+import { meanOrNull } from "./stats.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
 
 export const BAND_PREFIXES = [
@@ -43,10 +44,6 @@ export const EMPTY_NR2301_RESULT = {
   years: [] as number[],
   rows: [] as IntensiveCareRow[],
 };
-
-const round1 = (v: number): number => Math.round(v * 10) / 10;
-const meanOrNull = (days: number | null, cases: number | null): number | null =>
-  days === null || cases === null || cases === 0 ? null : round1(days / cases);
 
 export function emptyIntensiveAcc(): IntensiveCareYearAcc {
   return {

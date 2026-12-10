@@ -3,9 +3,9 @@
 // Observed deaths come from `rok_umrti === rok` in NR-18-01 (4.3-7.0% below NR-18-02 because patients
 // treated only in the preceding year lack a death-year row). Whole-period strict membership biases
 // early years upward (decedents cannot be excluded later), so years are not a trend.
-import { access } from "node:fs/promises";
 import path from "node:path";
 import { loadCsuLifeTables } from "./csu-life-tables.ts";
+import { pathExists } from "./path-exists.ts";
 import { crudeRatePer100k } from "./esp2013.ts";
 import { runToFixedPoint } from "./fixed-point.ts";
 import { isSmallCell, type SuppressionFlag } from "./regions.ts";
@@ -13,13 +13,13 @@ import { checkPigeonholeLeak } from "./sdc.ts";
 import { round2 } from "./stats.ts";
 import type { AgeRange, NdrSexStratum } from "./uzis-ndr-demographics.ts";
 import { isStrictHistory, MAX_DENSE_PATIENT_ID } from "./uzis-ndr-strict.ts";
+import { GROW_STEP, grownU16, grownU8 } from "./typed-array-grow.ts";
 
 export const SMR_AGE_BANDS = ["0-39", "40-59", "60+"] as const;
 export type SmrAgeBand = "all" | (typeof SMR_AGE_BANDS)[number];
 
 const BAND_ORDER: readonly SmrAgeBand[] = ["all", ...SMR_AGE_BANDS];
 const SEX_ORDER: readonly NdrSexStratum[] = ["all", "male", "female"];
-const GROW_STEP = 1 << 20;
 
 export type RawStrictMortalityAgeCell = {
   year: number;
@@ -43,18 +43,6 @@ export type NdrMortalitySmrRow = {
   smr_ci_low: number | null;
   smr_ci_high: number | null;
 };
-
-function grownU8(arr: Uint8Array, pid: number): Uint8Array {
-  const next = new Uint8Array(Math.ceil((pid + 1) / GROW_STEP) * GROW_STEP);
-  next.set(arr);
-  return next;
-}
-
-function grownU16(arr: Uint16Array, pid: number): Uint16Array {
-  const next = new Uint16Array(Math.ceil((pid + 1) / GROW_STEP) * GROW_STEP);
-  next.set(arr);
-  return next;
-}
 
 function ageKeyFromCode(code: number): string {
   return code >= 86 ? "85+" : String(code - 1);
@@ -354,11 +342,7 @@ export async function loadAndBuildMortalitySmr(
   rawCells: readonly RawStrictMortalityAgeCell[]
 ): Promise<{ rowsScanned: number; years: number[]; rows: NdrMortalitySmrRow[] }> {
   const filePath = path.join(rawDir, "csu-oby04bcr.csv");
-  try {
-    await access(filePath);
-  } catch {
-    return { rowsScanned: 0, years: [], rows: [] };
-  }
+  if (!(await pathExists(filePath))) return { rowsScanned: 0, years: [], rows: [] };
   if (rawCells.length === 0) return { rowsScanned: 0, years: [], rows: [] };
   const lifeTables = await loadCsuLifeTables(filePath, 2010);
   const rows = buildMortalitySmrRows(rawCells, lifeTables.qxByYearSexAge);

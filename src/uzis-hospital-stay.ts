@@ -3,6 +3,7 @@
 import { type BandMask, type BandQuad, jointBandMask, nzisBand4 } from "./band-sdc.ts";
 import { intAt, isSmallCell, strAt, type SuppressionFlag } from "./regions.ts";
 import { BAND_PREFIXES } from "./uzis-intensive-care.ts";
+import { meanOrNull } from "./stats.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
 
 export const HOSPITAL_TYPES = [
@@ -43,10 +44,6 @@ export const EMPTY_NR0409_RESULT = {
   years: [] as number[],
   rows: [] as HospitalStayRow[],
 };
-
-const round1 = (v: number): number => Math.round(v * 10) / 10;
-const meanOrNull = (days: number | null, cases: number | null): number | null =>
-  days === null || cases === null || cases === 0 ? null : round1(days / cases);
 
 export function emptyStayAcc(): StayAcc {
   return { cases: 0, standardDays: 0, icuDays: 0, bandCases: [0, 0, 0, 0], bandDays: [0, 0, 0, 0] };

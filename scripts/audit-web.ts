@@ -1,11 +1,10 @@
 // Automated Playwright visual, mobile/tablet, WebKit, dark-mode, PNG export, and WCAG 2.2 AA audit (#33).
 // Runs locally (`pnpm audit:web`) or in `.github/workflows/web-qa.yml` against an ephemeral server.
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import http from "node:http";
-import { createRequire } from "node:module";
 import path from "node:path";
+import { loadPlaywright } from "../src/playwright-loader.ts";
 import { DATASET_SCHEMAS } from "../src/schemas.ts";
 import {
   loadAxeBuilder,
@@ -45,27 +44,6 @@ type PlaywrightModule = {
   chromium: AuditBrowserType;
   webkit: AuditBrowserType;
 };
-
-function loadPlaywright(): PlaywrightModule {
-  const req = createRequire(import.meta.url);
-  const candidates = [
-    process.env.PLAYWRIGHT_MODULE ? path.resolve(ROOT, process.env.PLAYWRIGHT_MODULE) : null,
-    "playwright",
-    path.resolve(ROOT, "node_modules/playwright"),
-  ].filter((x): x is string => Boolean(x));
-
-  for (const mod of candidates) {
-    if (mod !== "playwright" && !existsSync(mod)) continue;
-    try {
-      return req(mod) as PlaywrightModule;
-    } catch {
-      // Try next candidate
-    }
-  }
-  throw new Error(
-    "Playwright není dostupný. Nainstalujte jej (např. `npm i --no-save playwright && npx playwright install chromium webkit`) nebo nastavte PLAYWRIGHT_MODULE."
-  );
-}
 
 /** Derives all expected chart, dataset, district, and VZP counts dynamically from published files. */
 async function loadAuditCounts(): Promise<AuditCounts> {
@@ -248,7 +226,7 @@ async function auditTargetViewport(
 
 async function main() {
   const counts = await loadAuditCounts();
-  const { chromium, webkit } = loadPlaywright();
+  const { chromium, webkit } = loadPlaywright<PlaywrightModule>(ROOT);
   const AxeBuilder = loadAxeBuilder(ROOT);
   if (!AxeBuilder) {
     console.warn(

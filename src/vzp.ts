@@ -1,7 +1,7 @@
 // Parses the official VZP CR Medical Devices Catalogue (PZT Poukaz, Group 05 - Diabetes),
 // builds full-catalogue name lookup for non-Group-05 E10 vouchers, and discovers the latest
 // monthly `pzt*p.xlsx` download link from vzp.cz.
-import { access } from "node:fs/promises";
+import { pathExists } from "./path-exists.ts";
 import path from "node:path";
 import { readSheet } from "read-excel-file/node";
 import {
@@ -484,15 +484,6 @@ async function historicalVzpFiles(rawDir: string): Promise<string[]> {
   return [path.join(rawDir, "vzp-pzt-prev.xlsx"), ...yearly.reverse()];
 }
 
-async function fileExists(p: string): Promise<boolean> {
-  try {
-    await access(p);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 /**
  * Loads the current VZP PZT Group 05 catalogue plus any archived editions under `rawDir`,
  * building both the Group 05 historical fallback lookup and the full-catalogue name map.
@@ -512,7 +503,7 @@ export async function loadVzpCatalogueWithHistory(rawDir: string): Promise<{
   const olderNames: Map<string, VzpBasicNameEntry>[] = [];
   const historicalEditions: VzpDeviceRow[][] = [];
   for (const full of await historicalVzpFiles(rawDir)) {
-    if (await fileExists(full)) {
+    if (await pathExists(full)) {
       olderNames.push(await parseVzpAllNamesXlsx(full));
       historicalEditions.push(await parseVzpDiabetesXlsx(full));
     } else {

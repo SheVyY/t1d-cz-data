@@ -11,9 +11,9 @@ import {
   NDR_STRICT_AGE_BANDS,
   type NdrStrictAgeBand,
 } from "./uzis-ndr-strict.ts";
+import { GROW_STEP, grownU16, grownU8 } from "./typed-array-grow.ts";
 
 const BAND_ORDER: readonly NdrStrictAgeBand[] = ["all", ...NDR_STRICT_AGE_BANDS];
-const GROW_STEP = 1 << 20;
 
 export const BIT_METFORMIN = 0x08;
 export const BIT_SGLT2 = 0x10;
@@ -110,18 +110,6 @@ function ageSlotOf(ageRange: AgeRange | null): number {
   if (ageRange.from >= 40 && ageRange.to <= 59) return 2;
   if (ageRange.from >= 60) return 3;
   return 4;
-}
-
-function grownU16(arr: Uint16Array, pid: number): Uint16Array {
-  const next = new Uint16Array(Math.ceil((pid + 1) / GROW_STEP) * GROW_STEP);
-  next.set(arr);
-  return next;
-}
-
-function grownU8(arr: Uint8Array, pid: number): Uint8Array {
-  const next = new Uint8Array(Math.ceil((pid + 1) / GROW_STEP) * GROW_STEP);
-  next.set(arr);
-  return next;
 }
 
 /**

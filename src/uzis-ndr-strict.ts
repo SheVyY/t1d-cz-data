@@ -6,6 +6,7 @@ import { runToFixedPoint } from "./fixed-point.ts";
 import { isSmallCell, pct, type SuppressionFlag } from "./regions.ts";
 import { checkPigeonholeLeak } from "./sdc.ts";
 import type { AgeRange, NdrSexStratum } from "./uzis-ndr-demographics.ts";
+import { grownU16, grownU8 } from "./typed-array-grow.ts";
 
 export const NDR_STRICT_AGE_BANDS = ["0-19", "20-39", "40-59", "60+"] as const;
 export type NdrStrictAgeBand = "all" | (typeof NDR_STRICT_AGE_BANDS)[number];
@@ -53,7 +54,6 @@ export type NdrStrictInsulinOnlyRow = {
 const UNKNOWN_BAND = 4;
 const SEX_SLOTS = 3;
 const STRATA = (UNKNOWN_BAND + 1) * SEX_SLOTS;
-const GROW_STEP = 1 << 20;
 
 /**
  * Per-patient state is indexed directly by `id_pacient` (dense ids 1..2.77M in the 2025 file),
@@ -78,18 +78,6 @@ function strictBandSlot(ageRange: AgeRange | null): number {
   if (ageRange.from >= 40 && ageRange.to <= 59) return 2;
   if (ageRange.from >= 60) return 3;
   return UNKNOWN_BAND;
-}
-
-function grownU8(arr: Uint8Array, pid: number): Uint8Array {
-  const next = new Uint8Array(Math.ceil((pid + 1) / GROW_STEP) * GROW_STEP);
-  next.set(arr);
-  return next;
-}
-
-function grownU16(arr: Uint16Array, pid: number): Uint16Array {
-  const next = new Uint16Array(Math.ceil((pid + 1) / GROW_STEP) * GROW_STEP);
-  next.set(arr);
-  return next;
 }
 
 function bump(byYear: Map<number, Int32Array>, year: number, stratum: number): void {

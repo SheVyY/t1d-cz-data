@@ -1,7 +1,8 @@
 // Thin CLI orchestrator exporting standardized open-data artifacts from data/processed/:
 // W3C CSVW, Frictionless v2, Czech NKOD DCAT-AP-CZ, Apache Parquet, multi-sheet Excel workbooks,
 // codebook/codelists, and SHA256SUMS.
-import { access, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { pathExists } from "../src/path-exists.ts";
 import path from "node:path";
 import { parquetWriteFile, type BasicType, type ColumnSource } from "hyparquet-writer";
 import type { Sheet } from "write-excel-file/node";
@@ -40,15 +41,6 @@ const OUT_DIR = path.join(DATA_DIR, "processed");
 const PARQUET_DIR = path.join(DATA_DIR, "parquet");
 const EXCEL_DIR = path.join(DATA_DIR, "excel");
 const DCAT_DIR = path.join(DATA_DIR, "dcat");
-
-async function exists(p: string): Promise<boolean> {
-  try {
-    await access(p);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function toParquetType(f: FieldSpec): BasicType {
   if (f.type === "integer") return "INT32";
@@ -155,7 +147,7 @@ async function main() {
   for (const spec of DATASET_SCHEMAS) {
     const jsonPath = path.join(OUT_DIR, `${spec.name}.json`);
     const csvPath = path.join(OUT_DIR, `${spec.name}.csv`);
-    if (!(await exists(jsonPath)) || !(await exists(csvPath))) {
+    if (!(await pathExists(jsonPath)) || !(await pathExists(csvPath))) {
       if (allowPartial) {
         console.warn(`[standards] Přeskakuji chybějící sadu (--allow-partial): ${spec.name}`);
         continue;
@@ -343,9 +335,9 @@ async function main() {
 
   // Verifiable SHA256SUMS for all published artifacts in data/
   const checksumTargets: string[] = [
-    ...((await exists(path.join(DATA_DIR, "CATALOG.md"))) ? ["CATALOG.md"] : []),
-    ...((await exists(path.join(DATA_DIR, "LICENSE.md"))) ? ["LICENSE.md"] : []),
-    ...((await exists(path.join(DATA_DIR, "README.md"))) ? ["README.md"] : []),
+    ...((await pathExists(path.join(DATA_DIR, "CATALOG.md"))) ? ["CATALOG.md"] : []),
+    ...((await pathExists(path.join(DATA_DIR, "LICENSE.md"))) ? ["LICENSE.md"] : []),
+    ...((await pathExists(path.join(DATA_DIR, "README.md"))) ? ["README.md"] : []),
     "datapackage.json",
     "catalog.dcat.jsonld",
     "catalog.healthdcat-ap.jsonld",
@@ -356,10 +348,10 @@ async function main() {
     "processed/codelists.csv",
     "processed/provenance.json",
     ...(await listPreventionFundFiles(DATA_DIR)),
-    ...((await exists(path.join(OUT_DIR, "summary-metrics.json")))
+    ...((await pathExists(path.join(OUT_DIR, "summary-metrics.json")))
       ? ["processed/summary-metrics.json"]
       : []),
-    ...((await exists(path.join(OUT_DIR, "vzp-monthly-diff.json")))
+    ...((await pathExists(path.join(OUT_DIR, "vzp-monthly-diff.json")))
       ? ["processed/vzp-monthly-diff.json"]
       : []),
     ...entries.flatMap((e) => [

@@ -2,18 +2,9 @@
 // archives). A local archive can be a byte-identical copy of the live file (for example
 // `uzis-nr-04-68-2025.csv.gz` saved before ÚZIS drops 2025 from the live file); streaming both
 // would count every input row twice, so identical content is read once.
-import { access } from "node:fs/promises";
+import { pathExists } from "./path-exists.ts";
 import path from "node:path";
 import { sha256File } from "./safe-fetch.ts";
-
-async function exists(filePath: string): Promise<boolean> {
-  try {
-    await access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Returns the existing files from `candidates` in the given order, dropping every file whose
@@ -26,7 +17,7 @@ export async function existingDistinctFiles(
   const seen = new Set<string>();
   const out: string[] = [];
   for (const filePath of candidates) {
-    if (!(await exists(filePath))) continue;
+    if (!(await pathExists(filePath))) continue;
     const hash = await hashFile(filePath);
     if (seen.has(hash)) continue;
     seen.add(hash);
@@ -47,7 +38,7 @@ export async function loadOptionalSource<T>(
   empty: T,
   warn: (message: string) => void = console.warn
 ): Promise<T> {
-  if (await exists(filePath)) return load(filePath);
+  if (await pathExists(filePath)) return load(filePath);
   warn(
     `  VAROVÁNÍ: chybí ${path.basename(filePath)} (${label}), tabulky z tohoto zdroje zůstanou prázdné.`
   );
