@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 import {
+  convertXlsxInternalLinks,
   excelColumnLetter,
   excelNumberFormatForField,
   injectXlsxAutoFilters,
@@ -94,15 +95,15 @@ test("published Excel workbooks carry number formats and AutoFilter ranges on gl
     const glossaryXml = extractZipEntryXml(buf, "xl/worksheets/sheet2.xml");
     assert.match(
       glossaryXml,
-      /<\/sheetData><autoFilter ref="A4:F\d+"\/>/,
+      /<\/sheetData><autoFilter ref="A4:G\d+"\/>/,
       `${rel}: glossary sheet missing AutoFilter at row 4`
     );
 
     const dataSheetXml = extractZipEntryXml(buf, "xl/worksheets/sheet3.xml");
     assert.match(
       dataSheetXml,
-      /<\/sheetData><autoFilter ref="A1:[A-Z]+\d+"\/>/,
-      `${rel}: data sheet 3 missing AutoFilter at row 1`
+      /<\/sheetData><autoFilter ref="A4:[A-Z]+\d+"\/>/,
+      `${rel}: data sheet 3 missing AutoFilter on the Czech header row 4`
     );
 
     // Calling injectXlsxAutoFilters a second time is idempotent (skips sheets already carrying autoFilter).
@@ -113,4 +114,20 @@ test("published Excel workbooks carry number formats and AutoFilter ranges on gl
     const dataAfter = extractZipEntryXml(secondPass, "xl/worksheets/sheet3.xml");
     assert.equal(dataAfter.match(/<autoFilter/g)?.length, 1);
   }
+});
+
+test("internal links are sheet hyperlinks on text cells, so no viewer shows them blank", async () => {
+  const buf = await readFile(path.join(ROOT, "data/excel/t1d-cz-prehled.xlsx"));
+  const coverXml = extractZipEntryXml(buf, "xl/worksheets/sheet1.xml");
+  const dataXml = extractZipEntryXml(buf, "xl/worksheets/sheet3.xml");
+  assert.match(dataXml, /<c r="A2"[^>]*t="inlineStr"><is><t>← Obsah<\/t><\/is><\/c>/);
+  assert.match(
+    dataXml,
+    /<hyperlinks><hyperlink ref="A2" location="'Obsah a metodika'!A1" display="← Obsah"\/><\/hyperlinks><\/worksheet>$/
+  );
+  assert.match(coverXml, /<hyperlink ref="B\d+" location="'1\.1 [^"]+'!A1" display="Otevřít"\/>/);
+  for (const xml of [coverXml, dataXml]) assert.doesNotMatch(xml, /<f>HYPERLINK/);
+  // A second pass changes nothing: no formula links are left to rewrite.
+  const again = convertXlsxInternalLinks(buf);
+  assert.equal(extractZipEntryXml(again, "xl/worksheets/sheet3.xml"), dataXml);
 });

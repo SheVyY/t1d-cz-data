@@ -13,6 +13,7 @@ import {
   orderExcelItems,
   OVERVIEW_EXCEL_DATASETS,
 } from "../../src/xlsx-export.ts";
+import { EXCEL_DATA_HEADER_ROWS } from "../../src/xlsx-sheet.ts";
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");
@@ -300,14 +301,15 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
     const csvLines = (await readFile(path.join(OUT_DIR, `${spec.name}.csv`), "utf8"))
       .trim()
       .split(/\r?\n/);
+    // Data sheets carry title, source line, machine names and Czech header above the CSV rows.
     assert.equal(
       sheetRows.length,
-      csvLines.length,
+      csvLines.length - 1 + EXCEL_DATA_HEADER_ROWS,
       `Excel sheet '${spec.excelSheetName}' row count (${sheetRows.length}) != ${spec.name}.csv (${csvLines.length})`
     );
     if (spec.name === "vzp-diabetes-devices") {
       const zeroPrefixedVzp = sheetRows
-        .slice(1)
+        .slice(EXCEL_DATA_HEADER_ROWS)
         .map((r) => String(r[0] ?? ""))
         .filter((code) => /^0\d{6}$/.test(code));
       assert.ok(
@@ -317,7 +319,7 @@ test("cross-table invariants and both Excel workbooks (.xlsx) roundtrip hold", a
     }
     if (spec.name === "t1d-procedures-e10") {
       const zeroPrefixedProc = sheetRows
-        .slice(1)
+        .slice(EXCEL_DATA_HEADER_ROWS)
         .map((r) => String(r[1] ?? ""))
         .filter((code) => code === "06130" || code === "06131");
       assert.ok(

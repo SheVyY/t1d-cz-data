@@ -16,7 +16,6 @@ import { renderRegistersAndProvenanceSections } from "../../src/report-registers
 import { DATASET_SCHEMAS } from "../../src/schemas.ts";
 import {
   buildExcelCoverSheet,
-  buildExcelSheet,
   CODELIST_LABEL_CS,
   EXCEL_COVER_SHEET_NAME,
   MISSING_SEMANTICS_CS,
@@ -25,6 +24,7 @@ import {
   UNIT_CS,
   writeDeterministicWorkbook,
 } from "../../src/xlsx-export.ts";
+import { buildExcelSheet, EXCEL_DATA_HEADER_ROWS } from "../../src/xlsx-sheet.ts";
 import { normalizeZipTimestamps } from "../../src/zip-timestamps.ts";
 
 test("codelists & codebook helpers infer units, missing semantics, and DIA codelists accurately", () => {
@@ -173,6 +173,8 @@ test("writeDeterministicWorkbook produces bit-identical XLSX binaries and reject
         clinics_per_1000_ndr: 10.2,
       },
     ]);
+    assert.equal(sheet.data.length, EXCEL_DATA_HEADER_ROWS + 1);
+    assert.equal(sheet.stickyRowsCount, EXCEL_DATA_HEADER_ROWS);
     const p1 = path.join(dir, "a.xlsx");
     const p2 = path.join(dir, "b.xlsx");
     await writeDeterministicWorkbook([cover, sheet], p1, "2026-11-27T10:42:11.000Z");

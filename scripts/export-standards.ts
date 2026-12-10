@@ -30,11 +30,11 @@ import {
 import {
   buildExcelCoverSheet,
   buildExcelGlossarySheet,
-  buildExcelSheet,
   orderExcelItems,
   OVERVIEW_EXCEL_DATASETS,
   writeDeterministicWorkbook,
 } from "../src/xlsx-export.ts";
+import { buildExcelSheet } from "../src/xlsx-sheet.ts";
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");

@@ -7,11 +7,12 @@ import writeXlsxFile, { type Row, type Sheet } from "write-excel-file/node";
 import { buildCodelistRows, inferMissingSemantics, inferUnit } from "./codelists.ts";
 import { DATA_VERSION, DATASET_SCHEMAS, REPO_URL, type DatasetSpec } from "./standards.ts";
 import {
-  excelNumberFormatForField,
+  convertXlsxInternalLinks,
   injectXlsxAutoFilters,
   type WorksheetAutoFilterSpec,
 } from "./xlsx-format.ts";
 import { coverDay, coverSourceIds } from "./xlsx-cover-sources.ts";
+import { excelFieldLabelCs } from "./xlsx-labels.ts";
 import { normalizeZipTimestamps } from "./zip-timestamps.ts";
 
 export const EXCEL_COVER_SHEET_NAME = "Obsah a metodika";
@@ -208,40 +209,8 @@ export function orderExcelItems<T extends { spec: DatasetSpec }>(items: readonly
   });
 }
 
-/** Builds a typed Excel worksheet for a single dataset preserving leading-zero string codes. */
-export function buildExcelSheet(spec: DatasetSpec, rows: Record<string, unknown>[]): Sheet<never> {
-  const section = getExcelSectionForSpec(spec);
-  const headerRow: Row = spec.fields.map((f) => ({
-    value: f.name,
-    fontWeight: "bold" as const,
-    backgroundColor: section.headerBg,
-  }));
-  const dataRows: Row[] = rows.map((r) =>
-    spec.fields.map((f) => {
-      const v = r[f.name];
-      if (v === null || v === undefined) return { value: "" };
-      if (f.type === "boolean") return { type: Boolean, value: Boolean(v) };
-      if (f.type === "integer" || f.type === "number") {
-        const format = excelNumberFormatForField(f);
-        return format
-          ? { type: Number, value: Number(v), format }
-          : { type: Number, value: Number(v) };
-      }
-      return { type: String, value: String(v) };
-    })
-  );
-
-  return {
-    sheet: spec.excelSheetName,
-    stickyRowsCount: 1,
-    columns: spec.fields.map((f) => ({
-      width: Math.min(Math.max(f.name.length + 4, f.type === "string" ? 26 : 14), 48),
-    })),
-    data: [headerRow, ...dataRows],
-  };
-}
-
-function escapeExcelSheetRef(sheetName: string): string {
+/** Quotes a sheet name for a `#'Sheet'!A1` hyperlink. */
+export function escapeExcelSheetRef(sheetName: string): string {
   return sheetName.replaceAll("'", "''");
 }
 
@@ -435,13 +404,14 @@ export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<ne
     [
       {
         value:
-          "Datové listy záměrně ponechávají přesné strojové hlavičky v řádku 1, aby v Excelu bezchybně fungovaly filtry, řazení, kontingenční tabulky i import do Power BI / Pythonu.",
+          "Každý datový list má nahoře český název sloupce (tučně) a nad ním šedě strojový název z CSV. Kódy jsou v listech přeložené do češtiny, CSV a Parquet je drží beze změny.",
       },
     ],
     [{ value: "" }],
     [
       { value: "List", fontWeight: "bold", backgroundColor: "#E6F4F3" },
-      { value: "Sloupec (hlavička)", fontWeight: "bold", backgroundColor: "#E6F4F3" },
+      { value: "Sloupec v Excelu", fontWeight: "bold", backgroundColor: "#E6F4F3" },
+      { value: "Název v CSV", fontWeight: "bold", backgroundColor: "#E6F4F3" },
       { value: "Typ", fontWeight: "bold", backgroundColor: "#E6F4F3" },
       { value: "Jednotka", fontWeight: "bold", backgroundColor: "#E6F4F3" },
       { value: "Co sloupec znamená (česky)", fontWeight: "bold", backgroundColor: "#E6F4F3" },
@@ -455,7 +425,8 @@ export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<ne
       const rawMissing = inferMissingSemantics(spec.name, f);
       rows.push([
         { value: spec.excelSheetName },
-        { value: f.name, fontWeight: "bold" },
+        { value: excelFieldLabelCs(spec.name, f.name), fontWeight: "bold" },
+        { value: f.name, textColor: "#6B7280" },
         { value: f.type },
         { value: UNIT_CS[rawUnit] ?? rawUnit },
         { value: f.descriptionCs },
@@ -493,6 +464,7 @@ export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<ne
     columns: [
       { width: 24 },
       { width: 28 },
+      { width: 28 },
       { width: 12 },
       { width: 22 },
       { width: 66 },
@@ -525,7 +497,7 @@ export async function writeDeterministicWorkbook(
       });
     }
   }
-  const withFilters = injectXlsxAutoFilters(rawXlsx, autoFilters);
+  const withFilters = convertXlsxInternalLinks(injectXlsxAutoFilters(rawXlsx, autoFilters));
   const deterministicDate = new Date(generatedAt);
   await writeFile(
     xlsxPath,

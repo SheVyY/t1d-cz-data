@@ -11,7 +11,8 @@ Schema export workflow, Vega-Lite visualization hygiene, and editorial guardrail
 
 Follow this exact sequence whenever adding or changing a published CSV/JSON table:
 
-1. Register the table schema, primary key, Czech/English titles, Excel sheet name (`<= 31` chars), and source IDs in the matching `src/schemas-<domain>.ts` (a new domain file must be added to the `src/schemas.ts` barrel; `tests/standards/schema-registry.test.ts` checks it).
+1. Register the table schema, primary key, Czech/English titles, Excel sheet name (`<= 31` chars), and source IDs in the matching `src/schemas-<domain>.ts` (a new domain file must be added to the `src/schemas.ts` barrel; `tests/standards/schema-registry.test.ts` checks it). `titleCs` must read `<zdroj>: <název>`, because the Excel sheet shows the source on its own line.
+   - **Excel for people:** give every new column a short Czech header in `src/xlsx-labels.ts` and every new code a Czech display value in `src/xlsx-values.ts`. CSV and Parquet keep the codes. `tests/standards/xlsx-sheet.test.ts` fails on a missing label, an unmapped code or two codes shown the same way.
 2. Run the export pipeline:
    ```bash
    pnpm export:standards
