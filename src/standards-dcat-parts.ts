@@ -67,7 +67,7 @@ export function datasetLicenseUri(sourceIds: readonly string[]): string {
 }
 
 export function dcatFrequency(name: string, sourceIds: string[]): string {
-  if (name === "t1d-diabetes-types-overview") {
+  if (name === "t1d-diabetes-types-overview" || name === "t1d-devices-monthly") {
     return "http://publications.europa.eu/resource/authority/frequency/QUARTERLY";
   }
   if (
@@ -148,7 +148,7 @@ export function dcatTemporal(
       konec: temporalEndOverride ?? "2025-12-31",
     };
   }
-  if (name === "t1d-ndr-pediatric-age-bands") {
+  if (name === "t1d-ndr-pediatric-age-bands" || name === "t1d-ndr-adjunct-therapy") {
     return {
       začátek: temporalStartOverride ?? "2015-01-01",
       konec: temporalEndOverride ?? "2025-12-31",
@@ -183,6 +183,9 @@ export function dcatTemporal(
       začátek: temporalStartOverride ?? "2021-01-01",
       konec: temporalEndOverride ?? "2025-12-31",
     };
+  }
+  if (name === "t1d-devices-monthly") {
+    return { začátek: temporalStartOverride ?? "2021-01-01", konec: temporalEndOverride ?? today };
   }
   if (name.startsWith("t1d-devices-") || name.startsWith("t1d-insulins-")) {
     return { začátek: temporalStartOverride ?? "2024-01-01", konec: temporalEndOverride ?? today };

@@ -314,6 +314,11 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
         ndr.strictInsulinOnly,
       ],
       [
+        "t1d-ndr-adjunct-therapy",
+        "Longitudinální přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA, ostatní A10B) u pacientů na inzulinu, kteří v NR-18-01 zahájili čistě inzulinovou léčbou (2015–2025, 5 věkových pásem, vč. před-2017 ATC kódů A10BX* a fixních kombinací A10BD*/A10AE5*, ochrana < 5 SDC).",
+        ndr.adjunctTherapy,
+      ],
+      [
         "t1d-ndr-trends-by-sex",
         "Tabulka t1d-ndr-trends rozdělená na ženy a muže (NR-18-01, 2010–2025). Řádky sex = all se shodují s t1d-ndr-trends; skryté jsou malé buňky (< 5), jejich doplňky a vše, co by šlo dopočítat z jiných tabulek NDR.",
         ndr.trendsBySex,

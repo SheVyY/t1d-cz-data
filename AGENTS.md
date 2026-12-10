@@ -22,7 +22,7 @@ Load only the skill relevant to your task:
 pnpm install           # installs dependencies and activates .githooks automatically
 pnpm validate          # all tests (unit, Zod, SDC, DIA CSV, Parquet, Vega-Lite CS+EN, examples, fresh-clone, legal, SRI, zero-PII, editorial) + coverage floor (lines 97 %, branches 85 %, functions 93 % in `package.json`; raise it, never lower it) + tsc + prettier (~15 s, no raw download needed)
 pnpm scan:secrets      # local gitleaks secret scan (optional locally; mandatory in CI)
-pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (18/45 sheets) & SHA256SUMS after schema/data edits
+pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (18/47 sheets) & SHA256SUMS after schema/data edits
 pnpm render:charts     # regenerate 50 WCAG-accessible SVG charts (25 CS + 25 EN) & visualizations/en/*.vl.json from visualizations/*.vl.json
 pnpm probe:sources     # lightweight HEAD + VZP version check (~10 KB, ~5s) against provenance.json
 pnpm verify:sources    # live content truth check of cited Czech laws (e-sbirka.cz JSON API), GDPR & external fact pages
@@ -30,7 +30,7 @@ pnpm audit:raw         # independent zero-trust recomputation from .local/raw/ (
 pnpm audit:web         # Playwright visual, interactive, 2x PNG export & WCAG 2.1 AA a11y audit across 8 routes x 3 viewports (24 checks)
 pnpm mcp:stdio         # local read-only MCP 2025-06-18 STDIO server (Zed, Claude Desktop, Claude Code, Cursor, Gemini CLI)
 pnpm mcp:http          # local read-only Streamable HTTP MCP server on http://127.0.0.1:8787/mcp (with Host + Origin DNS-rebinding guard)
-pnpm refresh           # polite fetch -> 43-table SQLite/VZP pipeline -> CSV/JSON/Parquet/Excel/DCAT/SVG + reports (only when ingestion changes)
+pnpm refresh           # polite fetch -> 45-table SQLite/VZP pipeline -> CSV/JSON/Parquet/Excel/DCAT/SVG + reports (only when ingestion changes)
 ```
 
 ## Cross-Domain Change-Impact Matrix

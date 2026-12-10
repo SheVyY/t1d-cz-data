@@ -14,6 +14,7 @@ import {
   unknownFiles,
 } from "../src/archive-watch.ts";
 import { ProvenanceSchema, SourcesCatalogSchema } from "../src/contracts.ts";
+import { hostnameOf, runByHost } from "../src/host-queue.ts";
 import { evaluateSourceProbe, frozenArchiveState, safeHeadRequest } from "../src/probe.ts";
 import { safeFetchText } from "../src/safe-fetch.ts";
 import {
@@ -86,6 +87,7 @@ async function main() {
   const problems: string[] = [];
   const revised: string[] = [];
 
+  const probeJobs: Array<{ src: Source; target: DownloadTarget }> = [];
   for (const src of catalog.sources) {
     // The previous-month VZP snapshot only moves when the current VZP catalogue moves.
     if (src.id === "vzp-pzt-prev") continue;
@@ -97,35 +99,51 @@ async function main() {
       continue;
     }
     for (const target of targets) {
-      let head;
-      try {
-        head = await safeHeadRequest(target.url, 20_000, 1500);
-      } catch (err) {
-        // A new year's file does not exist in early January; that is expected, not a problem.
-        if (canSkipMissingYear(target, year, err)) {
-          console.log(`[probe] ${target.key}: soubor za ${target.year} zatím neexistuje`);
-        } else {
-          problems.push(`${target.key}: ${brief(err)}`);
-        }
-        continue;
-      }
-      const res = evaluateSourceProbe(prov.sources[target.key], head);
-      let mark = res.changed ? `ZMĚNA (${res.reason})` : "beze změny";
-      if (src.fetchPolicy === "immutable") {
-        const state = frozenArchiveState(src.sha256, prov.sources[target.key]?.sha256, res);
-        if (state === "refetch") changed.push({ id: target.key, reason: "new_pin" });
-        if (state === "revised") revised.push(target.key);
-        mark = {
-          refetch: "NOVÝ OTISK, stáhne se znovu",
-          revised: "ZMĚNA, čeká na schválení",
-          same: "beze změny",
-        }[state];
-      } else if (res.changed) {
-        changed.push({ id: target.key, reason: res.reason });
-      }
-      console.log(`[probe] ${target.key} (${src.fetchPolicy ?? "monthly"}): ${mark}`);
-      await pause();
+      probeJobs.push({ src, target });
     }
+  }
+
+  // Probe distinct hosts concurrently while keeping sequential pauses within each host (#16).
+  const probeResults = await runByHost(
+    probeJobs,
+    (job) => hostnameOf(job.target.url),
+    async ({ src, target }) => {
+      try {
+        const head = await safeHeadRequest(target.url, 20_000, 1500);
+        await pause();
+        return { src, target, head, err: null as unknown };
+      } catch (err) {
+        await pause();
+        return { src, target, head: null, err };
+      }
+    }
+  );
+
+  for (const { src, target, head, err } of probeResults) {
+    if (!head) {
+      // A new year's file does not exist in early January; that is expected, not a problem.
+      if (canSkipMissingYear(target, year, err)) {
+        console.log(`[probe] ${target.key}: soubor za ${target.year} zatím neexistuje`);
+      } else {
+        problems.push(`${target.key}: ${brief(err)}`);
+      }
+      continue;
+    }
+    const res = evaluateSourceProbe(prov.sources[target.key], head);
+    let mark = res.changed ? `ZMĚNA (${res.reason})` : "beze změny";
+    if (src.fetchPolicy === "immutable") {
+      const state = frozenArchiveState(src.sha256, prov.sources[target.key]?.sha256, res);
+      if (state === "refetch") changed.push({ id: target.key, reason: "new_pin" });
+      if (state === "revised") revised.push(target.key);
+      mark = {
+        refetch: "NOVÝ OTISK, stáhne se znovu",
+        revised: "ZMĚNA, čeká na schválení",
+        same: "beze změny",
+      }[state];
+    } else if (res.changed) {
+      changed.push({ id: target.key, reason: res.reason });
+    }
+    console.log(`[probe] ${target.key} (${src.fetchPolicy ?? "monthly"}): ${mark}`);
   }
 
   const catalogueUrls = catalog.sources.map((s) => s.url);

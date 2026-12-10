@@ -4,7 +4,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { SMALL_CELL_THRESHOLD } from "../src/regions.ts";
-import { type ProcedureE10Row, suppressSmallProcedure } from "../src/uzis-procedures.ts";
+import {
+  KEY_DIABETOLOGY_PROCEDURES,
+  type ProcedureE10Row,
+  suppressSmallProcedure,
+} from "../src/uzis-procedures.ts";
 
 const row = (patients: number): ProcedureE10Row => ({
   year: 2025,
@@ -57,5 +61,25 @@ test("the published procedures table has no count of 1 to 4 people", () => {
         r.unique_patients >= SMALL_CELL_THRESHOLD,
       `${r.year} ${r.procedure_code} publishes ${r.unique_patients} patients`
     );
+  }
+});
+
+test("podiatric amniotic-membrane procedure 13067 is retained as key diabetology and honours <5 SDC (#15)", () => {
+  assert.match(KEY_DIABETOLOGY_PROCEDURES["13067"] ?? "", /amniov/i);
+  const hidden = suppressSmallProcedure({
+    ...row(3),
+    procedure_code: "13067",
+    procedure_label: KEY_DIABETOLOGY_PROCEDURES["13067"]!,
+  });
+  assert.equal(hidden.suppression_flag, "primary");
+  assert.equal(hidden.unique_patients, null);
+
+  const data = JSON.parse(
+    readFileSync(new URL("../data/processed/t1d-procedures-e10.json", import.meta.url), "utf8")
+  ) as { rows: ProcedureE10Row[] };
+  const rows13067 = data.rows.filter((r) => r.procedure_code === "13067");
+  assert.ok(rows13067.length >= 5, `expected 13067 across >= 5 years, got ${rows13067.length}`);
+  for (const r of rows13067) {
+    assert.equal(r.is_key_diabetology, true);
   }
 });

@@ -149,6 +149,36 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
       },
     ],
   }),
+  "t1d-ndr-adjunct-therapy": own(NDR, {
+    subsets: [
+      ...within(
+        ["with_metformin", "with_sglt2", "with_glp1", "with_other_non_insulin"],
+        "with_any_adjunct"
+      ),
+      ["with_any_adjunct", "baseline_insulin_only_patients"],
+    ],
+    splits: [
+      {
+        name: "age bands add up to all",
+        groupBy: ["year"],
+        parts: { age_band: ["0-19", "20-39", "40-59", "60+"] },
+        total: { where: { age_band: ["all"] } },
+        columns: same([
+          "baseline_insulin_only_patients",
+          "with_any_adjunct",
+          "with_metformin",
+          "with_sglt2",
+          "with_glp1",
+          "with_other_non_insulin",
+        ]),
+        minLines: 11 * 6,
+      },
+    ],
+  }),
+  "t1d-devices-monthly": own(
+    "built here from NR-04-30 (all diagnoses, no person counts) and NR-04-68 (E10 person-months)",
+    {}
+  ),
   "t1d-devices-by-insurer": noPeople("packages and CZK by insurer (NR-04-30), no people"),
   // The national share column is checked in tests/commuting-sdc.test.ts: the net has no rule for
   // percentages.

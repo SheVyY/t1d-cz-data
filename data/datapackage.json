@@ -2,7 +2,7 @@
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
   "name": "t1d-cz-data",
   "title": "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
-  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (42 ze 43 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (44 ze 45 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
   "version": "1.0.0",
   "created": "2026-12-01T06:05:59.000Z",
   "snapshot_date": "2026-12-01",
@@ -959,6 +959,140 @@
             "constraints": {
               "required": true
             }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d-devices-monthly",
+      "type": "table",
+      "path": "processed/t1d-devices-monthly.csv",
+      "title": "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
+      "description": "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po resetu ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně pojištěnec-měsíců s < 5 SDC). Dvě zřetelně oddělené řady (nikdy je nesčítejte dohromady): (1) source_scope = all_diagnoses_nr0430 pochází z ÚZIS NR-04-30 (2021–2025, všech 7 pojišťoven, všechny diagnózy sk. 05; roční součet měsíců přesně odpovídá t1d-devices-by-insurer; sloupec person_months je null); (2) source_scope = e10_nr0468 pochází z ÚZIS NR-04-68 (2025–2026, explicitní diagnóza E10 na dokladu či položce, 4 kategorie pump a CGM; person_months je součet pojištěnců v měsíci napříč kódy a pracovišti, nikoliv unikátní osoby za rok). OCHRANA SOUKROMÍ: u e10_nr0468 skrývá měsíce s < 5 pojištěnci u jednoho kódu nebo < 3 předepisujícími poskytovateli (IČO) i doplňkově v roční řadě proti dopočtu z t1d-device-prescribing-by-site-type.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 56784,
+      "rowCount": 503,
+      "hash": "sha256:aa0b2a0333fae85b385deec0450fface452ac6f5e73497bd587aecf4ad70eeb4",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "CC BY 4.0 (includes UZIS NR-04-30 by Vysoudil M. et al., ISSN 2695-0340; see data/LICENSE.md)",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ÚZIS NRHZS NR-04-30: Zdravotnické prostředky podle kódu, měsíce a zdravotní pojišťovny (2021–2025) (Vysoudil M. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz"
+        },
+        {
+          "title": "ÚZIS NRHZS NR-04-68: Zdravotnické prostředky podle kódu, měsíce, předepisujícího a vydávajícího pracoviště (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz"
+        },
+        {
+          "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 1. 2025, v1116) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 1. 2024, v1100) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 2. 2023, v1086) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1086p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2021, v1065) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "source_scope",
+          "year",
+          "month",
+          "category"
+        ],
+        "fields": [
+          {
+            "name": "source_scope",
+            "type": "string",
+            "description": "Rozsah a zdroj řady: all_diagnoses_nr0430 (všechny diagnózy sk. 05 z NR-04-30, 2021–2025) nebo e10_nr0468 (explicitní E10 pumpy/CGM z NR-04-68, 2025–2026)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Kalendářní rok vykázání",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Kalendářní měsíc (1–12)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year_month",
+            "type": "string",
+            "description": "Měsíc ve formátu YYYY-MM",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Standardizovaná kategorie diabetologického prostředku VZP sk. 05",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "category_label_cs",
+            "type": "string",
+            "description": "Český název kategorie prostředku",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "suppression_flag",
+            "type": "string",
+            "description": "Příznak ochrany soukromí (none = zveřejněno, primary = skryto pod < 5 / < 3 IČO SDC)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "packages",
+            "type": "number",
+            "description": "Vykázané množství balení za měsíc (v NR-04-30 na 2 desetinná místa, v NR-04-68 zaokrouhleno na celá balení)"
+          },
+          {
+            "name": "reimbursement_czk",
+            "type": "number",
+            "description": "Celková úhrada zdravotních pojišťoven za měsíc v Kč včetně DPH platné v daném roce (uhrada_ZP)"
+          },
+          {
+            "name": "person_months",
+            "type": "integer",
+            "description": "Součet vykázaných pojištěnec-měsíců v daném měsíci pro e10_nr0468 (u all_diagnoses_nr0430 vždy null)"
           }
         ]
       }
@@ -2986,6 +3120,117 @@
             "name": "rate_persistent_ci_high",
             "type": "number",
             "description": "Horní mez 95% Byarova Poissonova CI přetrvávající míry na 100 000 obyvatel"
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d-ndr-adjunct-therapy",
+      "type": "table",
+      "path": "processed/t1d-ndr-adjunct-therapy.csv",
+      "title": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
+      "description": "Longitudinální roční rozpad pacientů aktivně léčených inzulinem v letech 2015–2025, kteří do registru vstoupili čistě na inzulinu (inzulin do 1 roku od prvního záznamu a bez neinzulinových antidiabetik v roce zahájení inzulinu ani dříve), a v daném roce k inzulinu užívají přídatné neinzulinové antidiabetikum: metformin, SGLT2i, GLP-1 RA nebo jiná A10B podle věkového pásma (all, 0-19, 20-39, 40-59, 60+). Výchozí kohorta (baseline_insulin_only_patients) v roce Y zahrnuje pacienty v NR-18-01 na inzulinu v roce Y, kteří zahájili léčbu čistě inzulinem do 1 roku od prvního záznamu v registru bez předchozí či souběžné neinzulinové léčby v roce zahájení. Klasifikace přídatných lékových tříd zahrnuje i starší kódy WHO ATC před rokem 2017 (SGLT2i: A10BK* a A10BX09/11/12; GLP-1 RA: A10BJ*, fixní kombinace A10AE5*, A10BX04/07/10 a duální GIP/GLP-1 A10BX16; metformin: A10BA* a metforminové fixní kombinace A10BD* včetně A10BD15/16/20/23 počítaných do metforminu i SGLT2i). Třídy se mohou překrývat (pacient může mít současně metformin i SGLT2i), takže jejich součet může převýšit with_any_adjunct. KLÍČOVÉ OMEZENÍ: registr nerozlišuje T1D a T2D; ve věkových pásmech 40–59 a 60+ zahrnuje kohorta i pacienty s T2D zahájeným inzulinem (nejčistší signál přídatné léčby u T1D je v pásmech 0–19 a 20–39 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4, rozdíly 1–4 a provádí doplňkovou sekundární ochranu přes věková pásma proti součtu all.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3513,
+      "rowCount": 55,
+      "hash": "sha256:884973591d93d04e440741aae3d9abf45e9d22f8bcd280ae3391207040b1eecd",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "CC BY 4.0 (includes UZIS NR-18-01 by Benešová K. et al., ISSN 2695-0340; see data/LICENSE.md)",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Benešová K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "year",
+          "age_band"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Kalendářní rok sledování (2015–2025)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "age_band",
+            "type": "string",
+            "description": "Věkové pásmo pacienta v daném roce k 31. 12. (all, 0-19, 20-39, 40-59, 60+)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "suppression_flag",
+            "type": "string",
+            "description": "Příznak ochrany malých buněk (< 5 SDC: none, partial, primary, secondary)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "baseline_insulin_only_patients",
+            "type": "integer",
+            "description": "Unikátní pacienti na inzulinu v roce Y, kteří v NDR začali čistě na inzulinu bez předchozích neinzulinových antidiabetik"
+          },
+          {
+            "name": "with_any_adjunct",
+            "type": "integer",
+            "description": "Počet pacientů z výchozí kohorty s alespoň jedním přídatným neinzulinovým antidiabetikem (A10B* nebo A10AE5*) v roce Y"
+          },
+          {
+            "name": "with_metformin",
+            "type": "integer",
+            "description": "Pacienti s přídatným metforminem (A10BA* nebo metforminová fixní kombinace A10BD*)"
+          },
+          {
+            "name": "with_sglt2",
+            "type": "integer",
+            "description": "Pacienti s přídatným inhibitorem SGLT2 (A10BK*, A10BD15/16/20/23 nebo před-2017 A10BX09/11/12)"
+          },
+          {
+            "name": "with_glp1",
+            "type": "integer",
+            "description": "Pacienti s přídatným GLP-1 RA či duálním GIP/GLP-1 (A10BJ*, A10AE5*, před-2017 A10BX04/07/10, A10BX16)"
+          },
+          {
+            "name": "with_other_non_insulin",
+            "type": "integer",
+            "description": "Pacienti s jiným neinzulinovým antidiabetikem (např. sulfonylurea A10BB*, DPP-4i A10BH*, pioglitazon A10BG*)"
+          },
+          {
+            "name": "pct_any_adjunct",
+            "type": "number",
+            "description": "Podíl výchozí kohorty s jakoukoli přídatnou neinzulinovou léčbou (%)"
+          },
+          {
+            "name": "pct_metformin",
+            "type": "number",
+            "description": "Podíl výchozí kohorty s přídatným metforminem (%)"
+          },
+          {
+            "name": "pct_sglt2",
+            "type": "number",
+            "description": "Podíl výchozí kohorty s přídatným inhibitorem SGLT2 (%)"
+          },
+          {
+            "name": "pct_glp1",
+            "type": "number",
+            "description": "Podíl výchozí kohorty s přídatným GLP-1 RA / GIP-GLP-1 (%)"
           }
         ]
       }

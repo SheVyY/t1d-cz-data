@@ -8,8 +8,29 @@ type SourceSpec = z.infer<typeof SourceSpecSchema>;
 
 export const SUKL_ERECEPT_ID = "sukl-erecept-vydej";
 export const SUKL_DLP_ID = "sukl-dlp";
+// Closed SÚKL eRecept years (older than current and previous year) are re-verified quarterly on
+// scheduled monthly full refreshes (#16); 95 days covers one full quarter with margin while daily
+// HEAD probes still trigger an immediate download whenever ETag, Last-Modified, or size changes.
+export const CLOSED_SUKL_YEAR_TTL_HOURS = 24 * 95;
 
 export type DownloadTarget = { key: string; filename: string; url: string; year: number | null };
+
+/** True for SÚKL eRecept yearly files older than both the current and immediately preceding year. */
+export function isClosedSuklYear(
+  target: Pick<DownloadTarget, "key" | "year">,
+  currentYear: number
+): boolean {
+  return (
+    target.key.startsWith(`${SUKL_ERECEPT_ID}-`) &&
+    target.year !== null &&
+    target.year < currentYear - 1
+  );
+}
+
+/** True on quarterly scheduled verification months (January, April, July, October UTC). */
+export function isQuarterlyRefreshMonth(now: Date): boolean {
+  return now.getUTCMonth() % 3 === 0;
+}
 
 /** One target per year firstYear..currentYear; the manifest key and file name carry the year. */
 export function yearTargets(spec: SourceSpec, currentYear: number): DownloadTarget[] {

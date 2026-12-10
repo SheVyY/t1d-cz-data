@@ -1,0 +1,134 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-devices-monthly.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
+  "dc:description": "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po resetu ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně pojištěnec-měsíců s < 5 SDC). Dvě zřetelně oddělené řady (nikdy je nesčítejte dohromady): (1) source_scope = all_diagnoses_nr0430 pochází z ÚZIS NR-04-30 (2021–2025, všech 7 pojišťoven, všechny diagnózy sk. 05; roční součet měsíců přesně odpovídá t1d-devices-by-insurer; sloupec person_months je null); (2) source_scope = e10_nr0468 pochází z ÚZIS NR-04-68 (2025–2026, explicitní diagnóza E10 na dokladu či položce, 4 kategorie pump a CGM; person_months je součet pojištěnců v měsíci napříč kódy a pracovišti, nikoliv unikátní osoby za rok). OCHRANA SOUKROMÍ: u e10_nr0468 skrývá měsíce s < 5 pojištěnci u jednoho kódu nebo < 3 předepisujícími poskytovateli (IČO) i doplňkově v roční řadě proti dopočtu z t1d-device-prescribing-by-site-type.",
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz"
+    },
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1086p.xlsx"
+    },
+    {
+      "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR a VZP ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-04-30 (Vysoudil M. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-01T06:05:59.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "source_scope",
+      "year",
+      "month",
+      "category"
+    ],
+    "columns": [
+      {
+        "name": "source_scope",
+        "titles": "source_scope",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Rozsah a zdroj řady: all_diagnoses_nr0430 (všechny diagnózy sk. 05 z NR-04-30, 2021–2025) nebo e10_nr0468 (explicitní E10 pumpy/CGM z NR-04-68, 2025–2026)"
+      },
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní rok vykázání"
+      },
+      {
+        "name": "month",
+        "titles": "month",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": "Kalendářní měsíc (1–12)"
+      },
+      {
+        "name": "year_month",
+        "titles": "year_month",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Měsíc ve formátu YYYY-MM"
+      },
+      {
+        "name": "category",
+        "titles": "category",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Standardizovaná kategorie diabetologického prostředku VZP sk. 05"
+      },
+      {
+        "name": "category_label_cs",
+        "titles": "category_label_cs",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Český název kategorie prostředku"
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": "Příznak ochrany soukromí (none = zveřejněno, primary = skryto pod < 5 / < 3 IČO SDC)"
+      },
+      {
+        "name": "packages",
+        "titles": "packages",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Vykázané množství balení za měsíc (v NR-04-30 na 2 desetinná místa, v NR-04-68 zaokrouhleno na celá balení)"
+      },
+      {
+        "name": "reimbursement_czk",
+        "titles": "reimbursement_czk",
+        "datatype": "number",
+        "required": false,
+        "dc:description": "Celková úhrada zdravotních pojišťoven za měsíc v Kč včetně DPH platné v daném roce (uhrada_ZP)"
+      },
+      {
+        "name": "person_months",
+        "titles": "person_months",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": "Součet vykázaných pojištěnec-měsíců v daném měsíci pro e10_nr0468 (u all_diagnoses_nr0430 vždy null)"
+      }
+    ]
+  }
+}

@@ -5,6 +5,17 @@
 import { CDS_PROVIDER_ICOS } from "./cds-centres.ts";
 import { isE10Diagnosis, normalizeVzpCode, type DeviceCategory } from "./classify.ts";
 import { parseFixedPoint } from "./money.ts";
+
+export type Nr0468MonthlyEntry = {
+  year: number;
+  month: number;
+  category: PrescribingCategory;
+  person_months: number;
+  quantity: number;
+  reimbursement_milli_czk: number;
+  providers: Set<string>;
+  byCode: Map<string, number>;
+};
 import {
   normalizeIco,
   resolvePrescriberRegion,
@@ -67,6 +78,7 @@ export type PrescribingAggregate = {
   monthsByYear: Map<number, Set<number>>;
   byRegion: Map<string, PrescribingCell>;
   bySiteType: Map<string, PrescribingCell>;
+  byMonth?: Map<string, Nr0468MonthlyEntry>;
 };
 
 const REQUIRED_NR68_HEADERS = [
@@ -184,6 +196,7 @@ export async function aggregateUzisDevicePrescribing(
     monthsByYear: new Map(),
     byRegion: new Map(),
     bySiteType: new Map(),
+    byMonth: new Map(),
   };
   const categories = new Set<string>(PRESCRIBING_CATEGORIES);
   const coveredYears = new Set<number>();
@@ -240,6 +253,27 @@ export async function aggregateUzisDevicePrescribing(
         addToCell(out.byRegion, { ...shared, key: region }, values);
         const siteType = classifySiteType(ico, specialty);
         addToCell(out.bySiteType, { ...shared, key: siteType }, values);
+
+        const mKey = `${year}|${month}|${category}`;
+        let mCell = out.byMonth!.get(mKey);
+        if (!mCell) {
+          mCell = {
+            year,
+            month,
+            category: category as PrescribingCategory,
+            person_months: 0,
+            quantity: 0,
+            reimbursement_milli_czk: 0,
+            providers: new Set(),
+            byCode: new Map(),
+          };
+          out.byMonth!.set(mKey, mCell);
+        }
+        mCell.person_months += values.persons;
+        mCell.quantity += values.quantity;
+        mCell.reimbursement_milli_czk += values.milliCzk;
+        if (values.provider) mCell.providers.add(values.provider);
+        mCell.byCode.set(values.code, (mCell.byCode.get(values.code) ?? 0) + values.persons);
       },
       { requiredHeaders: [...REQUIRED_NR68_HEADERS], datasetLabel: "ÚZIS NR-04-68" }
     );

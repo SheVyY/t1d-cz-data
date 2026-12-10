@@ -626,6 +626,91 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     ],
   },
   {
+    name: "t1d-devices-monthly",
+    excelSheetName: "3.7 ZP mesicne",
+    titleCs:
+      "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
+    titleEn:
+      "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)",
+    descriptionCs:
+      "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po resetu ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně pojištěnec-měsíců s < 5 SDC).",
+    methodologyNoteCs:
+      "Dvě zřetelně oddělené řady (nikdy je nesčítejte dohromady): (1) source_scope = all_diagnoses_nr0430 pochází z ÚZIS NR-04-30 (2021–2025, všech 7 pojišťoven, všechny diagnózy sk. 05; roční součet měsíců přesně odpovídá t1d-devices-by-insurer; sloupec person_months je null); (2) source_scope = e10_nr0468 pochází z ÚZIS NR-04-68 (2025–2026, explicitní diagnóza E10 na dokladu či položce, 4 kategorie pump a CGM; person_months je součet pojištěnců v měsíci napříč kódy a pracovišti, nikoliv unikátní osoby za rok). OCHRANA SOUKROMÍ: u e10_nr0468 skrývá měsíce s < 5 pojištěnci u jednoho kódu nebo < 3 předepisujícími poskytovateli (IČO) i doplňkově v roční řadě proti dopočtu z t1d-device-prescribing-by-site-type.",
+    sourceIds: [
+      "uzis-nr-04-30",
+      "uzis-nr-04-68",
+      "vzp-pzt-poukaz",
+      "vzp-pzt-2025",
+      "vzp-pzt-2024",
+      "vzp-pzt-2023",
+      "vzp-pzt-2021",
+    ],
+    primaryKey: ["source_scope", "year", "month", "category"],
+    fields: [
+      {
+        name: "source_scope",
+        type: "string",
+        descriptionCs:
+          "Rozsah a zdroj řady: all_diagnoses_nr0430 (všechny diagnózy sk. 05 z NR-04-30, 2021–2025) nebo e10_nr0468 (explicitní E10 pumpy/CGM z NR-04-68, 2025–2026)",
+      },
+      {
+        name: "year",
+        type: "integer",
+        unit: "calendar_year",
+        descriptionCs: "Kalendářní rok vykázání",
+      },
+      {
+        name: "month",
+        type: "integer",
+        unit: "month (1-12)",
+        descriptionCs: "Kalendářní měsíc (1–12)",
+      },
+      { name: "year_month", type: "string", descriptionCs: "Měsíc ve formátu YYYY-MM" },
+      {
+        name: "category",
+        type: "string",
+        descriptionCs: "Standardizovaná kategorie diabetologického prostředku VZP sk. 05",
+      },
+      {
+        name: "category_label_cs",
+        type: "string",
+        descriptionCs: "Český název kategorie prostředku",
+      },
+      {
+        name: "suppression_flag",
+        type: "string",
+        descriptionCs:
+          "Příznak ochrany soukromí (none = zveřejněno, primary = skryto pod < 5 / < 3 IČO SDC)",
+      },
+      {
+        name: "packages",
+        type: "number",
+        nullable: true,
+        unit: "packages",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Vykázané množství balení za měsíc (v NR-04-30 na 2 desetinná místa, v NR-04-68 zaokrouhleno na celá balení)",
+      },
+      {
+        name: "reimbursement_czk",
+        type: "number",
+        nullable: true,
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Celková úhrada zdravotních pojišťoven za měsíc v Kč včetně DPH platné v daném roce (uhrada_ZP)",
+      },
+      {
+        name: "person_months",
+        type: "integer",
+        nullable: true,
+        unit: "person_months",
+        missingSemantics: "sdc_under_5_or_not_applicable",
+        descriptionCs:
+          "Součet vykázaných pojištěnec-měsíců v daném měsíci pro e10_nr0468 (u all_diagnoses_nr0430 vždy null)",
+      },
+    ],
+  },
+  {
     name: "t1d-insulins-e10",
     excelSheetName: "4.3 Inzuliny E10",
     titleCs: "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon (H04AA01) s diagnózou E10 (2024–2026)",
@@ -1949,6 +2034,125 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         unit: "per_100k_inhabitants",
         missingSemantics: "sdc_under_5",
         descriptionCs: "Horní mez 95% Byarova Poissonova CI přetrvávající míry na 100 000 obyvatel",
+      },
+    ],
+  },
+  {
+    name: "t1d-ndr-adjunct-therapy",
+    excelSheetName: "1.17 Pridatna lecba",
+    titleCs:
+      "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
+    titleEn:
+      "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025)",
+    descriptionCs:
+      "Longitudinální roční rozpad pacientů aktivně léčených inzulinem v letech 2015–2025, kteří do registru vstoupili čistě na inzulinu (inzulin do 1 roku od prvního záznamu a bez neinzulinových antidiabetik v roce zahájení inzulinu ani dříve), a v daném roce k inzulinu užívají přídatné neinzulinové antidiabetikum: metformin, SGLT2i, GLP-1 RA nebo jiná A10B podle věkového pásma (all, 0-19, 20-39, 40-59, 60+).",
+    methodologyNoteCs:
+      "Výchozí kohorta (baseline_insulin_only_patients) v roce Y zahrnuje pacienty v NR-18-01 na inzulinu v roce Y, kteří zahájili léčbu čistě inzulinem do 1 roku od prvního záznamu v registru bez předchozí či souběžné neinzulinové léčby v roce zahájení. Klasifikace přídatných lékových tříd zahrnuje i starší kódy WHO ATC před rokem 2017 (SGLT2i: A10BK* a A10BX09/11/12; GLP-1 RA: A10BJ*, fixní kombinace A10AE5*, A10BX04/07/10 a duální GIP/GLP-1 A10BX16; metformin: A10BA* a metforminové fixní kombinace A10BD* včetně A10BD15/16/20/23 počítaných do metforminu i SGLT2i). Třídy se mohou překrývat (pacient může mít současně metformin i SGLT2i), takže jejich součet může převýšit with_any_adjunct. KLÍČOVÉ OMEZENÍ: registr nerozlišuje T1D a T2D; ve věkových pásmech 40–59 a 60+ zahrnuje kohorta i pacienty s T2D zahájeným inzulinem (nejčistší signál přídatné léčby u T1D je v pásmech 0–19 a 20–39 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4, rozdíly 1–4 a provádí doplňkovou sekundární ochranu přes věková pásma proti součtu all.",
+    sourceIds: ["uzis-nr-18-01"],
+    primaryKey: ["year", "age_band"],
+    fields: [
+      {
+        name: "year",
+        type: "integer",
+        unit: "calendar_year",
+        descriptionCs: "Kalendářní rok sledování (2015–2025)",
+      },
+      {
+        name: "age_band",
+        type: "string",
+        descriptionCs:
+          "Věkové pásmo pacienta v daném roce k 31. 12. (all, 0-19, 20-39, 40-59, 60+)",
+      },
+      {
+        name: "suppression_flag",
+        type: "string",
+        descriptionCs: "Příznak ochrany malých buněk (< 5 SDC: none, partial, primary, secondary)",
+      },
+      {
+        name: "baseline_insulin_only_patients",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Unikátní pacienti na inzulinu v roce Y, kteří v NDR začali čistě na inzulinu bez předchozích neinzulinových antidiabetik",
+      },
+      {
+        name: "with_any_adjunct",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Počet pacientů z výchozí kohorty s alespoň jedním přídatným neinzulinovým antidiabetikem (A10B* nebo A10AE5*) v roce Y",
+      },
+      {
+        name: "with_metformin",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Pacienti s přídatným metforminem (A10BA* nebo metforminová fixní kombinace A10BD*)",
+      },
+      {
+        name: "with_sglt2",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Pacienti s přídatným inhibitorem SGLT2 (A10BK*, A10BD15/16/20/23 nebo před-2017 A10BX09/11/12)",
+      },
+      {
+        name: "with_glp1",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Pacienti s přídatným GLP-1 RA či duálním GIP/GLP-1 (A10BJ*, A10AE5*, před-2017 A10BX04/07/10, A10BX16)",
+      },
+      {
+        name: "with_other_non_insulin",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Pacienti s jiným neinzulinovým antidiabetikem (např. sulfonylurea A10BB*, DPP-4i A10BH*, pioglitazon A10BG*)",
+      },
+      {
+        name: "pct_any_adjunct",
+        type: "number",
+        nullable: true,
+        unit: "%",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Podíl výchozí kohorty s jakoukoli přídatnou neinzulinovou léčbou (%)",
+      },
+      {
+        name: "pct_metformin",
+        type: "number",
+        nullable: true,
+        unit: "%",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Podíl výchozí kohorty s přídatným metforminem (%)",
+      },
+      {
+        name: "pct_sglt2",
+        type: "number",
+        nullable: true,
+        unit: "%",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Podíl výchozí kohorty s přídatným inhibitorem SGLT2 (%)",
+      },
+      {
+        name: "pct_glp1",
+        type: "number",
+        nullable: true,
+        unit: "%",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Podíl výchozí kohorty s přídatným GLP-1 RA / GIP-GLP-1 (%)",
       },
     ],
   },

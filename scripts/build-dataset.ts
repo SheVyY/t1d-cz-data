@@ -160,6 +160,7 @@ async function main() {
       onsetByAge: [],
       onsetByAgeAnnualRaw: [],
       strictInsulinOnly: [],
+      adjunctTherapy: [],
       regionEspAgeCounts: new Map<string, number[]>(),
       ...emptySexSplit(),
     }
@@ -237,7 +238,14 @@ async function main() {
     path.join(RAW_DIR, "uzis-nr-04-30.csv.gz"),
     "NR-04-30",
     (file) => aggregateUzisDevicesByInsurer(file, vzpByCode, allVzpNames),
-    { rowsScanned: 0, diabetesRowsMatched: 0, years: [], maxMonthByYear: {}, rows: [] }
+    {
+      rowsScanned: 0,
+      diabetesRowsMatched: 0,
+      years: [],
+      maxMonthByYear: {},
+      rows: [],
+      monthlyTotals: [],
+    }
   );
   if (devicesByInsurer.rowsScanned > 0) {
     assertMinimumRows(devicesByInsurer.rows.length, 50, "ÚZIS NR-04-30");

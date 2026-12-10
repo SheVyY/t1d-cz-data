@@ -9,6 +9,16 @@ import {
 import { parseFixedPoint, roundHalfUpDiv } from "./money.ts";
 import { intAt, pct, strAt } from "./regions.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
+
+export type Nr0430MonthlyEntry = {
+  year: number;
+  month: number;
+  category: DeviceCategory;
+  /** Summed in milli-packages (3 decimals) for exact integer rounding at output. */
+  milliPackages: number;
+  /** Summed in hellers (2 decimals) for exact integer rounding at output. */
+  hellers: number;
+};
 import type { VzpBasicNameEntry, VzpDeviceRow } from "./vzp.ts";
 
 /** Strict fixed-point cell (#233): empty is 0, unparsable text stops the build. */
@@ -55,9 +65,11 @@ export async function aggregateUzisDevicesByInsurer(
   years: number[];
   maxMonthByYear: Record<number, number>;
   rows: DeviceInsurerRow[];
+  monthlyTotals: Nr0430MonthlyEntry[];
 }> {
   const maxMonthByYear = new Map<number, number>();
   const agg = new Map<string, { packages: number; czk: number }>();
+  const monthlyAgg = new Map<string, Nr0430MonthlyEntry>();
   const catYearTotals = new Map<string, number>();
   let diabetesRowsMatched = 0;
 
@@ -100,6 +112,15 @@ export async function aggregateUzisDevicesByInsurer(
 
       const catKey = `${year}|${category}`;
       catYearTotals.set(catKey, (catYearTotals.get(catKey) ?? 0) + czk);
+
+      const mKey = `${year}|${month}|${category}`;
+      let mEntry = monthlyAgg.get(mKey);
+      if (!mEntry) {
+        mEntry = { year, month, category, milliPackages: 0, hellers: 0 };
+        monthlyAgg.set(mKey, mEntry);
+      }
+      mEntry.milliPackages += packages;
+      mEntry.hellers += czk;
     },
     {
       requiredHeaders: ["rok", "mesic", "kod", "typ", "pojistovna", "mnozstvi", "uhrada_zp"],
@@ -141,5 +162,6 @@ export async function aggregateUzisDevicesByInsurer(
     years,
     maxMonthByYear: Object.fromEntries([...maxMonthByYear.entries()].sort((a, b) => a[0] - b[0])),
     rows,
+    monthlyTotals: [...monthlyAgg.values()],
   };
 }

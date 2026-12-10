@@ -35,6 +35,10 @@ jobs:
       issues: read
     env:
       FULL_REFRESH: ${{ inputs.force_refresh == true || github.event.schedule == '23 7 1 * *' }}
+      # Manual force_refresh forces every non-pinned file ('all'); scheduled monthly cron uses
+      # 'monthly' so closed SÚKL eRecept years (older than current & previous year) are force-checked
+      # quarterly (Jan/Apr/Jul/Oct) while daily HEAD probes still catch header changes immediately (#16).
+      FORCE_MODE: ${{ inputs.force_refresh == true && 'all' || (github.event.schedule == '23 7 1 * *' && 'monthly' || '') }}
     outputs:
       has_diff: ${{ steps.diff.outputs.has_diff }}
       needs_review: ${{ steps.diff.outputs.needs_review }}
@@ -91,7 +95,7 @@ jobs:
         if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
         env:
           # The restored cache would otherwise keep a file the probe saw change for up to 30 days.
-          FETCH_FORCE: ${{ env.FULL_REFRESH == 'true' && 'all' || steps.probe.outputs.changed_ids }}
+          FETCH_FORCE: ${{ env.FORCE_MODE != '' && (steps.probe.outputs.changed_ids != '' && format('{0},{1}', env.FORCE_MODE, steps.probe.outputs.changed_ids) || env.FORCE_MODE) || steps.probe.outputs.changed_ids }}
           PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright
         run: pnpm refresh
       - name: Zformátovat výstupy

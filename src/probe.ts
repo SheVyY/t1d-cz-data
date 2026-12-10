@@ -3,6 +3,7 @@
 // downloading hundreds of megabytes when nothing changed.
 import { retryingDispatcher } from "./retrying-dispatcher.ts";
 import { assertAllowedUrl, isRedirectStatus, USER_AGENT } from "./safe-fetch.ts";
+import { isClosedSuklYear, isQuarterlyRefreshMonth } from "./sukl-sources.ts";
 
 export type RemoteHeadMeta = {
   finalUrl: string;
@@ -132,18 +133,35 @@ export async function safeHeadRequest(
 }
 
 /**
- * Reads `FETCH_FORCE` from the refresh workflow: `all`, or the comma list of keys the probe saw
- * change. Why: the CI cache restores `.local/raw`, and without a forced download a change the probe
- * found would wait up to a month behind the cache lifetime of its source. A source with a pinned
- * SHA-256 is never forced: its bytes must match the pin anyway, and a forced download would fail
- * the whole refresh once the upstream archive moves or disappears (the daily watch reports that).
+ * Reads `FETCH_FORCE` from the refresh workflow:
+ * - `all`: every non-pinned source (manual `workflow_dispatch` `force_refresh: true` or `--force`),
+ * - `monthly`: scheduled monthly full refresh (#16): forces all non-pinned sources EXCEPT closed
+ *   SÚKL eRecept years (`year < currentYear - 1`), which are forced only once per quarter
+ *   (Jan/Apr/Jul/Oct) unless explicitly named in the same comma list by the daily HEAD probe,
+ * - comma list of keys: forces only the keys the probe saw change.
+ * A source with a pinned SHA-256 is never forced: its bytes must match the pin anyway, and a forced
+ * download would fail the whole refresh once the upstream archive moves or disappears.
  */
-export function fetchForce(value: string | undefined): (key: string, pinned?: boolean) => boolean {
+export function fetchForce(
+  value: string | undefined
+): (key: string, pinned?: boolean, options?: { year?: number | null; now?: Date }) => boolean {
   const keys = new Set(
     (value ?? "")
       .split(",")
       .map((k) => k.trim())
       .filter(Boolean)
   );
-  return (key, pinned = false) => !pinned && (keys.has("all") || keys.has(key));
+  return (key, pinned = false, options) => {
+    if (pinned) return false;
+    if (keys.has("all") || keys.has(key)) return true;
+    if (keys.has("monthly")) {
+      const now = options?.now ?? new Date();
+      const year = options?.year ?? null;
+      if (isClosedSuklYear({ key, year }, now.getUTCFullYear())) {
+        return isQuarterlyRefreshMonth(now);
+      }
+      return true;
+    }
+    return false;
+  };
 }

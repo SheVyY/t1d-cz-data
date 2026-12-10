@@ -203,6 +203,7 @@ export async function buildDevicePrescribing(
     years,
     monthsByYear: Object.fromEntries(years.map((y) => [y, agg.monthsByYear.get(y)!.size])),
     deviceRowsByRegion: Object.fromEntries([...agg.deviceRowsByRegion].sort()),
+    monthlyRaw: [...(agg.byMonth?.values() ?? [])],
     ...tables,
   };
 }
