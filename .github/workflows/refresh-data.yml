@@ -8,7 +8,7 @@ on:
     - cron: "17 6 * * *"
     # Měsíční plná obnova (~40 minut, hlavně roční soubory SÚKL): pojistka pro zdroj, který opraví
     # soubor a nezmění ETag, Last-Modified ani velikost. Řetězec musí sedět s FULL_REFRESH a s
-    # timeout-minutes v úloze build (hlídá tests/workflow-schedule.test.ts).
+    # timeout-minutes v úloze build (hlídá tests/pipeline/workflow-schedule.test.ts).
     - cron: "23 7 1 * *"
   workflow_dispatch:
     inputs:
@@ -104,7 +104,7 @@ jobs:
       - name: Ověřit data, schémata, SDC, invarianty, typy a formátování (tvrdý gate)
         if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
         run: |
-          mapfile -t CORE_TESTS < <(find tests -maxdepth 1 -name '*.test.ts' ! -name 'narrative-parity.test.ts' ! -name 'chart-text-parity.test.ts' | sort)
+          mapfile -t CORE_TESTS < <(find tests -name '*.test.ts' ! -name 'narrative-parity.test.ts' ! -name 'chart-text-parity.test.ts' | sort)
           node --test "${CORE_TESTS[@]}" \
             && pnpm check-types \
             && pnpm exec prettier --check .
@@ -113,7 +113,7 @@ jobs:
         id: parity
         if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
         run: |
-          if node --test tests/narrative-parity.test.ts tests/chart-text-parity.test.ts > parity-drift.txt 2>&1; then
+          if node --test tests/quality/narrative-parity.test.ts tests/web/chart-text-parity.test.ts > parity-drift.txt 2>&1; then
             echo "needs_narrative_update=false" >> "$GITHUB_OUTPUT"
             rm -f parity-drift.txt
           else

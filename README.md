@@ -186,15 +186,15 @@ V editoru **Zed** přidejte totéž pod klíč `"context_servers"` (a pokud prof
 
 ## Repozitář, 45 tabulek a dokumentace
 
-| Složka                                                                    | Obsah                                                                                                         | Pro koho                  |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| [`data/excel/`](./data/README.md)                                         | 2 hotové Excel sešity se slovníčkem sloupců: **Přehled (18 listů)** a **Komplet (47 listů)**                  | Lékaři, novináři, rodiny  |
-| [`reports/`](./reports/README.md)                                         | Textový souhrn (`cz-t1d-overview.md`) a měsíční změny VZP                                                     | Čtenáři bez programování  |
-| [`visualizations/`](./visualizations/README.md)                           | Všech 25 vektorových grafů `.svg` a specifikací Vega-Lite                                                     | Články, prezentace, tisk  |
-| [`data/parquet/`](./data/README.md) a [`examples/`](./examples/README.md) | 45 tabulek v Apache Parquet / CSV + skripty pro DuckDB, Python a R                                            | Datoví analytici a výzkum |
-| `docs/`                                                                   | Zdrojové soubory 4stránkového [webového portálu](https://data.sjednickou.cz/) a [`llms.txt`](./docs/llms.txt) | Úpravy webu a AI agenti   |
-| `scripts/mcp-server.ts`, `workers/mcp/`                                   | Read-only MCP server (`MCP 2025-06-18`) s 8 nástroji (STDIO, HTTP, Worker)                                    | AI asistenti, IDE, média  |
-| `src/`, `scripts/`, `tests/`                                              | Streamovací zpracování v Node 26 a automatické testy                                                          | Vývojáři                  |
+| Složka                                                                                      | Obsah                                                                                                         | Pro koho                  |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| [`data/excel/`](./data/README.md)                                                           | 2 hotové Excel sešity se slovníčkem sloupců: **Přehled (18 listů)** a **Komplet (47 listů)**                  | Lékaři, novináři, rodiny  |
+| [`reports/`](./reports/README.md)                                                           | Textový souhrn (`cz-t1d-overview.md`) a měsíční změny VZP                                                     | Čtenáři bez programování  |
+| [`visualizations/`](./visualizations/README.md)                                             | Všech 25 vektorových grafů `.svg` a specifikací Vega-Lite                                                     | Články, prezentace, tisk  |
+| [`data/parquet/`](./data/README.md) a [`examples/`](./examples/README.md)                   | 45 tabulek v Apache Parquet / CSV + skripty pro DuckDB, Python a R                                            | Datoví analytici a výzkum |
+| [`docs/`](./docs/README.md)                                                                 | Zdrojové soubory 4stránkového [webového portálu](https://data.sjednickou.cz/) a [`llms.txt`](./docs/llms.txt) | Úpravy webu a AI agenti   |
+| [`scripts/mcp-server.ts`](./scripts/README.md), [`workers/mcp/`](./workers/mcp/README.md)   | Read-only MCP server (`MCP 2025-06-18`) s 8 nástroji (STDIO, HTTP, Worker)                                    | AI asistenti, IDE, média  |
+| [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Streamovací zpracování v Node 26 a doménově roztříděná sada automatických testů                               | Vývojáři                  |
 
 _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `document_type`, `procedure_code`) použijte výchozí formát Apache Parquet, nebo tyto sloupce v CSV načtěte jako text.
 

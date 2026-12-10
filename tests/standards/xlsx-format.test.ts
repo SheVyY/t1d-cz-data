@@ -1,0 +1,116 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { inflateRawSync } from "node:zlib";
+import {
+  excelColumnLetter,
+  excelNumberFormatForField,
+  injectXlsxAutoFilters,
+} from "../../src/xlsx-format.ts";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+
+function extractZipEntryXml(buf: Buffer, entryName: string): string {
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50 && buf.readUInt16LE(i + 20) === buf.length - i - 22) {
+      eocd = i;
+      break;
+    }
+  }
+  assert.ok(eocd >= 0, "Missing ZIP EOCD");
+  const count = buf.readUInt16LE(eocd + 10);
+  let pos = buf.readUInt32LE(eocd + 16);
+  for (let i = 0; i < count; i++) {
+    const method = buf.readUInt16LE(pos + 10);
+    const compSize = buf.readUInt32LE(pos + 20);
+    const nameLen = buf.readUInt16LE(pos + 28);
+    const extraLen = buf.readUInt16LE(pos + 30);
+    const commentLen = buf.readUInt16LE(pos + 32);
+    const lfhOffset = buf.readUInt32LE(pos + 42);
+    const name = buf.subarray(pos + 46, pos + 46 + nameLen).toString("utf8");
+    if (name === entryName) {
+      const lfhNameLen = buf.readUInt16LE(lfhOffset + 26);
+      const lfhExtraLen = buf.readUInt16LE(lfhOffset + 28);
+      const start = lfhOffset + 30 + lfhNameLen + lfhExtraLen;
+      const raw = buf.subarray(start, start + compSize);
+      return (method === 8 ? inflateRawSync(raw) : raw).toString("utf8");
+    }
+    pos += 46 + nameLen + extraLen + commentLen;
+  }
+  throw new Error(`Entry not found: ${entryName}`);
+}
+
+test("excelNumberFormatForField picks clean formats by field type and semantic name", () => {
+  const f = (name: string, type: "string" | "integer" | "number" | "boolean") => ({
+    name,
+    type,
+    descriptionCs: "x",
+    descriptionEn: "x",
+  });
+  assert.equal(excelNumberFormatForField(f("region_name", "string")), undefined);
+  assert.equal(excelNumberFormatForField(f("is_active", "boolean")), undefined);
+  assert.equal(excelNumberFormatForField(f("year", "integer")), "0");
+  assert.equal(excelNumberFormatForField(f("onset_year", "integer")), "0");
+  assert.equal(excelNumberFormatForField(f("vzp_edition", "integer")), "0");
+  assert.equal(excelNumberFormatForField(f("patients", "integer")), "#,##0");
+  assert.equal(excelNumberFormatForField(f("reimbursement_czk", "number")), "#,##0.00");
+  assert.equal(excelNumberFormatForField(f("max_price_czk", "number")), "#,##0.00");
+  assert.equal(excelNumberFormatForField(f("lat", "number")), "0.0000");
+  assert.equal(excelNumberFormatForField(f("with_cgm_pct", "number")), "#,##0.0#");
+});
+
+test("excelColumnLetter maps 1-based column indices to A1 letters and rejects invalid input", () => {
+  assert.equal(excelColumnLetter(1), "A");
+  assert.equal(excelColumnLetter(26), "Z");
+  assert.equal(excelColumnLetter(27), "AA");
+  assert.equal(excelColumnLetter(52), "AZ");
+  assert.throws(() => excelColumnLetter(0), /Invalid Excel column index/);
+  assert.throws(() => excelColumnLetter(-3), /Invalid Excel column index/);
+});
+
+test("injectXlsxAutoFilters guards invalid ZIPs and no-op calls cleanly", () => {
+  const empty = Buffer.from("not-a-zip");
+  assert.equal(injectXlsxAutoFilters(empty, []), empty);
+  assert.throws(
+    () =>
+      injectXlsxAutoFilters(empty, [{ sheetIndex: 1, headerRow: 1, lastRow: 5, columnCount: 3 }]),
+    /End of Central Directory/
+  );
+});
+
+test("published Excel workbooks carry number formats and AutoFilter ranges on glossary and data sheets", async () => {
+  for (const rel of ["data/excel/t1d-cz-prehled.xlsx", "data/excel/t1d-cz-data.xlsx"]) {
+    const buf = await readFile(path.join(ROOT, rel));
+    const stylesXml = extractZipEntryXml(buf, "xl/styles.xml");
+    assert.match(stylesXml, /#,##0/, `${rel}: missing thousands separator format`);
+    assert.match(stylesXml, /#,##0\.00/, `${rel}: missing CZK decimal format`);
+
+    const coverXml = extractZipEntryXml(buf, "xl/worksheets/sheet1.xml");
+    assert.doesNotMatch(coverXml, /<autoFilter/, `${rel}: cover sheet should not carry AutoFilter`);
+
+    const glossaryXml = extractZipEntryXml(buf, "xl/worksheets/sheet2.xml");
+    assert.match(
+      glossaryXml,
+      /<\/sheetData><autoFilter ref="A4:F\d+"\/>/,
+      `${rel}: glossary sheet missing AutoFilter at row 4`
+    );
+
+    const dataSheetXml = extractZipEntryXml(buf, "xl/worksheets/sheet3.xml");
+    assert.match(
+      dataSheetXml,
+      /<\/sheetData><autoFilter ref="A1:[A-Z]+\d+"\/>/,
+      `${rel}: data sheet 3 missing AutoFilter at row 1`
+    );
+
+    // Calling injectXlsxAutoFilters a second time is idempotent (skips sheets already carrying autoFilter).
+    const secondPass = injectXlsxAutoFilters(buf, [
+      { sheetIndex: 3, headerRow: 1, lastRow: 10, columnCount: 5 },
+      { sheetIndex: 99, headerRow: 5, lastRow: 2, columnCount: 0 },
+    ]);
+    const dataAfter = extractZipEntryXml(secondPass, "xl/worksheets/sheet3.xml");
+    assert.equal(dataAfter.match(/<autoFilter/g)?.length, 1);
+  }
+});

@@ -1,0 +1,25 @@
+# Webový průzkumník (`docs/`)
+
+Statický česko-anglický web publikovaný na GitHub Pages (`https://data.sjednickou.cz/`), bez build kroku pro frontend, bez sledování a bez inline spustitelného JavaScriptu.
+
+## Struktura stránek
+
+| Česká stránka     | Anglická verze          | Obsah                                                                         |
+| ----------------- | ----------------------- | ----------------------------------------------------------------------------- |
+| `index.html`      | `en/index.html`         | Hlavní přehled, interaktivní Vega-Lite v6 grafy, klíčová čísla a katalog sad  |
+| `pomucky.html`    | `en/devices.html`       | Průzkumník katalogu VZP sk. 05, doplatky a kalkulačka ročního limitu ÚHS 2026 |
+| `okresy.html`     | `en/districts.html`     | Mapa a přehled všech 77 okresů ČR s 95% Wilsonovými CI a dojížděním           |
+| `metodika.html`   | `en/methodology.html`   | Metodika registrů, `< 5` SDC, právní rámec a citace                           |
+| `pro-lekare.md`   | `en/for-clinicians.md`  | Jednostránkový tahák pro diabetology a pediatry                               |
+| `pro-novinare.md` | `en/for-journalists.md` | Jednostránkový tahák a metodická varování pro novináře                        |
+
+## Skripty, styly a strojové výstupy
+
+- **Styly a skripty:** `styles.css`, `app.js` a modulární ES moduly `*.mjs` (`explorer-logic.mjs`, `region-explorer*.mjs`, `districts-detail*.mjs`, `catalog-*.mjs`, `chart-*.mjs`, `mobile-*.mjs`, `cite-modal.mjs`, `picker-sheet.mjs`).
+- **Strojové soubory:** `llms.txt` (generuje `pnpm sync:docs`), `vzp-feed.xml` (generuje `pnpm diff:vzp`), `robots.txt`, `sitemap.xml`, `og.png` / `en/og.png`.
+- **Nasazení (`.github/workflows/pages.yml`):** při nasazení na GitHub Pages přejmenuje `scripts/fingerprint-pages.ts` soubory `styles.css`, `app.js` a `*.mjs` na obsahové hashe a zkopíruje datové výstupy i dokumentaci do `_site/`.
+
+## Ověření změn v `docs/`
+
+- Unit a paritní testy: `node --test tests/web/*.test.ts`
+- Plný vizuální a přístupnostní audit (Chromium + WebKit + `axe-core` WCAG 2.2 AA): `REQUIRE_AXE=1 pnpm audit:web` (zdroj v [`scripts/audit-web.ts`](../scripts/audit-web.ts) a `scripts/web-audit/`).

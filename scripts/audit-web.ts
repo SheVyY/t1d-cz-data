@@ -13,7 +13,7 @@ import {
   waitForChartsMounted,
   waitForTargetReady,
   type AxeBuilderCtor,
-} from "./audit-web-a11y.ts";
+} from "./web-audit/audit-web-a11y.ts";
 import {
   assertSnapContract,
   collectAuditSnap,
@@ -23,9 +23,9 @@ import {
   type AuditCounts,
   type PageTarget,
   type ViewportCase,
-} from "./audit-web-checks.ts";
-import type { BrowserEnv } from "./audit-web-snap.ts";
-import { runWave2DeepLinkChecks } from "./audit-web-deeplinks.ts";
+} from "./web-audit/audit-web-checks.ts";
+import type { BrowserEnv } from "./web-audit/audit-web-snap.ts";
+import { runWave2DeepLinkChecks } from "./web-audit/audit-web-deeplinks.ts";
 
 const ROOT = process.cwd();
 const MIME: Record<string, string> = {

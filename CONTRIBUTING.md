@@ -40,9 +40,9 @@ pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier (
 
 ## Stabilní kontrakt pro externí odběratele dat
 
-Externí weby, datové analýzy a aplikace mohou číst vybrané soubory přímo s ověřením kontrolního součtu proti `data/SHA256SUMS`. Soubory, pole, kohorty a konstanty v seznamu níže jsou v rámci verze `v1.x` stabilní (Issue #218). Přejmenování vyžaduje novou hlavní verzi `v2.0`. Změna typu nebo nově povolená hodnota `null` je zlomová změna: uvádí se v `CHANGELOG.md` v části Změněno (zlomové / schéma) a mění se s ní i specifikace `tests/contract-spec.ts`. Odebraný sloupec dostává před odstraněním alespoň jedno minor vydání označené jako zastaralé a každá věcná oprava publikovaného čísla se oznamuje samostatnou položkou v `DATA_CHANGELOG.md` i v poznámkách k vydání. Seznam odpovídá tomu, co čte web Život s jedničkou, a hlídají ho testy `tests/contracts-website.test.ts` a `tests/contracts.test.ts`.
+Externí weby, datové analýzy a aplikace mohou číst vybrané soubory přímo s ověřením kontrolního součtu proti `data/SHA256SUMS`. Soubory, pole, kohorty a konstanty v seznamu níže jsou v rámci verze `v1.x` stabilní (Issue #218). Přejmenování vyžaduje novou hlavní verzi `v2.0`. Změna typu nebo nově povolená hodnota `null` je zlomová změna: uvádí se v `CHANGELOG.md` v části Změněno (zlomové / schéma) a mění se s ní i specifikace `tests/contracts/contract-spec.ts`. Odebraný sloupec dostává před odstraněním alespoň jedno minor vydání označené jako zastaralé a každá věcná oprava publikovaného čísla se oznamuje samostatnou položkou v `DATA_CHANGELOG.md` i v poznámkách k vydání. Seznam odpovídá tomu, co čte web Život s jedničkou, a hlídají ho testy `tests/contracts/contracts-website.test.ts` a `tests/contracts/contracts.test.ts`.
 
-U každého pole je datový typ. Otazník za typem znamená, že hodnota může být `null` (skrytá buňka menší než 5 nebo údaj, který ve zdroji chybí). Typy a `null` se ověřují na každém řádku. Seznam mezi značkami se generuje ze specifikace `tests/contract-spec.ts`; když se od ní liší, test selže a vypíše správné znění.
+U každého pole je datový typ. Otazník za typem znamená, že hodnota může být `null` (skrytá buňka menší než 5 nebo údaj, který ve zdroji chybí). Typy a `null` se ověřují na každém řádku. Seznam mezi značkami se generuje ze specifikace `tests/contracts/contract-spec.ts`; když se od ní liší, test selže a vypíše správné znění.
 
 <details>
 <summary><strong>Zobrazit kompletní technický kontrakt (28 smluvních položek a polí)</strong></summary>
@@ -99,12 +99,12 @@ Všechny příspěvky procházejí automatickou kontrolou v CI a ručním schvá
 2. **Bezpečný běh pro forky:** automatizované testy pro externí PR běží pouze s oprávněním `read`, bez přístupu k tajemstvím a s povinným zamčením GitHub Actions na 40znakové SHA.
 3. **Pouze oficiální české veřejné zdroje:** do `sources.json` a HTTPS allowlistu v `src/safe-fetch.ts` patří výhradně oficiální domény českých orgánů a pojišťoven (`datanzis.uzis.gov.cz`, `data.mzcr.cz`, `data.csu.gov.cz`, `www.vzp.cz`, `media.vzpstatic.cz`, `opendata.sukl.gov.cz`).
 4. **Šetrné stahování:** každý nový zdroj musí mít definovanou `fetchPolicy` (`immutable`, `yearly`, `quarterly`, nebo `monthly`), podporovat podmíněné hlavičky (`ETag` / `If-Modified-Since`) a držet prodlevu mezi požadavky.
-5. **Žádná surová data ani osobní údaje v Gitu:** stažené `.csv.gz`, `.xlsx` a lokální SQLite patří výhradně do `.local/` (v `.gitignore`). CI při každém PR spouští `gitleaks`, CodeQL SAST i `tests/data-quality.test.ts` (kontrola ochrany soukromí a `< 5` SDC).
+5. **Žádná surová data ani osobní údaje v Gitu:** stažené `.csv.gz`, `.xlsx` a lokální SQLite patří výhradně do `.local/` (v `.gitignore`). CI při každém PR spouští `gitleaks`, CodeQL SAST i `tests/quality/data-quality.test.ts` (kontrola ochrany soukromí a `< 5` SDC). Přehled rozdělení sady najdete v [`tests/README.md`](./tests/README.md).
 6. **Metodická a ediční pravidla:**
    - Nikdy nesčítejte unikátní pacienty (`rok_kod_vek`, `rok_kod_doklad_diagnoza`, `pocet_pacientu`) napříč různými kódy, léky ani výkony.
    - Nikdy nepřidávejte žebříčky konkrétních ambulancí ani léčebná doporučení.
    - Každou novou výstupní tabulku zaregistrujte v `src/schemas.ts` a spusťte `pnpm export:standards`.
-   - Pište věcně a čitelně bez umělých frází (kontroluje `tests/editorial-quality.test.ts`).
+   - Pište věcně a čitelně bez umělých frází (kontroluje `tests/quality/editorial-quality.test.ts`).
 
 ## 4. Standard commitů, komentářů a testů
 

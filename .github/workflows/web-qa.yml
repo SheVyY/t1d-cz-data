@@ -11,7 +11,8 @@ on:
       - "docs/*.mjs"
       - "visualizations/*.vl.json"
       - "visualizations/en/*.vl.json"
-      - "scripts/audit-web*.ts"
+      - "scripts/audit-web.ts"
+      - "scripts/web-audit/**"
       - ".github/workflows/web-qa.yml"
   workflow_dispatch:
 

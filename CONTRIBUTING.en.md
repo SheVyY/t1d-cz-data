@@ -63,12 +63,12 @@ Every contribution goes through automated CI checks and a manual review by the m
 2. **Safe runs for forks:** automated tests for external PRs run with `read` permission only, without access to secrets, and with GitHub Actions pinned to a 40-character SHA.
 3. **Only official Czech public sources:** `sources.json` and the HTTPS allowlist in `src/safe-fetch.ts` contain only official domains of Czech authorities and insurers (`datanzis.uzis.gov.cz`, `data.mzcr.cz`, `data.csu.gov.cz`, `www.vzp.cz`, `media.vzpstatic.cz`, `opendata.sukl.gov.cz`).
 4. **Polite downloads:** every new source needs a defined `fetchPolicy` (`immutable`, `yearly`, `quarterly` or `monthly`), must support conditional headers (`ETag` / `If-Modified-Since`) and must keep a delay between requests.
-5. **No raw data or personal data in Git:** downloaded `.csv.gz` and `.xlsx` files and the local SQLite database belong only in `.local/` (listed in `.gitignore`). On every PR, CI runs `gitleaks`, CodeQL SAST and `tests/data-quality.test.ts` (privacy and `< 5` small-cell checks).
+5. **No raw data or personal data in Git:** downloaded `.csv.gz` and `.xlsx` files and the local SQLite database belong only in `.local/` (listed in `.gitignore`). On every PR, CI runs `gitleaks`, CodeQL SAST and `tests/quality/data-quality.test.ts` (privacy and `< 5` small-cell checks). See [`tests/README.md`](./tests/README.md) for the test suite layout.
 6. **Method and writing rules:**
    - Never add up unique patients (`rok_kod_vek`, `rok_kod_doklad_diagnoza`, `pocet_pacientu`) across different codes, medicines or procedures.
    - Never add rankings of specific clinics or treatment advice.
    - Register every new output table in `src/schemas.ts` and run `pnpm export:standards`.
-   - Write plainly and clearly, without stock phrases (checked by `tests/editorial-quality.test.ts`).
+   - Write plainly and clearly, without stock phrases (checked by `tests/quality/editorial-quality.test.ts`).
 
 ## 4. Standard for commits, comments and tests
 

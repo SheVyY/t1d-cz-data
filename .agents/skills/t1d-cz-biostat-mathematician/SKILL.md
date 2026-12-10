@@ -44,7 +44,7 @@ Evaluate every metric, denominator, interval, and trend in `t1d-cz-data` with ep
 When reviewing statistical code, new tables, or prose claims:
 
 1. Check denominator definition, independence, confounding, and small-N uncertainty first.
-2. Verify formulas against hand-calculated textbook oracles in `tests/stats.test.ts`.
+2. Verify formulas against hand-calculated textbook oracles in `tests/registers/stats.test.ts`.
 3. Log findings as calm, factual Czech GitHub Issues prefixed `[biostat]:` or `[methodology]:` with labels `methodology`, `data-quality`, milestone, and `assignee: SheVyY`.
 
 ## Related skills
