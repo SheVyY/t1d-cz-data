@@ -128,9 +128,14 @@ export type AuditSnap = {
     dataMarks: number;
     minEffFont: number;
     clippedTexts: string[];
+    truncatedTexts: string[];
+    overlappingTexts: string[];
+    svgRole: string;
+    svgLabel: string;
   }>;
   rexLineMinFont: number;
   rexLineClipped: string[];
+  rexLineTextIssues: string[];
   vzpRows: number;
   vzpCards: number;
   districtRows: number;
@@ -156,17 +161,29 @@ export function collectAuditSnap(page: AuditPage): Promise<AuditSnap> {
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     };
+    // Vega keeps labels it hides for overlap in the DOM at opacity 0; only what a reader sees counts.
+    const shown = (t, svg) => {
+      for (let n = t; n && n !== svg; n = n.parentElement) {
+        const cs = getComputedStyle(n);
+        if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return false;
+        if (n.getAttribute("opacity") === "0" || n.getAttribute("fill-opacity") === "0") return false;
+      }
+      return true;
+    };
     const inspectSvgText = (svg) => {
-      if (!svg || !isVis(svg)) return { minEffFont: 99, clipped: [] };
+      const empty = { minEffFont: 99, clipped: [], truncated: [], overlaps: [] };
+      if (!svg || !isVis(svg)) return empty;
       const sr = svg.getBoundingClientRect();
       const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\\s,]+/).map(Number);
       const vbW = vb.length === 4 && vb[2] > 0 ? vb[2] : sr.width || 1;
       const scale = sr.width > 0 ? sr.width / vbW : 1;
       let minEffFont = 99;
       const clipped = [];
+      const truncated = [];
+      const boxes = [];
       for (const t of svg.querySelectorAll("text")) {
         const txt = (t.textContent || "").trim();
-        if (!txt || !isVis(t)) continue;
+        if (!txt || !shown(t, svg)) continue;
         const r = t.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
         const fs = parseFloat(getComputedStyle(t).fontSize) || 10;
@@ -175,8 +192,22 @@ export function collectAuditSnap(page: AuditPage): Promise<AuditSnap> {
         if (r.left < sr.left - 3 || r.right > sr.right + 3) {
           clipped.push(txt + " (" + Math.round(r.left - sr.left) + "," + Math.round(r.right - sr.right) + ")");
         }
+        if (txt.includes("\u2026")) truncated.push(txt);
+        boxes.push({ txt, r });
       }
-      return { minEffFont: minEffFont === 99 ? 12 : Math.round(minEffFont * 10) / 10, clipped };
+      // A label drawn twice (map halo under its white text) overlaps itself on purpose.
+      const overlaps = [];
+      for (let a = 0; a < boxes.length; a++) {
+        for (let b = a + 1; b < boxes.length; b++) {
+          const A = boxes[a].r;
+          const B = boxes[b].r;
+          const ox = Math.min(A.right, B.right) - Math.max(A.left, B.left);
+          const oy = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top);
+          if (ox > 2 && oy > 3 && boxes[a].txt !== boxes[b].txt) overlaps.push(boxes[a].txt + " × " + boxes[b].txt);
+        }
+      }
+      const minFont = minEffFont === 99 ? 12 : Math.round(minEffFont * 10) / 10;
+      return { minEffFont: minFont, clipped, truncated, overlaps };
     };
     const mounts = [...document.querySelectorAll(".chart-mount")].map((el) => {
       const svg = el.querySelector("svg");
@@ -191,6 +222,10 @@ export function collectAuditSnap(page: AuditPage): Promise<AuditSnap> {
         dataMarks,
         minEffFont: info.minEffFont,
         clippedTexts: info.clipped,
+        truncatedTexts: info.truncated,
+        overlappingTexts: info.overlaps,
+        svgRole: svg ? svg.getAttribute("role") || "" : "",
+        svgLabel: svg ? (svg.getAttribute("aria-label") || "").trim() : "",
       };
     });
     const rexSvg = document.querySelector("#rex-stage svg.explorer-line-svg");
@@ -308,6 +343,7 @@ export function collectAuditSnap(page: AuditPage): Promise<AuditSnap> {
       mounts,
       rexLineMinFont: rexInfo.minEffFont,
       rexLineClipped: rexInfo.clipped,
+      rexLineTextIssues: [...rexInfo.truncated, ...rexInfo.overlaps],
       vzpRows: document.querySelectorAll("#vzp-cgm-body tr").length,
       vzpCards: document.querySelectorAll("#vzp-cards li").length,
       districtRows: document.querySelectorAll("#district-body tr").length,

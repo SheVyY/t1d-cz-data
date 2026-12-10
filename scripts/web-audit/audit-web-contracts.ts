@@ -100,26 +100,47 @@ export function assertSnapContract(
       `${name}: insufficient rendered charts (${checkedMounts.length} < ${minExpected})`
     );
     const minSvgW = vp.width < 360 ? 220 : 240;
+    // Phones are read at arm's length: chart text stays at 11 px there, 9.5 px is the desktop floor.
+    const minFont = vp.width < 600 ? 11 : 9.5;
     for (const m of checkedMounts) {
       assert.ok(
         m.hasSvg && m.svgW >= minSvgW && m.dataMarks >= 1,
         `${name}: chart #${m.id} invalid (svgW=${m.svgW}, marks=${m.dataMarks})`
       );
       assert.ok(
-        m.minEffFont >= 9.5,
-        `${name}: chart #${m.id} effective font ${m.minEffFont}px < 9.5px`
+        m.minEffFont >= minFont,
+        `${name}: chart #${m.id} effective font ${m.minEffFont}px < ${minFont}px`
       );
       assert.deepEqual(
         m.clippedTexts,
         [],
         `${name}: chart #${m.id} clipped SVG text: ${m.clippedTexts.join(", ")}`
       );
+      assert.deepEqual(
+        m.truncatedTexts,
+        [],
+        `${name}: chart #${m.id} cut-off labels: ${m.truncatedTexts.join(", ")}`
+      );
+      assert.deepEqual(
+        m.overlappingTexts,
+        [],
+        `${name}: chart #${m.id} labels drawn over each other: ${m.overlappingTexts.join("; ")}`
+      );
+      assert.ok(
+        m.svgRole && m.svgLabel,
+        `${name}: chart #${m.id} needs role and aria-label for screen readers`
+      );
     }
     assert.ok(
-      snap.rexLineMinFont >= 9.5,
-      `${name}: region explorer effective font ${snap.rexLineMinFont}px < 9.5px`
+      snap.rexLineMinFont >= minFont,
+      `${name}: region explorer effective font ${snap.rexLineMinFont}px < ${minFont}px`
     );
     assert.deepEqual(snap.rexLineClipped, [], `${name}: region explorer clipped SVG text`);
+    assert.deepEqual(
+      snap.rexLineTextIssues,
+      [],
+      `${name}: region explorer labels cut off or overlapping: ${snap.rexLineTextIssues.join("; ")}`
+    );
     if (vp.width >= 768) {
       assert.equal(snap.rexCols, 2, `${name}: .rex-grid should be 2 columns from 768px`);
     }

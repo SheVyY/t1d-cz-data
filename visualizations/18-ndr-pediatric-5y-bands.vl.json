@@ -178,7 +178,15 @@
         },
         {
           "data": {
-            "values": [{ "year": 2018, "y": 82, "label": "2018–19: 0–4 a 5–9 skryto (SDC < 5)" }]
+            "values": [
+              {
+                "year": 2018,
+                "y": 82,
+                "compactY": 96,
+                "compactWrap": 20,
+                "label": "2018–19: 0–4 a 5–9 skryto (SDC < 5)"
+              }
+            ]
           },
           "mark": { "type": "text", "align": "left", "fontSize": 10, "color": "#475569" },
           "encoding": {

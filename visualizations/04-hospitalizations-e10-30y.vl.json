@@ -60,7 +60,15 @@
     },
     {
       "data": {
-        "values": [{ "year": 2020, "y": 13000, "label": "2020–21: COVID + CZ-DRG" }]
+        "values": [
+          {
+            "year": 2020,
+            "y": 13000,
+            "compactY": 12500,
+            "compactWrap": 8,
+            "label": "2020–21: COVID + CZ-DRG"
+          }
+        ]
       },
       "mark": {
         "type": "text",

@@ -9,10 +9,14 @@
 import { initCatalogExplorer } from "./catalog-view.mjs";
 import {
   adaptChartSpecForViewport,
+  growRowsAfterRender,
+  concatOverflowPx,
+  narrowConcatPanels,
   attachChartTapReadout,
   buildVegaEmbedOpts,
   fitSvgTextsToViewport,
 } from "./chart-responsive.mjs";
+import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
 import { renderCoverageSummary } from "./coverage-view.mjs";
 import {
@@ -51,6 +55,7 @@ import {
   renderProvenanceMobileCards,
   renderVzpMobileCards,
 } from "./mobile-views.mjs";
+import { replacePageUrl } from "./page-url.mjs";
 import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
 
 const IS_EN = (document.documentElement.getAttribute("lang") || "").toLowerCase().startsWith("en");
@@ -112,6 +117,8 @@ function getEmbedOpts(dark) {
     ...(expressionInterpreter ? { expr: expressionInterpreter } : {}),
   };
 }
+// Long category names wrap onto extra lines on phones (wrapLabel inside labelExpr).
+registerWrapLabel(window.vega);
 const embedOpts = getEmbedOpts(false);
 
 const charts = [
@@ -310,6 +317,15 @@ async function resolveSpecForStrictCsp(spec) {
   return clone;
 }
 
+// Screen readers announce each chart as one image named by its spec description.
+function labelChartSvg(mount, spec) {
+  const svg = mount?.querySelector("svg");
+  const name = typeof spec?.description === "string" ? spec.description.trim() : "";
+  if (!svg || !name) return;
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", name);
+}
+
 function embedChartSpec(el, resolvedSpec) {
   const mount = document.querySelector(el);
   const mountWidth = mount ? Math.round(mount.clientWidth) : 0;
@@ -318,14 +334,23 @@ function embedChartSpec(el, resolvedSpec) {
     isDark: dark,
     locale: LOCALE,
   });
-  return window.vegaEmbed(el, webSpec, getEmbedOpts(dark)).then((res) => {
+  const embedOpts = getEmbedOpts(dark);
+  return window.vegaEmbed(el, webSpec, embedOpts).then(async (first) => {
+    let res = first;
+    const excess = concatOverflowPx(res?.view, webSpec, mountWidth);
+    if (excess > 0) {
+      res.view.finalize();
+      res = await window.vegaEmbed(el, narrowConcatPanels(webSpec, excess), embedOpts);
+    }
     const id = el.slice(1);
     const prev = chartViews.get(id);
     if (prev && prev !== res?.view && typeof prev.finalize === "function") prev.finalize();
     if (res && res.view) {
+      await growRowsAfterRender(res.view, webSpec);
       chartViews.set(id, res.view);
       attachChartTapReadout(mount, res.view, { isEn: IS_EN });
       fitSvgTextsToViewport(mount);
+      labelChartSvg(mount, resolvedSpec);
     }
     if (mountWidth > 0) chartMountedMeta.set(id, { width: mountWidth, dark });
     return res;
@@ -422,11 +447,11 @@ function applyChartGroup(group, opts = {}) {
       ensureChartMounted(el, specUrl);
     }
   }
-  if (opts.syncUrl && window.history && typeof window.history.replaceState === "function") {
-    const url = new URL(window.location.href);
-    if (safeGroup === "featured") url.searchParams.delete("group");
-    else url.searchParams.set("group", safeGroup);
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  if (opts.syncUrl) {
+    replacePageUrl((params) => {
+      if (safeGroup === "featured") params.delete("group");
+      else params.set("group", safeGroup);
+    });
   }
   if (opts.announce && activeTabLabel) {
     const countPhrase = IS_EN
@@ -1172,11 +1197,11 @@ function populateCgmCalculator() {
     }
   };
   const syncSensorUrl = (code) => {
-    if (!code || !window.history || typeof window.history.replaceState !== "function") return;
-    const u = new URL(window.location.href);
-    u.searchParams.set("senzor", code);
-    u.searchParams.delete("sensor");
-    window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+    if (!code) return;
+    replacePageUrl((params) => {
+      params.set("senzor", code);
+      params.delete("sensor");
+    });
   };
   syncCustomSelect(sensorSelect);
   syncCompatibleTransmitters();
@@ -1387,12 +1412,11 @@ let districtViewMode = window.matchMedia("(min-width: 768px) and (max-width: 119
   : "table";
 
 function syncDistrictUrl(code) {
-  if (!window.history || typeof window.history.replaceState !== "function") return;
-  const u = new URL(window.location.href);
-  if (code) u.searchParams.set("okres", code);
-  else u.searchParams.delete("okres");
-  u.searchParams.delete("district");
-  window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+  replacePageUrl((params) => {
+    if (code) params.set("okres", code);
+    else params.delete("okres");
+    params.delete("district");
+  });
 }
 
 function setDistrictViewMode(mode, { announce = false } = {}) {

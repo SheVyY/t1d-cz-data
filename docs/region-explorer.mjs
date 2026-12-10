@@ -306,7 +306,8 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     const dark = isDarkTheme();
     const measuredW = Math.round(stageEl.clientWidth || 0);
     const isCompact = measuredW > 0 && measuredW < 600;
-    const W = measuredW > 0 ? Math.max(296, Math.min(720, measuredW)) : 680;
+    // Drawn at the stage width so an 11 px label stays 11 px; a wider viewBox would be scaled down.
+    const W = measuredW > 0 ? Math.max(240, Math.min(720, measuredW)) : 680;
     const H = isCompact ? Math.max(236, Math.min(280, Math.round(W * 0.72))) : 340;
     const padL = isCompact ? 42 : 52;
     const padR = isCompact ? 14 : 148;

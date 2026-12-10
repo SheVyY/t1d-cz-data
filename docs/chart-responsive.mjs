@@ -1,6 +1,11 @@
 // Responsive Vega-Lite spec adapter and dark-mode theme builder.
 // Clones specs immutably so full-resolution desktop specs stay intact for 2x PNG export.
 export { attachChartTapReadout, fitSvgTextsToViewport } from "./chart-touch.mjs";
+import { charsForWidth, wrapLabelExpr, wrapLabelLines } from "./chart-label-wrap.mjs";
+
+// Phones get at least 11px text everywhere (WCAG-friendly reading size on 360px screens).
+const COMPACT_MIN_FONT = 11;
+const COMPACT_LINE_HEIGHT = 13;
 
 const DARK_INK_SWAP = new Map([
   ["#111827", "#e9f0f2"],
@@ -22,23 +27,6 @@ const DARK_INK_SWAP = new Map([
 function deepClone(obj) {
   if (typeof structuredClone === "function") return structuredClone(obj);
   return JSON.parse(JSON.stringify(obj));
-}
-
-function wrapLines(text, maxChars) {
-  if (typeof text !== "string" || text.length <= maxChars) return text;
-  const words = text.split(/\s+/);
-  const lines = [];
-  let cur = "";
-  for (const w of words) {
-    if (!cur) cur = w;
-    else if (cur.length + 1 + w.length <= maxChars) cur = `${cur} ${w}`;
-    else {
-      lines.push(cur);
-      cur = w;
-    }
-  }
-  if (cur) lines.push(cur);
-  return lines.length > 1 ? lines : text;
 }
 
 function thinValues(values, maxTicks) {
@@ -142,23 +130,47 @@ function swapConfigInk(cfg) {
 
 // Phone-only fixes for labels that are wider than the shape they sit on. Edited on the clone only,
 // so desktop specs and the 2x PNG export keep their full labels (units stay in the axis title).
+// A value printed after the longest bar needs pixel headroom on a phone, or it runs off the edge.
+const BAR_END_LABEL_ROOM = 48;
+function roomForBarEndLabels(node) {
+  if (!Array.isArray(node?.layer)) return;
+  const hasEndLabel = node.layer.some(
+    (l) =>
+      l?.mark?.type === "text" &&
+      l.mark.align === "left" &&
+      !l.mark.dy &&
+      l.encoding?.x?.type === "quantitative"
+  );
+  if (!hasEndLabel) return;
+  for (const l of node.layer) {
+    const sc = l?.encoding?.x?.scale;
+    if (sc && typeof sc.padding === "number" && sc.padding < BAR_END_LABEL_ROOM) {
+      sc.padding = BAR_END_LABEL_ROOM;
+    }
+  }
+}
+
 function shortenCompactLabels(node) {
   const mark = node.mark;
   const markType = typeof mark === "object" ? mark.type : mark;
-  // Chart 18 hidden-years note sits on the 0-4 line at phone width; lift it into the empty band above.
-  const note = node.data?.values;
-  if (
-    markType === "text" &&
-    Array.isArray(note) &&
-    note.length === 1 &&
-    note[0].year === 2018 &&
-    note[0].y === 82
-  ) {
-    node.data = { ...node.data, values: [{ ...note[0], y: 96 }] };
+  // A note that collides with a line on a phone names its own spot there: compactY moves it,
+  // compactWrap breaks it into lines of that many characters.
+  const notes = node.data?.values;
+  const placed = (row) => row?.compactY !== undefined || row?.compactWrap !== undefined;
+  if (markType === "text" && Array.isArray(notes) && notes.some(placed)) {
+    const values = notes.map((row) => {
+      if (!placed(row)) return row;
+      const text = [row.label].flat().join(" ");
+      const label = row.compactWrap ? wrapLabelLines(text, row.compactWrap) : row.label;
+      return { ...row, y: row.compactY ?? row.y, label };
+    });
+    node.data = { ...node.data, values };
   }
   if (markType !== "text" || !Array.isArray(node.transform)) return;
   const inBar = typeof mark === "object" && String(mark.color).toLowerCase() === "#ffffff";
-  const inAvgLabel = typeof mark === "object" && mark.align === "right" && mark.dy === 175;
+  // Reference-line labels pinned near the bottom (charts 2 and 15) have little room on either side of their line.
+  const inAvgLabel = typeof mark === "object" && Number(mark.dy) >= 140;
+  let avgLines = 1;
   node.transform = node.transform.map((t) => {
     if (inBar && typeof t?.calculate === "string") {
       return { ...t, calculate: t.calculate.replace(/ \+ ' mld\.'/, "") };
@@ -171,9 +183,17 @@ function shortenCompactLabels(node) {
     if (t?.as === "real_callout" && typeof t.calculate === "string") {
       return { ...t, calculate: `[${t.calculate.replace(/: ' \+ /, "', ")}]` };
     }
-    // The long right-aligned average label runs over the y-axis names: split it after the colon.
-    if (inAvgLabel && t?.as === "label" && typeof t.calculate === "string") {
-      return { ...t, calculate: `[${t.calculate.replace(/: ' \+ /, ":', ")}]` };
+    // The long average label runs past the plot edge or over the y-axis names: stack its words.
+    const avgParts =
+      inAvgLabel && typeof t?.calculate === "string" && t.calculate.match(/^'([^']*): ' \+ (.+)$/);
+    if (avgParts) {
+      const head = wrapLabelLines(`${avgParts[1]}:`, 10);
+      const lines = Array.isArray(head) ? head : [head];
+      avgLines = lines.length + 1;
+      return {
+        ...t,
+        calculate: `[${lines.map((line) => `'${line}'`).join(", ")}, ${avgParts[2]}]`,
+      };
     }
     // Bar-end total plus child count is too wide for the space right of the bar: break before the bracket and before the age group.
     if (t?.as === "strict_label" && typeof t.calculate === "string") {
@@ -184,10 +204,56 @@ function shortenCompactLabels(node) {
     }
     return t;
   });
-  if (inAvgLabel) node.mark = { ...mark, dy: mark.dy - 10 };
+  if (avgLines > 1) node.mark = { ...mark, dy: mark.dy - 12 * (avgLines - 1) };
   if (typeof mark === "object" && mark.align === "left" && mark.dy === -14 && mark.dx === -18) {
     node.mark = { ...mark, dy: -30 };
   }
+}
+
+// Average-line labels pinned to the bottom rows land on the dots on a phone. A spec opts in
+// (usermeta.compactRefLabels = "top") when its top rows leave that strip empty.
+function pinRefLabelsToTop(node) {
+  for (const layer of node.layer ?? []) {
+    const mark = layer.mark;
+    if (
+      typeof mark !== "object" ||
+      mark.type !== "text" ||
+      !(Number(mark.dy) >= 100) ||
+      layer.encoding?.y
+    )
+      continue;
+    layer.mark = { ...mark, dy: 2, baseline: "top" };
+    layer.encoding = { ...layer.encoding, y: { value: 0 } };
+  }
+}
+
+// "OL 224" beside "MS 229" is wider than the gap between neighbouring regions on a 320 px map.
+// The spec names the labels (usermeta.compactStackLabels); each `a + ' ' + b` becomes two lines.
+function stackCompactLabels(node, fields) {
+  if (!Array.isArray(node?.transform)) return;
+  node.transform = node.transform.map((t) => {
+    const parts = fields.includes(t?.as) && String(t.calculate).match(/^(.+?) \+ ' ' \+ (.+)$/);
+    return parts ? { ...t, calculate: `[${parts[1]}, ${parts[2]}]` } : t;
+  });
+}
+
+// White region codes spill past small dark regions on a phone map and vanish on the light ones.
+// A dark copy with a stroke goes underneath; Vega paints stroke over fill, so it has to be a layer.
+function haloMapWhiteLabels(node) {
+  if (!isMapNode(node) || !Array.isArray(node.layer)) return;
+  node.layer = node.layer.flatMap((layer) => {
+    const mark = layer.mark;
+    if (typeof mark !== "object" || mark.type !== "text") return [layer];
+    if (String(mark.color).toLowerCase() !== "#ffffff") return [layer];
+    const halo = {
+      ...mark,
+      color: "#0f172a",
+      stroke: "#0f172a",
+      strokeWidth: 2.5,
+      strokeJoin: "round",
+    };
+    return [{ ...layer, mark: halo, encoding: { ...layer.encoding, tooltip: null } }, layer];
+  });
 }
 
 function adaptNodeEncoding(
@@ -230,20 +296,31 @@ function adaptNodeEncoding(
               orient: "bottom",
               direction: "vertical",
               columns: 1,
-              // Vega pushes a label that ends past the plot width back over its swatch, so cap it there.
+              // Wrap long names onto extra lines; the limit only backstops a single unbreakable word.
               labelLimit: Math.max(100, Math.min(mountWidth - 44, plotAvail - 24)),
+              labelExpr: wrapLabelExpr(
+                channel.legend.labelExpr,
+                charsForWidth(Math.max(100, Math.min(mountWidth - 44, plotAvail - 24)) - 8)
+              ),
               titleLimit: Math.max(140, mountWidth - 44),
             };
+          }
+          for (const key of ["titleFontSize", "labelFontSize"]) {
+            if (Number(channel.legend[key]) < COMPACT_MIN_FONT)
+              channel.legend[key] = COMPACT_MIN_FONT;
           }
         }
       }
 
-      // Bound horizontal bar / dot-plot Y labels so bars stay legible on 320-430px screens.
-      if (enc.y && (enc.y.type === "nominal" || enc.y.type === "ordinal")) {
+      // Category names on horizontal bars wrap onto up to a few lines instead of ending in "…".
+      if (enc.y && (enc.y.type === "nominal" || enc.y.type === "ordinal") && enc.y.axis !== null) {
+        const yAxis = enc.y.axis && typeof enc.y.axis === "object" ? enc.y.axis : {};
         enc.y.axis = {
-          ...(enc.y.axis && typeof enc.y.axis === "object" ? enc.y.axis : {}),
+          ...yAxis,
           labelLimit: yLabelLimit,
-          labelFontSize: 10.5,
+          labelFontSize: COMPACT_MIN_FONT,
+          labelLineHeight: COMPACT_LINE_HEIGHT,
+          labelExpr: wrapLabelExpr(yAxis.labelExpr, charsForWidth(yLabelLimit)),
         };
       }
 
@@ -257,23 +334,26 @@ function adaptNodeEncoding(
           const ax = hasOwnAxis ? { ...enc.x.axis } : {};
           const titleChars = Math.max(18, Math.floor(Math.max(130, plotAvail) / 6.8));
           if (typeof enc.x.title === "string" && enc.x.title.length > titleChars) {
-            enc.x.title = wrapLines(enc.x.title, titleChars);
+            enc.x.title = wrapLabelLines(enc.x.title, titleChars);
           }
           if (typeof ax.title === "string" && ax.title.length > titleChars) {
-            ax.title = wrapLines(ax.title, titleChars);
+            ax.title = wrapLabelLines(ax.title, titleChars);
           }
           if (hasTitle || hasOwnAxis) {
             ax.titleLimit = Math.max(130, plotAvail);
-            ax.titleFontSize = 10.5;
+            ax.titleFontSize = COMPACT_MIN_FONT;
           }
           if (enc.x.type === "quantitative" || enc.x.type === "temporal") {
             ax.tickCount = Math.min(4, Number(ax.tickCount) || 4);
-            ax.labelFontSize = 10.5;
+            ax.labelFontSize = COMPACT_MIN_FONT;
+            // Nice-rounded domains can still yield touching numbers; drop the colliding ones.
+            ax.labelOverlap = ax.labelOverlap ?? "greedy";
+            ax.labelSeparation = ax.labelSeparation ?? 6;
             if (Array.isArray(ax.values) && ax.values.length > 5) {
               ax.values = thinValues(ax.values, 5);
             }
           } else if (enc.x.type === "ordinal") {
-            ax.labelFontSize = 10;
+            ax.labelFontSize = COMPACT_MIN_FONT;
             // Years such as 2015..2025 touch at 300 px; let Vega drop the ones that collide.
             ax.labelOverlap = "greedy";
             ax.labelSeparation = 4;
@@ -303,13 +383,14 @@ function adaptNodeEncoding(
       shortenCompactLabels(node);
 
       if (node.mark && typeof node.mark === "object" && node.mark.type === "text") {
-        if (typeof node.mark.fontSize === "number" && node.mark.fontSize < 10) {
-          node.mark.fontSize = 10;
+        if (typeof node.mark.fontSize === "number" && node.mark.fontSize < COMPACT_MIN_FONT) {
+          node.mark.fontSize = COMPACT_MIN_FONT;
         }
       }
     }
   }
 
+  roomForBarEndLabels(node);
   if (Array.isArray(node.layer)) {
     for (const layer of node.layer) {
       adaptNodeEncoding(layer, {
@@ -345,6 +426,40 @@ function adaptNodeEncoding(
         inLayer: false,
       });
     }
+  }
+}
+
+// Band rows share one height, so the label with the most lines sets it for every row.
+function rowsHeightFor(values, maxChars) {
+  const maxLines = values.reduce((most, value) => {
+    const lines = wrapLabelLines(value, maxChars);
+    return Math.max(most, Array.isArray(lines) ? lines.length : 1);
+  }, 1);
+  return values.length * (maxLines * COMPACT_LINE_HEIGHT + 10);
+}
+
+// Wrapped category labels need taller rows; grow a fixed-height panel when its categories are known.
+function wrappedRowsHeight(node, maxChars) {
+  let need = 0;
+  const visit = (n) => {
+    const y = n?.encoding?.y;
+    if (y && (y.type === "nominal" || y.type === "ordinal") && y.axis !== null) {
+      const domain = Array.isArray(y.sort) ? y.sort : y.scale?.domain;
+      if (Array.isArray(domain)) need = Math.max(need, rowsHeightFor(domain, maxChars));
+    }
+    if (Array.isArray(n?.layer)) n.layer.forEach(visit);
+  };
+  visit(node);
+  return need;
+}
+
+function growForWrappedRows(node, maxChars) {
+  if (!node || typeof node !== "object") return;
+  if (typeof node.height === "number") {
+    node.height = Math.max(node.height, wrappedRowsHeight(node, maxChars));
+  }
+  for (const key of ["layer", "vconcat", "hconcat"]) {
+    if (Array.isArray(node[key])) node[key].forEach((child) => growForWrappedRows(child, maxChars));
   }
 }
 
@@ -437,6 +552,18 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
     : Math.max(180, safeW - 64);
 
   adaptNodeEncoding(clone, { isCompact, isDark, mountWidth: safeW, yLabelLimit, plotAvail });
+  if (isCompact) {
+    if (clone.usermeta?.compactRefLabels === "top") pinRefLabelsToTop(clone);
+    const stacked = clone.usermeta?.compactStackLabels;
+    if (Array.isArray(stacked))
+      for (const n of [clone, ...(clone.vconcat ?? [])]) stackCompactLabels(n, stacked);
+    for (const panel of clone.vconcat ?? [clone]) haloMapWhiteLabels(panel);
+    growForWrappedRows(clone, charsForWidth(yLabelLimit));
+    // Categories that come from the data are only known after loading; growRowsAfterRender reads this.
+    if (!isVconcat && !Array.isArray(clone.hconcat) && hasNominalY(clone)) {
+      clone.usermeta = { ...clone.usermeta, wrapRowsChars: charsForWidth(yLabelLimit) };
+    }
+  }
   // The spec's own axis/legend ink is dark slate and would beat the dark theme config.
   if (isDark && clone.config) swapConfigInk(clone.config);
 
@@ -451,14 +578,14 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
       if (isCompact && next.title) {
         if (typeof next.title === "string") {
           next.title = {
-            text: wrapLines(next.title, titleMaxChars),
+            text: wrapLabelLines(next.title, titleMaxChars),
             anchor: "start",
             fontSize: 11.5,
           };
         } else if (typeof next.title === "object" && typeof next.title.text === "string") {
           next.title = {
             ...next.title,
-            text: wrapLines(next.title.text, titleMaxChars),
+            text: wrapLabelLines(next.title.text, titleMaxChars),
             fontSize: Math.min(11.5, Number(next.title.fontSize) || 11.5),
             lineHeight: 15,
           };
@@ -488,4 +615,58 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
   }
 
   return clone;
+}
+
+/**
+ * Grows a rendered single-panel chart so every wrapped category row has room, using the categories
+ * the data actually produced. Returns true when the view was resized.
+ * @param {any} view Vega view
+ * @param {any} spec the adapted spec (reads usermeta.wrapRowsChars)
+ */
+export async function growRowsAfterRender(view, spec) {
+  const maxChars = spec?.usermeta?.wrapRowsChars;
+  if (!view || !(maxChars > 0) || typeof view.scale !== "function") return false;
+  let scale;
+  try {
+    scale = view.scale("y");
+  } catch {
+    return false;
+  }
+  if (!scale || typeof scale.bandwidth !== "function") return false;
+  const need = rowsHeightFor(scale.domain(), maxChars);
+  if (need <= view.height()) return false;
+  view.height(need);
+  await view.runAsync();
+  return true;
+}
+
+/**
+ * How many pixels a rendered stacked chart sticks out of the phone column. The browser would
+ * otherwise scale the whole SVG down and every label would drop under 11 px.
+ * @param {any} view Vega view
+ * @param {any} spec the adapted spec
+ * @param {number} mountWidth
+ */
+export function concatOverflowPx(view, spec, mountWidth) {
+  if (!view || !Array.isArray(spec?.vconcat) || !(mountWidth > 0) || mountWidth >= 600) return 0;
+  const svg = view.container?.()?.querySelector?.("svg");
+  const excess = Math.ceil(Number(svg?.getAttribute("width")) - mountWidth);
+  // A few spare pixels: labels anchored to the right edge move less than the panel shrinks.
+  return excess > 0 ? excess + 4 : 0;
+}
+
+/**
+ * Copy of the spec with every fixed-width panel narrowed by the measured overflow.
+ * @param {any} spec
+ * @param {number} excess
+ */
+export function narrowConcatPanels(spec, excess) {
+  return {
+    ...spec,
+    vconcat: spec.vconcat.map((panel) =>
+      typeof panel.width === "number"
+        ? { ...panel, width: Math.max(100, panel.width - excess) }
+        : panel
+    ),
+  };
 }
