@@ -61,8 +61,8 @@ export const EXPLORER_METRICS = [
     domain: [0, 100],
     labelCs: "Senzory CGM/FGM: mládež 0–19 let (%)",
     labelEn: "CGM/FGM sensors: youth 0–19 (%)",
-    unitLabelCs: "Podíl mládeže 0–19 let čistě na inzulinu (%)",
-    unitLabelEn: "Share of insulin-only youth aged 0–19 (%)",
+    unitLabelCs: "Podíl mládeže 0–19 let čistě na inzulinu se senzorem (%)",
+    unitLabelEn: "Share of insulin-only youth aged 0–19 with a sensor (%)",
   },
   {
     id: "youth_pump",
@@ -78,7 +78,7 @@ export const EXPLORER_METRICS = [
     labelCs: "Inzulinové pumpy: mládež 0–19 let (%)",
     labelEn: "Insulin pumps: youth 0–19 (%)",
     unitLabelCs: "Podíl mládeže 0–19 let s inzulinovou pumpou (%)",
-    unitLabelEn: "Share of insulin-only youth aged 0–19 with pump (%)",
+    unitLabelEn: "Share of insulin-only youth aged 0–19 with a pump (%)",
   },
   {
     id: "u40_sensor",
@@ -93,8 +93,8 @@ export const EXPLORER_METRICS = [
     domain: [0, 100],
     labelCs: "Senzory CGM/FGM: věk 0–39 let (%)",
     labelEn: "CGM/FGM sensors: ages 0–39 (%)",
-    unitLabelCs: "Podíl pacientů 0–39 let čistě na inzulinu (%)",
-    unitLabelEn: "Share of insulin-only patients ages 0–39 (%)",
+    unitLabelCs: "Podíl pacientů 0–39 let čistě na inzulinu se senzorem (%)",
+    unitLabelEn: "Share of insulin-only patients ages 0–39 with a sensor (%)",
   },
   {
     id: "u40_pump",
@@ -110,7 +110,7 @@ export const EXPLORER_METRICS = [
     labelCs: "Inzulinové pumpy: věk 0–39 let (%)",
     labelEn: "Insulin pumps: ages 0–39 (%)",
     unitLabelCs: "Podíl pacientů 0–39 let s pumpou (%)",
-    unitLabelEn: "Share of insulin-only patients ages 0–39 with pump (%)",
+    unitLabelEn: "Share of insulin-only patients ages 0–39 with a pump (%)",
   },
   {
     id: "youth_rate",
@@ -454,7 +454,9 @@ export function formatMetricValue(val, unit, locale = "cs") {
   });
 }
 
-export function formatBenchmarkDiff(val, benchmark, unit, locale = "cs") {
+// Percentage-point gaps are spelled out ("p. b." confused readers, issue #65). A table puts the unit
+// in its column header and passes { withUnit: false } so each cell stays a bare signed number.
+export function formatBenchmarkDiff(val, benchmark, unit, locale = "cs", { withUnit = true } = {}) {
   const isEn = locale === "en";
   if (
     val === null ||
@@ -473,7 +475,9 @@ export function formatBenchmarkDiff(val, benchmark, unit, locale = "cs") {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     });
-    return `${sign}${abs} ${isEn ? "pp" : "p. b."}`;
+    if (!withUnit) return `${sign}${abs}`;
+    // Czech decimals take the genitive singular: "14,3 procentního bodu".
+    return `${sign}${abs} ${isEn ? "percentage points" : "procentního bodu"}`;
   }
   if (Number(benchmark) === 0) return "-";
   const rel = ((Number(val) - Number(benchmark)) / Number(benchmark)) * 100;
@@ -530,5 +534,95 @@ export function buildRegionTableRows(
     const c = compareNullableNum(a[sort.key], b[sort.key], sort.dir);
     return c !== 0 ? c : a.name.localeCompare(b.name, cmpLocale);
   });
+  return rows;
+}
+
+// Shareable explorer state lives in the query (issue #65), so a view can be sent to a colleague.
+// Czech keys match the page's other filters (hledat, kraj, razeni); defaults are left out.
+export const DEFAULT_METRIC_ID = "youth_pump";
+const VIEW_TO_PARAM = { map: "mapa", table: "tabulka" };
+const PARAM_TO_VIEW = { mapa: "map", tabulka: "table" };
+
+export function parseExplorerUrlState(params, { maxSelected = 6 } = {}) {
+  const out = {};
+  const metricId = params.get("ukazatel");
+  if (metricId && EXPLORER_METRICS.some((m) => m.id === metricId)) out.metricId = metricId;
+  const view = PARAM_TO_VIEW[params.get("pohled") ?? ""];
+  if (view) out.view = view;
+  const codes = [];
+  for (const raw of (params.get("kraje") ?? "").split(",")) {
+    const code = raw.trim().toUpperCase();
+    if (REGION_ABBR_CS[code] && !codes.includes(code)) codes.push(code);
+  }
+  if (codes.length > 0) out.selected = codes.slice(0, maxSelected);
+  const year = Number(params.get("rok"));
+  if (Number.isInteger(year) && year >= 2000 && year <= 2100) out.year = year;
+  return out;
+}
+
+export function writeExplorerUrlState(params, { metricId, view, selected, year, latestYear }) {
+  const put = (key, value) => (value ? params.set(key, value) : params.delete(key));
+  put("ukazatel", metricId !== DEFAULT_METRIC_ID ? metricId : null);
+  put("pohled", VIEW_TO_PARAM[view] ?? null);
+  const isDefaultSelection =
+    selected.length === DEFAULT_SELECTED_REGIONS.length &&
+    selected.every((code, i) => code === DEFAULT_SELECTED_REGIONS[i]);
+  put("kraje", isDefaultSelection ? null : selected.join(","));
+  // The year slider only exists in the map and table views.
+  put("rok", view !== "line" && year !== latestYear ? String(year) : null);
+}
+
+// Exported charts have room for full names, so they drop only the generic part ("kraj").
+export function shortRegionName(name) {
+  return String(name)
+    .replace(/^Hlavní město /, "")
+    .replace(/^Kraj /, "")
+    .replace(/ kraj$/, "");
+}
+
+export function explorerSourceLine(metric, locale = "cs") {
+  const isEn = locale === "en";
+  const sources =
+    metric.source === "rates"
+      ? `ÚZIS NDR (NR-18-01), ${isEn ? "CZSO" : "ČSÚ"} OBY02D`
+      : "ÚZIS NDR (NR-18-01)";
+  return `${isEn ? "Source" : "Zdroj"}: ${sources} · CC BY 4.0 · data.sjednickou.cz`;
+}
+
+export function explorerExportFilename(metricId, view, { years = [], year }, ext) {
+  if (view === "line" && years.length > 0) {
+    return `t1d-regions-${metricId}-${years[0]}-${years[years.length - 1]}.${ext}`;
+  }
+  return `t1d-regions-${metricId}${view === "map" ? "-map" : ""}-${year}.${ext}`;
+}
+
+// Long format grouped by region (benchmark first), so each block reads top to bottom in a sheet.
+export function buildLineCsvRows(seriesData, selectedCodes, benchmarkName) {
+  const benchmarkCode = seriesData.benchmarkMode === "weighted_regional_mean" ? "CZ_MEAN_14" : "CZ";
+  const rows = seriesData.years.map((year) => ({
+    year,
+    code: benchmarkCode,
+    name: benchmarkName,
+    value: seriesData.czByYear.get(year) ?? null,
+    ciLow: null,
+    ciHigh: null,
+    patients: null,
+  }));
+  for (const code of selectedCodes) {
+    const reg = seriesData.byRegion.get(code);
+    if (!reg) continue;
+    for (const year of seriesData.years) {
+      const pt = reg.points.get(year);
+      rows.push({
+        year,
+        code,
+        name: reg.name,
+        value: pt ? pt.value : null,
+        ciLow: pt ? pt.ciLow : null,
+        ciHigh: pt ? pt.ciHigh : null,
+        patients: pt ? pt.patients : null,
+      });
+    }
+  }
   return rows;
 }

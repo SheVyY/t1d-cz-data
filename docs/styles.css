@@ -1380,7 +1380,8 @@ table {
 }
 
 .cite-btn,
-.png-btn {
+.png-btn,
+.rex-export-btn {
   appearance: none;
   background: transparent;
   border: 0;
@@ -1396,9 +1397,23 @@ table {
 }
 
 .cite-btn:hover,
-.png-btn:hover {
+.png-btn:hover,
+.rex-export-btn:hover {
   color: var(--accent-hover);
   text-decoration-color: var(--accent-hover);
+}
+
+/* Downloads sit right under the explorer chart they export. The padded touch rule above sets
+   display, so [hidden] (PNG/SVG in the table view) needs its own rule to win. */
+.rex-actions {
+  margin-top: 8px;
+}
+.rex-export-btn[hidden] {
+  display: none;
+}
+.rex-export-btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
 }
 
 /* Hairline disclosures (<details> without filled callout boxes or native triangle) */

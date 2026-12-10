@@ -717,7 +717,7 @@
           <div class="rex-main-card">
             <div class="rex-stage-head">
               <p id="rex-metric-note" class="rex-metric-note">
-                Share of insulin-only youth aged 0–19 with pump (%)
+                Share of insulin-only youth aged 0–19 with a pump (%)
               </p>
               <div id="rex-year-wrap" class="rex-year-wrap" hidden>
                 <label for="rex-year" class="rex-year-label"
@@ -729,6 +729,32 @@
             <div id="rex-readout" class="rex-readout" aria-live="polite"></div>
             <div id="rex-stage" class="rex-stage" role="tabpanel" aria-labelledby="rex-tab-line">
               <p class="rex-loading">Loading regional tables…</p>
+            </div>
+            <div class="chart-actions rex-actions">
+              <button
+                type="button"
+                class="rex-export-btn"
+                data-format="png"
+                aria-label="Download PNG: Region explorer"
+              >
+                PNG
+              </button>
+              <button
+                type="button"
+                class="rex-export-btn"
+                data-format="svg"
+                aria-label="Download SVG: Region explorer"
+              >
+                SVG
+              </button>
+              <button
+                type="button"
+                class="rex-export-btn"
+                data-format="csv"
+                aria-label="Download CSV: Region explorer"
+              >
+                CSV
+              </button>
             </div>
           </div>
 

@@ -95,7 +95,8 @@ export function formatBenchmarkDiff(
   val: number | null,
   benchmark: number | null,
   unit: "pct" | "rate",
-  locale?: "cs" | "en"
+  locale?: "cs" | "en",
+  opts?: { withUnit?: boolean }
 ): string;
 export function filterRegionsByQuery(
   regions: RegionSeriesItem[],
@@ -117,3 +118,47 @@ export function buildRegionTableRows(
   patients: number | null;
   suppressed: boolean;
 }>;
+
+export interface ExplorerUrlState {
+  metricId?: string;
+  view?: "line" | "map" | "table";
+  selected?: string[];
+  year?: number;
+}
+export const DEFAULT_METRIC_ID: string;
+export function parseExplorerUrlState(
+  params: URLSearchParams,
+  opts?: { maxSelected?: number }
+): ExplorerUrlState;
+export function writeExplorerUrlState(
+  params: URLSearchParams,
+  state: {
+    metricId: string;
+    view: "line" | "map" | "table";
+    selected: string[];
+    year: number;
+    latestYear: number;
+  }
+): void;
+export function shortRegionName(name: string): string;
+export function explorerSourceLine(metric: ExplorerMetricDef, locale?: "cs" | "en"): string;
+export function explorerExportFilename(
+  metricId: string,
+  view: "line" | "map" | "table",
+  range: { years?: number[]; year?: number },
+  ext: string
+): string;
+export interface ExplorerCsvRow {
+  year: number;
+  code: string;
+  name: string;
+  value: number | null;
+  ciLow: number | null;
+  ciHigh: number | null;
+  patients: number | null;
+}
+export function buildLineCsvRows(
+  seriesData: MetricSeriesBundle,
+  selectedCodes: string[],
+  benchmarkName: string
+): ExplorerCsvRow[];

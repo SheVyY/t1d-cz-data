@@ -5,16 +5,23 @@ import { test } from "node:test";
 import { resolveAnnualUhsLimit } from "../../docs/explorer-logic.mjs";
 import {
   buildCzMapPaths,
+  buildLineCsvRows,
   buildMetricSeries,
   buildRegionTableRows,
+  DEFAULT_METRIC_ID,
   EXPLORER_METRICS,
+  explorerExportFilename,
+  explorerSourceLine,
   filterRegionsByQuery,
   formatBenchmarkDiff,
   formatMetricValue,
   getMetricDef,
+  parseExplorerUrlState,
   projectCzEqualArea,
   resolveDirectLabelY,
   resolveMapFill,
+  shortRegionName,
+  writeExplorerUrlState,
 } from "../../docs/region-explorer-logic.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
@@ -178,8 +185,10 @@ test("resolveMapFill, formatters, search filter, and NULLS LAST table sorting ha
   assert.equal(formatMetricValue(226.04, "rate", "en"), "226.0");
 
   assert.equal(formatBenchmarkDiff(null, 55.7, "pct", "cs"), "-");
-  assert.equal(formatBenchmarkDiff(70, 55.7, "pct", "cs"), "+14,3 p. b.");
-  assert.equal(formatBenchmarkDiff(40, 55.7, "pct", "en"), "-15.7 pp");
+  assert.equal(formatBenchmarkDiff(70, 55.7, "pct", "cs"), "+14,3 procentního bodu");
+  assert.equal(formatBenchmarkDiff(40, 55.7, "pct", "en"), "-15.7 percentage points");
+  assert.equal(formatBenchmarkDiff(70, 55.7, "pct", "cs", { withUnit: false }), "+14,3");
+  assert.equal(formatBenchmarkDiff(40, 55.7, "pct", "en", { withUnit: false }), "-15.7");
   assert.equal(formatBenchmarkDiff(755, 611, "rate", "en"), "+23.6%");
   assert.equal(formatBenchmarkDiff(441, 611, "rate", "cs"), "-27,8 %");
   assert.equal(formatBenchmarkDiff(441, 0, "rate", "cs"), "-");
@@ -263,4 +272,93 @@ test("Region Explorer and chart tabs expose required WAI-ARIA tabpanel controls 
     rexJs.includes('th.setAttribute(\n        "aria-sort"') || rexJs.includes('"aria-sort"')
   );
   assert.ok(rexJs.includes("sourceCheckbox.checked = true"));
+});
+
+test("explorer URL state survives a round trip and rejects anything unknown", () => {
+  const parsed = parseExplorerUrlState(
+    new URLSearchParams("ukazatel=youth_rate&pohled=mapa&kraje=cz064, CZ010,XX999,cz064&rok=2023")
+  );
+  assert.deepEqual(parsed, {
+    metricId: "youth_rate",
+    view: "map",
+    selected: ["CZ064", "CZ010"],
+    year: 2023,
+  });
+  assert.deepEqual(
+    parseExplorerUrlState(new URLSearchParams("ukazatel=evil&pohled=x&kraje=;&rok=abc")),
+    {},
+    "garbage params must be ignored"
+  );
+  const many = parseExplorerUrlState(
+    new URLSearchParams("kraje=CZ010,CZ020,CZ031,CZ032,CZ041,CZ042,CZ051,CZ052")
+  );
+  assert.equal(many.selected?.length, 6, "selection is capped like the picker");
+
+  const params = new URLSearchParams("group=pump&ukazatel=old");
+  writeExplorerUrlState(params, {
+    metricId: DEFAULT_METRIC_ID,
+    view: "line",
+    selected: ["CZ010", "CZ042", "CZ064", "CZ031"],
+    year: 2020,
+    latestYear: 2025,
+  });
+  assert.equal(params.toString(), "group=pump", "defaults leave the URL clean");
+
+  writeExplorerUrlState(params, {
+    metricId: "u40_sensor",
+    view: "table",
+    selected: ["CZ080"],
+    year: 2021,
+    latestYear: 2025,
+  });
+  assert.deepEqual(parseExplorerUrlState(params), {
+    metricId: "u40_sensor",
+    view: "table",
+    selected: ["CZ080"],
+    year: 2021,
+  });
+  assert.equal(params.get("group"), "pump", "foreign params are kept");
+});
+
+test("explorer export helpers name files, sources and regions plainly", async () => {
+  assert.equal(shortRegionName("Hlavní město Praha"), "Praha");
+  assert.equal(shortRegionName("Jihomoravský kraj"), "Jihomoravský");
+  assert.equal(shortRegionName("Kraj Vysočina"), "Vysočina");
+
+  const pump = getMetricDef("youth_pump")!;
+  const rate = getMetricDef("youth_rate")!;
+  assert.equal(
+    explorerSourceLine(pump, "cs"),
+    "Zdroj: ÚZIS NDR (NR-18-01) · CC BY 4.0 · data.sjednickou.cz"
+  );
+  assert.match(explorerSourceLine(rate, "en"), /^Source: .*CZSO OBY02D/);
+
+  assert.equal(
+    explorerExportFilename("youth_pump", "line", { years: [2015, 2025], year: 2025 }, "png"),
+    "t1d-regions-youth_pump-2015-2025.png"
+  );
+  assert.equal(
+    explorerExportFilename("youth_pump", "map", { years: [], year: 2024 }, "svg"),
+    "t1d-regions-youth_pump-map-2024.svg"
+  );
+  assert.equal(
+    explorerExportFilename("youth_rate", "table", { years: [], year: 2025 }, "csv"),
+    "t1d-regions-youth_rate-2025.csv"
+  );
+
+  const [regJson, trJson] = await Promise.all([
+    loadJson("data/processed/t1d-ndr-by-region.json"),
+    loadJson("data/processed/t1d-ndr-trends.json"),
+  ]);
+  const series = buildMetricSeries("youth_pump", {
+    regionRows: regJson.rows,
+    trendRows: trJson.rows,
+    locale: "cs",
+  });
+  const rows = buildLineCsvRows(series, ["CZ064", "CZ999"], "Česko");
+  const years = series.years.length;
+  assert.equal(rows.length, years * 2, "benchmark plus one known region, unknown code skipped");
+  assert.equal(rows[0]!.code, "CZ");
+  assert.equal(rows[years]!.code, "CZ064");
+  assert.ok(rows.slice(years).every((r) => r.code === "CZ064"));
 });
