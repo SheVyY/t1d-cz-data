@@ -169,8 +169,12 @@ test("published CSVs and JSONs contain zero PII, untrimmed/repeated whitespace, 
       false,
       `unexpected birth-number pattern in ${file}`
     );
+    const emailScanText =
+      file === "t1d-clinics-sites.csv-metadata.json"
+        ? text.replaceAll("data@sjednickou.cz", "")
+        : text;
     assert.equal(
-      /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text),
+      /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(emailScanText),
       false,
       `unexpected email address in ${file}`
     );

@@ -4,11 +4,11 @@
     "text": "Regional differences in pediatric insulin pump share, ages 0–19 (2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01) · Insulin-only youth (Czechia n = 5,193) · Bars: 95% Wilson CI",
-      "Karlovy Vary and CZ099 suppressed (< 5 SDC) · Region = patient residence · CC BY 4.0"
+      "Karlovy Vary and unknown residence: hidden to protect small groups · Region = patient residence · CC BY 4.0"
     ],
     "anchor": "start"
   },
-  "description": "Share of insulin-only youth aged 0–19 using an insulin pump across 13 published Czech regions in 2025 (from 40.0% in South Bohemia to 69.8% in Ústí nad Labem; national weighted average 55.7%, n = 5,193; Karlovy Vary and CZ099 suppressed under < 5 SDC).",
+  "description": "Share of insulin-only youth aged 0–19 using an insulin pump across 13 published Czech regions in 2025 (from 40.0% in South Bohemia to 69.8% in Ústí nad Labem; national weighted average 55.7%, n = 5,193; Karlovy Vary n = 132 and unknown residence n = 10: hidden to protect small groups).",
   "width": "container",
   "height": 380,
   "data": {
@@ -45,21 +45,21 @@
           "filter": "datum.year == datum.latest_year"
         },
         {
-          "joinaggregate": [
-            {
-              "op": "sum",
-              "field": "with_pump",
-              "as": "vis_pump"
+          "lookup": "year",
+          "from": {
+            "data": {
+              "url": "../../data/processed/summary-metrics.json",
+              "format": {
+                "type": "json"
+              }
             },
-            {
-              "op": "sum",
-              "field": "patients",
-              "as": "vis_pat"
-            }
-          ]
+            "key": "latestYears.ndrLatestYear",
+            "fields": ["kpis.youthPumpPct"]
+          },
+          "as": ["cz_pct_pump"]
         },
         {
-          "calculate": "datum.pct_pump >= (datum.vis_pump / datum.vis_pat * 100) ? '≥ National average' : '< National average'",
+          "calculate": "datum.pct_pump >= datum.cz_pct_pump ? '≥ National average' : '< National average'",
           "as": "pasmo"
         }
       ],

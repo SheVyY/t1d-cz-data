@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { test } from "node:test";
 import {
   datasetLicenseUri,
@@ -112,4 +114,19 @@ test("dcatFrequency is annual for an NDR source and datasetLicenseUri is CC BY f
     dcatEnglishDescription(districtRatesSpec, "UZIS CR and CZSO"),
     /77 LAU-1 districts with 95% Byar Poisson CIs/
   );
+});
+
+test("deaths_in_year vs. NR-18-02 difference and non-reproducibility are documented in METHODOLOGY and DATA_CARD (#44)", async () => {
+  const root = process.cwd();
+  const [methodology, dataCardCs, dataCardEn] = await Promise.all([
+    readFile(path.join(root, "METHODOLOGY.md"), "utf8"),
+    readFile(path.join(root, "DATA_CARD.md"), "utf8"),
+    readFile(path.join(root, "DATA_CARD.en.md"), "utf8"),
+  ]);
+  assert.match(methodology, /deaths_in_year.*NR-18-02.*4,3–7,0 %/s);
+  assert.match(methodology, /Srovnatelnou řadu totožnou s `NR-18-02` nelze/);
+  assert.match(dataCardCs, /deaths_in_year.*4,3–7,0 %.*NR-18-02/s);
+  assert.match(dataCardCs, /Řadu totožnou s `NR-18-02` nelze/);
+  assert.match(dataCardEn, /deaths_in_year.*4\.3–7\.0%.*NR-18-02/s);
+  assert.match(dataCardEn, /series identical to `NR-18-02` cannot be built/i);
 });

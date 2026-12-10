@@ -107,7 +107,7 @@
         "titles": "manufacturer",
         "datatype": "string",
         "required": false,
-        "dc:description": "Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)"
+        "dc:description": "Čitelný název výrobce / značky (případně distributor OHL; odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)"
       },
       {
         "name": "age_group_code",

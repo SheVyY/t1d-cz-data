@@ -5,7 +5,7 @@
     {
       "id": "cz-372-2011",
       "citation": "Zákon č. 372/2011 Sb.",
-      "url": "https://www.e-sbirka.cz/sb/2011/372",
+      "url": "https://e-sbirka.gov.cz/sb/2011/372",
       "eSbirkaPath": "/sb/2011/372",
       "lastVerifiedEffectiveFrom": "2026-07-01",
       "expectedTitlePattern": "372/2011 Sb\\..*zdravotních službách",
@@ -24,7 +24,7 @@
     {
       "id": "cz-110-2019",
       "citation": "Zákon č. 110/2019 Sb.",
-      "url": "https://www.e-sbirka.cz/sb/2019/110",
+      "url": "https://e-sbirka.gov.cz/sb/2019/110",
       "eSbirkaPath": "/sb/2019/110",
       "lastVerifiedEffectiveFrom": "2026-11-01",
       "expectedTitlePattern": "110/2019 Sb\\..*zpracování osobních údajů",
@@ -35,7 +35,7 @@
     {
       "id": "cz-106-1999",
       "citation": "Zákon č. 106/1999 Sb.",
-      "url": "https://www.e-sbirka.cz/sb/1999/106",
+      "url": "https://e-sbirka.gov.cz/sb/1999/106",
       "eSbirkaPath": "/sb/1999/106",
       "lastVerifiedEffectiveFrom": "2025-08-19",
       "expectedTitlePattern": "106/1999 Sb\\..*svobodném přístupu k informacím",
@@ -52,7 +52,7 @@
     {
       "id": "cz-48-1997",
       "citation": "Zákon č. 48/1997 Sb.",
-      "url": "https://www.e-sbirka.cz/sb/1997/48",
+      "url": "https://e-sbirka.gov.cz/sb/1997/48",
       "eSbirkaPath": "/sb/1997/48",
       "lastVerifiedEffectiveFrom": "2026-11-01",
       "expectedTitlePattern": "48/1997 Sb\\..*veřejném zdravotním pojištění",
@@ -66,7 +66,7 @@
     {
       "id": "cz-288-2025",
       "citation": "Zákon č. 288/2025 Sb.",
-      "url": "https://www.e-sbirka.cz/sb/2025/288",
+      "url": "https://e-sbirka.gov.cz/sb/2025/288",
       "eSbirkaPath": "/sb/2025/288",
       "lastVerifiedEffectiveFrom": "2026-01-01",
       "expectedTitlePattern": "288/2025 Sb\\..*kategorizaci zdravotnických prostředků",
@@ -85,7 +85,7 @@
     {
       "id": "cz-121-2000",
       "citation": "Zákon č. 121/2000 Sb.",
-      "url": "https://www.e-sbirka.cz/sb/2000/121",
+      "url": "https://e-sbirka.gov.cz/sb/2000/121",
       "eSbirkaPath": "/sb/2000/121",
       "lastVerifiedEffectiveFrom": "2025-07-01",
       "expectedTitlePattern": "121/2000 Sb\\..*autorský zákon",
@@ -101,7 +101,7 @@
     {
       "id": "cz-134-1998",
       "citation": "Vyhláška č. 134/1998 Sb.",
-      "url": "https://www.e-sbirka.cz/sb/1998/134",
+      "url": "https://e-sbirka.gov.cz/sb/1998/134",
       "eSbirkaPath": "/sb/1998/134",
       "lastVerifiedEffectiveFrom": "2026-01-01",
       "expectedTitlePattern": "134/1998 Sb\\..*seznam zdravotních výkonů",
@@ -112,7 +112,7 @@
     {
       "id": "cz-89-1995",
       "citation": "Zákon č. 89/1995 Sb.",
-      "url": "https://www.e-sbirka.cz/sb/1995/89",
+      "url": "https://e-sbirka.gov.cz/sb/1995/89",
       "eSbirkaPath": "/sb/1995/89",
       "lastVerifiedEffectiveFrom": "2026-11-01",
       "expectedTitlePattern": "89/1995 Sb\\..*státní statistické službě",
@@ -150,13 +150,13 @@
     },
     {
       "id": "nzip-nr-04-40",
-      "url": "https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs",
+      "url": "https://www.nzip.cz/data/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-otevrena-data",
       "requiredContentPatterns": ["NR-04-40|hospitalizačn", "čtyřznakov|diagnóz"],
       "claimSummary": "Katalogový záznam ÚZIS/NZIP pro NR-04-40 (4znakové akutní hospitalizace NRHZS)."
     },
     {
       "id": "nzip-nr-04-30",
-      "url": "https://www.nzip.cz/clanek/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data",
+      "url": "https://www.nzip.cz/data/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data",
       "requiredContentPatterns": ["NR-04-30|zdravotnick", "pojišťovn|prostředk"],
       "claimSummary": "Katalogový záznam ÚZIS/NZIP pro NR-04-30 (úhrady zdravotnických prostředků podle 7 pojišťoven)."
     },

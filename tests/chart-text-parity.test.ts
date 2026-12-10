@@ -2,7 +2,7 @@
 // year changes these numbers every January, and refresh-data.yml then opens a draft data pull
 // request with this list instead of blocking the refresh like a failed privacy check would.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { splitCsvLine } from "../src/csv.ts";
@@ -155,5 +155,75 @@ test("takeaway headlines and stat cards for charts 01, 13, 14, and 25 stay in sy
   for (const n of [strictAll, c13022, c09543]) {
     assert.ok(htmlCs.includes(csInt(n)), `docs/index.html missing ${csInt(n)}`);
     assert.ok(htmlEn.includes(enInt(n)), `docs/en/index.html missing ${enInt(n)}`);
+  }
+});
+
+// Single-year charts (e.g. 07, 16, 20) filter to the latest complete year dynamically, while their
+// hand-written titles still print that year. Pin every such CS + EN title to its source table.
+test("single-year chart titles (including 07, 16, and 20) match the latest year in their source data", async () => {
+  const files = (await readdir(VIS_DIR)).filter((f) => f.endsWith(".vl.json")).sort();
+  const singleYearRe = /(?:\(|,\s*)((?:19|20)\d{2})\)\s*$/;
+  const checked: string[] = [];
+
+  for (const file of files) {
+    const csRaw = await readFile(path.join(VIS_DIR, file), "utf8");
+    const csSpec = JSON.parse(csRaw) as {
+      title?: { text?: string };
+      data?: { url?: string };
+    };
+    const csTitle = csSpec.title?.text ?? "";
+    const csMatch = csTitle.match(singleYearRe);
+    if (!csMatch || !csSpec.data?.url) continue;
+
+    const csvPath = path.resolve(VIS_DIR, csSpec.data.url);
+    const [header, ...lines] = (await readFile(csvPath, "utf8")).trim().split(/\r?\n/);
+    const cols = splitCsvLine(header!);
+    const yearIdx = cols.indexOf("year");
+    if (yearIdx === -1) continue;
+
+    const provIdx = cols.indexOf("provisional");
+    const excludesProvisional =
+      provIdx >= 0 &&
+      /(?:provisional\s*===\s*(?:false|'false')|max_quarter\s*===\s*4|months_covered\s*==\s*12)/.test(
+        csRaw
+      );
+    const years = lines
+      .map((line) => splitCsvLine(line))
+      .filter((row) => !excludesProvisional || row[provIdx] !== "true")
+      .map((row) => Number(row[yearIdx]))
+      .filter((y) => Number.isFinite(y));
+    assert.ok(years.length > 0, `${file}: expected at least one year row in ${csSpec.data.url}`);
+    const latestYear = Math.max(...years);
+
+    assert.equal(
+      Number(csMatch[1]),
+      latestYear,
+      `${file}: CS title year (${csMatch[1]}) != latest source year (${latestYear})`
+    );
+
+    const enSpec = JSON.parse(await readFile(path.join(VIS_DIR, "en", file), "utf8")) as {
+      title?: { text?: string };
+    };
+    const enTitle = enSpec.title?.text ?? "";
+    const enMatch = enTitle.match(singleYearRe);
+    assert.ok(enMatch, `en/${file}: missing trailing single-year suffix in "${enTitle}"`);
+    assert.equal(
+      Number(enMatch[1]),
+      latestYear,
+      `en/${file}: EN title year (${enMatch[1]}) != latest source year (${latestYear})`
+    );
+    checked.push(file);
+  }
+
+  for (const required of [
+    "02-ndr-regional-equity-2025.vl.json",
+    "07-ndr-age-sex-aid-2025.vl.json",
+    "11-insulins-and-glucagon-by-age.vl.json",
+    "15-device-commuting-by-district.vl.json",
+    "16-device-prescribers-by-site-type.vl.json",
+    "20-procedures-by-specialty-e10.vl.json",
+    "24-ndr-women-men-by-age-2025.vl.json",
+  ]) {
+    assert.ok(checked.includes(required), `single-year parity test must cover ${required}`);
   }
 });

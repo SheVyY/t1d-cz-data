@@ -59,7 +59,7 @@ Run the relevant pillars (or all 6 before a public release / major refresh):
 
 - Check `.github/workflows/*`: 40-char SHA pinning on all third-party actions, token isolation (`contents: read` for untrusted parsing vs. isolated PR job), content-hashed cache keys, no duplicate `data-refresh` PRs, no `paths:` filter blocking required CodeQL checks on PRs, Scorecard job uses `uses:` steps only, tag-on-`main` check in `release.yml`.
 - Check `sources.json` + `src/safe-fetch.ts`: `sha256` pinned on every `immutable` source, allowlist enforced on redirects, gzip decompressed byte cap, CSV formula injection & Markdown cell escaping.
-- Check all 8 web pages (`docs/*.html`, `docs/en/*.html`) and `.devcontainer/devcontainer.json`: CDN versions match `package.json`, valid `sha384` SRI hashes, strict CSP meta tag (zero Vega CDN on subpages), 24-viewport `pnpm audit:web`, no unpinned `curl | sh`, `--ignore-scripts`.
+- Check all 8 web pages (`docs/*.html`, `docs/en/*.html`) and `.devcontainer/devcontainer.json`: CDN versions match `package.json`, valid `sha384` SRI hashes, strict CSP meta tag (zero Vega CDN on subpages), cross-engine Chromium/WebKit + WCAG 2.2 AA `pnpm audit:web` (121 checks), no unpinned `curl | sh`, `--ignore-scripts`.
 - Before public launch: inspect git history, PR refs, and any links to external private repositories for pre-SDC data, 404 URLs, or personal emails.
 
 ## 3. Reporting Format (Czech GitHub Issues)

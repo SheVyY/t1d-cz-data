@@ -95,7 +95,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         name: "manufacturer_name",
         type: "string",
         nullable: true,
-        descriptionCs: "Čitelný název výrobce / značky (převod kódu VYR, případně distributor OHL)",
+        descriptionCs:
+          "Čitelný název výrobce / značky (převod kódu VYR, případně distributor OHL; u fyzických osob nahrazeno kódem VYR)",
       },
       {
         name: "distributor",
@@ -422,7 +423,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "string",
         nullable: true,
         descriptionCs:
-          "Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR; prázdné u nezařazených položek)",
+          "Čitelný název výrobce / značky (případně distributor OHL; odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR; prázdné u nezařazených položek)",
       },
       {
         name: "document_type",
@@ -482,7 +483,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "string",
         nullable: true,
         descriptionCs:
-          "Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)",
+          "Čitelný název výrobce / značky (případně distributor OHL; odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)",
       },
       { name: "age_group_code", type: "integer", descriptionCs: "Kód 10leté věkové skupiny NZIS" },
       { name: "age_group", type: "string", descriptionCs: "Věková skupina (např. 0-9, 10-19)" },
@@ -528,7 +529,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "string",
         nullable: true,
         descriptionCs:
-          "Čitelný název výrobce / značky (odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)",
+          "Čitelný název výrobce / značky (případně distributor OHL; odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)",
       },
       {
         name: "age_group_code",
@@ -1199,7 +1200,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "number",
         nullable: true,
         descriptionCs:
-          "Podíl uživatelů senzoru, kteří jej v následujícím roce neměli vykázaný (%, prázdné při <5)",
+          "Podíl uživatelů senzoru zůstávajících v NDR, kteří v následujícím roce neměli hrazený senzor (rok bez hrazeného senzoru; nezahrnuje samoplátce a příčinu data neukazují; %, prázdné při <5)",
       },
     ],
   },
@@ -1324,7 +1325,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Podíly senzorů a inzulinových pump v 77 okresech ČR (LAU-1 kódy CZ0100–CZ0806) za poslední uzavřený rok NDR se statistickou ochranou malých buněk (< 5).",
     methodologyNoteCs:
-      "OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i komplementární/sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny neprůhledným příznakem suppression_flag (none / partial / primary).",
+      "Pacienti s neznámým nebo neuvedeným okresem bydliště (CZ0999) nejsou zahrnuti v řádcích 77 okresů, takže součet okresních počtů se nemusí rovnat celostátní kohortě NDR (t1d-ndr-trends). OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i komplementární/sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny neprůhledným příznakem suppression_flag (none / partial / primary).",
     sourceIds: ["uzis-nr-18-01"],
     primaryKey: ["year", "district_code", "cohort"],
     foreignKeys: [
@@ -1718,7 +1719,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém washout okně (2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (proxy AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1).",
     methodologyNoteCs:
-      "Rok 2022 (n = 754) zahrnuje vedle nových záchytů také ukrajinské děti s T1D nově vstupující do českého veřejného zdravotního pojištění. Pro poslední uzavřený rok (2025) jsou sloupce Y+1 prázdné (rok 2026 ještě není uzavřen). Veškeré malé buňky (1–4), doplňky, duální překryvy i úbytek new_patients - observed_y1 v intervalu 1–4 jsou potlačeny (< 5 SDC).",
+      "Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění. Registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Pro poslední uzavřený rok (2025) jsou sloupce Y+1 prázdné (rok 2026 ještě není uzavřen). Veškeré malé buňky (1–4), doplňky, duální překryvy i úbytek new_patients - observed_y1 v intervalu 1–4 jsou potlačeny (< 5 SDC).",
     sourceIds: ["uzis-nr-18-01"],
     primaryKey: ["year"],
     fields: [
@@ -2107,7 +2108,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Tabulka t1d-ndr-onset-adoption rozdělená na dívky a chlapce: nově zachycené děti a dospívající 0–19 let čistě na inzulinu a podíl se senzorem, rtCGM, pumpou a pumpou + rtCGM (proxy AID) v roce prvního záznamu (Y0) a v následujícím roce (Y+1). Řádky sex = all se přesně shodují s t1d-ndr-onset-adoption.",
     methodologyNoteCs:
-      "Pohlaví je pohlaví uvedené v záznamu roku Y0. Ročník nově zachycených dětí má jen několik set osob, takže po rozdělení na pohlaví bývají malé hlavně počty s pumpou nebo pumpou + rtCGM v roce Y0; takové buňky jsou skryté u obou pohlaví. Pro poslední rok (2025) jsou sloupce Y+1 prázdné i v řádku all, protože navazující rok 2026 ještě není uzavřen; nejde o potlačení. Rok 2022 zahrnuje i ukrajinské děti nově vstupující do českého veřejného zdravotního pojištění. Ochrana malých buněk jako v t1d-ndr-trends-by-sex.",
+      "Pohlaví je pohlaví uvedené v záznamu roku Y0. Ročník nově zachycených dětí má jen několik set osob, takže po rozdělení na pohlaví bývají malé hlavně počty s pumpou nebo pumpou + rtCGM v roce Y0; takové buňky jsou skryté u obou pohlaví. Pro poslední rok (2025) jsou sloupce Y+1 prázdné i v řádku all, protože navazující rok 2026 ještě není uzavřen; nejde o potlačení. Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění; registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Ochrana malých buněk jako v t1d-ndr-trends-by-sex.",
     sourceIds: ["uzis-nr-18-01"],
     primaryKey: ["year", "sex"],
     foreignKeys: [
@@ -2292,7 +2293,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "with_surgery_cases",
         type: "integer",
-        descriptionCs: "Hospitalizace s operačním výkonem",
+        descriptionCs:
+          "Hospitalizace s operačním výkonem (operace > 0; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10)",
       },
       { name: "in_hospital_deaths", type: "integer", descriptionCs: "Úmrtí během hospitalizace" },
       { name: "urgent_share_pct", type: "number", descriptionCs: "Podíl neodkladných přijetí (%)" },
@@ -2524,7 +2526,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         unit: "hospitalization_cases",
         missingSemantics: "sdc_under_5",
         descriptionCs:
-          "Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC)",
+          "Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10 a téměř zmizelá E10.5)",
       },
     ],
   },
@@ -2632,7 +2634,11 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         type: "string",
         descriptionCs: "5místný kód výkonu dle Seznamu zdravotních výkonů MZČR / VZP",
       },
-      { name: "procedure_label", type: "string", descriptionCs: "Oficiální název výkonu" },
+      {
+        name: "procedure_label",
+        type: "string",
+        descriptionCs: "Zkrácený název výkonu podle číselníku VZP",
+      },
       {
         name: "is_key_diabetology",
         type: "boolean",
@@ -2774,7 +2780,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Přepočty krajských kohort NDR (mládež 0–19 let, 0–39 let a všichni čistě na inzulinu), hospitalizací E10 (NR-05-01) a pracovišť diabetologie (NR-01-06) na 100 000 obyvatel podle středního stavu obyvatelstva ČSÚ OBY02D k 1. 7., včetně přímé věkové standardizace dle European Standard Population 2013 (18 pětiletých pásem) a 95% intervalů spolehlivosti (Byar / Fay-Feuer).",
     methodologyNoteCs:
-      "ČSÚ OBY02D (IndicatorType 9379, střední stav k 1. 7.). Všechny počty dědí < 5 SDC ochranu z NDR/NRHOSP; ASR ESP 2013 je publikováno pouze při neskrytém krajském součtu (>= 20 osob). Pracoviště na 100 tis. jsou přiřazena k poslednímu uzavřenému ročníku NDR.",
+      "ČSÚ OBY02D (IndicatorType 9379, střední stav k 1. 7.; od roku 2021 navazuje jmenovatel na sčítání lidu 2021, takže přechod 2020–2021 nese změnu demografického základu; čitatel z NDR používá věk k 31. 12.). Pacienti s neznámým bydlištěm (CZ099) nejsou v čitateli krajských měr podle bydliště, zatímco jmenovatel zahrnuje celou populaci kraje, takže krajské součty nedávají všechny pacienty celostátní kohorty. Všechny počty dědí < 5 SDC ochranu z NDR/NRHOSP; ASR ESP 2013 je publikováno pouze při neskrytém krajském součtu (>= 20 osob). Pracoviště na 100 tis. jsou přiřazena k poslednímu uzavřenému ročníku NDR.",
     sourceIds: ["uzis-nr-18-01", "csu-oby02d", "uzis-nr-05-01", "uzis-nr-01-06"],
     primaryKey: ["year", "region_code"],
     fields: [
@@ -2813,7 +2819,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         nullable: true,
         unit: "per_100k_youth",
         missingSemantics: "sdc_under_5",
-        descriptionCs: "Prevalence čistě inzulinové kohorty 0–19 let na 100 000 obyvatel 0–19 let",
+        descriptionCs:
+          "Prevalence čistě inzulinové kohorty 0–19 let na 100 000 obyvatel 0–19 let (bez pacientů s neznámým bydlištěm CZ099 v čitateli)",
       },
       {
         name: "youth_0_19_per_100k_ci_low",
@@ -2931,7 +2938,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Přepočet okresní čistě inzulinové kohorty NDR (0–19 let i všechny věky) a registrovaných diabetologických pracovišť (NRPZS) na 100 000 obyvatel pro všech 77 okresů ČR (LAU-1, nejnovější ročník) s 95% Byarovými intervaly spolehlivosti a < 5 SDC ochranou.",
     methodologyNoteCs:
-      "Střední stav obyvatel k 1. 7. z ČSÚ OBY02D (okres Praha CZ0100 přebírá NUTS-3 CZ010). U menších okresů (Jeseník, Rokycany aj.) vždy sledujte šířku 95% CI.",
+      "Střední stav obyvatel k 1. 7. z ČSÚ OBY02D (od roku 2021 navazuje na sčítání lidu 2021; čitatel z NDR používá věk k 31. 12.; okres Praha CZ0100 přebírá NUTS-3 CZ010). Pacienti s neznámým bydlištěm (CZ0999) nejsou v čitateli okresních měr podle bydliště, takže okresní součty nedávají všechny pacienty celostátní kohorty. U menších okresů (Jeseník, Rokycany aj.) vždy sledujte šířku 95% CI.",
     sourceIds: ["uzis-nr-18-01", "csu-oby02d", "uzis-nr-01-06"],
     primaryKey: ["year", "district_code"],
     fields: [
@@ -2966,7 +2973,8 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         nullable: true,
         unit: "per_100k_youth",
         missingSemantics: "sdc_under_5",
-        descriptionCs: "Prevalence kohorty 0–19 let na 100 000 obyvatel 0–19 let v okrese",
+        descriptionCs:
+          "Prevalence kohorty 0–19 let na 100 000 obyvatel 0–19 let v okrese (bez pacientů s neznámým bydlištěm CZ0999 v čitateli)",
       },
       {
         name: "youth_0_19_per_100k_ci_low",
@@ -3378,9 +3386,9 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         name: "quantity",
         type: "integer",
         nullable: true,
-        unit: "units",
+        unit: "packages",
         missingSemantics: "sdc_under_5",
-        descriptionCs: "Vykázané množství (balení nebo kusy, sčitatelné)",
+        descriptionCs: "Vykázané množství (v baleních, součet, zaokrouhleno na celé balení)",
       },
       {
         name: "reimbursement_czk",
@@ -3483,15 +3491,14 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
         name: "quantity",
         type: "integer",
         nullable: true,
-        unit: "units",
+        unit: "packages",
         missingSemantics: "sdc_under_5",
-        descriptionCs: "Vykázané množství (balení nebo kusy, sčitatelné)",
+        descriptionCs: "Vykázané množství (v baleních, součet, zaokrouhleno na celé balení)",
       },
       {
         name: "reimbursement_czk",
         type: "integer",
         nullable: true,
-        unit: "CZK (no VAT: health services are VAT-exempt)",
         missingSemantics: "sdc_under_5",
         descriptionCs: "Úhrada zdravotních pojišťoven v Kč (uhrada_ZP, sčitatelné)",
       },

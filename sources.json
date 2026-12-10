@@ -92,7 +92,7 @@
       "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "landingPageUrl": "https://www.nzip.cz/clanek/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-nrhzs",
+      "landingPageUrl": "https://www.nzip.cz/data/1952-hospitalizacni-pripady-akutni-pece-ctyrznakove-diagnozy-otevrena-data",
       "format": "csv.gz",
       "cadence": "ročně",
       "fetchPolicy": "yearly",
@@ -105,7 +105,7 @@
       "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "landingPageUrl": "https://www.nzip.cz/clanek/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data",
+      "landingPageUrl": "https://www.nzip.cz/data/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data",
       "format": "csv.gz",
       "cadence": "ročně",
       "fetchPolicy": "yearly",
@@ -128,7 +128,7 @@
     },
     {
       "id": "uzis-nr-04-78",
-      "name": "ÚZIS NRHZS NR-04-78: Výkony zdravotní péče dle hlavní diagnózy a odbornosti (2010–2025)",
+      "name": "ÚZIS NRHZS NR-04-78: Výkony zdravotní péče dle hlavní diagnózy a odbornosti (2021–2025)",
       "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
       "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
       "licenseUrl": "https://data.gov.cz/podmínky-užití/volný-přístup/",
@@ -137,7 +137,7 @@
       "fetchPolicy": "yearly",
       "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost.csv.gz",
       "metadataUrl": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost.csv-metadata.json",
-      "t1dFilter": "hlavní diagnóza E10: 16letý vývoj výkonů od roku 2010 podle odbornosti (103 diabetologie, 301 pediatrie, 302 dětská neurologie, 705 oční, 911 sestry, 001 praktici; dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1)"
+      "t1dFilter": "hlavní diagnóza E10: 5letý vývoj výkonů od roku 2021 podle odbornosti (103 diabetologie, 301 pediatrie, 302 dětská neurologie, 705 oční, 911 sestry, 001 praktici; dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1)"
     },
     {
       "id": "uzis-nr-04-79",

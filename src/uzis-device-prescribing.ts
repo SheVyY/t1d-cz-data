@@ -150,9 +150,17 @@ function addToCell(
   cell.monthlyByCode.set(mc, (cell.monthlyByCode.get(mc) ?? 0) + v.persons);
 }
 
-const num = (raw: string | undefined): number => {
-  const n = Number((raw ?? "").trim());
-  return Number.isFinite(n) ? n : 0;
+/** Parses a required finite numeric cell; rejects empty/whitespace and non-finite text while keeping 0 valid. */
+const num = (raw: string | undefined, column: string): number => {
+  const s = (raw ?? "").trim();
+  if (s === "") {
+    throw new Error(`ÚZIS NR-04-68: prázdná číselná hodnota ve sloupci "${column}"`);
+  }
+  const n = Number(s);
+  if (!Number.isFinite(n)) {
+    throw new Error(`ÚZIS NR-04-68: neplatné číslo "${s}" ve sloupci "${column}"`);
+  }
+  return n;
 };
 
 /**
@@ -185,8 +193,8 @@ export async function aggregateUzisDevicePrescribing(
     out.rowsScanned += await streamCsvRows(
       filePath,
       (cols, h) => {
-        const year = num(cols[h.get("rok")!]);
-        const month = num(cols[h.get("mesic")!]);
+        const year = num(cols[h.get("rok")!], "rok");
+        const month = num(cols[h.get("mesic")!], "mesic");
         if (!Number.isInteger(year) || year < 2010 || month < 1 || month > 12) return;
         // Skip years already covered by a newer file to avoid double-counting overlapping archives.
         if (coveredYears.has(year)) return;
@@ -216,8 +224,8 @@ export async function aggregateUzisDevicePrescribing(
         const values: RowValues = {
           code,
           month,
-          persons: num(cols[h.get("pocet_uop")!]),
-          quantity: num(cols[h.get("mnozstvi")!]),
+          persons: num(cols[h.get("pocet_uop")!], "pocet_uop"),
+          quantity: num(cols[h.get("mnozstvi")!], "mnozstvi"),
           milliCzk: parseFixedPoint(cols[h.get("uhrada_zp")!], 3),
           site: (cols[h.get("icz_predpis")!] ?? "").trim(),
           provider: ico,

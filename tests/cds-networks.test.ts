@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
+import { CDS_CENTRES, CDS_LIST_VERIFIED_AT } from "../src/cds-centres.ts";
 import {
   aggregateCdsNetworksFromNrpzs,
   buildCdsNetworksSummary,
@@ -11,6 +12,7 @@ import {
   countCdsPageCards,
 } from "../src/cds-networks.ts";
 import { CdsRegionNetworkRowSchema } from "../src/contracts.ts";
+import { DATASET_SCHEMAS } from "../src/schemas.ts";
 
 const ROOT = process.cwd();
 
@@ -83,4 +85,64 @@ test("src/cds-networks-data.ts contains zero personal emails or academic physici
     ],
   ]);
   assert.throws(() => buildCdsNetworksSummary(badIndex), /NRPZS neshoda/);
+});
+
+test("CDS_CENTRES adult/paediatric counts match CDS_NETWORK_PAGES, legal-and-facts, schemas, README, METHODOLOGY, and docs (#39)", async () => {
+  const adult = CDS_CENTRES.filter((c) => c.group === "adult").length;
+  const paediatric = CDS_CENTRES.filter((c) => c.group === "paediatric").length;
+  const total = CDS_CENTRES.length;
+  assert.equal(adult + paediatric, total);
+  assert.match(CDS_LIST_VERIFIED_AT, /^\d{4}-\d{2}-\d{2}$/);
+
+  const centresPage = CDS_NETWORK_PAGES.find((p) => p.id === "centres");
+  assert.ok(centresPage, "centres page missing from CDS_NETWORK_PAGES");
+  assert.equal(centresPage.expectedCardCount, total);
+
+  const legalFacts = JSON.parse(
+    await readFile(path.join(ROOT, "legal-and-facts.json"), "utf8")
+  ) as { externalFacts: Array<{ id: string; claimSummary: string }> };
+  const centresFact = legalFacts.externalFacts.find((f) => f.id === "cds-centres-list");
+  assert.ok(centresFact, "cds-centres-list missing from legal-and-facts.json");
+  assert.ok(
+    centresFact.claimSummary.includes(`${adult} dospělých + ${paediatric} dětských`),
+    `legal-and-facts.json cds-centres-list drifted: ${centresFact.claimSummary}`
+  );
+
+  const siteTypeSpec = DATASET_SCHEMAS.find(
+    (s) => s.name === "t1d-device-prescribing-by-site-type"
+  );
+  const networksSpec = DATASET_SCHEMAS.find((s) => s.name === "t1d-cds-networks-by-region");
+  assert.ok(siteTypeSpec?.methodologyNoteCs.includes(`${total} diabetologických center ČDS`));
+  assert.ok(networksSpec?.descriptionCs.includes(`${adult} dospělých + ${paediatric} dětských`));
+  assert.ok(networksSpec?.methodologyNoteCs.includes(`všech ${adult} karet`));
+
+  const [methodology, readmeCs, readmeEn, indexCs, indexEn] = await Promise.all([
+    readFile(path.join(ROOT, "METHODOLOGY.md"), "utf8"),
+    readFile(path.join(ROOT, "README.md"), "utf8"),
+    readFile(path.join(ROOT, "README.en.md"), "utf8"),
+    readFile(path.join(ROOT, "docs/index.html"), "utf8"),
+    readFile(path.join(ROOT, "docs/en/index.html"), "utf8"),
+  ]);
+
+  assert.ok(methodology.includes(`${total} center`) && methodology.includes(`${adult} dospělých`));
+  assert.ok(readmeCs.includes(`${adult} dospělých a ${paediatric} dětských`));
+  assert.ok(readmeEn.includes(`${adult} adult & ${paediatric} tertiary pediatric`));
+  assert.ok(
+    indexCs.includes(`${adult} dospělých + ${paediatric}`) &&
+      indexCs.includes(`${adult} dospělých a ${paediatric}`)
+  );
+  assert.ok(indexEn.includes(`${adult} adult + ${paediatric} tertiary pediatric`));
+  for (const [label, text] of [
+    ["METHODOLOGY.md", methodology],
+    ["README.md", readmeCs],
+    ["README.en.md", readmeEn],
+    ["docs/index.html", indexCs],
+    ["docs/en/index.html", indexEn],
+  ] as const) {
+    assert.doesNotMatch(
+      text,
+      /\b27\s+(?:diabetologických\s+center|center\s+ČDS|akreditovaných\s+center|centers?\s+ČDS)/i,
+      `${label} still cites stale 27 ČDS centres`
+    );
+  }
 });

@@ -106,6 +106,7 @@ test("commuting shares quoted in METHODOLOGY, both READMEs and the web match t1d
     district_name: string;
     category: string;
     total_packages: number | null;
+    out_of_district_prescribed_packages: number | null;
     out_of_district_prescribing_pct: number | null;
     national_out_of_district_prescribing_pct: number;
   }>("t1d-device-commuting-by-district");
@@ -130,8 +131,11 @@ test("commuting shares quoted in METHODOLOGY, both READMEs and the web match t1d
   const thousands = (v: number) => v.toLocaleString("en-US").replaceAll(",", " ");
   const cgmShare = (name: string) => {
     const row = of("cgm_sensor").find((r) => r.district_name === name);
-    assert.ok(row?.out_of_district_prescribing_pct != null, `${name}: visible CGM share`);
-    return row.out_of_district_prescribing_pct;
+    assert.ok(
+      row?.out_of_district_prescribed_packages != null && row.total_packages != null,
+      `${name}: visible CGM counts`
+    );
+    return (row.out_of_district_prescribed_packages / row.total_packages) * 100;
   };
   const cgm = national("cgm_sensor");
   const pump = national("insulin_pump");

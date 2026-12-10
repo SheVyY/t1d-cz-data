@@ -240,7 +240,7 @@ export function renderVzpDiffMarkdown(
   const currLabel = meta.currentVersion ? `v${meta.currentVersion}` : "aktuální";
 
   const lines: string[] = [
-    "# Měsíční hlídač změn VZP ČR (skupina 05: CGM a inzulinové pumpy)",
+    "# Měsíční hlídač změn VZP ČR (skupina 05: pomůcky pro diabetiky)",
     "",
     `Vygenerováno automaticky: **${meta.generatedAt.slice(0, 10)}** · Porovnání: **${prevLabel} → ${currLabel}** (všechny ceny a úhrady vč. 12 % DPH)`,
     "",
@@ -260,7 +260,7 @@ export function renderVzpDiffMarkdown(
     `| Položek ve sledovaných kategoriích (${currLabel}) | ${diff.counts.currentTotal} |`,
     `| Nově zařazené položky | **${diff.counts.added}** |`,
     `| Vyřazené položky | **${diff.counts.removed}** |`,
-    `| Upravené položky (úhrada / cena / název) | **${diff.counts.changed}** |`,
+    `| Upravené položky (jakékoli sledované pole) | **${diff.counts.changed}** |`,
   ];
 
   if (meta.allDiabeticSummary) {
@@ -340,6 +340,13 @@ export function renderVzpDiffMarkdown(
   return lines.join("\n");
 }
 
+// Categories that have a dedicated interactive tab in `docs/pomucky.html#senzory-vzp`.
+const POMUCKY_CATALOG_TAB_CATEGORIES: ReadonlySet<DeviceCategory> = new Set([
+  "cgm_sensor",
+  "cgm_transmitter_receiver",
+  "insulin_pump",
+]);
+
 /**
  * Renders a valid RFC 4287 Atom 1.0 XML feed (`docs/vzp-feed.xml`) of monthly VZP Group 05
  * reimbursement changes (CGM sensors, transmitters, insulin pumps, consumables) with zero
@@ -395,12 +402,13 @@ export function renderVzpAtomFeed(
   for (const r of diff.added) {
     const title = `Nově hrazeno VZP (${currLabel}): ${r.name} (${r.vzp_code})`;
     const body = `${DEVICE_CATEGORY_LABELS_CS[r.category]} · ÚHS ${r.reimbursement_group || "-"} · výrobce ${r.manufacturer_name || r.manufacturer || "-"} · úhrada ${fmtCzk(r.reimbursement_czk)} · max. doplatek ${fmtCzk(r.max_copay_czk)}${r.supplement ? ` · ${r.supplement}` : ""}.`;
+    const entryUrl = POMUCKY_CATALOG_TAB_CATEGORIES.has(r.category) ? siteUrl : reportUrl;
     entries.push(
       [
         "  <entry>",
         `    <id>urn:t1d-cz-data:vzp-diff:${escapeXml(verKey)}:added:${escapeXml(r.vzp_code)}</id>`,
         `    <title>${escapeXml(title)}</title>`,
-        `    <link href="${escapeXml(siteUrl)}" rel="alternate" type="text/html" />`,
+        `    <link href="${escapeXml(entryUrl)}" rel="alternate" type="text/html" />`,
         `    <updated>${escapeXml(meta.generatedAt)}</updated>`,
         `    <summary type="text">${escapeXml(body)}</summary>`,
         "  </entry>",

@@ -8,6 +8,8 @@ import { test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { CDS_CENTRES, CDS_LIST_VERIFIED_AT, CDS_PROVIDER_ICOS } from "../src/cds-centres.ts";
 import type { DeviceCategory } from "../src/classify.ts";
+import { czkUnit, CZK_UNIT_YEAR_VAT, inferUnit } from "../src/codelists.ts";
+import { DATASET_SCHEMAS } from "../src/schemas.ts";
 import {
   DevicePrescribingRegionRowSchema,
   DevicePrescribingSiteTypeRowSchema,
@@ -338,5 +340,91 @@ test("aggregateUzisDevicePrescribing falls back to archive for missing years wit
     assert.equal(mergedOverlap.byRegion.get("2026|CZ010|cgm_sensor|0-19")?.person_months, 12);
   } finally {
     await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("aggregateUzisDevicePrescribing keeps 0 valid and throws on empty or non-finite numeric cells", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "nr68-num-"));
+  const codeToCat = new Map<string, DeviceCategory>([["5016549", "cgm_sensor"]]);
+  const regions = index({ "00000001": ["CZ052"] });
+  const makeRow = (rok: string, mesic: string, uop: string, mnoz: string) =>
+    `${rok},${mesic},"5016549","13",66010019,"E109","E109","","11","11","00000001","1","1","103",${uop},${mnoz},0.00`;
+  try {
+    const zeroFile = path.join(dir, "zero.csv");
+    await writeFile(zeroFile, `${NR68_HEADER}\n${makeRow("2025", "1", "0", "0")}\n`, "utf8");
+    const agg = await aggregateUzisDevicePrescribing(zeroFile, codeToCat, regions);
+    const cell0 = agg.byRegion.get("2025|CZ052|cgm_sensor|0-19");
+    assert.ok(cell0);
+    assert.equal(cell0.person_months, 0);
+    assert.equal(cell0.quantity, 0);
+
+    const badCases: Array<[string, string, RegExp]> = [
+      ["empty-uop", makeRow("2025", "1", "", "2"), /prázdná číselná hodnota.*"pocet_uop"/],
+      ["ws-mnoz", makeRow("2025", "1", "3", "   "), /prázdná číselná hodnota.*"mnozstvi"/],
+      ["nan-uop", makeRow("2025", "1", "NaN", "2"), /neplatné číslo.*"pocet_uop"/],
+      ["inf-mnoz", makeRow("2025", "1", "3", "Infinity"), /neplatné číslo.*"mnozstvi"/],
+      ["abc-rok", makeRow("abc", "1", "3", "2"), /neplatné číslo.*"rok"/],
+      ["empty-mesic", makeRow("2025", "", "3", "2"), /prázdná číselná hodnota.*"mesic"/],
+    ];
+    for (const [label, line, pattern] of badCases) {
+      const f = path.join(dir, `${label}.csv`);
+      await writeFile(f, `${NR68_HEADER}\n${line}\n`, "utf8");
+      await assert.rejects(
+        () => aggregateUzisDevicePrescribing(f, codeToCat, regions),
+        pattern,
+        label
+      );
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("NR-04-68 and all *_czk schema fields share consistent VAT units matching czkUnit() and codebook.csv (#43)", async () => {
+  const bySourceAndCol = new Map<string, Map<string, string>>();
+  for (const spec of DATASET_SCHEMAS) {
+    const primarySource = spec.sourceIds[0] ?? "";
+    for (const field of spec.fields) {
+      const resolvedUnit = inferUnit(spec.name, field);
+      if (field.name.endsWith("_czk")) {
+        assert.equal(
+          resolvedUnit,
+          czkUnit(spec.name),
+          `${spec.name}.${field.name} unit "${resolvedUnit}" drifted from czkUnit() "${czkUnit(spec.name)}"`
+        );
+      }
+      if (field.name === "reimbursement_czk" && primarySource.startsWith("uzis-nr-04-")) {
+        const key = `${primarySource}:${field.name}`;
+        const seen = bySourceAndCol.get(key) ?? new Map<string, string>();
+        seen.set(spec.name, resolvedUnit);
+        bySourceAndCol.set(key, seen);
+      }
+    }
+  }
+
+  // Both NR-04-68 prescribing tables derive reimbursement_czk from uhrada_ZP and must declare identical VAT units.
+  const nr0468Units = bySourceAndCol.get("uzis-nr-04-68:reimbursement_czk");
+  assert.ok(
+    nr0468Units && nr0468Units.size === 2,
+    "expected 2 NR-04-68 tables with reimbursement_czk"
+  );
+  for (const [tableName, unit] of nr0468Units) {
+    assert.equal(
+      unit,
+      CZK_UNIT_YEAR_VAT,
+      `${tableName}.reimbursement_czk must use CZK_UNIT_YEAR_VAT`
+    );
+  }
+
+  const codebook = await readFile(path.join(process.cwd(), "data/processed/codebook.csv"), "utf8");
+  for (const tableName of [
+    "t1d-device-prescribing-by-region",
+    "t1d-device-prescribing-by-site-type",
+  ]) {
+    const line = codebook
+      .split(/\r?\n/)
+      .find((l) => l.startsWith(`${tableName},reimbursement_czk,`));
+    assert.ok(line, `codebook.csv missing ${tableName}.reimbursement_czk`);
+    assert.ok(line.includes(CZK_UNIT_YEAR_VAT), `codebook.csv row drifted: ${line}`);
   }
 });

@@ -1,6 +1,6 @@
 // Shared pure parameter validation, byte-budgeted pagination, and allowlisted JSON loading helpers.
 import type { StrictAllAgeSnapshot } from "./llms-txt.ts";
-import { norm } from "./mcp-geo.ts";
+import { norm, resolveSingleRegion } from "./mcp-geo.ts";
 import { MCP_ALLOWED_FILES } from "./mcp-tool-defs.ts";
 import { DATA_PORTAL_URL } from "./portal-constants.ts";
 import { DATASET_SCHEMAS } from "./schemas.ts";
@@ -126,6 +126,40 @@ export function okResult(summary: string, structured: Record<string, unknown>): 
     content: [{ type: "text", text: `${summary}\n${JSON.stringify(structured)}` }],
     structuredContent: structured,
   };
+}
+
+/** Extracts the first non-empty ISO generation timestamp from loaded dataset JSONs, or null if absent. */
+export function extractDataGeneratedAt(...docs: readonly unknown[]): string | null {
+  for (const doc of docs) {
+    if (doc !== null && typeof doc === "object" && "generatedAt" in doc) {
+      const val = (doc as { generatedAt?: unknown }).generatedAt;
+      if (typeof val === "string" && val.trim().length > 0) return val.trim();
+    }
+  }
+  return null;
+}
+
+/** Resolves a single NUTS-3 region or returns an actionable unknown/ambiguous MCP error result. */
+export function resolveRegionOrError(
+  regions: ReadonlyMap<string, string>,
+  rawRegion: string,
+  label: string,
+  examples: string
+): { ok: true; code: string; name: string } | { ok: false; error: McpToolResult } {
+  const res = resolveSingleRegion(regions, rawRegion);
+  if (res.status === "none") {
+    return { ok: false, error: errorResult(`Unknown ${label} "${clip(rawRegion)}". ${examples}`) };
+  }
+  if (res.status === "ambiguous") {
+    const list = res.matches.map((m) => `${m.code} (${m.name})`).join(", ");
+    return {
+      ok: false,
+      error: errorResult(
+        `Ambiguous ${label} "${clip(rawRegion)}" matched ${res.matches.length} regions: ${list}. Specify an exact NUTS-3 code (e.g. "CZ064") or full region name.`
+      ),
+    };
+  }
+  return { ok: true, code: res.code, name: res.name };
 }
 
 /** Enforces the strict processed-JSON allowlist before invoking any storage/HTTP loader. */

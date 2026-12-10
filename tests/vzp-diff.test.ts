@@ -117,6 +117,8 @@ test("diffVzpCatalogues detects added, removed, and repriced T1D hardware while 
     previousVersion: 1150,
     currentVersion: 1151,
   });
+  assert.match(md, /skupina 05: pomůcky pro diabetiky/);
+  assert.match(md, /Upravené položky \(jakékoli sledované pole\)/);
   assert.match(md, /v1150 → v1151/);
   assert.match(md, /FREESTYLE LIBRE 3 PLUS SENZOR/);
   assert.match(md, /LIBRE 2 SENZOR/);
@@ -284,4 +286,36 @@ test("WATCHED_DIABETES_CATEGORIES captures strips, meters, pens/needles and back
   assert.equal(backfilled[0]!.pack_size, 100);
   assert.equal(backfilled[0]!.supplement, "G 30X8, 100KS");
   assert.equal(backfilled[0]!.period_months, 12);
+});
+
+test("renderVzpAtomFeed links tabbed categories to pomucky.html and non-tabbed categories to the monthly diff report", async () => {
+  const pomuckyHtml = await readFile(path.join(process.cwd(), "docs", "pomucky.html"), "utf8");
+  const tabs = [...pomuckyHtml.matchAll(/data-vzp-category="([^"]+)"/g)].map((m) => m[1]!);
+  assert.deepEqual(tabs, ["cgm_sensor", "cgm_transmitter_receiver", "insulin_pump"]);
+
+  const diff = diffVzpCatalogues(
+    [],
+    [
+      row({ vzp_code: "5020261", name: "INSTINCT SENSOR", category: "cgm_sensor" }),
+      row({ vzp_code: "5020093", name: "MYORBIT SOFT", category: "pump_consumables" }),
+      row({ vzp_code: "5020300", name: "NEW STRIPS", category: "test_strips" }),
+    ],
+    WATCHED_DIABETES_CATEGORIES
+  );
+  const siteUrl = "https://data.sjednickou.cz/docs/pomucky.html#senzory-vzp";
+  const reportUrl = "https://github.com/SheVyY/t1d-cz-data/blob/main/reports/vzp-monthly-diff.md";
+  const xml = renderVzpAtomFeed(diff, {
+    generatedAt: "2026-12-01T06:05:59.000Z",
+    previousVersion: 1151,
+    currentVersion: 1152,
+    siteUrl,
+    reportUrl,
+  });
+  const entryHref = (code: string) => {
+    const m = xml.match(new RegExp(`:added:${code}</id>[\\s\\S]*?<link href="([^"]+)"`, "m"));
+    return m?.[1];
+  };
+  assert.equal(entryHref("5020261"), siteUrl);
+  assert.equal(entryHref("5020093"), reportUrl);
+  assert.equal(entryHref("5020300"), reportUrl);
 });

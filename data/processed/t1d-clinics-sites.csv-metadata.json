@@ -28,7 +28,7 @@
   "dc:license": {
     "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
   },
-  "dc:rights": "Veřejně přístupný registr poskytovatelů ÚZIS NRPZS NR-01-06 (§§ 74–75 zák. 372/2011 Sb., volný přístup); institucionální adresář bez titulů lékařů a mobilních čísel (čl. 6 odst. 1 písm. f) GDPR); přidaná klasifikace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:rights": "Veřejně přístupný registr poskytovatelů ÚZIS NRPZS NR-01-06 (§§ 74–75 zák. 372/2011 Sb., volný přístup); institucionální adresář bez titulů lékařů a mobilních čísel (čl. 6 odst. 1 písm. f) GDPR); žádosti o opravu nebo odstranění záznamu: data@sjednickou.cz nebo GitHub Security Advisories (viz LEGAL.md); přidaná klasifikace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
   "dc:modified": {
     "@value": "2026-12-01T06:05:59.000Z",
     "@type": "xsd:dateTime"

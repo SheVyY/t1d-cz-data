@@ -29,7 +29,7 @@ const GLOSSARY_COPY = {
     },
     esp2013: {
       term: "ESP 2013 (věková standardizace)",
-      body: "Přímá standardizace na Evropskou standardní populaci 2013. Odstraňuje vliv různého věkového složení krajů (např. mladší Praha vs. starší Morava), aby šlo srovnávat míry na 100 000 obyvatel férově.",
+      body: "Přímá standardizace na Evropskou standardní populaci 2013. Odstraňuje vliv různého věkového složení krajů (např. mladší Praha vs. starší Morava), aby šlo srovnávat míry na 100 000 obyvatel férově. Ve srovnávači jde o skupinu podle léčby (všichni čistě na inzulinu), většinou dospělé s 2. typem; ne výskyt 1. typu.",
     },
     sdc: {
       term: "SDC < 5 (ochrana soukromí)",
@@ -43,7 +43,7 @@ const GLOSSARY_COPY = {
     },
     esp2013: {
       term: "ESP 2013 (age standardization)",
-      body: "Direct standardization to the European Standard Population 2013. Removes regional age-structure differences (such as younger Prague vs. older regions) so rates per 100,000 inhabitants compare fairly.",
+      body: "Direct standardization to the European Standard Population 2013. Removes regional age-structure differences (such as younger Prague vs. older regions) so rates per 100,000 inhabitants compare fairly. In this explorer it covers a therapy-based group (all insulin-only), mostly adults with type 2 diabetes; not type 1 incidence.",
     },
     sdc: {
       term: "SDC < 5 (disclosure control)",
@@ -662,7 +662,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     const svg = svgEl("svg", {
       class: "explorer-svg explorer-map-svg",
       viewBox: `0 0 ${W} ${H}`,
-      role: "img",
+      role: "group",
       "aria-label": `${isEn ? series.metric.labelEn : series.metric.labelCs} (${yr})`,
     });
 

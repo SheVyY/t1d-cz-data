@@ -1,11 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows uniform youth aged 0–19 rates (204–251 per 100k, -10% to +11%); bottom map shows the eastern gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%).",
+  "description": "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows that insulin-only youth aged 0–19 prevalence is broadly similar across Czech regions (204–251 per 100k, -10% to +11%); bottom map shows a west-to-east gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%), appearing mainly in older adults (mostly insulin-treated T2D).",
   "title": {
-    "text": "Youth T1D is uniform across Czech regions; eastern gradient is adult T2D",
+    "text": "Youth 0–19 prevalence is broadly similar across regions; west-to-east gradient is in older adults",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01) + CZSO OBY02D (mid-year Jul 1, 2025) · CC BY 4.0",
-      "Shared deviation from CZ average · Youth 0–19: 204–251 · ESP 2013: 441–755 / 100k"
+      "Shared deviation from CZ average · Youth 0–19: 204–251 · ESP 2013 (mostly older insulin-treated T2D): 441–755 / 100k"
     ],
     "anchor": "start"
   },
@@ -344,7 +344,7 @@
       "width": 580,
       "height": 270,
       "title": {
-        "text": "All insulin-only: ESP 2013 age-standardized rate per 100,000",
+        "text": "All insulin-only (mostly older insulin-treated T2D): ESP 2013 rate per 100,000",
         "anchor": "start",
         "fontSize": 12.5,
         "fontWeight": 600,

@@ -7,7 +7,7 @@
     "en": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)"
   },
   "popis": {
-    "cs": "Přepočet okresní čistě inzulinové kohorty NDR (0–19 let i všechny věky) a registrovaných diabetologických pracovišť (NRPZS) na 100 000 obyvatel pro všech 77 okresů ČR (LAU-1, nejnovější ročník) s 95% Byarovými intervaly spolehlivosti a < 5 SDC ochranou. Střední stav obyvatel k 1. 7. z ČSÚ OBY02D (okres Praha CZ0100 přebírá NUTS-3 CZ010). U menších okresů (Jeseník, Rokycany aj.) vždy sledujte šířku 95% CI.",
+    "cs": "Přepočet okresní čistě inzulinové kohorty NDR (0–19 let i všechny věky) a registrovaných diabetologických pracovišť (NRPZS) na 100 000 obyvatel pro všech 77 okresů ČR (LAU-1, nejnovější ročník) s 95% Byarovými intervaly spolehlivosti a < 5 SDC ochranou. Střední stav obyvatel k 1. 7. z ČSÚ OBY02D (od roku 2021 navazuje na sčítání lidu 2021; čitatel z NDR používá věk k 31. 12.; okres Praha CZ0100 přebírá NUTS-3 CZ010). Pacienti s neznámým bydlištěm (CZ0999) nejsou v čitateli okresních měr podle bydliště, takže okresní součty nedávají všechny pacienty celostátní kohorty. U menších okresů (Jeseník, Rokycany aj.) vždy sledujte šířku 95% CI.",
     "en": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts). Population-standardized Czech district T1D rates per 100,000 inhabitants (77 LAU-1 districts with 95% Byar Poisson CIs and diabetology site density) derived from UZIS CR and CZSO with < 5 statistical disclosure control."
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",

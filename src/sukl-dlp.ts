@@ -1,6 +1,7 @@
 // SÚKL DLP codebook: finds the current file, reads it and classifies products by ATC (#236).
 // Only the current DLP exists online, so old eRecept codes missing from it fall back to an exact
 // product name whose rows all agree on one ATC; anything else stays unmatched and is reported.
+import { compareCodeUnits } from "./text-format.ts";
 import { readZipEntryBuffer } from "./zip-entry.ts";
 
 export type DlpRow = {
@@ -172,5 +173,5 @@ export function unmatchedLookalikes(
   for (const [code, name] of unmatched) {
     if (matchedFirstWords.has(firstWord(name))) out.push({ code, name });
   }
-  return out.sort((a, b) => a.code.localeCompare(b.code));
+  return out.sort((a, b) => compareCodeUnits(a.code, b.code));
 }

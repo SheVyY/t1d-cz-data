@@ -1,6 +1,6 @@
 // Deterministic legal-citation and external-source truth validators.
 // Used offline in `tests/legal-and-sources.test.ts` (zero unlinked statute citations)
-// and online in `scripts/verify-sources.ts` (`pnpm verify:sources` against e-sbirka.cz JSON API and EUR-Lex).
+// and online in `scripts/verify-sources.ts` (`pnpm verify:sources` against e-sbirka.gov.cz JSON API and EUR-Lex).
 
 export interface StatuteSpec {
   id: string;
@@ -109,15 +109,15 @@ export function findUnlinkedStatuteCitations(content: string, fileName: string):
   const scrubbed = content
     .replace(/```[\s\S]*?```/g, maskPreservingNewlines)
     .replace(
-      /\[[^\]]*\]\(https:\/\/(?:www\.e-sbirka\.cz|eur-lex\.europa\.eu)[^)]+\)/g,
+      /\[[^\]]*\]\(https:\/\/(?:e-sbirka\.gov\.cz|eur-lex\.europa\.eu)[^)]+\)/g,
       maskPreservingNewlines
     )
     .replace(
-      /<a\b[^>]*href="https:\/\/(?:www\.e-sbirka\.cz|eur-lex\.europa\.eu)[^"]*"[^>]*>[^<]*<\/a\s*>/gi,
+      /<a\b[^>]*href="https:\/\/(?:e-sbirka\.gov\.cz|eur-lex\.europa\.eu)[^"]*"[^>]*>[^<]*<\/a\s*>/gi,
       maskPreservingNewlines
     )
     .replace(
-      /https:\/\/(?:www\.e-sbirka\.cz|eur-lex\.europa\.eu)[^\s)"'<>`]+/g,
+      /https:\/\/(?:e-sbirka\.gov\.cz|eur-lex\.europa\.eu)[^\s)"'<>`]+/g,
       maskPreservingNewlines
     );
 
@@ -134,11 +134,11 @@ export function findUnlinkedStatuteCitations(content: string, fileName: string):
   return findings;
 }
 
-/** Extracts all unique e-sbirka.cz and EUR-Lex URLs referenced in a document. */
+/** Extracts all unique e-sbirka.gov.cz and EUR-Lex URLs referenced in a document. */
 export function extractCitedLegalUrls(content: string): string[] {
   const urls = new Set<string>();
   for (const m of content.matchAll(
-    /https:\/\/(?:www\.e-sbirka\.cz\/sb\/\d{4}\/\d+|eur-lex\.europa\.eu\/eli\/reg\/\d{4}\/\d+\/oj)/g
+    /https:\/\/(?:e-sbirka\.gov\.cz\/sb\/\d{4}\/\d+|eur-lex\.europa\.eu\/eli\/reg\/\d{4}\/\d+\/oj)/g
   )) {
     urls.add(m[0]);
   }
@@ -146,7 +146,7 @@ export function extractCitedLegalUrls(content: string): string[] {
 }
 
 /**
- * Validates an e-sbirka.cz JSON detail response and fragment texts against a StatuteSpec.
+ * Validates an e-sbirka.gov.cz JSON detail response and fragment texts against a StatuteSpec.
  * Fails if the act is not active (`AKTUALNI`), the official citation drifted, a cited section
  * is missing, or any required statutory figure/clause is absent; warns if a newer amendment took effect.
  */

@@ -205,6 +205,20 @@ test("t1d_get_district_care joins 3 tables and strictly preserves SDC < 5 nulls 
     diskLoader
   );
   assert.equal(missing.isError, true);
+
+  const ambReg = await executeMcpTool("t1d_get_district_care", { region: "morav" }, diskLoader);
+  assert.equal(ambReg.isError, true);
+  assert.match(ambReg.content[0]!.text, /Ambiguous Czech region/);
+  assert.match(ambReg.content[0]!.text, /CZ064/);
+  assert.match(ambReg.content[0]!.text, /CZ080/);
+
+  const unknownReg = await executeMcpTool(
+    "t1d_get_district_care",
+    { region: "Atlantis" },
+    diskLoader
+  );
+  assert.equal(unknownReg.isError, true);
+  assert.match(unknownReg.content[0]!.text, /Unknown Czech region/);
 });
 
 test("t1d_search_vzp_devices and t1d_get_vzp_changelog return accurate VZP data and error on misses", async () => {
@@ -262,8 +276,13 @@ test("t1d_get_sukl_dispensing filters cleanly without truncating full year and v
   );
   assert.equal(ins.isError, undefined);
   assert.equal(ins.structuredContent?.["year"], 2025, "defaults to latest full 12-month year");
+  assert.equal(ins.structuredContent?.["resolved_region_name"], "Česko");
   assert.equal(ins.structuredContent?.["returned"], 12);
   assert.equal(ins.structuredContent?.["truncated"], false);
+  assert.ok(
+    !(ins.structuredContent?.["caveats"] as string[]).some((c) => c.includes("CITY ALIAS")),
+    "CZ must not trigger city-alias caveat"
+  );
 
   const insMonth = await executeMcpTool(
     "t1d_get_sukl_dispensing",
@@ -272,7 +291,30 @@ test("t1d_get_sukl_dispensing filters cleanly without truncating full year and v
   );
   assert.equal(insMonth.isError, undefined);
   assert.equal(insMonth.structuredContent?.["region"], "CZ010");
+  assert.equal(insMonth.structuredContent?.["resolved_region_name"], "Hlavní město Praha");
   assert.equal(insMonth.structuredContent?.["truncated"], true);
+  assert.ok(
+    !(insMonth.structuredContent?.["caveats"] as string[]).some((c) => c.includes("CITY ALIAS")),
+    "Prague is itself NUTS-3 CZ010 and must not trigger city-alias caveat"
+  );
+
+  for (const [city, expectedCode, expectedName] of [
+    ["Brno", "CZ064", "Jihomoravský kraj"],
+    ["Ostrava", "CZ080", "Moravskoslezský kraj"],
+    ["Plzeň", "CZ032", "Plzeňský kraj"],
+  ] as const) {
+    const cityRes = await executeMcpTool(
+      "t1d_get_sukl_dispensing",
+      { kind: "glucagon", region: city, year: 2025 },
+      diskLoader
+    );
+    assert.equal(cityRes.isError, undefined, `city="${city}" should resolve`);
+    assert.equal(cityRes.structuredContent?.["region"], expectedCode);
+    assert.equal(cityRes.structuredContent?.["resolved_region_name"], expectedName);
+    const cityCaveats = (cityRes.structuredContent?.["caveats"] as string[]).join(" | ");
+    assert.match(cityCaveats, /CITY ALIAS MAPPED TO NUTS-3 REGION/);
+    assert.match(cityCaveats, /NUTS-3/);
+  }
 
   const prov2026 = await executeMcpTool(
     "t1d_get_sukl_dispensing",

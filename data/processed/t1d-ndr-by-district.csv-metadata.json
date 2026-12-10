@@ -13,7 +13,7 @@
     "quoteChar": "\""
   },
   "dc:title": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1)",
-  "dc:description": "Podíly senzorů a inzulinových pump v 77 okresech ČR (LAU-1 kódy CZ0100–CZ0806) za poslední uzavřený rok NDR se statistickou ochranou malých buněk (< 5). OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i komplementární/sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny neprůhledným příznakem suppression_flag (none / partial / primary).",
+  "dc:description": "Podíly senzorů a inzulinových pump v 77 okresech ČR (LAU-1 kódy CZ0100–CZ0806) za poslední uzavřený rok NDR se statistickou ochranou malých buněk (< 5). Pacienti s neznámým nebo neuvedeným okresem bydliště (CZ0999) nejsou zahrnuti v řádcích 77 okresů, takže součet okresních počtů se nemusí rovnat celostátní kohortě NDR (t1d-ndr-trends). OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i komplementární/sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny neprůhledným příznakem suppression_flag (none / partial / primary).",
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"

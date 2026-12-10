@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { buildClinicalCaveats } from "../src/mcp-clinical-caveats.ts";
-import { normPlace, resolveSingleRegion } from "../src/mcp-geo.ts";
+import { isRegionCityAlias, normPlace, resolveSingleRegion } from "../src/mcp-geo.ts";
 import { handleMcpHttpRequest, handleMcpJsonRpc } from "../src/mcp-protocol.ts";
 import { executeMcpTool, type McpDataLoader } from "../src/mcp-tools.ts";
 
@@ -154,6 +154,19 @@ test("t1d_get_vzp_changelog returns total_matched=0 for valid compared editions 
   assert.equal(uncompared.isError, true);
   assert.match(uncompared.content[0]!.text, /not a compared edition/);
   assert.match(uncompared.content[0]!.text, /1152/);
+
+  // Snapshot without generatedAt returns data_generated_at: null (nullable string in outputSchema).
+  const noGenAt = await executeMcpTool("t1d_get_vzp_changelog", { edition: 1152 }, mockLoader);
+  assert.equal(noGenAt.isError, undefined);
+  assert.equal(noGenAt.structuredContent?.["data_generated_at"], null);
+
+  // City-to-region alias helper flags regional capitals while excluding Prague (NUTS-3 CZ010) and region names.
+  for (const city of ["Brno", "Ostrava", "Plzeň", "Pilsen", "České Budějovice"]) {
+    assert.equal(isRegionCityAlias(city), true, `${city} should be detected as city alias`);
+  }
+  for (const reg of ["Praha", "Prague", "South Moravia", "CZ064", "CZ", "Pilsen Region"]) {
+    assert.equal(isRegionCityAlias(reg), false, `${reg} should not be flagged as city alias`);
+  }
 });
 
 test("t1d_search_vzp_devices finds 7-digit 0-reimbursement signal code via query unless active_only=true is explicit", async () => {

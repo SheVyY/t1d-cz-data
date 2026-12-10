@@ -128,7 +128,7 @@
         "titles": "sensor_dropped_next_year_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl uživatelů senzoru, kteří jej v následujícím roce neměli vykázaný (%, prázdné při <5)"
+        "dc:description": "Podíl uživatelů senzoru zůstávajících v NDR, kteří v následujícím roce neměli hrazený senzor (rok bez hrazeného senzoru; nezahrnuje samoplátce a příčinu data neukazují; %, prázdné při <5)"
       }
     ]
   }

@@ -1,6 +1,8 @@
 // Hand-checked fixtures for the regional/district rate builders: every expected value below is
 // plain arithmetic on the fixture (events / population * 100,000), not a copy of the output.
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import test from "node:test";
 import type { DistrictClinicSummary, RegionClinicSummary } from "../src/clinics.ts";
 import type { CsuAreaPop } from "../src/csu-population.ts";
@@ -202,4 +204,32 @@ test("enrichRegionalCountsWithNdr: per-1,000 rates, hidden or zero denominators 
     out.hospRegionsEnriched.map((r) => r.hosp_per_1000_ndr),
     [4.67, null, null] // 7 / 1,500 * 1,000 = 4.666...; hidden cases; hidden denominator
   );
+});
+
+test("unknown-residence numerator exclusion (CZ099/CZ0999) is documented in codebook.csv, METHODOLOGY.md, and DATA_CARD*.md (#48)", async () => {
+  const root = process.cwd();
+  const [codebook, methodology, dataCardCs, dataCardEn] = await Promise.all([
+    readFile(path.join(root, "data/processed/codebook.csv"), "utf8"),
+    readFile(path.join(root, "METHODOLOGY.md"), "utf8"),
+    readFile(path.join(root, "DATA_CARD.md"), "utf8"),
+    readFile(path.join(root, "DATA_CARD.en.md"), "utf8"),
+  ]);
+
+  const regionalRateRow = codebook
+    .split(/\r?\n/)
+    .find((l) => l.startsWith("t1d-regional-rates-esp2013,youth_0_19_per_100k,"));
+  const districtRateRow = codebook
+    .split(/\r?\n/)
+    .find((l) => l.startsWith("t1d-district-rates,youth_0_19_per_100k,"));
+  assert.ok(
+    regionalRateRow?.includes("neznámým bydlištěm CZ099"),
+    "regional codebook missing CZ099 note"
+  );
+  assert.ok(
+    districtRateRow?.includes("neznámým bydlištěm CZ0999"),
+    "district codebook missing CZ0999 note"
+  );
+  assert.match(methodology, /neznámým bydlištěm.*CZ099.*CZ0999/i);
+  assert.match(dataCardCs, /neznámým bydlištěm.*CZ099.*CZ0999/i);
+  assert.match(dataCardEn, /unknown residence.*CZ099.*CZ0999/i);
 });

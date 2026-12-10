@@ -8,7 +8,7 @@
     ],
     "anchor": "start"
   },
-  "description": "Šestnáctiletý vývoj přesně deduplikovaných unikátních pacientů s hlavní diagnózou MKN-10 E10 podle smluvní odbornosti v ČR (2010–2025, ÚZIS NRHZS NR-04-79; mimo největší obory 103 diabetologie 53 353 a 705 oftalmologie 15 484 v roce 2025): horní panel ukazuje chirurgii 501 (pokles ze 4 961 na 1 900 při ústupu staršího kódování E10 u 60+ a poklesu ulcerací), neurologii 209 (4 480 na 1 572), stabilní ambulantní pediatrii 301 (1 229 na 1 234), angiologii 102 (614 na 611) a nefrologii 108 (1 192 na 418); dolní panel ukazuje nástup urgentního příjmu 719 (374 v r. 2025), klinické farmacie 006 (88 v r. 2020 na 220), nutričních terapeutů 916 (6 v r. 2011 na 91), gynekologie 603 (33 na 84) a stagnaci klinické psychologie 901 (26 pacientů pod hlavní dg. E10).",
+  "description": "Šestnáctiletý vývoj přesně deduplikovaných unikátních pacientů s hlavní diagnózou MKN-10 E10 podle smluvní odbornosti v ČR (2010–2025, ÚZIS NRHZS NR-04-79; mimo největší obory 103 diabetologie 53 353 a 705 oftalmologie 15 484 v roce 2025): horní panel ukazuje chirurgii 501 (pokles ze 4 961 na 1 900, možná i při ústupu staršího kódování E10 u 60+), neurologii 209 (4 480 na 1 572), stabilní ambulantní pediatrii 301 (1 229 na 1 234), angiologii 102 (614 na 611) a nefrologii 108 (1 192 na 418); dolní panel ukazuje nástup urgentního příjmu 719 (374 v r. 2025), klinické farmacie 006 (88 v r. 2020 na 220), nutričních terapeutů 916 (6 v r. 2011 na 91), gynekologie 603 (33 na 84) a stagnaci klinické psychologie 901 (26 pacientů pod hlavní dg. E10).",
   "data": {
     "url": "../data/processed/t1d-patients-by-specialty.csv",
     "format": {

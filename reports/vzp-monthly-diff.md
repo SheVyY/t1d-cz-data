@@ -1,4 +1,4 @@
-# Měsíční hlídač změn VZP ČR (skupina 05: CGM a inzulinové pumpy)
+# Měsíční hlídač změn VZP ČR (skupina 05: pomůcky pro diabetiky)
 
 Vygenerováno automaticky: **2026-12-01** · Porovnání: **v1151 → v1152** (všechny ceny a úhrady vč. 12 % DPH)
 
@@ -16,7 +16,7 @@ Vygenerováno automaticky: **2026-12-01** · Porovnání: **v1151 → v1152** (v
 | Položek ve sledovaných kategoriích (v1152)       |          443 |
 | Nově zařazené položky                            |        **7** |
 | Vyřazené položky                                 |        **1** |
-| Upravené položky (úhrada / cena / název)         |        **1** |
+| Upravené položky (jakékoli sledované pole)       |        **1** |
 | Celá diabetologická sk. 05 (vč. proužků a jehel) | +7 / −1 / ~1 |
 
 ## 1. Nově zařazené položky

@@ -2,10 +2,10 @@
 import {
   filterByDistrict,
   isNationwideQuery,
+  isRegionCityAlias,
   norm,
   normPlace,
   normalizeVzpQuery,
-  resolveSingleRegion,
   tokenMatchText,
   VZP_CATEGORY_PRIORITY,
   VZP_CATEGORY_SYNONYMS,
@@ -14,6 +14,7 @@ import {
   assertAllowedKeys,
   clip,
   errorResult,
+  extractDataGeneratedAt,
   loadAllowedJson,
   MCP_LICENSE,
   okResult,
@@ -24,6 +25,7 @@ import {
   optVzpCode,
   paginate,
   portalUrl,
+  resolveRegionOrError,
   sanitizeSuppressionFlag,
   schemaNote,
   type McpDataLoader,
@@ -188,6 +190,7 @@ export async function toolSearchVzpDevices(
     dataset: "vzp-diabetes-devices",
     license: MCP_LICENSE,
     source_url: portalUrl("docs/pomucky.html"),
+    data_generated_at: extractDataGeneratedAt(doc),
     caveats: [
       ...(hasNonDiabetes ? [schemaNote("vzp-diabetes-devices")] : []),
       "REIMBURSEMENT RULES: annual_uhs_limit_czk (incl. 12% VAT, Act No. 288/2025 Sb.) is a SHARED annual cap across sensors, transmitters, and receivers; max_copay_czk=0 per pack does not guarantee 0 CZK/year if annual usage exceeds the cap. approval_flag='Z' requires reviewing physician (RL); for adult rtCGM first prescription, RL approval is tracked via cgm_signal_code (e.g. 0142942) rather than on sensor rows. prescription_limit='DIA' means diabetologist.",
@@ -195,8 +198,8 @@ export async function toolSearchVzpDevices(
       ...(matched.length === 0
         ? [
             enforcePositiveReimb
-              ? "0 matching active items in Czech VZP Group 05: the product may not be reimbursed in Czechia (e.g. Omnipod) or may appear under a different codebook name; try active_only=false or a broader keyword."
-              : "0 matching items (active or inactive) in Czech VZP Group 05: the product is not listed in the Czech VZP Group 05 reimbursement catalog (e.g. Omnipod) or appears under a different codebook name.",
+              ? "0 matching active items in Czech VZP Group 05: products outside VZP Group 05 (e.g. Omnipod) return total_matched=0, or the item may appear under a different codebook name; try active_only=false or a broader keyword."
+              : "0 matching items (active or inactive) in Czech VZP Group 05: products outside VZP Group 05 (e.g. Omnipod) return total_matched=0, or the item may appear under a different codebook name.",
           ]
         : []),
     ].filter(Boolean),
@@ -270,6 +273,7 @@ export async function toolGetVzpChangelog(
       dataset: "vzp-reimbursement-changelog",
       license: MCP_LICENSE,
       source_url: portalUrl("docs/pomucky.html#vzp-historie"),
+      data_generated_at: extractDataGeneratedAt(doc),
       caveats: [
         schemaNote("vzp-reimbursement-changelog"),
         "Check editions[] for the exact VZP codebook release dates compared; effective_date on removed/changed rows reflects the item's original VZP catalog effective date rather than the changelog edition date.",
@@ -344,18 +348,13 @@ export async function toolGetSuklDispensing(
   for (const r of doc.rows) {
     if (!regionsByCode.has(r.region_code)) regionsByCode.set(r.region_code, r.region_name);
   }
-  const regionRes = resolveSingleRegion(regionsByCode, region);
-  if (regionRes.status === "none") {
-    return errorResult(
-      `Unknown SUKL region "${clip(region)}". Use "CZ" ("Czechia") for nationwide totals or a Czech NUTS-3 code/name like "CZ010" ("Prague"), "CZ064" ("South Moravia"), or "Pardubice".`
-    );
-  }
-  if (regionRes.status === "ambiguous") {
-    const list = regionRes.matches.map((m) => `${m.code} (${m.name})`).join(", ");
-    return errorResult(
-      `Ambiguous SUKL region "${clip(region)}" matched ${regionRes.matches.length} regions: ${list}. Specify an exact NUTS-3 code (e.g. "CZ064") or full region name.`
-    );
-  }
+  const regionRes = resolveRegionOrError(
+    regionsByCode,
+    region,
+    "SUKL region",
+    'Use "CZ" ("Czechia") for nationwide totals or a Czech NUTS-3 code/name like "CZ010" ("Prague"), "CZ064" ("South Moravia"), or "Pardubice".'
+  );
+  if (!regionRes.ok) return regionRes.error;
   const regionMatched = doc.rows.filter((r) => r.region_code === regionRes.code);
   const yearsAvail = [...new Set(regionMatched.map((r) => r.year))].sort((a, b) => a - b);
   if (year !== undefined && !yearsAvail.includes(year)) {
@@ -414,6 +413,8 @@ export async function toolGetSuklDispensing(
   // Keep public suppression_flag opaque (never expose "secondary" vs "primary").
   const rows = page.slice.map((r) => sanitizeSuppressionFlag(r));
   const resolvedRegion = regionRes.code;
+  const resolvedRegionName = regionRes.name;
+  const mappedFromCityAlias = isRegionCityAlias(region);
   const hasProvisionalRows = rows.some((r) => {
     const m = r.months_covered ?? doc.monthsByYear?.[String(r.year)];
     return typeof m === "number" && m < 12;
@@ -422,12 +423,18 @@ export async function toolGetSuklDispensing(
     (typeof monthsCovered === "number" && monthsCovered < 12) || hasProvisionalRows;
 
   return okResult(
-    `Returned ${rows.length} of ${matched.length} SUKL ${kind} dispensing rows for ${resolvedRegion}.`,
+    `Returned ${rows.length} of ${matched.length} SUKL ${kind} dispensing rows for ${resolvedRegion} (${resolvedRegionName}).`,
     {
       dataset,
       license: MCP_LICENSE,
       source_url: portalUrl(`data/processed/${file}`),
+      data_generated_at: extractDataGeneratedAt(doc),
       caveats: [
+        ...(mappedFromCityAlias
+          ? [
+              `CITY ALIAS MAPPED TO NUTS-3 REGION: "${clip(region)}" was resolved to ${resolvedRegion} (${resolvedRegionName}) because SUKL eRecept publishes dispensing at regional (NUTS-3) level rather than city/municipality level.`,
+            ]
+          : []),
         ...(provisional
           ? [
               `PROVISIONAL DATA PRESENT: ${targetYear !== undefined && typeof monthsCovered === "number" ? `Year ${targetYear} covers months 1..${monthsCovered} of 12` : "Returned rows include an incomplete year (months_covered < 12)"}; never compare provisional totals directly against full 12-month years without restricting both years to the same months.`,
@@ -439,6 +446,7 @@ export async function toolGetSuklDispensing(
       ].filter(Boolean),
       kind,
       region: resolvedRegion,
+      resolved_region_name: resolvedRegionName,
       ...(targetYear !== undefined ? { year: targetYear } : {}),
       ...(typeof monthsCovered === "number" ? { months_covered: monthsCovered } : {}),
       provisional,
@@ -498,18 +506,13 @@ export async function toolFindClinics(
 
   let resolvedRegionCode: string | null = null;
   if (region && !isNationwideQuery(region)) {
-    const regRes = resolveSingleRegion(regionNameByCode, region);
-    if (regRes.status === "none") {
-      return errorResult(
-        `Unknown Czech region "${clip(region)}". Use a NUTS-3 code (e.g. "CZ010", "CZ064") or Czech/English region name (e.g. "Prague", "South Moravia", "Pardubice", "Karlovy Vary").`
-      );
-    }
-    if (regRes.status === "ambiguous") {
-      const list = regRes.matches.map((m) => `${m.code} (${m.name})`).join(", ");
-      return errorResult(
-        `Ambiguous Czech region "${clip(region)}" matched ${regRes.matches.length} regions: ${list}. Specify an exact NUTS-3 code or full region name.`
-      );
-    }
+    const regRes = resolveRegionOrError(
+      regionNameByCode,
+      region,
+      "Czech region",
+      'Use a NUTS-3 code (e.g. "CZ010", "CZ064") or Czech/English region name (e.g. "Prague", "South Moravia", "Pardubice", "Karlovy Vary").'
+    );
+    if (!regRes.ok) return regRes.error;
     resolvedRegionCode = regRes.code;
   }
 
@@ -580,6 +583,7 @@ export async function toolFindClinics(
       license: MCP_LICENSE,
       source_url: portalUrl("data/processed/t1d-clinics-sites.json"),
       portal_url: portalUrl("docs/okresy.html"),
+      data_generated_at: extractDataGeneratedAt(doc, districtDoc),
       caveats: [
         `${doc.excludedNaturalPersonSites} private practices nationwide run under a doctor name are intentionally excluded for GDPR privacy${localExcluded !== null ? ` (${localExcluded} in this filtered area)` : ""}; find them in the official state register nrpzs.uzis.cz.`,
         "paediatric=true reflects only standalone NRPZS specialty registration (28 sites nationally, 27 institutional listed here); regional children's centres in the CENDA network (https://www.detskydiabetes.cz) are often registered under general paediatrics or adult diabetology in NRPZS.",

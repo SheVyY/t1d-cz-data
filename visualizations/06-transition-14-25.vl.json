@@ -4,11 +4,11 @@
     "text": "Přechod z dětské do dospělé péče (14–25 let, ženy a muži)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, n = 24 672 paciento-roků, 2020–2024; 2025 muži 20–29: 87,8 %)",
-      "Ženy 20–25 vč. GDM · Dole: ztráta senzoru v y+1 (věk 16 skryt pod SDC < 5) · CC BY 4.0"
+      "Ženy 20–25 vč. GDM · Dole: rok bez hrazeného senzoru v y+1 (věk 16 SDC < 5) · CC BY 4.0"
     ],
     "anchor": "start"
   },
-  "description": "Dvoupanelový graf přechodu 14–25 let (čistě na inzulinu, n = 24 672 paciento-roků v okně 2020–2024): horní panel ukazuje průřezový podíl senzorů (muži 95,1 % ve 14 letech na 71,9 % ve 25, minimum 71,7 % ve 24; ženy 96,0 % na 76,9 %) a pump (ženy 34,2–40,2 % vs. muži 26,4–32,2 %); spodní panel porovnává 1roční ztrátu senzoru u osob setrvávajících v NDR (muži z 0,58 % na maximum 4,48 % ve 22 letech a 4,38 % ve 25; ženy 1,86–3,17 % v 19–25 letech; věk 16 skryt kvůli SDC < 5).",
+  "description": "Dvoupanelový graf přechodu 14–25 let (čistě na inzulinu, n = 24 672 paciento-roků v okně 2020–2024): horní panel ukazuje průřezový podíl senzorů (muži 95,1 % ve 14 letech na 71,9 % ve 25, minimum 71,7 % ve 24; ženy 96,0 % na 76,9 %) a pump (ženy 34,2–40,2 % vs. muži 26,4–32,2 %); spodní panel porovnává podíl uživatelů senzoru setrvávajících v NDR, kteří mají následující rok bez hrazeného senzoru (samoplátci v datech nejsou a příčina z dat nevyplývá; muži z 0,58 % na maximum 4,48 % ve 22 letech a 4,38 % ve 25; ženy 1,86–3,17 % v 19–25 letech; věk 16 skryt kvůli SDC < 5).",
   "data": {
     "url": "../data/processed/t1d-ndr-transition.csv",
     "format": {
@@ -267,7 +267,7 @@
             "y": {
               "field": "sensor_dropped_next_year_pct",
               "type": "quantitative",
-              "title": "Roční ztráta senzoru (%)",
+              "title": "Rok bez hrazeného senzoru (%)",
               "scale": { "domain": [0, 5.5], "zero": true },
               "axis": { "values": [0, 1, 2, 3, 4, 5] }
             },
@@ -287,7 +287,7 @@
               {
                 "field": "sensor_dropped_next_year_pct",
                 "type": "quantitative",
-                "title": "Meziroční ztráta senzoru (%)",
+                "title": "Meziročně bez hrazeného senzoru (%)",
                 "format": ".2f"
               },
               {

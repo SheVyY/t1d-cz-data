@@ -4,11 +4,11 @@
     "text": "Pediatric-to-adult transition by age and sex (ages 14–25)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, n = 24,672 patient-years, 2020–2024; 2025 men 20–29: 87.8%)",
-      "Women 20–25 incl. GDM · Bottom: 1-yr sensor loss (age 16 suppressed, SDC < 5) · CC BY 4.0"
+      "Women 20–25 incl. GDM · Bottom: next yr without reimbursed sensor (age 16 SDC < 5) · CC BY 4.0"
     ],
     "anchor": "start"
   },
-  "description": "Two-panel view of pediatric-to-adult transition at ages 14–25 (insulin-only, n = 24,672 patient-years in 2020–2024): top panel shows cross-sectional sensor and pump shares by sex; bottom panel shows 1-year longitudinal sensor drop rate among patients remaining in NDR (age 16 suppressed under < 5 SDC).",
+  "description": "Two-panel view of pediatric-to-adult transition at ages 14–25 (insulin-only, n = 24,672 patient-years in 2020–2024): top panel shows cross-sectional sensor and pump shares by sex; bottom panel shows the share of sensor users remaining in NDR who have a next year without a reimbursed sensor (self-pay not captured, cause unknown; age 16 suppressed under < 5 SDC).",
   "data": {
     "url": "../../data/processed/t1d-ndr-transition.csv",
     "format": {
@@ -388,7 +388,7 @@
             "y": {
               "field": "sensor_dropped_next_year_pct",
               "type": "quantitative",
-              "title": "1-year sensor loss (%)",
+              "title": "Next yr without reimbursed sensor (%)",
               "scale": {
                 "domain": [0, 5.5],
                 "zero": true
@@ -424,7 +424,7 @@
               {
                 "field": "sensor_dropped_next_year_pct",
                 "type": "quantitative",
-                "title": "Year-over-year sensor loss (%)",
+                "title": "Next year without reimbursed sensor (%)",
                 "format": ".2f"
               },
               {

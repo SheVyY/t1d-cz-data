@@ -3,7 +3,9 @@
 // ČDS Diabetes Centres in src/cds-centres.ts. Natural-person names, academic titles, and e-mail
 // addresses are intentionally never stored here; provider IČOs stay in code only.
 
-export const CDS_NETWORKS_VERIFIED_AT = "2026-12-09";
+import { CDS_LIST_VERIFIED_AT } from "./cds-centres.ts";
+
+export const CDS_NETWORKS_VERIFIED_AT = CDS_LIST_VERIFIED_AT;
 
 export type CdsSpecializedNetworkId = "podiatry" | "education" | "psychology" | "nutrition";
 export type CdsPageId = "centres" | CdsSpecializedNetworkId;

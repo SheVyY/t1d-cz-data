@@ -42,10 +42,10 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
     text: "Regional differences in pediatric insulin pump share, ages 0–19 (2025)",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01) · Insulin-only youth (Czechia n = 5,193) · Bars: 95% Wilson CI",
-      "Karlovy Vary and CZ099 suppressed (< 5 SDC) · Region = patient residence · CC BY 4.0",
+      "Karlovy Vary and unknown residence: hidden to protect small groups · Region = patient residence · CC BY 4.0",
     ],
     description:
-      "Share of insulin-only youth aged 0–19 using an insulin pump across 13 published Czech regions in 2025 (from 40.0% in South Bohemia to 69.8% in Ústí nad Labem; national weighted average 55.7%, n = 5,193; Karlovy Vary and CZ099 suppressed under < 5 SDC).",
+      "Share of insulin-only youth aged 0–19 using an insulin pump across 13 published Czech regions in 2025 (from 40.0% in South Bohemia to 69.8% in Ústí nad Labem; national weighted average 55.7%, n = 5,193; Karlovy Vary n = 132 and unknown residence n = 10: hidden to protect small groups).",
   },
   "03-cgm-migration-youth.vl.json": {
     text: "CGM sensor generation shift in adolescents aged 10–19 (2024–2026)",
@@ -78,10 +78,10 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
     text: "Pediatric-to-adult transition by age and sex (ages 14–25)",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01, n = 24,672 patient-years, 2020–2024; 2025 men 20–29: 87.8%)",
-      "Women 20–25 incl. GDM · Bottom: 1-yr sensor loss (age 16 suppressed, SDC < 5) · CC BY 4.0",
+      "Women 20–25 incl. GDM · Bottom: next yr without reimbursed sensor (age 16 SDC < 5) · CC BY 4.0",
     ],
     description:
-      "Two-panel view of pediatric-to-adult transition at ages 14–25 (insulin-only, n = 24,672 patient-years in 2020–2024): top panel shows cross-sectional sensor and pump shares by sex; bottom panel shows 1-year longitudinal sensor drop rate among patients remaining in NDR (age 16 suppressed under < 5 SDC).",
+      "Two-panel view of pediatric-to-adult transition at ages 14–25 (insulin-only, n = 24,672 patient-years in 2020–2024): top panel shows cross-sectional sensor and pump shares by sex; bottom panel shows the share of sensor users remaining in NDR who have a next year without a reimbursed sensor (self-pay not captured, cause unknown; age 16 suppressed under < 5 SDC).",
   },
   "07-ndr-age-sex-aid-2025.vl.json": {
     text: "Diabetes technologies and AID proxy (pump + rtCGM) by age and sex (2025)",
@@ -123,11 +123,11 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
   "11-insulins-and-glucagon-by-age.vl.json": {
     text: "Modern insulins and reimbursed glucagon by age (ages 0–39, 2025)",
     subtitle: [
-      "ÚZIS NR-04-80 (2025, publicly reimbursed fills only, all diagnoses) · CC BY 4.0",
-      "Never sum unique patients across brands · Adults often self-pay nasal Baqsimi (SmPC 4+ yrs)",
+      "ÚZIS NR-04-80 (2025, publicly reimbursed fills only, all diagnoses) · 1 SÚKL name per bar · CC BY 4.0",
+      "Never sum across products · Other forms of the same brand (pen vs. vial) are listed separately",
     ],
     description:
-      "Two-panel view of reimbursed modern insulins and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80): top panel shows major basal and rapid/ultra-rapid bolus insulins; bottom panel compares reimbursed injectable GlucaGen vs. nasal Baqsimi.",
+      "Two-panel view of reimbursed modern insulins and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; adults mostly self-pay).",
   },
   "12-dka-and-complications-16y.vl.json": {
     text: "Acute hospitalizations by 4-character ICD-10 E10 subcode (2010–2025)",
@@ -148,13 +148,13 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       "Five-year trend of annual CZK reimbursements across all 7 Czech public health insurers for Group 05 diabetes devices from NR-04-30 (2021–2025): nominal total grew from 1.81B to 2.68B CZK (+48%), while constant-2025 CZK adjusted by CZSO CPI (2025 = 100) grew +11% (2.42B to 2.68B CZK).",
   },
   "14-cz-map-youth-prevalence.vl.json": {
-    text: "Youth T1D is uniform across Czech regions; eastern gradient is adult T2D",
+    text: "Youth 0–19 prevalence is broadly similar across regions; west-to-east gradient is in older adults",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01) + CZSO OBY02D (mid-year Jul 1, 2025) · CC BY 4.0",
-      "Shared deviation from CZ average · Youth 0–19: 204–251 · ESP 2013: 441–755 / 100k",
+      "Shared deviation from CZ average · Youth 0–19: 204–251 · ESP 2013 (mostly older insulin-treated T2D): 441–755 / 100k",
     ],
     description:
-      "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows uniform youth aged 0–19 rates (204–251 per 100k, -10% to +11%); bottom map shows the eastern gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%).",
+      "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows that insulin-only youth aged 0–19 prevalence is broadly similar across Czech regions (204–251 per 100k, -10% to +11%); bottom map shows a west-to-east gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%), appearing mainly in older adults (mostly insulin-treated T2D).",
   },
   "15-device-commuting-by-district.vl.json": {
     text: "Cross-district commuting for CGM & pump prescriptions (top 15, 2025)",
@@ -186,7 +186,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
 const EXACT_PHRASE_EN: Record<string, string> = {
   ...EXTRA_PHRASE_EN,
   // Chart 01
-  "2019: plná úhrada CGM\nbez doplatku pro děti": "2019: full CGM coverage\n0 CZK copay for youth",
+  "2019: rozšíření úhrad\nCGM senzorů pro děti": "2019: expanded CGM\nreimbursement for youth",
   "Rozšíření úhrad CGM (2019)": "Expanded CGM reimbursement (2019)",
   "Kalendářní rok": "Calendar year",
   "Podíl mládeže 0–19 let (%)": "Share of youth aged 0–19 (%)",
@@ -258,9 +258,9 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Věk (roky)": "Age (years)",
   "Paciento-roky": "Patient-years",
   "Věk k 31. 12. (roky)": "Age on Dec 31 (years)",
-  "Roční ztráta senzoru (%)": "1-year sensor loss (%)",
+  "Rok bez hrazeného senzoru (%)": "Next yr without reimbursed sensor (%)",
   Pohlaví: "Sex",
-  "Meziroční ztráta senzoru (%)": "Year-over-year sensor loss (%)",
+  "Meziročně bez hrazeného senzoru (%)": "Next year without reimbursed sensor (%)",
 
   // Chart 07
   "rtCGM (v reálném čase)": "rtCGM (real-time)",
@@ -280,7 +280,7 @@ const EXACT_PHRASE_EN: Record<string, string> = {
 
   // Chart 08
   "Úhrady CGM (2019)": "CGM reimbursement (2019)",
-  "vč. UA dětí)": "incl. Ukrainian kids)",
+  "důvod neuveden)": "reason not recorded)",
   "Rok prvního záznamu v NDR (Y0)": "Year of first NDR record (Y0)",
   "Podíl osob 0–19 let s prvním záznamem (%)": "Share of newly recorded youth 0–19 (%)",
   "Senzor v roce 1. záznamu (Y0)": "Sensor in onset year (Y0)",
@@ -313,16 +313,18 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Od 40 let přibývá T2D / LADA": "40+: rising T2D / LADA share",
 
   // Chart 11
-  "Hlavní moderní bazální a bolusové inzuliny (2025)": "Major modern basal & bolus insulins (2025)",
-  "Unikátní pojištěnci (každý přípravek zvlášť)": "Unique insured (each brand separately)",
+  "Hlavní moderní bazální a bolusové inzuliny (2025)":
+    "Selected modern basal & bolus insulin products (2025)",
+  "Unikátní pojištěnci (každý přípravek zvlášť)": "Unique insured (each SÚKL product separately)",
+  "Lyumjev 1×10 ml lahv.": "Lyumjev 1×10 ml vial",
   "Věk:": "Age:",
-  Přípravek: "Brand",
+  Přípravek: "Product (pack)",
   "Účinná látka": "Active substance",
   "Unikátní pacienti (2025)": "Unique patients (2025)",
   "Hrazený záchranný glukagon: injekční vs. nosní (2025)":
     "Reimbursed rescue glucagon: injectable vs. nasal (2025)",
-  "GlucaGen (injekční)": "GlucaGen (injectable)",
-  "Baqsimi (nosní, ZP)": "Baqsimi (nasal, covered)",
+  "GlucaGen 1 mg (1+1 ml)": "GlucaGen 1 mg (1+1 ml)",
+  "Baqsimi 3 mg (1×, ZP)": "Baqsimi 3 mg (1×, cov.)",
   "Unikátní pojištěnci s hrazeným výdejem (2025)": "Unique insured with reimbursed fill (2025)",
   "Unikátní pacienti (hrazeno ZP)": "Unique patients (reimbursed)",
 
@@ -357,8 +359,8 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Odchylka od průměru ČR (%)": "Deviation from CZ avg (%)",
   "Mládež 0–19 let (proxy DM1): počet na 100 000 obyvatel 0–19 let":
     "Youth ages 0–19 (T1D proxy): rate per 100,000 inhabitants ages 0–19",
-  "Všichni na inzulinu: věkově standardizovaná míra ESP 2013 na 100 000 obyvatel":
-    "All insulin-only: ESP 2013 age-standardized rate per 100,000",
+  "Všichni na inzulinu (hlavně starší s T2D): míra ESP 2013 na 100 000 obyvatel":
+    "All insulin-only (mostly older insulin-treated T2D): ESP 2013 rate per 100,000",
   "Na 100 tis. (0–19)": "Per 100k (0–19)",
   "ESP 2013 / 100 tis.": "ESP 2013 / 100k",
   "Mládež 0–19 / 100 tis.": "Youth 0–19 / 100k",

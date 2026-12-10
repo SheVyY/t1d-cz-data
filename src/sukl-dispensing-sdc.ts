@@ -4,6 +4,7 @@
 import { CZ_REGIONS, isSmallCell, type SuppressionFlag } from "./regions.ts";
 import { applyLineSuppression, type LineCell } from "./sdc-lines.ts";
 import { NATIONAL, roundPackages, type EreceptAggregate } from "./sukl-erecept.ts";
+import { compareCodeUnits } from "./text-format.ts";
 
 export const NATIONAL_NAME = "Česko";
 const KRAJE = Object.keys(CZ_REGIONS).filter((c) => c !== "CZ099");
@@ -89,7 +90,7 @@ export function compareKeys(a: string, b: string): number {
     const y = pb[i] ?? "";
     const nx = x !== "" ? Number(x) : NaN;
     const ny = y !== "" ? Number(y) : NaN;
-    const c = Number.isNaN(nx) || Number.isNaN(ny) ? x.localeCompare(y) : nx - ny;
+    const c = Number.isNaN(nx) || Number.isNaN(ny) ? compareCodeUnits(x, y) : nx - ny;
     if (c !== 0) return c;
   }
   return 0;

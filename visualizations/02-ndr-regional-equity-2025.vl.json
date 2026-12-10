@@ -4,11 +4,11 @@
     "text": "Krajské rozdíly v podílu inzulinových pump u mládeže 0–19 let (2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01) · Čistě na inzulinu (ČR n = 5 193) · Úsečky: 95% Wilson CI",
-      "Karlovarský kraj a CZ099 skryty (< 5 SDC) · Kraj = bydliště pacienta · CC BY 4.0"
+      "Karlovarský kraj a neznámé bydliště: skryto na ochranu malých skupin · Kraj = bydliště pacienta · CC BY 4.0"
     ],
     "anchor": "start"
   },
-  "description": "Podíl dětí a dospívajících 0–19 let čistě na inzulinu s inzulinovou pumpou napříč 13 publikovanými kraji ČR v roce 2025 (od 40,0 % v Jihočeském po 69,8 % v Ústeckém kraji; celostátní vážený průměr 55,7 %, n = 5 193; Karlovarský kraj n = 132 a CZ099 n = 10 jsou skryty pod ochranou soukromí).",
+  "description": "Podíl dětí a dospívajících 0–19 let čistě na inzulinu s inzulinovou pumpou napříč 13 publikovanými kraji ČR v roce 2025 (od 40,0 % v Jihočeském po 69,8 % v Ústeckém kraji; celostátní vážený průměr 55,7 %, n = 5 193; Karlovarský kraj n = 132 a neznámé bydliště n = 10: skryto na ochranu malých skupin).",
   "width": "container",
   "height": 380,
   "data": {
@@ -35,13 +35,19 @@
         { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
         { "filter": "datum.year == datum.latest_year" },
         {
-          "joinaggregate": [
-            { "op": "sum", "field": "with_pump", "as": "vis_pump" },
-            { "op": "sum", "field": "patients", "as": "vis_pat" }
-          ]
+          "lookup": "year",
+          "from": {
+            "data": {
+              "url": "../data/processed/summary-metrics.json",
+              "format": { "type": "json" }
+            },
+            "key": "latestYears.ndrLatestYear",
+            "fields": ["kpis.youthPumpPct"]
+          },
+          "as": ["cz_pct_pump"]
         },
         {
-          "calculate": "datum.pct_pump >= (datum.vis_pump / datum.vis_pat * 100) ? '≥ průměr ČR' : '< průměr ČR'",
+          "calculate": "datum.pct_pump >= datum.cz_pct_pump ? '≥ průměr ČR' : '< průměr ČR'",
           "as": "pasmo"
         }
       ],

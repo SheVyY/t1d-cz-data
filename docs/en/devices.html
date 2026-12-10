@@ -200,11 +200,11 @@
             rel="noopener noreferrer"
             >VZP ČR Group 05 catalog</a
           >. Statutory annual reimbursement caps under
-          <a href="https://www.e-sbirka.cz/sb/2025/288" target="_blank" rel="noopener noreferrer"
+          <a href="https://e-sbirka.gov.cz/sb/2025/288" target="_blank" rel="noopener noreferrer"
             >Czech Act No. 288/2025 Sb.</a
           >
           and
-          <a href="https://www.e-sbirka.cz/sb/1997/48" target="_blank" rel="noopener noreferrer"
+          <a href="https://e-sbirka.gov.cz/sb/1997/48" target="_blank" rel="noopener noreferrer"
             >Section 39t of Act No. 48/1997 Sb.</a
           >
           apply uniformly across all 7 Czech public health insurers.
@@ -257,9 +257,11 @@
           <div class="category-tabs" role="tablist" aria-label="VZP device categories">
             <button
               type="button"
+              id="vzp-tab-cgm_sensor"
               class="vzp-tab"
               role="tab"
               aria-selected="true"
+              aria-controls="vzp-catalog-panel"
               tabindex="0"
               data-vzp-category="cgm_sensor"
             >
@@ -268,9 +270,11 @@
             </button>
             <button
               type="button"
+              id="vzp-tab-cgm_transmitter_receiver"
               class="vzp-tab"
               role="tab"
               aria-selected="false"
+              aria-controls="vzp-catalog-panel"
               tabindex="-1"
               data-vzp-category="cgm_transmitter_receiver"
             >
@@ -279,9 +283,11 @@
             </button>
             <button
               type="button"
+              id="vzp-tab-insulin_pump"
               class="vzp-tab"
               role="tab"
               aria-selected="false"
+              aria-controls="vzp-catalog-panel"
               tabindex="-1"
               data-vzp-category="insulin_pump"
             >
@@ -290,80 +296,82 @@
             </button>
           </div>
 
-          <div class="filter-bar" role="search" aria-label="Filter reimbursed VZP devices">
-            <label class="sr-only" for="vzp-search">Search device, brand, or distributor</label>
-            <input
-              id="vzp-search"
-              class="filter-input"
-              type="search"
-              placeholder="Search (Dexcom, Libre, Tandem…)"
-            />
-            <label class="filter-check">
-              <input id="vzp-zero-only" type="checkbox" />
-              0 CZK pack copay only
-            </label>
-            <button type="button" id="vzp-reset-filters" class="reset-filter-btn" hidden>
-              Clear filters
-            </button>
-            <button type="button" id="vzp-export-csv" class="export-csv-btn">
-              Export selection (CSV)
-            </button>
-            <span class="filter-count" id="vzp-count" aria-live="polite"></span>
-          </div>
+          <div id="vzp-catalog-panel" role="tabpanel" aria-labelledby="vzp-tab-cgm_sensor">
+            <div class="filter-bar" role="search" aria-label="Filter reimbursed VZP devices">
+              <label class="sr-only" for="vzp-search">Search device, brand, or distributor</label>
+              <input
+                id="vzp-search"
+                class="filter-input"
+                type="search"
+                placeholder="Search (Dexcom, Libre, Tandem…)"
+              />
+              <label class="filter-check">
+                <input id="vzp-zero-only" type="checkbox" />
+                0 CZK pack copay only
+              </label>
+              <button type="button" id="vzp-reset-filters" class="reset-filter-btn" hidden>
+                Clear filters
+              </button>
+              <button type="button" id="vzp-export-csv" class="export-csv-btn">
+                Export selection (CSV)
+              </button>
+              <span class="filter-count" id="vzp-count" aria-live="polite"></span>
+            </div>
 
-          <ul id="vzp-cards" class="vzp-cards" aria-labelledby="senzory-vzp-heading"></ul>
+            <ul id="vzp-cards" class="vzp-cards" aria-labelledby="senzory-vzp-heading"></ul>
 
-          <p class="scroll-hint">Scroll horizontally to view all columns.</p>
-          <div
-            class="table-wrap table-wrap-scroll desktop-table-wrap"
-            tabindex="0"
-            role="region"
-            aria-labelledby="senzory-vzp-heading"
-          >
-            <table aria-labelledby="senzory-vzp-heading">
-              <thead>
-                <tr>
-                  <th scope="col" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="name">
-                      Name &amp; specification (pack / days)
-                    </button>
-                  </th>
-                  <th scope="col" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="vzp_code">VZP code</button>
-                  </th>
-                  <th scope="col" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="manufacturer_name">
-                      Manufacturer / distributor
-                    </button>
-                  </th>
-                  <th scope="col" aria-sort="ascending">
-                    <button type="button" class="sort-btn" data-sort="reimbursement_group">
-                      UHS / pack
-                    </button>
-                  </th>
-                  <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="reimbursement_czk">
-                      Reimbursement / pack
-                    </button>
-                  </th>
-                  <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="max_copay_czk">
-                      Max copay / pack
-                    </button>
-                  </th>
-                  <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="annual_uhs_limit_czk">
-                      Annual cap / cycle
-                    </button>
-                  </th>
-                </tr>
-              </thead>
-              <tbody id="vzp-cgm-body">
-                <tr>
-                  <td colspan="7">Loading VZP device catalog…</td>
-                </tr>
-              </tbody>
-            </table>
+            <p class="scroll-hint">Scroll horizontally to view all columns.</p>
+            <div
+              class="table-wrap table-wrap-scroll desktop-table-wrap"
+              tabindex="0"
+              role="region"
+              aria-labelledby="senzory-vzp-heading"
+            >
+              <table aria-labelledby="senzory-vzp-heading">
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="name">
+                        Name &amp; specification (pack / days)
+                      </button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="vzp_code">VZP code</button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="manufacturer_name">
+                        Manufacturer / distributor
+                      </button>
+                    </th>
+                    <th scope="col" aria-sort="ascending">
+                      <button type="button" class="sort-btn" data-sort="reimbursement_group">
+                        UHS / pack
+                      </button>
+                    </th>
+                    <th scope="col" class="num" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="reimbursement_czk">
+                        Reimbursement / pack
+                      </button>
+                    </th>
+                    <th scope="col" class="num" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="max_copay_czk">
+                        Max copay / pack
+                      </button>
+                    </th>
+                    <th scope="col" class="num" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="annual_uhs_limit_czk">
+                        Annual cap / cycle
+                      </button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="vzp-cgm-body">
+                  <tr>
+                    <td colspan="7">Loading VZP device catalog…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <details class="method-note">
@@ -543,7 +551,14 @@
             </div>
             <p class="calc-note">
               Indicative estimate based on statutory maximum prices in VZP Group 05 (whole packs).
-              Actual pharmacy prices may be lower and insurers offer prevention-fund grants.
+              The lower annual UHS tier for <code>05.02.05.01</code> (38,959.84 CZK incl. VAT for
+              non-T1D or escalation indications) comes directly from statute (<a
+                href="https://e-sbirka.gov.cz/sb/2025/288"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Czech Act No. 288/2025 Sb.</a
+              >, Annex Table 1, rows 11–14), not from a separate column in the VZP catalog. Actual
+              pharmacy prices may be lower and insurers offer prevention-fund grants.
               <strong>In the first calendar year of starting reimbursed CGM</strong>, the annual cap
               is prorated by start month. Always confirm eligibility with your diabetologist and
               insurer.

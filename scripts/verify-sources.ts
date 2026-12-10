@@ -1,4 +1,4 @@
-// Live content truth verifier for all cited Czech laws (via official e-sbirka.cz JSON API),
+// Live content truth verifier for all cited Czech laws (via official e-sbirka.gov.cz JSON API),
 // EU GDPR (EUR-Lex), and external clinical/institutional fact sources in legal-and-facts.json.
 // Usage: `pnpm verify:sources` (on-demand or scheduled; polite 300ms spacing per request).
 import { readFile } from "node:fs/promises";
@@ -16,12 +16,11 @@ import { USER_AGENT } from "../src/safe-fetch.ts";
 
 const ROOT = process.cwd();
 const MANIFEST_PATH = path.join(ROOT, "legal-and-facts.json");
-const ESBIRKA_API_BASE = "https://www.e-sbirka.cz/sbr-cache/dokumenty-sbirky/";
+const ESBIRKA_API_BASE = "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/";
 const MAX_RESPONSE_BYTES = 5 * 1024 * 1024; // 5 MiB cap against OOM / giant upstream payloads
 const ALLOWED_VERIFIER_HOSTS = new Set([
-  "www.e-sbirka.cz",
   "e-sbirka.gov.cz",
-  "www.e-sbirka.gov.cz",
+  "www.e-sbirka.cz",
   "eur-lex.europa.eu",
   "www.nzip.cz",
   "www.vzp.cz",

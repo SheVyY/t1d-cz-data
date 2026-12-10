@@ -40,6 +40,19 @@ const CSU_VEK5C_TO_ESP_IDX: Readonly<Record<string, number>> = {
   "410095799999000": 17, // 95+
 };
 
+/** Parses a required finite numeric cell; rejects empty/whitespace and non-finite text while keeping 0 valid. */
+function num(raw: string | undefined, column: string): number {
+  const s = (raw ?? "").trim();
+  if (s === "") {
+    throw new Error(`ČSÚ OBY02D: prázdná číselná hodnota ve sloupci "${column}"`);
+  }
+  const n = Number(s);
+  if (!Number.isFinite(n)) {
+    throw new Error(`ČSÚ OBY02D: neplatné číslo "${s}" ve sloupci "${column}"`);
+  }
+  return n;
+}
+
 function createAreaPop(year: number, areaCode: string): CsuAreaPop {
   return {
     year,
@@ -76,7 +89,8 @@ export async function loadCsuMidYearPopulation(
       const sex = (cols[h.get("pohl2")!] ?? "").trim();
       if (sex !== "0") return;
 
-      const year = Number((cols[h.get("casrb")!] ?? "").trim());
+      const rawYear = (cols[h.get("casrb")!] ?? "").trim();
+      const year = rawYear === "" ? NaN : Number(rawYear);
       if (!Number.isInteger(year) || year < minYear) return;
 
       const area = (cols[h.get("uz01234596d")!] ?? "").trim().toUpperCase();
@@ -84,8 +98,15 @@ export async function loadCsuMidYearPopulation(
       if (area !== "CZ" && !/^CZ0\d{2}$/.test(area) && !/^CZ0\d{2}[0-9A-Z]$/.test(area)) return;
 
       const ageCode = (cols[h.get("vek5c")!] ?? "").trim();
-      const val = Math.round(Number((cols[h.get("hodnota")!] ?? "").trim()));
-      if (!Number.isFinite(val) || val < 0) return;
+      const bandIdx = ageCode === "VEKC" ? null : CSU_VEK5C_TO_ESP_IDX[ageCode];
+      if (ageCode !== "VEKC" && bandIdx === undefined) return;
+
+      const val = Math.round(num(cols[h.get("hodnota")!], "hodnota"));
+      if (val < 0) {
+        throw new Error(
+          `ČSÚ OBY02D: záporná hodnota populace (${val}) pro ${year}/${area}/${ageCode}`
+        );
+      }
 
       yearsSet.add(year);
       const key = `${year}|${area}`;
@@ -99,11 +120,9 @@ export async function loadCsuMidYearPopulation(
         entry.pop_total = val;
         return;
       }
-      const bandIdx = CSU_VEK5C_TO_ESP_IDX[ageCode];
-      if (bandIdx === undefined) return;
-      entry.byEspBand[bandIdx] = (entry.byEspBand[bandIdx] ?? 0) + val;
-      if (bandIdx <= 3) entry.pop_0_19 += val;
-      if (bandIdx <= 7) entry.pop_0_39 += val;
+      entry.byEspBand[bandIdx!] = (entry.byEspBand[bandIdx!] ?? 0) + val;
+      if (bandIdx! <= 3) entry.pop_0_19 += val;
+      if (bandIdx! <= 7) entry.pop_0_39 += val;
     },
     {
       requiredHeaders: ["indicatortype", "pohl2", "vek5c", "uz01234596d", "casrb", "hodnota"],

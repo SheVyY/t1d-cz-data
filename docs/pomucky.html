@@ -200,11 +200,11 @@
             rel="noopener noreferrer"
             >VZP ČR (skupina 05)</a
           >. Zákonné roční limity podle
-          <a href="https://www.e-sbirka.cz/sb/2025/288" target="_blank" rel="noopener noreferrer"
+          <a href="https://e-sbirka.gov.cz/sb/2025/288" target="_blank" rel="noopener noreferrer"
             >zákona č. 288/2025 Sb.</a
           >
           a
-          <a href="https://www.e-sbirka.cz/sb/1997/48" target="_blank" rel="noopener noreferrer"
+          <a href="https://e-sbirka.gov.cz/sb/1997/48" target="_blank" rel="noopener noreferrer"
             >§ 39t zákona č. 48/1997 Sb.</a
           >
           platí shodně u všech 7 zdravotních pojišťoven.
@@ -257,9 +257,11 @@
           <div class="category-tabs" role="tablist" aria-label="Kategorie pomůcek VZP">
             <button
               type="button"
+              id="vzp-tab-cgm_sensor"
               class="vzp-tab"
               role="tab"
               aria-selected="true"
+              aria-controls="vzp-catalog-panel"
               tabindex="0"
               data-vzp-category="cgm_sensor"
             >
@@ -268,9 +270,11 @@
             </button>
             <button
               type="button"
+              id="vzp-tab-cgm_transmitter_receiver"
               class="vzp-tab"
               role="tab"
               aria-selected="false"
+              aria-controls="vzp-catalog-panel"
               tabindex="-1"
               data-vzp-category="cgm_transmitter_receiver"
             >
@@ -279,9 +283,11 @@
             </button>
             <button
               type="button"
+              id="vzp-tab-insulin_pump"
               class="vzp-tab"
               role="tab"
               aria-selected="false"
+              aria-controls="vzp-catalog-panel"
               tabindex="-1"
               data-vzp-category="insulin_pump"
             >
@@ -290,82 +296,84 @@
             </button>
           </div>
 
-          <div class="filter-bar" role="search" aria-label="Filtrovat hrazené pomůcky VZP">
-            <label class="sr-only" for="vzp-search"
-              >Hledat pomůcku, výrobce nebo distributora</label
+          <div id="vzp-catalog-panel" role="tabpanel" aria-labelledby="vzp-tab-cgm_sensor">
+            <div class="filter-bar" role="search" aria-label="Filtrovat hrazené pomůcky VZP">
+              <label class="sr-only" for="vzp-search"
+                >Hledat pomůcku, výrobce nebo distributora</label
+              >
+              <input
+                id="vzp-search"
+                class="filter-input"
+                type="search"
+                placeholder="Hledat (Dexcom, Libre, Tandem…)"
+              />
+              <label class="filter-check">
+                <input id="vzp-zero-only" type="checkbox" />
+                Jen balení s doplatkem 0 Kč
+              </label>
+              <button type="button" id="vzp-reset-filters" class="reset-filter-btn" hidden>
+                Vymazat filtry
+              </button>
+              <button type="button" id="vzp-export-csv" class="export-csv-btn">
+                Stáhnout výběr (CSV)
+              </button>
+              <span class="filter-count" id="vzp-count" aria-live="polite"></span>
+            </div>
+
+            <ul id="vzp-cards" class="vzp-cards" aria-labelledby="senzory-vzp-heading"></ul>
+
+            <p class="scroll-hint">Tabulku můžete posouvat do stran.</p>
+            <div
+              class="table-wrap table-wrap-scroll desktop-table-wrap"
+              tabindex="0"
+              role="region"
+              aria-labelledby="senzory-vzp-heading"
             >
-            <input
-              id="vzp-search"
-              class="filter-input"
-              type="search"
-              placeholder="Hledat (Dexcom, Libre, Tandem…)"
-            />
-            <label class="filter-check">
-              <input id="vzp-zero-only" type="checkbox" />
-              Jen balení s doplatkem 0 Kč
-            </label>
-            <button type="button" id="vzp-reset-filters" class="reset-filter-btn" hidden>
-              Vymazat filtry
-            </button>
-            <button type="button" id="vzp-export-csv" class="export-csv-btn">
-              Stáhnout výběr (CSV)
-            </button>
-            <span class="filter-count" id="vzp-count" aria-live="polite"></span>
-          </div>
-
-          <ul id="vzp-cards" class="vzp-cards" aria-labelledby="senzory-vzp-heading"></ul>
-
-          <p class="scroll-hint">Tabulku můžete posouvat do stran.</p>
-          <div
-            class="table-wrap table-wrap-scroll desktop-table-wrap"
-            tabindex="0"
-            role="region"
-            aria-labelledby="senzory-vzp-heading"
-          >
-            <table aria-labelledby="senzory-vzp-heading">
-              <thead>
-                <tr>
-                  <th scope="col" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="name">
-                      Název a specifikace (balení / dny)
-                    </button>
-                  </th>
-                  <th scope="col" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="vzp_code">Kód VZP</button>
-                  </th>
-                  <th scope="col" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="manufacturer_name">
-                      Výrobce / distributor
-                    </button>
-                  </th>
-                  <th scope="col" aria-sort="ascending">
-                    <button type="button" class="sort-btn" data-sort="reimbursement_group">
-                      Skupina / balení
-                    </button>
-                  </th>
-                  <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="reimbursement_czk">
-                      Úhrada VZP / bal.
-                    </button>
-                  </th>
-                  <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="max_copay_czk">
-                      Max. doplatek / bal.
-                    </button>
-                  </th>
-                  <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="annual_uhs_limit_czk">
-                      Roční limit / cyklus
-                    </button>
-                  </th>
-                </tr>
-              </thead>
-              <tbody id="vzp-cgm-body">
-                <tr>
-                  <td colspan="7">Načítám aktuální katalog VZP…</td>
-                </tr>
-              </tbody>
-            </table>
+              <table aria-labelledby="senzory-vzp-heading">
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="name">
+                        Název a specifikace (balení / dny)
+                      </button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="vzp_code">Kód VZP</button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="manufacturer_name">
+                        Výrobce / distributor
+                      </button>
+                    </th>
+                    <th scope="col" aria-sort="ascending">
+                      <button type="button" class="sort-btn" data-sort="reimbursement_group">
+                        Skupina / balení
+                      </button>
+                    </th>
+                    <th scope="col" class="num" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="reimbursement_czk">
+                        Úhrada VZP / bal.
+                      </button>
+                    </th>
+                    <th scope="col" class="num" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="max_copay_czk">
+                        Max. doplatek / bal.
+                      </button>
+                    </th>
+                    <th scope="col" class="num" aria-sort="none">
+                      <button type="button" class="sort-btn" data-sort="annual_uhs_limit_czk">
+                        Roční limit / cyklus
+                      </button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="vzp-cgm-body">
+                  <tr>
+                    <td colspan="7">Načítám aktuální katalog VZP…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <details class="method-note">
@@ -546,10 +554,19 @@
             </div>
             <p class="calc-note">
               Orientační výpočet vychází z maximálních cen v katalogu VZP (celá balení zvoleného
-              kódu). Skutečná cena ve výdejně může být nižší a pojišťovny mohou přispívat z fondů
-              prevence. <strong>V prvním kalendářním roce zahájení úhrady CGM</strong> se roční
-              limit krátí poměrně podle měsíce zahájení. Konkrétní nárok vždy ověřte u svého
-              diabetologa a pojišťovny.
+              kódu). Nižší roční stupeň pro skupinu <code>05.02.05.01</code> (38 959,84 Kč s DPH pro
+              indikace mimo T1D či eskalaci) vychází přímo ze
+              <a
+                href="https://e-sbirka.gov.cz/sb/2025/288"
+                target="_blank"
+                rel="noopener noreferrer"
+                >zákona č. 288/2025 Sb.</a
+              >
+              (příloha, tabulka č. 1, ř. 11–14), nikoli ze samostatného sloupce číselníku VZP.
+              Skutečná cena ve výdejně může být nižší a pojišťovny mohou přispívat z fondů prevence.
+              <strong>V prvním kalendářním roce zahájení úhrady CGM</strong> se roční limit krátí
+              poměrně podle měsíce zahájení. Konkrétní nárok vždy ověřte u svého diabetologa a
+              pojišťovny.
             </p>
           </div>
         </section>

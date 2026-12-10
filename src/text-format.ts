@@ -1,5 +1,13 @@
 // Shared text-formatting utilities used across XML feeds, accessible SVGs, and Markdown reports.
 
+/**
+ * Deterministic UTF-16 code-unit string comparator independent of host OS/ICU locale.
+ * Use for codes, identifiers, and enum keys so published CSV/JSON/Parquet order never drifts across machines.
+ */
+export function compareCodeUnits(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 /** Escapes XML text and attribute values, including apostrophes. */
 export function escapeXml(value: string): string {
   return value

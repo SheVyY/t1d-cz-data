@@ -6,17 +6,12 @@ import {
   findKnownDataGaps,
   renderDataGapsMarkdown,
 } from "./mcp-clinical-caveats.ts";
-import {
-  filterByDistrict,
-  isNationwideQuery,
-  matchesWordOrStem,
-  norm,
-  normRegion,
-} from "./mcp-geo.ts";
+import { filterByDistrict, isNationwideQuery, matchesWordOrStem, norm } from "./mcp-geo.ts";
 import {
   assertAllowedKeys,
   clip,
   errorResult,
+  extractDataGeneratedAt,
   loadAllowedJson,
   loadStrictLatest,
   MCP_LICENSE,
@@ -27,6 +22,7 @@ import {
   optString,
   paginate,
   portalUrl,
+  resolveRegionOrError,
   SCHEMA_BY_NAME,
   schemaNote,
   type McpDataLoader,
@@ -109,6 +105,7 @@ async function toolListDatasets(
         dataset: "GAPS.md",
         license: MCP_LICENSE,
         source_url: portalUrl("docs/metodika.html#chybejici"),
+        data_generated_at: extractDataGeneratedAt(metrics),
         available_in_public_registers: false,
         do_not_fabricate: true,
         caveats: [
@@ -161,6 +158,7 @@ async function toolListDatasets(
       dataset: "summary-metrics",
       license: MCP_LICENSE,
       source_url: portalUrl("data/CATALOG.md"),
+      data_generated_at: extractDataGeneratedAt(metrics),
       caveats: [
         "Pass include_details=true or query a specific table via t1d_query_dataset to read full methodological caveats before citing counts.",
         "Never sum unique patients across rows in UZIS NRHZS tables (NR-04-82, NR-04-80, NR-04-77).",
@@ -244,6 +242,7 @@ async function toolGetTrends(
     source_url: portalUrl(
       sex === "all" ? "docs/index.html#sekce-trendy" : "docs/index.html#zeny-muzi"
     ),
+    data_generated_at: extractDataGeneratedAt(doc),
     caveats,
     cohort,
     sex,
@@ -308,17 +307,25 @@ async function toolGetDistrictCare(
     commuteByDistrict.set(r.district_code, entry);
   }
 
-  const rNorm = region && !isNationwideQuery(region) ? normRegion(region) : null;
   const inCohort = ndrDoc.rows.filter((r) => r.cohort === cohort);
-  const inRegion = rNorm
-    ? inCohort.filter((r) => norm(r.region_code) === rNorm || norm(r.region_name).includes(rNorm))
-    : inCohort;
-
-  if (rNorm && inRegion.length === 0) {
-    return errorResult(
-      `Unknown Czech region "${clip(region ?? "")}". Use a NUTS-3 code (e.g. "CZ064") or region name (e.g. "South Moravia", "Pardubice", "Prague", or "CZ").`
-    );
+  const regionNameByCode = new Map<string, string>();
+  for (const r of inCohort) {
+    if (!regionNameByCode.has(r.region_code)) regionNameByCode.set(r.region_code, r.region_name);
   }
+  let resolvedRegionCode: string | null = null;
+  if (region && !isNationwideQuery(region)) {
+    const regRes = resolveRegionOrError(
+      regionNameByCode,
+      region,
+      "Czech region",
+      'Use a NUTS-3 code (e.g. "CZ064") or region name (e.g. "South Moravia", "Pardubice", "Prague", or "CZ").'
+    );
+    if (!regRes.ok) return regRes.error;
+    resolvedRegionCode = regRes.code;
+  }
+  const inRegion = resolvedRegionCode
+    ? inCohort.filter((r) => r.region_code === resolvedRegionCode)
+    : inCohort;
 
   const matched = district
     ? filterByDistrict(
@@ -378,6 +385,7 @@ async function toolGetDistrictCare(
       dataset: "t1d-ndr-by-district + t1d-clinics-by-district + t1d-device-commuting-by-district",
       license: MCP_LICENSE,
       source_url: portalUrl("docs/okresy.html"),
+      data_generated_at: extractDataGeneratedAt(ndrDoc, clinicsDoc, commutingDoc),
       caveats: [
         "IMPORTANT ON NULL (SDC < 5): A null count does NOT mean fewer than 5 patients have the device; complementary suppression also hides high-adoption cells when total - count is 1-4 (e.g. nearly all children have a sensor). Never claim a null means < 5 or 0; state only that it is suppressed for privacy.",
         "MIXED DENOMINATORS WARNING: device_commuting (UZIS NR-04-46) counts dispensed device PACKAGES across ALL ages and diagnoses including T2D (not only the selected NDR cohort or unique patients). Sum of 77 districts in NDR excludes CZ099 unknown-residence patients.",
