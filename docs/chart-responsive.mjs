@@ -122,6 +122,29 @@ function adaptDarkMark(node) {
   }
 }
 
+// Phone-only fixes for labels that are wider than the shape they sit on. Edited on the clone only,
+// so desktop specs and the 2x PNG export keep their full labels (units stay in the axis title).
+function shortenCompactLabels(node) {
+  const mark = node.mark;
+  const markType = typeof mark === "object" ? mark.type : mark;
+  if (markType !== "text" || !Array.isArray(node.transform)) return;
+  const inBar = typeof mark === "object" && String(mark.color).toLowerCase() === "#ffffff";
+  node.transform = node.transform.map((t) => {
+    if (inBar && typeof t?.calculate === "string") {
+      return { ...t, calculate: t.calculate.replace(/ \+ ' mld\.'/, "") };
+    }
+    // Segments under 10 % are too narrow for a printed percentage on a 375 px screen.
+    if (typeof t?.filter === "string" && /datum\.share >= 0\.07/.test(t.filter)) {
+      return { ...t, filter: t.filter.replace("datum.share >= 0.07", "datum.share >= 0.1") };
+    }
+    return t;
+  });
+  // Callout over a rising line: lift it clear of the line and start it near the axis.
+  if (typeof mark === "object" && mark.align === "left" && mark.dy === -14 && mark.dx === -18) {
+    node.mark = { ...mark, dx: -30, dy: -36 };
+  }
+}
+
 function adaptNodeEncoding(
   node,
   { isCompact, isDark, mountWidth, yLabelLimit, plotAvail, inLayer = false }
@@ -205,6 +228,9 @@ function adaptNodeEncoding(
             }
           } else if (enc.x.type === "ordinal") {
             ax.labelFontSize = 10;
+            // Years such as 2015..2025 touch at 300 px; let Vega drop the ones that collide.
+            ax.labelOverlap = "greedy";
+            ax.labelSeparation = 4;
             const maxOrd = mountWidth < 360 ? 5 : 6;
             if (Array.isArray(ax.values) && ax.values.length > maxOrd) {
               ax.values = thinValues(ax.values, maxOrd);
@@ -217,9 +243,18 @@ function adaptNodeEncoding(
               ax.values = thinValues(enc.x.scale.domain, maxOrd);
             }
           }
+          // Six or more category headers (heatmap columns) cannot sit side by side on a phone.
+          if (enc.x.type === "nominal" && Array.isArray(enc.x.sort) && enc.x.sort.length >= 5) {
+            ax.labelAngle = -90;
+            ax.labelAlign = ax.orient === "top" ? "left" : "right";
+            ax.labelBaseline = "middle";
+            ax.labelLimit = 110;
+          }
           enc.x.axis = ax;
         }
       }
+
+      shortenCompactLabels(node);
 
       if (node.mark && typeof node.mark === "object" && node.mark.type === "text") {
         if (typeof node.mark.fontSize === "number" && node.mark.fontSize < 10) {
