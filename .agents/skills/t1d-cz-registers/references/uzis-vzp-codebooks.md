@@ -39,7 +39,7 @@ Shortened display labels aligned to Decree No. 134/1998 Sb. (Seznam zdravotních
   - `05.02.04.02` (FGM / flash sensors): `36 433.84` CZK/year (`32 530.21` excl. VAT).
   - `05.02.05.01` (rtCGM sensors): `53 144` CZK/year (`47 450.00` excl. VAT) for standard DM1/paediatric/pregnant/post-transplant indications (rows 7–10); escalation row 11 carries `38 959.84` CZK/year (`34 785.57` excl. VAT).
   - Signal codes (`cgm_signal_code`) and zero-reimbursement rows (`reimbursement_czk === 0`): set both `annual_uhs_limit_czk` and `max_copay_czk` to `null`.
-- **Known edge-case codes covered by `tests/classify.test.ts`:**
+- **Known edge-case codes covered by `tests/registers/classify.test.ts`:**
   - `5015875` (FreeStyle Libre 2), `5014467` (Medtrum A8 Nano), `5018753` (S9 CGM), `5017592` (iCan i3): must classify as `cgm_sensor` despite supplement text referencing receivers/transmitters.
   - `0142754` (MiniMed 640G): retired code without `UHS`, must classify as `insulin_pump`.
   - `A10AE54` (Suliqua) and `A10AE56` (Xultophy): classify as `basal_glp1_combo` and exclude from insulin-only T1D cohorts.

@@ -55,8 +55,8 @@ Security and software engineering invariants for the Node 26 TypeScript pipeline
    - Check `PLACE_ALIASES` before prefix rewriting in `normPlace()`, and require unambiguous single-region resolution (`resolveSingleRegion()`) in `t1d_get_sukl_dispensing`.
    - Distinguish valid 0-hit filter combinations (`total_matched: 0`) from out-of-range years, months, or editions (`isError: true`).
    - Bypass `active_only` for 7-digit signal codes passed in `query`, and check top-level `monthsByYear` for `PROVISIONAL DATA PRESENT` in `buildClinicalCaveats()`.
-4. **Cloudflare Workers CPU, RAM (128 MB) & production launch:**
-   - Cold-parsing 4 MB JSON snapshots (`t1d-devices-e10.json`, `sukl-insulin-dispensing-by-region.json`) can exceed the Workers Free tier 10 ms CPU limit; deploy on Cloudflare Workers Paid for production, set `workers_dev = false` in `workers/mcp/wrangler.toml`, and attach a WAF rate limit on public launch.
+4. **Cloudflare Workers CPU, RAM (128 MB) & launch (only on demand, Free plan only):**
+   - The Worker is not deployed and is not advertised in README or docs; it ships only if people ask in #17. Never propose a paid plan. Before launch, split the 2-4 MB tables (`t1d-devices-e10.json`, `sukl-insulin-dispensing-by-region.json`) into small per-year files so no cold `JSON.parse` exceeds the Free 10 ms CPU limit; then set `workers_dev = false` in `workers/mcp/wrangler.toml` and add a WAF rate limit.
    - Keep `createEdgeLoader` in `workers/mcp/index.ts` bounded with a byte-budgeted in-isolate LRU TTL cache (`maxRawBytes = 10_000_000`, `maxFileBytes = 8_000_000` before `JSON.parse`, 1-hour TTL), concurrent in-flight Promise deduplication, zero caching of failed (`5xx` / malformed JSON) responses, and `cf: { cacheEverything: true, cacheTtl: 3600 }`.
    - Keep ASCII fast-path in `norm()` (`src/mcp-geo.ts`) and per-call memoization in large-table filters (`toolGetSuklDispensing`, `toolQueryDataset`) so warm queries stay fast inside the 128 MB memory cap.
 
