@@ -95,6 +95,12 @@
   ],
   "layer": [
     {
+      "transform": [
+        {
+          "calculate": "'National average'",
+          "as": "avg_name"
+        }
+      ],
       "mark": {
         "type": "rule",
         "strokeDash": [4, 3],
@@ -106,10 +112,37 @@
           "aggregate": "max",
           "field": "nat_cgm",
           "type": "quantitative"
-        }
+        },
+        "tooltip": [
+          {
+            "field": "avg_name",
+            "type": "nominal",
+            "title": "District of residence"
+          },
+          {
+            "aggregate": "max",
+            "field": "nat_cgm",
+            "type": "quantitative",
+            "title": "CGM/FGM outside district (%)",
+            "format": ".1f"
+          },
+          {
+            "aggregate": "max",
+            "field": "nat_pump",
+            "type": "quantitative",
+            "title": "Insulin pumps outside district (%)",
+            "format": ".1f"
+          }
+        ]
       }
     },
     {
+      "transform": [
+        {
+          "calculate": "'National average'",
+          "as": "avg_name"
+        }
+      ],
       "mark": {
         "type": "rule",
         "strokeDash": [4, 3],
@@ -121,7 +154,28 @@
           "aggregate": "max",
           "field": "nat_pump",
           "type": "quantitative"
-        }
+        },
+        "tooltip": [
+          {
+            "field": "avg_name",
+            "type": "nominal",
+            "title": "District of residence"
+          },
+          {
+            "aggregate": "max",
+            "field": "nat_cgm",
+            "type": "quantitative",
+            "title": "CGM/FGM outside district (%)",
+            "format": ".1f"
+          },
+          {
+            "aggregate": "max",
+            "field": "nat_pump",
+            "type": "quantitative",
+            "title": "Insulin pumps outside district (%)",
+            "format": ".1f"
+          }
+        ]
       }
     },
     {

@@ -24,7 +24,7 @@
   },
   "layer": [
     {
-      "data": { "values": [{ "lo": 32000, "hi": 42000 }] },
+      "data": { "values": [{ "definice": "Orientační pásmo odhadů", "lo": 32000, "hi": 42000 }] },
       "mark": { "type": "rect", "color": "#0072b2", "opacity": 0.09 },
       "encoding": {
         "x": {
@@ -34,7 +34,12 @@
           "scale": { "domain": [0, 82000], "zero": true },
           "axis": { "tickCount": 5, "format": ",.0f" }
         },
-        "x2": { "field": "hi" }
+        "x2": { "field": "hi" },
+        "tooltip": [
+          { "field": "definice", "type": "nominal", "title": "Definice" },
+          { "field": "lo", "type": "quantitative", "title": "Dolní mez", "format": "," },
+          { "field": "hi", "type": "quantitative", "title": "Horní mez", "format": "," }
+        ]
       }
     },
     {
@@ -182,6 +187,7 @@
         "x": { "field": "pocet", "type": "quantitative" },
         "color": { "field": "skupina", "type": "nominal", "legend": null },
         "tooltip": [
+          { "field": "definice", "type": "nominal", "title": "Definice" },
           { "field": "skupina", "type": "nominal", "title": "Podskupina v pruhu" },
           { "field": "pocet", "type": "quantitative", "title": "Počet osob", "format": "," },
           { "field": "year", "type": "ordinal", "title": "Rok" }
@@ -263,7 +269,7 @@
         { "calculate": "'NDR: přísný odhad T1D (15 let)'", "as": "definice" },
         { "calculate": "datum.patients", "as": "pocet" },
         {
-          "calculate": "format(datum.patients, ',.0f') + ' (z toho ' + format(datum.youth_total, ',.0f') + ' děti 0–19)'",
+          "calculate": "format(datum.patients, ',.0f') + ' (z toho ' + format(datum.youth_total, ',.0f') + ' dětí 0–19)'",
           "as": "strict_label"
         }
       ],

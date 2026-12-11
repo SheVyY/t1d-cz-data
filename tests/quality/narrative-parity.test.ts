@@ -563,3 +563,53 @@ test("pediatric 5-year bands (#165), onset age distribution (#166), and insulin/
     assert.ok(docsHtml.includes(val), `docs/index.html ${name} (${band}) count drift (${val})`);
   }
 });
+
+// Two child counts sit side by side on the page (5 193 and 5 100). Each must carry its
+// definition and match t1d-ndr-strict-insulin-only, or readers see two numbers for one group.
+test("both youth counts on the web and in the READMEs match the NDR table and name their definition", async () => {
+  const { readmeCs, readmeEn, docsHtml, docsEnHtml } = await docsPromise;
+  const { rows } = JSON.parse(
+    await readFile(path.join(OUT_DIR, "t1d-ndr-strict-insulin-only.json"), "utf8")
+  ) as {
+    rows: Array<{
+      year: number;
+      age_band: string;
+      sex: string;
+      patients: number;
+      insulin_only_patients: number;
+    }>;
+  };
+  const year = Math.max(...rows.map((r) => r.year));
+  const youth = rows.find((r) => r.year === year && r.age_band === "0-19" && r.sex === "all");
+  assert.ok(youth, `no 0-19 row for ${year}`);
+  const oneYear = youth.insulin_only_patients;
+  const strict = youth.patients;
+  const en = (n: number) => n.toLocaleString("en-US");
+  // Tags, &nbsp; and line wraps differ between pages; the quotes compare plain text.
+  const flat = (doc: string) =>
+    doc
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ");
+
+  const webCs = flat(docsHtml);
+  for (const quote of [
+    `n = ${fmtIntCs(oneYear)} jen na inzulinu v roce ${year}`,
+    `z toho ${fmtIntCs(strict)} dětí a mládeže 0–19 let`,
+    `Děti (${fmtIntCs(strict)} v přísné kohortě, ${fmtIntCs(oneYear)} jen na inzulinu v roce ${year})`,
+  ]) {
+    assert.ok(webCs.includes(quote), `docs/index.html should say "${quote}"`);
+  }
+  const webEn = flat(docsEnHtml);
+  for (const quote of [
+    `n = ${en(oneYear)} insulin-only in ${year}`,
+    `including ${en(strict)} youth aged 0–19`,
+    `(${en(strict)} strict; ${en(oneYear)} insulin-only in ${year})`,
+  ]) {
+    assert.ok(webEn.includes(quote), `docs/en/index.html should say "${quote}"`);
+  }
+  assert.ok(flat(readmeCs).includes(`n = ${fmtIntCs(oneYear)} v roce ${year}`), "README.md");
+  const readmeEnFlat = flat(readmeEn);
+  assert.ok(readmeEnFlat.includes(`n = ${en(oneYear)} in ${year}`), "README.en.md one-year count");
+  assert.ok(readmeEnFlat.includes(`**${en(strict)}** in the strict cohort`), "README.en.md strict");
+});

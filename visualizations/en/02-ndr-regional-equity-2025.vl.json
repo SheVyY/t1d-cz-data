@@ -178,6 +178,10 @@
         },
         {
           "filter": "datum.year == datum.latest_year"
+        },
+        {
+          "calculate": "'National average'",
+          "as": "avg_name"
         }
       ],
       "mark": {
@@ -190,7 +194,26 @@
         "x": {
           "field": "pct_pump",
           "type": "quantitative"
-        }
+        },
+        "tooltip": [
+          {
+            "field": "avg_name",
+            "type": "nominal",
+            "title": "Region of residence"
+          },
+          {
+            "field": "pct_pump",
+            "type": "quantitative",
+            "title": "Pump share (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "patients",
+            "type": "quantitative",
+            "title": "Insulin-only youth 0–19 (n)",
+            "format": ","
+          }
+        ]
       }
     },
     {

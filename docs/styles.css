@@ -1387,6 +1387,11 @@ table {
   gap: 4px 14px;
 }
 
+/* The chart's own numbers come first and read heavier than the technical formats after them. */
+.chart-data-link {
+  font-weight: 600;
+}
+
 /* WCAG 2.5.8: a mouse target is at least 24 px tall even where the text line is shorter. */
 .chart-actions a,
 .chart-actions button {

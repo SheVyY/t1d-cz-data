@@ -208,6 +208,8 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "95% Wilson CI dolní (%)": "95% Wilson CI low (%)",
   "95% Wilson CI horní (%)": "95% Wilson CI high (%)",
   "Průměr ČR: ": "CZ avg: ",
+  // Name of the national-average row in the per-chart CSV (charts 02 and 15)
+  "Průměr ČR": "National average",
   "Průměr ČR: 55,7 %": "National avg: 55.7%",
 
   // Chart 03
@@ -354,6 +356,8 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Roční úhrada (mld. Kč)": "Annual reimbursement (B CZK)",
   "Stálé ceny 2025 (mld. Kč)": "Constant 2025 prices (B CZK)",
   "ČSÚ CPI (2025 = 100)": "CZSO CPI (2025 = 100)",
+  "Celkem za rok (mld. Kč)": "Total for year (B CZK)",
+  "Reálná změna do posledního roku (%)": "Real change to latest year (%)",
 
   // Chart 14
   "Odchylka od průměru ČR (%)": "Deviation from CZ avg (%)",
@@ -425,8 +429,8 @@ const CALC_REPLACEMENTS: Array<[string, string]> = [
     "format(datum.pct_pump, '.1f') + '%'",
   ],
   [
-    "'Stálé ceny 2025 (CPI ČSÚ): ' + replace(format(datum.real_2025_bln, '.2f'), '.', ',') + ' mld. (+11 %)'",
-    "'Constant 2025 CZK (CZSO CPI): ' + format(datum.real_2025_bln, '.2f') + 'B (+11%)'",
+    "'Stálé ceny 2025 (CPI ČSÚ): ' + replace(format(datum.real_2025_bln, '.2f'), '.', ',') + ' mld. (' + (datum.real_change_pct >= 0 ? '+' : '−') + abs(datum.real_change_pct) + ' %)'",
+    "'Constant 2025 CZK (CZSO CPI): ' + format(datum.real_2025_bln, '.2f') + 'B (' + (datum.real_change_pct >= 0 ? '+' : '−') + abs(datum.real_change_pct) + '%)'",
   ],
   ["'Praha '", "'Prague '"],
   // Map English NUTS-3 abbreviations on Chart 14 to match `REGION_ABBR_EN` in docs/region-explorer-logic.mjs.
@@ -435,7 +439,7 @@ const CALC_REPLACEMENTS: Array<[string, string]> = [
     "datum.region_code === 'CZ010' ? 'Prague' : datum.region_code === 'CZ020' ? 'CB' : datum.region_code === 'CZ031' ? 'SB' : datum.region_code === 'CZ032' ? 'PL' : datum.region_code === 'CZ041' ? 'KV' : datum.region_code === 'CZ042' ? 'UL' : datum.region_code === 'CZ051' ? 'LB' : datum.region_code === 'CZ052' ? 'HK' : datum.region_code === 'CZ053' ? 'PA' : datum.region_code === 'CZ063' ? 'VY' : datum.region_code === 'CZ064' ? 'SM' : datum.region_code === 'CZ071' ? 'OL' : datum.region_code === 'CZ072' ? 'ZL' : 'MS'",
   ],
   ["' (z toho '", "' (incl. '"],
-  ["' děti 0–19)'", "' youth 0–19)'"],
+  ["' dětí 0–19)'", "' youth 0–19)'"],
   // Each chart-15 label needs its own field: Vega-Lite merges aggregates that share an output name.
   ["replace(format(datum.avg_cgm, '.1f'), '.', ',') + ' %'", "format(datum.avg_cgm, '.1f') + '%'"],
   [

@@ -233,7 +233,20 @@
         "text": {
           "field": "total_label",
           "type": "nominal"
-        }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "total_bln",
+            "type": "quantitative",
+            "title": "Total for year (B CZK)",
+            "format": ".2f"
+          }
+        ]
       }
     },
     {
@@ -299,6 +312,10 @@
         {
           "calculate": "(datum.total_czk / 1000000000) * (100.0 / datum.cpi_2025)",
           "as": "real_2025_bln"
+        },
+        {
+          "calculate": "datum.total_czk / 1000000000",
+          "as": "total_bln"
         }
       ],
       "mark": {
@@ -324,6 +341,12 @@
             "field": "year",
             "type": "ordinal",
             "title": "Year"
+          },
+          {
+            "field": "total_bln",
+            "type": "quantitative",
+            "title": "Total for year (B CZK)",
+            "format": ".2f"
           },
           {
             "field": "real_2025_bln",
@@ -353,6 +376,28 @@
           "groupby": ["year"]
         },
         {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last_year"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.year == datum.last_year ? datum.total_czk : null",
+          "as": "last_year_czk"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "last_year_czk",
+              "as": "last_total_czk"
+            }
+          ]
+        },
+        {
           "calculate": "datum.year === 2021 ? 74.8 : null",
           "as": "cpi_2025"
         },
@@ -364,7 +409,11 @@
           "as": "real_2025_bln"
         },
         {
-          "calculate": "'Constant 2025 CZK (CZSO CPI): ' + format(datum.real_2025_bln, '.2f') + 'B (+11%)'",
+          "calculate": "round((datum.last_total_czk / 1000000000 / datum.real_2025_bln - 1) * 100)",
+          "as": "real_change_pct"
+        },
+        {
+          "calculate": "'Constant 2025 CZK (CZSO CPI): ' + format(datum.real_2025_bln, '.2f') + 'B (' + (datum.real_change_pct >= 0 ? '+' : '−') + abs(datum.real_change_pct) + '%)'",
           "as": "real_callout"
         }
       ],
@@ -389,7 +438,25 @@
         "text": {
           "field": "real_callout",
           "type": "nominal"
-        }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "real_2025_bln",
+            "type": "quantitative",
+            "title": "Constant 2025 prices (B CZK)",
+            "format": ".2f"
+          },
+          {
+            "field": "real_change_pct",
+            "type": "quantitative",
+            "title": "Real change to latest year (%)"
+          }
+        ]
       }
     }
   ],

@@ -110,11 +110,27 @@
       "transform": [
         { "filter": "datum.cohort === 'youth_0_19_insulin_only'" },
         { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
-        { "filter": "datum.year == datum.latest_year" }
+        { "filter": "datum.year == datum.latest_year" },
+        { "calculate": "'Průměr ČR'", "as": "avg_name" }
       ],
       "mark": { "type": "rule", "strokeDash": [5, 4], "strokeWidth": 1.6, "color": "#1e293b" },
       "encoding": {
-        "x": { "field": "pct_pump", "type": "quantitative" }
+        "x": { "field": "pct_pump", "type": "quantitative" },
+        "tooltip": [
+          { "field": "avg_name", "type": "nominal", "title": "Kraj bydliště" },
+          {
+            "field": "pct_pump",
+            "type": "quantitative",
+            "title": "Podíl s pumpou (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "patients",
+            "type": "quantitative",
+            "title": "Mládež 0–19 čistě na inzulinu (n)",
+            "format": ","
+          }
+        ]
       }
     },
     {
