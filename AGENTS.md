@@ -20,7 +20,7 @@ Load only the skill relevant to your task:
 
 ```bash
 pnpm install           # installs dependencies and activates .githooks automatically
-pnpm validate          # all tests (unit, Zod, SDC, DIA CSV, Parquet, Vega-Lite CS+EN, examples, fresh-clone, legal, SRI, zero-PII, editorial) + coverage floor (lines 97 %, branches 85 %, functions 93 % in `package.json`; raise it, never lower it) + tsc + prettier (~15 s, no raw download needed)
+pnpm validate          # all tests (unit, Zod, SDC, DIA CSV, Parquet, Vega-Lite CS+EN, examples, fresh-clone, legal, SRI, zero-PII, editorial) + coverage floor (lines 97 %, branches 85 %, functions 93 % in `package.json`; raise it, never lower it) + tsc + prettier + knip (unused files, exports and dependencies) (~15 s, no raw download needed)
 pnpm scan:secrets      # local gitleaks secret scan (optional locally; mandatory in CI)
 pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (20/51 sheets) & SHA256SUMS after schema/data edits
 pnpm render:charts     # regenerate 50 WCAG-accessible SVG charts (25 CS + 25 EN) & visualizations/en/*.vl.json from visualizations/*.vl.json

@@ -9,15 +9,10 @@ import {
   strAt,
   type SuppressionFlag,
 } from "./regions.ts";
-import {
-  O24_SUBCODES,
-  PregnancyO24Accumulator,
-  type HospPregnancyO24Row,
-  type O24SubcodeMeta,
-} from "./uzis-hosp-pregnancy.ts";
+import { PregnancyO24Accumulator, type HospPregnancyO24Row } from "./uzis-hosp-pregnancy.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
 
-export { O24_SUBCODES, type HospPregnancyO24Row, type O24SubcodeMeta };
+export { type HospPregnancyO24Row };
 
 export const EMPTY_NR0440_RESULT = {
   rowsScanned: 0,
