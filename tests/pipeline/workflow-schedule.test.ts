@@ -58,6 +58,57 @@ test("the monthly full refresh sets FULL_REFRESH and the longer time limit from 
   );
 });
 
+// The pinned action, path, key and restore keys of the one actions/cache/restore step in a file.
+function cacheRestore(text: string, name: string) {
+  const all = [
+    ...text.matchAll(
+      /uses: (actions\/cache\/restore@\S+)[^\n]*\n[ \t]+with:\n[ \t]+path: (\S+)\n[ \t]+key: ([^\n]+)\n([ \t]+)restore-keys: \|\n((?:\4[ \t]+\S[^\n]*\n)+)/g
+    ),
+  ];
+  assert.equal(all.length, 1, `${name}: exactly one actions/cache/restore step`);
+  const [, pin = "", cachePath = "", key = "", , restoreKeys = ""] = all[0] ?? [];
+  return {
+    pin,
+    cachePath,
+    key,
+    restoreKeys: restoreKeys
+      .trim()
+      .split("\n")
+      .map((k: string) => k.trim()),
+  };
+}
+
+test("the cache keep-alive restores exactly what a refresh restores, and never saves", async () => {
+  // Why: a key or path that drifts from refresh-data.yml would keep another entry alive while the
+  // one stale mode needs expires after 7 days; a save would let this run put files into the cache.
+  const refresh = await readFile(path.join(WORKFLOWS, "refresh-data.yml"), "utf8");
+  const keep = await readFile(path.join(WORKFLOWS, "raw-cache-keepalive.yml"), "utf8");
+  const spec = cacheRestore(keep, "raw-cache-keepalive.yml");
+  assert.deepEqual(spec, cacheRestore(refresh, "refresh-data.yml"));
+  assert.doesNotMatch(keep, /actions\/cache(\/save)?@/, "restore only, never save");
+  // A lookup counts as use and downloads nothing; the refresh itself needs the files.
+  assert.match(keep, /^[ \t]+lookup-only: true$/m, "the keep-alive only looks the cache up");
+  assert.doesNotMatch(refresh, /lookup-only/, "the refresh downloads the cached files");
+  assert.match(keep, /^permissions: \{\}$/m);
+  assert.match(keep, /permissions:\n\s+contents: read\n\s+steps:/, "job reads contents only");
+
+  // hashFiles reads only checked-out files: a file missing from the sparse checkout changes the key.
+  const hashed = [...spec.key.matchAll(/'([^']+)'/g)].map((m) => m[1] ?? "");
+  assert.ok(hashed.length > 0, "the key hashes the source list");
+  for (const file of hashed) {
+    const line = new RegExp(`^[ \\t]+/${file.replaceAll(".", "\\.")}$`, "m");
+    assert.match(keep, line, `${file} is in the sparse checkout`);
+  }
+
+  // GitHub may skip a scheduled run: with gaps of 3 days at most, one skip still stays under 7.
+  const days = [...keep.matchAll(/^\s*- cron: "\S+ \S+ \* \* ([\d,]+)"/gm)]
+    .flatMap((m) => (m[1] ?? "").split(",").map(Number))
+    .sort((a, b) => a - b);
+  assert.ok(days.length >= 2, "the keep-alive runs on fixed weekdays");
+  const gaps = days.map((d, i) => ((days[(i + 1) % days.length] ?? d) - d + 7) % 7 || 7);
+  assert.ok(Math.max(...gaps) <= 3, `longest gap ${Math.max(...gaps)} days, at most 3`);
+});
+
 test("scheduled workflows avoid minute 0", async () => {
   for (const { name, text } of await readWorkflows()) {
     for (const m of text.matchAll(/^\s*- cron: "(\S+) /gm)) {

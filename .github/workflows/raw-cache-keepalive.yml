@@ -1,0 +1,64 @@
+name: Udržení cache stažených zdrojů
+
+# GitHub deletes a cache no run has used for 7 days, and refresh-data.yml uses the raw cache only
+# when it downloads, so a quiet week erased it. Stale mode needs that cache when a server is down.
+# This run only reads GitHub's cache: it never contacts a source server and never saves, so files
+# reach the cache only from refresh-data.yml, never from a local machine or another network.
+on:
+  schedule:
+    # Mon, Wed, Fri: the longest gap is 3 days, so one skipped run still stays well under 7.
+    - cron: "37 4 * * 1,3,5"
+  workflow_dispatch:
+
+permissions: {}
+
+# Its own group: a pending run in a shared group (data-refresh) would cancel a pending refresh.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  touch:
+    name: Použít cache stažených zdrojů, aby ji GitHub nesmazal
+    if: github.repository == 'SheVyY/t1d-cz-data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # Only the files the cache key hashes (tests/pipeline/workflow-schedule.test.ts).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /sources.json
+            /data/processed/provenance.json
+          sparse-checkout-cone-mode: false
+
+      # Same path, key and restore keys as refresh-data.yml, so this touches the entry a refresh
+      # would restore. A lookup is enough: on 11. 12. 2026 a lookup-only run moved the last-used
+      # time of the Playwright cache, and a download starts with the same lookup call.
+      - name: Ověřit cache stažených zdrojů bez stažení
+        id: raw_cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .local/raw
+          key: raw-registers-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-${{ github.run_id }}
+          restore-keys: |
+            raw-registers-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-
+            raw-registers-v3-
+          lookup-only: true
+
+      # The key carries run_id, so cache-hit is never true: only the matched key tells a miss.
+      - name: Zapsat, zda cache existuje
+        env:
+          MATCHED_KEY: ${{ steps.raw_cache.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MATCHED_KEY" ]; then
+            MSG="Cache stažených zdrojů zatím není. Vznikne při další obnově, která stáhne všechny soubory. Do té doby obnova při výpadku serveru počká."
+            echo "::notice::$MSG"
+            echo "$MSG" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "Cache \`$MATCHED_KEY\` byla právě použita, GitHub ji dalších 7 dní nesmaže." >> "$GITHUB_STEP_SUMMARY"
