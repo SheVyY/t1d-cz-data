@@ -15,6 +15,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Změněno
 
+- **Projekt patří všem, kdo přispívají:** v `LICENSE` je nově „Sebastian Hozák and t1d-cz-data contributors“ a úvod části „O projektu“ v obou README neříká, že projekt vznikl pro vlastní potřebu. Licence (MIT pro kód, CC BY 4.0 pro data) se nemění.
 - **Excel pro lidi, ne pro stroje:** datové listy obou sešitů mají české hlavičky sloupců a české hodnoty (`Ženy`, `Ne`, `0-19`), CSV a Parquet zůstávají beze změny. Nad tabulkou je její název, zdroj a věta, co znamená jeden řádek (např. „Jeden řádek: rok × kraj“), a odkaz „← Obsah“ zpět na úvodní list. Původní název sloupce z CSV je v šedém řádku pod hlavičkou a ve slovníčku sloupců.
 - **Názvy listů česky s diakritikou:** například „2.1 Hospitalizace 31 let“ místo „2.1 Hosp E10 31 let“. Kdo má v Excelu vzorce nebo makra s odkazem na starý název listu, musí je upravit. Názvy souborů, tabulek a sloupců se nemění, smlouva `v1.x` platí dál.
 - **Zdroj v obsahu sešitu zvlášť:** úvodní list má sloupce Název tabulky a Zdroj, takže jde tabulky řadit a filtrovat podle zdroje.
