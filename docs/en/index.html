@@ -50,7 +50,7 @@
     />
     <meta
       name="twitter:description"
-      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 27 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
+      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 28 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
     <meta
@@ -284,7 +284,7 @@
           <h1>Open Data on Type 1 Diabetes in Czechia</h1>
           <p class="lead">
             How many people in Czechia live with type 1 diabetes, how many children wear a sensor
-            and how much do people pay towards their devices? Answers from public registers: 27
+            and how much do people pay towards their devices? Answers from public registers: 28
             charts, 48 tables, a copay calculator and all 77 districts.
           </p>
           <div class="cta-row">
@@ -507,7 +507,7 @@
               using the keyboard arrow keys.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 27 charts ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 28 charts ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Four-step overview briefing">
           <button
@@ -839,7 +839,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          All (27)
+          All (28)
         </button>
         <button
           type="button"
@@ -872,7 +872,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizations &amp; DKA (6)
+          Hospitalizations &amp; DKA (7)
         </button>
         <button
           type="button"
@@ -2986,6 +2986,120 @@
                 2 diabetes), so the drop among seniors does not necessarily mean fewer severe cases.
                 In 2010 the bands are hidden to protect small counts. The shaded years 2020–2021 are
                 the COVID-19 pandemic and the start of CZ-DRG.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-delka-pobytu" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>Mean length of E10 hospital stays by age (2011–2025)</h2>
+            <p class="chart-deck">
+              The mean hospital stay with principal diagnosis E10 fell from 9.9 days in 2011 to 4.7
+              days in 2025. It is shorter in all 4 age bands, most of all among seniors 60+, from
+              11.9 to 6.0 days. For youth aged 0–19 it fell from 5.9 to 4.3 days.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Mean length of stay (2025)</span>
+                <span class="chart-stat-val">4.7 days</span>
+                <span class="chart-stat-label">per E10 episode (2011: 9.9 days)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Youth aged 0–19 (2025)</span>
+                <span class="chart-stat-val">4.3 days</span>
+                <span class="chart-stat-label">per episode (2011: 5.9 days)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Seniors 60+ (2025)</span>
+                <span class="chart-stat-val">6.0 days</span>
+                <span class="chart-stat-label">per episode (2011: 11.9 days)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-28">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/28-hospitalizations-length-of-stay.svg"
+                  alt="Mean length of acute E10 hospital stays in 4 age bands (2011–2025). Stays got shorter in every band, and seniors 60+ stay the longest."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-09</a
+                >
+                (2010–2025, CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/28-hospitalizations-length-of-stay.csv"
+                  download
+                  aria-label="Data for this chart (CSV): length of E10 hospital stays"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-28"
+                  data-png-name="28-hospitalizations-length-of-stay.png"
+                  aria-label="Download PNG: length of E10 hospital stays"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/28-hospitalizations-length-of-stay.svg"
+                  download
+                  aria-label="Download SVG: length of E10 hospital stays"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/28-hospitalizations-length-of-stay.vl.json"
+                  aria-label="Vega-Lite spec: length of E10 hospital stays"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/t1d-hospitalizations-length-of-stay.csv"
+                  aria-label="CSV data: length of E10 hospital stays"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/t1d-hospitalizations-length-of-stay.parquet"
+                  aria-label="Parquet data: length of E10 hospital stays"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: length of E10 hospital stays"
+                  data-cite="Chart Mean length of E10 hospital stays by age in Czechia (2011–2025) from the t1d-cz-data dataset (derived from ÚZIS NRHZS NR-04-09 open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology, the mean &amp; limits</summary>
+              <div class="method-note-body">
+                Derived from the <code>NR-04-09</code> set of the National Register of Reimbursed
+                Health Services. The mean is total days of care (including days in ICU and ARO)
+                divided by the number of acute hospitalizations with principal diagnosis
+                <code>E10</code>. These are episodes, not people, from a different register than the
+                long hospitalization series (NRHOSP) and the ICU and ARO chart (NRIP), so the counts
+                differ between charts. Seniors 60+ stay in hospital longer and their episodes fell
+                from 5,985 to 425, so the overall mean also falls simply because there are fewer
+                seniors. That is why the chart shows age bands instead of one total. Some people
+                recorded under <code>E10</code> also have an <code>E11</code> diagnosis (type 2
+                diabetes), so the older bands describe a group that changes over time. In university
+                hospitals the mean fell from 8.8 to 4.7 days, in other hospitals from 10.4 to 4.6
+                days. In 2010 the bands are hidden to protect small counts. The shaded years
+                2020–2021 are the COVID-19 pandemic and the start of CZ-DRG.
               </div>
             </details>
           </article>

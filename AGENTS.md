@@ -25,7 +25,7 @@ pnpm scan:secrets      # local gitleaks secret scan (optional locally; mandatory
 pnpm lint:actions      # actionlint (+ shellcheck) and zizmor over workflows, actions and Dependabot (optional locally; mandatory in CI)
 pnpm check:datapackage # frictionless validate data/datapackage.json against the Data Package standard (optional locally; mandatory in CI)
 pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (20/51 sheets) & SHA256SUMS after schema/data edits
-pnpm render:charts     # regenerate 54 WCAG-accessible SVG charts (27 CS + 27 EN) & visualizations/en/*.vl.json from visualizations/*.vl.json
+pnpm render:charts     # regenerate 56 WCAG-accessible SVG charts (28 CS + 28 EN) & visualizations/en/*.vl.json from visualizations/*.vl.json
 pnpm probe:sources     # lightweight HEAD + VZP version check (~10 KB, ~5s) against provenance.json
 pnpm verify:sources    # live content truth check of cited Czech laws (e-sbirka.cz JSON API), GDPR & external fact pages
 pnpm audit:raw         # independent zero-trust recomputation from .local/raw/ (imports zero src/ code) against published JSONs

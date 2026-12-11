@@ -200,6 +200,8 @@ test("rules catch every stale wording that was found in the docs, and sync repai
       "regenerate 26 WCAG-accessible SVG charts (13 CS + 13 EN)",
       "32 WCAG-accessible SVG charts (16 CS + 16 EN)",
     ],
+    ["DCAT-AP-CZ a 14 grafů (50 SVG).", "16 grafů (32 SVG)."],
+    ["DCAT-AP-CZ, and 14 charts (50 SVGs).", "16 charts (32 SVGs)."],
     ["fetch -> 27-table SQLite/VZP pipeline", "33-table SQLite"],
     ["[Excel komplet (31 listů)]", "(35 listů)"],
     ["**ÚZIS ČR** (8 sad ze 4 registrů, 1994–2026)", "11 sad ze 4 registrů"],

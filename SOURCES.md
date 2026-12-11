@@ -38,7 +38,7 @@ flowchart TD
 
     subgraph OUT["3. Standardizované otevřené výstupy (CC BY 4.0)"]
         STD["Formáty pro organizace a vědce\n• UTF-8 CSV + JSON\n• Apache Parquet (.parquet)\n• Excel sešit s metodikou (.xlsx)\n• Frictionless datapackage.json\n• W3C CSVW (*.csv-metadata.json)\n• NKOD DCAT-AP-CZ (catalog.dcat.jsonld)"]
-        VIS["Veřejné výstupy a hlídač\n• reports/cz-t1d-overview.md\n• reports/vzp-monthly-diff.md\n• visualizations/*.vl.json + en/ + svg/ (27 CZ + 27 EN)\n• 4stránkový dvojjazyčný web (docs/ + docs/en/)"]
+        VIS["Veřejné výstupy a hlídač\n• reports/cz-t1d-overview.md\n• reports/vzp-monthly-diff.md\n• visualizations/*.vl.json + en/ + svg/ (28 CZ + 28 EN)\n• 4stránkový dvojjazyčný web (docs/ + docs/en/)"]
     end
 
     NDR --> POL

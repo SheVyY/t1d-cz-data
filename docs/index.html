@@ -50,7 +50,7 @@
     />
     <meta
       name="twitter:description"
-      content="Otevřená data o diabetu 1. typu v ČR z 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 27 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
+      content="Otevřená data o diabetu 1. typu v ČR z 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 28 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta
@@ -291,7 +291,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí nosí senzor a kolik se doplácí za
-            pomůcky? Odpovědi z veřejných registrů: 27 grafů, 48 tabulek, kalkulačka doplatků a
+            pomůcky? Odpovědi z veřejných registrů: 28 grafů, 48 tabulek, kalkulačka doplatků a
             všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -516,7 +516,7 @@
               klávesnici.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 27 grafů ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 28 grafů ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Čtyři kroky úvodního přehledu">
           <button
@@ -843,7 +843,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          Vše (27)
+          Vše (28)
         </button>
         <button
           type="button"
@@ -876,7 +876,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizace, DKA a prevence (6)
+          Hospitalizace, DKA a prevence (7)
         </button>
         <button
           type="button"
@@ -3016,6 +3016,119 @@
                 <code>E11</code> (diabetes 2. typu), takže pokles u seniorů nemusí znamenat méně
                 těžkých stavů. V roce 2010 jsou pásma skrytá kvůli ochraně malých počtů. Podbarvené
                 roky 2020–2021 jsou doba pandemie covidu a zavedení CZ-DRG.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-delka-pobytu" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>Průměrná délka hospitalizace E10 podle věku (2011–2025)</h2>
+            <p class="chart-deck">
+              Průměrná hospitalizace s hlavní diagnózou E10 se zkrátila z 9,9 dne v roce 2011 na 4,7
+              dne v roce 2025. Kratší je ve všech 4 věkových pásmech, nejvíc u seniorů 60+, z 11,9
+              na 6,0 dne. U dětí a mladých do 19 let klesla z 5,9 na 4,3 dne.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Průměrná délka (2025)</span>
+                <span class="chart-stat-val">4,7 dne</span>
+                <span class="chart-stat-label">na hospitalizaci E10 (2011: 9,9 dne)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Děti a mladí 0–19 let (2025)</span>
+                <span class="chart-stat-val">4,3 dne</span>
+                <span class="chart-stat-label">na hospitalizaci (2011: 5,9 dne)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Senioři 60+ (2025)</span>
+                <span class="chart-stat-val">6,0 dne</span>
+                <span class="chart-stat-label">na hospitalizaci (2011: 11,9 dne)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-28">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/28-hospitalizations-length-of-stay.svg"
+                  alt="Průměrná délka akutní hospitalizace E10 ve 4 věkových pásmech (2011–2025). Ve všech pásmech se zkrátila, nejdéle v nemocnici zůstávají senioři 60+."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Zdroj:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-09</a
+                >
+                (2010–2025, CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/28-hospitalizations-length-of-stay.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): délka hospitalizace E10"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-28"
+                  data-png-name="28-hospitalizations-length-of-stay.png"
+                  aria-label="Stáhnout PNG: délka hospitalizace E10"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/28-hospitalizations-length-of-stay.svg"
+                  download
+                  aria-label="Stáhnout SVG: délka hospitalizace E10"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/28-hospitalizations-length-of-stay.vl.json"
+                  aria-label="Specifikace Vega-Lite: délka hospitalizace E10"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/t1d-hospitalizations-length-of-stay.csv"
+                  aria-label="CSV data: délka hospitalizace E10"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/t1d-hospitalizations-length-of-stay.parquet"
+                  aria-label="Parquet data: délka hospitalizace E10"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: délka hospitalizace E10"
+                  data-cite="Graf Průměrná délka hospitalizace E10 podle věku v ČR (2011–2025) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS NRHZS NR-04-09), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika sady NR-04-09, výpočet průměru a omezení</summary>
+              <div class="method-note-body">
+                Zpracováno ze sady <code>NR-04-09</code> Národního registru hrazených zdravotních
+                služeb. Průměr jsou ošetřovací dny celkem (včetně dnů na JIP a ARO) dělené počtem
+                akutních hospitalizací s hlavní diagnózou <code>E10</code>. Jde o případy, ne o
+                osoby, a o jiný registr než u dlouhé řady hospitalizací (NRHOSP) a u JIP a ARO
+                (NRIP), proto se počty mezi grafy liší. Senioři 60+ zůstávají v nemocnici déle a
+                jejich případů ubylo z 5 985 na 425, takže celkový průměr klesá i jen tím, že
+                seniorů ubývá. Proto graf ukazuje věková pásma místo jednoho součtu. Část lidí
+                vedených pod <code>E10</code> má i diagnózu <code>E11</code> (diabetes 2. typu),
+                takže starší pásma popisují skupinu, která se v čase mění. Ve fakultních nemocnicích
+                se průměr zkrátil z 8,8 na 4,7 dne, v ostatních nemocnicích z 10,4 na 4,6 dne. V
+                roce 2010 jsou pásma skrytá kvůli ochraně malých počtů. Podbarvené roky 2020–2021
+                jsou doba pandemie covidu a zavedení CZ-DRG.
               </div>
             </details>
           </article>
