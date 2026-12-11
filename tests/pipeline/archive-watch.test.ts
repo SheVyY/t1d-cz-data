@@ -77,11 +77,21 @@ test("missingVzpYear asks for last year's closing snapshot in any year", () => {
 
 test("renderWatchIssue is null when all is known and lists each finding with a checklist", () => {
   assert.equal(
-    renderWatchIssue({ problems: [], overdue: [], revised: [], unknown: [], vzpYear: null }),
+    renderWatchIssue({
+      problems: [],
+      waiting: [],
+      overdue: [],
+      revised: [],
+      unknown: [],
+      vzpYear: null,
+    }),
     null
   );
   const body = renderWatchIssue({
     problems: ["uzis-nr-04-82: HTTP 404"],
+    waiting: [
+      "`sukl-dlp`: u zdroje je soubor z 26. 12. 2026, data jsou ze souboru z 27. 11. 2026.",
+    ],
     overdue: ["`sukl-dlp`: nejnovější soubor je z 27. 11. 2026"],
     revised: ["vzp-pzt-2025"],
     unknown: [`${BASE}/NR-04-82/Archiv/Otevrena-data-NR-04-82-2027.csv.gz`],
@@ -90,6 +100,7 @@ test("renderWatchIssue is null when all is known and lists each finding with a c
   assert.ok(body);
   const parts = [
     "## Zdroj neodpovídá",
+    "## Nová data čekají déle než 7 dní",
     "## Zdroj nevyšel",
     "## Zmrazený",
     "## Nové soubory",
@@ -103,6 +114,7 @@ test("renderWatchIssue is null when all is known and lists each finding with a c
   assert.ok(!body.includes("—"), "bez dlouhé pomlčky");
   const onlyVzp = renderWatchIssue({
     problems: [],
+    waiting: [],
     overdue: [],
     revised: [],
     unknown: [],

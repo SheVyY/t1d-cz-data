@@ -15,8 +15,42 @@ test("NR-01-06 is late only after 35 days without a new file", () => {
   assert.equal(late.length, 1);
   assert.match(
     late[0]!,
-    /^`uzis-nr-01-06`: nejnovější soubor je z 1\. 12\. 2026, tedy 36 dní starý\./
+    /^`uzis-nr-01-06`: nejnovější soubor je z 1\. 12\. 2026\. Obvykle vychází každý měsíc\.$/
   );
+});
+
+test("the text holds fixed dates, so a later run does not rewrite the issue", () => {
+  const dates = one("uzis-nr-01-06", "Tue, 01 Dec 2026 06:05:59 GMT");
+  assert.deepEqual(
+    overdueSources(dates, at("2027-01-06T07:00:00Z")),
+    overdueSources(dates, at("2027-02-20T07:00:00Z"))
+  );
+});
+
+test("a source that cannot be probed falls back to the last downloaded file", () => {
+  // ÚZIS did not answer from GitHub for days in December 2026; a long outage must still surface.
+  const kept = { "uzis-nr-01-06": { lastModified: "Tue, 01 Dec 2026 06:05:59 GMT" } };
+  assert.deepEqual(overdueSources(new Map(), at("2027-01-05T06:00:00Z"), kept), []);
+  assert.deepEqual(overdueSources(new Map(), at("2027-01-06T07:00:00Z"), kept), [
+    "`uzis-nr-01-06`: novější soubor teď nejde ověřit, poslední stažený je z 1. 12. 2026. Obvykle vychází každý měsíc.",
+  ]);
+});
+
+test("a probed date wins over the last downloaded one", () => {
+  const kept = { "uzis-nr-01-06": { lastModified: "Tue, 01 Dec 2026 06:05:59 GMT" } };
+  const fresh = one("uzis-nr-01-06", "Fri, 01 Jan 2027 06:05:59 GMT");
+  assert.deepEqual(overdueSources(fresh, at("2027-01-06T07:00:00Z"), kept), []);
+});
+
+test("the fallback for e-recept reads its year files", () => {
+  const kept = {
+    "sukl-erecept-vydej-2025": { lastModified: "Tue, 25 Aug 2026 10:56:34 GMT" },
+    "sukl-erecept-vydej-2026": { lastModified: "Mon, 09 Nov 2026 17:56:14 GMT" },
+  };
+  assert.deepEqual(overdueSources(new Map(), at("2026-12-20T17:00:00Z"), kept), []);
+  const late = overdueSources(new Map(), at("2026-12-20T18:00:00Z"), kept);
+  assert.equal(late.length, 1);
+  assert.match(late[0]!, /^`sukl-erecept-vydej`: .* z 9\. 11\. 2026\./);
 });
 
 test("e-recept counts the newest of its year files, so January does not cry wolf", () => {

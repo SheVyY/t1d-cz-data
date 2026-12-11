@@ -2,6 +2,7 @@
 // a new `Archiv/` folder. Why: every January ÚZIS moves a year into a new file and nothing else
 // announces it. Years are never listed here, so 2027, 2028 and later are found the same way.
 import { z } from "zod";
+import { LAG_DAYS } from "./refresh-lag.ts";
 import { archiveIds } from "./source-family.ts";
 
 const LISTING_HOST = "datanzis.uzis.gov.cz";
@@ -67,6 +68,8 @@ export function missingVzpYear(ids: readonly string[], today: Date): number | nu
 /** What the watch found, in the order the issue shows it. */
 export type WatchFindings = {
   problems: readonly string[];
+  /** Newer upstream files held back by a deferred refresh for more than `LAG_DAYS` days. */
+  waiting: readonly string[];
   overdue: readonly string[];
   revised: readonly string[];
   unknown: readonly string[];
@@ -81,6 +84,13 @@ export function renderWatchIssue(f: WatchFindings): string | null {
       "## Zdroj neodpovídá",
       f.problems.map((p) => `- ${p}`).join("\n"),
       "Data z těchto zdrojů se dnes neověřila. Ostatní zdroje se zkontrolovaly normálně.\n\n- [ ] Otevřít adresu v prohlížeči. Pokud se soubor přesunul, opravit `url` v `sources.json`."
+    );
+  }
+  if (f.waiting.length > 0) {
+    parts.push(
+      `## Nová data čekají déle než ${LAG_DAYS} dní`,
+      f.waiting.map((line) => `- ${line}`).join("\n"),
+      "Obnova dat čeká, dokud neodpoví zdroje z části Zdroj neodpovídá. Proběhne sama, až odpoví.\n\n- [ ] Pokud výpadek trvá, kontaktovat správce zdroje, který neodpovídá."
     );
   }
   if (f.overdue.length > 0) {

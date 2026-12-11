@@ -91,6 +91,22 @@ test("the watchdog checks that both scheduled checks are enabled and recently ra
   assert.match(text, /gh issue close/, "the watchdog issue closes itself when healthy");
 });
 
+test("the watchdog finds the monthly full refresh by the names refresh-data.yml gives it", async () => {
+  // Why: the watchdog matches the run title and the download step by name. A rename on one side
+  // alone would report a missing full refresh every month, or never report one.
+  const watchdog = await read("watchdog.yml");
+  const refresh = await read("refresh-data.yml");
+  const fullTitle = /FULL_TITLE: "([^"]+)"/.exec(watchdog)?.[1];
+  const step = /REFRESH_STEP: "([^"]+)"/.exec(watchdog)?.[1];
+  assert.ok(fullTitle && step, "the watchdog names the full refresh run and its download step");
+  assert.match(refresh, new RegExp(`^run-name: .*&& '${fullTitle}' \\|\\| '`, "m"));
+  const stepBlock = new RegExp(`- name: ${step}\\n\\s+id: refresh\\n`);
+  assert.match(refresh, stepBlock, "the step is the gated download step with id refresh");
+  assert.match(watchdog, /select\(\.display_title == env\.FULL_TITLE\)/);
+  assert.match(watchdog, /select\(\.name == env\.REFRESH_STEP\) \| \.conclusion/);
+  assert.match(watchdog, /--paginate/, "a month has more than 100 runs");
+});
+
 test("an unreachable source ends the probe early and holds the refresh back", async () => {
   // On 11. 12. 2026 the probe ran 37 minutes against a dead server, then a refresh failed on it.
   const text = await read("refresh-data.yml");

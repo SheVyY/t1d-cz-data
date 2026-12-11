@@ -254,7 +254,7 @@ Sources change data without notice. The repository notices on its own, but chang
 | Every 6 hours         | A short check asks whether ÚZIS, CZSO, VZP or SÚKL changed anything. If so, it rebuilds the tables and opens a pull request that summarizes what differs. |
 | 1st of the month      | Every live source is downloaded again, in case a source fixed a file in a way the regular check cannot see.                                               |
 | Every Monday          | The cited laws and insurer pages are read again. New wording opens an issue.                                                                              |
-| Every day             | A watchdog confirms the checks really run. If they stop, it opens an issue.                                                                               |
+| Every day             | A watchdog confirms the checks and the monthly full refresh really run. If they stop, it opens an issue.                                                  |
 | When something is off | A new file, an unreachable source, an error or a run that did not finish opens an issue. The issue closes itself once everything matches again.           |
 
 **What needs a person:** approving a pull request, deciding about a new file from a source, and rewriting the prevention fund overview of the 7 insurers each January ([steps, in Czech](./data/README.md#lednová-revize)).

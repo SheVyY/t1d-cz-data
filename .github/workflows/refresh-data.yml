@@ -1,4 +1,7 @@
 name: Kontrola a aktualizace dat ÚZIS a VZP
+# Název běhu podle druhu: watchdog.yml podle něj pozná měsíční plnou obnovu. run-name nečte env,
+# proto podmínka opakuje FULL_REFRESH (hlídá tests/pipeline/workflow-schedule.test.ts).
+run-name: ${{ (inputs.force_refresh == true || github.event.schedule == '23 7 1 * *') && 'Plná obnova dat' || 'Kontrola zdrojů' }}
 
 on:
   schedule:
