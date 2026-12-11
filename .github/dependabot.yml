@@ -31,7 +31,7 @@ updates:
         patterns:
           - "*"
 
-  # Python tool for the CI data package check; the file pins every package by hash.
+  # Python tools for CI (Frictionless, zizmor); the files pin every package by hash.
   - package-ecosystem: "pip"
     directory: "/.github/requirements"
     schedule:

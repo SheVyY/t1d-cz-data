@@ -28,19 +28,29 @@ jobs:
           persist-credentials: false
 
       # Workflow checks run first: they take seconds and stop a broken workflow before the long suite.
-      # Docker tags can move, so the image is pinned by digest (the image bundles shellcheck).
+      # The repository allows only listed actions, so both linters come as pinned downloads checked
+      # against a hash instead of third-party actions. shellcheck is preinstalled on the runner.
       - name: Kontrola workflow (actionlint + shellcheck)
-        uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
-        with:
-          args: -color
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl --proto '=https' --tlsv1.2 -sSfL -o "$archive" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  $archive" | sha256sum --check --strict --quiet
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
 
-      # The action installs zizmor from wheels pinned by hash; online audits read only public data.
+      # Online audits read only public data with the job's read-only token.
       - name: Bezpečnost workflow (zizmor)
-        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-        with:
-          version: 1.33.1
-          advanced-security: false
-          annotations: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/zizmor"
+          "$RUNNER_TEMP/zizmor/bin/pip" install --quiet --disable-pip-version-check \
+            --require-hashes --no-deps -r .github/requirements/zizmor.txt
+          "$RUNNER_TEMP/zizmor/bin/zizmor" --format=github .
 
       - uses: ./.github/actions/setup-node-pnpm
 
