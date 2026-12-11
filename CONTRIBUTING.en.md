@@ -38,6 +38,7 @@ pnpm validate       # tests + coverage floor + TypeScript + Prettier + knip (abo
 - **When you add or move a chart:** list it in `visualizations/charts.json` (topic, chart form and why) and run `pnpm sync:docs`. The table in `visualizations/README.md` and the tab counts on the website are generated from it. A new chart takes the next free number.
 - **Live check of laws and external facts:** run `pnpm verify:sources` (it checks the current wording and the cited sections on `e-sbirka.gov.cz` and EUR-Lex, and the content of key external pages).
 - **Secret scan:** if you have `gitleaks` installed, you can run `pnpm scan:secrets` (optional; CI always runs it).
+- **Workflow and data package checks:** if you have `actionlint`, `shellcheck`, `zizmor` and `frictionless` installed, run `pnpm lint:actions` and `pnpm check:datapackage` (optional; the pre-push hook runs them on its own, CI always runs them). You can install them with, for example, `brew install actionlint shellcheck`, `uv tool install zizmor` and `uv tool install frictionless`.
 
 > **Note on issue history:** Issue and Pull Request numbers up to `#29` cited in older `CHANGELOG.md`, `DATA_CHANGELOG.md`, and documentation entries refer to private pre-release history before public release `v1.0.0`.
 
@@ -64,7 +65,7 @@ Every contribution goes through automated CI checks and a manual review by the m
 2. **Safe runs for forks:** automated tests for external PRs run with `read` permission only, without access to secrets, and with GitHub Actions pinned to a 40-character SHA.
 3. **Only official Czech public sources:** `sources.json` and the HTTPS allowlist in `src/safe-fetch.ts` contain only official domains of Czech authorities and insurers (`datanzis.uzis.gov.cz`, `data.mzcr.cz`, `data.csu.gov.cz`, `www.vzp.cz`, `media.vzpstatic.cz`, `opendata.sukl.gov.cz`).
 4. **Polite downloads:** every new source needs a defined `fetchPolicy` (`immutable`, `yearly`, `quarterly` or `monthly`), must support conditional headers (`ETag` / `If-Modified-Since`) and must keep a delay between requests.
-5. **No raw data or personal data in Git:** downloaded `.csv.gz` and `.xlsx` files and the local SQLite database belong only in `.local/` (listed in `.gitignore`). On every PR, CI runs `gitleaks`, CodeQL SAST and `tests/quality/data-quality.test.ts` (privacy and `< 5` small-cell checks). See [`tests/README.md`](./tests/README.md) for the test suite layout.
+5. **No raw data or personal data in Git:** downloaded `.csv.gz` and `.xlsx` files and the local SQLite database belong only in `.local/` (listed in `.gitignore`). On every PR, CI runs `gitleaks`, `actionlint`, `zizmor`, `frictionless`, CodeQL SAST and `tests/quality/data-quality.test.ts` (privacy and `< 5` small-cell checks). See [`tests/README.md`](./tests/README.md) for the test suite layout.
 6. **Method and writing rules:**
    - Never add up unique patients (`rok_kod_vek`, `rok_kod_doklad_diagnoza`, `pocet_pacientu`) across different codes, medicines or procedures.
    - Never add rankings of specific clinics or treatment advice.

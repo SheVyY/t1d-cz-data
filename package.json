@@ -32,6 +32,8 @@
     "format:check": "prettier --check .",
     "knip": "knip",
     "scan:secrets": "gitleaks git --no-banner --redact",
+    "lint:actions": "actionlint && zizmor --no-progress .",
+    "check:datapackage": "frictionless validate data/datapackage.json",
     "validate": "node --test --test-concurrency=2 --experimental-test-coverage --test-coverage-exclude='tests/**' --test-coverage-lines=97 --test-coverage-branches=85 --test-coverage-functions=93 'tests/**/*.test.ts' && tsc --noEmit && tsc -p tsconfig.edge.json && prettier --check . && knip --no-progress",
     "validate:quiet": "node --test --test-concurrency=2 --test-reporter=dot --experimental-test-coverage --test-coverage-exclude='tests/**' --test-coverage-lines=97 --test-coverage-branches=85 --test-coverage-functions=93 'tests/**/*.test.ts' && tsc --noEmit && tsc -p tsconfig.edge.json && prettier --check . && knip --no-progress",
     "mcp:stdio": "node scripts/mcp-server.ts --stdio",

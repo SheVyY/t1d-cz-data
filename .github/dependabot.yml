@@ -30,3 +30,19 @@ updates:
       github-actions:
         patterns:
           - "*"
+
+  # Python tools for CI (Frictionless, zizmor); the files pin every package by hash.
+  - package-ecosystem: "pip"
+    directory: "/.github/requirements"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    open-pull-requests-limit: 1
+    groups:
+      python-tools:
+        patterns:
+          - "*"

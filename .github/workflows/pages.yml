@@ -227,7 +227,7 @@ jobs:
           BASE="${PAGE_URL%/}"
           for asset in "docs/${CSS_FILE}" "docs/${JS_FILE}" ".well-known/security.txt"; do
             code=""
-            for attempt in 1 2 3 4 5; do
+            for _ in 1 2 3 4 5; do
               code=$(curl -sS -o /dev/null -w '%{http_code}' "${BASE}/${asset}") || true
               if [ "$code" = "200" ]; then
                 break
@@ -248,7 +248,7 @@ jobs:
               exit 1
             fi
             actual=""
-            for attempt in 1 2 3 4 5; do
+            for _ in 1 2 3 4 5; do
               actual=$(curl -fsSL "${BASE}/${rel}" | sha256sum | awk '{print $1}') || true
               if [ "$actual" = "$expected" ]; then
                 break

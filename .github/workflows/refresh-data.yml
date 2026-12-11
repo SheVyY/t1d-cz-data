@@ -382,6 +382,8 @@ jobs:
           TITLE: "[refresh]: Automatická aktualizace dat selhala: zkontrolovat zdroje ÚZIS / ČSÚ / VZP / SÚKL"
         run: |
           # The failed step tells where to look: a source, the build, the checks or the PR.
+          # $job is a jq variable, so the single quotes must keep the shell from expanding it.
+          # shellcheck disable=SC2016
           FAILED=$(gh run view "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json jobs \
             --jq '[.jobs[] | .name as $job | .steps[]? | select(.conclusion == "failure" or .conclusion == "cancelled") | "- \($job): \(.name)"] | join("\n")' || true)
           EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \

@@ -82,12 +82,12 @@ jobs:
             echo "upload_db=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: steps.scope.outputs.run_scan == 'true'
         with:
           languages: javascript-typescript
 
-      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: steps.scope.outputs.run_scan == 'true'
         with:
           category: "/language:javascript-typescript"
@@ -98,6 +98,8 @@ jobs:
       - name: Verify local SARIF results (always fail build on CodeQL errors)
         if: steps.scope.outputs.run_scan == 'true'
         run: |
+          # The single quotes hold JavaScript for node, not shell, so nothing in them should expand.
+          # shellcheck disable=SC2016
           node -e '
             const fs = require("node:fs");
             const path = require("node:path");
