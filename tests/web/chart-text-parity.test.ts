@@ -227,3 +227,57 @@ test("single-year chart titles (including 07, 16, and 20) match the latest year 
     assert.ok(checked.includes(required), `single-year parity test must cover ${required}`);
   }
 });
+
+// Two child counts sit side by side on the page (5 193 and 5 100). Each must carry its
+// definition and match t1d-ndr-strict-insulin-only, or readers see two numbers for one group.
+test("both youth counts on the web and in the READMEs match the NDR table and name their definition", async () => {
+  const { rows } = JSON.parse(
+    await readFile(path.join(ROOT, "data", "processed", "t1d-ndr-strict-insulin-only.json"), "utf8")
+  ) as {
+    rows: Array<{
+      year: number;
+      age_band: string;
+      sex: string;
+      patients: number;
+      insulin_only_patients: number;
+    }>;
+  };
+  const year = Math.max(...rows.map((r) => r.year));
+  const youth = rows.find((r) => r.year === year && r.age_band === "0-19" && r.sex === "all");
+  assert.ok(youth, `no 0-19 row for ${year}`);
+  const oneYear = youth.insulin_only_patients;
+  const strict = youth.patients;
+  const cs = (n: number) => n.toLocaleString("cs-CZ").replace(/ /g, " ");
+  const en = (n: number) => n.toLocaleString("en-US");
+  // Tags, &nbsp; and line wraps differ between pages; the quotes compare plain text.
+  const flat = async (rel: string) =>
+    (await readFile(path.join(ROOT, rel), "utf8"))
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;| /g, " ")
+      .replace(/\s+/g, " ");
+
+  const expected: Array<[string, string[]]> = [
+    [
+      "docs/index.html",
+      [
+        `n = ${cs(oneYear)} jen na inzulinu v roce ${year}`,
+        `z toho ${cs(strict)} dětí a mládeže 0–19 let`,
+        `Děti (${cs(strict)} v přísné kohortě, ${cs(oneYear)} jen na inzulinu v roce ${year})`,
+      ],
+    ],
+    [
+      "docs/en/index.html",
+      [
+        `n = ${en(oneYear)} insulin-only in ${year}`,
+        `including ${en(strict)} youth aged 0–19`,
+        `(${en(strict)} strict; ${en(oneYear)} insulin-only in ${year})`,
+      ],
+    ],
+    ["README.md", [`n = ${cs(oneYear)} v roce ${year}`]],
+    ["README.en.md", [`n = ${en(oneYear)} in ${year}`, `**${en(strict)}** in the strict cohort`]],
+  ];
+  for (const [rel, quotes] of expected) {
+    const doc = await flat(rel);
+    for (const quote of quotes) assert.ok(doc.includes(quote), `${rel} should say "${quote}"`);
+  }
+});
