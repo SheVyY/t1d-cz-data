@@ -82,6 +82,7 @@ export function openPickerSheet({ selectEl, title, isEn, normQuery, triggerEl, o
     let count = 0;
 
     const appendOpt = (opt) => {
+      if (opt.hidden) return;
       const text = (opt.textContent || "").trim();
       const meta = opt.getAttribute("data-meta") || "";
       if (q && !normQuery(`${text} ${meta} ${opt.value}`).includes(q)) return;

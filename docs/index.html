@@ -297,16 +297,54 @@
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Prozkoumat grafy ↓</a>
             <button type="button" class="btn-secondary" data-cite-modal-open>Citovat data</button>
-            <a class="dl-link" href="../data/excel/t1d-cz-prehled.xlsx" download>
-              Excel přehled (20 listů)
-            </a>
           </div>
+          <nav class="audience-router" aria-labelledby="audience-router-title" data-audience-router>
+            <p id="audience-router-title" class="router-title">Kde začít</p>
+            <ul>
+              <li>
+                <span class="router-who">Pro rodiče</span>
+                <span class="router-links">
+                  <a href="#rychlost-zachyt">Senzor a pumpa po diagnóze</a>
+                  <a href="#sekce-kraje">Pumpy u dětí podle krajů</a>
+                  <a href="./pomucky.html#cgm-kalkulacka">Kolik doplatíte za senzor</a>
+                </span>
+              </li>
+              <li>
+                <span class="router-who">Pro média</span>
+                <span class="router-links">
+                  <a href="#sekce-prevalence">Kolik lidí má diabetes 1. typu</a>
+                  <a href="#sekce-trendy">Senzory a pumpy v čase</a>
+                  <a href="./metodika.html#pro-media">Jak data citovat</a>
+                </span>
+              </li>
+              <li>
+                <span class="router-who">Pro lékaře</span>
+                <span class="router-links">
+                  <a href="#prechod">Přechod do dospělé péče</a>
+                  <a href="#sekce-dka">Hospitalizace pro ketoacidózu</a>
+                  <a href="#sekce-prevence">Preventivní vyšetření</a>
+                </span>
+              </li>
+              <li>
+                <span class="router-who">Ke stažení</span>
+                <span class="router-links">
+                  <span class="router-dl"
+                    ><a href="../data/excel/t1d-cz-prehled.xlsx" download
+                      >Excel přehled (20 listů)</a
+                    >, <span class="router-note">hlavní tabulky k rychlému čtení</span></span
+                  >
+                  <span class="router-dl"
+                    ><a href="../data/excel/t1d-cz-data.xlsx" download>Kompletní Excel (51 listů)</a
+                    >, <span class="router-note">všechny tabulky pro vlastní výpočty</span></span
+                  >
+                </span>
+              </li>
+            </ul>
+          </nav>
           <p class="meta-strip">
-            MKN-10 <code>E10</code> · 118,30 mil. vstupních řádků · Ochrana
-            <code>&lt;&nbsp;5</code> SDC · Bez osobních údajů ·
-            <a href="./metodika.html#pro-media">Pro média</a> ·
-            <a href="./metodika.html#slovnicek">Slovníček</a> ·
-            <a href="../data/excel/t1d-cz-data.xlsx" download>Excel (51 listů)</a>
+            Diabetes 1. typu (diagnóza <code>E10</code>) · 118,30 mil. vstupních řádků z veřejných
+            registrů · Počty pod 5 skryté kvůli soukromí · Bez osobních údajů ·
+            <a href="./metodika.html#slovnicek">Slovníček pojmů</a>
           </p>
         </div>
 
@@ -330,14 +368,14 @@
                 <dd class="plate-sub">kraje 40–70&nbsp;% (2015: 24,3&nbsp;%)</dd>
               </div>
               <div class="plate-cell">
-                <dt>Přísný odhad T1D</dt>
+                <dt>Lidé s diabetem 1. typu</dt>
                 <dd class="plate-val">34&nbsp;294</dd>
-                <dd class="plate-sub">15letá kohorta NDR vs. 66&nbsp;418 E10</dd>
+                <dd class="plate-sub">přísný odhad (s kódem E10: 66&nbsp;418)</dd>
               </div>
               <div class="plate-cell">
-                <dt>Akutní DKA (E10.1)</dt>
+                <dt>Ketoacidóza (DKA)</dt>
                 <dd class="plate-val">971</dd>
-                <dd class="plate-sub">hospitalizací/rok (395 u mládeže 0–19)</dd>
+                <dd class="plate-sub">hospitalizací za rok (395 u mládeže 0–19)</dd>
               </div>
             </dl>
             <figure class="plate-spark">
@@ -424,8 +462,8 @@
             <span class="finding-kicker">Dětské pumpy podle kraje</span>
             <span class="finding-num">40–70 %</span>
             <span class="finding-text"
-              >Rozpětí u dětí 0–19 let (13 zveřejněných krajů; Karlovarský skryt pod &lt; 5 SDC).
-              Tato data kvalitu péče neměří; rozdíl může odrážet rozložení center i volbu
+              >Rozpětí u dětí 0–19 let (13 zveřejněných krajů; Karlovarský skrytý kvůli ochraně
+              soukromí). Tato data kvalitu péče neměří; rozdíl může odrážet rozložení center i volbu
               rodin.</span
             >
             <a class="finding-jump" href="#sekce-kraje">Zobrazit graf ↓</a>
@@ -550,8 +588,9 @@
               <h3>Proč v Česku koluje dvojnásobné číslo lidí s T1D</h3>
               <p>
                 Pod kódem <code>E10</code> se vykazuje i část pacientů s diabetem 2. typu na
-                inzulinu (podle ÚZIS OIS-14-41 má 53,7 % osob pod E10 u diabetologů i diagnózu E11).
-                Přísná 15letá léková kohorta NDR čistě na inzulinu bez A10B ukazuje
+                inzulinu (podle ÚZIS OIS-14-41 má 53,7 % osob pod E10 u diabetologů i diagnózu E11,
+                tedy diabetes 2. typu). Když se započítají jen lidé, kteří se léčí výhradně
+                inzulinem a od roku 2010 nedostali žádný jiný lék na cukrovku, vychází
                 <strong>34 294</strong>
                 osob (z toho 5 100 dětí a mládeže 0–19 let); citované odhady leží mezi 33,2 a 38,6
                 tisíci (orientační pásmo 32–42 tisíc s rezervou pro dospělé mimo přísnou definici,

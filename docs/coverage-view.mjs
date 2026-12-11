@@ -1,5 +1,6 @@
 // Renders "what insurance covers" on the devices pages from the shared logic, so the web list says
 // exactly what the printable Excel sheet says. DOM APIs only: catalog text is never parsed as HTML.
+import { cgmCopayAnswer, summarizeCgmAnnualCopay } from "./cgm-copay-summary.mjs";
 import {
   COVERAGE_FIELD_LABELS,
   coverageAsOf,
@@ -55,5 +56,21 @@ export function renderCoverageSummary(root, rows, lang = "cs") {
       return li;
     })
   );
+  return true;
+}
+
+/**
+ * Fills the one-sentence CGM copay answer above the coverage block: bold lead, the figures, then a
+ * link to the calculator. Returns false and keeps the static fallback when no sensor is covered.
+ */
+export function renderCgmCopayAnswer(target, rows, lang = "cs") {
+  const answer = cgmCopayAnswer(summarizeCgmAnnualCopay(rows), lang === "en" ? "en" : "cs");
+  if (!target || !answer) return false;
+  const lead = document.createElement("strong");
+  lead.textContent = answer.lead;
+  const link = document.createElement("a");
+  link.href = "#cgm-kalkulacka";
+  link.textContent = answer.link;
+  target.replaceChildren(lead, ` ${answer.body} ${answer.before}`, link, answer.after);
   return true;
 }

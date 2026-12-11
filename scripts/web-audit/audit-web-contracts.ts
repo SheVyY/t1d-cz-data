@@ -152,8 +152,17 @@ export function assertSnapContract(
   } else if (target.kind === "devices") {
     assert.equal(snap.vzpRows, counts.activeCgmCount, `${name}: VZP active CGM row count mismatch`);
     assert.ok(snap.changelogRows >= 1, `${name}: expected VZP changelog rows`);
-    const expectedCur = target.lang === "en" ? "CZK" : "Kč";
-    assert.ok(snap.calcText.includes(expectedCur), `${name}: calc missing ${expectedCur}`);
+    // No sensor is preselected: an untouched calculator shows the prompt, a chosen one shows money.
+    if (snap.calcSensor === "") {
+      assert.match(
+        snap.calcVerdict,
+        /^(Vyberte senzor|Choose a sensor)/,
+        `${name}: calc prompt missing`
+      );
+    } else {
+      const expectedCur = target.lang === "en" ? "CZK" : "Kč";
+      assert.ok(snap.calcText.includes(expectedCur), `${name}: calc missing ${expectedCur}`);
+    }
     if (vp.width < 768) {
       assert.equal(snap.vzpCards, counts.activeCgmCount, `${name}: mobile VZP card count mismatch`);
     } else if (vp.width < 960) {

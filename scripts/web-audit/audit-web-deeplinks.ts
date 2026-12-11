@@ -62,6 +62,7 @@ export async function runWave2DeepLinkChecks(
             const doc = (globalThis as unknown as BrowserEnv).document;
             return (
               doc.getElementById("calc-sensor")?.value === code &&
+              (doc.querySelector(".calc-results")?.textContent || "").includes("Kč") &&
               doc.querySelector(".devices-workspace")?.getAttribute("data-mobile-pane") ===
                 "calculator"
             );
@@ -93,6 +94,46 @@ export async function runWave2DeepLinkChecks(
           undefined,
           { timeout: 15000 }
         );
+      },
+    },
+    {
+      // The hero router links to charts outside the default tab; a repeat click on the same
+      // hash fires no hashchange, so it is checked after the tab hid the chart again.
+      label: "router/hidden-tab-390x844",
+      url: `${baseUrl}/docs/index.html`,
+      vp: { width: 390, height: 844, hasTouch: true, isMobile: true },
+      assertFn: async (page: AuditPage) => {
+        // Runs in the browser, so it takes its input as an argument, not from a closure.
+        const sectionShown = (want: boolean) => {
+          const doc = (globalThis as unknown as BrowserEnv).document;
+          const sec = doc.getElementById("rychlost-zachyt")?.closest("section.chart-section");
+          return Boolean(sec) && !(sec as unknown as { hidden: boolean }).hidden === want;
+        };
+        // Wrapped router links must not cover each other, or a tap opens the neighbour.
+        const routerIssues = await page.evaluate<string[]>(`(() => {
+          const boxes = [...document.querySelectorAll("nav.audience-router a")].map((a) => ({
+            t: a.textContent.trim().slice(0, 24),
+            r: a.getBoundingClientRect(),
+          }));
+          const out = [];
+          for (const [i, a] of boxes.entries()) {
+            if (a.r.height < 43.5) out.push(a.t + " h=" + Math.round(a.r.height));
+            for (const b of boxes.slice(i + 1)) {
+              const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+              const y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+              if (x > 0.5 && y > 0.5) out.push(a.t + " / " + b.t);
+            }
+          }
+          return out;
+        })()`);
+        assert.deepEqual(routerIssues, [], "router links: small or overlapping tap areas");
+        const link = 'nav.audience-router a[href="#rychlost-zachyt"]';
+        await page.click(link);
+        await page.waitForFunction(sectionShown, true, { timeout: 10000 });
+        await page.click('.chart-tab[data-chart-group="featured"]');
+        await page.waitForFunction(sectionShown, false, { timeout: 5000 });
+        await page.click(link);
+        await page.waitForFunction(sectionShown, true, { timeout: 10000 });
       },
     },
     {

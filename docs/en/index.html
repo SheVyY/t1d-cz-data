@@ -290,15 +290,54 @@
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Explore charts ↓</a>
             <button type="button" class="btn-secondary" data-cite-modal-open>Cite dataset</button>
-            <a class="dl-link" href="../../data/excel/t1d-cz-prehled.xlsx" download>
-              Excel overview (20 sheets)
-            </a>
           </div>
+          <nav class="audience-router" aria-labelledby="audience-router-title" data-audience-router>
+            <p id="audience-router-title" class="router-title">Where to start</p>
+            <ul>
+              <li>
+                <span class="router-who">For parents</span>
+                <span class="router-links">
+                  <a href="#rychlost-zachyt">Sensor and pump after diagnosis</a>
+                  <a href="#sekce-kraje">Child pumps by region</a>
+                  <a href="./devices.html#cgm-kalkulacka">What you pay for a sensor</a>
+                </span>
+              </li>
+              <li>
+                <span class="router-who">For press</span>
+                <span class="router-links">
+                  <a href="#sekce-prevalence">How many people have type 1 diabetes</a>
+                  <a href="#sekce-trendy">Sensors and pumps over time</a>
+                  <a href="./methodology.html#press">How to cite the data</a>
+                </span>
+              </li>
+              <li>
+                <span class="router-who">For clinicians</span>
+                <span class="router-links">
+                  <a href="#prechod">Transition to adult care</a>
+                  <a href="#sekce-dka">Hospital stays for ketoacidosis</a>
+                  <a href="#sekce-prevence">Preventive checks</a>
+                </span>
+              </li>
+              <li>
+                <span class="router-who">Downloads</span>
+                <span class="router-links">
+                  <span class="router-dl"
+                    ><a href="../../data/excel/t1d-cz-prehled.xlsx" download
+                      >Excel overview (20 sheets)</a
+                    >, <span class="router-note">main tables for a quick read</span></span
+                  >
+                  <span class="router-dl"
+                    ><a href="../../data/excel/t1d-cz-data.xlsx" download>Full Excel (51 sheets)</a
+                    >, <span class="router-note">every table, for your own analysis</span></span
+                  >
+                </span>
+              </li>
+            </ul>
+          </nav>
           <p class="meta-strip">
-            ICD-10 <code>E10</code> · 118.30M source rows · <code>&lt;&nbsp;5</code> SDC · No
-            personal data · <a href="./methodology.html#press">Press</a> ·
-            <a href="./methodology.html#glossary">Glossary</a> ·
-            <a href="../../data/excel/t1d-cz-data.xlsx" download>Full Excel (51 sheets)</a>
+            Type 1 diabetes (diagnosis code <code>E10</code>) · 118.30M source rows from public
+            registers · Counts under 5 hidden for privacy · No personal data ·
+            <a href="./methodology.html#glossary">Glossary</a>
           </p>
         </div>
 
@@ -320,14 +359,14 @@
                 <dd class="plate-sub">regions 40–70% (2015: 24.3%)</dd>
               </div>
               <div class="plate-cell">
-                <dt>Strict all-age T1D</dt>
+                <dt>People with type 1 diabetes</dt>
                 <dd class="plate-val">34,294</dd>
-                <dd class="plate-sub">15-yr NDR cohort vs. 66,418 E10</dd>
+                <dd class="plate-sub">strict estimate (code E10: 66,418)</dd>
               </div>
               <div class="plate-cell">
-                <dt>Acute DKA (E10.1)</dt>
+                <dt>Ketoacidosis (DKA)</dt>
                 <dd class="plate-val">971</dd>
-                <dd class="plate-sub">inpatient episodes/yr (395 ages 0–19)</dd>
+                <dd class="plate-sub">hospital stays a year (395 ages 0–19)</dd>
               </div>
             </dl>
             <figure class="plate-spark">
@@ -414,9 +453,9 @@
             <span class="finding-kicker">Pediatric pumps by region</span>
             <span class="finding-num">40–70%</span>
             <span class="finding-text"
-              >Range across 13 published Czech regions (Karlovy Vary suppressed under &lt; 5 SDC).
-              These data do not measure quality of care; differences may reflect center locations as
-              well as family choices.</span
+              >Range across 13 published Czech regions (Karlovy Vary hidden for privacy). These data
+              do not measure quality of care; differences may reflect center locations as well as
+              family choices.</span
             >
             <a class="finding-jump" href="#sekce-kraje">View chart ↓</a>
           </li>
@@ -541,10 +580,11 @@
               <p>
                 Billing code <code>E10</code> also captures insulin-treated type 2 diabetes: per
                 official ÚZIS summary OIS-14-41, 53.7% of diabetology patients billed under E10 also
-                carry an E11 diagnosis. A strict 15-year insulin-only NDR cohort without A10B yields
-                <strong>34,294</strong> people (including 5,100 youth aged 0–19); cited point
-                estimates span 33.2k–38.6k (orientational range 32k–42k with reserve for adults
-                outside the strict definition, not a statistical interval).
+                carry an E11 (type 2) diagnosis. Counting only people treated with insulin alone and
+                given no other diabetes medicine since 2010 yields <strong>34,294</strong> people
+                (including 5,100 youth aged 0–19); cited point estimates span 33.2k–38.6k
+                (orientational range 32k–42k with reserve for adults outside the strict definition,
+                not a statistical interval).
               </p>
               <a class="finding-jump" href="#sekce-prevalence">Open definitions chart ↓</a>
             </div>

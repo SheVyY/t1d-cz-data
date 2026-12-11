@@ -205,8 +205,7 @@ export function filterAndSortVzpRows(allRows, { category, query, zeroOnly, sort,
 
   const { key, dir } = sort;
   const cmpLocale = locale === "en" ? "en" : "cs";
-  const displayName = (row) =>
-    locale === "en" ? formatVzpTableDisplay(row, "en").name : String(row.name || "");
+  const displayName = (row) => formatVzpTableDisplay(row, locale).name;
   filtered.sort((a, b) => {
     let cmp = 0;
     if (key === "reimbursement_czk" || key === "max_copay_czk" || key === "annual_uhs_limit_czk") {
@@ -763,18 +762,23 @@ const KNOWN_CGM_TITLES = {
 };
 
 /**
- * Returns clean display name & subtitle for the VZP catalog table:
- * in English mode, removes Czech ALL-CAPS boilerplate using clean English titles while keeping VZP codes exact.
+ * Returns clean display name & subtitle for the VZP catalog table.
+ * Known devices lead with the product name people know; in Czech the official
+ * catalog wording stays underneath so a row can still be matched to the VZP list.
  */
 export function formatVzpTableDisplay(row, locale = "cs") {
+  const code = String(row?.vzp_code || "");
+  const known = KNOWN_CGM_TITLES[code];
   if (locale !== "en") {
+    const official = [row?.name, row?.supplement].filter(Boolean).map(String).join(", ");
+    if (known) {
+      return { name: known.cs, supplement: official ? `Název ve VZP: ${official}` : "" };
+    }
     return {
       name: String(row?.name || "-"),
       supplement: row?.supplement ? String(row.supplement) : "",
     };
   }
-  const code = String(row?.vzp_code || "");
-  const known = KNOWN_CGM_TITLES[code];
   if (known) {
     return {
       name: known.en,

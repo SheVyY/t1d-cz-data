@@ -167,19 +167,18 @@ export async function waitForTargetReady(
     return;
   }
   if (target.kind === "devices") {
-    const cur = target.lang === "en" ? "CZK" : "Kč";
     const needCards = vp.width < 768;
     await page.waitForFunction(
-      (arg: { minRows: number; cur: string; needCards: boolean }) => {
+      (arg: { minRows: number; needCards: boolean }) => {
         const doc = (globalThis as unknown as BrowserEnv).document;
         const rows = doc.querySelectorAll("#vzp-cgm-body tr").length;
         const ch = doc.querySelectorAll("#vzp-changelog-body tr").length;
-        const calc = (doc.querySelector(".calc-results")?.textContent || "").includes(arg.cur);
+        const calc = (doc.getElementById("calc-verdict")?.textContent || "").trim().length > 0;
         const opts = doc.querySelectorAll("#calc-sensor option").length;
         const cards = arg.needCards ? doc.querySelectorAll("#vzp-cards li").length : 1;
-        return rows >= arg.minRows && ch >= 1 && calc && opts >= 1 && cards >= 1;
+        return rows >= arg.minRows && ch >= 1 && calc && opts >= 2 && cards >= 1;
       },
-      { minRows: counts.activeCgmCount, cur, needCards },
+      { minRows: counts.activeCgmCount, needCards },
       { timeout: 15000 }
     );
     return;

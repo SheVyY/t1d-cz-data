@@ -84,6 +84,12 @@ const PRESCRIBERS = {
   en: { DIA: "diabetologist", INT: "internist", PRL: "GP", J4: "paediatric diabetologist" },
 };
 
+// Plain names for the two CGM limit groups, the same split the calculator's sensor list uses.
+const GROUP_NAMES = {
+  cs: { "05.02.05.01": "plnohodnotné CGM", "05.02.04.02": "základní CGM" },
+  en: { "05.02.05.01": "real-time CGM", "05.02.04.02": "basic CGM" },
+};
+
 const T = {
   cs: {
     notListed: "v číselníku neuvedeno",
@@ -102,11 +108,14 @@ const T = {
     limit: (v) => `společný roční limit ${v} Kč na senzory, vysílače a přijímače této skupiny`,
     noReimbursement: (n) => `${n} bez úhrady v číselníku`,
     tier2: "u některých výrobků druhá, nižší úhrada",
-    group: (label, g) => `${label}, skupina ${g || "neuvedena"}`,
+    group: (label, g) => {
+      const name = GROUP_NAMES.cs[g];
+      return name ? `${label}: ${name}, skupina ${g}` : `${label}, skupina ${g || "neuvedena"}`;
+    },
     disclaimer: (date) =>
-      `Neoficiální orientační přehled bez záruky, stav číselníku VZP k ${date}. ` +
-      "O úhradě rozhoduje pojišťovna a předepisující lékař. Jiné pojišťovny mohou mít jiné podmínky. " +
-      "Vše ověřte u své pojišťovny nebo diabetologa.",
+      `Neoficiální orientační přehled bez záruky. Výrobky a ceny jsou z číselníku VZP k ${date}, ` +
+      "roční limity stanoví zákon a platí u všech 7 pojišťoven. " +
+      "O úhradě rozhoduje pojišťovna a předepisující lékař. Vše ověřte u své pojišťovny nebo diabetologa.",
   },
   en: {
     notListed: "not listed in the price list",
@@ -126,11 +135,14 @@ const T = {
       `shared annual limit of CZK ${v} for sensors, transmitters and receivers in this group`,
     noReimbursement: (n) => `${n} with no reimbursement listed`,
     tier2: "some products have a second, lower reimbursement",
-    group: (label, g) => `${label}, group ${g || "not listed"}`,
+    group: (label, g) => {
+      const name = GROUP_NAMES.en[g];
+      return name ? `${label}: ${name}, group ${g}` : `${label}, group ${g || "not listed"}`;
+    },
     disclaimer: (date) =>
-      `Unofficial overview with no warranty, based on the VZP price list as of ${date}. ` +
-      "The insurer and the prescribing doctor decide on coverage. Other insurers may have different terms. " +
-      "Check everything with your insurer or diabetologist.",
+      `Unofficial overview with no warranty. Products and prices come from the VZP price list as of ${date}; ` +
+      "the annual limits are set by law and apply at all 7 insurers. " +
+      "The insurer and the prescribing doctor decide on coverage. Check everything with your insurer or diabetologist.",
   },
 };
 

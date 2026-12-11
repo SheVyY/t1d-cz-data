@@ -18,7 +18,7 @@ import {
 } from "./chart-responsive.mjs";
 import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
-import { renderCoverageSummary } from "./coverage-view.mjs";
+import { renderCgmCopayAnswer, renderCoverageSummary } from "./coverage-view.mjs";
 import {
   enrichDistrictRows,
   isDistrictSheetOpen,
@@ -546,6 +546,21 @@ if (chartTabButtons.length > 0) {
     }
     const target = hashTarget(window.location.hash);
     if (target) settleOnTarget(target);
+  });
+
+  // A link to the hash already in the URL fires no hashchange, so a chart hidden by a later
+  // tab switch would stay hidden. Show its group and land on it here instead.
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (!link || link.getAttribute("href") !== window.location.hash) return;
+    const m = resolveGroupForHash(window.location.hash);
+    if (!m) return;
+    const sec = m.target.closest("section.chart-section");
+    if (sec && sec.hidden && m.group) applyChartGroup(m.group, { syncUrl: true, announce: true });
+    settleOnTarget(m.target);
   });
 } else {
   for (const [el, specUrl] of charts) {
@@ -1127,7 +1142,14 @@ function populateCgmCalculator() {
     .map((r) => ({ row: r, fmt: formatCgmDeviceOption(r, LOCALE) }))
     .sort((a, b) => a.fmt.title.localeCompare(b.fmt.title, "cs"));
 
-  sensorSelect.replaceChildren();
+  // No brand is preselected: the list opens on a prompt so the page never favours one maker.
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = IS_EN ? "Choose a sensor…" : "Vyberte senzor…";
+  placeholder.hidden = true;
+  placeholder.disabled = true;
+  placeholder.defaultSelected = true;
+  sensorSelect.replaceChildren(placeholder);
   const groupOrder = ["05.02.05.01", "05.02.04.02"];
   const groupedSensors = new Map();
   for (const item of sensors) {
@@ -1153,7 +1175,7 @@ function populateCgmCalculator() {
     }
     sensorSelect.appendChild(optgroup);
   }
-  // Honor ?senzor= / ?sensor= deep-link, else default to Dexcom G7 (5016549) when present.
+  // Honor ?senzor= / ?sensor= deep-link; otherwise the placeholder stays selected.
   const urlParams = new URLSearchParams(window.location.search);
   const requestedSensor = (urlParams.get("senzor") || urlParams.get("sensor") || "").trim();
   const hasRequestedSensor =
@@ -1163,8 +1185,8 @@ function populateCgmCalculator() {
     if (devicesPane && window.matchMedia("(max-width: 767px)").matches) {
       devicesPane.setPane("calculator", { announce: false, scrollTop: false });
     }
-  } else if (sensors.some(({ row: s }) => s.vzp_code === "5016549")) {
-    sensorSelect.value = "5016549";
+  } else {
+    sensorSelect.value = "";
   }
 
   const txCountEl = document.getElementById("calc-tx-count");
@@ -1178,12 +1200,14 @@ function populateCgmCalculator() {
     }));
 
     txSelect.replaceChildren();
-    if (compatible.length === 0) {
+    if (!chosen || compatible.length === 0) {
       const naOpt = document.createElement("option");
       naOpt.value = "";
-      naOpt.textContent = IS_EN
-        ? "No separate VZP transmitter (built-in / unlisted)"
-        : "Žádný samostatný vysílač v PZT (integrovaný / bez kódu VZP)";
+      if (!chosen) naOpt.textContent = IS_EN ? "Choose a sensor first" : "Nejdřív vyberte senzor";
+      else
+        naOpt.textContent = IS_EN
+          ? "No separate VZP transmitter (built-in / unlisted)"
+          : "Žádný samostatný vysílač v PZT (integrovaný / bez kódu VZP)";
       txSelect.appendChild(naOpt);
       txSelect.value = "";
       txSelect.disabled = true;
@@ -1271,6 +1295,27 @@ function populateCgmCalculator() {
   renderCgmCalculator();
 }
 
+// Before a sensor is chosen the panel shows dashes and one hint, never a stale result.
+function renderCgmCalculatorEmpty(tierWrap) {
+  for (const id of ["calc-out-limit", "calc-out-days", "calc-out-used", "calc-out-cost"]) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = "–";
+  }
+  for (const id of ["calc-out-uhs", "calc-out-packs", "calc-out-unused", "calc-out-cost-detail"]) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = "";
+  }
+  if (tierWrap) tierWrap.hidden = true;
+  const verdictEl = document.getElementById("calc-verdict");
+  if (verdictEl) {
+    verdictEl.classList.remove("is-warn");
+    verdictEl.classList.add("is-empty");
+    verdictEl.textContent = IS_EN
+      ? "Choose a sensor to see how many days of the year the limit covers."
+      : "Vyberte senzor a uvidíte, kolik dní z roku pokryje limit.";
+  }
+}
+
 function renderCgmCalculator() {
   const sensorSelect = document.getElementById("calc-sensor");
   const txSelect = document.getElementById("calc-transmitter");
@@ -1281,7 +1326,10 @@ function renderCgmCalculator() {
   if (!sensorSelect) return;
 
   const sensor = allVzpRows.find((r) => r.vzp_code === sensorSelect.value);
-  if (!sensor) return;
+  if (!sensor) {
+    renderCgmCalculatorEmpty(tierWrap);
+    return;
+  }
   const transmitter =
     txSelect && txSelect.value
       ? allVzpRows.find((r) => r.vzp_code === txSelect.value) || null
@@ -1318,6 +1366,7 @@ function renderCgmCalculator() {
     res.totalAnnualPatientCostCzk > 0 ? Math.round(res.totalAnnualPatientCostCzk / 12) : 0;
   const verdictEl = document.getElementById("calc-verdict");
   if (verdictEl) {
+    verdictEl.classList.remove("is-empty");
     verdictEl.classList.toggle("is-warn", !res.coversFullYear || res.totalAnnualPatientCostCzk > 0);
     if (res.coversFullYear && res.totalAnnualPatientCostCzk === 0) {
       verdictEl.textContent = IS_EN
@@ -1405,6 +1454,15 @@ if (
         } catch (err) {
           console.error(err);
         }
+      }
+      try {
+        renderCgmCopayAnswer(
+          document.querySelector("[data-cgm-copay-answer]"),
+          vzp.rows,
+          IS_EN ? "en" : "cs"
+        );
+      } catch (err) {
+        console.error(err);
       }
       renderVzpRows();
       populateCgmCalculator();
@@ -2406,6 +2464,7 @@ function enhanceCustomSelect(selectEl) {
     visibleButtons = [];
 
     const appendOptionBtn = (opt) => {
+      if (opt.hidden) return false;
       const text = (opt.textContent || "").trim();
       const meta = opt.getAttribute("data-meta") || "";
       if (q && !normQuery(`${text} ${meta} ${opt.value}`).includes(q)) return false;

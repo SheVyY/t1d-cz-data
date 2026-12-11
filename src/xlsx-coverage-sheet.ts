@@ -13,6 +13,9 @@ import {
   coverageSummary,
   formatCoverageDate,
 } from "../docs/coverage-logic.mjs";
+import { cgmCopaySentence, summarizeCgmAnnualCopay } from "../docs/cgm-copay-summary.mjs";
+import type { VzpDeviceRow } from "../docs/explorer-logic.mjs";
+import { DATA_PORTAL_URL } from "./portal-constants.ts";
 import { DATASET_SCHEMAS } from "./standards.ts";
 import {
   EXCEL_COVER_SHEET_NAME,
@@ -24,6 +27,7 @@ const DEVICES_SHEET_NAME =
   DATASET_SCHEMAS.find((s) => s.name === "vzp-diabetes-devices")?.excelSheetName ?? "";
 const MUTED = "#6B7280";
 const LINK = "#0F766E";
+const CALCULATOR_URL = `${DATA_PORTAL_URL}/docs/pomucky.html#cgm-kalkulacka`;
 
 /** Column headers, copay first: that is what people ask about. */
 // Header and cells come from one field list, so a column can never shift against its title.
@@ -48,6 +52,11 @@ export function buildExcelCoverageSheet(input: readonly Record<string, unknown>[
     .map((c) => COVERAGE_CATEGORY_LABELS.cs[c])
     .join(", ");
   const ref = (name: string) => `#'${escapeExcelSheetRef(name)}'!A1`;
+  // The same computed answer as on the web page, first, because it is what a parent opens this for.
+  const answer = cgmCopaySentence(
+    summarizeCgmAnnualCopay(input as unknown as readonly VzpDeviceRow[]),
+    "cs"
+  );
   const data: Row[] = [
     span({
       value: "Co hradí pojišťovna: pomůcky pro diabetes (VZP, skupina 05)",
@@ -55,6 +64,7 @@ export function buildExcelCoverageSheet(input: readonly Record<string, unknown>[
       fontSize: 14,
       height: 24,
     }),
+    ...(answer ? [span({ value: answer, fontWeight: "bold", height: 36 })] : []),
     span({
       value: coverageDisclaimer(asOfIso, "cs"),
       fontWeight: "bold",
@@ -78,7 +88,15 @@ export function buildExcelCoverageSheet(input: readonly Record<string, unknown>[
         textColor: LINK,
         columnSpan: 3,
       },
-      ...Array.from({ length: COLUMNS - 2 }, () => null),
+      null,
+      null,
+      {
+        type: "Formula",
+        value: `HYPERLINK("${CALCULATOR_URL}", "Doplatek pro konkrétní senzor: kalkulačka na webu")`,
+        textColor: LINK,
+        columnSpan: COLUMNS - 4,
+      },
+      ...Array.from({ length: COLUMNS - 5 }, () => null),
     ],
     COVERAGE_HEADER_CS.map((value) => ({
       value,
