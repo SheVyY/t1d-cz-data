@@ -25,6 +25,7 @@ Tenké spouštěcí skripty (každý do 400 logických řádků), které propoju
 | `render-og.ts`        | `pnpm render:og`        | Vygenerování náhledových OpenGraph karet `docs/og.png` a `docs/en/og.png`                                  |
 | `sync-docs.ts`        | `pnpm sync:docs`        | Synchronizace inventárních počtů napříč dokumentací, `DATA_CHANGELOG.md` a `docs/llms.txt`                 |
 | `refresh-summary.ts`  | _(volá CI)_             | Sestaví popis automatického refresh PR a vyhodnotí varování pro koncept (Draft)                            |
+| `check-reuse.ts`      | _(volá CI)_             | Při výpadku serveru ověří bez sítě, jestli jeho poslední soubory sedí s `main`; jinak obnova počká         |
 
 ### Audity, GitHub Pages a lokální MCP
 

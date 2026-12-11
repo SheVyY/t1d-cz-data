@@ -101,6 +101,35 @@ test("refreshMode runs on change, waits while a source is down and always runs b
   assert.equal(refreshMode({ ...base, manual: true, down: ["a.example"] }), "run");
 });
 
+test("refreshMode reuses a down host's files only when an answering source changed", () => {
+  const base = { changed: true, full: false, manual: false, down: ["a.example"] };
+  const reusable = ["a.example", "b.example"];
+  assert.equal(refreshMode({ ...base, changedUp: true, reusable }), "stale");
+  assert.equal(
+    refreshMode({ ...base, changedUp: false, reusable }),
+    "defer",
+    "only the down host changed"
+  );
+  assert.equal(
+    refreshMode({ ...base, changedUp: true, reusable: ["b.example"] }),
+    "defer",
+    "host not reusable"
+  );
+  assert.equal(
+    refreshMode({ ...base, down: ["a.example", "c.example"], changedUp: true, reusable }),
+    "defer",
+    "one of two down hosts is not reusable"
+  );
+  assert.equal(
+    refreshMode({ ...base, full: true, changedUp: true, reusable }),
+    "defer",
+    "monthly run"
+  );
+  assert.equal(refreshMode({ ...base, changedUp: true }), "defer", "no reusable list");
+  assert.equal(refreshMode({ ...base, manual: true, changedUp: true, reusable }), "run");
+  assert.equal(refreshMode({ ...base, down: [], changedUp: true, reusable }), "run");
+});
+
 test("withDispatcher destroys its dispatcher after the work, and after a failure too", async () => {
   // A destroyed dispatcher refuses every new request, which is what ends a pending retry.
   const refuses = (dispatcher: RetryAgent) =>

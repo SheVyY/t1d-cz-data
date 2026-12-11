@@ -28,6 +28,7 @@ import { withDispatcher } from "../src/retrying-dispatcher.ts";
 import { safeFetchText } from "../src/safe-fetch.ts";
 import { lateRefreshes, type PendingChange } from "../src/refresh-lag.ts";
 import { overdueSources } from "../src/source-overdue.ts";
+import { reusableHosts } from "../src/stale-reuse.ts";
 import {
   canSkipMissingYear,
   SUKL_DLP_ID,
@@ -154,6 +155,8 @@ async function main(net: Net) {
     }
   );
 
+  // Hosts with a change: a stale run makes sense only when a host that answers has something new.
+  const changedHosts = new Set<string>();
   for (const { src, target, head, err } of probeResults) {
     if (!head) {
       // A new year's file does not exist in early January; that is expected, not a problem.
@@ -171,7 +174,10 @@ async function main(net: Net) {
     let mark = res.changed ? `ZMĚNA (${res.reason})` : "beze změny";
     if (src.fetchPolicy === "immutable") {
       const state = frozenArchiveState(src.sha256, prov.sources[target.key]?.sha256, res);
-      if (state === "refetch") changed.push({ id: target.key, reason: "new_pin" });
+      if (state === "refetch") {
+        changed.push({ id: target.key, reason: "new_pin" });
+        changedHosts.add(hostnameOf(target.url));
+      }
       if (state === "revised") revised.push(target.key);
       mark = {
         refetch: "NOVÝ OTISK, stáhne se znovu",
@@ -180,6 +186,7 @@ async function main(net: Net) {
       }[state];
     } else if (res.changed) {
       changed.push({ id: target.key, reason: res.reason });
+      changedHosts.add(hostnameOf(target.url));
       pending.push({
         key: target.key,
         upstream: head.lastModified,
@@ -205,15 +212,23 @@ async function main(net: Net) {
     full,
     manual: full && process.env.GITHUB_EVENT_NAME === "workflow_dispatch",
     down,
+    changedUp: [...changedHosts].some((h) => !down.includes(h)),
+    reusable: reusableHosts(catalog.sources),
   });
-  const deferred =
-    mode !== "defer"
-      ? []
-      : [
-          full
-            ? "Měsíční plná obnova se kvůli tomu odložila. Až zdroj odpoví, spustit ji ručně: Actions, Run workflow, force_refresh."
-            : "Obnova dat počká, až zdroj znovu odpoví. Změny se nepromeškají, další kontrola je najde znovu.",
-        ];
+  const deferred = {
+    run: [],
+    skip: [],
+    defer: [
+      full
+        ? "Měsíční plná obnova se kvůli tomu odložila. Až zdroj odpoví, spustit ji ručně: Actions, Run workflow, force_refresh."
+        : "Obnova dat počká, až zdroj znovu odpoví. Změny se nepromeškají, další kontrola je najde znovu.",
+    ],
+    stale: [
+      down.length === 1
+        ? `Obnova dat poběží bez ${down[0]}: jeho data zůstanou ve zveřejněné verzi, pokud jsou ověřené soubory ještě uložené. Jinak počká, až server znovu odpoví.`
+        : `Obnova dat poběží bez ${down.join(", ")}: jejich data zůstanou ve zveřejněné verzi, pokud jsou ověřené soubory ještě uložené. Jinak počká, až servery znovu odpoví.`,
+    ],
+  }[mode];
   const issue = renderWatchIssue({
     problems: [...net.breaker.problems(), ...problems, ...deferred],
     waiting: mode === "defer" ? lateRefreshes(pending, new Date()) : [],
@@ -233,6 +248,7 @@ async function main(net: Net) {
     {
       run: `\n[probe] Obnova dat proběhne (změny: ${summary}).`,
       defer: `\n[probe] Změna u ${changed.length} zdrojů, ale ${down.join(", ")} neodpovídá: obnova počká.`,
+      stale: `\n[probe] Změna u ${changed.length} zdrojů, ${down.join(", ")} neodpovídá: obnova zkusí už ověřené soubory.`,
       skip: "\n[probe] Žádný sledovaný soubor se nezměnil.",
     }[mode]
   );
@@ -240,7 +256,7 @@ async function main(net: Net) {
     const ids = changed.map((c) => c.id).join(",");
     await appendFile(
       process.env.GITHUB_OUTPUT,
-      `changed=${changed.length > 0}\nrefresh_mode=${mode}\nreasons=${summary}\nchanged_ids=${ids}\nwatch=${issue !== null}\n`
+      `changed=${changed.length > 0}\nrefresh_mode=${mode}\nreasons=${summary}\nchanged_ids=${ids}\nwatch=${issue !== null}\ndown_hosts=${down.join(",")}\n`
     );
   }
 }

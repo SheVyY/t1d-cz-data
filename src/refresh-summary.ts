@@ -27,6 +27,43 @@ export type TableChange = {
   latestYearAfter: number | null;
 };
 
+/** A source whose server did not answer, kept at the file main already publishes. */
+export type StaleSource = {
+  id: string;
+  name: string;
+  lastModified: string | null;
+  fetchedAt: string;
+};
+
+// A date as "22. 10. 2026", in Prague time so a file published after midnight keeps its day.
+// An unreadable date is shown as the source sent it rather than as "Invalid Date".
+function czDate(value: string): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString("cs-CZ", { timeZone: "Europe/Prague" });
+}
+
+function waitingIntro(hosts: readonly string[]): string {
+  const many = hosts.length > 1;
+  const names = hosts.map((h) => `\`${h}\``).join(", ");
+  return [
+    `${many ? "Servery" : "Server"} ${names} při obnově ${many ? "neodpovídaly" : "neodpovídal"}.`,
+    "Tyto zdroje zůstávají ve zveřejněné verzi, soubor sedí s otiskem SHA-256.",
+    "Jestli mezitím vyšel novější, ukáže až další obnova.",
+  ].join(" ");
+}
+
+/** Lines for sources that a stale refresh reused, with the dates readers need to judge their age. */
+export function staleSourceLines(stale: readonly StaleSource[]): string[] {
+  return stale.map((s) => {
+    const published = s.lastModified
+      ? `soubor z ${czDate(s.lastModified)}`
+      : "datum souboru neuvedeno";
+    return `- \`${s.id}\` (${s.name}): ${published}, staženo ${czDate(s.fetchedAt)}`;
+  });
+}
+
 // A table that loses this share of its rows gets a warning line in the pull request.
 const SHRINK_WARNING = 0.1;
 
@@ -189,11 +226,18 @@ function tableLine(t: TableChange): string {
   return `- \`${t.table}\`: ${rows}, nové nebo upravené ${t.rowsDiffering}${year}`;
 }
 
-/** The pull request body: warnings first, then sources, then tables. Plain Markdown, Czech. */
+/**
+ * The pull request body: warnings first, then sources a down server kept unverified, then changed
+ * sources and tables. Plain Markdown, Czech.
+ */
 export function renderRefreshSummary(
   sources: readonly SourceChange[],
   tables: readonly TableChange[],
-  staleTexts: readonly string[] = []
+  staleTexts: readonly string[] = [],
+  waiting: { hosts: readonly string[]; sources: readonly StaleSource[] } = {
+    hosts: [],
+    sources: [],
+  }
 ): string {
   const warnings = tableWarnings(tables);
   const parts = ["Automatická aktualizace ze zdrojů ÚZIS, ČSÚ, VZP a SÚKL."];
@@ -202,6 +246,13 @@ export function renderRefreshSummary(
       "## Před sloučením zkontrolovat",
       warnings.map((w) => `- ${w}`).join("\n"),
       "Může jít o opravu u zdroje, nebo o neúplný soubor. Porovnejte s webem zdroje."
+    );
+  }
+  if (waiting.sources.length > 0) {
+    parts.push(
+      "## Neověřeno, čeká na server",
+      waitingIntro(waiting.hosts),
+      staleSourceLines(waiting.sources).join("\n")
     );
   }
   parts.push(

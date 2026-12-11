@@ -6,6 +6,7 @@ import {
   diffTable,
   renderRefreshSummary,
   type SourceMeta,
+  staleSourceLines,
   staleYearTexts,
   type TableChange,
   tableWarnings,
@@ -130,4 +131,32 @@ test("renderRefreshSummary puts warnings first and never claims more than the ch
   );
   assert.doesNotMatch(body, /zero-PII|—/);
   assert.match(renderRefreshSummary([], []), /Žádný zdroj nemá nový soubor/);
+});
+
+test("renderRefreshSummary names sources a down server kept, with their dates", () => {
+  const waiting = [
+    {
+      id: "uzis-nr-04-82",
+      name: "ÚZIS NR-04-82",
+      lastModified: "Thu, 22 Oct 2026 23:30:00 GMT",
+      fetchedAt: "2026-12-02T13:03:10.886Z",
+    },
+    { id: "uzis-x", name: "X", lastModified: null, fetchedAt: "nejde přečíst" },
+  ];
+  assert.deepEqual(staleSourceLines(waiting), [
+    "- `uzis-nr-04-82` (ÚZIS NR-04-82): soubor z 23. 10. 2026, staženo 2. 12. 2026",
+    "- `uzis-x` (X): datum souboru neuvedeno, staženo nejde přečíst",
+  ]);
+  const one = renderRefreshSummary([], [], [], {
+    hosts: ["datanzis.uzis.gov.cz"],
+    sources: waiting,
+  });
+  assert.ok(one.indexOf("## Neověřeno, čeká na server") < one.indexOf("## Změněné zdroje"));
+  assert.match(one, /Server `datanzis\.uzis\.gov\.cz` při obnově neodpovídal\./);
+  assert.match(
+    renderRefreshSummary([], [], [], { hosts: ["a.cz", "b.cz"], sources: waiting }),
+    /Servery `a\.cz`, `b\.cz` při obnově neodpovídaly\./
+  );
+  assert.doesNotMatch(renderRefreshSummary([], []), /čeká na server/);
+  assert.doesNotMatch(one, /—/);
 });
