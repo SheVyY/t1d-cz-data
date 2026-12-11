@@ -463,7 +463,7 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
       ...within(["icu_days", "resuscitation_days", "pediatric_unit_days"], "intensive_days"),
     ],
     rowLines: [
-      // 2010 has 1 case of unknown age; that year every band is withheld, so the line never closes.
+      // 2010 has a small number (< 5) of unknown-age cases; that year every band is withheld, so the line never closes.
       { parts: HOSP_BAND_CASES, total: "intensive_cases", exhaustive: true },
       { parts: ["icu_days", "resuscitation_days"], total: "intensive_days", exhaustive: true },
     ],

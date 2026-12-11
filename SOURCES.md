@@ -38,7 +38,7 @@ flowchart TD
 
     subgraph OUT["3. Standardizované otevřené výstupy (CC BY 4.0)"]
         STD["Formáty pro organizace a vědce\n• UTF-8 CSV + JSON\n• Apache Parquet (.parquet)\n• Excel sešit s metodikou (.xlsx)\n• Frictionless datapackage.json\n• W3C CSVW (*.csv-metadata.json)\n• NKOD DCAT-AP-CZ (catalog.dcat.jsonld)"]
-        VIS["Veřejné výstupy a hlídač\n• reports/cz-t1d-overview.md\n• reports/vzp-monthly-diff.md\n• visualizations/*.vl.json + en/ + svg/ (26 CZ + 26 EN)\n• 4stránkový dvojjazyčný web (docs/ + docs/en/)"]
+        VIS["Veřejné výstupy a hlídač\n• reports/cz-t1d-overview.md\n• reports/vzp-monthly-diff.md\n• visualizations/*.vl.json + en/ + svg/ (28 CZ + 28 EN)\n• 4stránkový dvojjazyčný web (docs/ + docs/en/)"]
     end
 
     NDR --> POL
@@ -124,18 +124,19 @@ Automatizované stahování je navrženo tak, aby nezatěžovalo servery ÚZIS, 
 
 Lehká kontrola běží každých 6 hodin (0:17, 6:17, 12:17 a 18:17 UTC). Žádná změna u zdroje nezůstane bez reakce: buď vznikne pull request, nebo issue. Jednou měsíčně (1. den v 7:23 UTC) se navíc živé zdroje stáhnou znovu (`FETCH_FORCE=monthly`) a vše se přepočítá, i když kontrola žádnou změnu nehlásí; uzavřené roční soubory eReceptu SÚKL starší než aktuální a předchozí rok se touto pojistkou přetahují jen čtvrtletně (leden, duben, červenec, říjen), zatímco jakákoli změna hlaviček v běžné kontrole je stáhne okamžitě. To zachytí opravu souboru, u které zdroj nezmění hlavičky ani velikost, bez zbytečného opakovaného stahování stovek MB každý měsíc. Uzavřené archivy s pevným otiskem SHA-256 se znovu nestahují.
 
-| Co se u zdroje stalo                                                                                    | Reakce                                                                                                                                       |
-| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nový obsah souboru, nový měsíc nebo rok v živé sadě                                                     | Stáhne se jen změněný zdroj, přepočítá se vše a otevře se pull request se seznamem změněných zdrojů a tabulek                                |
-| Tabulka ztratí řádky nebo první či poslední rok, texty mají starý rok                                   | Pull request zůstane jako koncept (draft) s oddílem „Před sloučením zkontrolovat“                                                            |
-| Přejmenovaný sloupec, nový kód, chybějící rok, rok, který navazující tabulka ještě nemá, rozbitý soubor | Kontroly zastaví sestavení a otevře se issue, které jmenuje krok, jenž selhal                                                                |
-| Nový soubor ve složce ÚZIS (třeba archiv dalšího roku)                                                  | Issue „Kontrola zdrojů našla nové soubory…“; soubor buď přidat do `sources.json`, nebo s důvodem do `.github/archive-watch.json` (`notUsed`) |
-| Uzavřený roční archiv má u zdroje jiný obsah                                                            | Stejné issue; schválení = nový otisk `sha256` v `sources.json`, další běh archiv stáhne znovu                                                |
-| V lednu chybí závěrečný číselník VZP za minulý rok                                                      | Stejné issue s návodem přidat zdroj `vzp-pzt-RRRR`                                                                                           |
-| Zdroj je nedostupný nebo se přesunul                                                                    | Stejné issue; když zdroj znovu odpovídá a nic jiného nezbývá, issue se samo zavře                                                            |
-| Zákon nebo citovaná stránka má nové znění                                                               | Týdenní kontrola v pondělí (`verify-sources.yml`) otevře issue „[verify]: …“                                                                 |
-| Obnova selže nebo nestihne časový limit                                                                 | Issue „[refresh]: …“ jmenuje krok i hlášenou změnu; stažené soubory zůstanou v cache a issue se zavře, až obnova znovu projde                |
-| Plánované kontroly přestanou běžet (GitHub je vypne nebo vynechá)                                       | Denní hlídání (`watchdog.yml`) otevře issue „[watchdog]: …“ a zavře ho, až kontroly zase běží                                                |
+| Co se u zdroje stalo                                                                                                    | Reakce                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nový obsah souboru, nový měsíc nebo rok v živé sadě                                                                     | Stáhne se jen změněný zdroj, přepočítá se vše a otevře se pull request se seznamem změněných zdrojů a tabulek                                |
+| Tabulka ztratí řádky nebo první či poslední rok, texty mají starý rok                                                   | Pull request zůstane jako koncept (draft) s oddílem „Před sloučením zkontrolovat“                                                            |
+| Přejmenovaný sloupec, nový kód, chybějící rok, rok, který navazující tabulka ještě nemá, rozbitý soubor                 | Kontroly zastaví sestavení a otevře se issue, které jmenuje krok, jenž selhal                                                                |
+| Nový soubor ve složce ÚZIS (třeba archiv dalšího roku)                                                                  | Issue „Kontrola zdrojů našla nové soubory…“; soubor buď přidat do `sources.json`, nebo s důvodem do `.github/archive-watch.json` (`notUsed`) |
+| Uzavřený roční archiv má u zdroje jiný obsah                                                                            | Stejné issue; schválení = nový otisk `sha256` v `sources.json`, další běh archiv stáhne znovu                                                |
+| V lednu chybí závěrečný číselník VZP za minulý rok                                                                      | Stejné issue s návodem přidat zdroj `vzp-pzt-RRRR`                                                                                           |
+| Zdroj je nedostupný nebo se přesunul                                                                                    | Stejné issue; když zdroj znovu odpovídá a nic jiného nezbývá, issue se samo zavře                                                            |
+| Zákon nebo citovaná stránka má nové znění                                                                               | Týdenní kontrola v pondělí (`verify-sources.yml`) otevře issue „[verify]: …“                                                                 |
+| Obnova selže nebo nestihne časový limit                                                                                 | Issue „[refresh]: …“ jmenuje krok i hlášenou změnu; stažené soubory zůstanou v cache a issue se zavře, až obnova znovu projde                |
+| Nová data čekají na obnovu déle než 7 dní, protože jiný zdroj neodpovídá                                                | Issue o kontrole zdrojů dostane oddíl „Nová data čekají déle než 7 dní“ s datem souboru u zdroje a v datech (`src/refresh-lag.ts`)           |
+| Plánované kontroly přestanou běžet (GitHub je vypne nebo vynechá), nebo měsíční plná obnova do 2. dne v měsíci neprojde | Denní hlídání (`watchdog.yml`) otevře issue „[watchdog]: …“ a zavře ho, až kontroly i plná obnova zase běží                                  |
 
 Kód nemá v sobě napevno žádný rok: nové roky, měsíce a soubory se poznají samy. Počty řádků jednotlivých registrů v README a na webu dopočítává `pnpm sync:docs`; nový registr v takovém textu je potřeba přidat do `REGISTER_ROW_COUNTERS` v `src/inventory-sync.ts` (test na to upozorní).
 
@@ -157,4 +158,4 @@ Zjištěno 10. 12. 2026 z hlaviček `Last-Modified` a výpisů složek, nic se n
 
 Kontrola každých 6 hodin tomu stačí: měsíční soubor ÚZIS zachytí 11 minut po vydání, ostatní do 6 hodin. Hustší kontroly by u měsíčních a ročních dat nic nezměnily.
 
-U čtyř měsíčních zdrojů (první čtyři řádky tabulky) denní kontrola hlídá i opak: když nový soubor nevyjde do 35 dní u `uzis-nr-01-06` nebo do 40 dní u ostatních, otevře úkol. Lhůty jsou v `src/source-overdue.ts`.
+U čtyř měsíčních zdrojů (první čtyři řádky tabulky) denní kontrola hlídá i opak: když nový soubor nevyjde do 35 dní u `uzis-nr-01-06` nebo do 40 dní u ostatních, otevře úkol. Když zdroj zrovna neodpovídá, lhůta se počítá od posledního staženého souboru, takže výpadek zdroje alarm neschová. Lhůty jsou v `src/source-overdue.ts`.

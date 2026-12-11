@@ -26,6 +26,7 @@ import {
 } from "../src/probe.ts";
 import { withDispatcher } from "../src/retrying-dispatcher.ts";
 import { safeFetchText } from "../src/safe-fetch.ts";
+import { lateRefreshes, type PendingChange } from "../src/refresh-lag.ts";
 import { overdueSources } from "../src/source-overdue.ts";
 import {
   canSkipMissingYear,
@@ -112,6 +113,8 @@ async function main(net: Net) {
   const watchList = ArchiveWatchSchema.parse(await readJson(".github", "archive-watch.json"));
   const year = new Date().getUTCFullYear();
   const changed: { id: string; reason: string }[] = [];
+  // Changed files with both dates, so a refresh held back by a dead host surfaces after a week.
+  const pending: PendingChange[] = [];
   const problems: string[] = [];
   const revised: string[] = [];
   // Every file's Last-Modified per catalogue id, for the monthly rhythm check.
@@ -177,6 +180,11 @@ async function main(net: Net) {
       }[state];
     } else if (res.changed) {
       changed.push({ id: target.key, reason: res.reason });
+      pending.push({
+        key: target.key,
+        upstream: head.lastModified,
+        have: prov.sources[target.key]?.lastModified ?? null,
+      });
     }
     console.log(`[probe] ${target.key} (${src.fetchPolicy ?? "monthly"}): ${mark}`);
   }
@@ -208,7 +216,8 @@ async function main(net: Net) {
         ];
   const issue = renderWatchIssue({
     problems: [...net.breaker.problems(), ...problems, ...deferred],
-    overdue: overdueSources(dates, new Date()),
+    waiting: mode === "defer" ? lateRefreshes(pending, new Date()) : [],
+    overdue: overdueSources(dates, new Date(), prov.sources),
     revised,
     unknown,
     vzpYear,

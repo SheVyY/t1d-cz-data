@@ -185,7 +185,7 @@ export function buildClinicalCaveats(
     dataset === "t1d-hospitalizations-length-of-stay"
   ) {
     caveats.push(
-      "ICU AND LENGTH OF STAY SCOPE: intensive-care (NRIP NR-23-01) counts only E10 episodes with at least 1 day in ICU (JIP) or ARO, not all E10 admissions; length-of-stay (NRHZS NR-04-09) counts all acute E10 episodes and differs from t1d-hospitalizations-e10 (NR-05-01) by register coverage. ICU days match exactly between the two tables. Day counts follow the < 5 rule, and 2010 age bands are hidden because of one case with unknown age. Both count episodes, not patients."
+      "ICU AND LENGTH OF STAY SCOPE: intensive-care (NRIP NR-23-01) counts only E10 episodes with at least 1 day in ICU (JIP) or ARO, not all E10 admissions; length-of-stay (NRHZS NR-04-09) counts all acute E10 episodes and differs from t1d-hospitalizations-e10 (NR-05-01) by register coverage. ICU days match exactly between the two tables. Day counts follow the < 5 rule, and 2010 age bands are hidden because a small number (< 5) of cases have unknown age. Both count episodes, not patients."
     );
   }
 

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    name: Ověřit, že kontrola zdrojů a zákonů pravidelně běží
+    name: Ověřit, že kontrola zdrojů, zákonů a měsíční plná obnova pravidelně běží
     if: github.repository == 'SheVyY/t1d-cz-data'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -28,6 +28,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TITLE: "[watchdog]: Automatická kontrola zdrojů neběží"
+          # Both must match refresh-data.yml (tests/pipeline/workflow-alerts.test.ts).
+          FULL_TITLE: "Plná obnova dat"
+          REFRESH_STEP: "Stáhnout změněné zdroje a přepočítat data"
         run: |
           set -euo pipefail
           NOW=$(date +%s)
@@ -53,10 +56,27 @@ jobs:
             fi
           done
 
+          # The monthly full refresh is the safety net for a file corrected without new headers. It
+          # counts only if its download step succeeded: a deferred or failed run did not refresh.
+          # The month is named, never a day count, so the issue text stays the same all month.
+          if [ "$(date -u +%-d)" -ge 2 ]; then
+            FULL_OK=""
+            for RUN in $(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/refresh-data.yml/runs" \
+              -f created=">=$(date -u +%Y-%m-01)" -F per_page=100 --paginate \
+              --jq '.workflow_runs[] | select(.display_title == env.FULL_TITLE) | .id'); do
+              STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" \
+                --jq '[.jobs[].steps[]? | select(.name == env.REFRESH_STEP) | .conclusion] | .[0] // ""')
+              if [ "$STEP" = "success" ]; then FULL_OK=yes; break; fi
+            done
+            if [ -z "$FULL_OK" ]; then
+              PROBLEMS="${PROBLEMS}- Měsíční plná obnova dat za $(date -u +%-m/%Y) zatím neproběhla. Až zdroje odpovídají, spustit ji ručně: Actions, Kontrola a aktualizace dat ÚZIS a VZP, Run workflow, force_refresh."$'\n'
+            fi
+          fi
+
           EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
             --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
           if [ -z "$PROBLEMS" ]; then
-            echo "Obě kontroly běží podle plánu."
+            echo "Kontroly i měsíční plná obnova běží podle plánu."
             if [ -n "$EXISTING" ]; then
               gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "Kontroly znovu běží podle plánu: ${RUN_URL}"
             fi
@@ -64,7 +84,7 @@ jobs:
           fi
 
           {
-            echo "Plánované kontroly neběží, takže změnu u zdroje dat nebo zákona by nikdo nezachytil."
+            echo "Některá plánovaná kontrola neproběhla, takže změnu u zdroje dat nebo zákona by nikdo nemusel zachytit."
             echo
             printf '%s' "$PROBLEMS"
             echo

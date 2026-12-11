@@ -115,6 +115,23 @@ test("buildChartTable marks percent columns, drops repeats and names chart panel
   assert.ok(csv.startsWith("﻿Část grafu,Kraj,Podíl (%),Pumpy (%)\n"), csv);
 });
 
+test("buildChartTable keeps one copy when every panel shows the same rows", () => {
+  const rows = [
+    { Rok: "2024", Pásmo: "0–19 let", Případy: "626", Dny: "2,2" },
+    { Rok: "2025", Pásmo: "0–19 let", Případy: "643", Dny: "2,2" },
+  ];
+  const table = buildChartTable(
+    scene(
+      mark("concat_0_layer_1_marks", rows),
+      mark("concat_1_layer_1_marks", [...rows].reverse())
+    ),
+    "cs",
+    ["Případy", "Dny"]
+  );
+  assert.deepEqual(table.columns, ["Rok", "Pásmo", "Případy", "Dny"]);
+  assert.equal(table.rows.length, 2);
+});
+
 test("labelNumbers keeps stated values and skips ranges, open ends and names", () => {
   const values = (text: string, lang: "cs" | "en" = "cs") =>
     labelNumbers(text, lang).map((n) => n.value);

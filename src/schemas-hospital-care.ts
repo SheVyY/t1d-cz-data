@@ -12,7 +12,7 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Kolik hospitalizací s hlavní diagnózou E10 vyžadovalo pobyt na JIP nebo ARO, kolik dnů tam pacienti strávili (z toho JIP, ARO a dětská pracoviště) a průměrný počet dnů na hospitalizaci podle 4 věkových pásem.",
     methodologyNoteCs:
-      "Zdroj je Národní registr intenzivní péče (NRIP) ÚZIS, sestava NR-23-01, licence CC BY 4.0. Počítá jen hospitalizace s alespoň 1 dnem na JIP nebo ARO, ne všechny hospitalizace E10 (ty jsou v t1d-hospitalizations-length-of-stay). Jde o hospitalizační případy, ne unikátní osoby. Dny na JIP a ARO zveřejňuji jen za celou republiku; dětská pracoviště (dětská a novorozenecká JIP, dětské ARO) jsou jedno číslo. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny, protože součet dnů 1–4 prozradí malý počet případů. V roce 2010 je 1 případ s neznámým věkem, proto jsou toho roku skrytá všechna věková pásma.",
+      "Zdroj je Národní registr intenzivní péče (NRIP) ÚZIS, sestava NR-23-01, licence CC BY 4.0. Počítá jen hospitalizace s alespoň 1 dnem na JIP nebo ARO, ne všechny hospitalizace E10 (ty jsou v t1d-hospitalizations-length-of-stay). Jde o hospitalizační případy, ne unikátní osoby. Dny na JIP a ARO jsou zveřejněné jen za celou republiku; dětská pracoviště (dětská a novorozenecká JIP, dětské ARO) jsou jedno číslo. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny, protože součet dnů 1–4 prozradí malý počet případů. V roce 2010 je malý počet (< 5) případů s neznámým věkem, proto jsou toho roku skrytá všechna věková pásma.",
     sourceIds: ["uzis-nr-23-01"],
     primaryKey: ["year"],
     fields: [
@@ -152,7 +152,7 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
     descriptionCs:
       "Akutní hospitalizace s hlavní diagnózou E10, ošetřovací dny na standardním lůžku a na JIP a průměrná délka pobytu, pro všechna zařízení, fakultní nemocnice a ostatní nemocnice, podle 4 věkových pásem.",
     methodologyNoteCs:
-      "Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-09, licence CC BY 4.0. Typy zařízení 2 a 3 (nemocnice a ostatní) slučuji do jednoho, aby žádná skupina nebyla malá. Jde o hospitalizační případy, ne unikátní osoby. Počty se liší od t1d-hospitalizations-e10 (NR-05-01), protože registry mají jiné pokrytí; dny na JIP se přesně shodují s NR-23-01. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny; když je skrytá jedna buňka z trojice všechna = fakultní + ostatní, skrývám i druhou. V roce 2010 je 1 případ s neznámým věkem ve fakultní nemocnici, proto jsou toho roku skrytá věková pásma u všech a fakultních zařízení.",
+      "Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-09, licence CC BY 4.0. Typy zařízení 2 a 3 (nemocnice a ostatní) jsou sloučené do jednoho, aby žádná skupina nebyla malá. Jde o hospitalizační případy, ne unikátní osoby. Počty se liší od t1d-hospitalizations-e10 (NR-05-01), protože registry mají jiné pokrytí; dny na JIP se přesně shodují s NR-23-01. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny; když je skrytá jedna buňka z trojice všechna = fakultní + ostatní, je skrytá i druhá. V roce 2010 je malý počet (< 5) případů s neznámým věkem ve fakultní nemocnici, proto jsou toho roku skrytá věková pásma u všech a fakultních zařízení.",
     sourceIds: ["uzis-nr-04-09"],
     primaryKey: ["year", "hospital_type"],
     fields: [

@@ -1,0 +1,352 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Hospitalizace E10 s JIP nebo ARO podle věku (2011–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRIP (NR-23-01) · Hlavní diagnóza E10 · Případy, ne osoby · CC BY 4.0",
+      "Nahoře počet případů, dole průměrné dny na JIP a ARO · 2010 bez věkových pásem"
+    ],
+    "anchor": "start"
+  },
+  "description": "Akutní hospitalizace s hlavní diagnózou E10 a alespoň jedním dnem na JIP nebo ARO v ČR podle věku (2011–2025, ÚZIS NRIP NR-23-01). Celkem klesly z 1 995 případů v roce 2011 na 1 216 v roce 2025 a průměrný pobyt na JIP a ARO z 3,7 na 2,8 dne. Nahoře počet případů: děti a mladí 0–19 let mezi 556 a 724 ročně (2025: 643, 53 % všech), lidé nad 60 let z 635 v roce 2011 na 80 v roce 2025. Dole průměrné dny na JIP a ARO na případ v každém pásmu.",
+  "data": {
+    "url": "../data/processed/t1d-hospitalizations-intensive-care.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "intensive_cases": "number",
+        "mean_intensive_days": "number",
+        "youth_0_19_cases": "number",
+        "youth_0_19_mean_intensive_days": "number",
+        "young_adult_20_39_cases": "number",
+        "young_adult_20_39_mean_intensive_days": "number",
+        "adult_40_59_cases": "number",
+        "adult_40_59_mean_intensive_days": "number",
+        "senior_60_plus_cases": "number",
+        "senior_60_plus_mean_intensive_days": "number"
+      }
+    }
+  },
+  "spacing": 30,
+  "vconcat": [
+    {
+      "width": "container",
+      "height": 190,
+      "layer": [
+        {
+          "data": {
+            "values": [
+              {
+                "x1": 2020,
+                "x2": 2021
+              }
+            ]
+          },
+          "mark": {
+            "type": "rect",
+            "color": "#e2e8f0",
+            "opacity": 0.65
+          },
+          "encoding": {
+            "x": {
+              "field": "x1",
+              "type": "ordinal"
+            },
+            "x2": {
+              "field": "x2"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "fold": [
+                "youth_0_19_cases",
+                "young_adult_20_39_cases",
+                "adult_40_59_cases",
+                "senior_60_plus_cases"
+              ],
+              "as": ["pole", "pripady"]
+            },
+            {
+              "filter": "isValid(datum.pripady)"
+            },
+            {
+              "calculate": "datum.pole === 'youth_0_19_cases' ? '0–19 let' : datum.pole === 'young_adult_20_39_cases' ? '20–39 let' : datum.pole === 'adult_40_59_cases' ? '40–59 let' : '60+ let'",
+              "as": "pasmo"
+            },
+            {
+              "calculate": "datum.pole === 'youth_0_19_cases' ? datum.youth_0_19_mean_intensive_days : datum.pole === 'young_adult_20_39_cases' ? datum.young_adult_20_39_mean_intensive_days : datum.pole === 'adult_40_59_cases' ? datum.adult_40_59_mean_intensive_days : datum.senior_60_plus_mean_intensive_days",
+              "as": "prumer_dni"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "point": {
+              "filled": true,
+              "size": 44
+            },
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+                  2024, 2025
+                ]
+              },
+              "axis": {
+                "labelAngle": 0,
+                "labelAlign": "center",
+                "labelPadding": 6,
+                "values": [2011, 2013, 2015, 2017, 2019, 2021, 2023, 2025]
+              }
+            },
+            "y": {
+              "field": "pripady",
+              "type": "quantitative",
+              "title": "Počet případů",
+              "scale": {
+                "zero": true,
+                "domain": [0, 800]
+              },
+              "axis": {
+                "tickCount": 4
+              }
+            },
+            "color": {
+              "field": "pasmo",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40–59 let", "60+ let"],
+                "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 200,
+                "symbolType": "stroke"
+              }
+            },
+            "strokeDash": {
+              "field": "pasmo",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40–59 let", "60+ let"],
+                "range": [
+                  [1, 0],
+                  [6, 3],
+                  [2, 2],
+                  [8, 3, 2, 3]
+                ]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 200,
+                "symbolType": "stroke"
+              }
+            },
+            "tooltip": [
+              {
+                "field": "year",
+                "type": "ordinal",
+                "title": "Rok"
+              },
+              {
+                "field": "pasmo",
+                "type": "nominal",
+                "title": "Věkové pásmo"
+              },
+              {
+                "field": "pripady",
+                "type": "quantitative",
+                "title": "Hospitalizace s JIP nebo ARO",
+                "format": ",.0f"
+              },
+              {
+                "field": "prumer_dni",
+                "type": "quantitative",
+                "title": "Průměrně dní na JIP a ARO",
+                "format": ".1f"
+              }
+            ]
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "year": 2020,
+                "y": 785,
+                "compactY": 790,
+                "compactWrap": 8,
+                "label": "2020–21: COVID + CZ-DRG"
+              }
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "top",
+            "dx": -6,
+            "fontSize": 11,
+            "color": "#475569"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": "container",
+      "height": 190,
+      "layer": [
+        {
+          "data": {
+            "values": [
+              {
+                "x1": 2020,
+                "x2": 2021
+              }
+            ]
+          },
+          "mark": {
+            "type": "rect",
+            "color": "#e2e8f0",
+            "opacity": 0.65
+          },
+          "encoding": {
+            "x": {
+              "field": "x1",
+              "type": "ordinal"
+            },
+            "x2": {
+              "field": "x2"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "fold": [
+                "youth_0_19_cases",
+                "young_adult_20_39_cases",
+                "adult_40_59_cases",
+                "senior_60_plus_cases"
+              ],
+              "as": ["pole", "pripady"]
+            },
+            {
+              "filter": "isValid(datum.pripady)"
+            },
+            {
+              "calculate": "datum.pole === 'youth_0_19_cases' ? '0–19 let' : datum.pole === 'young_adult_20_39_cases' ? '20–39 let' : datum.pole === 'adult_40_59_cases' ? '40–59 let' : '60+ let'",
+              "as": "pasmo"
+            },
+            {
+              "calculate": "datum.pole === 'youth_0_19_cases' ? datum.youth_0_19_mean_intensive_days : datum.pole === 'young_adult_20_39_cases' ? datum.young_adult_20_39_mean_intensive_days : datum.pole === 'adult_40_59_cases' ? datum.adult_40_59_mean_intensive_days : datum.senior_60_plus_mean_intensive_days",
+              "as": "prumer_dni"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "point": {
+              "filled": true,
+              "size": 44
+            },
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+                  2024, 2025
+                ]
+              },
+              "axis": {
+                "labelAngle": 0,
+                "labelAlign": "center",
+                "labelPadding": 6,
+                "values": [2011, 2013, 2015, 2017, 2019, 2021, 2023, 2025]
+              }
+            },
+            "y": {
+              "field": "prumer_dni",
+              "type": "quantitative",
+              "title": "Průměrně dní",
+              "scale": {
+                "zero": true,
+                "domain": [0, 6]
+              },
+              "axis": {
+                "tickCount": 4
+              }
+            },
+            "color": {
+              "field": "pasmo",
+              "type": "nominal"
+            },
+            "strokeDash": {
+              "field": "pasmo",
+              "type": "nominal"
+            },
+            "tooltip": [
+              {
+                "field": "year",
+                "type": "ordinal",
+                "title": "Rok"
+              },
+              {
+                "field": "pasmo",
+                "type": "nominal",
+                "title": "Věkové pásmo"
+              },
+              {
+                "field": "pripady",
+                "type": "quantitative",
+                "title": "Hospitalizace s JIP nebo ARO",
+                "format": ",.0f"
+              },
+              {
+                "field": "prumer_dni",
+                "type": "quantitative",
+                "title": "Průměrně dní na JIP a ARO",
+                "format": ".1f"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}

@@ -35,16 +35,21 @@ test("the monthly full refresh sets FULL_REFRESH and the longer time limit from 
   const timeout = /timeout-minutes: .*github\.event\.schedule == '([^']+)'.*&& 90 \|\| 60/.exec(
     text
   )?.[1];
+  const runName =
+    /^run-name: \$\{\{ \(inputs\.force_refresh == true \|\| github\.event\.schedule == '([^']+)'\)/m.exec(
+      text
+    )?.[1];
   assert.ok(full, "FULL_REFRESH reads the monthly cron");
   assert.equal(forceMode, full, "FORCE_MODE uses the same cron as FULL_REFRESH (#16)");
   assert.equal(timeout, full, "timeout-minutes uses the same cron as FULL_REFRESH");
-  // timeout-minutes cannot read env, so only these three job-level lines may read the input directly.
+  assert.equal(runName, full, "run-name, which the watchdog reads, uses the same cron");
+  // timeout-minutes and run-name cannot read env, so only these lines may read the input directly.
   const direct = text
     .split("\n")
     .filter(
       (l) =>
         l.includes("inputs.force_refresh ==") &&
-        !/^\s*(FULL_REFRESH|FORCE_MODE|timeout-minutes):/.test(l)
+        !/^\s*(FULL_REFRESH|FORCE_MODE|timeout-minutes|run-name):/.test(l)
     );
   assert.deepEqual(
     direct,

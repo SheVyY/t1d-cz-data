@@ -6,7 +6,7 @@ An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czech
 
 | Estimated T1D in Czechia    | Youth 0–19 with sensor      | Published scope                | Source volume                                             |
 | --------------------------- | --------------------------- | ------------------------------ | --------------------------------------------------------- |
-| **~35,000 people**          | **98.6%** _(2025)_          | **48 tables · 26 charts**      | **118.30 million source rows**                            |
+| **~35,000 people**          | **98.6%** _(2025)_          | **48 tables · 28 charts**      | **118.30 million source rows**                            |
 | Strict NDR cohort: `34,294` | Pump: `55.7%` (`n = 5,193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (14 open datasets from 5 registers), CZSO, VZP, SÚKL |
 
 _Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
@@ -32,13 +32,13 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 
 ## Key findings
 
-> **Before citing:** Open Czech registers capture reimbursed care and claims (not `HbA1c`, `TIR`, or out-of-pocket purchases), and in the National Diabetes Register (`NR-18-01`) I isolate T1D via an insulin-only monotherapy cohort.
+> **Before citing:** Open Czech registers capture reimbursed care and claims (not `HbA1c`, `TIR`, or out-of-pocket purchases), and in the National Diabetes Register (`NR-18-01`) T1D is isolated via an insulin-only monotherapy cohort.
 
 <details>
 <summary>Five methodological caveats to know before citing</summary>
 
 1. **Claims do not equal full clinical reality:** open registers omit `HbA1c`, `TIR`, insurer prevention grants, and self-paid prescriptions (in Czechia, public SÚKL reimbursement for nasal glucagon Baqsimi is restricted to ages **4–18**, so adults 18+ self-pay except rare `§ 16` exceptions).
-2. **The National Diabetes Register (`NR-18-01`) does not separate T1D from T2D:** I anchor on insulin-only monotherapy (`ATC A10A` without `A10B` or fixed combinations `A10AE5*`). Ages 0–19 serve as a close T1D proxy, ages 20–39 in women include gestational diabetes (GDM), and ages 40+ increasingly include insulin-only T2D.
+2. **The National Diabetes Register (`NR-18-01`) does not separate T1D from T2D:** the dataset anchors on insulin-only monotherapy (`ATC A10A` without `A10B` or fixed combinations `A10AE5*`). Ages 0–19 serve as a close T1D proxy, ages 20–39 in women include gestational diabetes (GDM), and ages 40+ increasingly include insulin-only T2D.
 3. **Two views of the pediatric-to-adult transition (ages 14–25):** the cross-section (2020–2024) compares different birth cohorts, while the closed cohort (2018–2025) follows the same people during rapid reimbursement expansion. Both carry distinct biases (the register does not record citizenship or migration reasons), so read them side by side.
 4. **Registered care sites (814 total / 28 with a dedicated pediatric diabetology specialty) are not staffing capacity (FTE):** `NRPZS` registers many of the 48 Czech pediatric T1D centers in the [ČENDA pediatric registry](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (as of 12/2026) under general pediatrics, so 0 in a district does not imply absent pediatric care.
 5. **Never sum unique patients across rows** in device, insulin, procedure, or specialty (`t1d-patients-by-specialty`) tables (patients routinely switch sensors, combine basal and bolus insulins, or visit multiple clinical specialties within a year). CZK totals in `t1d-devices-by-insurer` are additive. Full rules and `< 5` privacy suppression live in [`METHODOLOGY.md`](./METHODOLOGY.md) and [`DATA_CARD.en.md`](./DATA_CARD.en.md).
@@ -47,7 +47,7 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 
 ### How many people live with type 1 diabetes in Czechia?
 
-Czech open registers do not publish a single clinically confirmed all-age T1D prevalence figure. Four separate sources (my strict therapy-history cohort in NDR at **34,294**, pure `E10` counts at diabetology clinics in ÚZIS `OIS-14-41` at **38,612**, ÚZIS presentation 12/2024, and the T1D Index / IDF Atlas at **34,000 / 33,205**) converge around **35,000 people** (an orientational range of roughly **32,000 to 42,000** spanning the cited point estimates with reserve for adults outside the strict therapy-history definition; not a statistical confidence interval).
+Czech open registers do not publish a single clinically confirmed all-age T1D prevalence figure. Four separate sources (the strict therapy-history cohort in NDR at **34,294**, pure `E10` counts at diabetology clinics in ÚZIS `OIS-14-41` at **38,612**, ÚZIS presentation 12/2024, and the T1D Index / IDF Atlas at **34,000 / 33,205**) converge around **35,000 people** (an orientational range of roughly **32,000 to 42,000** spanning the cited point estimates with reserve for adults outside the strict therapy-history definition; not a statistical confidence interval).
 
 Higher administrative counts under `E10` (`50,666` for code `13022`) also capture adults with insulin-treated type 2 diabetes coded under `E10`:
 
@@ -153,7 +153,7 @@ Tracking insulin-only youth (0–19) at their first-ever record in `NR-18-01` (a
 
 </details>
 
-All **26 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)) and Vega-Lite specs are live on the [web explorer](https://data.sjednickou.cz/docs/en/) with one-click PNG export.
+All **28 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)) and Vega-Lite specs are live on the [web explorer](https://data.sjednickou.cz/docs/en/) with one-click PNG export.
 
 ## AI assistants
 
@@ -167,7 +167,7 @@ A public MCP server for AI assistants will follow if there is interest. Say so i
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | [`data/excel/`](./data/README.md)                                                           | 2 ready-to-open Excel workbooks with column glossary: **Overview (20 sheets)** + **Full (51 sheets)**; the overview opens with a printable “Co hradí pojišťovna” (what insurance covers) sheet in Czech | Clinicians, journalists, families |
 | [`reports/`](./reports/README.md)                                                           | Generated Markdown summaries (`cz-t1d-overview.md` + monthly VZP diff)                                                                                                                                  | Readers & media                   |
-| [`visualizations/`](./visualizations/README.md)                                             | All 26 publication-ready `.svg` charts and Vega-Lite specs                                                                                                                                              | Articles, talks, reports          |
+| [`visualizations/`](./visualizations/README.md)                                             | All 28 publication-ready `.svg` charts and Vega-Lite specs                                                                                                                                              | Articles, talks, reports          |
 | [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md)                   | 48 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                                                                                                                      | Data analysts & researchers       |
 | [`docs/`](./docs/README.md)                                                                 | 4-page static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt)                                                                                           | Web contributors & AI agents      |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Node 26 streaming pipeline and domain-organized automated test suite                                                                                                                                    | Software developers               |
@@ -234,7 +234,7 @@ pnpm verify:sources    # live content check of cited Czech laws (e-sbirka.cz API
 pnpm refresh           # polite cadence-aware fetch -> SQLite -> CSV/JSON/Parquet/Excel/DCAT/SVG + reports
 pnpm diff:vzp          # compare current vs. previous monthly VZP Group 05 catalog
 pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, Excel & SHA256SUMS
-pnpm render:charts     # regenerate 26 accessible SVG charts from Vega-Lite specs
+pnpm render:charts     # regenerate 28 accessible SVG charts from Vega-Lite specs
 ```
 
 </details>
@@ -254,7 +254,7 @@ Sources change data without notice. The repository notices on its own, but chang
 | Every 6 hours         | A short check asks whether ÚZIS, CZSO, VZP or SÚKL changed anything. If so, it rebuilds the tables and opens a pull request that summarizes what differs. |
 | 1st of the month      | Every live source is downloaded again, in case a source fixed a file in a way the regular check cannot see.                                               |
 | Every Monday          | The cited laws and insurer pages are read again. New wording opens an issue.                                                                              |
-| Every day             | A watchdog confirms the checks really run. If they stop, it opens an issue.                                                                               |
+| Every day             | A watchdog confirms the checks and the monthly full refresh really run. If they stop, it opens an issue.                                                  |
 | When something is off | A new file, an unreachable source, an error or a run that did not finish opens an issue. The issue closes itself once everything matches again.           |
 
 **What needs a person:** approving a pull request, deciding about a new file from a source, and rewriting the prevention fund overview of the 7 insurers each January ([steps, in Czech](./data/README.md#lednová-revize)).

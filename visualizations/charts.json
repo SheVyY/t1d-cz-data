@@ -192,6 +192,26 @@
       "svgWidth": 620
     },
     {
+      "file": "27-hospitalizations-intensive-care",
+      "topic": "hospitalizace",
+      "name": "Hospitalizace E10 s JIP nebo ARO podle věku: počet případů a průměrné dny",
+      "form": "Čáry ve dvou panelech podle věku",
+      "why": "Počty a dny mají každý vlastní osu. Místo součtu věková pásma, protože úbytek seniorů sám mění celkový průměr.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 550
+    },
+    {
+      "file": "28-hospitalizations-length-of-stay",
+      "topic": "hospitalizace",
+      "name": "Průměrná délka akutní hospitalizace E10 podle věku",
+      "form": "Čáry podle věku",
+      "why": "Věková pásma místo celkového průměru, protože úbytek seniorů s delšími pobyty sám zkracuje celkový průměr.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 550
+    },
+    {
       "file": "21-pregnancy-hospitalizations-o24",
       "topic": "hospitalizace",
       "name": "Akutní hospitalizace v těhotenství: pregestační T1D (O24.0) vs. GDM (O24.4)",
@@ -312,16 +332,6 @@
       "resource": "sukl-glucagon-dispensing-by-region",
       "status": "planned",
       "reason": "Kraje seřazené podle vydaných balení glukagonu na obyvatele, jen roky se všemi 12 měsíci."
-    },
-    {
-      "resource": "t1d-hospitalizations-intensive-care",
-      "status": "planned",
-      "reason": "Vývoj v čase: počet hospitalizací s JIP nebo ARO a průměrný počet dní intenzivní péče, každé ve vlastním panelu."
-    },
-    {
-      "resource": "t1d-hospitalizations-length-of-stay",
-      "status": "planned",
-      "reason": "Vývoj v čase: průměrná délka akutní hospitalizace podle typu zařízení."
     },
     {
       "resource": "t1d-ndr-mortality-smr",

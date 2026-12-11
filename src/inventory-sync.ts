@@ -282,6 +282,8 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
   { id: "charts-cz-plus-en-1", re: /(\()(\d+)(\s+C[ZS]\s+\+\s+\d+\s+EN\))/gu, expected: charts },
   { id: "charts-cz-plus-en-2", re: /(\(\d+\s+C[ZS]\s+\+\s+)(\d+)(\s+EN\))/gu, expected: charts },
   { id: "svg-total", re: /(\()(\d+)(\s+SVG \+ Vega-Lite\))/gu, expected: svgs },
+  // "N grafů (M SVG)" on the methodology pages: the bracket counts both languages.
+  { id: "svg-total-bracket", re: /(\()(\d+)(\s+SVGs?\))/gu, expected: svgs },
   {
     id: "svg-total-en",
     re: /(^|[^\d,.])(\d+)(\s+WCAG-accessible SVG charts(?![\p{L}\p{N}]))/gmu,

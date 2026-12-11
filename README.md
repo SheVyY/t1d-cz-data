@@ -6,7 +6,7 @@ Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Če
 
 | Odhad T1D v ČR               | Mládež 0–19 se senzorem       | Rozsah publikace               | Zdrojová data                               |
 | ---------------------------- | ----------------------------- | ------------------------------ | ------------------------------------------- |
-| **~35 000 osob**             | **98,6 %** _(2025)_           | **48 tabulek · 26 grafů**      | **118,30 mil. vstupních řádků**             |
+| **~35 000 osob**             | **98,6 %** _(2025)_           | **48 tabulek · 28 grafů**      | **118,30 mil. vstupních řádků**             |
 | Přísná kohorta NDR: `34 294` | Pumpa: `55,7 %` (`n = 5 193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (14 sad ze 5 registrů), ČSÚ, VZP, SÚKL |
 
 _Snímek: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL · Data a grafy: [CC BY 4.0](./data/LICENSE.md) · Kód: [MIT](./LICENSE)_
@@ -32,14 +32,14 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 
 ## Co data ukazují
 
-> **Před citováním:** Otevřené registry sledují vykázanou péči a úhrady (ne `HbA1c`, `TIR` ani soukromé doplatky) a v Národním diabetologickém registru (`NR-18-01`) odděluji T1D přes kohortu léčenou čistě inzulinem.
+> **Před citováním:** Otevřené registry sledují vykázanou péči a úhrady (ne `HbA1c`, `TIR` ani soukromé doplatky) a v Národním diabetologickém registru (`NR-18-01`) se T1D odděluje přes kohortu léčenou čistě inzulinem.
 
 <details>
 <summary>5 metodických omezení, která je dobré znát před citováním</summary>
 
 1. **Úhrady nejsou celá klinická realita:** chybí `HbA1c`, `TIR`, příspěvky z fondů prevence i recepty „hradí pacient“ (úhrada SÚKL u nosního glukagonu Baqsimi je v ČR omezena věkem **4–18 let**, takže dospělí 18+ jej kromě výjimek dle `§ 16` hradí sami).
-2. **Diabetologický registr (`NR-18-01`) neodděluje typ 1 od typu 2:** pracuji proto s lidmi léčenými **čistě inzulinem bez neinzulinových antidiabetik** (`ATC A10A` bez `A10B` vč. tablet a injekčních GLP-1 RA a bez `A10AE5*`). U dětí 0–19 let jde o těsný odhad T1D, u žen 20–39 let obsahuje část těhotenského diabetu (GDM) a od 40+ roste podíl T2D na inzulinu.
-3. **Dva pohledy na přechod do dospělosti (14–25 let):** průřez (2020–2024) srovnává různé ročníky, uzavřená kohorta (2018–2025) sleduje tytéž lidi v období rychlého rozmachu úhrad. Obojí má své zkreslení (registr neuvádí státní příslušnost ani důvody migrace), proto je uvádím vedle sebe.
+2. **Diabetologický registr (`NR-18-01`) neodděluje typ 1 od typu 2:** pracuje se proto s lidmi léčenými **čistě inzulinem bez neinzulinových antidiabetik** (`ATC A10A` bez `A10B` vč. tablet a injekčních GLP-1 RA a bez `A10AE5*`). U dětí 0–19 let jde o těsný odhad T1D, u žen 20–39 let obsahuje část těhotenského diabetu (GDM) a od 40+ roste podíl T2D na inzulinu.
+3. **Dva pohledy na přechod do dospělosti (14–25 let):** průřez (2020–2024) srovnává různé ročníky, uzavřená kohorta (2018–2025) sleduje tytéž lidi v období rychlého rozmachu úhrad. Obojí má své zkreslení (registr neuvádí státní příslušnost ani důvody migrace), proto jsou uvedené vedle sebe.
 4. **Počet registrovaných pracovišť (814 celkem / 28 s dětským oborem) není volná kapacita:** registr NRPZS vede část ze 48 dětských center [registru ČENDA](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (stav 12/2026) pod obecnou pediatrií (0 v okrese neznamená chybějící péči).
 5. **Unikátní pacienty v tabulkách pomůcek, inzulinů, výkonů a odborností (`t1d-patients-by-specialty`) nikdy nesčítejte přes řádky** (jeden člověk během roku běžně změní senzor, kombinuje bazální a bolusový inzulin nebo navštíví více lékařských oborů). Naopak korunové úhrady v `t1d-devices-by-insurer` sčítat lze. Plná pravidla a ochrana malých skupin (`< 5`) jsou v [`METHODOLOGY.md`](./METHODOLOGY.md) a [`DATA_CARD.md`](./DATA_CARD.md).
 
@@ -142,7 +142,7 @@ U dětí 0–19 let při prvním výskytu v `NR-18-01` (po očistném okně 2010
 
 - **4znakové akutní hospitalizace (`NR-04-40`, 2010–2025):** hospitalizací s kómatem `E10.0` ubylo z 867 na **118** a s mnohočetnými komplikacemi `E10.7` ze 2 757 na **280** (část poklesu nejspíš vysvětluje přesnější kódování nad 60 let; v roce 2010 připadalo 46,5 % případů `E10.0` na 60+). Hospitalizací s ketoacidózou (`E10.1`, DKA) naopak přibylo ze 771 na **971** v roce 2025 (z toho **395** u 0–19 let); jejich podíl na akutních `E10` vzrostl z 6,3 % na 27,8 % hlavně poklesem ostatních kategorií. Ketoacidóza s kómatem se kóduje jako `E10.0`, takže `E10.1` nezahrnuje všechny DKA a oba trendy je lepší číst spolu.
 - **Roční úhrady 7 pojišťoven (`NR-04-30`, 2021–2025):** nominální výdaje na pomůcky skupiny 05 (včetně T2D u proužků, glukometrů a části senzorů) vzrostly za čtyři roky o **48,3 %** z 1,81 na **2,68 mld. Kč** v běžných cenách (bez očištění o inflaci). Senzory CGM/FGM tvoří **1,48 mld. Kč** (55,0 %), sety k pumpám 372,6 mil. Kč (+43,7 % proti roku 2022), pumpy 313,4 mil. Kč (3 643 vykázaných hadičkových i ročně účtovaných náplasťových pump) a proužky klesly proti roku 2021 o 12,3 %.
-- **Srovnatelnost setů a podíly pojišťoven (2025):** růst setů uvádím až od roku 2022, protože v roce 2021 se část setů vykazovala paušály (60,2 mil. Kč v `other_diabetes`). Podíly úhrad: VZP ČR 62,7 %, ZPMV ČR 11,3 %, ČPZP 9,8 %, OZP 6,1 %, VoZP 5,7 %, RBP 3,1 %, ZPŠ 1,4 %. VZP má na úhradách za rok 2025 vyšší podíl (62,7 %) než na průměrném počtu pojištěnců za rok 2024 (56,7 % dle [hodnocení Ministerstva zdravotnictví](https://mzd.gov.cz/wp-content/uploads/2024/06/vz2024_hodnoceni.pdf)); příčina z dat nevyplývá, protože skupina 05 zahrnuje i lidi s cukrovkou 2. typu (proužky, glukometry, část senzorů) a složení pojištěnců se mezi pojišťovnami liší.
+- **Srovnatelnost setů a podíly pojišťoven (2025):** růst setů je uvedený až od roku 2022, protože v roce 2021 se část setů vykazovala paušály (60,2 mil. Kč v `other_diabetes`). Podíly úhrad: VZP ČR 62,7 %, ZPMV ČR 11,3 %, ČPZP 9,8 %, OZP 6,1 %, VoZP 5,7 %, RBP 3,1 %, ZPŠ 1,4 %. VZP má na úhradách za rok 2025 vyšší podíl (62,7 %) než na průměrném počtu pojištěnců za rok 2024 (56,7 % dle [hodnocení Ministerstva zdravotnictví](https://mzd.gov.cz/wp-content/uploads/2024/06/vz2024_hodnoceni.pdf)); příčina z dat nevyplývá, protože skupina 05 zahrnuje i lidi s cukrovkou 2. typu (proužky, glukometry, část senzorů) a složení pojištěnců se mezi pojišťovnami liší.
 - **Zlom v roce 2026:** [zákon č. 288/2025 Sb.](https://e-sbirka.gov.cz/sb/2025/288) od roku 2026 rozšiřuje úhrady senzorů i na dospělé s T2D (za podmínek své přílohy), takže rok 2026 nepůjde s rokem 2025 srovnávat 1:1.
 
 ![Roční úhrady 7 pojišťoven za diabetologické pomůcky sk. 05 (2021–2025)](./visualizations/svg/13-insurers-device-spend-5y.svg)
@@ -153,13 +153,13 @@ U dětí 0–19 let při prvním výskytu v `NR-18-01` (po očistném okně 2010
 
 </details>
 
-Všech **26 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`visualizations/README.md`](./visualizations/README.md) a interaktivně na [webovém portálu](https://data.sjednickou.cz/) s exportem PNG na jedno kliknutí.
+Všech **28 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`visualizations/README.md`](./visualizations/README.md) a interaktivně na [webovém portálu](https://data.sjednickou.cz/) s exportem PNG na jedno kliknutí.
 
 ## AI asistenti
 
 Pro jazykové modely je připravený strojový souhrn **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), publikovaný na `https://data.sjednickou.cz/llms.txt`): všech 48 tabulek, ověřená hlavní čísla, metodická pravidla a přímé odkazy na Parquet, JSON, DCAT a `SHA256SUMS`.
 
-Veřejný MCP server pro AI asistenty připravím, pokud o něj bude zájem. Stačí se ozvat v [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
+Veřejný MCP server pro AI asistenty vznikne, pokud o něj bude zájem. Stačí se ozvat v [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
 
 ## Repozitář, 48 tabulek a dokumentace
 
@@ -167,7 +167,7 @@ Veřejný MCP server pro AI asistenty připravím, pokud o něj bude zájem. Sta
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | [`data/excel/`](./data/README.md)                                                           | 2 hotové Excel sešity se slovníčkem sloupců: **Přehled (20 listů)** a **Komplet (51 listů)**; přehled začíná listem „Co hradí pojišťovna“ k tisku | Lékaři, novináři, rodiny  |
 | [`reports/`](./reports/README.md)                                                           | Textový souhrn (`cz-t1d-overview.md`) a měsíční změny VZP                                                                                         | Čtenáři bez programování  |
-| [`visualizations/`](./visualizations/README.md)                                             | Všech 26 vektorových grafů `.svg` a specifikací Vega-Lite                                                                                         | Články, prezentace, tisk  |
+| [`visualizations/`](./visualizations/README.md)                                             | Všech 28 vektorových grafů `.svg` a specifikací Vega-Lite                                                                                         | Články, prezentace, tisk  |
 | [`data/parquet/`](./data/README.md) a [`examples/`](./examples/README.md)                   | 48 tabulek v Apache Parquet / CSV + skripty pro DuckDB, Python a R                                                                                | Datoví analytici a výzkum |
 | [`docs/`](./docs/README.md)                                                                 | Zdrojové soubory 4stránkového [webového portálu](https://data.sjednickou.cz/) a [`llms.txt`](./docs/llms.txt)                                     | Úpravy webu a AI agenti   |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Streamovací zpracování v Node 26 a doménově roztříděná sada automatických testů                                                                   | Vývojáři                  |
@@ -234,7 +234,7 @@ pnpm verify:sources    # živé obsahové ověření citovaných českých záko
 pnpm refresh           # šetrné stažení změněných zdrojů, sestavení SQLite/CSV/Parquet/Excel/DCAT/SVG + reporty
 pnpm diff:vzp          # porovnání aktuální a předchozí měsíční verze číselníku VZP (skupina 05)
 pnpm export:standards  # přegenerování Frictionless, CSVW, DCAT-AP-CZ, Parquet, Excel a SHA256SUMS
-pnpm render:charts     # přegenerování 26 přístupných SVG grafů z Vega-Lite specifikací
+pnpm render:charts     # přegenerování 28 přístupných SVG grafů z Vega-Lite specifikací
 ```
 
 </details>
@@ -254,7 +254,7 @@ Zdroje mění data bez ohlášení. Repozitář to pozná sám, ale bez člověk
 | Každých 6 hodin  | Krátká kontrola zjistí, jestli ÚZIS, ČSÚ, VZP nebo SÚKL něco změnily. Když ano, přepočítá tabulky a otevře návrh změn se souhrnem, co se liší. |
 | 1. den v měsíci  | Všechny živé zdroje se stáhnou znovu, kdyby zdroj opravil soubor tak, že to běžná kontrola nepozná.                                            |
 | Každé pondělí    | Znovu se přečtou citované zákony a stránky pojišťoven. Nové znění otevře úkol.                                                                 |
-| Každý den        | Hlídání ověří, že kontroly opravdu běží. Když se zastaví, otevře úkol.                                                                         |
+| Každý den        | Hlídání ověří, že kontroly i měsíční plná obnova opravdu běží. Když se zastaví, otevře úkol.                                                   |
 | Když něco nesedí | Nový soubor, nedostupný zdroj, chyba nebo nedokončený běh otevře úkol. Úkol se sám zavře, až zase všechno odpovídá.                            |
 
 **Co potřebuje člověka:** schválit návrh změn, rozhodnout o novém souboru ze zdroje a v lednu přepsat přehled fondů prevence 7 pojišťoven ([postup](./data/README.md#lednová-revize)).
@@ -283,7 +283,7 @@ Přispět jde už teď, a bez peněz: oprava, připomínka, kontrola výpočtu n
 
 ## Přístupnost
 
-Webový přehled [`data.sjednickou.cz`](https://data.sjednickou.cz/) cílí na WCAG 2.2 AA (kontrast v obou motivech, klávesnicová navigace, textové alternativy a tabulky v CSV/Excelu ke každému z 26 grafů; interaktivní grafy Vega-Lite mají jako záložní vrstvu statické SVG a přímé stažení dat). Narazíte-li na bariéru přístupnosti, napište prosím na `data@sjednickou.cz` nebo otevřete [Issue](https://github.com/SheVyY/t1d-cz-data/issues).
+Webový přehled [`data.sjednickou.cz`](https://data.sjednickou.cz/) cílí na WCAG 2.2 AA (kontrast v obou motivech, klávesnicová navigace, textové alternativy a tabulky v CSV/Excelu ke každému z 28 grafů; interaktivní grafy Vega-Lite mají jako záložní vrstvu statické SVG a přímé stažení dat). Narazíte-li na bariéru přístupnosti, napište prosím na `data@sjednickou.cz` nebo otevřete [Issue](https://github.com/SheVyY/t1d-cz-data/issues).
 
 ## Licence a citace
 

@@ -2,7 +2,7 @@
 
 # How to contribute
 
-This project is not meant to be a solo effort. I welcome every factual comment, data correction, methodology note, new chart or tip for another official Czech source, whether you are a doctor, nurse, data analyst, journalist, developer, patient or parent.
+This project is not meant to be a solo effort. Every factual comment, data correction, methodology note, new chart or tip for another official Czech source is welcome, whether you are a doctor, nurse, data analyst, journalist, developer, patient or parent.
 
 > This is a translation. If it differs from the [Czech version](./CONTRIBUTING.md), the Czech version applies.
 

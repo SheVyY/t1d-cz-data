@@ -99,6 +99,24 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
     description:
       "Hospital episodes with principal diagnosis E10 per 1,000 insulin-only patients in the National Diabetes Register, by region of residence in 2024: from 32.0 in Zlín to 64.8 in Prague, Czechia overall 51.8 (3,673 episodes, including those with no region recorded). Crude ratio across two registers without age standardization; one person can have more than one admission.",
   },
+  "27-hospitalizations-intensive-care.vl.json": {
+    text: "E10 hospitalizations with ICU or ARO care by age (2011–2025)",
+    subtitle: [
+      "ÚZIS ČR, NRIP (NR-23-01) · Principal diagnosis E10 · Episodes, not people · CC BY 4.0",
+      "Top: number of episodes · Bottom: mean days in ICU and ARO · No age bands for 2010",
+    ],
+    description:
+      "Acute hospital episodes with principal diagnosis E10 and at least one day in an intensive care unit (JIP) or anesthesiology and resuscitation unit (ARO) in Czechia by age (2011–2025, ÚZIS NRIP NR-23-01). In total they fell from 1,995 episodes in 2011 to 1,216 in 2025, and the mean stay in ICU and ARO from 3.7 to 2.8 days. Top: number of episodes, with ages 0–19 between 556 and 724 a year (2025: 643, 53% of all) and ages 60+ from 635 in 2011 to 80 in 2025. Bottom: mean days in ICU and ARO per episode in each band.",
+  },
+  "28-hospitalizations-length-of-stay.vl.json": {
+    text: "Mean length of E10 hospital stays by age (2011–2025)",
+    subtitle: [
+      "ÚZIS ČR, NRHZS (NR-04-09) · Principal diagnosis E10 · Episodes, not people · CC BY 4.0",
+      "Mean days of acute hospital stay per episode · No age bands for 2010",
+    ],
+    description:
+      "Mean length of acute hospital stays with principal diagnosis E10 in Czechia by age (2011–2025, ÚZIS NRHZS NR-04-09), computed as bed days per episode. In total it fell from 9.9 days in 2011 to 4.7 days in 2025, and the number of episodes from 11,062 to 3,494. Ages 0–19 from 5.9 to 4.3 days, ages 20–39 from 6.0 to 4.3 days, ages 40–59 from 9.6 to 5.1 days and ages 60+ from 11.9 to 6.0 days.",
+  },
 };
 
 export const EXTRA_PHRASE_EN: Record<string, string> = {
@@ -236,4 +254,17 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   "Z toho ve věku 0–19 let": "Of which aged 0–19",
   "Celá ČR: ": "Czechia: ",
   "Celá ČR": "Czechia overall",
+
+  // Chart 27
+  "0–19 let": "Ages 0–19",
+  "20–39 let": "Ages 20–39",
+  "40–59 let": "Ages 40–59",
+  "60+ let": "Ages 60+",
+  "Hospitalizace s JIP nebo ARO": "Episodes with ICU or ARO",
+  "Průměrně dní na JIP a ARO": "Mean days in ICU and ARO",
+  "Průměrně dní": "Mean days",
+
+  // Chart 28
+  "Průměrně dní na hospitalizaci": "Mean days per episode",
+  "Počet hospitalizací": "Number of episodes",
 };

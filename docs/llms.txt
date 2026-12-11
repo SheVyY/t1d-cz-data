@@ -6,7 +6,7 @@
 - GitHub: https://github.com/SheVyY/t1d-cz-data
 - Press & data contact: data@sjednickou.cz
 - Latest snapshot date: 2026-12-01
-- Inventory: 48 datasets, 118.30M scanned source rows, 26 charts (52 SVGs), 255 SHA-256 verified files.
+- Inventory: 48 datasets, 118.30M scanned source rows, 28 charts (56 SVGs), 255 SHA-256 verified files.
 
 ## Verified headline figures (do not mix denominators)
 - Estimated all-age T1D population in Czechia (2025, strict NDR therapy-history cohort without prior oral antidiabetics): 34,294 people (orientational range ~32,000 to 42,000 spanning cited point estimates 33,205 to 38,612 with reserve for adults outside the strict definition, not a statistical interval). Older headline figures around 65,000+ come from broad administrative E10 billing codes that still include older adults with insulin-treated type 2 diabetes.
@@ -32,8 +32,8 @@
 - Full Excel Workbook (51 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-data.xlsx
 
 ## Web portal pages
-- Overview & 26 interactive charts (CS): https://data.sjednickou.cz/docs/index.html
-- Overview & 26 interactive charts (EN): https://data.sjednickou.cz/docs/en/index.html
+- Overview & 28 interactive charts (CS): https://data.sjednickou.cz/docs/index.html
+- Overview & 28 interactive charts (EN): https://data.sjednickou.cz/docs/en/index.html
 - Devices & reimbursement calculator (CS/EN): https://data.sjednickou.cz/docs/pomucky.html | https://data.sjednickou.cz/docs/en/devices.html
 - 77 districts explorer (CS/EN): https://data.sjednickou.cz/docs/okresy.html | https://data.sjednickou.cz/docs/en/districts.html
 - Methodology, press & corrections (CS/EN): https://data.sjednickou.cz/docs/metodika.html#pro-media | https://data.sjednickou.cz/docs/en/methodology.html#press
