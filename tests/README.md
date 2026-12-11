@@ -17,7 +17,8 @@ Sada automatických testů v nativním `node:test` (Node 26, bez externího test
 
 ## Spuštění celé sady a pravidla
 
-- **Plná kontrola před commitem / PR:** `pnpm validate` (nebo tišší `pnpm validate:quiet`) spustí všechny testy s limity pokrytí (`>= 97 %` řádky, `>= 85 %` větve, `>= 93 %` funkce), typovou kontrolu včetně Edge workeru (`tsc`) a `prettier --check .`.
+- **Plná kontrola před commitem / PR:** `pnpm validate` (nebo tišší `pnpm validate:quiet`) spustí všechny testy s limity pokrytí (`>= 97 %` řádky, `>= 85 %` větve, `>= 93 %` funkce), typovou kontrolu včetně Edge workeru (`tsc`), `prettier --check .` a `knip` (nepoužité soubory, exporty a závislosti, nastavení v `knip.json`).
+- **Kontroly mimo testy:** povinná CI kontrola navíc spouští `actionlint` se `shellcheck` a `zizmor` nad workflow (`pnpm lint:actions`) a `frictionless validate` nad `data/datapackage.json` (`pnpm check:datapackage`).
 - **Plánované obnovy dat (`.github/workflows/refresh-data.yml`):** tvrdá brána spouští všechny testy kromě `tests/quality/narrative-parity.test.ts` a `tests/web/chart-text-parity.test.ts`; ty běží zvlášť, aby změna ručně psaných čísel v textech otevřela koncept PR místo pádu celého běhu.
 - **Hygiena sady:** každý soubor v `tests/` musí zůstat do 550 logických řádků (SLOC) a nesmí obsahovat `test.skip()` ani `test.only()` (hlídá `tests/quality/links-and-provenance.test.ts`).
 

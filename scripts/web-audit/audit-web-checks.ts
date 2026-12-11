@@ -7,7 +7,6 @@ import {
   type AuditBrowserType,
   type AuditCounts,
   type AuditPage,
-  type AuditSnap,
   type BrowserEnv,
   type PageTarget,
   type ViewportCase,
@@ -20,7 +19,6 @@ export {
   type AuditBrowserType,
   type AuditCounts,
   type AuditPage,
-  type AuditSnap,
   type PageTarget,
   type ViewportCase,
 };

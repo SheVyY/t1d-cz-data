@@ -26,7 +26,7 @@ git clone https://github.com/SheVyY/t1d-cz-data.git
 cd t1d-cz-data
 npm install -g pnpm@12.18.0
 pnpm install        # nainstaluje závislosti a automaticky zapne lokální .githooks
-pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier (~15 s bez stahování surových dat)
+pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier + knip (~15 s bez stahování surových dat)
 ```
 
 - **K úpravě kódu, testů, dokumentace, webu (`docs/`) nebo grafů nepotřebujete stahovat surová data ÚZIS.** Zpracované tabulky jsou v repozitáři, takže `pnpm validate` i `pnpm render:charts` běží okamžitě offline.
@@ -36,6 +36,7 @@ pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier (
 - **Když graf přidáváte nebo přesouváte:** zapište ho do `visualizations/charts.json` (téma, forma grafu a proč) a spusťte `pnpm sync:docs`. Tabulka v `visualizations/README.md` a počty v záložkách webu se vygenerují samy. Nový graf dostane další volné číslo.
 - **Živá kontrola zákonů a externích faktů:** spusťte `pnpm verify:sources` (ověřuje platné znění a citované paragrafy na `e-sbirka.gov.cz` a EUR-Lex i obsah klíčových externích stránek).
 - **Kontrola tajemství:** pokud máte lokálně `gitleaks`, můžete spustit `pnpm scan:secrets` (volitelné; v CI běží vždy automaticky).
+- **Kontrola workflow a datového balíčku:** pokud máte lokálně `actionlint`, `shellcheck`, `zizmor` a `frictionless`, spusťte `pnpm lint:actions` a `pnpm check:datapackage` (volitelné; hook před pushem je spustí sám, v CI běží vždy). Nainstalujete je třeba přes `brew install actionlint shellcheck`, `uv tool install zizmor` a `uv tool install frictionless`.
 
 > **Poznámka k historii odkazů:** čísla Issue a Pull Requestů do `#29` uváděná ve starších záznamech `CHANGELOG.md`, `DATA_CHANGELOG.md` a dokumentaci patří do soukromé vývojové historie před veřejným vydáním `v1.0.0`.
 
@@ -100,7 +101,7 @@ Všechny příspěvky procházejí automatickou kontrolou v CI a ručním schvá
 2. **Bezpečný běh pro forky:** automatizované testy pro externí PR běží pouze s oprávněním `read`, bez přístupu k tajemstvím a s povinným zamčením GitHub Actions na 40znakové SHA.
 3. **Pouze oficiální české veřejné zdroje:** do `sources.json` a HTTPS allowlistu v `src/safe-fetch.ts` patří výhradně oficiální domény českých orgánů a pojišťoven (`datanzis.uzis.gov.cz`, `data.mzcr.cz`, `data.csu.gov.cz`, `www.vzp.cz`, `media.vzpstatic.cz`, `opendata.sukl.gov.cz`).
 4. **Šetrné stahování:** každý nový zdroj musí mít definovanou `fetchPolicy` (`immutable`, `yearly`, `quarterly`, nebo `monthly`), podporovat podmíněné hlavičky (`ETag` / `If-Modified-Since`) a držet prodlevu mezi požadavky.
-5. **Žádná surová data ani osobní údaje v Gitu:** stažené `.csv.gz`, `.xlsx` a lokální SQLite patří výhradně do `.local/` (v `.gitignore`). CI při každém PR spouští `gitleaks`, CodeQL SAST i `tests/quality/data-quality.test.ts` (kontrola ochrany soukromí a `< 5` SDC). Přehled rozdělení sady najdete v [`tests/README.md`](./tests/README.md).
+5. **Žádná surová data ani osobní údaje v Gitu:** stažené `.csv.gz`, `.xlsx` a lokální SQLite patří výhradně do `.local/` (v `.gitignore`). CI při každém PR spouští `gitleaks`, `actionlint`, `zizmor`, `frictionless`, CodeQL SAST i `tests/quality/data-quality.test.ts` (kontrola ochrany soukromí a `< 5` SDC). Přehled rozdělení sady najdete v [`tests/README.md`](./tests/README.md).
 6. **Metodická a ediční pravidla:**
    - Nikdy nesčítejte unikátní pacienty (`rok_kod_vek`, `rok_kod_doklad_diagnoza`, `pocet_pacientu`) napříč různými kódy, léky ani výkony.
    - Nikdy nepřidávejte žebříčky konkrétních ambulancí ani léčebná doporučení.

@@ -1,4 +1,5 @@
 // Automated Playwright visual, mobile/tablet, WebKit, dark-mode, PNG export, and WCAG 2.2 AA audit (#33).
+// Flags (--preset pr, --pages, --browsers, --widths, --schemes, --site-checks) narrow the matrix; none runs all of it.
 // Runs locally (`pnpm audit:web`) or in `.github/workflows/web-qa.yml` against an ephemeral server.
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
@@ -24,6 +25,7 @@ import {
   type ViewportCase,
 } from "./web-audit/audit-web-checks.ts";
 import type { BrowserEnv } from "./web-audit/audit-web-snap.ts";
+import { parseAuditOptions, planAudit, siteChecksRun } from "./web-audit/audit-web-options.ts";
 import { runAnchorJumpChecks } from "./web-audit/audit-web-anchors.ts";
 import { runWave2DeepLinkChecks } from "./web-audit/audit-web-deeplinks.ts";
 
@@ -226,6 +228,8 @@ async function auditTargetViewport(
 }
 
 async function main() {
+  // Parse flags first so a typo fails before any file is read or browser started.
+  const opts = parseAuditOptions(process.argv.slice(2));
   const counts = await loadAuditCounts();
   const { chromium, webkit } = loadPlaywright<PlaywrightModule>(ROOT);
   const AxeBuilder = loadAxeBuilder(ROOT);
@@ -236,59 +240,16 @@ async function main() {
   }
   const { server, baseUrl } = await startStaticServer();
 
-  const targets: PageTarget[] = [
-    { label: "cs/index", lang: "cs", kind: "charts", path: "/docs/index.html" },
-    { label: "cs/pomucky", lang: "cs", kind: "devices", path: "/docs/pomucky.html" },
-    { label: "cs/okresy", lang: "cs", kind: "districts", path: "/docs/okresy.html" },
-    { label: "cs/metodika", lang: "cs", kind: "methodology", path: "/docs/metodika.html" },
-    { label: "en/index", lang: "en", kind: "charts", path: "/docs/en/index.html" },
-    { label: "en/devices", lang: "en", kind: "devices", path: "/docs/en/devices.html" },
-    { label: "en/districts", lang: "en", kind: "districts", path: "/docs/en/districts.html" },
-    { label: "en/methodology", lang: "en", kind: "methodology", path: "/docs/en/methodology.html" },
-  ];
+  const chromiumPlan = planAudit("chromium", opts);
+  const webkitPlan = planAudit("webkit", opts);
+  console.log(
+    `[audit:web] plan: chromium=${chromiumPlan.length} webkit=${webkitPlan.length} cases, site checks ${siteChecksRun(opts) ? "on" : "off"}`
+  );
 
-  const chromiumViewports: ViewportCase[] = [
-    {
-      suffix: "1440",
-      width: 1440,
-      height: 900,
-      hasTouch: false,
-      isMobile: false,
-      verifyAllCharts: true,
-      interactive: "tablet-desktop",
-      runAxe: true,
-    },
-    { suffix: "1280", width: 1280, height: 860, hasTouch: false, isMobile: false },
-    { suffix: "1024", width: 1024, height: 768, hasTouch: true, isMobile: false },
-    {
-      suffix: "820",
-      width: 820,
-      height: 1180,
-      hasTouch: true,
-      isMobile: true,
-      interactive: "tablet-desktop",
-      runAxe: true,
-    },
-    { suffix: "768", width: 768, height: 1024, hasTouch: true, isMobile: true },
-    { suffix: "720x265", width: 720, height: 265, hasTouch: true, isMobile: true },
-    { suffix: "430", width: 430, height: 932, hasTouch: true, isMobile: true },
-    {
-      suffix: "375x635",
-      width: 375,
-      height: 635,
-      hasTouch: true,
-      isMobile: true,
-      verifyAllCharts: true,
-      interactive: "mobile",
-      runAxe: true,
-    },
-    { suffix: "320", width: 320, height: 844, hasTouch: true, isMobile: true },
-  ];
-
-  const chromiumBrowser = await chromium.launch();
-  try {
-    for (const target of targets) {
-      for (const vp of chromiumViewports) {
+  if (chromiumPlan.length > 0 || siteChecksRun(opts)) {
+    const chromiumBrowser = await chromium.launch();
+    try {
+      for (const { target, vp } of chromiumPlan) {
         await auditTargetViewport(
           chromiumBrowser,
           "chromium",
@@ -299,100 +260,27 @@ async function main() {
           AxeBuilder
         );
       }
+      if (siteChecksRun(opts)) {
+        await runWave2DeepLinkChecks(chromiumBrowser, baseUrl, counts);
+        await runAnchorJumpChecks(chromiumBrowser, baseUrl);
+      }
+    } finally {
+      await chromiumBrowser.close();
     }
-    for (const target of targets) {
-      await auditTargetViewport(
-        chromiumBrowser,
-        "chromium",
-        baseUrl,
-        target,
-        {
-          suffix: "375x635-dark",
-          width: 375,
-          height: 635,
-          hasTouch: true,
-          isMobile: true,
-          colorScheme: "dark",
-          runAxe: true,
-        },
-        counts,
-        AxeBuilder
-      );
-    }
-    for (const idxTarget of [targets[0]!, targets[4]!]) {
-      await auditTargetViewport(
-        chromiumBrowser,
-        "chromium",
-        baseUrl,
-        idxTarget,
-        {
-          suffix: "1440-dark",
-          width: 1440,
-          height: 900,
-          hasTouch: false,
-          isMobile: false,
-          colorScheme: "dark",
-          runAxe: true,
-        },
-        counts,
-        AxeBuilder
-      );
-    }
-    await runWave2DeepLinkChecks(chromiumBrowser, baseUrl, counts);
-    await runAnchorJumpChecks(chromiumBrowser, baseUrl);
-  } finally {
-    await chromiumBrowser.close();
   }
 
-  // Real WebKit pass: 375x635 (all charts + mobile interactive), 390, 720x265 landscape, 820 interactive, dark mode.
-  const webkitBrowser = await webkit.launch();
   try {
-    const wkViewports: ViewportCase[] = [
-      {
-        suffix: "375x635",
-        width: 375,
-        height: 635,
-        hasTouch: true,
-        isMobile: true,
-        verifyAllCharts: true,
-        interactive: "mobile",
-      },
-      { suffix: "390", width: 390, height: 844, hasTouch: true, isMobile: true },
-      { suffix: "720x265", width: 720, height: 265, hasTouch: true, isMobile: true },
-      {
-        suffix: "820",
-        width: 820,
-        height: 1180,
-        hasTouch: true,
-        isMobile: true,
-        interactive: "tablet-desktop",
-      },
-    ];
-    for (const target of targets) {
-      for (const vp of wkViewports) {
-        await auditTargetViewport(webkitBrowser, "webkit", baseUrl, target, vp, counts, null);
+    if (webkitPlan.length > 0) {
+      const webkitBrowser = await webkit.launch();
+      try {
+        for (const { target, vp } of webkitPlan) {
+          await auditTargetViewport(webkitBrowser, "webkit", baseUrl, target, vp, counts, null);
+        }
+      } finally {
+        await webkitBrowser.close();
       }
     }
-    for (const idxTarget of [targets[0]!, targets[4]!]) {
-      await auditTargetViewport(
-        webkitBrowser,
-        "webkit",
-        baseUrl,
-        idxTarget,
-        {
-          suffix: "375x635-dark",
-          width: 375,
-          height: 635,
-          hasTouch: true,
-          isMobile: true,
-          colorScheme: "dark",
-        },
-        counts,
-        null
-      );
-    }
   } finally {
-    await webkitBrowser.close();
     server.close();
   }
 }

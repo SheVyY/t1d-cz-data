@@ -10,6 +10,9 @@ const BANNED_AI_BUZZWORDS =
 
 // Keep proper noun "Frictionless Data" (Open Knowledge standard) allowed, reject lowercase hype adjective
 const BANNED_LOWERCASE_FRICTIONLESS = /\bfrictionless\b/;
+// The validator's CLI is lowercase `frictionless`, so code spans, paths and its command line are not prose.
+const FRICTIONLESS_TOOL_NAME_RE =
+  /`[^`\n]*`|\/frictionless\b|\bfrictionless(?=\.(?:txt|in)\b|==| validate\b)/g;
 
 const BANNED_HYPE_EMOJIS = /[\u{1F680}\u{2728}\u{1F389}\u{26A1}\u{1F525}\u{1F4A1}]/u;
 
@@ -144,7 +147,8 @@ test("documentation, web UI, skills, and source code contain zero em-dashes, hyp
       );
     }
     const buzzMatch =
-      content.match(BANNED_AI_BUZZWORDS) ?? content.match(BANNED_LOWERCASE_FRICTIONLESS);
+      content.match(BANNED_AI_BUZZWORDS) ??
+      content.replace(FRICTIONLESS_TOOL_NAME_RE, "").match(BANNED_LOWERCASE_FRICTIONLESS);
     if (buzzMatch) {
       violations.push(`${rel}: contains banned AI buzzword "${buzzMatch[0]}"`);
     }

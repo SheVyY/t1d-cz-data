@@ -409,5 +409,4 @@ export {
   finalizeYouthOnsetRows,
   YouthOnsetAccumulator,
   type NdrYouthOnsetRow,
-  type RawOnsetBucket,
 } from "./uzis-ndr-onset.ts";

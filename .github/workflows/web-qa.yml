@@ -14,7 +14,22 @@ on:
       - "scripts/audit-web.ts"
       - "scripts/web-audit/**"
       - ".github/workflows/web-qa.yml"
+      - ".github/playwright.env"
+      - ".github/actions/playwright-config/**"
+  # Manual runs and the release workflow (release.yml) default to the full matrix.
   workflow_dispatch:
+    inputs:
+      suite:
+        description: "Sada auditu: full (celá matice) nebo pr (rychlá sada)"
+        type: choice
+        options: [full, pr]
+        default: full
+  workflow_call:
+    inputs:
+      suite:
+        description: "Sada auditu: full (celá matice) nebo pr (rychlá sada)"
+        type: string
+        default: full
 
 permissions: {}
 
@@ -26,10 +41,21 @@ jobs:
   # Runs automatically on public repos when docs/visualizations change (or on manual dispatch),
   # keeping private Actions minute consumption at zero (#152, #33).
   playwright-audit:
-    name: Playwright vizuální a a11y kontrola (docs/)
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
+    name: Playwright vizuální a a11y kontrola (${{ matrix.part }})
+    if: github.event_name != 'pull_request' || github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    # Two parallel jobs with the same total minutes: the page and viewport cases, and the slow
+    # site-wide checks (deep links, anchor jumps) that ran serially after them (#74).
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [stránky a šířky, odkazy a kotvy]
+        include:
+          - part: stránky a šířky
+            site-checks: skip
+          - part: odkazy a kotvy
+            site-checks: only
     permissions:
       contents: read
     steps:
@@ -39,28 +65,48 @@ jobs:
 
       - uses: ./.github/actions/setup-node-pnpm
 
-      - name: Obnovení a uložení prohlížečů Playwright (~/.cache/ms-playwright)
+      - name: Verze Playwright a klíč cache
+        id: config
+        uses: ./.github/actions/playwright-config
+
+      # Restore only: the cache is seeded from main by playwright-cache.yml (#74), so a PR never
+      # saves its own copy. On a miss the install step below still downloads the browsers.
+      - name: Obnovení prohlížečů Playwright (~/.cache/ms-playwright)
         id: playwright-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-1.65.2-chromium-webkit
+          key: ${{ steps.config.outputs.cache-key }}
 
       - name: Instalace Playwright a @axe-core/playwright v izolovaném adresáři (/tmp/pw)
+        env:
+          PLAYWRIGHT_VERSION: ${{ steps.config.outputs.version }}
+          AXE_VERSION: ${{ steps.config.outputs.axe-version }}
         run: |
           mkdir -p /tmp/pw
-          npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.65.2 @axe-core/playwright@4.14.1
+          npm --prefix /tmp/pw install --no-save --ignore-scripts "playwright@${PLAYWRIGHT_VERSION}" "@axe-core/playwright@${AXE_VERSION}"
 
       - name: Instalace systémových závislostí pro prohlížeče z mezipaměti
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: /tmp/pw/node_modules/.bin/playwright install-deps chromium webkit
+        env:
+          PLAYWRIGHT_BROWSERS: ${{ steps.config.outputs.browsers }}
+        run: |
+          # shellcheck disable=SC2086
+          /tmp/pw/node_modules/.bin/playwright install-deps $PLAYWRIGHT_BROWSERS
 
-      - name: Stažení prohlížečů Chromium a WebKit se systémovými závislostmi
+      - name: Stažení prohlížečů se systémovými závislostmi (cache nenalezena)
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: /tmp/pw/node_modules/.bin/playwright install --with-deps chromium webkit
+        env:
+          PLAYWRIGHT_BROWSERS: ${{ steps.config.outputs.browsers }}
+        run: |
+          # shellcheck disable=SC2086
+          /tmp/pw/node_modules/.bin/playwright install --with-deps $PLAYWRIGHT_BROWSERS
 
+      # Pull requests run the fast preset; manual runs and releases run the full matrix.
       - name: Spuštění vizuálního, funkčního a WCAG 2.2 AA auditu docs/
         env:
           PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright
           REQUIRE_AXE: "1"
-        run: pnpm audit:web
+          SUITE: ${{ github.event_name == 'pull_request' && 'pr' || inputs.suite }}
+          SITE_CHECKS: ${{ matrix.site-checks }}
+        run: pnpm audit:web --preset "$SUITE" --site-checks "$SITE_CHECKS"
