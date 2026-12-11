@@ -102,6 +102,11 @@ test("chart catalog helpers render the README block and tab labels", () => {
   assert.match(block, /První \\\| graf/);
   assert.match(block, /\[`a\.csv`\]\(\.\.\/x\/a\.csv\)/);
   assert.match(block, /Druhý _\(jen SVG, na webu není\)_ \| \*\*Čáry\.\*\* Proč\. \| – \|/);
+  // A backslash right before a pipe must stay literal, or the pipe would split the cell.
+  const slashed = sample();
+  slashed.charts[0]!.name = "Před \\| po";
+  const slashedBlock = renderChartsReadmeBlock(parseChartCatalog(slashed), new Map());
+  assert.ok(slashedBlock.includes("Před \\\\\\| po"), slashedBlock);
 
   assert.equal(
     replaceAutoBlock("x<!--s-->old<!--e-->y", "<!--s-->", "<!--e-->", "new"),

@@ -99,7 +99,12 @@ export function collectSpecDataUrls(spec: unknown): string[] {
   return [...urls];
 }
 
-const cell = (text: string): string => text.replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
+// Backslashes first: a trailing "\\" would otherwise eat the escape added to the next "|".
+const cell = (text: string): string =>
+  text
+    .replace(/\\/g, "\\\\")
+    .replace(/\|/g, "\\|")
+    .replace(/\s*\n\s*/g, " ");
 
 function renderChartRow(chart: ChartEntry, dataUrls: readonly string[]): string {
   const name = chart.status === "svg" ? `${chart.name} _(jen SVG, na webu není)_` : chart.name;
