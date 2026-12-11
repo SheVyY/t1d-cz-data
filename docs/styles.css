@@ -655,14 +655,14 @@ header.subpage-header {
 
 .spark-tick {
   fill: var(--ink-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-family: var(--sans);
   font-variant-numeric: tabular-nums;
 }
 
 .spark-tick-key {
   fill: var(--ink);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   font-family: var(--sans);
   font-variant-numeric: tabular-nums;
@@ -670,7 +670,7 @@ header.subpage-header {
 
 .spark-end-cgm {
   fill: var(--accent);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   font-family: var(--sans);
   font-variant-numeric: tabular-nums;
@@ -678,7 +678,7 @@ header.subpage-header {
 
 .spark-end-pump {
   fill: var(--ink-secondary);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   font-family: var(--sans);
   font-variant-numeric: tabular-nums;
@@ -686,7 +686,7 @@ header.subpage-header {
 
 .plate-spark figcaption {
   margin: 4px 0 0;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.42;
   color: var(--ink-muted);
 }
@@ -961,16 +961,14 @@ section.findings-section {
   list-style: none;
 }
 
+/* Two columns on a tablet squeezed each finding into 3-4 short lines. */
 @media (max-width: 900px) {
-  .findings-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
   .findings-list {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+  .findings-list li {
+    max-width: 68ch;
   }
 }
 
@@ -1049,6 +1047,35 @@ section.findings-section {
 .category-tabs::-webkit-scrollbar,
 .catalog-tabs::-webkit-scrollbar {
   display: none;
+}
+
+/* Hidden scrollbars left clipped tabs with no cue. The scroll timeline fades the
+   trailing edge only while tabs wait off-screen; with no overflow it stays inactive. */
+@property --tabs-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes tabs-fade {
+  0%,
+  80% {
+    --tabs-fade: 40px;
+  }
+  100% {
+    --tabs-fade: 0px;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .chart-tabs,
+  .category-tabs,
+  .catalog-tabs,
+  .story-tabs {
+    mask-image: linear-gradient(90deg, #000 calc(100% - var(--tabs-fade)), transparent);
+    animation: tabs-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
 }
 
 .subpage-jump-nav {
@@ -1570,6 +1597,14 @@ details.method-note .method-note-body p:last-child {
 
 .coverage-facts [data-fact="note"] {
   grid-column: 1 / -1;
+}
+
+/* Long values (who prescribes, conditions) ran 4 lines in a half-width column. */
+@media (max-width: 479px) {
+  .coverage-facts {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
 }
 
 .coverage-facts dt {
@@ -2466,7 +2501,8 @@ pre {
 
 code {
   font-family: var(--mono);
-  font-size: 0.9em;
+  /* Floor keeps table codes legible inside 12 px meta lines. */
+  font-size: max(11px, 0.92em);
   overflow-wrap: anywhere;
 }
 
@@ -4291,7 +4327,7 @@ dialog.mobile-sheet::backdrop {
     min-width: 0;
   }
   .vzp-metric-label {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--ink-muted);
   }
   .vzp-metric-val {
@@ -4366,7 +4402,7 @@ dialog.mobile-sheet::backdrop {
     grid-column: 1 / -1;
   }
   .chart-stat-kicker {
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .chart-stat-val {
     font-size: 1.12rem;
@@ -5057,6 +5093,35 @@ dialog.mobile-sheet::backdrop {
   border-bottom: 1px solid var(--rule);
 }
 
+.catalog-row:focus {
+  outline: none;
+}
+
+.catalog-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.catalog-more {
+  padding: 6px 0;
+}
+
+.catalog-more-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
 .catalog-row-title {
   display: block;
   font-size: 15.5px;
@@ -5437,6 +5502,11 @@ dialog.mobile-sheet::backdrop {
   details.method-note summary,
   details.tech-details summary {
     min-height: 44px;
+  }
+  /* Download links sit in a running line: grow the hit area, not the line. */
+  .meta-strip a {
+    padding-block: 12px;
+    margin-block: -12px;
   }
   .compare-col-rm {
     min-width: 44px;

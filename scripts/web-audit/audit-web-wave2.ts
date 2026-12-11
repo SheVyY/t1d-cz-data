@@ -35,14 +35,24 @@ export async function runWave2MobileChecks(
       vpName
     );
   } else if (target.kind === "methodology") {
-    const initialCount = await page.evaluate<number>(
-      'document.querySelectorAll("#catalog-list li.catalog-row").length'
+    // Phones show the first 10 tables; the button must name the rest and reveal them all.
+    const preview = Math.min(10, counts.datasets);
+    const initial = await page.evaluate<{ rows: number; more: number }>(
+      '({ rows: document.querySelectorAll("#catalog-list li.catalog-row").length, more: Number(document.querySelector("#catalog-list [data-catalog-more]")?.getAttribute("data-catalog-more") || 0) })'
     );
+    assert.equal(initial.rows, preview, `${vpName}: expected ${preview} catalog rows on phone`);
     assert.equal(
-      initialCount,
-      counts.datasets,
-      `${vpName}: expected ${counts.datasets} catalog rows on phone`
+      initial.more,
+      counts.datasets - preview,
+      `${vpName}: show-more button must name the ${counts.datasets - preview} hidden tables`
     );
+    if (initial.more > 0) {
+      await page.click("#catalog-list [data-catalog-more]");
+      const expanded = await page.evaluate<number>(
+        'document.querySelectorAll("#catalog-list li.catalog-row").length'
+      );
+      assert.equal(expanded, counts.datasets, `${vpName}: show-more must reveal every table`);
+    }
     await page.fill("#catalog-search", "DKA");
     await page.waitForFunction(
       () => {
@@ -74,13 +84,20 @@ export async function runWave2MobileChecks(
       "#catalog-list button[data-catalog-open]",
       vpName
     );
+    // Reset goes back to the short phone list, with every other table behind the button.
     await page.click("#catalog-reset-filters");
     await page.waitForFunction(
-      (expected: number) =>
-        (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-          "#catalog-list li.catalog-row"
-        ).length === expected,
-      counts.datasets,
+      (expected: { rows: number; total: number }) => {
+        const doc = (globalThis as unknown as BrowserEnv).document;
+        const rows = doc.querySelectorAll("#catalog-list li.catalog-row").length;
+        const more = Number(
+          doc
+            .querySelector("#catalog-list [data-catalog-more]")
+            ?.getAttribute("data-catalog-more") || 0
+        );
+        return rows === expected.rows && rows + more === expected.total;
+      },
+      { rows: preview, total: counts.datasets },
       { timeout: 5000 }
     );
 
