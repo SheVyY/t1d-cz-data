@@ -83,8 +83,6 @@ export function buildChartTable(
   panelTitles: readonly (string | undefined)[] = []
 ): ChartTable {
   const entries = collectTooltips(root);
-  const panels = new Set(entries.map((e) => e.panel));
-  const withPanel = panels.size > 1;
   const keys: string[] = [];
   const percentKeys = new Set<string>();
   const parsed = entries.map(({ panel, tooltip }) => {
@@ -104,6 +102,8 @@ export function buildChartTable(
     return { panel, row };
   });
 
+  const merged = mergeMatchingRows(parsed);
+  const withPanel = new Set(entries.map((e) => e.panel)).size > 1 && !panelsRepeat(merged);
   const header = (key: string) => (percentKeys.has(key) && !key.includes("%") ? `${key} (%)` : key);
   const panelName = (panel: number | undefined) =>
     panel === undefined ? "" : (panelTitles[panel] ?? String(panel + 1));
@@ -111,7 +111,7 @@ export function buildChartTable(
 
   const seen = new Set<string>();
   const rows: Record<string, ChartCell>[] = [];
-  for (const { panel, row } of mergeMatchingRows(parsed)) {
+  for (const { panel, row } of merged) {
     const record: Record<string, ChartCell> = {};
     if (withPanel) record[PANEL_COLUMN[lang]] = panelName(panel);
     for (const key of keys) record[header(key)] = row.get(key) ?? "";
@@ -124,6 +124,18 @@ export function buildChartTable(
 }
 
 type ParsedRow = { panel: number | undefined; row: Map<string, ChartCell> };
+
+/** Two panels can plot two measures of the same rows (cases above, days below) with one shared
+ * tooltip. Then the panel column would only repeat every row, so the table keeps one copy. */
+function panelsRepeat(rows: readonly ParsedRow[]): boolean {
+  const byPanel = new Map<number | undefined, string[]>();
+  for (const { panel, row } of rows) {
+    const cells = JSON.stringify([...row].sort(([a], [b]) => (a < b ? -1 : 1)));
+    byPanel.set(panel, [...(byPanel.get(panel) ?? []), cells]);
+  }
+  const [first, ...rest] = [...byPanel.values()].map((cells) => JSON.stringify(cells.sort()));
+  return rest.every((cells) => cells === first);
+}
 
 /** Rows from different layers that describe the same thing (same panel, same text cells, at least
  * one shared value and no conflicting one) become one row, so a year's total sits beside its

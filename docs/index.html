@@ -50,7 +50,7 @@
     />
     <meta
       name="twitter:description"
-      content="Otevřená data o diabetu 1. typu v ČR z 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 26 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
+      content="Otevřená data o diabetu 1. typu v ČR z 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 27 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta
@@ -291,7 +291,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí nosí senzor a kolik se doplácí za
-            pomůcky? Odpovědi z veřejných registrů: 26 grafů, 48 tabulek, kalkulačka doplatků a
+            pomůcky? Odpovědi z veřejných registrů: 27 grafů, 48 tabulek, kalkulačka doplatků a
             všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -516,7 +516,7 @@
               klávesnici.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 26 grafů ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 27 grafů ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Čtyři kroky úvodního přehledu">
           <button
@@ -843,7 +843,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          Vše (26)
+          Vše (27)
         </button>
         <button
           type="button"
@@ -876,7 +876,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizace, DKA a prevence (5)
+          Hospitalizace, DKA a prevence (6)
         </button>
         <button
           type="button"
@@ -2906,6 +2906,114 @@
                 <code>E10.7</code>, takže část poklesu nejspíš odráží zpřesnění kódování T2D na
                 <code>E11</code>. Bez identifikátoru pacienta nelze oddělit DKA při prvním záchytu
                 od opakované DKA.
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-intenzivni-pece" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>Hospitalizace E10 s pobytem na JIP nebo ARO podle věku (2010–2025)</h2>
+            <p class="chart-deck">
+              Případů s pobytem na JIP nebo ARO ubylo z 2 008 v roce 2010 na 1 216 v roce 2025.
+              Ubyli hlavně senioři 60+, nejspíš kvůli posunu kódování na E11. Děti a mladí do 19 let
+              mají každý rok 556 až 724 případů a v roce 2025 tvoří přes polovinu.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Případy s JIP nebo ARO (2025)</span>
+                <span class="chart-stat-val">1 216</span>
+                <span class="chart-stat-label">hospitalizací E10 (2010: 2 008)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Děti a mladí 0–19 let (2025)</span>
+                <span class="chart-stat-val">53 %</span>
+                <span class="chart-stat-label">643 z 1 216 případů</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Průměr na JIP a ARO (2025)</span>
+                <span class="chart-stat-val">2,8 dne</span>
+                <span class="chart-stat-label">na případ (2010: 3,9 dne)</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-27">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/27-hospitalizations-intensive-care.svg"
+                  alt="Hospitalizace E10 s pobytem na JIP nebo ARO podle 4 věkových pásem (2011–2025): nahoře počet případů, dole průměrné dny na JIP a ARO. Nejvíc případů mají děti a mladí 0–19 let, nejdéle tam zůstávají senioři 60+."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Zdroj:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRIP NR-23-01</a
+                >
+                (2010–2025, CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/27-hospitalizations-intensive-care.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): hospitalizace E10 s JIP nebo ARO"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-27"
+                  data-png-name="27-hospitalizations-intensive-care.png"
+                  aria-label="Stáhnout PNG: hospitalizace E10 s JIP nebo ARO"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/27-hospitalizations-intensive-care.svg"
+                  download
+                  aria-label="Stáhnout SVG: hospitalizace E10 s JIP nebo ARO"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/27-hospitalizations-intensive-care.vl.json"
+                  aria-label="Specifikace Vega-Lite: hospitalizace E10 s JIP nebo ARO"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/t1d-hospitalizations-intensive-care.csv"
+                  aria-label="CSV data: hospitalizace E10 s JIP nebo ARO"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/t1d-hospitalizations-intensive-care.parquet"
+                  aria-label="Parquet data: hospitalizace E10 s JIP nebo ARO"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: hospitalizace E10 s JIP nebo ARO"
+                  data-cite="Graf Hospitalizace E10 s pobytem na JIP nebo ARO podle věku v ČR (2011–2025) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS NRIP NR-23-01), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika sady NR-23-01, věková pásma a omezení</summary>
+              <div class="method-note-body">
+                Zpracováno ze sady <code>NR-23-01</code> Národního registru intenzivní péče. Počítá
+                jen hospitalizace s hlavní diagnózou <code>E10</code> a aspoň 1 dnem na JIP nebo
+                ARO, ne všechny hospitalizace E10. Jde o případy, ne o osoby. Senioři 60+ zůstávají
+                na JIP a ARO déle (4,1 až 5,3 dne) než děti a mladí 0–19 let (2,2 až 2,6 dne), takže
+                celkový průměr klesá i jen tím, že seniorů ubývá. Proto graf ukazuje věková pásma
+                místo jednoho součtu. V roce 2010 jsou pásma skrytá kvůli ochraně malých počtů.
+                Podbarvené roky 2020–2021 jsou doba pandemie covidu a zavedení CZ-DRG.
               </div>
             </details>
           </article>
