@@ -9,8 +9,8 @@ import { sha256File } from "../src/safe-fetch.ts";
 import { listInventoryDocs, syncInventoryText } from "../src/inventory-sync.ts";
 import { collectSummaryMetrics, renderCatalogMarkdown } from "../src/summary-metrics.ts";
 import {
-  collectSpecDataUrls,
   loadChartCatalog,
+  loadChartDataUrls,
   README_AUTO_END,
   README_AUTO_START,
   renderChartsReadmeBlock,
@@ -57,11 +57,7 @@ async function rewriteFile(
 // The README chart table and the web tab labels come from visualizations/charts.json.
 async function syncChartCatalog(updatedFiles: string[]): Promise<void> {
   const catalog = await loadChartCatalog(ROOT);
-  const dataByFile = new Map<string, string[]>();
-  for (const chart of catalog.charts) {
-    const specPath = path.join(ROOT, "visualizations", `${chart.file}.vl.json`);
-    dataByFile.set(chart.file, collectSpecDataUrls(JSON.parse(await readFile(specPath, "utf8"))));
-  }
+  const dataByFile = await loadChartDataUrls(ROOT, catalog);
   const readme = "visualizations/README.md";
   const block = renderChartsReadmeBlock(catalog, dataByFile);
   await rewriteFile(

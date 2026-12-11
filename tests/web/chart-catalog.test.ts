@@ -7,6 +7,7 @@ import { test } from "node:test";
 import {
   collectSpecDataUrls,
   loadChartCatalog,
+  loadChartDataUrls,
   parseChartCatalog,
   README_AUTO_END,
   README_AUTO_START,
@@ -69,6 +70,10 @@ const sample = (): ChartCatalog => ({
       svgWidth: 560,
     },
   ],
+  withoutChart: [
+    { resource: "set-a", status: "page", page: "tabulka.html", reason: "Hledá se | v tabulce." },
+    { resource: "set-b", status: "planned", reason: "Čára v čase." },
+  ],
 });
 
 test("chart catalog rejects broken entries", () => {
@@ -80,12 +85,31 @@ test("chart catalog rejects broken entries", () => {
     ["duplicate file", (c) => c.charts.push({ ...c.charts[1]! }), /duplicate chart/],
     ["duplicate number", (c) => (c.charts[1]!.file = "01-other"), /used twice/],
     ["featured off web", (c) => (c.charts[0]!.status = "svg"), /featured but not on web/],
+    [
+      "dataset listed twice",
+      (c) => c.withoutChart.push({ resource: "set-a", status: "planned", reason: "x" }),
+      /set-a\W+is listed twice/,
+    ],
   ];
   for (const [label, breakIt, message] of broken) {
     const catalog = sample();
     breakIt(catalog);
     assert.throws(() => parseChartCatalog(catalog), message, label);
   }
+  // The shape is checked too: a page entry names its page, a planned one has none.
+  const badEntries: Array<[string, unknown]> = [
+    ["page without page", { resource: "set-c", status: "page", reason: "x" }],
+    ["planned with page", { resource: "set-c", status: "planned", page: "a.html", reason: "x" }],
+    ["page not html", { resource: "set-c", status: "page", page: "a.md", reason: "x" }],
+    ["empty reason", { resource: "set-c", status: "planned", reason: "" }],
+    ["file path as name", { resource: "processed/set-c.csv", status: "planned", reason: "x" }],
+  ];
+  for (const [label, entry] of badEntries) {
+    assert.throws(() => parseChartCatalog({ ...sample(), withoutChart: [entry] }), label);
+  }
+  // A catalog with no list is valid: every dataset then needs a chart.
+  const { withoutChart: _omit, ...bare } = sample();
+  assert.deepEqual(parseChartCatalog(bare).withoutChart, []);
 });
 
 test("chart catalog helpers render the README block and tab labels", () => {
@@ -102,6 +126,27 @@ test("chart catalog helpers render the README block and tab labels", () => {
   assert.match(block, /První \\\| graf/);
   assert.match(block, /\[`a\.csv`\]\(\.\.\/x\/a\.csv\)/);
   assert.match(block, /Druhý _\(jen SVG, na webu není\)_ \| \*\*Čáry\.\*\* Proč\. \| – \|/);
+  assert.match(block, /### Datové sady bez grafu \(2\)/);
+  assert.match(block, /#### Mají vlastní stránku \(1\)/);
+  assert.match(block, /#### Graf se chystá \(1\)/);
+  assert.ok(
+    block.includes(
+      "| [`set-a.csv`](../data/processed/set-a.csv) | [tabulka.html](https://data.sjednickou.cz/docs/tabulka.html) | Hledá se \\| v tabulce. |"
+    ),
+    block
+  );
+  assert.ok(block.includes("| [`set-b.csv`](../data/processed/set-b.csv) | Čára v čase. |"), block);
+  const allCharted = renderChartsReadmeBlock(
+    parseChartCatalog({ ...sample(), withoutChart: [] }),
+    new Map()
+  );
+  assert.doesNotMatch(allCharted, /bez grafu/);
+  const onlyPlanned = renderChartsReadmeBlock(
+    parseChartCatalog({ ...sample(), withoutChart: sample().withoutChart.slice(1) }),
+    new Map()
+  );
+  assert.match(onlyPlanned, /#### Graf se chystá \(1\)/);
+  assert.doesNotMatch(onlyPlanned, /vlastní stránku/);
   // A backslash right before a pipe must stay literal, or the pipe would split the cell.
   const slashed = sample();
   slashed.charts[0]!.name = "Před \\| po";
@@ -171,13 +216,8 @@ test("both web pages show the catalog's charts in catalog order, under the right
 
 test("visualizations/README.md table is generated from the catalog", async () => {
   const catalog = await loadChartCatalog(ROOT);
-  const dataByFile = new Map<string, string[]>();
-  for (const chart of catalog.charts) {
-    const spec = JSON.parse(await readFile(path.join(VIS, `${chart.file}.vl.json`), "utf8"));
-    const urls = collectSpecDataUrls(spec);
-    assert.ok(urls.length, `${chart.file}: spec loads no data`);
-    dataByFile.set(chart.file, urls);
-  }
+  const dataByFile = await loadChartDataUrls(ROOT, catalog);
+  for (const [file, urls] of dataByFile) assert.ok(urls.length, `${file}: spec loads no data`);
   const rel = "visualizations/README.md";
   const readme = await readFile(path.join(ROOT, rel), "utf8");
   const block = renderChartsReadmeBlock(catalog, dataByFile);

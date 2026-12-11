@@ -6,7 +6,7 @@ Každý graf existuje v české i anglické verzi (generováno deterministicky z
 - **`*.vl.json` a `en/*.vl.json`:** přenosné zdrojové specifikace ve standardu Vega-Lite v6 napojené přímo na `data/processed/*.csv` (a `geo/cz-regions-nuts3.geo.json` pro mapu ČR; interaktivně s exportem PNG také na [webovém přehledu](https://data.sjednickou.cz/) a v [anglické verzi](https://data.sjednickou.cz/docs/en/)).
 - **`data/*.csv` a `data/en/*.csv`:** přesně ta čísla, která graf ukazuje, s názvy sloupců jako v grafu (česky, v `en/` anglicky). Na webu je to odkaz „Data k tomuto grafu (CSV)“. Při vykreslení se kontroluje, že každé číslo z popisků grafu v jeho CSV je; když chybí, `pnpm render:charts` skončí chybou.
 - **`en/*.vl.json` a `svg/en/*.svg`** se ručně neupravují: vznikají z českých specifikací při `pnpm render:charts`.
-- **`charts.json`:** jediný seznam grafů (téma, forma grafu a proč, šířka SVG, zda je na webu). Tabulka níže a záložky na webu se z něj generují přes `pnpm sync:docs`, ručně se nepíšou.
+- **`charts.json`:** jediný seznam grafů (téma, forma grafu a proč, šířka SVG, zda je na webu) a datových sad, které graf zatím nemají, každá s důvodem. Tabulka níže a záložky na webu se z něj generují přes `pnpm sync:docs`, ručně se nepíšou.
 
 ## Přehled všech 25 grafů
 
@@ -58,6 +58,45 @@ Grafy jsou seřazené podle témat ve stejném pořadí jako na webu. Číslo je
 | 15  | Dojíždění mimo okres bydliště za předepsáním CGM a pump (top 15 okresů, 2025)         | **Činkový graf (dva body spojené úsečkou).** Dva podíly u každého okresu, délka úsečky je rozdíl. | [`t1d-device-commuting-by-district.csv`](../data/processed/t1d-device-commuting-by-district.csv)       | [CZ](./svg/15-device-commuting-by-district.svg) · [EN](./svg/en/15-device-commuting-by-district.svg) · [Vega-Lite](./15-device-commuting-by-district.vl.json)                   |
 | 16  | Kdo předepisuje senzory a pumpy: podíl pojištěnec-měsíců podle typu pracoviště (2025) | **Skládaný pruh do 100 %.** Části celku u senzorů a pump, součet je vždy 100 %.                   | [`t1d-device-prescribing-by-site-type.csv`](../data/processed/t1d-device-prescribing-by-site-type.csv) | [CZ](./svg/16-device-prescribers-by-site-type.svg) · [EN](./svg/en/16-device-prescribers-by-site-type.svg) · [Vega-Lite](./16-device-prescribers-by-site-type.vl.json)          |
 | 22  | Garantované sítě ČDS v 14 krajích: centra, podiatrie, edukace, psychologie a nutrice  | **Tabulková teplotní mapa (kraj × síť).** 14 krajů a 5 sítí najednou, barva ukazuje pokrytí.      | [`t1d-cds-networks-by-region.csv`](../data/processed/t1d-cds-networks-by-region.csv)                   | [CZ](./svg/22-cds-specialized-networks-by-region.svg) · [EN](./svg/en/22-cds-specialized-networks-by-region.svg) · [Vega-Lite](./22-cds-specialized-networks-by-region.vl.json) |
+
+### Datové sady bez grafu (25)
+
+Každá datová sada má graf, nebo je tady s důvodem. Hlídá to `tests/web/chart-coverage.test.ts`, takže nová sada nezůstane bez grafu omylem.
+
+#### Mají vlastní stránku (5)
+
+| Datová sada                                                                            | Stránka                                                      | Proč bez grafu                                                                                            |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| [`vzp-diabetes-devices.csv`](../data/processed/vzp-diabetes-devices.csv)               | [pomucky.html](https://data.sjednickou.cz/docs/pomucky.html) | Katalog pomůcek s cenou a úhradou se prohledává podle názvu, proto tabulka s filtrem.                     |
+| [`vzp-reimbursement-changelog.csv`](../data/processed/vzp-reimbursement-changelog.csv) | [pomucky.html](https://data.sjednickou.cz/docs/pomucky.html) | Změny úhrad se čtou po položkách a datech, jako seznam.                                                   |
+| [`t1d-ndr-by-district.csv`](../data/processed/t1d-ndr-by-district.csv)                 | [okresy.html](https://data.sjednickou.cz/docs/okresy.html)   | Čtenář hledá svůj okres mezi 77, proto řaditelná tabulka. Mapa nebo seřazený graf přijde na řadu později. |
+| [`t1d-clinics-by-district.csv`](../data/processed/t1d-clinics-by-district.csv)         | [okresy.html](https://data.sjednickou.cz/docs/okresy.html)   | Počet pracovišť je sloupec v tabulce okresů vedle senzorů a pump.                                         |
+| [`t1d-district-rates.csv`](../data/processed/t1d-district-rates.csv)                   | [okresy.html](https://data.sjednickou.cz/docs/okresy.html)   | Míry na 100 000 obyvatel doplňují tabulku okresů, samostatný graf by ji jen opakoval.                     |
+
+#### Graf se chystá (20)
+
+| Datová sada                                                                                            | Co má graf ukázat                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`t1d-hospitalizations-by-region.csv`](../data/processed/t1d-hospitalizations-by-region.csv)           | Kraje seřazené podle hospitalizací na 1 000 pacientů registru, s hodnotou za celou ČR jako srovnáním.                                                 |
+| [`sukl-insulin-dispensing-by-region.csv`](../data/processed/sukl-insulin-dispensing-by-region.csv)     | Kraje seřazené podle vydaných balení inzulinu na obyvatele za celé roky. Kraj je místo výdeje a počítají se všichni uživatelé inzulinu, nejen 1. typ. |
+| [`sukl-glucagon-dispensing-by-region.csv`](../data/processed/sukl-glucagon-dispensing-by-region.csv)   | Kraje seřazené podle vydaných balení glukagonu na obyvatele, jen roky se všemi 12 měsíci.                                                             |
+| [`t1d-hospitalizations-intensive-care.csv`](../data/processed/t1d-hospitalizations-intensive-care.csv) | Vývoj v čase: počet hospitalizací s JIP nebo ARO a průměrný počet dní intenzivní péče, každé ve vlastním panelu.                                      |
+| [`t1d-hospitalizations-length-of-stay.csv`](../data/processed/t1d-hospitalizations-length-of-stay.csv) | Vývoj v čase: průměrná délka akutní hospitalizace podle typu zařízení.                                                                                |
+| [`t1d-ndr-mortality-smr.csv`](../data/processed/t1d-ndr-mortality-smr.csv)                             | Body s intervalem spolehlivosti a čárou na 1 podle věku a pohlaví, s pečlivým popisem, co poměr znamená.                                              |
+| [`t1d-hospitalizations-by-age.csv`](../data/processed/t1d-hospitalizations-by-age.csv)                 | Sloupce podle 5letých věkových pásem s podílem akutních příjmů.                                                                                       |
+| [`t1d-device-prescribing-by-region.csv`](../data/processed/t1d-device-prescribing-by-region.csv)       | Kraje seřazené podle předepsaných pump a senzorů na obyvatele. Kraj je místo předepisujícího, ne bydliště pacienta.                                   |
+| [`t1d-devices-quarterly.csv`](../data/processed/t1d-devices-quarterly.csv)                             | Vývoj po čtvrtletích: pacienti se senzorem, pumpou a zásobníky podle věku.                                                                            |
+| [`t1d-devices-monthly.csv`](../data/processed/t1d-devices-monthly.csv)                                 | Vývoj po měsících: vydaná balení a úhrady pomůcek podle kategorie.                                                                                    |
+| [`t1d-devices-e10.csv`](../data/processed/t1d-devices-e10.csv)                                         | Vývoj po letech: pacienti s pomůckami vykázanými přímo s diagnózou E10, podle kategorie.                                                              |
+| [`t1d-insulins-e10.csv`](../data/processed/t1d-insulins-e10.csv)                                       | Vývoj po letech: pacienti s inzulinem a glukagonem vykázanými s diagnózou E10, podle skupiny inzulinu.                                                |
+| [`t1d-insulins-by-age.csv`](../data/processed/t1d-insulins-by-age.csv)                                 | Podíly typů inzulinu ve věkových skupinách, jako 100% sloupce nebo malé grafy vedle sebe.                                                             |
+| [`t1d-ndr-adjunct-therapy.csv`](../data/processed/t1d-ndr-adjunct-therapy.csv)                         | Podíl pacientů s přídatnou léčbou (metformin, SGLT2i, GLP-1 RA) v čase.                                                                               |
+| [`t1d-ndr-trends-by-sex.csv`](../data/processed/t1d-ndr-trends-by-sex.csv)                             | Dvě čáry, ženy a muži, s popisky přímo u čar: podíl senzorů a pump v čase.                                                                            |
+| [`t1d-ndr-by-region-sex.csv`](../data/processed/t1d-ndr-by-region-sex.csv)                             | Dva body na kraj, ženy a muži, spojené čarou: rozdíl v podílu senzorů a pump.                                                                         |
+| [`t1d-ndr-onset-adoption-by-sex.csv`](../data/processed/t1d-ndr-onset-adoption-by-sex.csv)             | Malé grafy pro dívky a chlapce: podíl dětí se senzorem a pumpou v roce prvního záznamu.                                                               |
+| [`t1d-ndr-onset-rates-by-age-sex.csv`](../data/processed/t1d-ndr-onset-rates-by-age-sex.csv)           | Malé grafy podle pohlaví: nové případy na 100 000 obyvatel podle věku, s intervalem spolehlivosti.                                                    |
+| [`t1d-diabetes-types-overview.csv`](../data/processed/t1d-diabetes-types-overview.csv)                 | Pár čísel nebo prostá tabulka: kolik pacientů a hospitalizací připadá na každý typ diabetu.                                                           |
+| [`t1d-clinics-sites.csv`](../data/processed/t1d-clinics-sites.csv)                                     | Mapa diabetologických pracovišť, aby šlo najít to nejbližší.                                                                                          |
 
 <!-- AUTO:CHARTS:END -->
 

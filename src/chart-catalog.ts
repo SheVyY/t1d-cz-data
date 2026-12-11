@@ -4,6 +4,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { DATA_PORTAL_URL } from "./portal-constants.ts";
 
 export const CHART_CATALOG_PATH = "visualizations/charts.json";
 export const README_AUTO_START = "<!-- AUTO:CHARTS:START -->";
@@ -31,11 +32,29 @@ const ChartSchema = z
   })
   .strict();
 
+// A dataset with no chart is listed with a reason: either it has its own page (a table fits it
+// better) or a chart is still to come. tests/web/chart-coverage.test.ts checks the list.
+const resourceName = z.string().regex(/^[a-z0-9-]+$/);
+const WithoutChartSchema = z.discriminatedUnion("status", [
+  z
+    .object({
+      resource: resourceName,
+      status: z.literal("page"),
+      page: z.string().regex(/^[a-z-]+\.html$/),
+      reason: z.string().min(1),
+    })
+    .strict(),
+  z
+    .object({ resource: resourceName, status: z.literal("planned"), reason: z.string().min(1) })
+    .strict(),
+]);
+
 export const ChartCatalogSchema = z
   .object({
     $comment: z.string().optional(),
     topics: z.array(TopicSchema).min(1),
     charts: z.array(ChartSchema).min(1),
+    withoutChart: z.array(WithoutChartSchema).default([]),
   })
   .strict()
   .superRefine((catalog, ctx) => {
@@ -60,6 +79,11 @@ export const ChartCatalogSchema = z
       if (numbers.has(num)) fail(`chart number ${num} is used twice`);
       numbers.add(num);
       if (chart.featured && chart.status !== "web") fail(`${chart.file}: featured but not on web`);
+    }
+    const listed = new Set<string>();
+    for (const entry of catalog.withoutChart) {
+      if (listed.has(entry.resource)) fail(`dataset "${entry.resource}" is listed twice`);
+      listed.add(entry.resource);
     }
   });
 
@@ -97,6 +121,19 @@ export function collectSpecDataUrls(spec: unknown): string[] {
   };
   walk(spec);
   return [...urls];
+}
+
+/** Chart file stem → the URLs its Czech spec loads (relative to visualizations/). */
+export async function loadChartDataUrls(
+  rootDir: string,
+  catalog: ChartCatalog
+): Promise<Map<string, string[]>> {
+  const dataByFile = new Map<string, string[]>();
+  for (const chart of catalog.charts) {
+    const specPath = path.join(rootDir, "visualizations", `${chart.file}.vl.json`);
+    dataByFile.set(chart.file, collectSpecDataUrls(JSON.parse(await readFile(specPath, "utf8"))));
+  }
+  return dataByFile;
 }
 
 // Backslashes first: a trailing "\\" would otherwise eat the escape added to the next "|".
@@ -141,7 +178,39 @@ export function renderChartsReadmeBlock(
       ""
     );
   }
+  parts.push(...renderWithoutChart(catalog.withoutChart));
   return parts.join("\n").trimEnd();
+}
+
+const datasetLink = (resource: string): string =>
+  `[\`${resource}.csv\`](../data/processed/${resource}.csv)`;
+
+const table = (title: string, header: string, rows: string[]): string[] =>
+  rows.length
+    ? [`#### ${title} (${rows.length})`, "", header, header.replace(/[^|]+/g, " --- "), ...rows, ""]
+    : [];
+
+/** The datasets without a chart, so contributors see what is still open and why. */
+function renderWithoutChart(entries: ChartCatalog["withoutChart"]): string[] {
+  if (!entries.length) return [];
+  const pages = entries.flatMap((e) =>
+    e.status === "page"
+      ? [
+          `| ${datasetLink(e.resource)} | [${e.page}](${DATA_PORTAL_URL}/docs/${e.page}) | ${cell(e.reason)} |`,
+        ]
+      : []
+  );
+  const planned = entries.flatMap((e) =>
+    e.status === "planned" ? [`| ${datasetLink(e.resource)} | ${cell(e.reason)} |`] : []
+  );
+  return [
+    `### Datové sady bez grafu (${entries.length})`,
+    "",
+    "Každá datová sada má graf, nebo je tady s důvodem. Hlídá to `tests/web/chart-coverage.test.ts`, takže nová sada nezůstane bez grafu omylem.",
+    "",
+    ...table("Mají vlastní stránku", "| Datová sada | Stránka | Proč bez grafu |", pages),
+    ...table("Graf se chystá", "| Datová sada | Co má graf ukázat |", planned),
+  ];
 }
 
 /** Replaces the text between two markers; both must exist once, in order. */
