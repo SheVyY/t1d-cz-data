@@ -158,7 +158,16 @@
       "encoding": {
         "x": { "field": "year", "type": "ordinal" },
         "y": { "field": "total_bln", "type": "quantitative" },
-        "text": { "field": "total_label", "type": "nominal" }
+        "text": { "field": "total_label", "type": "nominal" },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          {
+            "field": "total_bln",
+            "type": "quantitative",
+            "title": "Celkem za rok (mld. Kč)",
+            "format": ".2f"
+          }
+        ]
       }
     },
     {
@@ -202,7 +211,8 @@
         {
           "calculate": "(datum.total_czk / 1000000000) * (100.0 / datum.cpi_2025)",
           "as": "real_2025_bln"
-        }
+        },
+        { "calculate": "datum.total_czk / 1000000000", "as": "total_bln" }
       ],
       "mark": {
         "type": "point",
@@ -218,6 +228,12 @@
         "y": { "field": "real_2025_bln", "type": "quantitative" },
         "tooltip": [
           { "field": "year", "type": "ordinal", "title": "Rok" },
+          {
+            "field": "total_bln",
+            "type": "quantitative",
+            "title": "Celkem za rok (mld. Kč)",
+            "format": ".2f"
+          },
           {
             "field": "real_2025_bln",
             "type": "quantitative",
@@ -240,6 +256,16 @@
           "groupby": ["year"]
         },
         {
+          "joinaggregate": [{ "op": "max", "field": "year", "as": "last_year" }]
+        },
+        {
+          "calculate": "datum.year == datum.last_year ? datum.total_czk : null",
+          "as": "last_year_czk"
+        },
+        {
+          "joinaggregate": [{ "op": "max", "field": "last_year_czk", "as": "last_total_czk" }]
+        },
+        {
           "calculate": "datum.year === 2021 ? 74.8 : null",
           "as": "cpi_2025"
         },
@@ -249,7 +275,11 @@
           "as": "real_2025_bln"
         },
         {
-          "calculate": "'Stálé ceny 2025 (CPI ČSÚ): ' + replace(format(datum.real_2025_bln, '.2f'), '.', ',') + ' mld. (+11 %)'",
+          "calculate": "round((datum.last_total_czk / 1000000000 / datum.real_2025_bln - 1) * 100)",
+          "as": "real_change_pct"
+        },
+        {
+          "calculate": "'Stálé ceny 2025 (CPI ČSÚ): ' + replace(format(datum.real_2025_bln, '.2f'), '.', ',') + ' mld. (' + (datum.real_change_pct >= 0 ? '+' : '−') + abs(datum.real_change_pct) + ' %)'",
           "as": "real_callout"
         }
       ],
@@ -265,7 +295,21 @@
       "encoding": {
         "x": { "field": "year", "type": "ordinal" },
         "y": { "field": "real_2025_bln", "type": "quantitative" },
-        "text": { "field": "real_callout", "type": "nominal" }
+        "text": { "field": "real_callout", "type": "nominal" },
+        "tooltip": [
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          {
+            "field": "real_2025_bln",
+            "type": "quantitative",
+            "title": "Stálé ceny 2025 (mld. Kč)",
+            "format": ".2f"
+          },
+          {
+            "field": "real_change_pct",
+            "type": "quantitative",
+            "title": "Reálná změna do posledního roku (%)"
+          }
+        ]
       }
     }
   ],

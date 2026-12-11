@@ -29,6 +29,8 @@ visualizations/svg/*.svg linguist-generated=true
 # English charts are rendered from the Czech specs by scripts/render-charts.ts.
 visualizations/en/** linguist-generated=true
 visualizations/svg/en/** linguist-generated=true
+# Per-chart CSVs hold exactly what each chart shows; render-charts.ts writes them.
+visualizations/data/** linguist-generated=true
 data/processed/** linguist-generated=true
 data/dcat/** linguist-generated=true
 data/datapackage.json linguist-generated=true

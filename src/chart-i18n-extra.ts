@@ -210,6 +210,9 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   "Počet osob (2025)": "People (2025)",
   "Počet osob (referenční rok 2025)": "People (reference year 2025)",
   "Orientační pásmo odhadů: 32–42 tis.": "Orientational estimate span: 32k–42k",
+  "Orientační pásmo odhadů": "Orientational estimate span",
+  "Dolní mez": "Lower bound",
+  "Horní mez": "Upper bound",
   "Podskupina v pruhu": "Nested subset in bar",
   Definice: "Definition",
 };

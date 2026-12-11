@@ -1,6 +1,8 @@
 // Pre-renders all portable Vega-Lite specs (`visualizations/*.vl.json`) into crisp,
 // W3C-accessible standalone vector SVGs in both Czech (`visualizations/svg/*.svg`) and
 // US English (`visualizations/en/*.vl.json` + `visualizations/svg/en/*.svg`) offline from data/processed/*.csv.
+// Next to each SVG it writes the chart's own CSV (`visualizations/data/{,en/}*.csv`) with the
+// values the tooltips show, and stops if a number printed in the chart is missing from it.
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import * as vega from "vega";
@@ -9,6 +11,14 @@ import { translateVegaLiteSpecToEn } from "../src/chart-i18n.ts";
 import { escapeXml } from "../src/text-format.ts";
 import { formatForRepo } from "../src/format-output.ts";
 import { loadChartCatalog } from "../src/chart-catalog.ts";
+import {
+  buildChartTable,
+  chartTableToCsv,
+  collectLabelTexts,
+  missingLabelNumbers,
+  type ChartTable,
+  type SceneNode,
+} from "../src/chart-data.ts";
 import { DOMAIN, GRID, paletteConfig } from "../docs/chart-palette.mjs";
 
 const ROOT = process.cwd();
@@ -16,6 +26,8 @@ const VIS_DIR = path.join(ROOT, "visualizations");
 const VIS_EN_DIR = path.join(VIS_DIR, "en");
 const SVG_DIR = path.join(VIS_DIR, "svg");
 const SVG_EN_DIR = path.join(SVG_DIR, "en");
+const DATA_DIR = path.join(VIS_DIR, "data");
+const DATA_EN_DIR = path.join(DATA_DIR, "en");
 
 const PUBLICATION_FONT =
   "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -186,7 +198,7 @@ async function renderSpecToSvg(
   vlSpec: VlSpecLike,
   loader: vega.Loader,
   lang: "cs" | "en"
-): Promise<string> {
+): Promise<{ svg: string; table: ChartTable; missing: string[] }> {
   vega.formatLocale(lang === "en" ? LOCALE_EN : LOCALE_CS);
 
   // Publication width, warm paper background, and unified typography so standalone SVGs
@@ -278,6 +290,11 @@ async function renderSpecToSvg(
   const runtime = vega.parse(compiled.spec);
   const view = new vega.View(runtime, { renderer: "none", loader });
   const rawSvg = await view.toSVG();
+  // The scene now holds the formatted tooltips and labels exactly as drawn.
+  const scene = (view.scenegraph() as unknown as { root: SceneNode }).root;
+  const panelTitles = (vlSpec.vconcat ?? []).map((panel) => panelName(panel as PanelSpec));
+  const table = buildChartTable(scene, lang, panelTitles);
+  const missing = missingLabelNumbers(collectLabelTexts(scene), table, lang);
   view.finalize();
 
   const titleText = vlSpec.title?.text ?? file;
@@ -287,13 +304,41 @@ async function renderSpecToSvg(
       ? vlSpec.title.subtitle.join(" ")
       : vlSpec.title?.subtitle) ??
     titleText;
-  return injectEditorialFrame(rawSvg, titleText, descText, footerLines, lang);
+  const svg = injectEditorialFrame(rawSvg, titleText, descText, footerLines, lang);
+  return { svg, table, missing: missing.map((m) => `${file} (${lang}): ${m}`) };
+}
+
+type PanelSpec = {
+  title?: unknown;
+  encoding?: AxisEncoding;
+  layer?: { encoding?: AxisEncoding }[];
+};
+type AxisEncoding = { y?: { title?: unknown } };
+
+/** A panel without its own title is named by its y-axis title, so the CSV says "Pumpa + rtCGM (%)"
+ * instead of a bare panel number. The number stays only when neither exists. */
+function panelName(panel: PanelSpec): string | undefined {
+  const own = titleText(panel.title);
+  if (own) return own;
+  const encodings = [panel.encoding, ...(panel.layer ?? []).map((l) => l.encoding)];
+  for (const encoding of encodings) {
+    const axis = titleText(encoding?.y?.title);
+    if (axis) return axis;
+  }
+  return undefined;
+}
+
+function titleText(title: unknown): string | undefined {
+  if (typeof title === "string") return title || undefined;
+  const text = (title as { text?: unknown } | null | undefined)?.text;
+  return typeof text === "string" ? text : Array.isArray(text) ? text.join(" ") : undefined;
 }
 
 async function main() {
   await mkdir(SVG_DIR, { recursive: true });
   await mkdir(VIS_EN_DIR, { recursive: true });
   await mkdir(SVG_EN_DIR, { recursive: true });
+  await mkdir(DATA_EN_DIR, { recursive: true });
   const files = (await readdir(VIS_DIR)).filter((f) => f.endsWith(".vl.json")).sort();
   // Widths come from the chart catalog; a spec missing there is an error, not a silent default.
   const catalog = await loadChartCatalog(ROOT);
@@ -304,24 +349,36 @@ async function main() {
   }
   const csLoader = createLocalRepoLoader(VIS_DIR);
   const enLoader = createLocalRepoLoader(VIS_EN_DIR);
+  // Every chart is rendered before failing, so one run lists all label/CSV mismatches.
+  const mismatches: string[] = [];
 
   for (const file of files) {
     const width = widthOf.get(file)!;
     const raw = await readFile(path.join(VIS_DIR, file), "utf8");
     const csSpec = JSON.parse(raw) as VlSpecLike;
 
-    const csSvg = await renderSpecToSvg(file, width, csSpec, csLoader, "cs");
-    const outName = file.replace(/\.vl\.json$/, ".svg");
-    await writeFile(path.join(SVG_DIR, outName), `${csSvg}\n`);
+    const cs = await renderSpecToSvg(file, width, csSpec, csLoader, "cs");
+    const id = file.replace(/\.vl\.json$/, "");
+    const outName = `${id}.svg`;
+    await writeFile(path.join(SVG_DIR, outName), `${cs.svg}\n`);
+    await writeFile(path.join(DATA_DIR, `${id}.csv`), chartTableToCsv(cs.table));
+    mismatches.push(...cs.missing);
 
     const enSpec = translateVegaLiteSpecToEn(file, csSpec) as VlSpecLike;
     const enSpecPath = path.join(VIS_EN_DIR, file);
     await writeFile(enSpecPath, await formatForRepo(JSON.stringify(enSpec, null, 2), enSpecPath));
-    const enSvg = await renderSpecToSvg(file, width, enSpec, enLoader, "en");
-    await writeFile(path.join(SVG_EN_DIR, outName), `${enSvg}\n`);
+    const en = await renderSpecToSvg(file, width, enSpec, enLoader, "en");
+    await writeFile(path.join(SVG_EN_DIR, outName), `${en.svg}\n`);
+    await writeFile(path.join(DATA_EN_DIR, `${id}.csv`), chartTableToCsv(en.table));
+    mismatches.push(...en.missing);
 
     console.log(
-      `[render] ${file} -> svg/${outName} (${(csSvg.length / 1024).toFixed(1)} KB) + en/${outName} (${(enSvg.length / 1024).toFixed(1)} KB)`
+      `[render] ${file} -> svg/${outName} (${(cs.svg.length / 1024).toFixed(1)} KB) + en/${outName} (${(en.svg.length / 1024).toFixed(1)} KB) + data/${id}.csv (${cs.table.rows.length} rows)`
+    );
+  }
+  if (mismatches.length) {
+    throw new Error(
+      `Numbers printed in a chart are missing from its CSV:\n${mismatches.join("\n")}`
     );
   }
 }

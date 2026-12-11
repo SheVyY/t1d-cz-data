@@ -93,6 +93,7 @@
   ],
   "layer": [
     {
+      "transform": [{ "calculate": "'Průměr ČR'", "as": "avg_name" }],
       "mark": {
         "type": "rule",
         "strokeDash": [4, 3],
@@ -104,10 +105,28 @@
           "aggregate": "max",
           "field": "nat_cgm",
           "type": "quantitative"
-        }
+        },
+        "tooltip": [
+          { "field": "avg_name", "type": "nominal", "title": "Okres bydliště" },
+          {
+            "aggregate": "max",
+            "field": "nat_cgm",
+            "type": "quantitative",
+            "title": "CGM/FGM mimo okres (%)",
+            "format": ".1f"
+          },
+          {
+            "aggregate": "max",
+            "field": "nat_pump",
+            "type": "quantitative",
+            "title": "Inzulinové pumpy mimo okres (%)",
+            "format": ".1f"
+          }
+        ]
       }
     },
     {
+      "transform": [{ "calculate": "'Průměr ČR'", "as": "avg_name" }],
       "mark": {
         "type": "rule",
         "strokeDash": [4, 3],
@@ -119,7 +138,24 @@
           "aggregate": "max",
           "field": "nat_pump",
           "type": "quantitative"
-        }
+        },
+        "tooltip": [
+          { "field": "avg_name", "type": "nominal", "title": "Okres bydliště" },
+          {
+            "aggregate": "max",
+            "field": "nat_cgm",
+            "type": "quantitative",
+            "title": "CGM/FGM mimo okres (%)",
+            "format": ".1f"
+          },
+          {
+            "aggregate": "max",
+            "field": "nat_pump",
+            "type": "quantitative",
+            "title": "Inzulinové pumpy mimo okres (%)",
+            "format": ".1f"
+          }
+        ]
       }
     },
     {

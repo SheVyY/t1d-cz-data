@@ -4,6 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 import * as vegaLite from "vega-lite";
 import { splitCsvLine } from "../../src/csv.ts";
+import { CZECH_LEAK_RE, hasCzechLeak } from "./czech-text.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const VIS_DIR = path.join(ROOT, "visualizations");
@@ -288,14 +289,6 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
   // Cross-domain parity: every .vl.json chart must have a valid English mirror in visualizations/en/
   // + visualizations/svg/en/ with zero Czech leaks, be listed in visualizations/charts.json, and README.md +
   // README.en.md must embed the exact same set of existing SVG charts (CS in README.md, EN in README.en.md).
-  const CZECH_LEAK_RE =
-    /\b(kraj|Kč|mld|mil|předb|dětská|mládež|dospěl|pojištěn|unikátní|případ|záchyt|kóma|pumpa|pumpy|senzor|senzory|ženy|muži|rok|věk|průměr|podíl|pásmo|ostatní)\b/i;
-  const CZECH_DIACRITIC_RE = /[áčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/;
-  const stripProperNouns = (s: string) =>
-    s.replace(
-      /(?:^|[^\p{L}])(ÚZIS|ČR|ČSÚ|ČDS|ČLS|SÚKL|Plzeň|Ústí|Králové|Vysočina|Zlín)(?=$|[^\p{L}])/gu,
-      " "
-    );
   for (const file of files) {
     const enSpecPath = path.join(VIS_DIR, "en", file);
     await access(enSpecPath);
@@ -314,9 +307,8 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
       const tooltips = Array.isArray(enc.tooltip) ? enc.tooltip : [];
       for (const tip of tooltips) {
         if (tip && typeof tip.title === "string") {
-          const clean = stripProperNouns(tip.title);
           assert.equal(
-            CZECH_LEAK_RE.test(clean) || CZECH_DIACRITIC_RE.test(clean),
+            hasCzechLeak(tip.title),
             false,
             `en/${file}: untranslated Czech tooltip title "${tip.title}"`
           );
@@ -329,9 +321,8 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
         for (const c of conds) {
           const expr = c && typeof c === "object" ? (c as { test?: unknown }).test : undefined;
           if (typeof expr === "string") {
-            const clean = stripProperNouns(expr);
             assert.equal(
-              CZECH_LEAK_RE.test(clean) || CZECH_DIACRITIC_RE.test(clean),
+              hasCzechLeak(expr),
               false,
               `en/${file}: untranslated Czech string in condition.test "${expr}"`
             );

@@ -27,6 +27,7 @@
       "data": {
         "values": [
           {
+            "definice": "Orientational estimate span",
             "lo": 32000,
             "hi": 42000
           }
@@ -53,7 +54,26 @@
         },
         "x2": {
           "field": "hi"
-        }
+        },
+        "tooltip": [
+          {
+            "field": "definice",
+            "type": "nominal",
+            "title": "Definition"
+          },
+          {
+            "field": "lo",
+            "type": "quantitative",
+            "title": "Lower bound",
+            "format": ","
+          },
+          {
+            "field": "hi",
+            "type": "quantitative",
+            "title": "Upper bound",
+            "format": ","
+          }
+        ]
       }
     },
     {
@@ -369,6 +389,11 @@
           "legend": null
         },
         "tooltip": [
+          {
+            "field": "definice",
+            "type": "nominal",
+            "title": "Definition"
+          },
           {
             "field": "skupina",
             "type": "nominal",

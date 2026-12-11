@@ -21,7 +21,7 @@ Tenké spouštěcí skripty (každý do 400 logických řádků), které propoju
 | `generate-report.ts`  | `pnpm report`           | Vygenerování souhrnného analytického reportu [`reports/cz-t1d-overview.md`](../reports/cz-t1d-overview.md) |
 | `diff-vzp.ts`         | `pnpm diff:vzp`         | Měsíční porovnání číselníku VZP sk. 05, aktualizace changelogu a RSS feedu `docs/vzp-feed.xml`             |
 | `export-standards.ts` | `pnpm export:standards` | Export Parquet, CSVW, Frictionless v2, DCAT-AP-CZ, HealthDCAT-AP, obou Excel sešitů a `SHA256SUMS`         |
-| `render-charts.ts`    | `pnpm render:charts`    | Deterministické vykreslení CZ/EN Vega-Lite specifikací a SVG grafů ve `visualizations/`                    |
+| `render-charts.ts`    | `pnpm render:charts`    | Vykreslí CZ/EN SVG grafy a CSV „Data k tomuto grafu“; skončí chybou, když číslo z popisku v CSV chybí      |
 | `render-og.ts`        | `pnpm render:og`        | Vygenerování náhledových OpenGraph karet `docs/og.png` a `docs/en/og.png`                                  |
 | `sync-docs.ts`        | `pnpm sync:docs`        | Synchronizace inventárních počtů napříč dokumentací, `DATA_CHANGELOG.md` a `docs/llms.txt`                 |
 | `refresh-summary.ts`  | _(volá CI)_             | Sestaví popis automatického refresh PR a vyhodnotí varování pro koncept (Draft)                            |

@@ -4,6 +4,8 @@ Každý graf existuje v české i anglické verzi (generováno deterministicky z
 
 - **`svg/*.svg` a `svg/en/*.svg`:** hotová vektorová grafika (25 CZ + 25 EN) s vestavěnými popisky, zdrojem a licencí **CC BY 4.0**, připravená přímo do článků, prezentací i tisku.
 - **`*.vl.json` a `en/*.vl.json`:** přenosné zdrojové specifikace ve standardu Vega-Lite v6 napojené přímo na `data/processed/*.csv` (a `geo/cz-regions-nuts3.geo.json` pro mapu ČR; interaktivně s exportem PNG také na [webovém přehledu](https://data.sjednickou.cz/) a v [anglické verzi](https://data.sjednickou.cz/docs/en/)).
+- **`data/*.csv` a `data/en/*.csv`:** přesně ta čísla, která graf ukazuje, s názvy sloupců jako v grafu (česky, v `en/` anglicky). Na webu je to odkaz „Data k tomuto grafu (CSV)“. Při vykreslení se kontroluje, že každé číslo z popisků grafu v jeho CSV je; když chybí, `pnpm render:charts` skončí chybou.
+- **`en/*.vl.json` a `svg/en/*.svg`** se ručně neupravují: vznikají z českých specifikací při `pnpm render:charts`.
 - **`charts.json`:** jediný seznam grafů (téma, forma grafu a proč, šířka SVG, zda je na webu). Tabulka níže a záložky na webu se z něj generují přes `pnpm sync:docs`, ručně se nepíšou.
 
 ## Přehled všech 25 grafů
