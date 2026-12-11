@@ -286,7 +286,7 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
   }
 
   // Cross-domain parity: every .vl.json chart must have a valid English mirror in visualizations/en/
-  // + visualizations/svg/en/ with zero Czech leaks, be mounted in docs/app.js, and README.md +
+  // + visualizations/svg/en/ with zero Czech leaks, be listed in visualizations/charts.json, and README.md +
   // README.en.md must embed the exact same set of existing SVG charts (CS in README.md, EN in README.en.md).
   const CZECH_LEAK_RE =
     /\b(kraj|Kč|mld|mil|předb|dětská|mládež|dospěl|pojištěn|unikátní|případ|záchyt|kóma|pumpa|pumpy|senzor|senzory|ženy|muži|rok|věk|průměr|podíl|pásmo|ostatní)\b/i;
@@ -414,13 +414,8 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
     }
   }
 
-  const appJs = await readFile(path.join(ROOT, "docs", "app.js"), "utf8");
-  for (const file of files) {
-    assert.ok(
-      appJs.includes(`../visualizations/${file}`),
-      `docs/app.js: missing Vega-Lite chart mount for ${file}`
-    );
-  }
+  // Web mounts: docs/app.js reads the chart list from the page; tests/web/chart-catalog.test.ts
+  // checks that every section matches visualizations/charts.json.
   const readmeCs = await readFile(path.join(ROOT, "README.md"), "utf8");
   const readmeEn = await readFile(path.join(ROOT, "README.en.md"), "utf8");
   const csSvgs = [...readmeCs.matchAll(/visualizations\/svg\/([a-z0-9-]+\.svg)/g)]

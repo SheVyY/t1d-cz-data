@@ -1,0 +1,265 @@
+{
+  "$comment": "Jediný seznam grafů. Pořadí = pořadí na webu (Obr. 1, 2, …). Z něj se generuje tabulka ve visualizations/README.md, počty v záložkách webu a šířky SVG (pnpm sync:docs, pnpm render:charts).",
+  "topics": [
+    { "id": "ndr", "cs": "Senzory, pumpy a věk", "en": "Sensors, Pumps & Age" },
+    { "id": "pomucky", "cs": "Úhrady a pomůcky", "en": "Spend & Devices" },
+    {
+      "id": "hospitalizace",
+      "cs": "Hospitalizace, DKA a prevence",
+      "en": "Hospitalizations & DKA"
+    },
+    { "id": "pracoviste", "cs": "Pracoviště a dojíždění", "en": "Clinics & Commuting" }
+  ],
+  "charts": [
+    {
+      "file": "25-t1d-prevalence-definitions-2025",
+      "topic": "ndr",
+      "name": "66 tisíc nebo 34 tisíc? Srovnání 5 definic počtu lidí s T1D / E10 v ČR (2025)",
+      "form": "Vodorovné pruhy s vyznačeným rozpětím",
+      "why": "Pět definic na jedné stupnici, podbarvení ukazuje pravděpodobný počet.",
+      "featured": true,
+      "status": "web",
+      "svgWidth": 380
+    },
+    {
+      "file": "01-ndr-tech-adoption-15y",
+      "topic": "ndr",
+      "name": "16 let senzorů CGM/FGM a inzulinových pump u mládeže 0–19 let (2010–2025)",
+      "form": "Spojnicový graf",
+      "why": "Vývoj dvou podílů za 16 let, sklon čáry ukazuje tempo.",
+      "featured": true,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "06-transition-14-25",
+      "topic": "ndr",
+      "name": "Přechod z dětské do dospělé péče (14–25 let, ženy a muži čistě na inzulinu)",
+      "form": "Dva panely: čáry podle věku a seskupené sloupce",
+      "why": "Průběh od 14 do 25 let a rozdíl žen a mužů v jednom pohledu.",
+      "featured": true,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "19-ndr-transition-closed-cohort",
+      "topic": "ndr",
+      "name": "Uzavřená longitudinální kohorta přechodu 14→21 let po id_pacient (2018–2025)",
+      "form": "Čáry s pásem spolehlivosti ve dvou panelech",
+      "why": "Stejní lidé sledovaní rok po roce, pás ukazuje nejistotu.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 550
+    },
+    {
+      "file": "24-ndr-women-men-by-age-2025",
+      "topic": "ndr",
+      "name": "Ženy a muži s diabetem 1. typu podle věku (odhad z přísné kohorty, 2025)",
+      "form": "Seskupené sloupce",
+      "why": "Ženy a muži vedle sebe v každé věkové skupině.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "07-ndr-age-sex-aid-2025",
+      "topic": "ndr",
+      "name": "Uzavřené smyčky (proxy AID), rtCGM vs. FGM podle věku a pohlaví (2025)",
+      "form": "Seskupené sloupce ve dvou panelech",
+      "why": "Technologie i pohlaví vedle sebe v každé věkové skupině.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "08-ndr-onset-speed-13y",
+      "topic": "ndr",
+      "name": "Rychlost nasazení senzoru a pumpy v 1. roce záchytu dětí 0–19 let (2013–2025)",
+      "form": "Spojnicový graf",
+      "why": "Tempo nasazení rok po roce, senzor a pumpa na stejné ose.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "10-onset-age-distribution",
+      "topic": "ndr",
+      "name": "Věk při prvním záchytu čistě na inzulinu: děti i mladí dospělí (2015–2024)",
+      "form": "Seskupené sloupce",
+      "why": "Rozložení věku při záchytu, ženy a muži vedle sebe.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "18-ndr-pediatric-5y-bands",
+      "topic": "ndr",
+      "name": "Dětská 5letá věková pásma 0–4, 5–9, 10–14 a 15–19 let: pumpy a rtCGM (2015–2025)",
+      "form": "Čáry ve dvou panelech",
+      "why": "Čtyři věková pásma na stejné ose, pumpy a senzory zvlášť.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 550
+    },
+    {
+      "file": "02-ndr-regional-equity-2025",
+      "topic": "ndr",
+      "name": "Krajské rozdíly v podílu inzulinových pump u mládeže 0–19 let (2025, 95% Wilson CI)",
+      "form": "Seřazené pruhy s intervalem spolehlivosti",
+      "why": "Kraje od nejvyššího podílu, úsečka ukazuje nejistotu malých krajů.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "14-cz-map-youth-prevalence",
+      "topic": "ndr",
+      "name": "Mapa 14 krajů ČR: mládež 0–19 let vs. všichni na inzulinu ESP 2013 (2025)",
+      "form": "Dvě mapy krajů",
+      "why": "Odchylka od průměru ČR v prostoru, sousední kraje vedle sebe.",
+      "featured": true,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "13-insurers-device-spend-5y",
+      "topic": "pomucky",
+      "name": "Roční úhrady 7 pojišťoven za diabetologické pomůcky sk. 05 (2021–2025, mld. Kč)",
+      "form": "Skládané sloupce s čárou reálné hodnoty",
+      "why": "Skladba úhrad v každém roce a vývoj po očištění o inflaci.",
+      "featured": true,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "03-cgm-migration-youth",
+      "topic": "pomucky",
+      "name": "Přechod mezi generacemi CGM senzorů u dospívajících 10–19 let (2024–2026)",
+      "form": "Seskupené pruhy",
+      "why": "Každý senzor na vlastním řádku, roky vedle sebe.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "09-insulin-pumps-by-age",
+      "topic": "pomucky",
+      "name": "Modely inzulinových pump podle věku: 10–19 let vs. 40–49 let (2024–2026)",
+      "form": "Seskupené pruhy ve dvou panelech",
+      "why": "Stejné modely pump u dvou věkových skupin, roky vedle sebe.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "11-insulins-and-glucagon-by-age",
+      "topic": "pomucky",
+      "name": "Moderní inzuliny a hrazený záchranný glukagon podle věku (2025)",
+      "form": "Seskupené pruhy ve dvou panelech",
+      "why": "Přípravky seřazené podle počtu lidí, věkové skupiny vedle sebe.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "04-hospitalizations-e10-30y",
+      "topic": "hospitalizace",
+      "name": "31 let hospitalizací s hlavní diagnózou E10 (1994–2024)",
+      "form": "Spojnicový graf s vyznačeným obdobím",
+      "why": "Dlouhý vývoj v čase, podbarvení označuje roky covidu.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "12-dka-and-complications-16y",
+      "topic": "hospitalizace",
+      "name": "16 let 4znakových akutních hospitalizací E10: DKA (E10.1), kóma (E10.0) a komplikace",
+      "form": "Spojnicový graf s vyznačeným obdobím",
+      "why": "Několik diagnóz na jedné ose, podbarvení označuje roky covidu.",
+      "featured": true,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "21-pregnancy-hospitalizations-o24",
+      "topic": "hospitalizace",
+      "name": "Akutní hospitalizace v těhotenství: pregestační T1D (O24.0) vs. GDM (O24.4)",
+      "form": "Čáry ve dvou panelech",
+      "why": "Dvě diagnózy různé velikosti, každá s vlastní osou.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 550
+    },
+    {
+      "file": "17-preventive-care-and-education-e10",
+      "topic": "hospitalizace",
+      "name": "Preventivní screening komplikací a edukace u hlavní diagnózy E10 (2021–2025)",
+      "form": "Čáry ve dvou panelech",
+      "why": "Výkony a screeningy zvlášť, aby menší čísla nezanikla.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 550
+    },
+    {
+      "file": "05-clinics-by-region",
+      "topic": "pracoviste",
+      "name": "Registrovaná diabetologická pracoviště v 14 krajích ČR (NRPZS)",
+      "form": "Skládané pruhy podle kraje",
+      "why": "Počet pracovišť v kraji i jejich skladba podle oboru.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "20-procedures-by-specialty-e10",
+      "topic": "pracoviste",
+      "name": "Klinické odbornosti pečující o pacienty s hlavní diagnózou E10 (2025)",
+      "form": "Seřazené pruhy",
+      "why": "Odbornosti od největší, délka pruhu je počet pacientů.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 420
+    },
+    {
+      "file": "23-e10-patients-by-specialty",
+      "topic": "pracoviste",
+      "name": "Deduplikovaní pacienti s hlavní dg. E10 podle odbornosti a 16letý vývoj (2010–2025)",
+      "form": "Čáry ve dvou panelech",
+      "why": "Velké a malé odbornosti zvlášť, aby malé nezanikly.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 550
+    },
+    {
+      "file": "15-device-commuting-by-district",
+      "topic": "pracoviste",
+      "name": "Dojíždění mimo okres bydliště za předepsáním CGM a pump (top 15 okresů, 2025)",
+      "form": "Činkový graf (dva body spojené úsečkou)",
+      "why": "Dva podíly u každého okresu, délka úsečky je rozdíl.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "16-device-prescribers-by-site-type",
+      "topic": "pracoviste",
+      "name": "Kdo předepisuje senzory a pumpy: podíl pojištěnec-měsíců podle typu pracoviště (2025)",
+      "form": "Skládaný pruh do 100 %",
+      "why": "Části celku u senzorů a pump, součet je vždy 100 %.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "22-cds-specialized-networks-by-region",
+      "topic": "pracoviste",
+      "name": "Garantované sítě ČDS v 14 krajích: centra, podiatrie, edukace, psychologie a nutrice",
+      "form": "Tabulková teplotní mapa (kraj × síť)",
+      "why": "14 krajů a 5 sítí najednou, barva ukazuje pokrytí.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 540
+    }
+  ]
+}

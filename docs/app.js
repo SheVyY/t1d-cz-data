@@ -128,33 +128,24 @@ function getEmbedOpts(dark) {
 registerWrapLabel(window.vega);
 const embedOpts = getEmbedOpts(false);
 
-const charts = [
-  ["#vis-25", "../visualizations/25-t1d-prevalence-definitions-2025.vl.json", "ndr"],
-  ["#vis-1", "../visualizations/01-ndr-tech-adoption-15y.vl.json", "ndr"],
-  ["#vis-8", "../visualizations/08-ndr-onset-speed-13y.vl.json", "ndr"],
-  ["#vis-10", "../visualizations/10-onset-age-distribution.vl.json", "ndr"],
-  ["#vis-18", "../visualizations/18-ndr-pediatric-5y-bands.vl.json", "ndr"],
-  ["#vis-6", "../visualizations/06-transition-14-25.vl.json", "ndr"],
-  ["#vis-19", "../visualizations/19-ndr-transition-closed-cohort.vl.json", "ndr"],
-  ["#vis-24", "../visualizations/24-ndr-women-men-by-age-2025.vl.json", "ndr"],
-  ["#vis-7", "../visualizations/07-ndr-age-sex-aid-2025.vl.json", "ndr"],
-  ["#vis-2", "../visualizations/02-ndr-regional-equity-2025.vl.json", "ndr"],
-  ["#vis-14", "../visualizations/14-cz-map-youth-prevalence.vl.json", "ndr"],
-  ["#vis-13", "../visualizations/13-insurers-device-spend-5y.vl.json", "pomucky"],
-  ["#vis-3", "../visualizations/03-cgm-migration-youth.vl.json", "pomucky"],
-  ["#vis-9", "../visualizations/09-insulin-pumps-by-age.vl.json", "pomucky"],
-  ["#vis-11", "../visualizations/11-insulins-and-glucagon-by-age.vl.json", "pomucky"],
-  ["#vis-4", "../visualizations/04-hospitalizations-e10-30y.vl.json", "hospitalizace"],
-  ["#vis-12", "../visualizations/12-dka-and-complications-16y.vl.json", "hospitalizace"],
-  ["#vis-21", "../visualizations/21-pregnancy-hospitalizations-o24.vl.json", "hospitalizace"],
-  ["#vis-17", "../visualizations/17-preventive-care-and-education-e10.vl.json", "hospitalizace"],
-  ["#vis-5", "../visualizations/05-clinics-by-region.vl.json", "pracoviste"],
-  ["#vis-22", "../visualizations/22-cds-specialized-networks-by-region.vl.json", "pracoviste"],
-  ["#vis-20", "../visualizations/20-procedures-by-specialty-e10.vl.json", "pracoviste"],
-  ["#vis-23", "../visualizations/23-e10-patients-by-specialty.vl.json", "pracoviste"],
-  ["#vis-15", "../visualizations/15-device-commuting-by-district.vl.json", "pracoviste"],
-  ["#vis-16", "../visualizations/16-device-prescribers-by-site-type.vl.json", "pracoviste"],
-];
+// The chart list comes from the page itself: each section carries its mount, its topic and a
+// link to its Vega-Lite spec, so a new section needs no second list here.
+const SPEC_HREF = /visualizations\/(?:en\/)?([a-z0-9-]+\.vl\.json)$/;
+const charts = Array.from(
+  document.querySelectorAll("#charts-panel section.chart-section"),
+  (sec) => {
+    const mount = sec.querySelector(".chart-mount[id]");
+    const file = Array.from(sec.querySelectorAll(".chart-footer .chart-actions a[href]"), (a) =>
+      (a.getAttribute("href") || "").match(SPEC_HREF)
+    ).find(Boolean)?.[1];
+    if (!mount || !file) return null;
+    return [
+      `#${mount.id}`,
+      `../visualizations/${file}`,
+      sec.getAttribute("data-chart-group") || "",
+    ];
+  }
+).filter(Boolean);
 
 const chartViews = new Map();
 const chartFullSpecs = new Map();

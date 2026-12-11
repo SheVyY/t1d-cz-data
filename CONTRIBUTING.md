@@ -33,6 +33,7 @@ pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier (
 - **Jen když měníte parsování surových registrů ÚZIS/VZP/SÚKL:** spusťte `pnpm refresh` (šetrně stáhne asi 1,5 GB oficiálních souborů do `.local/raw/`, z toho asi 750 MB jen pro ÚZIS a VZP, a přepočítá všech 48 tabulek, standardy, reporty i SVG grafy). Pro rychlou kontrolu změn zdrojů bez stahování použijte `pnpm probe:sources`.
 - **Když upravíte schéma v `src/schemas-*.ts`:** spusťte `pnpm export:standards` (přegeneruje CSVW, `datapackage.json`, `catalog.dcat.jsonld`, Parquet, Excel a `data/SHA256SUMS`).
 - **Když upravíte graf v `visualizations/*.vl.json`:** spusťte `pnpm render:charts`.
+- **Když graf přidáváte nebo přesouváte:** zapište ho do `visualizations/charts.json` (téma, forma grafu a proč) a spusťte `pnpm sync:docs`. Tabulka v `visualizations/README.md` a počty v záložkách webu se vygenerují samy. Nový graf dostane další volné číslo.
 - **Živá kontrola zákonů a externích faktů:** spusťte `pnpm verify:sources` (ověřuje platné znění a citované paragrafy na `e-sbirka.gov.cz` a EUR-Lex i obsah klíčových externích stránek).
 - **Kontrola tajemství:** pokud máte lokálně `gitleaks`, můžete spustit `pnpm scan:secrets` (volitelné; v CI běží vždy automaticky).
 
