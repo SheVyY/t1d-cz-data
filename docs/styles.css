@@ -65,6 +65,7 @@
   --row-hover: rgba(244, 242, 236, 0.7);
   --sheet-backdrop: rgba(15, 23, 30, 0.48);
   --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.25 6.25L8 10L11.75 6.25' stroke='%233f4652' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M5 3.5v9M2.75 10.25L5 12.5l2.25-2.25M11 12.5v-9M8.75 5.75L11 3.5l2.25 2.25' stroke='%233f4652' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --warn-ink: #854d0e;
   --warn-rule: rgba(180, 83, 9, 0.35);
   --warn-tint: #fefce8;
@@ -101,6 +102,7 @@
     --row-hover: rgba(255, 255, 255, 0.04);
     --sheet-backdrop: rgba(3, 8, 12, 0.72);
     --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.25 6.25L8 10L11.75 6.25' stroke='%23c0ced5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M5 3.5v9M2.75 10.25L5 12.5l2.25-2.25M11 12.5v-9M8.75 5.75L11 3.5l2.25 2.25' stroke='%23c0ced5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --warn-ink: #f6c453;
     --warn-rule: rgba(246, 196, 83, 0.35);
     --warn-tint: rgba(246, 196, 83, 0.1);
@@ -127,6 +129,7 @@
   --row-hover: rgba(255, 255, 255, 0.04);
   --sheet-backdrop: rgba(3, 8, 12, 0.72);
   --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.25 6.25L8 10L11.75 6.25' stroke='%23c0ced5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M5 3.5v9M2.75 10.25L5 12.5l2.25-2.25M11 12.5v-9M8.75 5.75L11 3.5l2.25 2.25' stroke='%23c0ced5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --warn-ink: #f6c453;
   --warn-rule: rgba(246, 196, 83, 0.35);
   --warn-tint: rgba(246, 196, 83, 0.1);
@@ -3772,6 +3775,108 @@ dialog.mobile-sheet::backdrop {
   }
 }
 
+/* Sort labels are short ("Nejvíc pump"), so an arrows icon says the menu sorts. */
+.filter-select.district-sort-select {
+  padding-left: 34px;
+  background-image: var(--sort-icon), var(--select-chevron);
+  background-position:
+    left 11px center,
+    right 11px center;
+  background-size:
+    15px 15px,
+    15px 15px;
+}
+.cselect:has(> .district-sort-select) .cselect-trigger {
+  padding-left: 34px;
+  background-image: var(--sort-icon);
+  background-repeat: no-repeat;
+  background-position: left 11px center;
+  background-size: 15px 15px;
+}
+
+.district-read-note {
+  margin: 6px 0 14px;
+}
+
+/* Cohort switch: two radios styled as one segmented control, 44 px targets. The legend floats so
+   it sits on the same line as the options instead of on the fieldset border. */
+.district-cohort-switch {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.district-cohort-legend {
+  float: left;
+  margin-right: 10px;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 44px;
+  color: var(--ink-secondary);
+}
+.district-cohort-options {
+  display: flex;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--rule-hover);
+  border-radius: var(--radius-sm);
+}
+.district-cohort-option {
+  position: relative;
+  flex: 1 1 auto;
+}
+.district-cohort-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.district-cohort-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+  border-right: 1px solid var(--rule);
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
+.district-cohort-option:last-child span {
+  border-right: 0;
+}
+.district-cohort-option input:hover + span {
+  color: var(--ink);
+}
+.district-cohort-option input:checked + span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.district-cohort-option input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+.district-cohort-option input:checked:focus-visible + span {
+  outline-color: var(--on-accent);
+}
+/* Below 360 px the legend and both options no longer fit on one line. */
+@media (max-width: 359px) {
+  .district-cohort-legend {
+    float: none;
+    margin: 0 0 4px;
+    line-height: 1.4;
+  }
+}
+
 @media (min-width: 768px) {
   #okresy .desktop-table-wrap th:first-child,
   #okresy .desktop-table-wrap td:first-child {
@@ -3988,34 +4093,31 @@ dialog.mobile-sheet::backdrop {
     padding-bottom: 4px;
     margin-bottom: 6px;
   }
-  .district-filter-bar .cselect {
-    flex: 0.92 1 128px;
-    min-width: 0;
-  }
+  .district-filter-bar .cselect,
   .district-filter-bar .filter-select {
-    flex: 1.15 1 156px;
     min-width: 0;
   }
-  /* Sort shares the search row so the first district card stays on the first screen. */
-  .district-filter-bar > * {
-    order: 2;
-  }
-  .district-filter-bar .filter-input {
-    order: 0;
-    flex: 1.3 1 150px;
+  /* Search and cohort take full rows; region and sort share the third. */
+  .district-filter-bar .filter-input,
+  .district-cohort-switch {
+    flex: 1 1 100%;
     text-overflow: ellipsis;
   }
-  .district-filter-bar > .district-sort-select,
-  .district-filter-bar .cselect:has(> .district-sort-select) {
-    order: 1;
-    flex: 1 1 130px;
+  .district-filter-bar .cselect,
+  .district-filter-bar .filter-select {
+    flex: 1 1 140px;
+  }
+  .district-cohort-option {
+    flex: 1 1 0;
   }
   .desktop-table-wrap,
   .scroll-hint {
     display: none !important;
   }
   .district-benchmark-legend {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
     margin: 0 0 8px;
     font-size: 12px;
     line-height: 1.42;
@@ -4084,16 +4186,14 @@ dialog.mobile-sheet::backdrop {
   .district-card-metrics {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin-bottom: 2px;
   }
   .district-card-foot-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-top: 6px;
-    border-top: 1px solid var(--rule);
   }
   .district-card-foot {
     font-size: 12.5px;
@@ -4120,6 +4220,10 @@ dialog.mobile-sheet::backdrop {
     flex-shrink: 0;
     cursor: pointer;
     touch-action: manipulation;
+  }
+  .district-detail-arrow {
+    margin-left: 4px;
+    text-decoration: none;
   }
 
   /* Mobile VZP device rows */
@@ -4389,6 +4493,58 @@ dialog.mobile-sheet::backdrop {
   line-height: 1.45;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Phone card row: fixed label and value columns keep every track the same width, so 77 cards
+   compare at a glance. A hidden value takes the track's place instead of an empty bar. */
+.district-metric--row {
+  display: grid;
+  grid-template-columns: 4.6em minmax(0, 1fr) 4.4em;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 22px;
+  font-size: 13.5px;
+}
+.district-metric--row .indicator-track {
+  height: 6px;
+}
+.district-metric--row .district-metric-val {
+  text-align: right;
+}
+.district-metric--row.is-suppressed .district-metric-val {
+  grid-column: 2 / -1;
+  text-align: left;
+  white-space: normal;
+}
+
+/* Legend swatches copy the track marks so the key matches what it explains. */
+.district-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.district-legend-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.district-legend-swatch.is-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.district-legend-swatch.is-band {
+  width: 18px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent);
+}
+.district-legend-swatch.is-avg {
+  width: 2px;
+  height: 12px;
+  background: var(--ink-muted);
 }
 
 /* Wave 2: 77 Districts Master-Detail Split Pane & Mobile Inspector */
@@ -4680,13 +4836,6 @@ dialog.mobile-sheet::backdrop {
   border-bottom: 1px solid var(--rule);
 }
 
-@media (max-width: 479px) {
-  .district-kpi-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-
 .district-kpi-cell {
   min-width: 0;
   display: flex;
@@ -4741,7 +4890,15 @@ dialog.mobile-sheet::backdrop {
   gap: 18px 28px;
 }
 
-@media (max-width: 559px) {
+/* Columns follow the detail's own width, not the window: beside the rail on a
+   768 px tablet the detail is narrower than the phone sheet. */
+.district-detail-canvas,
+.district-sheet-body {
+  container-type: inline-size;
+}
+
+@container (max-width: 519px) {
+  .district-kpi-grid,
   .commuting-grid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -5311,6 +5468,11 @@ dialog.mobile-sheet::backdrop {
 }
 
 @media (forced-colors: active) {
+  .district-cohort-option input:checked + span {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
   .top-bar,
   .bottom-nav,
   .chart-stage,
@@ -5352,9 +5514,16 @@ dialog.mobile-sheet::backdrop {
   }
   .indicator-ci,
   .indicator-dot,
-  .rail-tick-fill {
+  .rail-tick-fill,
+  .district-legend-swatch.is-dot,
+  .district-legend-swatch.is-band {
     background: Highlight;
     border-color: Highlight;
+    forced-color-adjust: none;
+  }
+  .indicator-avg,
+  .district-legend-swatch.is-avg {
+    background: CanvasText;
     forced-color-adjust: none;
   }
 }

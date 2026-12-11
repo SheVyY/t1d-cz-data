@@ -1516,9 +1516,10 @@ function copyDistrictShareLink(code, btnEl) {
   }
 }
 
+// The cohort is a two-option radio switch (#district-cohort fieldset), not a select.
 function getActiveDistrictCohort() {
-  const cohortEl = document.getElementById("district-cohort");
-  return cohortEl && cohortEl.value ? cohortEl.value : "youth_0_19_insulin_only";
+  const checked = document.querySelector('input[name="district-cohort"]:checked');
+  return checked && checked.value ? checked.value : "youth_0_19_insulin_only";
 }
 
 function buildSelectedDistrictNode(code, { hideHeading = false } = {}) {
@@ -1618,12 +1619,11 @@ function renderDistrictRows() {
 
   const searchEl = document.getElementById("district-search");
   const regionEl = document.getElementById("district-region");
-  const cohortEl = document.getElementById("district-cohort");
   const countEl = document.getElementById("district-count");
   const warnEl = document.getElementById("district-cohort-warning");
   const query = searchEl && searchEl.value ? searchEl.value : "";
   const region = regionEl && regionEl.value ? regionEl.value : "";
-  const cohort = cohortEl && cohortEl.value ? cohortEl.value : "youth_0_19_insulin_only";
+  const cohort = getActiveDistrictCohort();
 
   if (warnEl) {
     warnEl.hidden = cohort !== "insulin_only_all";
@@ -1798,11 +1798,11 @@ if (districtViewBtns.length > 0) {
 
 const districtSearchInput = document.getElementById("district-search");
 const districtRegionSelect = document.getElementById("district-region");
-const districtCohortSelect = document.getElementById("district-cohort");
+const districtCohortSwitch = document.getElementById("district-cohort");
 const districtExportBtn = document.getElementById("district-export-csv");
 if (districtSearchInput) districtSearchInput.addEventListener("input", renderDistrictRows);
 if (districtRegionSelect) districtRegionSelect.addEventListener("change", renderDistrictRows);
-if (districtCohortSelect) districtCohortSelect.addEventListener("change", renderDistrictRows);
+if (districtCohortSwitch) districtCohortSwitch.addEventListener("change", renderDistrictRows);
 const districtSortSelect = document.getElementById("district-sort");
 if (districtSortSelect) {
   districtSortSelect.addEventListener("change", () => {
@@ -1818,10 +1818,10 @@ if (districtResetBtn) {
       districtRegionSelect.value = "";
       syncCustomSelect(districtRegionSelect);
     }
-    if (districtCohortSelect) {
-      districtCohortSelect.value = "youth_0_19_insulin_only";
-      syncCustomSelect(districtCohortSelect);
-    }
+    const youthRadio = document.querySelector(
+      'input[name="district-cohort"][value="youth_0_19_insulin_only"]'
+    );
+    if (youthRadio) youthRadio.checked = true;
     renderDistrictRows();
     if (districtSearchInput) districtSearchInput.focus();
   });

@@ -121,10 +121,31 @@ export async function runMobileInteractiveChecks(
       vpName
     );
   } else if (target.kind === "districts") {
-    const cohortNative = await page.evaluate<boolean>(
-      '!document.getElementById("district-cohort")?.classList.contains("cselect-native")'
+    // The cohort is a two-option radio switch: "all ages" must swap the rows and show the warning.
+    const firstN = '(document.querySelector(".district-card .district-card-n")?.textContent || "")';
+    const youthN = await page.evaluate<string>(firstN);
+    await page.click('input[name="district-cohort"][value="insulin_only_all"]');
+    await page.waitForFunction(
+      (before: string) => {
+        const doc = (globalThis as unknown as BrowserEnv).document;
+        const n = doc.querySelector(".district-card .district-card-n")?.textContent || "";
+        return doc.getElementById("district-cohort-warning")?.hidden === false && n !== before;
+      },
+      youthN,
+      { timeout: 5000 }
     );
-    assert.equal(cohortNative, true, `${vpName}: short district cohort select must stay native`);
+    const checkedCount = await page.evaluate<number>(
+      "document.querySelectorAll('input[name=\"district-cohort\"]:checked').length"
+    );
+    assert.equal(checkedCount, 1, `${vpName}: exactly one district cohort must be checked`);
+    await page.click('input[name="district-cohort"][value="youth_0_19_insulin_only"]');
+    await page.waitForFunction(
+      () =>
+        (globalThis as unknown as BrowserEnv).document.getElementById("district-cohort-warning")
+          ?.hidden === true,
+      undefined,
+      { timeout: 5000 }
+    );
     await page.click("#okresy .cselect-trigger");
     await assertOpenDialogContract(page, "mobile-picker-sheet", vpName);
     await closeDialogWithEscapeAndVerifyFocus(
