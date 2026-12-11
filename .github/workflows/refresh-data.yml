@@ -322,6 +322,17 @@ jobs:
           fi
 
           git commit -m "data: aktualizace ze zdrojů ÚZIS, ČSÚ, VZP a SÚKL ($(date -u +%Y-%m-%d))"
+          # The label follows the newest body and comes off once every server answered again.
+          # It is never fatal: the PR text already names the files that wait for their server.
+          mark_stale() {
+            if [ "${STALE_SOURCES:-0}" != "0" ]; then
+              gh label create "stale-source" --color "fbca04" --description "Zdroj neověřen, server neodpovídal" 2>/dev/null || true
+              gh pr edit "$BRANCH" --add-label "stale-source" \
+                || echo "::warning::Štítek stale-source nejde přidat, text PR výpadek uvádí i tak."
+            else
+              gh pr edit "$BRANCH" --remove-label "stale-source" 2>/dev/null || true
+            fi
+          }
           if [ -n "$EXISTING_BRANCH" ]; then
             if [ "$HAS_HUMAN_COMMITS" = "true" ]; then
               git push -u origin "$BRANCH"
@@ -329,13 +340,7 @@ jobs:
               git push --force-with-lease -u origin "$BRANCH"
             fi
             gh pr edit "$BRANCH" --body "$PR_BODY"
-            # The label follows the newest body: it comes off once every server answered again.
-            if [ "${STALE_SOURCES:-0}" != "0" ]; then
-              gh label create "stale-source" --color "fbca04" --description "Zdroj neověřen, server neodpovídal" 2>/dev/null || true
-              gh pr edit "$BRANCH" --add-label "stale-source"
-            else
-              gh pr edit "$BRANCH" --remove-label "stale-source" 2>/dev/null || true
-            fi
+            mark_stale
             if [ "$DRAFT" = "true" ] || [ -n "$KEPT_FILES" ]; then
               gh pr ready --undo "$BRANCH" 2>/dev/null || true
             elif [ "$HAS_HUMAN_COMMITS" = "false" ]; then
@@ -359,16 +364,14 @@ jobs:
           if [ "$DRAFT" = "true" ]; then
             PR_ARGS+=(--draft)
           fi
-          if [ "${STALE_SOURCES:-0}" != "0" ]; then
-            gh label create "stale-source" --color "fbca04" --description "Zdroj neověřen, server neodpovídal" 2>/dev/null || true
-            PR_ARGS+=(--label "stale-source")
-          fi
           for attempt in 1 2 3; do
             if gh pr create "${PR_ARGS[@]}"; then
+              mark_stale
               exit 0
             fi
             if gh pr view "$BRANCH" --json url >/dev/null 2>&1; then
               echo "PR pro větev $BRANCH už existuje (vytvořeno před přechodnou chybou API)."
+              mark_stale
               exit 0
             fi
             echo "Pokus $attempt o vytvoření PR selhal, čekám před opakováním..." >&2

@@ -143,8 +143,15 @@ test("a down server is replaced only by files checked offline, otherwise the run
     text,
     /git show FETCH_HEAD:data\/processed\/provenance\.json > \.local\/open-pr-provenance\.json/
   );
-  assert.match(text, /--add-label "stale-source"/);
+  // A label failure must never cost the data PR: it is added after creation, with a warning only.
+  assert.match(text, /--add-label "stale-source" \\\n\s+\|\| echo "::warning::/);
   assert.match(text, /--remove-label "stale-source"/);
+  assert.doesNotMatch(text, /--label "stale-source"/);
+  assert.equal(
+    text.match(/^\s+mark_stale$/gm)?.length,
+    3,
+    "existing PR, new PR, PR created before an API error"
+  );
 });
 
 test("a repeated failure rewrites its issue instead of adding a comment every run", async () => {
