@@ -92,10 +92,19 @@ jobs:
           retention-days: 1
           path: release-dist/
 
+  # Full browser matrix before a release; pull requests only run the fast preset (#74).
+  web-audit:
+    name: Plný audit webu (celá matice prohlížečů)
+    permissions:
+      contents: read
+    uses: ./.github/workflows/web-qa.yml
+    with:
+      suite: full
+
   # Isolated publishing job: never checks out or executes repo code; only attests and publishes verified artifacts.
   publish:
     name: Atestovat a publikovat GitHub Release
-    needs: build
+    needs: [build, web-audit]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

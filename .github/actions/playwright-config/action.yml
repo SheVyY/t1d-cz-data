@@ -1,0 +1,33 @@
+name: Playwright config
+description: Reads .github/playwright.env and exposes the versions, the browser set and the browser cache key
+outputs:
+  version:
+    description: Playwright version
+    value: ${{ steps.read.outputs.version }}
+  axe-version:
+    description: "@axe-core/playwright version"
+    value: ${{ steps.read.outputs.axe }}
+  browsers:
+    description: Space separated browser names
+    value: ${{ steps.read.outputs.browsers }}
+  cache-key:
+    description: Exact key of the browser cache (seed and restore must use this one)
+    value: ${{ steps.read.outputs.key }}
+runs:
+  using: composite
+  steps:
+    - id: read
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Parsed, not sourced: the file is data, and a value with spaces stays one value.
+        get() { sed -n "s/^$1=//p" .github/playwright.env; }
+        version=$(get PLAYWRIGHT_VERSION)
+        browsers=$(get PLAYWRIGHT_BROWSERS)
+        [ -n "$version" ] && [ -n "$browsers" ] || { echo "playwright.env is missing a value" >&2; exit 1; }
+        {
+          echo "version=$version"
+          echo "axe=$(get AXE_VERSION)"
+          echo "browsers=$browsers"
+          echo "key=ms-playwright-${RUNNER_OS}-${version}-${browsers// /-}"
+        } >> "$GITHUB_OUTPUT"
