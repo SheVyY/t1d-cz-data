@@ -124,7 +124,7 @@ test("chart 27 numbers on both pages match the table", async () => {
   const cs = plain(await read("docs/index.html"));
   for (const quote of [
     `ubylo z ${thousands(first.intensive_cases, " ")} v roce ${first.year} na ${thousands(last.intensive_cases, " ")} v roce ${last.year}.`,
-    `Nejvíc ubylo seniorů 60+, z ${first.senior_60_plus_cases} na ${last.senior_60_plus_cases} případů.`,
+    `Nejvíc jich ubylo u seniorů 60+, z ${first.senior_60_plus_cases} na ${last.senior_60_plus_cases}.`,
     `mají každý rok ${f.youthMin} až ${f.youthMax} případů a v roce ${last.year} tvoří přes polovinu.`,
     `Případy s JIP nebo ARO (${last.year}) ${thousands(last.intensive_cases, " ")} hospitalizací E10 (${first.year}: ${thousands(first.intensive_cases, " ")})`,
     `Děti a mladí 0–19 let (${last.year}) ${f.youthShare} % ${last.youth_0_19_cases} z ${thousands(last.intensive_cases, " ")} případů`,
