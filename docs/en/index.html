@@ -50,7 +50,7 @@
     />
     <meta
       name="twitter:description"
-      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 25 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
+      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 26 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
     <meta
@@ -284,7 +284,7 @@
           <h1>Open Data on Type 1 Diabetes in Czechia</h1>
           <p class="lead">
             How many people in Czechia live with type 1 diabetes, how many children wear a sensor
-            and how much do people pay towards their devices? Answers from public registers: 25
+            and how much do people pay towards their devices? Answers from public registers: 26
             charts, 48 tables, a copay calculator and all 77 districts.
           </p>
           <div class="cta-row">
@@ -507,7 +507,7 @@
               using the keyboard arrow keys.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 25 charts ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 26 charts ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Four-step overview briefing">
           <button
@@ -839,7 +839,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          All (25)
+          All (26)
         </button>
         <button
           type="button"
@@ -872,7 +872,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizations &amp; DKA (4)
+          Hospitalizations &amp; DKA (5)
         </button>
         <button
           type="button"
@@ -2647,6 +2647,121 @@
                 <code>NR-05-01</code> counts discharged episodes with primary <code>E10</code> (not
                 unique individuals or secondary diagnoses; inter-hospital transfers count as 2
                 episodes), truncated to 3 ICD-10 characters for privacy protection (GDPR).
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section
+          id="sekce-hospitalizace-kraje"
+          class="chart-section"
+          data-chart-group="hospitalizace"
+        >
+          <article class="chart-article">
+            <h2>E10 hospitalizations by region per 1,000 patients (2024)</h2>
+            <p class="chart-deck">
+              Regional gaps also reflect diagnosis coding and the age mix of patients. In 2024,
+              hospitalizations per 1,000 insulin-only patients ranged from 32.0 in Zlín to 64.8 in
+              Prague, with 51.8 for Czechia overall. It is a ratio of two registers, not an
+              individual's risk.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Czechia overall (2024)</span>
+                <span class="chart-stat-val">51.8</span>
+                <span class="chart-stat-label">admissions per 1,000 patients (3,673 episodes)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Regional range (2024)</span>
+                <span class="chart-stat-val">32.0–64.8</span>
+                <span class="chart-stat-label">from Zlín to Prague</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-26">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/26-hospitalizations-by-region.svg"
+                  alt="Sorted bars: E10 hospitalizations per 1,000 insulin-only patients by region in 2024, from 32.0 in Zlín to 64.8 in Prague, Czechia overall 51.8"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/2521-hospitalizacni-pripady-dlouhodoba-casova-rada-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHOSP NR-05-01</a
+                >
+                +
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NDR NR-18-01</a
+                >
+                (2024, CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/26-hospitalizations-by-region.csv"
+                  download
+                  aria-label="Data for this chart (CSV): E10 hospitalizations by region"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-26"
+                  data-png-name="26-hospitalizations-by-region.png"
+                  aria-label="Download PNG: E10 hospitalizations by region"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/26-hospitalizations-by-region.svg"
+                  download
+                  aria-label="Download SVG: E10 hospitalizations by region"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/26-hospitalizations-by-region.vl.json"
+                  aria-label="Vega-Lite spec: E10 hospitalizations by region"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/t1d-hospitalizations-by-region.csv"
+                  aria-label="CSV data: E10 hospitalizations by region"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/t1d-hospitalizations-by-region.parquet"
+                  aria-label="Parquet data: E10 hospitalizations by region"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: E10 hospitalizations by region"
+                  data-cite="Chart: E10 hospitalizations per 1,000 insulin-only patients by region in Czechia (2024), t1d-cz-data (derived from UZIS NR-05-01 and NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methodology: numerator, denominator &amp; limits</summary>
+              <div class="method-note-body">
+                The numerator is hospital episodes with primary <code>E10</code> by region of
+                residence (<code>NR-05-01</code>); the denominator is insulin-only patients in the
+                <code>NDR</code> (<code>NR-18-01</code>) in the same year and region, including some
+                people with type 2 diabetes. One person can have several admissions. The ratio is
+                not age-standardized and shifts between years with coding changes. The Czechia value
+                also includes episodes with no region recorded, so it differs from the regional
+                average.
               </div>
             </details>
           </article>

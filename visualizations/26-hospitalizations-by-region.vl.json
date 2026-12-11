@@ -1,0 +1,163 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Hospitalizace E10 na 1 000 pacientů čistě na inzulinu podle krajů (2024)",
+    "subtitle": [
+      "ÚZIS ČR, NRHOSP (NR-05-01) a NDR (NR-18-01) · Hrubý poměr bez věkové standardizace · CC BY 4.0",
+      "Počítá případy, ne osoby · Kraj = bydliště · Rozdíly ovlivňuje i kódování a věk pacientů"
+    ],
+    "anchor": "start"
+  },
+  "description": "Hospitalizační případy s hlavní diagnózou E10 na 1 000 pacientů čistě na inzulinu v Národním diabetologickém registru, podle kraje bydliště v roce 2024: od 32,0 ve Zlínském kraji po 64,8 v Praze, celá ČR 51,8 (3 673 případů včetně těch bez uvedeného kraje). Hrubý poměr dvou registrů bez věkové standardizace; jeden člověk může mít více hospitalizací.",
+  "width": "container",
+  "height": 380,
+  "data": {
+    "url": "../data/processed/t1d-hospitalizations-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "total_cases": "number",
+        "urgent_cases": "number",
+        "planned_cases": "number",
+        "youth_0_19_cases": "number",
+        "hosp_per_1000_ndr": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "window": [{ "op": "lag", "field": "hosp_per_1000_ndr", "as": "prev_rate" }],
+      "groupby": ["region_code"],
+      "sort": [{ "field": "year", "order": "ascending" }]
+    },
+    {
+      "filter": "isValid(datum.total_cases) && isValid(datum.hosp_per_1000_ndr) && datum.hosp_per_1000_ndr > 0"
+    },
+    { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
+    { "filter": "datum.year == datum.latest_year" },
+    { "calculate": "datum.total_cases * 1000 / datum.hosp_per_1000_ndr", "as": "ndr_patients" },
+    {
+      "joinaggregate": [
+        { "op": "sum", "field": "total_cases", "as": "cz_cases" },
+        { "op": "sum", "field": "ndr_patients", "as": "cz_ndr_patients" }
+      ]
+    },
+    { "calculate": "datum.cz_cases * 1000 / datum.cz_ndr_patients", "as": "cz_rate" }
+  ],
+  "layer": [
+    {
+      "transform": [{ "filter": "datum.region_code !== 'CZ099'" }],
+      "mark": { "type": "bar", "cornerRadiusEnd": 3, "color": "#0072b2" },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "title": null,
+          "sort": { "field": "hosp_per_1000_ndr", "op": "max", "order": "descending" },
+          "axis": { "labelLimit": 220 }
+        },
+        "x": {
+          "field": "hosp_per_1000_ndr",
+          "type": "quantitative",
+          "title": "Hospitalizace E10 na 1 000 pacientů čistě na inzulinu",
+          "scale": { "zero": true }
+        },
+        "tooltip": [
+          { "field": "region_name", "type": "nominal", "title": "Kraj bydliště" },
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          {
+            "field": "hosp_per_1000_ndr",
+            "type": "quantitative",
+            "title": "Na 1 000 pacientů",
+            "format": ".1f"
+          },
+          {
+            "field": "prev_rate",
+            "type": "quantitative",
+            "title": "Na 1 000 pacientů o rok dříve",
+            "format": ".1f"
+          },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Případů celkem",
+            "format": ","
+          },
+          {
+            "field": "urgent_cases",
+            "type": "quantitative",
+            "title": "Z toho neodkladných",
+            "format": ","
+          },
+          {
+            "field": "planned_cases",
+            "type": "quantitative",
+            "title": "Z toho plánovaných",
+            "format": ","
+          },
+          {
+            "field": "youth_0_19_cases",
+            "type": "quantitative",
+            "title": "Z toho ve věku 0–19 let",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            { "op": "max", "field": "cz_rate", "as": "cz_rate" },
+            { "op": "max", "field": "cz_cases", "as": "cz_cases" },
+            { "op": "max", "field": "year", "as": "year" }
+          ]
+        },
+        { "calculate": "'Celá ČR'", "as": "cz_name" }
+      ],
+      "mark": { "type": "rule", "strokeDash": [5, 4], "strokeWidth": 1.6, "color": "#1e293b" },
+      "encoding": {
+        "x": { "field": "cz_rate", "type": "quantitative" },
+        "tooltip": [
+          { "field": "cz_name", "type": "nominal", "title": "Kraj bydliště" },
+          { "field": "year", "type": "ordinal", "title": "Rok" },
+          {
+            "field": "cz_rate",
+            "type": "quantitative",
+            "title": "Na 1 000 pacientů",
+            "format": ".1f"
+          },
+          { "field": "cz_cases", "type": "quantitative", "title": "Případů celkem", "format": "," }
+        ]
+      }
+    },
+    {
+      "transform": [
+        { "aggregate": [{ "op": "max", "field": "cz_rate", "as": "cz_rate" }] },
+        {
+          "calculate": "'Celá ČR: ' + replace(format(datum.cz_rate, '.1f'), '.', ',')",
+          "as": "cz_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": { "field": "cz_rate", "type": "quantitative" },
+        "y": { "value": 0 },
+        "text": { "field": "cz_label", "type": "nominal" }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": { "stroke": null }
+  }
+}

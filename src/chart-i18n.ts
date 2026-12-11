@@ -432,6 +432,7 @@ const CALC_REPLACEMENTS: Array<[string, string]> = [
     "'Stálé ceny 2025 (CPI ČSÚ): ' + replace(format(datum.real_2025_bln, '.2f'), '.', ',') + ' mld. (' + (datum.real_change_pct >= 0 ? '+' : '−') + abs(datum.real_change_pct) + ' %)'",
     "'Constant 2025 CZK (CZSO CPI): ' + format(datum.real_2025_bln, '.2f') + 'B (' + (datum.real_change_pct >= 0 ? '+' : '−') + abs(datum.real_change_pct) + '%)'",
   ],
+  ["replace(format(datum.cz_rate, '.1f'), '.', ',')", "format(datum.cz_rate, '.1f')"],
   ["'Praha '", "'Prague '"],
   // Map English NUTS-3 abbreviations on Chart 14 to match `REGION_ABBR_EN` in docs/region-explorer-logic.mjs.
   [
@@ -585,12 +586,13 @@ export function translateVegaLiteSpecToEn(
   };
   enSpec.description = header.description;
 
-  // Map Czech region names to English on regional charts (02, 05, 14, & 22).
+  // Map Czech region names to English on regional charts (02, 05, 14, 22 & 26).
   if (
     fileName === "02-ndr-regional-equity-2025.vl.json" ||
     fileName === "05-clinics-by-region.vl.json" ||
     fileName === "14-cz-map-youth-prevalence.vl.json" ||
-    fileName === "22-cds-specialized-networks-by-region.vl.json"
+    fileName === "22-cds-specialized-networks-by-region.vl.json" ||
+    fileName === "26-hospitalizations-by-region.vl.json"
   ) {
     enSpec = rewriteRegionFieldToEn(enSpec) as Record<string, unknown>;
     const regionTransform = { calculate: buildRegionTranslateExpr(), as: "region_name_en" };

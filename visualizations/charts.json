@@ -172,6 +172,16 @@
       "svgWidth": 620
     },
     {
+      "file": "26-hospitalizations-by-region",
+      "topic": "hospitalizace",
+      "name": "Hospitalizace E10 na 1 000 pacientů čistě na inzulinu podle krajů",
+      "form": "Seřazené pruhy s referenční čarou",
+      "why": "Kraje od nejvyššího poměru, přerušovaná čára ukazuje hodnotu za celou ČR.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
       "file": "12-dka-and-complications-16y",
       "topic": "hospitalizace",
       "name": "16 let 4znakových akutních hospitalizací E10: DKA (E10.1), kóma (E10.0) a komplikace",
@@ -292,11 +302,6 @@
       "status": "page",
       "page": "okresy.html",
       "reason": "Míry na 100 000 obyvatel doplňují tabulku okresů, samostatný graf by ji jen opakoval."
-    },
-    {
-      "resource": "t1d-hospitalizations-by-region",
-      "status": "planned",
-      "reason": "Kraje seřazené podle hospitalizací na 1 000 pacientů registru, s hodnotou za celou ČR jako srovnáním."
     },
     {
       "resource": "sukl-insulin-dispensing-by-region",

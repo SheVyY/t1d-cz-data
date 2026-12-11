@@ -416,8 +416,10 @@ const SKIP_DIRS = new Set([
   "src",
   "scripts",
 ]);
-// The mobile menu quotes the overview sheet count in JS, so it is checked like the prose.
+// The mobile menu quotes the overview sheet count in JS, and the Pages build writes the share
+// card text into pages.yml, so both are checked like the prose.
 const EXTRA_FILES = [
+  ".github/workflows/pages.yml",
   ".zenodo.json",
   "CITATION.cff",
   "data/datapackage.json",

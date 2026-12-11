@@ -1,0 +1,280 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "E10 hospitalizations per 1,000 insulin-only patients by region (2024)",
+    "subtitle": [
+      "ÚZIS ČR, NRHOSP (NR-05-01) and NDR (NR-18-01) · Crude ratio, not age-standardized · CC BY 4.0",
+      "Counts episodes, not people · Region = residence · Coding and patient age also shape the gaps"
+    ],
+    "anchor": "start"
+  },
+  "description": "Hospital episodes with principal diagnosis E10 per 1,000 insulin-only patients in the National Diabetes Register, by region of residence in 2024: from 32.0 in Zlín to 64.8 in Prague, Czechia overall 51.8 (3,673 episodes, including those with no region recorded). Crude ratio across two registers without age standardization; one person can have more than one admission.",
+  "width": "container",
+  "height": 380,
+  "data": {
+    "url": "../../data/processed/t1d-hospitalizations-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "total_cases": "number",
+        "urgent_cases": "number",
+        "planned_cases": "number",
+        "youth_0_19_cases": "number",
+        "hosp_per_1000_ndr": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.region_name === 'Hlavní město Praha' ? 'Prague' : datum.region_name === 'Středočeský kraj' ? 'Central Bohemia' : datum.region_name === 'Jihočeský kraj' ? 'South Bohemia' : datum.region_name === 'Plzeňský kraj' ? 'Plzeň' : datum.region_name === 'Karlovarský kraj' ? 'Karlovy Vary' : datum.region_name === 'Ústecký kraj' ? 'Ústí nad Labem' : datum.region_name === 'Liberecký kraj' ? 'Liberec' : datum.region_name === 'Královéhradecký kraj' ? 'Hradec Králové' : datum.region_name === 'Pardubický kraj' ? 'Pardubice' : datum.region_name === 'Kraj Vysočina' ? 'Vysočina' : datum.region_name === 'Jihomoravský kraj' ? 'South Moravia' : datum.region_name === 'Olomoucký kraj' ? 'Olomouc' : datum.region_name === 'Zlínský kraj' ? 'Zlín' : datum.region_name === 'Moravskoslezský kraj' ? 'Moravian-Silesian' : datum.region_name",
+      "as": "region_name_en"
+    },
+    {
+      "window": [
+        {
+          "op": "lag",
+          "field": "hosp_per_1000_ndr",
+          "as": "prev_rate"
+        }
+      ],
+      "groupby": ["region_code"],
+      "sort": [
+        {
+          "field": "year",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "filter": "isValid(datum.total_cases) && isValid(datum.hosp_per_1000_ndr) && datum.hosp_per_1000_ndr > 0"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year"
+    },
+    {
+      "calculate": "datum.total_cases * 1000 / datum.hosp_per_1000_ndr",
+      "as": "ndr_patients"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "total_cases",
+          "as": "cz_cases"
+        },
+        {
+          "op": "sum",
+          "field": "ndr_patients",
+          "as": "cz_ndr_patients"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.cz_cases * 1000 / datum.cz_ndr_patients",
+      "as": "cz_rate"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.region_code !== 'CZ099'"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 3,
+        "color": "#0072b2"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name_en",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "hosp_per_1000_ndr",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "labelLimit": 220
+          }
+        },
+        "x": {
+          "field": "hosp_per_1000_ndr",
+          "type": "quantitative",
+          "title": "E10 admissions per 1,000 insulin-only patients",
+          "scale": {
+            "zero": true
+          }
+        },
+        "tooltip": [
+          {
+            "field": "region_name_en",
+            "type": "nominal",
+            "title": "Region of residence"
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "hosp_per_1000_ndr",
+            "type": "quantitative",
+            "title": "Per 1,000 patients",
+            "format": ".1f"
+          },
+          {
+            "field": "prev_rate",
+            "type": "quantitative",
+            "title": "Per 1,000 patients, prior year",
+            "format": ".1f"
+          },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Episodes total",
+            "format": ","
+          },
+          {
+            "field": "urgent_cases",
+            "type": "quantitative",
+            "title": "Of which emergency",
+            "format": ","
+          },
+          {
+            "field": "planned_cases",
+            "type": "quantitative",
+            "title": "Of which planned",
+            "format": ","
+          },
+          {
+            "field": "youth_0_19_cases",
+            "type": "quantitative",
+            "title": "Of which aged 0–19",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "cz_rate",
+              "as": "cz_rate"
+            },
+            {
+              "op": "max",
+              "field": "cz_cases",
+              "as": "cz_cases"
+            },
+            {
+              "op": "max",
+              "field": "year",
+              "as": "year"
+            }
+          ]
+        },
+        {
+          "calculate": "'Czechia overall'",
+          "as": "cz_name"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [5, 4],
+        "strokeWidth": 1.6,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": {
+          "field": "cz_rate",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "cz_name",
+            "type": "nominal",
+            "title": "Region of residence"
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "cz_rate",
+            "type": "quantitative",
+            "title": "Per 1,000 patients",
+            "format": ".1f"
+          },
+          {
+            "field": "cz_cases",
+            "type": "quantitative",
+            "title": "Episodes total",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "cz_rate",
+              "as": "cz_rate"
+            }
+          ]
+        },
+        {
+          "calculate": "'Czechia: ' + format(datum.cz_rate, '.1f')",
+          "as": "cz_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": {
+          "field": "cz_rate",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "cz_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}
