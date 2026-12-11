@@ -1,0 +1,6 @@
+# zizmor finds config here on its own (`zizmor .`), locally and in CI.
+rules:
+  # zizmor suggests `uses: $/.github/actions/...` for local actions, but actionlint 1.7.12
+  # rejects that syntax as a missing ref. Turn this back on once actionlint accepts `$/`.
+  self-repository:
+    disable: true

@@ -15,3 +15,19 @@ while read -r _local_ref _local_sha remote_ref _remote_sha; do
 done
 
 pnpm validate:quiet
+
+# These are Go and Python tools, not npm packages, so they run only when installed. CI always runs them.
+if command -v actionlint >/dev/null 2>&1 && command -v zizmor >/dev/null 2>&1; then
+  pnpm --silent lint:actions
+else
+  echo "Upozornění: actionlint nebo zizmor není v PATH; lokální kontrola workflow přeskočena (CI ji spustí povinně)." >&2
+fi
+
+if command -v frictionless >/dev/null 2>&1; then
+  frictionless validate data/datapackage.json >/dev/null || {
+    echo "Datový balíček neprošel kontrolou standardu. Podrobnosti: pnpm check:datapackage" >&2
+    exit 1
+  }
+else
+  echo "Upozornění: frictionless není v PATH; lokální kontrola datového balíčku přeskočena (CI ji spustí povinně)." >&2
+fi
