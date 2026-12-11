@@ -168,10 +168,12 @@ function toTable({ header, rows }: CsvFile): ChartTable {
 
 /** Text of every data label in a rendered SVG: Vega writes them into text-mark groups. */
 function svgLabels(svg: string): string[] {
+  // Each tag becomes a space, not "": tspan lines stay apart and no fragments can join
+  // into a new tag. Only ASCII runs collapse, the no-break space in "68 109" stays.
   const decode = (s: string) =>
     s
-      .replace(/<\/tspan>/g, " ")
-      .replace(/<[^>]+>/g, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/ {2,}/g, " ")
       .replace(/&apos;/g, "'")
       .replace(/&quot;/g, '"')
       .replace(/&lt;/g, "<")
