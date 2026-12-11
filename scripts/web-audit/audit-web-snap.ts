@@ -145,6 +145,8 @@ export type AuditSnap = {
   provenanceRows: number;
   provenanceCards: number;
   calcText: string;
+  calcVerdict: string;
+  calcSensor: string;
   calcCols: number;
   rexCols: number;
   editorialCols: number;
@@ -356,6 +358,8 @@ export function collectAuditSnap(page: AuditPage): Promise<AuditSnap> {
       provenanceRows: document.querySelectorAll("#provenance-body tr").length,
       provenanceCards: document.querySelectorAll("#provenance-cards li").length,
       calcText: (document.querySelector(".calc-results")?.textContent || "").trim(),
+      calcVerdict: (document.getElementById("calc-verdict")?.textContent || "").trim(),
+      calcSensor: document.getElementById("calc-sensor")?.value ?? "",
       calcCols: gridCols(".calc-controls"),
       rexCols: gridCols(".rex-grid"),
       editorialCols: gridCols(".editorial-pair"),

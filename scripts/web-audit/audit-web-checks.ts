@@ -23,6 +23,48 @@ export {
   type ViewportCase,
 };
 
+type RevealEnv = {
+  innerHeight: number;
+  document: {
+    querySelector: (sel: string) => {
+      getAttribute: (name: string) => string | null;
+      getBoundingClientRect: () => { top: number; bottom: number };
+    } | null;
+  };
+};
+
+// A tab switch from low on the page must bring the tab row back under the top bar, or the
+// reader lands in the middle of the new pane (#66).
+async function assertPaneSwitchReveals(
+  page: AuditPage,
+  pane: "catalog" | "calculator",
+  vpName: string
+): Promise<void> {
+  await page.evaluate<void>(
+    '(() => { const t = document.querySelector(".devices-pane-switch"); window.scrollBy(0, t.getBoundingClientRect().top - innerHeight * 0.85); })()'
+  );
+  await page.click(`.devices-pane-switch [data-devices-pane="${pane}"]`);
+  try {
+    await page.waitForFunction(
+      (want: string) => {
+        const g = globalThis as unknown as RevealEnv;
+        const doc = g.document;
+        const barBottom = doc.querySelector(".top-bar")?.getBoundingClientRect().bottom ?? 0;
+        const top = doc.querySelector(".devices-pane-switch")?.getBoundingClientRect().top ?? -1;
+        return (
+          doc.querySelector(".devices-workspace")?.getAttribute("data-mobile-pane") === want &&
+          top >= barBottom - 1 &&
+          top <= g.innerHeight * 0.5
+        );
+      },
+      pane,
+      { timeout: 5000 }
+    );
+  } catch {
+    assert.fail(`${vpName}: after switching to ${pane}, the tab row must sit under the top bar`);
+  }
+}
+
 export async function runMobileInteractiveChecks(
   page: AuditPage,
   target: PageTarget,
@@ -118,6 +160,8 @@ export async function runMobileInteractiveChecks(
       "#cgm-kalkulacka .cselect-trigger",
       vpName
     );
+    await assertPaneSwitchReveals(page, "catalog", vpName);
+    await assertPaneSwitchReveals(page, "calculator", vpName);
   } else if (target.kind === "districts") {
     // The cohort is a two-option radio switch: "all ages" must swap the rows and show the warning.
     const firstN = '(document.querySelector(".district-card .district-card-n")?.textContent || "")';

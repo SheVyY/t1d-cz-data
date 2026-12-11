@@ -342,6 +342,11 @@ export function initDevicesPaneSwitcher({ isEn = false, announceStatus } = {}) {
   if (window.location.hash === "#cgm-kalkulacka") {
     setPane("calculator");
   }
+  // On phones the calculator pane is hidden; show it before the browser scrolls to the link target.
+  document.addEventListener("click", (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href="#cgm-kalkulacka"]') : null;
+    if (link) setPane("calculator");
+  });
 
   return { setPane };
 }

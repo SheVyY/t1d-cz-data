@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
 import readXlsxFile from "read-excel-file/node";
+import { cgmCopaySentence, summarizeCgmAnnualCopay } from "../../docs/cgm-copay-summary.mjs";
 import { coverageDisclaimer, coverageSummary } from "../../docs/coverage-logic.mjs";
 import { DATASET_SCHEMAS } from "../../src/standards.ts";
 import { buildExcelCoverageSheet, COVERAGE_HEADER_CS } from "../../src/xlsx-coverage-sheet.ts";
@@ -61,6 +63,28 @@ test("built sheet: disclaimer on top, working links, one data row per summary it
   for (const r of sheet.data) for (const c of r) assert.doesNotMatch(cellText(c), /—/);
 });
 
+test("with CGM sensors in the catalog the copay answer leads and the calculator is linked", async () => {
+  const real = (
+    JSON.parse(
+      await readFile(path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json"), "utf8")
+    ) as { rows: Record<string, unknown>[] }
+  ).rows;
+  const sheet = buildExcelCoverageSheet(real);
+  const answer = cgmCopaySentence(summarizeCgmAnnualCopay(real as never), "cs");
+  assert.ok(answer, "the published catalog lists covered CGM sensors");
+  assert.equal(cellText(sheet.data[1]![0]), answer);
+  assert.match(cellText(sheet.data[2]![0]), /^Neoficiální orientační přehled bez záruky\./);
+  const links = sheet.data[4]!;
+  assert.equal(links.length, COVERAGE_HEADER_CS.length, "link row keeps the column count");
+  assert.ok(
+    links
+      .map(cellText)
+      .join(" ")
+      .includes("https://data.sjednickou.cz/docs/pomucky.html#cgm-kalkulacka"),
+    "link to the web calculator"
+  );
+});
+
 test("a catalog without any effective date cannot produce an undated printout", () => {
   assert.throws(() => buildExcelCoverageSheet([{ category: "glucometer" }]), /datum účinnosti/);
 });
@@ -76,5 +100,6 @@ test("both published workbooks put the summary right after the cover, with the d
     const text = wb[1]!.data.flat().map(String).join("\n");
     assert.match(text, /Neoficiální orientační přehled bez záruky/, `${rel}: disclaimer missing`);
     assert.match(text, /Vše ověřte u své pojišťovny nebo diabetologa\./);
+    assert.match(text, /Senzor CGM hradí pojišťovna .* doplatek/, `${rel}: copay answer missing`);
   }
 });

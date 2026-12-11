@@ -313,6 +313,19 @@ test("English explorer helpers translate Czech regions, provenance labels, and V
   assert.equal(pumpEn.name, "Tandem t:slim X2 Insulin Pump");
   assert.ok(pumpEn.supplement.includes("Control-IQ"));
 
+  // Czech rows lead with the product name and keep the catalog wording underneath.
+  const sensorCs = formatVzpTableDisplay(
+    { vzp_code: "5017558", category: "cgm_sensor", name: "GS1 CGM SENZOR KIT" },
+    "cs"
+  );
+  assert.equal(sensorCs.name, "Sibionics GS1");
+  assert.equal(sensorCs.supplement, "Název ve VZP: GS1 CGM SENZOR KIT");
+  const unknownCs = formatVzpTableDisplay(
+    { vzp_code: "9999999", name: "NOVÝ SENZOR", supplement: "BALENÍ 2 KS" },
+    "cs"
+  );
+  assert.deepEqual(unknownCs, { name: "NOVÝ SENZOR", supplement: "BALENÍ 2 KS" });
+
   // Prevents display-layer double rounding (48/88 = 54.545% -> 54.5%, never 54.6%).
   assert.equal(formatExactDistrictPct(48, 88, 54.55, "cs"), "54,5 %");
   assert.equal(formatExactDistrictPct(48, 88, 54.55, "en"), "54.5%");

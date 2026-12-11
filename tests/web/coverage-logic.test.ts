@@ -45,13 +45,13 @@ test("an unknown category stops the build instead of vanishing from the printout
 test("the disclaimer says unofficial and no warranty in both languages", () => {
   const cs = coverageDisclaimer("2026-12-01", "cs");
   const en = coverageDisclaimer("2026-12-01", "en");
-  assert.match(
-    cs,
-    /^Neoficiální orientační přehled bez záruky, stav číselníku VZP k 1\. 12\. 2026\./
-  );
+  assert.match(cs, /^Neoficiální orientační přehled bez záruky\. .*číselníku VZP k 1\. 12\. 2026,/);
   assert.match(cs, /Vše ověřte u své pojišťovny nebo diabetologa\.$/);
-  assert.match(en, /^Unofficial overview with no warranty, .* as of 1 December 2026\./);
-  for (const text of [cs, en]) assert.doesNotMatch(text, /—/);
+  assert.match(en, /^Unofficial overview with no warranty\. .* as of 1 December 2026;/);
+  // The page intro says the statutory limits are the same at every insurer; the warning must agree.
+  assert.match(cs, /limity stanoví zákon a platí u všech 7 pojišťoven/);
+  assert.match(en, /limits are set by law and apply at all 7 insurers/);
+  for (const text of [cs, en]) assert.doesNotMatch(text, /—|[Jj]iné pojišťovny|[Oo]ther insurers/);
   assert.equal(formatCoverageDate("2027-01-05", "cs"), "5. 1. 2027");
 });
 
@@ -81,7 +81,8 @@ test("published catalog: rows, order, CGM split by limit group and folded approv
   );
   assert.equal(cgm.length, groups.size, "one CGM sensor row per reimbursement group");
   for (const item of cgm) {
-    assert.match(item.label, /, skupina \d/);
+    // Each limit group carries a plain name before its code, so nobody has to know what 05.02.05.01 is.
+    assert.match(item.label, /: (plnohodnotné|základní) CGM, skupina \d/);
     assert.match(item.approval, /^ano, revizní lékař/);
     assert.match(item.note, /^společný roční limit [\d\s ,]+ Kč/);
   }
