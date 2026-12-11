@@ -379,6 +379,9 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Průměr ČR CGM: ": "CZ avg CGM: ",
   "Pumpy: ": "Pumps: ",
   "skryto (< 5)": "suppressed (< 5)",
+  // Tooltip and table text for an empty cell, by reason (charts 08, 12, 18)
+  "skryto (ochrana soukromí)": "suppressed (privacy)",
+  "zatím není k dispozici": "not available yet",
   "Podíl balení předepsaných mimo okres bydliště (%)":
     "Share of packages prescribed outside home district (%)",
   "Okres bydliště": "District of residence",

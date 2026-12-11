@@ -130,6 +130,10 @@
     {
       "transform": [
         {
+          "calculate": "isValid(datum.observed_y1) ? format(datum.observed_y1, ',') : 'not available yet'",
+          "as": "observed_y1_label"
+        },
+        {
           "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
           "as": ["ukazatel", "procenta"]
         },
@@ -241,16 +245,19 @@
             "format": ","
           },
           {
-            "field": "observed_y1",
-            "type": "quantitative",
-            "title": "Followed in Y+1",
-            "format": ","
+            "field": "observed_y1_label",
+            "type": "nominal",
+            "title": "Followed in Y+1"
           }
         ]
       }
     },
     {
       "transform": [
+        {
+          "calculate": "isValid(datum.observed_y1) ? format(datum.observed_y1, ',') : 'not available yet'",
+          "as": "observed_y1_label"
+        },
         {
           "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
           "as": ["ukazatel", "procenta"]
@@ -318,10 +325,9 @@
             "format": ","
           },
           {
-            "field": "observed_y1",
-            "type": "quantitative",
-            "title": "Followed in Y+1",
-            "format": ","
+            "field": "observed_y1_label",
+            "type": "nominal",
+            "title": "Followed in Y+1"
           }
         ]
       }

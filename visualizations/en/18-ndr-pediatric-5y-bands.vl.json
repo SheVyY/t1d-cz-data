@@ -24,6 +24,10 @@
   },
   "transform": [
     {
+      "calculate": "isValid(datum.pct_any_sensor) ? format(datum.pct_any_sensor, '.2f') : 'suppressed (privacy)'",
+      "as": "pct_any_sensor_label"
+    },
+    {
       "filter": "datum.sex === 'all'"
     },
     {
@@ -132,10 +136,9 @@
             "format": ".2f"
           },
           {
-            "field": "pct_any_sensor",
-            "type": "quantitative",
-            "title": "Any CGM/FGM sensor (%)",
-            "format": ".2f"
+            "field": "pct_any_sensor_label",
+            "type": "nominal",
+            "title": "Any CGM/FGM sensor (%)"
           },
           {
             "field": "patients",

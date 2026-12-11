@@ -23,6 +23,10 @@
     }
   },
   "transform": [
+    {
+      "calculate": "isValid(datum.pct_any_sensor) ? format(datum.pct_any_sensor, '.2f') : 'skryto (ochrana soukromí)'",
+      "as": "pct_any_sensor_label"
+    },
     { "filter": "datum.sex === 'all'" },
     {
       "calculate": "datum.age_band === '0-4' ? '0–4 let (předškolní)' : datum.age_band === '5-9' ? '5–9 let' : datum.age_band === '10-14' ? '10–14 let' : '15–19 let'",
@@ -99,12 +103,7 @@
             "title": "Podíl s pumpou (%)",
             "format": ".2f"
           },
-          {
-            "field": "pct_any_sensor",
-            "type": "quantitative",
-            "title": "Libovolný senzor (%)",
-            "format": ".2f"
-          },
+          { "field": "pct_any_sensor_label", "type": "nominal", "title": "Libovolný senzor (%)" },
           {
             "field": "patients",
             "type": "quantitative",

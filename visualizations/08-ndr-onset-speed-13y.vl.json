@@ -97,6 +97,10 @@
     {
       "transform": [
         {
+          "calculate": "isValid(datum.observed_y1) ? format(datum.observed_y1, ',') : 'zatím není k dispozici'",
+          "as": "observed_y1_label"
+        },
+        {
           "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
           "as": ["ukazatel", "procenta"]
         },
@@ -181,17 +185,16 @@
             "title": "Osoby 0–19 let s 1. záznamem (Y0)",
             "format": ","
           },
-          {
-            "field": "observed_y1",
-            "type": "quantitative",
-            "title": "Sledováno v Y+1",
-            "format": ","
-          }
+          { "field": "observed_y1_label", "type": "nominal", "title": "Sledováno v Y+1" }
         ]
       }
     },
     {
       "transform": [
+        {
+          "calculate": "isValid(datum.observed_y1) ? format(datum.observed_y1, ',') : 'zatím není k dispozici'",
+          "as": "observed_y1_label"
+        },
         {
           "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
           "as": ["ukazatel", "procenta"]
@@ -235,12 +238,7 @@
             "title": "Osoby 0–19 let s 1. záznamem (Y0)",
             "format": ","
           },
-          {
-            "field": "observed_y1",
-            "type": "quantitative",
-            "title": "Sledováno v Y+1",
-            "format": ","
-          }
+          { "field": "observed_y1_label", "type": "nominal", "title": "Sledováno v Y+1" }
         ]
       }
     }
