@@ -1357,6 +1357,14 @@ table {
   gap: 4px 14px;
 }
 
+/* WCAG 2.5.8: a mouse target is at least 24 px tall even where the text line is shorter. */
+.chart-actions a,
+.chart-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
 /* Fingers need 44 x 44 px: phones, tablets and any touch screen get padded targets.
    The gap replaces the old "·" separators. */
 @media (max-width: 1199px), (any-pointer: coarse) {

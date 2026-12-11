@@ -161,6 +161,20 @@ test("legends move under the plot in one column with at least 11 px text", () =>
   assert.equal(enc.shape.legend, null);
 });
 
+test("a stroke legend on the same field moves with the color legend, so they stay one legend", () => {
+  const legend = { orient: "top", direction: "horizontal" };
+  const spec = {
+    mark: "bar",
+    encoding: {
+      color: { field: "rok", type: "ordinal", legend },
+      stroke: { field: "rok", type: "ordinal", legend },
+    },
+  };
+  const enc = adaptChartSpecForViewport(spec, 360).encoding;
+  assert.deepEqual(enc.stroke.legend, enc.color.legend);
+  assert.equal(enc.stroke.legend.orient, "bottom");
+});
+
 test("phone axes: wrapped category names, thinned years and values, rotated headers", () => {
   const bars = {
     height: 40,
@@ -387,14 +401,19 @@ test("rows grow after render when the data brings longer category names", async 
   assert.equal(await growRowsAfterRender({ scale: () => ({}) }, spec), false);
 });
 
-test("stacked panels narrow by the pixels they stick out on a phone", () => {
+test("stacked panels narrow by the pixels they stick out on a phone or tablet", () => {
   const view = (width: string) => ({
     container: () => ({ querySelector: () => ({ getAttribute: () => width }) }),
   });
   const spec = { vconcat: [{ width: 300 }, { width: 120 }, { mark: "line" }] };
   assert.equal(concatOverflowPx(view("350"), spec, 320), 34);
   assert.equal(concatOverflowPx(view("300"), spec, 320), 0);
-  assert.equal(concatOverflowPx(view("900"), spec, 800), 0);
+  assert.equal(concatOverflowPx(view("678"), spec, 674), 8, "tablets are corrected too");
+  assert.equal(
+    concatOverflowPx(view("900"), spec, 914),
+    0,
+    "a desktop chart that fits stays as it is"
+  );
   assert.equal(concatOverflowPx(view("900"), { mark: "bar" }, 320), 0);
   assert.equal(concatOverflowPx(null, spec, 320), 0);
   const narrowed = narrowConcatPanels(spec, 34);
@@ -406,7 +425,12 @@ test("stacked panels narrow by the pixels they stick out on a phone", () => {
 });
 
 test("embed options follow the colour scheme and the CSP-safe interpreter", () => {
-  const light = buildVegaEmbedOpts({ font: "Inter", serifFont: "Lora" });
+  const light = buildVegaEmbedOpts({ font: "Inter" });
+  assert.equal(
+    light.config.title.font,
+    "Inter",
+    "panel titles stay sans like the rest of the chart"
+  );
   assert.equal(light.config.title.color, "#111827");
   assert.equal(light.ast, false);
   assert.equal("expr" in light, false);

@@ -71,7 +71,6 @@ const ROOT_PREFIX = document.documentElement.getAttribute("data-root-prefix") ||
 
 const PUBLICATION_FONT =
   "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-const PUBLICATION_SERIF = "'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
 
 const CZECH_FORMAT_LOCALE = IS_EN
   ? {
@@ -118,7 +117,6 @@ function getEmbedOpts(dark) {
       formatLocale: CZECH_FORMAT_LOCALE,
       isDark: dark,
       font: PUBLICATION_FONT,
-      serifFont: PUBLICATION_SERIF,
     }),
     ast: Boolean(expressionInterpreter),
     ...(expressionInterpreter ? { expr: expressionInterpreter } : {}),

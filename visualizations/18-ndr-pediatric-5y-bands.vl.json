@@ -188,7 +188,7 @@
               }
             ]
           },
-          "mark": { "type": "text", "align": "left", "fontSize": 10, "color": "#475569" },
+          "mark": { "type": "text", "align": "left", "fontSize": 11, "color": "#475569" },
           "encoding": {
             "x": {
               "field": "year",

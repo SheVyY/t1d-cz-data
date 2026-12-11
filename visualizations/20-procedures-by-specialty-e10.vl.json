@@ -92,7 +92,7 @@
           "as": "pocet_label"
         }
       ],
-      "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 10.5, "color": "#1f2937" },
+      "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 11, "color": "#1f2937" },
       "encoding": {
         "y": {
           "field": "specialty_name_cs",

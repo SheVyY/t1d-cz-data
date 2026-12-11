@@ -177,7 +177,9 @@ function adaptNodeEncoding(
   if (enc && typeof enc === "object") {
     if (isCompact) {
       // Move legends below chart in 1 clean column so plot keeps full width on phones.
-      for (const ch of ["color", "strokeDash", "shape", "size", "fill", "opacity"]) {
+      // Every legend channel moves together: Vega-Lite merges color and stroke legends only while
+      // their settings match, otherwise a second legend stays on top and widens the chart.
+      for (const ch of ["color", "stroke", "strokeDash", "shape", "size", "fill", "opacity"]) {
         const channel = enc[ch];
         if (!channel || typeof channel !== "object" || channel.legend === null) continue;
         if (channel.legend && typeof channel.legend === "object") {
@@ -359,13 +361,7 @@ function growForWrappedRows(node, maxChars) {
   }
 }
 
-export function buildVegaEmbedOpts({
-  expressionInterpreter,
-  formatLocale,
-  isDark = false,
-  font,
-  serifFont,
-}) {
+export function buildVegaEmbedOpts({ expressionInterpreter, formatLocale, isDark = false, font }) {
   const tone = (pair) => (isDark ? pair.dark : pair.light);
   const inkOf = (light) => tone(INK.find((pair) => pair.light === light));
   const ink = inkOf("#111827");
@@ -385,8 +381,10 @@ export function buildVegaEmbedOpts({
       background: "transparent",
       font,
       view: { stroke: null },
+      // Panel titles inside a chart use the same sans as every other chart text; the page heading
+      // above the chart is the only serif.
       title: {
-        font: serifFont,
+        font,
         fontSize: 16,
         fontWeight: 600,
         color: ink,
@@ -534,14 +532,14 @@ export async function growRowsAfterRender(view, spec) {
 }
 
 /**
- * How many pixels a rendered stacked chart sticks out of the phone column. The browser would
- * otherwise scale the whole SVG down and every label would drop under 11 px.
+ * How many pixels a rendered stacked chart sticks out of its column, on a phone or a tablet. The
+ * browser would otherwise scale the whole SVG down and every label would drop under 11 px.
  * @param {any} view Vega view
  * @param {any} spec the adapted spec
  * @param {number} mountWidth
  */
 export function concatOverflowPx(view, spec, mountWidth) {
-  if (!view || !Array.isArray(spec?.vconcat) || !(mountWidth > 0) || mountWidth >= 600) return 0;
+  if (!view || !Array.isArray(spec?.vconcat) || !(mountWidth > 0)) return 0;
   const svg = view.container?.()?.querySelector?.("svg");
   const excess = Math.ceil(Number(svg?.getAttribute("width")) - mountWidth);
   // A few spare pixels: labels anchored to the right edge move less than the panel shrinks.

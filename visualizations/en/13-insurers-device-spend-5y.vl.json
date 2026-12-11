@@ -151,7 +151,7 @@
       ],
       "mark": {
         "type": "text",
-        "fontSize": 10.5,
+        "fontSize": 11,
         "fontWeight": 700
       },
       "encoding": {
@@ -373,7 +373,7 @@
         "align": "left",
         "dx": -18,
         "dy": -14,
-        "fontSize": 10.5,
+        "fontSize": 11,
         "fontWeight": 600,
         "color": "#111827"
       },

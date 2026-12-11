@@ -48,7 +48,7 @@
         "type": "text",
         "align": "right",
         "dx": -6,
-        "fontSize": 10,
+        "fontSize": 11,
         "color": "#475569"
       },
       "encoding": {
@@ -79,7 +79,7 @@
         "align": "left",
         "dx": 6,
         "lineHeight": 12,
-        "fontSize": 10,
+        "fontSize": 11,
         "color": "#475569"
       },
       "encoding": {

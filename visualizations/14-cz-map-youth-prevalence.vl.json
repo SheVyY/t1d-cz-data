@@ -168,7 +168,7 @@
           "transform": [{ "filter": "datum.region_code !== 'CZ010'" }],
           "mark": {
             "type": "text",
-            "fontSize": 9.5,
+            "fontSize": 11,
             "fontWeight": 700,
             "baseline": "middle",
             "align": "center"
@@ -203,7 +203,7 @@
             "align": "center",
             "dx": 0,
             "dy": -5,
-            "fontSize": 10,
+            "fontSize": 11,
             "fontWeight": 700,
             "color": "#111827"
           },
@@ -252,7 +252,7 @@
                 "gradientThickness": 10,
                 "values": [-35, -20, 0, 20, 35],
                 "labelExpr": "datum.value > 0 ? '+' + datum.value + ' %' : datum.value === 0 ? '0 %' : datum.value + ' %'",
-                "titleFontSize": 10.5
+                "titleFontSize": 11
               }
             },
             "tooltip": [
@@ -294,7 +294,7 @@
           "transform": [{ "filter": "datum.region_code !== 'CZ010'" }],
           "mark": {
             "type": "text",
-            "fontSize": 9.5,
+            "fontSize": 11,
             "fontWeight": 700,
             "baseline": "middle",
             "align": "center"
@@ -329,7 +329,7 @@
             "align": "center",
             "dx": 0,
             "dy": -5,
-            "fontSize": 10,
+            "fontSize": 11,
             "fontWeight": 700,
             "color": "#111827"
           },

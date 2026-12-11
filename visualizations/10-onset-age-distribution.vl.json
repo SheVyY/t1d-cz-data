@@ -110,7 +110,7 @@
       "data": {
         "values": [{ "age_band": "40-44", "y": 106, "label": "Od 40 let přibývá T2D / LADA" }]
       },
-      "mark": { "type": "text", "align": "left", "dx": -4, "fontSize": 10, "color": "#64748b" },
+      "mark": { "type": "text", "align": "left", "dx": -4, "fontSize": 11, "color": "#64748b" },
       "encoding": {
         "x": {
           "field": "age_band",

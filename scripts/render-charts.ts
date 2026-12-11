@@ -196,9 +196,13 @@ async function renderSpecToSvg(
   const wrappedTitleText = vlSpec.title?.text
     ? wrapEditorialLine(vlSpec.title.text, 62)
     : undefined;
+  // Only the figure's own heading is serif; panel titles inside the chart follow config.title (sans).
   const renderTitle = vlSpec.title
     ? {
         ...vlSpec.title,
+        font: PUBLICATION_SERIF,
+        fontSize: 15,
+        lineHeight: 20,
         text:
           wrappedTitleText && wrappedTitleText.length === 1
             ? wrappedTitleText[0]
@@ -217,9 +221,8 @@ async function renderSpecToSvg(
       ...baseConfig,
       font: PUBLICATION_FONT,
       title: {
-        font: PUBLICATION_SERIF,
-        fontSize: 15,
-        lineHeight: 20,
+        font: PUBLICATION_FONT,
+        fontSize: 12.5,
         fontWeight: 600,
         color: "#111827",
         subtitleFont: PUBLICATION_FONT,

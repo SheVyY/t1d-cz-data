@@ -63,7 +63,7 @@
         },
         {
           "data": { "values": [{ "age": 18, "y": 14, "label": "Věk 18 (2022)" }] },
-          "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 10, "color": "#475569" },
+          "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 11, "color": "#475569" },
           "encoding": {
             "x": { "field": "age", "type": "ordinal" },
             "y": { "field": "y", "type": "quantitative" },
