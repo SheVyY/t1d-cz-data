@@ -34,8 +34,17 @@ export function initCatalogExplorer({
   let dpMap = null;
   let sheetDialog = null;
   let sheetOpener = null;
+  // Each table is a tall card on a phone: show the first rows, the rest behind one button.
+  const LIST_PREVIEW = 10;
+  let listExpanded = false;
 
-  const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
+  const phoneQuery = window.matchMedia("(max-width: 767px)");
+  const isPhone = () => phoneQuery.matches;
+  const moreLabel = (n) => {
+    if (isEn) return `Show ${n} more ${n === 1 ? "table" : "tables"}`;
+    if (n === 1) return "Zobrazit další 1 tabulku";
+    return n < 5 ? `Zobrazit další ${n} tabulky` : `Zobrazit dalších ${n} tabulek`;
+  };
 
   const syncUrl = ({ sectionChanged = false, tableChanged = false } = {}) => {
     if (!window.history || typeof window.history.replaceState !== "function") return;
@@ -203,10 +212,13 @@ export function initCatalogExplorer({
     const filtered = getFiltered();
     const qRaw = searchInput ? searchInput.value.trim() : "";
     if (resetBtn) resetBtn.hidden = !qRaw && activeSection === "all";
+    const listRows = listExpanded ? filtered : filtered.slice(0, LIST_PREVIEW);
+    // The count names what is on screen: the phone list may hold fewer rows than the rail.
+    const shownCount = isPhone() ? listRows.length : filtered.length;
     if (countEl) {
       countEl.textContent = isEn
-        ? `Showing ${filtered.length} of ${datasets.length} tables`
-        : `Zobrazeno ${filtered.length} ze ${datasets.length} tabulek`;
+        ? `Showing ${shownCount} of ${datasets.length} tables`
+        : `Zobrazeno ${shownCount} ze ${datasets.length} tabulek`;
     }
 
     if (filtered.length > 0 && !filtered.some((d) => d.name === selectedId)) {
@@ -226,7 +238,7 @@ export function initCatalogExplorer({
           : "Žádná tabulka neodpovídá hledání.";
         listEl.appendChild(li);
       } else {
-        for (const d of filtered) {
+        for (const d of listRows) {
           const li = document.createElement("li");
           li.className = "catalog-row";
           const title = document.createElement("strong");
@@ -260,6 +272,28 @@ export function initCatalogExplorer({
           });
           foot.appendChild(schemaBtn);
           li.append(title, meta, foot);
+          listEl.appendChild(li);
+        }
+        const rest = filtered.length - listRows.length;
+        if (rest > 0) {
+          const li = document.createElement("li");
+          li.className = "catalog-more";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "catalog-more-btn";
+          btn.setAttribute("data-catalog-more", String(rest));
+          btn.textContent = moreLabel(rest);
+          btn.addEventListener("click", () => {
+            listExpanded = true;
+            renderAll();
+            // Focus lands on the first new row so keyboard and screen reader users keep their place.
+            const next = listEl.querySelectorAll(".catalog-row")[listRows.length];
+            if (next) {
+              next.setAttribute("tabindex", "-1");
+              next.focus();
+            }
+          });
+          li.appendChild(btn);
           listEl.appendChild(li);
         }
       }
@@ -345,6 +379,7 @@ export function initCatalogExplorer({
 
     const selectTab = (secId) => {
       activeSection = secId;
+      listExpanded = false;
       for (const b of buttons) {
         const sel = b.getAttribute("data-catalog-section") === secId;
         b.setAttribute("aria-selected", sel ? "true" : "false");
@@ -376,6 +411,7 @@ export function initCatalogExplorer({
   // Descriptions live in datapackage.json, loaded lazily. Without this, a search such as "DKA"
   // finds nothing until someone happens to open a table, so load it on the first query.
   const onSearchInput = () => {
+    listExpanded = false;
     renderAll();
     if (!dpMap && searchInput?.value.trim()) {
       loadDatapackage().then((map) => {
@@ -384,10 +420,15 @@ export function initCatalogExplorer({
     }
   };
   if (searchInput) searchInput.addEventListener("input", onSearchInput);
+  // Crossing the phone breakpoint swaps list and rail, so the count and inspector follow.
+  phoneQuery.addEventListener("change", () => {
+    if (datasets.length) renderAll();
+  });
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       if (searchInput) searchInput.value = "";
       activeSection = "all";
+      listExpanded = false;
       if (tabsWrap) {
         for (const b of tabsWrap.querySelectorAll(".catalog-tab")) {
           const sel = b.getAttribute("data-catalog-section") === "all";

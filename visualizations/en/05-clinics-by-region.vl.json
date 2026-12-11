@@ -88,7 +88,7 @@
           "title": null,
           "scale": {
             "domain": ["Pediatric only", "Mixed (adult & pediatric)", "Adult only"],
-            "range": ["#0072B2", "#B45309", "#64748b"]
+            "range": ["#0072b2", "#b45309", "#009e73"]
           },
           "legend": {
             "orient": "top",
@@ -139,7 +139,7 @@
         "type": "text",
         "align": "left",
         "dx": 6,
-        "fontSize": 10.5,
+        "fontSize": 11,
         "color": "#334155"
       },
       "encoding": {
@@ -167,11 +167,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   },
   "transform": [

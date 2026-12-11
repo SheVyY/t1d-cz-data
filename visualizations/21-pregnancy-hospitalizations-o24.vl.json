@@ -75,7 +75,7 @@
               "title": null,
               "scale": {
                 "domain": ["O24.0 T1D v těhotenství celkem", "O24.0 Z toho s operací"],
-                "range": ["#B8336A", "#64748B"]
+                "range": ["#b5226d", "#b5226d"]
               },
               "legend": {
                 "orient": "top",
@@ -133,7 +133,7 @@
               { "year": 2024, "y": 5, "compactY": 1.5, "label": "SDC < 5" }
             ]
           },
-          "mark": { "type": "text", "fontSize": 9.5, "color": "#64748b" },
+          "mark": { "type": "text", "fontSize": 11, "color": "#64748b" },
           "encoding": {
             "x": {
               "field": "year",
@@ -194,7 +194,7 @@
           "title": null,
           "scale": {
             "domain": ["O24.4 Gestační DM celkem", "O24.4 Z toho s operací"],
-            "range": ["#0072B2", "#64748B"]
+            "range": ["#0072b2", "#0072b2"]
           },
           "legend": {
             "orient": "top",
@@ -248,7 +248,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

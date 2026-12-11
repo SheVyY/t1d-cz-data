@@ -63,7 +63,7 @@
         "type": "text",
         "align": "left",
         "dx": 5,
-        "fontSize": 10,
+        "fontSize": 11,
         "color": "#475569"
       },
       "encoding": {
@@ -83,6 +83,14 @@
     },
     {
       "transform": [
+        {
+          "calculate": "isValid(datum.youth_0_19_cases) ? format(datum.youth_0_19_cases, ',.0f') : 'suppressed (privacy)'",
+          "as": "youth_0_19_cases_label"
+        },
+        {
+          "calculate": "isValid(datum.young_adult_20_39_cases) ? format(datum.young_adult_20_39_cases, ',.0f') : 'suppressed (privacy)'",
+          "as": "young_adult_20_39_cases_label"
+        },
         {
           "filter": "datum.icd10_code === 'E10.1' || datum.icd10_code === 'E10.9' || datum.icd10_code === 'E10.7' || datum.icd10_code === 'E10.0'"
         },
@@ -133,7 +141,7 @@
               "E10.7 Multiple complications",
               "E10.0 Coma"
             ],
-            "range": ["#C2410C", "#0072B2", "#64748B", "#7C3AED"]
+            "range": ["#b45309", "#0072b2", "#009e73", "#6d28d9"]
           },
           "legend": {
             "orient": "top",
@@ -193,16 +201,14 @@
             "format": ".2f"
           },
           {
-            "field": "youth_0_19_cases",
-            "type": "quantitative",
-            "title": "Youth 0–19",
-            "format": ",.0f"
+            "field": "youth_0_19_cases_label",
+            "type": "nominal",
+            "title": "Youth 0–19"
           },
           {
-            "field": "young_adult_20_39_cases",
-            "type": "quantitative",
-            "title": "Young adults 20–39",
-            "format": ",.0f"
+            "field": "young_adult_20_39_cases_label",
+            "type": "nominal",
+            "title": "Young adults 20–39"
           }
         ]
       }
@@ -212,11 +218,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

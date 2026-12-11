@@ -105,8 +105,8 @@ export function assertSnapContract(
       `${name}: insufficient rendered charts (${checkedMounts.length} < ${minExpected})`
     );
     const minSvgW = vp.width < 360 ? 220 : 240;
-    // Phones are read at arm's length: chart text stays at 11 px there, 9.5 px is the desktop floor.
-    const minFont = vp.width < 600 ? 11 : 9.5;
+    // Chart text stays at 11 px at every width; the specs carry the same floor (static test).
+    const minFont = 11;
     for (const m of checkedMounts) {
       assert.ok(
         m.hasSvg && m.svgW >= minSvgW && m.dataMarks >= 1,

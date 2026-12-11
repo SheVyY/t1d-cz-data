@@ -8,6 +8,16 @@ import { parseChecksums, renderChecksums } from "../src/checksums.ts";
 import { sha256File } from "../src/safe-fetch.ts";
 import { listInventoryDocs, syncInventoryText } from "../src/inventory-sync.ts";
 import { collectSummaryMetrics, renderCatalogMarkdown } from "../src/summary-metrics.ts";
+import {
+  collectSpecDataUrls,
+  loadChartCatalog,
+  README_AUTO_END,
+  README_AUTO_START,
+  renderChartsReadmeBlock,
+  replaceAutoBlock,
+  syncChartTabLabels,
+} from "../src/chart-catalog.ts";
+import { formatForRepo } from "../src/format-output.ts";
 
 const ROOT = process.cwd();
 
@@ -30,6 +40,44 @@ async function refreshDataChecksums(relDataPaths: string[]): Promise<void> {
   await writeFile(shaPath, renderChecksums(byFile));
 }
 
+async function rewriteFile(
+  relPath: string,
+  update: (prev: string) => string | Promise<string>,
+  updatedFiles: string[]
+): Promise<void> {
+  const absPath = path.join(ROOT, relPath);
+  const prev = await readFile(absPath, "utf8");
+  const next = await update(prev);
+  if (next !== prev) {
+    await writeFile(absPath, next);
+    if (!updatedFiles.includes(relPath)) updatedFiles.push(relPath);
+  }
+}
+
+// The README chart table and the web tab labels come from visualizations/charts.json.
+async function syncChartCatalog(updatedFiles: string[]): Promise<void> {
+  const catalog = await loadChartCatalog(ROOT);
+  const dataByFile = new Map<string, string[]>();
+  for (const chart of catalog.charts) {
+    const specPath = path.join(ROOT, "visualizations", `${chart.file}.vl.json`);
+    dataByFile.set(chart.file, collectSpecDataUrls(JSON.parse(await readFile(specPath, "utf8"))));
+  }
+  const readme = "visualizations/README.md";
+  const block = renderChartsReadmeBlock(catalog, dataByFile);
+  await rewriteFile(
+    readme,
+    (prev) =>
+      formatForRepo(replaceAutoBlock(prev, README_AUTO_START, README_AUTO_END, block), readme),
+    updatedFiles
+  );
+  await rewriteFile("docs/index.html", (p) => syncChartTabLabels(p, catalog, "cs"), updatedFiles);
+  await rewriteFile(
+    "docs/en/index.html",
+    (p) => syncChartTabLabels(p, catalog, "en"),
+    updatedFiles
+  );
+}
+
 async function main() {
   // Two-pass ensures SHA256SUMS count already includes CATALOG.md & summary-metrics.json.
   const initialMetrics = await collectSummaryMetrics(ROOT);
@@ -48,15 +96,10 @@ async function main() {
   await writeFile(path.join(ROOT, "data", "CATALOG.md"), renderCatalogMarkdown(metrics));
 
   const updatedFiles: string[] = [];
+  await syncChartCatalog(updatedFiles);
   for (const relPath of await listInventoryDocs(ROOT)) {
     if (GENERATED.has(relPath)) continue;
-    const absPath = path.join(ROOT, relPath);
-    const prev = await readFile(absPath, "utf8");
-    const next = syncInventoryText(prev, metrics);
-    if (next !== prev) {
-      await writeFile(absPath, next);
-      updatedFiles.push(relPath);
-    }
+    await rewriteFile(relPath, (prev) => syncInventoryText(prev, metrics), updatedFiles);
   }
 
   await refreshDataChecksums(["CATALOG.md", "README.md", "processed/summary-metrics.json"]);

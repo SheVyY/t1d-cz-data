@@ -7,30 +7,7 @@ export function clampPct(v) {
   return Math.max(0, Math.min(100, Number(v)));
 }
 
-export function buildIndicatorTrack({
-  label,
-  valueText,
-  pct,
-  ciLow,
-  ciHigh,
-  czAvg,
-  isSuppressed,
-  ciText,
-  extraMeta,
-}) {
-  const wrap = document.createElement("div");
-  wrap.className = "district-metric";
-
-  const head = document.createElement("div");
-  head.className = "district-metric-head";
-  const lbl = document.createElement("span");
-  lbl.className = "district-metric-label";
-  lbl.textContent = label;
-  const val = document.createElement("strong");
-  val.className = isSuppressed ? "district-metric-val is-sdc" : "district-metric-val";
-  val.textContent = valueText;
-  head.append(lbl, val);
-
+function buildTrack({ pct, ciLow, ciHigh, czAvg, isSuppressed }) {
   const track = document.createElement("div");
   track.className = isSuppressed ? "indicator-track is-suppressed" : "indicator-track";
   track.setAttribute("aria-hidden", "true");
@@ -61,8 +38,34 @@ export function buildIndicatorTrack({
       track.appendChild(dot);
     }
   }
+  return track;
+}
 
-  wrap.append(head, track);
+export function buildIndicatorTrack({
+  label,
+  valueText,
+  pct,
+  ciLow,
+  ciHigh,
+  czAvg,
+  isSuppressed,
+  ciText,
+  extraMeta,
+}) {
+  const wrap = document.createElement("div");
+  wrap.className = "district-metric";
+
+  const head = document.createElement("div");
+  head.className = "district-metric-head";
+  const lbl = document.createElement("span");
+  lbl.className = "district-metric-label";
+  lbl.textContent = label;
+  const val = document.createElement("strong");
+  val.className = isSuppressed ? "district-metric-val is-sdc" : "district-metric-val";
+  val.textContent = valueText;
+  head.append(lbl, val);
+
+  wrap.append(head, buildTrack({ pct, ciLow, ciHigh, czAvg, isSuppressed }));
   if (ciText || extraMeta) {
     const sub = document.createElement("span");
     sub.className = "district-metric-ci";
@@ -70,6 +73,49 @@ export function buildIndicatorTrack({
     wrap.appendChild(sub);
   }
   return wrap;
+}
+
+// Phone cards: one line per measure (label | track | value) so 77 cards stay short.
+// The interval is read aloud from the value; sighted readers get it from the band.
+export function buildIndicatorRow({
+  label,
+  valueText,
+  srText,
+  pct,
+  ciLow,
+  ciHigh,
+  czAvg,
+  isSuppressed,
+}) {
+  const row = document.createElement("div");
+  row.className = isSuppressed
+    ? "district-metric district-metric--row is-suppressed"
+    : "district-metric district-metric--row";
+  const lbl = document.createElement("span");
+  lbl.className = "district-metric-label";
+  lbl.textContent = label;
+  const val = document.createElement("strong");
+  val.className = isSuppressed ? "district-metric-val is-sdc" : "district-metric-val";
+  val.textContent = valueText;
+  if (srText) {
+    const sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = srText;
+    val.appendChild(sr);
+  }
+  if (isSuppressed) row.append(lbl, val);
+  else row.append(lbl, buildTrack({ pct, ciLow, ciHigh, czAvg, isSuppressed }), val);
+  return row;
+}
+
+function legendItem(swatchClass, text) {
+  const item = document.createElement("span");
+  item.className = "district-legend-item";
+  const swatch = document.createElement("span");
+  swatch.className = `district-legend-swatch ${swatchClass}`;
+  swatch.setAttribute("aria-hidden", "true");
+  item.append(swatch, document.createTextNode(text));
+  return item;
 }
 
 export function renderDistrictMobileCards({
@@ -87,10 +133,12 @@ export function renderDistrictMobileCards({
   container.replaceChildren();
 
   if (legendEl) {
-    // The privacy line shows even without a benchmark: "skryto" is the label people misread (#67).
-    const hiddenNote = isEn
-      ? "“Hidden, not zero” keeps small groups private."
-      : "„Skryto, není nula“ chrání soukromí malých skupin.";
+    // Marks read the same as on the track: dot = district, band = 95% interval, tick = national average.
+    // Why "hidden, not zero" exists sits in the "how to read" note above, so the legend stays one line.
+    const items = [
+      legendItem("is-dot", isEn ? "district" : "okres"),
+      legendItem("is-band", "95% interval"),
+    ];
     if (benchmark && (benchmark.sensor !== null || benchmark.pump !== null)) {
       const fmt1 = (n) =>
         n === null || n === undefined
@@ -98,12 +146,16 @@ export function renderDistrictMobileCards({
           : isEn
             ? `${Number(n).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`
             : `${Number(n).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`;
-      legendEl.textContent = isEn
-        ? `Vertical tick = Czech national average (sensors ${fmt1(benchmark.sensor)} · pumps ${fmt1(benchmark.pump)}). Shaded bar = 95% Wilson CI. ${hiddenNote}`
-        : `Svislá značka = průměr ČR (senzory ${fmt1(benchmark.sensor)} · pumpy ${fmt1(benchmark.pump)}). Pruh = 95% Wilsonův interval. ${hiddenNote}`;
-    } else {
-      legendEl.textContent = hiddenNote;
+      items.push(
+        legendItem(
+          "is-avg",
+          isEn
+            ? `Czech average: sensors ${fmt1(benchmark.sensor)}, pumps ${fmt1(benchmark.pump)}`
+            : `průměr ČR: senzory ${fmt1(benchmark.sensor)}, pumpy ${fmt1(benchmark.pump)}`
+        )
+      );
     }
+    legendEl.replaceChildren(...items);
     legendEl.hidden = false;
   }
 
@@ -121,8 +173,8 @@ export function renderDistrictMobileCards({
   const fmtCi = (lo, hi) =>
     lo !== null && lo !== undefined && hi !== null && hi !== undefined
       ? isEn
-        ? `95% CI: ${Number(lo).toLocaleString("en-US", { maximumFractionDigits: 1 })}–${Number(hi).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`
-        : `95% CI: ${Number(lo).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })}–${Number(hi).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`
+        ? `, 95% confidence interval ${Number(lo).toLocaleString("en-US", { maximumFractionDigits: 1 })}–${Number(hi).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`
+        : `, 95% interval spolehlivosti ${Number(lo).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })}–${Number(hi).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`
       : "";
 
   for (const r of rows) {
@@ -166,25 +218,25 @@ export function renderDistrictMobileCards({
     const metrics = document.createElement("div");
     metrics.className = "district-card-metrics";
     metrics.append(
-      buildIndicatorTrack({
-        label: isEn ? "CGM/FGM sensors" : "Senzory CGM/FGM",
+      buildIndicatorRow({
+        label: isEn ? "Sensors" : "Senzory",
         valueText: sensorTxt,
+        srText: sensorSuppressed ? "" : fmtCi(r.cgm_share_ci_low, r.cgm_share_ci_high),
         pct: r.pct_any_sensor,
         ciLow: r.cgm_share_ci_low,
         ciHigh: r.cgm_share_ci_high,
         czAvg: benchmark?.sensor ?? null,
         isSuppressed: sensorSuppressed,
-        ciText: fmtCi(r.cgm_share_ci_low, r.cgm_share_ci_high),
       }),
-      buildIndicatorTrack({
-        label: isEn ? "Insulin pumps" : "Inzulinové pumpy",
+      buildIndicatorRow({
+        label: isEn ? "Pumps" : "Pumpy",
         valueText: pumpTxt,
+        srText: pumpSuppressed ? "" : fmtCi(r.pct_pump_ci_low, r.pct_pump_ci_high),
         pct: r.pct_pump,
         ciLow: r.pct_pump_ci_low,
         ciHigh: r.pct_pump_ci_high,
         czAvg: benchmark?.pump ?? null,
         isSuppressed: pumpSuppressed,
-        ciText: fmtCi(r.pct_pump_ci_low, r.pct_pump_ci_high),
       })
     );
 
@@ -198,13 +250,18 @@ export function renderDistrictMobileCards({
     detailBtn.type = "button";
     detailBtn.className = "district-detail-btn";
     detailBtn.setAttribute("data-district-open", r.district_code || "");
+    // The accessible name starts with the visible word, so voice control "tap Detail" works.
     detailBtn.setAttribute(
       "aria-label",
       isEn
-        ? `District detail: ${r.district_name || r.district_code}`
-        : `Detail okresu: ${r.district_name || r.district_code}`
+        ? `Details for ${r.district_name || r.district_code}`
+        : `Detail okresu ${r.district_name || r.district_code}`
     );
-    detailBtn.textContent = isEn ? "District detail →" : "Detail okresu →";
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.className = "district-detail-arrow";
+    arrow.textContent = "›";
+    detailBtn.append(isEn ? "Details" : "Detail", arrow);
     detailBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       if (typeof onOpenDistrict === "function") onOpenDistrict(r.district_code, detailBtn);

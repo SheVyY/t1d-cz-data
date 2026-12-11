@@ -85,7 +85,7 @@
         "type": "text",
         "align": "left",
         "dx": 5,
-        "fontSize": 10,
+        "fontSize": 11,
         "color": "#475569"
       },
       "encoding": {
@@ -119,7 +119,7 @@
         "type": "text",
         "align": "right",
         "dx": -6,
-        "fontSize": 10,
+        "fontSize": 11,
         "color": "#475569"
       },
       "encoding": {
@@ -190,7 +190,7 @@
               "Emergency admissions (subset)",
               "Youth aged 0–19 (subset)"
             ],
-            "range": ["#1e293b", "#B45309", "#0072B2"]
+            "range": ["#1e293b", "#b45309", "#0072b2"]
           },
           "legend": {
             "orient": "top",
@@ -255,11 +255,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

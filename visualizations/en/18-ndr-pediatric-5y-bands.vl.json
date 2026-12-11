@@ -24,6 +24,10 @@
   },
   "transform": [
     {
+      "calculate": "isValid(datum.pct_any_sensor) ? format(datum.pct_any_sensor, '.2f') : 'suppressed (privacy)'",
+      "as": "pct_any_sensor_label"
+    },
+    {
       "filter": "datum.sex === 'all'"
     },
     {
@@ -83,7 +87,7 @@
           "title": null,
           "scale": {
             "domain": ["0–4 yrs (preschool)", "5–9 yrs", "10–14 yrs", "15–19 yrs"],
-            "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
           },
           "legend": {
             "orient": "top",
@@ -132,10 +136,9 @@
             "format": ".2f"
           },
           {
-            "field": "pct_any_sensor",
-            "type": "quantitative",
-            "title": "Any CGM/FGM sensor (%)",
-            "format": ".2f"
+            "field": "pct_any_sensor_label",
+            "type": "nominal",
+            "title": "Any CGM/FGM sensor (%)"
           },
           {
             "field": "patients",
@@ -192,7 +195,7 @@
               "title": null,
               "scale": {
                 "domain": ["0–4 yrs (preschool)", "5–9 yrs", "10–14 yrs", "15–19 yrs"],
-                "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+                "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
               }
             },
             "strokeDash": {
@@ -250,7 +253,7 @@
           "mark": {
             "type": "text",
             "align": "left",
-            "fontSize": 10,
+            "fontSize": 11,
             "color": "#475569"
           },
           "encoding": {
@@ -275,11 +278,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

@@ -175,9 +175,7 @@
           adoption alongside registered diabetology clinics nearby.
         </p>
         <p class="meta-strip">
-          <span id="meta-date">Updated from ÚZIS ČR public registers</span> · National Diabetes
-          Register (<code>NR-18-01</code>), clinics (<code>NR-01-06</code>), commuting
-          (<code>NR-04-46</code>) &amp; CZSO (<code>OBY02D</code>) · Download:
+          <span id="meta-date">Updated from ÚZIS ČR public registers</span> · Download:
           <a href="../../data/processed/t1d-ndr-by-district.csv">CSV</a> ·
           <a href="../../data/parquet/t1d-ndr-by-district.parquet">Parquet</a>
         </p>
@@ -188,22 +186,38 @@
       <section id="okresy" aria-labelledby="okresy-heading">
         <h2 id="okresy-heading" class="sr-only">Table of all 77 Czech districts</h2>
         <p class="section-intro district-intro">
-          Districts reflect patient residence. These data do not measure quality of care;
-          differences in pump shares may reflect locations of accredited
-          <a
-            href="https://www.diab.cz/diabetologicka-centra/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Czech Diabetes Society centers</a
-          >
-          and
-          <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
-            >ČENDA pediatric clinics</a
-          >
-          as well as family choices. In small districts (&lt; 50 youth), 1–2 children shift rates by
-          several percentage points (see 95% confidence intervals). For national adult age bands,
-          see the <a href="./index.html#aid-vek-pohlavi">age &amp; sex overview</a>.
+          Districts reflect patient residence. The data do not measure quality of care.
         </p>
+        <details class="method-note district-read-note">
+          <summary>How to read the differences</summary>
+          <div class="method-note-body">
+            <p>
+              Differences in pump shares may reflect where
+              <a
+                href="https://www.diab.cz/diabetologicka-centra/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >accredited Czech Diabetes Society centers</a
+              >
+              and
+              <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
+                >ČENDA pediatric clinics</a
+              >
+              are, as well as family choices.
+            </p>
+            <p>
+              In small districts (&lt; 50 youth), 1–2 children shift a share by several percentage
+              points. That is why every share comes with a 95% confidence interval.
+            </p>
+            <p>“Hidden, not zero” keeps small groups private.</p>
+            <p>
+              Sources: National Diabetes Register (<code>NR-18-01</code>), clinics
+              (<code>NR-01-06</code>), commuting (<code>NR-04-46</code>) and CZSO
+              (<code>OBY02D</code>). For national adult age bands, see the
+              <a href="./index.html#aid-vek-pohlavi">age &amp; sex overview</a>.
+            </p>
+          </div>
+        </details>
 
         <div
           class="filter-bar district-filter-bar"
@@ -217,26 +231,39 @@
             type="search"
             placeholder="Search district or region…"
           />
+          <fieldset class="district-cohort-switch" id="district-cohort">
+            <legend class="district-cohort-legend">Insulin only</legend>
+            <div class="district-cohort-options">
+              <label class="district-cohort-option">
+                <input
+                  type="radio"
+                  name="district-cohort"
+                  value="youth_0_19_insulin_only"
+                  checked
+                />
+                <span>Ages 0–19</span>
+              </label>
+              <label class="district-cohort-option">
+                <input type="radio" name="district-cohort" value="insulin_only_all" />
+                <span>All ages</span>
+              </label>
+            </div>
+          </fieldset>
           <label class="sr-only" for="district-region">Filter by region</label>
           <select id="district-region" class="filter-select" data-searchable="true">
             <option value="">All 14 regions</option>
           </select>
-          <label class="sr-only" for="district-cohort">Select cohort</label>
-          <select id="district-cohort" class="filter-select">
-            <option value="youth_0_19_insulin_only">Youth 0–19 (insulin-only)</option>
-            <option value="insulin_only_all">All insulin-only (T1D + T2D)</option>
-          </select>
           <label class="sr-only" for="district-sort">Sort districts</label>
           <select id="district-sort" class="filter-select district-sort-select">
-            <option value="district_name-asc">Sort: name A–Z</option>
-            <option value="district_name-desc">Sort: name Z–A</option>
-            <option value="region_name-asc">Sort: region A–Z</option>
-            <option value="patients-desc">Sort: most patients</option>
-            <option value="pct_any_sensor-desc">Sort: sensors, highest</option>
-            <option value="pct_any_sensor-asc">Sort: sensors, lowest</option>
-            <option value="pct_pump-desc">Sort: pumps, highest</option>
-            <option value="pct_pump-asc">Sort: pumps, lowest</option>
-            <option value="clinics_total-desc">Sort: most clinics</option>
+            <option value="district_name-asc">Name A–Z</option>
+            <option value="district_name-desc">Name Z–A</option>
+            <option value="region_name-asc">Region A–Z</option>
+            <option value="patients-desc">Most patients</option>
+            <option value="pct_any_sensor-desc">Most sensors</option>
+            <option value="pct_any_sensor-asc">Fewest sensors</option>
+            <option value="pct_pump-desc">Most pumps</option>
+            <option value="pct_pump-asc">Fewest pumps</option>
+            <option value="clinics_total-desc">Most clinics</option>
           </select>
           <button type="button" id="district-reset-filters" class="reset-filter-btn" hidden>
             Clear filters
@@ -248,11 +275,10 @@
         </div>
 
         <p id="district-cohort-warning" class="cohort-warning" hidden>
-          <strong>Interpretation warning:</strong> The <em>All insulin-only (T1D + T2D)</em> cohort
-          (67,823 people across 77 districts out of 68,109 nationwide; 286 without a recorded
-          district) includes, alongside adults with T1D, older T2D patients treated with insulin
-          alone (without non-insulin glucose-lowering drugs) who largely did not meet 2025 CGM/pump
-          reimbursement criteria, lowering overall technology shares compared with T1D alone.
+          <strong>Caution:</strong> All ages also includes older people with type 2 diabetes treated
+          with insulin alone (67,823 people in 77 districts, another 286 without a district). In
+          2025 most of them did not meet the reimbursement criteria for a sensor or pump, so shares
+          are lower than for type 1 alone.
         </p>
 
         <p id="district-benchmark-legend" class="district-benchmark-legend" hidden></p>

@@ -41,7 +41,7 @@
         "type": "text",
         "align": "left",
         "dx": 5,
-        "fontSize": 10,
+        "fontSize": 11,
         "color": "#475569"
       },
       "encoding": {
@@ -52,6 +52,14 @@
     },
     {
       "transform": [
+        {
+          "calculate": "isValid(datum.youth_0_19_cases) ? format(datum.youth_0_19_cases, ',.0f') : 'skryto (ochrana soukromí)'",
+          "as": "youth_0_19_cases_label"
+        },
+        {
+          "calculate": "isValid(datum.young_adult_20_39_cases) ? format(datum.young_adult_20_39_cases, ',.0f') : 'skryto (ochrana soukromí)'",
+          "as": "young_adult_20_39_cases_label"
+        },
         {
           "filter": "datum.icd10_code === 'E10.1' || datum.icd10_code === 'E10.9' || datum.icd10_code === 'E10.7' || datum.icd10_code === 'E10.0'"
         },
@@ -91,7 +99,7 @@
               "E10.7 Mnohočetné komplikace",
               "E10.0 Kóma"
             ],
-            "range": ["#C2410C", "#0072B2", "#64748B", "#7C3AED"]
+            "range": ["#b45309", "#0072b2", "#009e73", "#6d28d9"]
           },
           "legend": {
             "orient": "top",
@@ -142,17 +150,11 @@
             "title": "Podíl ze všech E10 (%)",
             "format": ".2f"
           },
+          { "field": "youth_0_19_cases_label", "type": "nominal", "title": "Děti 0–19 let" },
           {
-            "field": "youth_0_19_cases",
-            "type": "quantitative",
-            "title": "Děti 0–19 let",
-            "format": ",.0f"
-          },
-          {
-            "field": "young_adult_20_39_cases",
-            "type": "quantitative",
-            "title": "Mladí dospělí 20–39 let",
-            "format": ",.0f"
+            "field": "young_adult_20_39_cases_label",
+            "type": "nominal",
+            "title": "Mladí dospělí 20–39 let"
           }
         ]
       }
@@ -160,7 +162,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

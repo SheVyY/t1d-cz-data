@@ -69,7 +69,7 @@
         "type": "text",
         "align": "right",
         "dx": -6,
-        "fontSize": 10,
+        "fontSize": 11,
         "color": "#475569"
       },
       "encoding": {
@@ -106,7 +106,7 @@
         "align": "left",
         "dx": 6,
         "lineHeight": 12,
-        "fontSize": 10,
+        "fontSize": 11,
         "color": "#475569"
       },
       "encoding": {
@@ -129,6 +129,10 @@
     },
     {
       "transform": [
+        {
+          "calculate": "isValid(datum.observed_y1) ? format(datum.observed_y1, ',') : 'not available yet'",
+          "as": "observed_y1_label"
+        },
         {
           "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
           "as": ["ukazatel", "procenta"]
@@ -181,7 +185,7 @@
               "Pump in onset year (Y0)",
               "Pump by next year (Y+1)"
             ],
-            "range": ["#0072B2", "#0072B2", "#009E73", "#009E73"]
+            "range": ["#0072b2", "#0072b2", "#b45309", "#b45309"]
           },
           "legend": {
             "orient": "top",
@@ -241,16 +245,19 @@
             "format": ","
           },
           {
-            "field": "observed_y1",
-            "type": "quantitative",
-            "title": "Followed in Y+1",
-            "format": ","
+            "field": "observed_y1_label",
+            "type": "nominal",
+            "title": "Followed in Y+1"
           }
         ]
       }
     },
     {
       "transform": [
+        {
+          "calculate": "isValid(datum.observed_y1) ? format(datum.observed_y1, ',') : 'not available yet'",
+          "as": "observed_y1_label"
+        },
         {
           "fold": ["pct_sensor_y0", "pct_sensor_y1", "pct_pump_y0", "pct_pump_y1"],
           "as": ["ukazatel", "procenta"]
@@ -290,7 +297,7 @@
           "type": "nominal",
           "scale": {
             "domain": ["Sensor", "Pump"],
-            "range": ["#0072B2", "#009E73"]
+            "range": ["#0072b2", "#b45309"]
           },
           "legend": null
         },
@@ -318,10 +325,9 @@
             "format": ","
           },
           {
-            "field": "observed_y1",
-            "type": "quantitative",
-            "title": "Followed in Y+1",
-            "format": ","
+            "field": "observed_y1_label",
+            "type": "nominal",
+            "title": "Followed in Y+1"
           }
         ]
       }
@@ -331,11 +337,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

@@ -379,6 +379,9 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Průměr ČR CGM: ": "CZ avg CGM: ",
   "Pumpy: ": "Pumps: ",
   "skryto (< 5)": "suppressed (< 5)",
+  // Tooltip and table text for an empty cell, by reason (charts 08, 12, 18)
+  "skryto (ochrana soukromí)": "suppressed (privacy)",
+  "zatím není k dispozici": "not available yet",
   "Podíl balení předepsaných mimo okres bydliště (%)":
     "Share of packages prescribed outside home district (%)",
   "Okres bydliště": "District of residence",
@@ -444,8 +447,8 @@ const CALC_REPLACEMENTS: Array<[string, string]> = [
     "format(datum.total_czk / 1000000000, '.2f') + 'B CZK'",
   ],
   [
-    "replace(format(datum.czk_sum / 1000000000, '.2f'), '.', ',') + ' mld.'",
-    "format(datum.czk_sum / 1000000000, '.2f') + 'B'",
+    "replace(format(datum.czk_sum / 1000000000, '.2f'), '.', ',')",
+    "format(datum.czk_sum / 1000000000, '.2f')",
   ],
   ["' (předb. Q1–Q'", "' (prov. Q1–Q'"],
   ["'dětská: '", "'pediatric: '"],

@@ -63,7 +63,7 @@
         },
         {
           "data": { "values": [{ "age": 18, "y": 14, "label": "Věk 18 (2022)" }] },
-          "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 10, "color": "#475569" },
+          "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 11, "color": "#475569" },
           "encoding": {
             "x": { "field": "age", "type": "ordinal" },
             "y": { "field": "y", "type": "quantitative" },
@@ -82,7 +82,7 @@
               "title": null,
               "scale": {
                 "domain": ["Ženy (n = 151)", "Muži (n = 174)"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               }
             }
           }
@@ -109,7 +109,7 @@
               "title": null,
               "scale": {
                 "domain": ["Ženy (n = 151)", "Muži (n = 174)"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               },
               "legend": {
                 "orient": "top",
@@ -181,13 +181,13 @@
             "dx": 8,
             "fontSize": 11,
             "fontWeight": 700,
-            "clip": false
+            "clip": false,
+            "color": "#1f2937"
           },
           "encoding": {
             "x": { "field": "age", "type": "ordinal" },
             "y": { "field": "pct_any_sensor", "type": "quantitative" },
-            "text": { "field": "sensor_end_label", "type": "nominal" },
-            "color": { "field": "pohlavi_kohorta", "type": "nominal" }
+            "text": { "field": "sensor_end_label", "type": "nominal" }
           }
         }
       ]
@@ -215,7 +215,7 @@
               "title": null,
               "scale": {
                 "domain": ["Ženy (n = 151)", "Muži (n = 174)"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               }
             }
           }
@@ -242,7 +242,7 @@
               "title": null,
               "scale": {
                 "domain": ["Ženy (n = 151)", "Muži (n = 174)"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               }
             },
             "strokeDash": {
@@ -304,13 +304,13 @@
             "dx": 8,
             "fontSize": 11,
             "fontWeight": 700,
-            "clip": false
+            "clip": false,
+            "color": "#1f2937"
           },
           "encoding": {
             "x": { "field": "age", "type": "ordinal" },
             "y": { "field": "pct_pump", "type": "quantitative" },
-            "text": { "field": "pump_end_label", "type": "nominal" },
-            "color": { "field": "pohlavi_kohorta", "type": "nominal" }
+            "text": { "field": "pump_end_label", "type": "nominal" }
           }
         }
       ]
@@ -318,7 +318,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

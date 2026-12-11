@@ -57,7 +57,7 @@
           "title": null,
           "scale": {
             "domain": ["Diabetologie a endokr.", "Dětská péče", "Oční, interní a ostatní"],
-            "range": ["#0072B2", "#0F766E", "#B45309"]
+            "range": ["#0072b2", "#b45309", "#009e73"]
           },
           "legend": { "orient": "top", "direction": "horizontal", "columns": 2, "labelLimit": 280 }
         },
@@ -92,7 +92,7 @@
           "as": "pocet_label"
         }
       ],
-      "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 10.5, "color": "#1f2937" },
+      "mark": { "type": "text", "align": "left", "dx": 5, "fontSize": 11, "color": "#1f2937" },
       "encoding": {
         "y": {
           "field": "specialty_name_cs",
@@ -106,7 +106,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

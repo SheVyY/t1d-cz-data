@@ -1,6 +1,7 @@
 // Lightweight HTTP HEAD probe over allowlisted Czech open-data registers.
 // Detects upstream changes via finalUrl, ETag, Last-Modified, and Content-Length without
 // downloading hundreds of megabytes when nothing changed.
+import type { Dispatcher } from "undici";
 import { retryingDispatcher } from "./retrying-dispatcher.ts";
 import { assertAllowedUrl, isRedirectStatus, USER_AGENT } from "./safe-fetch.ts";
 import { isClosedSuklYear, isQuarterlyRefreshMonth } from "./sukl-sources.ts";
@@ -84,7 +85,8 @@ export function frozenArchiveState(
 export async function safeHeadRequest(
   startUrl: string,
   timeoutMs = 20_000,
-  politenessDelayMs = 1500
+  politenessDelayMs = 1500,
+  dispatcher: Dispatcher = retryingDispatcher
 ): Promise<RemoteHeadMeta> {
   const initial = assertAllowedUrl(startUrl);
   let current = initial.toString();
@@ -101,7 +103,7 @@ export async function safeHeadRequest(
       headers: { "user-agent": USER_AGENT },
       redirect: "manual",
       signal,
-      dispatcher: retryingDispatcher,
+      dispatcher,
     }).catch((err: unknown) => {
       if ((err as { name?: unknown } | null)?.name !== "TimeoutError") throw err;
       throw new Error(`Vypršel časový limit HEAD požadavku (${timeoutMs} ms) pro ${startUrl}`, {
@@ -164,4 +166,22 @@ export function fetchForce(
     }
     return false;
   };
+}
+
+export type RefreshMode = "run" | "defer" | "skip";
+
+/**
+ * Whether the download runs after the probe. Why defer: with a source down, the refresh got only
+ * part of the files, failed and opened a second issue (11. 12. 2026). The change stays unpinned,
+ * so the next check after the source answers again runs it. A person's force_refresh always runs.
+ */
+export function refreshMode(o: {
+  changed: boolean;
+  full: boolean;
+  manual: boolean;
+  down: readonly string[];
+}): RefreshMode {
+  if (o.manual) return "run";
+  if (!o.changed && !o.full) return "skip";
+  return o.down.length > 0 ? "defer" : "run";
 }

@@ -90,3 +90,42 @@ test("the watchdog checks that both scheduled checks are enabled and recently ra
   assert.match(text, /--jq '\.state'/, "a workflow turned off by GitHub is reported");
   assert.match(text, /gh issue close/, "the watchdog issue closes itself when healthy");
 });
+
+test("an unreachable source ends the probe early and holds the refresh back", async () => {
+  // On 11. 12. 2026 the probe ran 37 minutes against a dead server, then a refresh failed on it.
+  const text = await read("refresh-data.yml");
+  assert.match(
+    text,
+    /id: probe\n(?:\s+#.*\n)*\s+timeout-minutes: \d+\n/,
+    "the probe has a time limit"
+  );
+  assert.doesNotMatch(text, /steps\.probe\.outputs\.changed == 'true'/, "gate on refresh_mode");
+  const gates = text.match(/if: steps\.probe\.outputs\.refresh_mode == 'run'/g) ?? [];
+  assert.ok(gates.length >= 5, `refresh steps wait for refresh_mode, found ${gates.length}`);
+});
+
+test("a repeated failure rewrites its issue instead of adding a comment every run", async () => {
+  const jobs = [
+    ["refresh-data.yml", "notify-failure"],
+    ["verify-sources.yml", "notify-failure"],
+    ["watchdog.yml", "check"],
+  ] as const;
+  for (const [name, job] of jobs) {
+    const text = await read(name);
+    const block = name === "watchdog.yml" ? text : jobBlock(text, job);
+    assert.match(block, /gh issue edit "\$EXISTING"[^\n]*--body-file/, `${name}: edits the issue`);
+    assert.doesNotMatch(
+      block,
+      /gh issue comment "\$EXISTING"[^\n]*--body-file/,
+      `${name}: no full report as a new comment`
+    );
+  }
+  for (const name of ["refresh-data.yml", "verify-sources.yml"]) {
+    const block = jobBlock(await read(name), "notify-failure");
+    assert.match(
+      block,
+      /<!-- (?:failed: \$\{KEY\} )?count: \$\{COUNT\} -->/,
+      `${name}: counts repeats`
+    );
+  }
+});

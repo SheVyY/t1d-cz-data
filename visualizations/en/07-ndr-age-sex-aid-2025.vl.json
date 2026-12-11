@@ -111,7 +111,7 @@
           "title": null,
           "scale": {
             "domain": ["rtCGM (real-time)", "FGM / isCGM", "Pump + rtCGM (AID proxy)"],
-            "range": ["#0072B2", "#C26A00", "#009E73"]
+            "range": ["#0072b2", "#009e73", "#b45309"]
           },
           "legend": {
             "orient": "top",
@@ -206,7 +206,7 @@
           "title": null,
           "scale": {
             "domain": ["Women (Pump + rtCGM)", "Men (Pump + rtCGM)"],
-            "range": ["#B8336A", "#0072B2"]
+            "range": ["#b5226d", "#0072b2"]
           },
           "legend": {
             "orient": "top",
@@ -257,11 +257,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

@@ -9,6 +9,7 @@ import {
   growRowsAfterRender,
   narrowConcatPanels,
 } from "../../docs/chart-responsive.mjs";
+import { ON_FILL } from "../../docs/chart-palette.mjs";
 
 const YEARS = [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
@@ -160,6 +161,20 @@ test("legends move under the plot in one column with at least 11 px text", () =>
   assert.equal(enc.shape.legend, null);
 });
 
+test("a stroke legend on the same field moves with the color legend, so they stay one legend", () => {
+  const legend = { orient: "top", direction: "horizontal" };
+  const spec = {
+    mark: "bar",
+    encoding: {
+      color: { field: "rok", type: "ordinal", legend },
+      stroke: { field: "rok", type: "ordinal", legend },
+    },
+  };
+  const enc = adaptChartSpecForViewport(spec, 360).encoding;
+  assert.deepEqual(enc.stroke.legend, enc.color.legend);
+  assert.equal(enc.stroke.legend.orient, "bottom");
+});
+
 test("phone axes: wrapped category names, thinned years and values, rotated headers", () => {
   const bars = {
     height: 40,
@@ -256,7 +271,7 @@ test("white map labels get a dark halo layer underneath on phones", () => {
   const out = adaptChartSpecForViewport(spec, 320);
   const [map, bars, line] = out.vconcat;
   assert.equal(map.layer.length, 4);
-  assert.equal(map.layer[1].mark.stroke, "#0f172a");
+  assert.equal(map.layer[1].mark.stroke, ON_FILL.dark);
   assert.equal(map.layer[1].encoding.tooltip, null);
   assert.equal(map.layer[2].mark.color, "#FFFFFF");
   assert.ok(Array.isArray(map.title.text), "long panel titles wrap");
@@ -273,45 +288,85 @@ test("white map labels get a dark halo layer underneath on phones", () => {
   assert.equal(desk.vconcat[0].width, 580);
 });
 
-test("dark mode swaps dark ink for light ink and dims glaring bands", () => {
+test("map labels that switch ink with the fill get the switched ink as halo", () => {
+  const cond = { test: "contrast(scale('c', datum.v), '#ffffff') >= 4.5", value: "#ffffff" };
+  const spec = {
+    projection: { type: "mercator" },
+    layer: [
+      { mark: { type: "geoshape" } },
+      { mark: { type: "text" }, encoding: { color: { condition: cond, value: ON_FILL.dark } } },
+      { mark: { type: "text" }, encoding: { color: { condition: [cond], value: ON_FILL.dark } } },
+      { mark: { type: "text" }, encoding: { color: { condition: cond, value: "#e9f0f2" } } },
+      { mark: "text" },
+    ],
+  };
+  const out = adaptChartSpecForViewport(spec, 320);
+  assert.equal(out.layer.length, 6, "only the label with two on-fill inks gets a halo");
+  const [, halo, label] = out.layer;
+  assert.deepEqual(halo.encoding.color, {
+    condition: { ...cond, value: ON_FILL.dark },
+    value: "#ffffff",
+  });
+  assert.deepEqual(halo.encoding.stroke, halo.encoding.color);
+  assert.equal(halo.encoding.tooltip, null);
+  assert.equal(halo.mark.strokeWidth, 2.5);
+  assert.deepEqual(label.encoding.color, spec.layer[1]!.encoding!.color);
+});
+
+test("dark mode gives each palette colour its dark step and leaves the rest alone", () => {
   const spec = {
     title: { text: "x" },
     config: {
       axis: { labelColor: "#475569", labelFont: "Inter" },
       legend: { titleColor: "#111827" },
     },
+    data: { values: [{ hex: "#0072b2" }] },
     layer: [
       {
         title: { text: "a", color: "#334155" },
         mark: { type: "text", color: "#475569", fill: "#64748b", stroke: "#111827" },
       },
-      { title: { text: "b" }, mark: { type: "rect", color: "#E2E8F0" } },
-      { mark: { type: "geoshape", stroke: "#FAF9F6" } },
+      { mark: { type: "rect", color: "#E2E8F0" } },
       {
-        mark: { type: "text", color: "#0f172a" },
-        transform: [{ filter: "datum.id === 'CZ010'" }],
+        mark: { type: "geoshape", stroke: "#FAF9F6" },
+        encoding: { color: { scale: { range: ["#0072b2", "#f5f4ef", "#b45309"] } } },
       },
       {
         mark: "line",
-        encoding: { color: { scale: { range: ["#334155", "#111827", "#0072b2", 3] } } },
+        encoding: {
+          color: { scale: { range: ["#0072B2", "#b45309", "#a8adb4", "#123456", 3] } },
+        },
       },
+      { mark: { type: "text", color: "#ffffff" } },
     ],
   };
   const out = adaptChartSpecForViewport(spec, 1024, { isDark: true });
-  const [text, band, map, prague, line] = out.layer;
+  const [text, band, map, line, onFill] = out.layer;
   assert.equal(text.title.color, "#c0ced5");
   assert.deepEqual(
     [text.mark.color, text.mark.fill, text.mark.stroke],
     ["#a4b5be", "#8fa4af", "#e9f0f2"]
   );
-  assert.equal(band.title.color, "#e9f0f2");
-  assert.deepEqual(band.mark, { type: "rect", color: "#64748b", opacity: 0.35 });
-  assert.equal(map.mark.stroke, "#0b141a");
-  assert.equal(prague.mark.color, "#e9f0f2");
-  assert.deepEqual(line.encoding.color.scale.range, ["#94a3b8", "#cbd5e1", "#0072b2", 3]);
+  assert.deepEqual(band.mark, { type: "rect", color: "#2f3d4b" });
+  assert.equal(map.mark.stroke, "#132028");
+  assert.deepEqual(map.encoding.color.scale.range, ["#0072b2", "#f5f4ef", "#b45309"]);
+  assert.deepEqual(line.encoding.color.scale.range, [
+    "#3d9ee0",
+    "#e07f2c",
+    "#5b656c",
+    "#123456",
+    3,
+  ]);
+  assert.equal(onFill.mark.color, "#ffffff", "label ink on a fill is chosen by the fill");
+  assert.deepEqual(out.data, spec.data, "rows are data, not colours");
   assert.equal(out.config.axis.labelColor, "#a4b5be");
   assert.equal(out.config.axis.labelFont, "Inter");
   assert.equal(out.config.legend.titleColor, "#e9f0f2");
+  assert.equal(
+    (spec.layer[1]!.mark as { color: string }).color,
+    "#E2E8F0",
+    "the source spec stays light"
+  );
 });
 
 test("a horizontal concat keeps its own widths", () => {
@@ -346,14 +401,19 @@ test("rows grow after render when the data brings longer category names", async 
   assert.equal(await growRowsAfterRender({ scale: () => ({}) }, spec), false);
 });
 
-test("stacked panels narrow by the pixels they stick out on a phone", () => {
+test("stacked panels narrow by the pixels they stick out on a phone or tablet", () => {
   const view = (width: string) => ({
     container: () => ({ querySelector: () => ({ getAttribute: () => width }) }),
   });
   const spec = { vconcat: [{ width: 300 }, { width: 120 }, { mark: "line" }] };
   assert.equal(concatOverflowPx(view("350"), spec, 320), 34);
   assert.equal(concatOverflowPx(view("300"), spec, 320), 0);
-  assert.equal(concatOverflowPx(view("900"), spec, 800), 0);
+  assert.equal(concatOverflowPx(view("678"), spec, 674), 8, "tablets are corrected too");
+  assert.equal(
+    concatOverflowPx(view("900"), spec, 914),
+    0,
+    "a desktop chart that fits stays as it is"
+  );
   assert.equal(concatOverflowPx(view("900"), { mark: "bar" }, 320), 0);
   assert.equal(concatOverflowPx(null, spec, 320), 0);
   const narrowed = narrowConcatPanels(spec, 34);
@@ -365,13 +425,22 @@ test("stacked panels narrow by the pixels they stick out on a phone", () => {
 });
 
 test("embed options follow the colour scheme and the CSP-safe interpreter", () => {
-  const light = buildVegaEmbedOpts({ font: "Inter", serifFont: "Lora" });
+  const light = buildVegaEmbedOpts({ font: "Inter" });
+  assert.equal(
+    light.config.title.font,
+    "Inter",
+    "panel titles stay sans like the rest of the chart"
+  );
   assert.equal(light.config.title.color, "#111827");
   assert.equal(light.ast, false);
   assert.equal("expr" in light, false);
   const interp = {};
   const dark = buildVegaEmbedOpts({ isDark: true, expressionInterpreter: interp });
   assert.equal(dark.config.axis.labelColor, "#c0ced5");
+  assert.equal(dark.config.axis.gridColor, "#253844");
+  assert.equal(dark.config.range.category[0], "#3d9ee0");
+  assert.equal(light.config.range.category[0], "#0072b2");
+  assert.equal("axisQuantitative" in dark.config, false, "solid grid, no dashes");
   assert.equal(dark.ast, true);
   assert.equal(dark.expr, interp);
 });

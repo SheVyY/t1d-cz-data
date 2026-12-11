@@ -206,7 +206,10 @@ export async function waitForTargetReady(
     (arg: { expected: number; needSchema: boolean }) => {
       const doc = (globalThis as unknown as BrowserEnv).document;
       const prov = doc.querySelectorAll("#provenance-body tr").length;
-      const list = doc.querySelectorAll("#catalog-list li.catalog-row").length;
+      const more = doc.querySelector("#catalog-list [data-catalog-more]");
+      const list =
+        doc.querySelectorAll("#catalog-list li.catalog-row").length +
+        Number(more?.getAttribute("data-catalog-more") || 0);
       const rail = doc.querySelectorAll("#catalog-rail .catalog-rail-item").length;
       const schema = arg.needSchema
         ? doc.querySelectorAll("#catalog-inspector .catalog-schema-item").length

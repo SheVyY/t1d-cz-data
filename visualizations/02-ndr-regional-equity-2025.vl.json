@@ -33,25 +33,9 @@
           "filter": "datum.cohort === 'youth_0_19_insulin_only' && datum.region_code !== 'CZ099' && isValid(datum.pct_pump) && datum.pct_pump > 0"
         },
         { "joinaggregate": [{ "op": "max", "field": "year", "as": "latest_year" }] },
-        { "filter": "datum.year == datum.latest_year" },
-        {
-          "lookup": "year",
-          "from": {
-            "data": {
-              "url": "../data/processed/summary-metrics.json",
-              "format": { "type": "json" }
-            },
-            "key": "latestYears.ndrLatestYear",
-            "fields": ["kpis.youthPumpPct"]
-          },
-          "as": ["cz_pct_pump"]
-        },
-        {
-          "calculate": "datum.pct_pump >= datum.cz_pct_pump ? '≥ průměr ČR' : '< průměr ČR'",
-          "as": "pasmo"
-        }
+        { "filter": "datum.year == datum.latest_year" }
       ],
-      "mark": { "type": "bar", "cornerRadiusEnd": 3 },
+      "mark": { "type": "bar", "cornerRadiusEnd": 3, "color": "#0072b2" },
       "encoding": {
         "y": {
           "field": "region_name",
@@ -66,16 +50,6 @@
           "title": "Podíl mládeže 0–19 let s inzulinovou pumpou (%)",
           "scale": { "domain": [0, 82], "zero": true },
           "axis": { "values": [0, 20, 40, 60, 80], "labelExpr": "datum.value + ' %'" }
-        },
-        "color": {
-          "field": "pasmo",
-          "type": "nominal",
-          "title": null,
-          "scale": {
-            "domain": ["≥ průměr ČR", "< průměr ČR"],
-            "range": ["#0072B2", "#B45309"]
-          },
-          "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 300 }
         },
         "tooltip": [
           { "field": "region_name", "type": "nominal", "title": "Kraj bydliště" },
@@ -165,7 +139,7 @@
         "align": "left",
         "dx": 6,
         "dy": 148,
-        "fontSize": 10.5,
+        "fontSize": 11,
         "fontWeight": 600,
         "color": "#1e293b"
       },
@@ -177,7 +151,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

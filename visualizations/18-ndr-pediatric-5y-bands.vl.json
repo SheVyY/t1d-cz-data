@@ -23,6 +23,10 @@
     }
   },
   "transform": [
+    {
+      "calculate": "isValid(datum.pct_any_sensor) ? format(datum.pct_any_sensor, '.2f') : 'skryto (ochrana soukromí)'",
+      "as": "pct_any_sensor_label"
+    },
     { "filter": "datum.sex === 'all'" },
     {
       "calculate": "datum.age_band === '0-4' ? '0–4 let (předškolní)' : datum.age_band === '5-9' ? '5–9 let' : datum.age_band === '10-14' ? '10–14 let' : '15–19 let'",
@@ -59,7 +63,7 @@
           "title": null,
           "scale": {
             "domain": ["0–4 let (předškolní)", "5–9 let", "10–14 let", "15–19 let"],
-            "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
           },
           "legend": {
             "orient": "top",
@@ -99,12 +103,7 @@
             "title": "Podíl s pumpou (%)",
             "format": ".2f"
           },
-          {
-            "field": "pct_any_sensor",
-            "type": "quantitative",
-            "title": "Libovolný senzor (%)",
-            "format": ".2f"
-          },
+          { "field": "pct_any_sensor_label", "type": "nominal", "title": "Libovolný senzor (%)" },
           {
             "field": "patients",
             "type": "quantitative",
@@ -141,7 +140,7 @@
               "title": null,
               "scale": {
                 "domain": ["0–4 let (předškolní)", "5–9 let", "10–14 let", "15–19 let"],
-                "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+                "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
               }
             },
             "strokeDash": {
@@ -188,7 +187,7 @@
               }
             ]
           },
-          "mark": { "type": "text", "align": "left", "fontSize": 10, "color": "#475569" },
+          "mark": { "type": "text", "align": "left", "fontSize": 11, "color": "#475569" },
           "encoding": {
             "x": {
               "field": "year",
@@ -203,7 +202,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

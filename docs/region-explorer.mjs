@@ -1,5 +1,6 @@
 // Interactive OWID-style Czech Region Explorer (Line | Map | Table) + 4-step intro story strip
 // and inline glossary popovers for data.sjednickou.cz (#283). Strict CSP-safe (zero unsafe-eval).
+import { DOMAIN, GRID, SURFACE } from "./chart-palette.mjs";
 import { serializeSafeCsv } from "./explorer-logic.mjs";
 import { isDarkTheme, onThemeChange } from "./mobile-shell.mjs";
 import { replacePageUrl } from "./page-url.mjs";
@@ -25,7 +26,8 @@ import {
   parseExplorerUrlState,
   REGION_ABBR_CS,
   REGION_ABBR_EN,
-  REGION_SERIES_COLORS,
+  MAX_SELECTED_REGIONS,
+  regionSeriesColor,
   resolveDirectLabelY,
   resolveMapFill,
   shortRegionName,
@@ -33,7 +35,7 @@ import {
 } from "./region-explorer-logic.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const MAX_SELECTED = 6;
+const MAX_SELECTED = MAX_SELECTED_REGIONS;
 
 const GLOSSARY_COPY = {
   cs: {
@@ -247,9 +249,8 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     );
   }
 
-  function colorForRegion(code) {
-    const idx = state.selected.indexOf(code);
-    return idx >= 0 ? REGION_SERIES_COLORS[idx % REGION_SERIES_COLORS.length] : "#94a3b8";
+  function colorForRegion(code, dark = isDarkTheme()) {
+    return regionSeriesColor(state.selected.indexOf(code), dark) ?? "#94a3b8";
   }
 
   function getSeries() {
@@ -358,23 +359,16 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     const years = series.years;
     const [yMin, yMax] = series.metric.domain;
 
-    const palette = dark
-      ? {
-          axisLine: "#354e5e",
-          gridLine: "#253844",
-          axisText: "#a4b5be",
-          crosshair: "#537388",
-          bench: "#c0ced5",
-          dotStroke: "#132028",
-        }
-      : {
-          axisLine: "#b8b4a8",
-          gridLine: "#e2dfd6",
-          axisText: "#4b5563",
-          crosshair: "#cbd5e1",
-          bench: "#334155",
-          dotStroke: "#ffffff",
-        };
+    const mode = dark ? "dark" : "light";
+    const palette = {
+      axisLine: DOMAIN[mode],
+      gridLine: GRID[mode],
+      axisText: dark ? "#a4b5be" : "#4b5563",
+      crosshair: dark ? "#537388" : "#cbd5e1",
+      bench: dark ? "#c0ced5" : "#334155",
+      label: dark ? "#dce6eb" : "#1f2937",
+      dotStroke: SURFACE[mode],
+    };
 
     const xForYear = (yr) => {
       const i = years.indexOf(yr);
@@ -520,7 +514,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     for (const code of state.selected) {
       const reg = series.byRegion.get(code);
       if (!reg) continue;
-      const color = colorForRegion(code);
+      const color = colorForRegion(code, dark);
       drawSeriesPath((yr) => reg.points.get(yr)?.value ?? null, color, null, 2.5);
       if (!forExport) {
         const fPt = reg.points.get(state.focusYear);
@@ -587,13 +581,19 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
             })
           );
         }
+        // The dot carries the series colour; the words stay in ink so they read on any surface.
+        if (!lbl.isBenchmark) {
+          svg.appendChild(
+            svgEl("circle", { cx: labelStartX + 2.5, cy: lbl.labelY, r: 3, fill: lbl.color })
+          );
+        }
         svg.appendChild(
           svgEl(
             "text",
             {
-              x: labelStartX,
+              x: labelStartX + 9,
               y: lbl.labelY + 4,
-              fill: lbl.color,
+              fill: lbl.isBenchmark ? palette.bench : palette.label,
               "font-size": lbl.isBenchmark ? 11 : 11.5,
               "font-weight": lbl.isBenchmark ? 600 : 700,
             },
@@ -719,7 +719,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       const reg = series.byRegion.get(item.code);
       const pt = reg?.points.get(yr);
       const val = pt ? pt.value : null;
-      const { fill, ink, suppressed } = resolveMapFill(val, czVal, series.metric);
+      const { fill, ink, suppressed } = resolveMapFill(val, czVal, series.metric, dark);
       const isSelected = !forExport && state.selected.includes(item.code);
 
       const g = forExport
@@ -867,11 +867,15 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     const legendLabel =
       series.metric.scaleMode === "diverging"
         ? isEn
-          ? "Teal = below CZ avg · Amber = above CZ avg · Gray = suppressed (< 5 SDC)"
-          : "Zelenomodrá = pod průměrem ČR · Oranžová = nad průměrem ČR · Šedá = skryto (< 5 SDC)"
-        : isEn
-          ? "Lighter = lower share · Darker teal = higher share · Gray = suppressed (< 5 SDC)"
-          : "Světlejší = nižší podíl · Tmavší = vyšší podíl · Šedá = skryto (< 5 SDC)";
+          ? "Blue = below CZ avg · Orange = above CZ avg · Gray = suppressed (< 5 SDC)"
+          : "Modrá = pod průměrem ČR · Oranžová = nad průměrem ČR · Šedá = skryto (< 5 SDC)"
+        : dark
+          ? isEn
+            ? "Darker = lower share · Lighter = higher share · Gray = suppressed (< 5 SDC)"
+            : "Tmavší = nižší podíl · Světlejší = vyšší podíl · Šedá = skryto (< 5 SDC)"
+          : isEn
+            ? "Lighter = lower share · Darker = higher share · Gray = suppressed (< 5 SDC)"
+            : "Světlejší = nižší podíl · Tmavší = vyšší podíl · Šedá = skryto (< 5 SDC)";
     svg.appendChild(
       svgEl(
         "text",

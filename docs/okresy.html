@@ -175,9 +175,7 @@
           senzory a inzulinovou pumpou i počet registrovaných diabetologických ambulancí v okolí.
         </p>
         <p class="meta-strip">
-          <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS ČR</span> · Národní
-          diabetologický registr (<code>NR-18-01</code>), ambulance (<code>NR-01-06</code>),
-          dojíždění (<code>NR-04-46</code>) a ČSÚ (<code>OBY02D</code>) · Přímé stažení:
+          <span id="meta-date">Aktualizováno z veřejných registrů ÚZIS ČR</span> · Přímé stažení:
           <a href="../data/processed/t1d-ndr-by-district.csv">CSV</a> ·
           <a href="../data/parquet/t1d-ndr-by-district.parquet">Parquet</a>
         </p>
@@ -188,22 +186,38 @@
       <section id="okresy" aria-labelledby="okresy-heading">
         <h2 id="okresy-heading" class="sr-only">Tabulka 77 okresů ČR</h2>
         <p class="section-intro district-intro">
-          Okres odpovídá bydlišti pacienta. Tato data kvalitu péče neměří; rozdíl v podílu pump může
-          odrážet rozložení
-          <a
-            href="https://www.diab.cz/diabetologicka-centra/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >akreditovaných center ČDS</a
-          >
-          a
-          <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
-            >dětských pracovišť ČENDA</a
-          >
-          i volbu rodin. U malých okresů (&lt; 50 dětí) mění 1 až 2 děti podíl o několik procentních
-          bodů (proto je uveden 95% interval spolehlivosti). Celostátní data pro dospělé podle věku
-          najdete v <a href="./index.html#aid-vek-pohlavi">přehledu podle věku</a>.
+          Okres odpovídá bydlišti pacienta. Data neměří kvalitu péče.
         </p>
+        <details class="method-note district-read-note">
+          <summary>Jak číst rozdíly mezi okresy</summary>
+          <div class="method-note-body">
+            <p>
+              Rozdíl v podílu pump může odrážet rozložení
+              <a
+                href="https://www.diab.cz/diabetologicka-centra/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >akreditovaných center ČDS</a
+              >
+              a
+              <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
+                >dětských pracovišť ČENDA</a
+              >
+              i volbu rodin.
+            </p>
+            <p>
+              U malých okresů (&lt; 50 dětí) mění 1 až 2 děti podíl o několik procentních bodů.
+              Proto je u každého podílu 95% interval spolehlivosti.
+            </p>
+            <p>„Skryto, není nula“ chrání soukromí malých skupin.</p>
+            <p>
+              Zdroje: Národní diabetologický registr (<code>NR-18-01</code>), ambulance
+              (<code>NR-01-06</code>), dojíždění (<code>NR-04-46</code>) a ČSÚ
+              (<code>OBY02D</code>). Celostátní data pro dospělé podle věku najdete v
+              <a href="./index.html#aid-vek-pohlavi">přehledu podle věku</a>.
+            </p>
+          </div>
+        </details>
 
         <div
           class="filter-bar district-filter-bar"
@@ -217,26 +231,39 @@
             type="search"
             placeholder="Hledat okres nebo kraj…"
           />
+          <fieldset class="district-cohort-switch" id="district-cohort">
+            <legend class="district-cohort-legend">Čistě na inzulinu</legend>
+            <div class="district-cohort-options">
+              <label class="district-cohort-option">
+                <input
+                  type="radio"
+                  name="district-cohort"
+                  value="youth_0_19_insulin_only"
+                  checked
+                />
+                <span>0–19 let</span>
+              </label>
+              <label class="district-cohort-option">
+                <input type="radio" name="district-cohort" value="insulin_only_all" />
+                <span>Všechny věky</span>
+              </label>
+            </div>
+          </fieldset>
           <label class="sr-only" for="district-region">Filtrovat podle kraje</label>
           <select id="district-region" class="filter-select" data-searchable="true">
             <option value="">Všech 14 krajů</option>
           </select>
-          <label class="sr-only" for="district-cohort">Vybrat kohortu</label>
-          <select id="district-cohort" class="filter-select">
-            <option value="youth_0_19_insulin_only">Mládež 0–19 let (čistě inzulin)</option>
-            <option value="insulin_only_all">Všichni čistě na inzulinu (T1D + T2D)</option>
-          </select>
           <label class="sr-only" for="district-sort">Řadit okresy</label>
           <select id="district-sort" class="filter-select district-sort-select">
-            <option value="district_name-asc">Řadit: název A–Z</option>
-            <option value="district_name-desc">Řadit: název Z–A</option>
-            <option value="region_name-asc">Řadit: kraj A–Z</option>
-            <option value="patients-desc">Řadit: nejvíc pacientů</option>
-            <option value="pct_any_sensor-desc">Řadit: senzory, nejvíc</option>
-            <option value="pct_any_sensor-asc">Řadit: senzory, nejméně</option>
-            <option value="pct_pump-desc">Řadit: pumpy, nejvíc</option>
-            <option value="pct_pump-asc">Řadit: pumpy, nejméně</option>
-            <option value="clinics_total-desc">Řadit: nejvíc ambulancí</option>
+            <option value="district_name-asc">Název A–Z</option>
+            <option value="district_name-desc">Název Z–A</option>
+            <option value="region_name-asc">Kraj A–Z</option>
+            <option value="patients-desc">Nejvíc pacientů</option>
+            <option value="pct_any_sensor-desc">Nejvíc senzorů</option>
+            <option value="pct_any_sensor-asc">Nejméně senzorů</option>
+            <option value="pct_pump-desc">Nejvíc pump</option>
+            <option value="pct_pump-asc">Nejméně pump</option>
+            <option value="clinics_total-desc">Nejvíc ambulancí</option>
           </select>
           <button type="button" id="district-reset-filters" class="reset-filter-btn" hidden>
             Vymazat filtry
@@ -248,11 +275,9 @@
         </div>
 
         <p id="district-cohort-warning" class="cohort-warning" hidden>
-          <strong>Pozor při interpretaci:</strong> Kohorta <em>Všichni čistě na inzulinu</em> (67
-          823 osob v 77 okresech ze 68 109 v ČR; 286 bez okresu) zahrnuje vedle dospělých s T1D i
-          starší pacienty s diabetem 2. typu léčené pouze inzulinem bez neinzulinových antidiabetik,
-          kteří v roce 2025 z velké části nespadali do indikačních kritérií pro CGM či pumpu. Podíly
-          technologií jsou proto výrazně nižší než u samotného T1D.
+          <strong>Pozor:</strong> Všechny věky zahrnují i starší lidi s diabetem 2. typu léčené jen
+          inzulinem (67 823 osob v 77 okresech, dalších 286 bez okresu). V roce 2025 většinou
+          nesplňovali podmínky úhrady senzoru či pumpy, proto jsou podíly nižší než u samotného T1D.
         </p>
 
         <p id="district-benchmark-legend" class="district-benchmark-legend" hidden></p>

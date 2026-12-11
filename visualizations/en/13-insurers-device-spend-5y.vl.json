@@ -96,7 +96,7 @@
               "Blood glucose strips",
               "Other (needles, transmitters)"
             ],
-            "range": ["#0F766E", "#0072B2", "#D97706", "#64748B", "#CBD5E1"]
+            "range": ["#0072b2", "#009e73", "#b45309", "#6d28d9", "#a8adb4"]
           },
           "legend": {
             "orient": "top",
@@ -145,15 +145,14 @@
           "as": "mid_bln"
         },
         {
-          "calculate": "format(datum.czk_sum / 1000000000, '.2f') + 'B'",
+          "calculate": "format(datum.czk_sum / 1000000000, '.2f')",
           "as": "sensor_label"
         }
       ],
       "mark": {
         "type": "text",
-        "fontSize": 10.5,
-        "fontWeight": 700,
-        "color": "#ffffff"
+        "fontSize": 11,
+        "fontWeight": 700
       },
       "encoding": {
         "x": {
@@ -167,6 +166,13 @@
         "text": {
           "field": "sensor_label",
           "type": "nominal"
+        },
+        "color": {
+          "condition": {
+            "test": "contrast(scale('color', 'CGM/FGM sensors'), '#ffffff') >= contrast(scale('color', 'CGM/FGM sensors'), '#000000')",
+            "value": "#ffffff"
+          },
+          "value": "#000000"
         }
       }
     },
@@ -367,7 +373,7 @@
         "align": "left",
         "dx": -18,
         "dy": -14,
-        "fontSize": 10.5,
+        "fontSize": 11,
         "fontWeight": 600,
         "color": "#111827"
       },
@@ -391,11 +397,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

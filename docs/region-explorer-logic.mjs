@@ -1,15 +1,18 @@
 // Pure, DOM-free logic for the interactive Czech Region Explorer (`docs/region-explorer.mjs`).
 // Runs identically in browsers under strict CSP (zero unsafe-eval) and in Node unit tests.
+import { CATEGORICAL, DIVERGING, EMPTY, SEQUENTIAL, onFillInk } from "./chart-palette.mjs";
 import { compareNullableNum, normQuery, translateRegionName } from "./explorer-logic.mjs";
 
-export const REGION_SERIES_COLORS = [
-  "#0f766e",
-  "#0072B2",
-  "#b45309",
-  "#b8336a",
-  "#6d28d9",
-  "#475569",
-];
+// Selected regions take the shared series hues in fixed order, so the cap is the hue count:
+// a sixth line would repeat a colour and two regions would look like one.
+export const MAX_SELECTED_REGIONS = CATEGORICAL.length;
+
+/** Colour of the n-th selected region; the dark variant is tuned for the dark page. */
+export function regionSeriesColor(index, dark = false) {
+  const hue = CATEGORICAL[index];
+  if (!hue) return null;
+  return dark ? hue.dark : hue.light;
+}
 
 export const DEFAULT_SELECTED_REGIONS = ["CZ010", "CZ042", "CZ064", "CZ031"];
 
@@ -414,27 +417,36 @@ function lerpHex(hexA, hexB, t) {
   return `#${((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1)}`;
 }
 
+/** Walks a light-to-dark list of stops, so the map uses the same steps as the static charts. */
+function rampHex(stops, t) {
+  const clamped = Math.max(0, Math.min(1, t));
+  const pos = clamped * (stops.length - 1);
+  const i = Math.min(Math.floor(pos), stops.length - 2);
+  return lerpHex(stops[i], stops[i + 1], pos - i);
+}
+
 /**
  * Returns fill color and high-contrast label color for a Czech region polygon on the map.
- * Null (< 5 SDC) values render in neutral warm gray, never 0.
+ * Null (< 5 SDC) values render in the shared "no data" fill, never 0.
+ * Label ink is picked by contrast, so it stays readable on every step in both themes.
  */
-export function resolveMapFill(value, benchmark, metric) {
+export function resolveMapFill(value, benchmark, metric, dark = false) {
+  const mode = dark ? "dark" : "light";
   if (value === null || value === undefined || !Number.isFinite(Number(value))) {
-    return { fill: "#e5e7eb", ink: "#374151", suppressed: true };
+    const fill = EMPTY[mode];
+    return { fill, ink: onFillInk(fill), suppressed: true };
   }
+  let fill;
   if (metric.scaleMode === "diverging" && benchmark && benchmark > 0) {
     const relPct = ((value - benchmark) / benchmark) * 100;
     const clamped = Math.max(-35, Math.min(35, relPct));
-    const fill =
-      clamped < 0
-        ? lerpHex("#f5f4ef", "#0f766e", Math.abs(clamped) / 35)
-        : lerpHex("#f5f4ef", "#b45309", clamped / 35);
-    return { fill, ink: Math.abs(clamped) >= 19 ? "#ffffff" : "#0f172a", suppressed: false };
+    const [below, middle, above] = DIVERGING[mode];
+    fill = lerpHex(middle, clamped < 0 ? below : above, Math.abs(clamped) / 35);
+  } else {
+    const [lo, hi] = metric.domain || [0, 100];
+    fill = rampHex(SEQUENTIAL[mode], hi > lo ? (value - lo) / (hi - lo) : 0);
   }
-  const [lo, hi] = metric.domain || [0, 100];
-  const t = hi > lo ? (value - lo) / (hi - lo) : 0;
-  const fill = lerpHex("#e6f4f1", "#0f766e", t);
-  return { fill, ink: t >= 0.56 ? "#ffffff" : "#0f172a", suppressed: false };
+  return { fill, ink: onFillInk(fill), suppressed: false };
 }
 
 export function formatMetricValue(val, unit, locale = "cs") {
@@ -543,7 +555,7 @@ export const DEFAULT_METRIC_ID = "youth_pump";
 const VIEW_TO_PARAM = { map: "mapa", table: "tabulka" };
 const PARAM_TO_VIEW = { mapa: "map", tabulka: "table" };
 
-export function parseExplorerUrlState(params, { maxSelected = 6 } = {}) {
+export function parseExplorerUrlState(params, { maxSelected = MAX_SELECTED_REGIONS } = {}) {
   const out = {};
   const metricId = params.get("ukazatel");
   if (metricId && EXPLORER_METRICS.some((m) => m.id === metricId)) out.metricId = metricId;

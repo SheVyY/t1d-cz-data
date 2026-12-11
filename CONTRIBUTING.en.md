@@ -35,6 +35,7 @@ pnpm validate       # tests + coverage floor + TypeScript + Prettier (about 15 s
 - **Only when you change how raw ÚZIS, VZP or SÚKL registers are parsed:** run `pnpm refresh` (it downloads about 1.5 GB of official files into `.local/raw/`, roughly 750 MB for ÚZIS and VZP alone, at a polite pace and recomputes all 48 tables, the standards, the reports and the SVG charts). To check for source changes without downloading, use `pnpm probe:sources`.
 - **When you change a schema in `src/schemas-*.ts`:** run `pnpm export:standards` (it regenerates CSVW, `datapackage.json`, `catalog.dcat.jsonld`, Parquet, Excel and `data/SHA256SUMS`).
 - **When you change a chart in `visualizations/*.vl.json`:** run `pnpm render:charts`.
+- **When you add or move a chart:** list it in `visualizations/charts.json` (topic, chart form and why) and run `pnpm sync:docs`. The table in `visualizations/README.md` and the tab counts on the website are generated from it. A new chart takes the next free number.
 - **Live check of laws and external facts:** run `pnpm verify:sources` (it checks the current wording and the cited sections on `e-sbirka.gov.cz` and EUR-Lex, and the content of key external pages).
 - **Secret scan:** if you have `gitleaks` installed, you can run `pnpm scan:secrets` (optional; CI always runs it).
 

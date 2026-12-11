@@ -8,6 +8,8 @@ import * as vegaLite from "vega-lite";
 import { translateVegaLiteSpecToEn } from "../src/chart-i18n.ts";
 import { escapeXml } from "../src/text-format.ts";
 import { formatForRepo } from "../src/format-output.ts";
+import { loadChartCatalog } from "../src/chart-catalog.ts";
+import { DOMAIN, GRID, paletteConfig } from "../docs/chart-palette.mjs";
 
 const ROOT = process.cwd();
 const VIS_DIR = path.join(ROOT, "visualizations");
@@ -180,6 +182,7 @@ function injectEditorialFrame(
 
 async function renderSpecToSvg(
   file: string,
+  fixedWidth: number,
   vlSpec: VlSpecLike,
   loader: vega.Loader,
   lang: "cs" | "en"
@@ -189,36 +192,17 @@ async function renderSpecToSvg(
   // Publication width, warm paper background, and unified typography so standalone SVGs
   // stay compact (<= 880 px), untruncated, and legible in light/dark themes and print.
   const baseConfig = (vlSpec.config ?? {}) as Record<string, unknown>;
-  const fixedWidth = file.startsWith("25-")
-    ? 380
-    : file.startsWith("20-")
-      ? 420
-      : file.startsWith("22-")
-        ? 540
-        : file.startsWith("17-") ||
-            file.startsWith("18-") ||
-            file.startsWith("19-") ||
-            file.startsWith("21-") ||
-            file.startsWith("23-")
-          ? 550
-          : file.startsWith("02-") ||
-              file.startsWith("03-") ||
-              file.startsWith("05-") ||
-              file.startsWith("09-") ||
-              file.startsWith("10-") ||
-              file.startsWith("11-") ||
-              file.startsWith("13-") ||
-              file.startsWith("15-") ||
-              file.startsWith("16-")
-            ? 560
-            : 620;
   const { topLines, footerLines } = splitSubtitleAndFooter(vlSpec.title?.subtitle, lang);
   const wrappedTitleText = vlSpec.title?.text
     ? wrapEditorialLine(vlSpec.title.text, 62)
     : undefined;
+  // Only the figure's own heading is serif; panel titles inside the chart follow config.title (sans).
   const renderTitle = vlSpec.title
     ? {
         ...vlSpec.title,
+        font: PUBLICATION_SERIF,
+        fontSize: 15,
+        lineHeight: 20,
         text:
           wrappedTitleText && wrappedTitleText.length === 1
             ? wrappedTitleText[0]
@@ -232,12 +216,13 @@ async function renderSpecToSvg(
     padding: { left: 18, top: 22, right: 24, bottom: 14 },
     background: "#faf9f6",
     config: {
+      // Palette defaults first: a spec that names its own colours still wins.
+      ...paletteConfig(false),
       ...baseConfig,
       font: PUBLICATION_FONT,
       title: {
-        font: PUBLICATION_SERIF,
-        fontSize: 15,
-        lineHeight: 20,
+        font: PUBLICATION_FONT,
+        fontSize: 12.5,
         fontWeight: 600,
         color: "#111827",
         subtitleFont: PUBLICATION_FONT,
@@ -259,9 +244,9 @@ async function renderSpecToSvg(
       },
       axis: {
         ...((baseConfig.axis as Record<string, unknown>) ?? {}),
-        domainColor: "#b8b4a8",
-        tickColor: "#b8b4a8",
-        gridColor: "#e6e3da",
+        domainColor: DOMAIN.light,
+        tickColor: DOMAIN.light,
+        gridColor: GRID.light,
         labelColor: "#374151",
         titleColor: "#1f2937",
         labelFontSize: 11.2,
@@ -280,11 +265,6 @@ async function renderSpecToSvg(
       axisBand: {
         ...((baseConfig.axisBand as Record<string, unknown>) ?? {}),
         labelLimit: 260,
-      },
-      axisQuantitative: {
-        ...((baseConfig.axisQuantitative as Record<string, unknown>) ?? {}),
-        gridDash: [2, 3],
-        gridColor: "#e2dfd6",
       },
     },
   };
@@ -315,21 +295,29 @@ async function main() {
   await mkdir(VIS_EN_DIR, { recursive: true });
   await mkdir(SVG_EN_DIR, { recursive: true });
   const files = (await readdir(VIS_DIR)).filter((f) => f.endsWith(".vl.json")).sort();
+  // Widths come from the chart catalog; a spec missing there is an error, not a silent default.
+  const catalog = await loadChartCatalog(ROOT);
+  const widthOf = new Map(catalog.charts.map((c) => [`${c.file}.vl.json`, c.svgWidth]));
+  const missing = files.filter((f) => !widthOf.has(f));
+  if (missing.length) {
+    throw new Error(`${missing.join(", ")}: not in visualizations/charts.json`);
+  }
   const csLoader = createLocalRepoLoader(VIS_DIR);
   const enLoader = createLocalRepoLoader(VIS_EN_DIR);
 
   for (const file of files) {
+    const width = widthOf.get(file)!;
     const raw = await readFile(path.join(VIS_DIR, file), "utf8");
     const csSpec = JSON.parse(raw) as VlSpecLike;
 
-    const csSvg = await renderSpecToSvg(file, csSpec, csLoader, "cs");
+    const csSvg = await renderSpecToSvg(file, width, csSpec, csLoader, "cs");
     const outName = file.replace(/\.vl\.json$/, ".svg");
     await writeFile(path.join(SVG_DIR, outName), `${csSvg}\n`);
 
     const enSpec = translateVegaLiteSpecToEn(file, csSpec) as VlSpecLike;
     const enSpecPath = path.join(VIS_EN_DIR, file);
     await writeFile(enSpecPath, await formatForRepo(JSON.stringify(enSpec, null, 2), enSpecPath));
-    const enSvg = await renderSpecToSvg(file, enSpec, enLoader, "en");
+    const enSvg = await renderSpecToSvg(file, width, enSpec, enLoader, "en");
     await writeFile(path.join(SVG_EN_DIR, outName), `${enSvg}\n`);
 
     console.log(

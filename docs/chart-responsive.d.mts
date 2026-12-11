@@ -4,7 +4,6 @@ export function buildVegaEmbedOpts(opts: {
   formatLocale?: unknown;
   isDark?: boolean;
   font?: string;
-  serifFont?: string;
 }): any;
 export function adaptChartSpecForViewport(
   spec: any,
