@@ -28,7 +28,7 @@ git clone https://github.com/SheVyY/t1d-cz-data.git
 cd t1d-cz-data
 npm install -g pnpm@12.18.0
 pnpm install        # installs dependencies and turns on the local .githooks
-pnpm validate       # tests + coverage floor + TypeScript + Prettier (about 15 s, no raw data download)
+pnpm validate       # tests + coverage floor + TypeScript + Prettier + knip (about 15 s, no raw data download)
 ```
 
 - **To change code, tests, documentation, the website (`docs/`) or charts, you do not need the raw ÚZIS data.** The processed tables are in the repository, so `pnpm validate` and `pnpm render:charts` run offline right away.

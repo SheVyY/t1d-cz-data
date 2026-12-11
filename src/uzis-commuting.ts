@@ -16,7 +16,7 @@ import {
 import { regionName } from "./regions.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
 
-export type { CommutingCategory, DeviceCommutingDistrictRow } from "./commuting-sdc.ts";
+export type { DeviceCommutingDistrictRow } from "./commuting-sdc.ts";
 
 type Acc = {
   total: number;

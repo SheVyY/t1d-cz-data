@@ -1,11 +1,9 @@
 // Shared pure parameter validation, byte-budgeted pagination, and allowlisted JSON loading helpers.
 import type { StrictAllAgeSnapshot } from "./llms-txt.ts";
-import { norm, resolveSingleRegion } from "./mcp-geo.ts";
+import { resolveSingleRegion } from "./mcp-geo.ts";
 import { MCP_ALLOWED_FILES } from "./mcp-tool-defs.ts";
 import { DATA_PORTAL_URL } from "./portal-constants.ts";
 import { DATASET_SCHEMAS } from "./schemas.ts";
-
-export { norm };
 
 export type McpDataLoader = (filename: string) => Promise<unknown>;
 

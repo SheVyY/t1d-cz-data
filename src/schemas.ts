@@ -23,13 +23,7 @@ import { SPECIALTY_SCHEMAS } from "./schemas-specialties.ts";
 import { DEVICE_PRESCRIBING_SCHEMAS } from "./schemas-device-prescribing.ts";
 import { CDS_SUKL_SCHEMAS } from "./schemas-cds-sukl.ts";
 
-export type {
-  DatasetSpec,
-  FieldSpec,
-  FieldType,
-  ForeignKeySpec,
-  MissingValueSemantics,
-} from "./schema-types.ts";
+export type { DatasetSpec, FieldSpec, FieldType } from "./schema-types.ts";
 export { LICENSE_CC_BY_4, REPO_URL } from "./schema-types.ts";
 
 export const DATASET_SCHEMAS: readonly DatasetSpec[] = [

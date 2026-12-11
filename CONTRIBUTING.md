@@ -26,7 +26,7 @@ git clone https://github.com/SheVyY/t1d-cz-data.git
 cd t1d-cz-data
 npm install -g pnpm@12.18.0
 pnpm install        # nainstaluje závislosti a automaticky zapne lokální .githooks
-pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier (~15 s bez stahování surových dat)
+pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier + knip (~15 s bez stahování surových dat)
 ```
 
 - **K úpravě kódu, testů, dokumentace, webu (`docs/`) nebo grafů nepotřebujete stahovat surová data ÚZIS.** Zpracované tabulky jsou v repozitáři, takže `pnpm validate` i `pnpm render:charts` běží okamžitě offline.
