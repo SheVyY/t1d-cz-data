@@ -1,5 +1,5 @@
 {
-  "$comment": "Jediný seznam grafů. Pořadí = pořadí na webu (Obr. 1, 2, …). Z něj se generuje tabulka ve visualizations/README.md, počty v záložkách webu a šířky SVG (pnpm sync:docs, pnpm render:charts).",
+  "$comment": "Jediný seznam grafů. Pořadí = pořadí na webu (Obr. 1, 2, …). Z něj se generuje tabulka ve visualizations/README.md, počty v záložkách webu a šířky SVG (pnpm sync:docs, pnpm render:charts). Datová sada bez grafu patří do withoutChart s důvodem, hlídá to tests/web/chart-coverage.test.ts.",
   "topics": [
     { "id": "ndr", "cs": "Senzory, pumpy a věk", "en": "Sensors, Pumps & Age" },
     { "id": "pomucky", "cs": "Úhrady a pomůcky", "en": "Spend & Devices" },
@@ -260,6 +260,138 @@
       "featured": false,
       "status": "web",
       "svgWidth": 540
+    }
+  ],
+  "withoutChart": [
+    {
+      "resource": "vzp-diabetes-devices",
+      "status": "page",
+      "page": "pomucky.html",
+      "reason": "Katalog pomůcek s cenou a úhradou se prohledává podle názvu, proto tabulka s filtrem."
+    },
+    {
+      "resource": "vzp-reimbursement-changelog",
+      "status": "page",
+      "page": "pomucky.html",
+      "reason": "Změny úhrad se čtou po položkách a datech, jako seznam."
+    },
+    {
+      "resource": "t1d-ndr-by-district",
+      "status": "page",
+      "page": "okresy.html",
+      "reason": "Čtenář hledá svůj okres mezi 77, proto řaditelná tabulka. Mapa nebo seřazený graf přijde na řadu později."
+    },
+    {
+      "resource": "t1d-clinics-by-district",
+      "status": "page",
+      "page": "okresy.html",
+      "reason": "Počet pracovišť je sloupec v tabulce okresů vedle senzorů a pump."
+    },
+    {
+      "resource": "t1d-district-rates",
+      "status": "page",
+      "page": "okresy.html",
+      "reason": "Míry na 100 000 obyvatel doplňují tabulku okresů, samostatný graf by ji jen opakoval."
+    },
+    {
+      "resource": "t1d-hospitalizations-by-region",
+      "status": "planned",
+      "reason": "Kraje seřazené podle hospitalizací na 1 000 pacientů registru, s hodnotou za celou ČR jako srovnáním."
+    },
+    {
+      "resource": "sukl-insulin-dispensing-by-region",
+      "status": "planned",
+      "reason": "Kraje seřazené podle vydaných balení inzulinu na obyvatele za celé roky. Kraj je místo výdeje a počítají se všichni uživatelé inzulinu, nejen 1. typ."
+    },
+    {
+      "resource": "sukl-glucagon-dispensing-by-region",
+      "status": "planned",
+      "reason": "Kraje seřazené podle vydaných balení glukagonu na obyvatele, jen roky se všemi 12 měsíci."
+    },
+    {
+      "resource": "t1d-hospitalizations-intensive-care",
+      "status": "planned",
+      "reason": "Vývoj v čase: počet hospitalizací s JIP nebo ARO a průměrný počet dní intenzivní péče, každé ve vlastním panelu."
+    },
+    {
+      "resource": "t1d-hospitalizations-length-of-stay",
+      "status": "planned",
+      "reason": "Vývoj v čase: průměrná délka akutní hospitalizace podle typu zařízení."
+    },
+    {
+      "resource": "t1d-ndr-mortality-smr",
+      "status": "planned",
+      "reason": "Body s intervalem spolehlivosti a čárou na 1 podle věku a pohlaví, s pečlivým popisem, co poměr znamená."
+    },
+    {
+      "resource": "t1d-hospitalizations-by-age",
+      "status": "planned",
+      "reason": "Sloupce podle 5letých věkových pásem s podílem akutních příjmů."
+    },
+    {
+      "resource": "t1d-device-prescribing-by-region",
+      "status": "planned",
+      "reason": "Kraje seřazené podle předepsaných pump a senzorů na obyvatele. Kraj je místo předepisujícího, ne bydliště pacienta."
+    },
+    {
+      "resource": "t1d-devices-quarterly",
+      "status": "planned",
+      "reason": "Vývoj po čtvrtletích: pacienti se senzorem, pumpou a zásobníky podle věku."
+    },
+    {
+      "resource": "t1d-devices-monthly",
+      "status": "planned",
+      "reason": "Vývoj po měsících: vydaná balení a úhrady pomůcek podle kategorie."
+    },
+    {
+      "resource": "t1d-devices-e10",
+      "status": "planned",
+      "reason": "Vývoj po letech: pacienti s pomůckami vykázanými přímo s diagnózou E10, podle kategorie."
+    },
+    {
+      "resource": "t1d-insulins-e10",
+      "status": "planned",
+      "reason": "Vývoj po letech: pacienti s inzulinem a glukagonem vykázanými s diagnózou E10, podle skupiny inzulinu."
+    },
+    {
+      "resource": "t1d-insulins-by-age",
+      "status": "planned",
+      "reason": "Podíly typů inzulinu ve věkových skupinách, jako 100% sloupce nebo malé grafy vedle sebe."
+    },
+    {
+      "resource": "t1d-ndr-adjunct-therapy",
+      "status": "planned",
+      "reason": "Podíl pacientů s přídatnou léčbou (metformin, SGLT2i, GLP-1 RA) v čase."
+    },
+    {
+      "resource": "t1d-ndr-trends-by-sex",
+      "status": "planned",
+      "reason": "Dvě čáry, ženy a muži, s popisky přímo u čar: podíl senzorů a pump v čase."
+    },
+    {
+      "resource": "t1d-ndr-by-region-sex",
+      "status": "planned",
+      "reason": "Dva body na kraj, ženy a muži, spojené čarou: rozdíl v podílu senzorů a pump."
+    },
+    {
+      "resource": "t1d-ndr-onset-adoption-by-sex",
+      "status": "planned",
+      "reason": "Malé grafy pro dívky a chlapce: podíl dětí se senzorem a pumpou v roce prvního záznamu."
+    },
+    {
+      "resource": "t1d-ndr-onset-rates-by-age-sex",
+      "status": "planned",
+      "reason": "Malé grafy podle pohlaví: nové případy na 100 000 obyvatel podle věku, s intervalem spolehlivosti."
+    },
+    {
+      "resource": "t1d-diabetes-types-overview",
+      "status": "planned",
+      "reason": "Pár čísel nebo prostá tabulka: kolik pacientů a hospitalizací připadá na každý typ diabetu."
+    },
+    {
+      "resource": "t1d-clinics-sites",
+      "status": "planned",
+      "reason": "Mapa diabetologických pracovišť, aby šlo najít to nejbližší."
     }
   ]
 }
