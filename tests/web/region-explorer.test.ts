@@ -312,7 +312,7 @@ test("Region Explorer and chart tabs expose required WAI-ARIA tabpanel controls 
   assert.ok(rexJs.includes("sourceCheckbox.checked = true"));
 });
 
-test("explorer URL state survives a round trip and rejects anything unknown", () => {
+test("explorer URL state survives a round trip and rejects anything unknown", async () => {
   const parsed = parseExplorerUrlState(
     new URLSearchParams("ukazatel=youth_rate&pohled=mapa&kraje=cz064, CZ010,XX999,cz064&rok=2023")
   );
@@ -337,6 +337,16 @@ test("explorer URL state survives a round trip and rejects anything unknown", ()
     assert.equal(regionSeriesColor(i, true), CATEGORICAL[i]!.dark);
   }
   assert.equal(regionSeriesColor(MAX_SELECTED_REGIONS), null, "no generated sixth hue");
+  // The picker label states the cap in words; it must follow the palette, not a typed number.
+  for (const rel of ["docs/index.html", "docs/en/index.html"]) {
+    const html = await readFile(path.join(ROOT, rel), "utf8");
+    const cap = /<label for="rex-search"[^>]*>[^<]*\(max\.? (\d+)\)<\/label>/.exec(html)?.[1];
+    assert.equal(
+      Number(cap),
+      MAX_SELECTED_REGIONS,
+      `${rel}: picker label must say max ${MAX_SELECTED_REGIONS}`
+    );
+  }
 
   const params = new URLSearchParams("group=pump&ukazatel=old");
   writeExplorerUrlState(params, {
