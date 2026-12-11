@@ -116,8 +116,35 @@ test("an unreachable source ends the probe early and holds the refresh back", as
     "the probe has a time limit"
   );
   assert.doesNotMatch(text, /steps\.probe\.outputs\.changed == 'true'/, "gate on refresh_mode");
-  const gates = text.match(/if: steps\.probe\.outputs\.refresh_mode == 'run'/g) ?? [];
-  assert.ok(gates.length >= 5, `refresh steps wait for refresh_mode, found ${gates.length}`);
+  const gate =
+    "if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'";
+  const gates = text.split(gate).length - 1;
+  assert.ok(gates >= 6, `refresh steps wait for refresh_mode or a verified reuse, found ${gates}`);
+  const lone = /if: steps\.probe\.outputs\.refresh_mode == 'run'\n/g;
+  assert.doesNotMatch(text, lone, "no step skips the stale mode by gating on run alone");
+});
+
+test("a down server is replaced only by files checked offline, otherwise the run waits quietly", async () => {
+  const text = await read("refresh-data.yml");
+  const reuse =
+    /- name: [^\n]+\n\s+id: reuse\n\s+if: steps\.probe\.outputs\.refresh_mode == 'stale'\n/;
+  assert.match(text, reuse, "the reuse check runs only in stale mode");
+  assert.match(text, /node scripts\/check-reuse\.ts/);
+  assert.ok(
+    text.indexOf("id: raw_cache") < text.indexOf("id: reuse"),
+    "the cache is restored before its files are checked"
+  );
+  assert.match(text, /id: raw_cache\n\s+if: [^\n]*refresh_mode == 'stale'/, "stale mode restores");
+  // The probe's down list reaches the fetch and the PR text only after the check said ready.
+  const handOff =
+    /: \$\{\{ steps\.reuse\.outputs\.ready == 'true' && steps\.probe\.outputs\.down_hosts \|\| '' \}\}/g;
+  assert.equal(text.match(handOff)?.length, 2, "FETCH_UNREACHABLE_HOSTS and STALE_HOSTS");
+  assert.match(
+    text,
+    /git show FETCH_HEAD:data\/processed\/provenance\.json > \.local\/open-pr-provenance\.json/
+  );
+  assert.match(text, /--add-label "stale-source"/);
+  assert.match(text, /--remove-label "stale-source"/);
 });
 
 test("a repeated failure rewrites its issue instead of adding a comment every run", async () => {

@@ -168,20 +168,32 @@ export function fetchForce(
   };
 }
 
-export type RefreshMode = "run" | "defer" | "skip";
+export type RefreshMode = "run" | "stale" | "defer" | "skip";
 
 /**
  * Whether the download runs after the probe. Why defer: with a source down, the refresh got only
  * part of the files, failed and opened a second issue (11. 12. 2026). The change stays unpinned,
  * so the next check after the source answers again runs it. A person's force_refresh always runs.
+ *
+ * `stale`: a source that answers changed, and every down host serves only fixed files that main
+ * already publishes (`reusable`). The refresh then runs without the down hosts if their last
+ * verified files are still in the cache; the workflow checks that and otherwise waits as in defer.
+ * A full monthly run never goes stale: it exists to re-read every source.
  */
 export function refreshMode(o: {
   changed: boolean;
   full: boolean;
   manual: boolean;
   down: readonly string[];
+  /** Whether a source on a host that answers changed. */
+  changedUp?: boolean;
+  /** Hosts whose files can be reused while they are down (`reusableHosts`). */
+  reusable?: readonly string[];
 }): RefreshMode {
   if (o.manual) return "run";
   if (!o.changed && !o.full) return "skip";
-  return o.down.length > 0 ? "defer" : "run";
+  if (o.down.length === 0) return "run";
+  const reusable = o.reusable ?? [];
+  if (!o.full && o.changedUp && o.down.every((h) => reusable.includes(h))) return "stale";
+  return "defer";
 }

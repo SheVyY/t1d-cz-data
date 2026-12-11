@@ -4,16 +4,18 @@
 import { execFileSync } from "node:child_process";
 import { appendFile, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { ProvenanceSchema } from "../src/contracts.ts";
+import { ProvenanceSchema, SourcesCatalogSchema } from "../src/contracts.ts";
 import {
   diffSources,
   diffTable,
   renderRefreshSummary,
   staleYearTexts,
+  type StaleSource,
   type TableChange,
   tableWarnings,
 } from "../src/refresh-summary.ts";
 import { DATASET_SCHEMAS } from "../src/schemas.ts";
+import { parseHosts, sourcesOnHosts } from "../src/stale-reuse.ts";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join("data", "processed");
@@ -73,16 +75,30 @@ async function main() {
       }
     );
   });
-  await writeFile(bodyFile, renderRefreshSummary(sources, tables, stale));
+  // STALE_HOSTS: servers that did not answer, whose sources kept main's verified files.
+  const waitingHosts = parseHosts(process.env.STALE_HOSTS);
+  const catalog = SourcesCatalogSchema.parse(
+    JSON.parse(await readFile(path.join(ROOT, "sources.json"), "utf8"))
+  );
+  const waiting: StaleSource[] = sourcesOnHosts(catalog.sources, waitingHosts).flatMap((s) => {
+    const e = after.sources[s.id];
+    return e
+      ? [{ id: s.id, name: e.name, lastModified: e.lastModified, fetchedAt: e.fetchedAt }]
+      : [];
+  });
+  await writeFile(
+    bodyFile,
+    renderRefreshSummary(sources, tables, stale, { hosts: waitingHosts, sources: waiting })
+  );
   console.log(
-    `[summary] zdroje: ${sources.length}, tabulky CSV: ${tables.length}, grafy: ${charts ? "ano" : "ne"}, texty se starým rokem: ${stale.length}`
+    `[summary] zdroje: ${sources.length}, tabulky CSV: ${tables.length}, grafy: ${charts ? "ano" : "ne"}, texty se starým rokem: ${stale.length}, čeká na server: ${waiting.length}`
   );
   // A warning or an outdated year in a title needs a person, so the PR opens as a draft.
   const needsReview = stale.length > 0 || tableWarnings(tables).length > 0;
   if (process.env.GITHUB_OUTPUT) {
     await appendFile(
       process.env.GITHUB_OUTPUT,
-      `has_diff=${hasDiff}\nneeds_review=${needsReview}\n`
+      `has_diff=${hasDiff}\nneeds_review=${needsReview}\nstale_sources=${waiting.length}\n`
     );
   }
 }

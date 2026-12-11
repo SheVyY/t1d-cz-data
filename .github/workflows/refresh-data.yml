@@ -7,7 +7,9 @@ on:
   schedule:
     # Lehká kontrola každých 6 hodin (~1 minuta Actions, jen hlavičky): změnu u zdroje chytí do 6 hodin.
     # Plné stažení a přepočet se spustí pouze tehdy, když se některý zdroj skutečně změnil.
-    # Když některý zdroj neodpovídá, obnova počká na další kontrolu (refresh_mode z probe).
+    # Když některý server neodpovídá, obnova počká na další kontrolu (refresh_mode z probe). Výjimka
+    # je režim stale: soubory toho serveru jsou v cache a sedí s main, pak obnova poběží bez něj.
+    # Když to ověřit nejde, běh skončí stejně klidně jako odložený: bez chyby a bez issue o selhání.
     # Minuty mimo celou hodinu: GitHub plány na celou hodinu často odkládá o mnoho hodin.
     - cron: "17 */6 * * *"
     # Měsíční plná obnova (~40 minut, hlavně roční soubory SÚKL): pojistka pro zdroj, který opraví
@@ -39,6 +41,8 @@ jobs:
     permissions:
       contents: read
       issues: read
+      # Stale mode reads the open data PR's branch name (scripts/check-reuse.ts compares its files).
+      pull-requests: read
     env:
       FULL_REFRESH: ${{ inputs.force_refresh == true || github.event.schedule == '23 7 1 * *' }}
       # Manual force_refresh forces every non-pinned file ('all'); scheduled monthly cron uses
@@ -48,6 +52,7 @@ jobs:
     outputs:
       has_diff: ${{ steps.diff.outputs.has_diff }}
       needs_review: ${{ steps.diff.outputs.needs_review }}
+      stale_sources: ${{ steps.diff.outputs.stale_sources }}
       needs_narrative_update: ${{ steps.parity.outputs.needs_narrative_update }}
       watch: ${{ steps.probe.outputs.watch }}
       watch_issue: ${{ steps.watch_issue.outputs.number }}
@@ -90,7 +95,7 @@ jobs:
       # failed or timed-out run left the next one with a cold cache again.
       - name: Obnovit stažené zdroje z cache
         id: raw_cache
-        if: steps.probe.outputs.refresh_mode == 'run'
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.probe.outputs.refresh_mode == 'stale'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .local/raw
@@ -99,8 +104,37 @@ jobs:
             raw-registers-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-
             raw-registers-v3-
 
+      # Stale mode: a server is down while another source changed. Its last files may stand in only
+      # if they match the cache manifest, main and the open data PR; otherwise ready=false and every
+      # later step is skipped, so the run ends like a deferred one (no failure, no alert issue).
+      - name: Ověřit uložené soubory nedostupného serveru
+        id: reuse
+        if: steps.probe.outputs.refresh_mode == 'stale'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UNREACHABLE_HOSTS: ${{ steps.probe.outputs.down_hosts }}
+        run: |
+          # The open data PR may already hold newer files than main; reusing main's would roll them back.
+          if ! BRANCH=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 20 \
+            --json headRefName,isCrossRepository,author \
+            --jq '[.[] | select(.isCrossRepository == false and .author.login == "app/github-actions" and (.headRefName | startswith("data/refresh-")))] | .[0].headRefName // ""'); then
+            echo "[reuse] Otevřený datový PR nejde zjistit, obnova počká na server."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "$BRANCH" ]; then
+            mkdir -p .local
+            if ! git fetch --depth=1 origin "refs/heads/$BRANCH" \
+              || ! git show FETCH_HEAD:data/processed/provenance.json > .local/open-pr-provenance.json; then
+              echo "[reuse] Provenance z otevřeného PR $BRANCH nejde načíst, obnova počká na server."
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          node scripts/check-reuse.ts
+
       - name: Instalace Playwright Chromium pro generování OG karet (/tmp/pw)
-        if: steps.probe.outputs.refresh_mode == 'run'
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
         run: |
           mkdir -p /tmp/pw
           npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.65.2
@@ -108,13 +142,15 @@ jobs:
 
       - name: Stáhnout změněné zdroje a přepočítat data
         id: refresh
-        if: steps.probe.outputs.refresh_mode == 'run'
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
         # Below the job limit, so a slow run fails here and the cache save and the issue still run.
         timeout-minutes: ${{ env.FULL_REFRESH == 'true' && 75 || 45 }}
         env:
           # The restored cache would otherwise keep a file the probe saw change for up to 30 days.
           FETCH_FORCE: ${{ env.FORCE_MODE != '' && (steps.probe.outputs.changed_ids != '' && format('{0},{1}', env.FORCE_MODE, steps.probe.outputs.changed_ids) || env.FORCE_MODE) || steps.probe.outputs.changed_ids }}
           PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright
+          # Stale mode only: these servers send no request and keep main's verified files.
+          FETCH_UNREACHABLE_HOSTS: ${{ steps.reuse.outputs.ready == 'true' && steps.probe.outputs.down_hosts || '' }}
         run: pnpm refresh
 
       # Files are trusted on the next run only when their SHA-256 matches the manifest, so a cache
@@ -127,10 +163,10 @@ jobs:
           key: ${{ steps.raw_cache.outputs.cache-primary-key }}
 
       - name: Zformátovat výstupy
-        if: steps.probe.outputs.refresh_mode == 'run'
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
         run: pnpm format
       - name: Ověřit data, schémata, SDC, invarianty, typy a formátování (tvrdý gate)
-        if: steps.probe.outputs.refresh_mode == 'run'
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
         run: |
           mapfile -t CORE_TESTS < <(find tests -name '*.test.ts' ! -name 'narrative-parity.test.ts' ! -name 'chart-text-parity.test.ts' | sort)
           node --test "${CORE_TESTS[@]}" \
@@ -139,7 +175,7 @@ jobs:
 
       - name: Ověřit shodu ručních čísel v textech (při driftu otevřít koncept PR)
         id: parity
-        if: steps.probe.outputs.refresh_mode == 'run'
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
         run: |
           if node --test tests/quality/narrative-parity.test.ts tests/web/chart-text-parity.test.ts > parity-drift.txt 2>&1; then
             echo "needs_narrative_update=false" >> "$GITHUB_OUTPUT"
@@ -151,7 +187,9 @@ jobs:
 
       - name: Zjistit věcnou změnu dat a napsat popis PR
         id: diff
-        if: steps.probe.outputs.refresh_mode == 'run'
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
+        env:
+          STALE_HOSTS: ${{ steps.reuse.outputs.ready == 'true' && steps.probe.outputs.down_hosts || '' }}
         run: node scripts/refresh-summary.ts refresh-body.md
 
       - name: Nahrát ověřené výstupy pro izolovanou PR úlohu
@@ -220,6 +258,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEEDS_NARRATIVE: ${{ needs.build.outputs.needs_narrative_update }}
           NEEDS_REVIEW: ${{ needs.build.outputs.needs_review }}
+          STALE_SOURCES: ${{ needs.build.outputs.stale_sources }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -290,6 +329,13 @@ jobs:
               git push --force-with-lease -u origin "$BRANCH"
             fi
             gh pr edit "$BRANCH" --body "$PR_BODY"
+            # The label follows the newest body: it comes off once every server answered again.
+            if [ "${STALE_SOURCES:-0}" != "0" ]; then
+              gh label create "stale-source" --color "fbca04" --description "Zdroj neověřen, server neodpovídal" 2>/dev/null || true
+              gh pr edit "$BRANCH" --add-label "stale-source"
+            else
+              gh pr edit "$BRANCH" --remove-label "stale-source" 2>/dev/null || true
+            fi
             if [ "$DRAFT" = "true" ] || [ -n "$KEPT_FILES" ]; then
               gh pr ready --undo "$BRANCH" 2>/dev/null || true
             elif [ "$HAS_HUMAN_COMMITS" = "false" ]; then
@@ -312,6 +358,10 @@ jobs:
           )
           if [ "$DRAFT" = "true" ]; then
             PR_ARGS+=(--draft)
+          fi
+          if [ "${STALE_SOURCES:-0}" != "0" ]; then
+            gh label create "stale-source" --color "fbca04" --description "Zdroj neověřen, server neodpovídal" 2>/dev/null || true
+            PR_ARGS+=(--label "stale-source")
           fi
           for attempt in 1 2 3; do
             if gh pr create "${PR_ARGS[@]}"; then
