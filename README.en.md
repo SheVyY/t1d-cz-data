@@ -32,13 +32,13 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 
 ## Key findings
 
-> **Before citing:** Open Czech registers capture reimbursed care and claims (not `HbA1c`, `TIR`, or out-of-pocket purchases), and in the National Diabetes Register (`NR-18-01`) I isolate T1D via an insulin-only monotherapy cohort.
+> **Before citing:** Open Czech registers capture reimbursed care and claims (not `HbA1c`, `TIR`, or out-of-pocket purchases), and in the National Diabetes Register (`NR-18-01`) T1D is isolated via an insulin-only monotherapy cohort.
 
 <details>
 <summary>Five methodological caveats to know before citing</summary>
 
 1. **Claims do not equal full clinical reality:** open registers omit `HbA1c`, `TIR`, insurer prevention grants, and self-paid prescriptions (in Czechia, public SÚKL reimbursement for nasal glucagon Baqsimi is restricted to ages **4–18**, so adults 18+ self-pay except rare `§ 16` exceptions).
-2. **The National Diabetes Register (`NR-18-01`) does not separate T1D from T2D:** I anchor on insulin-only monotherapy (`ATC A10A` without `A10B` or fixed combinations `A10AE5*`). Ages 0–19 serve as a close T1D proxy, ages 20–39 in women include gestational diabetes (GDM), and ages 40+ increasingly include insulin-only T2D.
+2. **The National Diabetes Register (`NR-18-01`) does not separate T1D from T2D:** the dataset anchors on insulin-only monotherapy (`ATC A10A` without `A10B` or fixed combinations `A10AE5*`). Ages 0–19 serve as a close T1D proxy, ages 20–39 in women include gestational diabetes (GDM), and ages 40+ increasingly include insulin-only T2D.
 3. **Two views of the pediatric-to-adult transition (ages 14–25):** the cross-section (2020–2024) compares different birth cohorts, while the closed cohort (2018–2025) follows the same people during rapid reimbursement expansion. Both carry distinct biases (the register does not record citizenship or migration reasons), so read them side by side.
 4. **Registered care sites (814 total / 28 with a dedicated pediatric diabetology specialty) are not staffing capacity (FTE):** `NRPZS` registers many of the 48 Czech pediatric T1D centers in the [ČENDA pediatric registry](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (as of 12/2026) under general pediatrics, so 0 in a district does not imply absent pediatric care.
 5. **Never sum unique patients across rows** in device, insulin, procedure, or specialty (`t1d-patients-by-specialty`) tables (patients routinely switch sensors, combine basal and bolus insulins, or visit multiple clinical specialties within a year). CZK totals in `t1d-devices-by-insurer` are additive. Full rules and `< 5` privacy suppression live in [`METHODOLOGY.md`](./METHODOLOGY.md) and [`DATA_CARD.en.md`](./DATA_CARD.en.md).
@@ -47,7 +47,7 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 
 ### How many people live with type 1 diabetes in Czechia?
 
-Czech open registers do not publish a single clinically confirmed all-age T1D prevalence figure. Four separate sources (my strict therapy-history cohort in NDR at **34,294**, pure `E10` counts at diabetology clinics in ÚZIS `OIS-14-41` at **38,612**, ÚZIS presentation 12/2024, and the T1D Index / IDF Atlas at **34,000 / 33,205**) converge around **35,000 people** (an orientational range of roughly **32,000 to 42,000** spanning the cited point estimates with reserve for adults outside the strict therapy-history definition; not a statistical confidence interval).
+Czech open registers do not publish a single clinically confirmed all-age T1D prevalence figure. Four separate sources (the strict therapy-history cohort in NDR at **34,294**, pure `E10` counts at diabetology clinics in ÚZIS `OIS-14-41` at **38,612**, ÚZIS presentation 12/2024, and the T1D Index / IDF Atlas at **34,000 / 33,205**) converge around **35,000 people** (an orientational range of roughly **32,000 to 42,000** spanning the cited point estimates with reserve for adults outside the strict therapy-history definition; not a statistical confidence interval).
 
 Higher administrative counts under `E10` (`50,666` for code `13022`) also capture adults with insulin-treated type 2 diabetes coded under `E10`:
 

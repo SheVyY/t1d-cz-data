@@ -44,7 +44,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 - **Nová tabulka `t1d-ndr-mortality-smr` (2015–2025):** standardizovaný poměr úmrtnosti (SMR) přísné kohorty z `NR-18-01` vůči úmrtnostním tabulkám ČSÚ `OBY04BCR`, s 95% CI. Postup je v `METHODOLOGY.md`.
 - **Nová tabulka `t1d-hospitalizations-intensive-care` (`NR-23-01`, 2010–2025):** akutní případy s hlavní dg. `E10` a dny na JIP a ARO, celkem a po věkových pásmech. V roce 2025: 1 216 případů, 3 416 dnů.
 - **Nová tabulka `t1d-hospitalizations-length-of-stay` (`NR-04-09`, 2010–2025):** ošetřovací dny a průměrná délka pobytu, celkem, ve fakultních a v ostatních nemocnicích. V roce 2025: 3 494 případů, průměrně 4,7 dne.
-- **Ochrana malých buněk:** u obou nemocničních tabulek skrývám i dny skupin s `1–4` případy. V roce 2010 je věkové členění skryté celé.
+- **Ochrana malých buněk:** u obou nemocničních tabulek jsou skryté i dny skupin s `1–4` případy. V roce 2010 je věkové členění skryté celé.
 - **Hodnoty ostatních tabulek se nemění.** Čísla z `NR-04-09` nejsou totožná s `t1d-hospitalizations-e10` (`NR-05-01`), jde o jiný registr.
 
 ## 2026-12-09: Opravy z auditu dat a metodiky

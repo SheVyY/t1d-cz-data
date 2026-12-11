@@ -2,7 +2,7 @@
 
 # Jak se zapojit
 
-Tento projekt nevznikl jako sólo aktivita. Budu moc rád za každou věcnou připomínku, opravu dat, zpřesnění metodiky, novou vizualizaci nebo návrh dalšího oficiálního českého zdroje, ať už jste lékař, sestra, datový analytik, novinář, vývojář, pacient nebo rodič.
+Tento projekt nevznikl jako sólo aktivita. Pomůže každá věcná připomínka, oprava dat, zpřesnění metodiky, nová vizualizace nebo návrh dalšího oficiálního českého zdroje, ať už jste lékař, sestra, datový analytik, novinář, vývojář, pacient nebo rodič.
 
 ## 1. Jak začít podle toho, co chcete změnit
 

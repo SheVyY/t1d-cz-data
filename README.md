@@ -32,14 +32,14 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 
 ## Co data ukazují
 
-> **Před citováním:** Otevřené registry sledují vykázanou péči a úhrady (ne `HbA1c`, `TIR` ani soukromé doplatky) a v Národním diabetologickém registru (`NR-18-01`) odděluji T1D přes kohortu léčenou čistě inzulinem.
+> **Před citováním:** Otevřené registry sledují vykázanou péči a úhrady (ne `HbA1c`, `TIR` ani soukromé doplatky) a v Národním diabetologickém registru (`NR-18-01`) se T1D odděluje přes kohortu léčenou čistě inzulinem.
 
 <details>
 <summary>5 metodických omezení, která je dobré znát před citováním</summary>
 
 1. **Úhrady nejsou celá klinická realita:** chybí `HbA1c`, `TIR`, příspěvky z fondů prevence i recepty „hradí pacient“ (úhrada SÚKL u nosního glukagonu Baqsimi je v ČR omezena věkem **4–18 let**, takže dospělí 18+ jej kromě výjimek dle `§ 16` hradí sami).
-2. **Diabetologický registr (`NR-18-01`) neodděluje typ 1 od typu 2:** pracuji proto s lidmi léčenými **čistě inzulinem bez neinzulinových antidiabetik** (`ATC A10A` bez `A10B` vč. tablet a injekčních GLP-1 RA a bez `A10AE5*`). U dětí 0–19 let jde o těsný odhad T1D, u žen 20–39 let obsahuje část těhotenského diabetu (GDM) a od 40+ roste podíl T2D na inzulinu.
-3. **Dva pohledy na přechod do dospělosti (14–25 let):** průřez (2020–2024) srovnává různé ročníky, uzavřená kohorta (2018–2025) sleduje tytéž lidi v období rychlého rozmachu úhrad. Obojí má své zkreslení (registr neuvádí státní příslušnost ani důvody migrace), proto je uvádím vedle sebe.
+2. **Diabetologický registr (`NR-18-01`) neodděluje typ 1 od typu 2:** pracuje se proto s lidmi léčenými **čistě inzulinem bez neinzulinových antidiabetik** (`ATC A10A` bez `A10B` vč. tablet a injekčních GLP-1 RA a bez `A10AE5*`). U dětí 0–19 let jde o těsný odhad T1D, u žen 20–39 let obsahuje část těhotenského diabetu (GDM) a od 40+ roste podíl T2D na inzulinu.
+3. **Dva pohledy na přechod do dospělosti (14–25 let):** průřez (2020–2024) srovnává různé ročníky, uzavřená kohorta (2018–2025) sleduje tytéž lidi v období rychlého rozmachu úhrad. Obojí má své zkreslení (registr neuvádí státní příslušnost ani důvody migrace), proto jsou uvedené vedle sebe.
 4. **Počet registrovaných pracovišť (814 celkem / 28 s dětským oborem) není volná kapacita:** registr NRPZS vede část ze 48 dětských center [registru ČENDA](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (stav 12/2026) pod obecnou pediatrií (0 v okrese neznamená chybějící péči).
 5. **Unikátní pacienty v tabulkách pomůcek, inzulinů, výkonů a odborností (`t1d-patients-by-specialty`) nikdy nesčítejte přes řádky** (jeden člověk během roku běžně změní senzor, kombinuje bazální a bolusový inzulin nebo navštíví více lékařských oborů). Naopak korunové úhrady v `t1d-devices-by-insurer` sčítat lze. Plná pravidla a ochrana malých skupin (`< 5`) jsou v [`METHODOLOGY.md`](./METHODOLOGY.md) a [`DATA_CARD.md`](./DATA_CARD.md).
 
@@ -142,7 +142,7 @@ U dětí 0–19 let při prvním výskytu v `NR-18-01` (po očistném okně 2010
 
 - **4znakové akutní hospitalizace (`NR-04-40`, 2010–2025):** hospitalizací s kómatem `E10.0` ubylo z 867 na **118** a s mnohočetnými komplikacemi `E10.7` ze 2 757 na **280** (část poklesu nejspíš vysvětluje přesnější kódování nad 60 let; v roce 2010 připadalo 46,5 % případů `E10.0` na 60+). Hospitalizací s ketoacidózou (`E10.1`, DKA) naopak přibylo ze 771 na **971** v roce 2025 (z toho **395** u 0–19 let); jejich podíl na akutních `E10` vzrostl z 6,3 % na 27,8 % hlavně poklesem ostatních kategorií. Ketoacidóza s kómatem se kóduje jako `E10.0`, takže `E10.1` nezahrnuje všechny DKA a oba trendy je lepší číst spolu.
 - **Roční úhrady 7 pojišťoven (`NR-04-30`, 2021–2025):** nominální výdaje na pomůcky skupiny 05 (včetně T2D u proužků, glukometrů a části senzorů) vzrostly za čtyři roky o **48,3 %** z 1,81 na **2,68 mld. Kč** v běžných cenách (bez očištění o inflaci). Senzory CGM/FGM tvoří **1,48 mld. Kč** (55,0 %), sety k pumpám 372,6 mil. Kč (+43,7 % proti roku 2022), pumpy 313,4 mil. Kč (3 643 vykázaných hadičkových i ročně účtovaných náplasťových pump) a proužky klesly proti roku 2021 o 12,3 %.
-- **Srovnatelnost setů a podíly pojišťoven (2025):** růst setů uvádím až od roku 2022, protože v roce 2021 se část setů vykazovala paušály (60,2 mil. Kč v `other_diabetes`). Podíly úhrad: VZP ČR 62,7 %, ZPMV ČR 11,3 %, ČPZP 9,8 %, OZP 6,1 %, VoZP 5,7 %, RBP 3,1 %, ZPŠ 1,4 %. VZP má na úhradách za rok 2025 vyšší podíl (62,7 %) než na průměrném počtu pojištěnců za rok 2024 (56,7 % dle [hodnocení Ministerstva zdravotnictví](https://mzd.gov.cz/wp-content/uploads/2024/06/vz2024_hodnoceni.pdf)); příčina z dat nevyplývá, protože skupina 05 zahrnuje i lidi s cukrovkou 2. typu (proužky, glukometry, část senzorů) a složení pojištěnců se mezi pojišťovnami liší.
+- **Srovnatelnost setů a podíly pojišťoven (2025):** růst setů je uvedený až od roku 2022, protože v roce 2021 se část setů vykazovala paušály (60,2 mil. Kč v `other_diabetes`). Podíly úhrad: VZP ČR 62,7 %, ZPMV ČR 11,3 %, ČPZP 9,8 %, OZP 6,1 %, VoZP 5,7 %, RBP 3,1 %, ZPŠ 1,4 %. VZP má na úhradách za rok 2025 vyšší podíl (62,7 %) než na průměrném počtu pojištěnců za rok 2024 (56,7 % dle [hodnocení Ministerstva zdravotnictví](https://mzd.gov.cz/wp-content/uploads/2024/06/vz2024_hodnoceni.pdf)); příčina z dat nevyplývá, protože skupina 05 zahrnuje i lidi s cukrovkou 2. typu (proužky, glukometry, část senzorů) a složení pojištěnců se mezi pojišťovnami liší.
 - **Zlom v roce 2026:** [zákon č. 288/2025 Sb.](https://e-sbirka.gov.cz/sb/2025/288) od roku 2026 rozšiřuje úhrady senzorů i na dospělé s T2D (za podmínek své přílohy), takže rok 2026 nepůjde s rokem 2025 srovnávat 1:1.
 
 ![Roční úhrady 7 pojišťoven za diabetologické pomůcky sk. 05 (2021–2025)](./visualizations/svg/13-insurers-device-spend-5y.svg)
@@ -159,7 +159,7 @@ Všech **27 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`vi
 
 Pro jazykové modely je připravený strojový souhrn **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), publikovaný na `https://data.sjednickou.cz/llms.txt`): všech 48 tabulek, ověřená hlavní čísla, metodická pravidla a přímé odkazy na Parquet, JSON, DCAT a `SHA256SUMS`.
 
-Veřejný MCP server pro AI asistenty připravím, pokud o něj bude zájem. Stačí se ozvat v [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
+Veřejný MCP server pro AI asistenty vznikne, pokud o něj bude zájem. Stačí se ozvat v [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
 
 ## Repozitář, 48 tabulek a dokumentace
 
