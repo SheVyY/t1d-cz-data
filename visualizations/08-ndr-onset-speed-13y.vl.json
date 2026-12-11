@@ -135,7 +135,7 @@
               "Pumpa v roce 1. záznamu (Y0)",
               "Pumpa v dalším roce (Y+1)"
             ],
-            "range": ["#0072B2", "#0072B2", "#009E73", "#009E73"]
+            "range": ["#0072b2", "#0072b2", "#b45309", "#b45309"]
           },
           "legend": {
             "orient": "top",
@@ -221,7 +221,7 @@
           "type": "nominal",
           "scale": {
             "domain": ["Senzor", "Pumpa"],
-            "range": ["#0072B2", "#009E73"]
+            "range": ["#0072b2", "#b45309"]
           },
           "legend": null
         },
@@ -247,7 +247,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

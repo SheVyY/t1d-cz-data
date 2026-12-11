@@ -93,7 +93,7 @@
           "title": null,
           "scale": {
             "domain": ["Senzory CGM/FGM (%)", "Inzulinové pumpy (%)"],
-            "range": ["#0072B2", "#B45309"]
+            "range": ["#0072b2", "#b45309"]
           },
           "legend": null
         },
@@ -141,7 +141,7 @@
           "type": "nominal",
           "scale": {
             "domain": ["Senzory CGM/FGM (%)", "Inzulinové pumpy (%)"],
-            "range": ["#0072B2", "#B45309"]
+            "range": ["#0072b2", "#b45309"]
           },
           "legend": null
         },
@@ -182,7 +182,7 @@
         "dy": 9,
         "fontSize": 10.5,
         "fontWeight": 600,
-        "color": "#0072B2"
+        "color": "#374151"
       },
       "encoding": {
         "x": { "field": "year", "type": "ordinal" },
@@ -212,27 +212,18 @@
         "dx": 9,
         "fontSize": 11.5,
         "fontWeight": 700,
-        "clip": false
+        "clip": false,
+        "color": "#1f2937"
       },
       "encoding": {
         "x": { "field": "year", "type": "ordinal" },
         "y": { "field": "podil", "type": "quantitative" },
-        "text": { "field": "end_label", "type": "nominal" },
-        "color": {
-          "field": "serie",
-          "type": "nominal",
-          "scale": {
-            "domain": ["Senzory CGM/FGM (%)", "Inzulinové pumpy (%)"],
-            "range": ["#0072B2", "#B45309"]
-          },
-          "legend": null
-        }
+        "text": { "field": "end_label", "type": "nominal" }
       }
     }
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

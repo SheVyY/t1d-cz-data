@@ -159,7 +159,7 @@
                   "Insulin pump (women)",
                   "Insulin pump (men)"
                 ],
-                "range": ["#B8336A", "#0072B2", "#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2", "#b5226d", "#0072b2"]
               },
               "legend": {
                 "orient": "top",
@@ -255,7 +255,7 @@
               "type": "nominal",
               "scale": {
                 "domain": ["Women", "Men"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               },
               "legend": null
             },
@@ -404,7 +404,7 @@
               "title": null,
               "scale": {
                 "domain": ["Women", "Men"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               },
               "legend": {
                 "orient": "top",
@@ -444,11 +444,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

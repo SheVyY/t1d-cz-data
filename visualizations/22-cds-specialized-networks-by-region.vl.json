@@ -85,7 +85,7 @@
           "title": null,
           "scale": {
             "domain": ["0 (chybí v kraji)", "1–2 pracoviště", "3 a více pracovišť"],
-            "range": ["#e7e5e0", "#3898d4", "#0072B2"]
+            "range": ["#e7e5e0", "#4293cf", "#003658"]
           },
           "legend": {
             "orient": "top",
@@ -137,10 +137,10 @@
         },
         "color": {
           "condition": {
-            "test": "datum.sites_count >= 3",
+            "test": "contrast(scale('color', datum.coverage_tier), '#ffffff') >= contrast(scale('color', datum.coverage_tier), '#000000')",
             "value": "#ffffff"
           },
-          "value": "#111827"
+          "value": "#000000"
         }
       }
     }

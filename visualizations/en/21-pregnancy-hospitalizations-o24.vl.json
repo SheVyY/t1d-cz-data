@@ -100,7 +100,7 @@
               "title": null,
               "scale": {
                 "domain": ["O24.0 Pre-existing T1D total", "O24.0 With surgery"],
-                "range": ["#B8336A", "#64748B"]
+                "range": ["#b5226d", "#b5226d"]
               },
               "legend": {
                 "orient": "top",
@@ -264,7 +264,7 @@
           "title": null,
           "scale": {
             "domain": ["O24.4 Gestational DM total", "O24.4 With surgery"],
-            "range": ["#0072B2", "#64748B"]
+            "range": ["#0072b2", "#0072b2"]
           },
           "legend": {
             "orient": "top",
@@ -328,11 +328,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

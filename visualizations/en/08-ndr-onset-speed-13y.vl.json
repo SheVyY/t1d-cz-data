@@ -181,7 +181,7 @@
               "Pump in onset year (Y0)",
               "Pump by next year (Y+1)"
             ],
-            "range": ["#0072B2", "#0072B2", "#009E73", "#009E73"]
+            "range": ["#0072b2", "#0072b2", "#b45309", "#b45309"]
           },
           "legend": {
             "orient": "top",
@@ -290,7 +290,7 @@
           "type": "nominal",
           "scale": {
             "domain": ["Sensor", "Pump"],
-            "range": ["#0072B2", "#009E73"]
+            "range": ["#0072b2", "#b45309"]
           },
           "legend": null
         },
@@ -331,11 +331,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

@@ -34,7 +34,7 @@
       },
       "mark": {
         "type": "rect",
-        "color": "#0F766E",
+        "color": "#0072b2",
         "opacity": 0.09
       },
       "encoding": {
@@ -72,7 +72,7 @@
         "dy": -29,
         "fontSize": 10,
         "fontWeight": 600,
-        "color": "#0F766E"
+        "color": "#374151"
       },
       "encoding": {
         "x": {
@@ -154,7 +154,7 @@
           "title": null,
           "scale": {
             "domain": ["Broad / incl. T2D", "Strict T1D estimate (~35k)", "Youth 0–19"],
-            "range": ["#94A3B8", "#0F766E", "#0072B2"]
+            "range": ["#a8adb4", "#0072b2", "#b45309"]
           },
           "legend": null
         },
@@ -544,7 +544,7 @@
         "dx": 6,
         "fontSize": 11,
         "fontWeight": 700,
-        "color": "#0F766E"
+        "color": "#1f2937"
       },
       "encoding": {
         "y": {
@@ -568,9 +568,6 @@
       "stroke": null
     },
     "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937",
       "labelLimit": 320
     }
   }

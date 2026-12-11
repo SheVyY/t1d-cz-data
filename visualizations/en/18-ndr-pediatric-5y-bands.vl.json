@@ -83,7 +83,7 @@
           "title": null,
           "scale": {
             "domain": ["0–4 yrs (preschool)", "5–9 yrs", "10–14 yrs", "15–19 yrs"],
-            "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
           },
           "legend": {
             "orient": "top",
@@ -192,7 +192,7 @@
               "title": null,
               "scale": {
                 "domain": ["0–4 yrs (preschool)", "5–9 yrs", "10–14 yrs", "15–19 yrs"],
-                "range": ["#C2410C", "#0072B2", "#0F766E", "#64748B"]
+                "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
               }
             },
             "strokeDash": {
@@ -275,11 +275,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

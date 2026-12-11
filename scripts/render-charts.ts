@@ -9,6 +9,7 @@ import { translateVegaLiteSpecToEn } from "../src/chart-i18n.ts";
 import { escapeXml } from "../src/text-format.ts";
 import { formatForRepo } from "../src/format-output.ts";
 import { loadChartCatalog } from "../src/chart-catalog.ts";
+import { DOMAIN, GRID, paletteConfig } from "../docs/chart-palette.mjs";
 
 const ROOT = process.cwd();
 const VIS_DIR = path.join(ROOT, "visualizations");
@@ -211,6 +212,8 @@ async function renderSpecToSvg(
     padding: { left: 18, top: 22, right: 24, bottom: 14 },
     background: "#faf9f6",
     config: {
+      // Palette defaults first: a spec that names its own colours still wins.
+      ...paletteConfig(false),
       ...baseConfig,
       font: PUBLICATION_FONT,
       title: {
@@ -238,9 +241,9 @@ async function renderSpecToSvg(
       },
       axis: {
         ...((baseConfig.axis as Record<string, unknown>) ?? {}),
-        domainColor: "#b8b4a8",
-        tickColor: "#b8b4a8",
-        gridColor: "#e6e3da",
+        domainColor: DOMAIN.light,
+        tickColor: DOMAIN.light,
+        gridColor: GRID.light,
         labelColor: "#374151",
         titleColor: "#1f2937",
         labelFontSize: 11.2,
@@ -259,11 +262,6 @@ async function renderSpecToSvg(
       axisBand: {
         ...((baseConfig.axisBand as Record<string, unknown>) ?? {}),
         labelLimit: 260,
-      },
-      axisQuantitative: {
-        ...((baseConfig.axisQuantitative as Record<string, unknown>) ?? {}),
-        gridDash: [2, 3],
-        gridColor: "#e2dfd6",
       },
     },
   };

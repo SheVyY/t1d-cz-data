@@ -85,7 +85,7 @@
           "title": "Věk:",
           "scale": {
             "domain": ["0-9", "10-19", "20-29", "30-39"],
-            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+            "range": ["#98c3e8", "#4293cf", "#096399", "#003658"]
           },
           "legend": { "orient": "top", "direction": "horizontal" }
         },
@@ -147,7 +147,7 @@
           "title": "Věk:",
           "scale": {
             "domain": ["0-9", "10-19", "20-29", "30-39"],
-            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+            "range": ["#98c3e8", "#4293cf", "#096399", "#003658"]
           },
           "legend": null
         },
@@ -166,7 +166,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

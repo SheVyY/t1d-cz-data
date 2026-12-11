@@ -42,7 +42,8 @@ export interface MetricSeriesBundle {
   regions: RegionSeriesItem[];
 }
 
-export const REGION_SERIES_COLORS: string[];
+export const MAX_SELECTED_REGIONS: number;
+export function regionSeriesColor(index: number, dark?: boolean): string | null;
 export const DEFAULT_SELECTED_REGIONS: string[];
 export const REGION_ABBR_CS: Record<string, string>;
 export const REGION_ABBR_EN: Record<string, string>;
@@ -84,7 +85,8 @@ export function buildCzMapPaths(
 export function resolveMapFill(
   value: number | null,
   benchmark: number | null,
-  metric: ExplorerMetricDef
+  metric: ExplorerMetricDef,
+  dark?: boolean
 ): { fill: string; ink: string; suppressed: boolean };
 export function formatMetricValue(
   val: number | null,

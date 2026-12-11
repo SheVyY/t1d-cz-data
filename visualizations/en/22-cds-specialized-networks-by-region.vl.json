@@ -100,7 +100,7 @@
           "title": null,
           "scale": {
             "domain": ["0 (absent in region)", "1–2 sites", "3+ sites"],
-            "range": ["#e7e5e0", "#3898d4", "#0072B2"]
+            "range": ["#e7e5e0", "#4293cf", "#003658"]
           },
           "legend": {
             "orient": "top",
@@ -168,10 +168,10 @@
         },
         "color": {
           "condition": {
-            "test": "datum.sites_count >= 3",
+            "test": "contrast(scale('color', datum.coverage_tier), '#ffffff') >= contrast(scale('color', datum.coverage_tier), '#000000')",
             "value": "#ffffff"
           },
-          "value": "#111827"
+          "value": "#000000"
         }
       }
     }

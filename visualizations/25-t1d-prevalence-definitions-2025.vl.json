@@ -25,7 +25,7 @@
   "layer": [
     {
       "data": { "values": [{ "lo": 32000, "hi": 42000 }] },
-      "mark": { "type": "rect", "color": "#0F766E", "opacity": 0.09 },
+      "mark": { "type": "rect", "color": "#0072b2", "opacity": 0.09 },
       "encoding": {
         "x": {
           "field": "lo",
@@ -53,7 +53,7 @@
         "dy": -29,
         "fontSize": 10,
         "fontWeight": 600,
-        "color": "#0F766E"
+        "color": "#374151"
       },
       "encoding": {
         "x": { "field": "mid", "type": "quantitative" },
@@ -99,7 +99,7 @@
           "title": null,
           "scale": {
             "domain": ["Široké / vč. T2D", "Přísný odhad T1D (~35 tis.)", "Děti 0–19 let"],
-            "range": ["#94A3B8", "#0F766E", "#0072B2"]
+            "range": ["#a8adb4", "#0072b2", "#b45309"]
           },
           "legend": null
         },
@@ -273,7 +273,7 @@
         "dx": 6,
         "fontSize": 11,
         "fontWeight": 700,
-        "color": "#0F766E"
+        "color": "#1f2937"
       },
       "encoding": {
         "y": { "field": "definice", "type": "nominal" },
@@ -286,9 +286,6 @@
     "background": "transparent",
     "view": { "stroke": null },
     "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937",
       "labelLimit": 320
     }
   }

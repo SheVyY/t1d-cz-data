@@ -133,7 +133,7 @@
               "E10.7 Multiple complications",
               "E10.0 Coma"
             ],
-            "range": ["#C2410C", "#0072B2", "#64748B", "#7C3AED"]
+            "range": ["#b45309", "#0072b2", "#009e73", "#6d28d9"]
           },
           "legend": {
             "orient": "top",
@@ -212,11 +212,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

@@ -2,27 +2,12 @@
 // Clones specs immutably so full-resolution desktop specs stay intact for 2x PNG export.
 export { attachChartTapReadout, fitSvgTextsToViewport } from "./chart-touch.mjs";
 import { charsForWidth, wrapLabelExpr, wrapLabelLines } from "./chart-label-wrap.mjs";
+import { darkenSpec, labelHalo } from "./chart-dark.mjs";
+import { DOMAIN, GRID, INK, paletteConfig } from "./chart-palette.mjs";
 
 // Phones get at least 11px text everywhere (WCAG-friendly reading size on 360px screens).
 const COMPACT_MIN_FONT = 11;
 const COMPACT_LINE_HEIGHT = 13;
-
-const DARK_INK_SWAP = new Map([
-  ["#111827", "#e9f0f2"],
-  ["#1e293b", "#dce6eb"],
-  ["#16181d", "#e9f0f2"],
-  ["#1f2937", "#dce6eb"],
-  ["#334155", "#c0ced5"],
-  ["#374151", "#c0ced5"],
-  ["#475569", "#a4b5be"],
-  ["#4b5563", "#a4b5be"],
-  ["#5d6470", "#98acb6"],
-  ["#64748b", "#8fa4af"],
-  ["#0f766e", "#52ccb3"],
-  ["#0072b2", "#56b4e9"],
-  ["#b45309", "#f6ad55"],
-  ["#b8336a", "#f472b6"],
-]);
 
 function deepClone(obj) {
   if (typeof structuredClone === "function") return structuredClone(obj);
@@ -61,71 +46,6 @@ function isMapNode(node) {
     return node.layer.some((l) => l.mark === "geoshape" || l.mark?.type === "geoshape");
   }
   return false;
-}
-
-function adaptDarkMark(node) {
-  if (!node || typeof node !== "object") return;
-  if (node.title && typeof node.title === "object") {
-    if (typeof node.title.color === "string") {
-      const mapped = DARK_INK_SWAP.get(node.title.color.toLowerCase());
-      if (mapped) node.title.color = mapped;
-    } else {
-      node.title.color = "#e9f0f2";
-    }
-  }
-  const mark = node.mark;
-  if (mark && typeof mark === "object") {
-    const mType = mark.type;
-    if (mType === "geoshape" && typeof mark.stroke === "string") {
-      if (mark.stroke.toLowerCase() === "#ffffff" || mark.stroke.toLowerCase() === "#faf9f6") {
-        mark.stroke = "#0b141a";
-      }
-    }
-    // Light highlight bands (e.g. 2020-21) would glare on the dark canvas and hide the lines under them.
-    if (
-      mType === "rect" &&
-      typeof mark.color === "string" &&
-      mark.color.toLowerCase() === "#e2e8f0"
-    ) {
-      node.mark = { ...mark, color: "#64748b", opacity: 0.35 };
-    }
-    if (mType === "text" || mType === "rule" || mType === "line" || mType === "point") {
-      // Keep dark ink inside light choropleth polygons (#0f172a), but invert outside Prague callout labels in dark mode.
-      const isPragueCallout =
-        Array.isArray(node.transform) &&
-        node.transform.some(
-          (t) => typeof t?.filter === "string" && t.filter.includes("=== 'CZ010'")
-        );
-      if (
-        isPragueCallout &&
-        typeof mark.color === "string" &&
-        mark.color.toLowerCase() === "#0f172a"
-      ) {
-        mark.color = "#e9f0f2";
-      }
-      if (typeof mark.color === "string") {
-        const mapped = DARK_INK_SWAP.get(mark.color.toLowerCase());
-        if (mapped) mark.color = mapped;
-      }
-      if (typeof mark.fill === "string") {
-        const mapped = DARK_INK_SWAP.get(mark.fill.toLowerCase());
-        if (mapped) mark.fill = mapped;
-      }
-      if (typeof mark.stroke === "string") {
-        const mapped = DARK_INK_SWAP.get(mark.stroke.toLowerCase());
-        if (mapped) mark.stroke = mapped;
-      }
-    }
-  }
-}
-
-function swapConfigInk(cfg) {
-  for (const [k, v] of Object.entries(cfg)) {
-    if (typeof v === "string") {
-      const mapped = DARK_INK_SWAP.get(v.toLowerCase());
-      if (mapped && /color$/i.test(k)) cfg[k] = mapped;
-    } else if (v && typeof v === "object") swapConfigInk(v);
-  }
 }
 
 // Phone-only fixes for labels that are wider than the shape they sit on. Edited on the clone only,
@@ -242,40 +162,19 @@ function stackCompactLabels(node, fields) {
 function haloMapWhiteLabels(node) {
   if (!isMapNode(node) || !Array.isArray(node.layer)) return;
   node.layer = node.layer.flatMap((layer) => {
-    const mark = layer.mark;
-    if (typeof mark !== "object" || mark.type !== "text") return [layer];
-    if (String(mark.color).toLowerCase() !== "#ffffff") return [layer];
-    const halo = {
-      ...mark,
-      color: "#0f172a",
-      stroke: "#0f172a",
-      strokeWidth: 2.5,
-      strokeJoin: "round",
-    };
-    return [{ ...layer, mark: halo, encoding: { ...layer.encoding, tooltip: null } }, layer];
+    const halo = labelHalo(layer);
+    return halo ? [halo, layer] : [layer];
   });
 }
 
 function adaptNodeEncoding(
   node,
-  { isCompact, isDark, mountWidth, yLabelLimit, plotAvail, inLayer = false }
+  { isCompact, mountWidth, yLabelLimit, plotAvail, inLayer = false }
 ) {
   if (!node || typeof node !== "object") return;
-  if (isDark) adaptDarkMark(node);
 
   const enc = node.encoding;
   if (enc && typeof enc === "object") {
-    // Dark-mode neutral stroke/color scales inside lines/bars where slate grays blend into dark canvas.
-    if (isDark && enc.color?.scale?.range && Array.isArray(enc.color.scale.range)) {
-      enc.color.scale.range = enc.color.scale.range.map((c) => {
-        if (typeof c !== "string") return c;
-        const low = c.toLowerCase();
-        if (low === "#334155" || low === "#475569") return "#94a3b8";
-        if (low === "#1f2937" || low === "#111827" || low === "#1e293b") return "#cbd5e1";
-        return c;
-      });
-    }
-
     if (isCompact) {
       // Move legends below chart in 1 clean column so plot keeps full width on phones.
       for (const ch of ["color", "strokeDash", "shape", "size", "fill", "opacity"]) {
@@ -395,7 +294,6 @@ function adaptNodeEncoding(
     for (const layer of node.layer) {
       adaptNodeEncoding(layer, {
         isCompact,
-        isDark,
         mountWidth,
         yLabelLimit,
         plotAvail,
@@ -407,7 +305,6 @@ function adaptNodeEncoding(
     for (const child of node.vconcat) {
       adaptNodeEncoding(child, {
         isCompact,
-        isDark,
         mountWidth,
         yLabelLimit,
         plotAvail,
@@ -419,7 +316,6 @@ function adaptNodeEncoding(
     for (const child of node.hconcat) {
       adaptNodeEncoding(child, {
         isCompact,
-        isDark,
         mountWidth,
         yLabelLimit,
         plotAvail,
@@ -470,11 +366,13 @@ export function buildVegaEmbedOpts({
   font,
   serifFont,
 }) {
-  const ink = isDark ? "#e9f0f2" : "#111827";
-  const inkSub = isDark ? "#c0ced5" : "#374151";
-  const inkMuted = isDark ? "#98acb6" : "#4b5563";
-  const grid = isDark ? "#253844" : "#e6e3da";
-  const domain = isDark ? "#354e5e" : "#b8b4a8";
+  const tone = (pair) => (isDark ? pair.dark : pair.light);
+  const inkOf = (light) => tone(INK.find((pair) => pair.light === light));
+  const ink = inkOf("#111827");
+  const inkSub = inkOf("#374151");
+  const inkMuted = inkOf("#4b5563");
+  const grid = tone(GRID);
+  const domain = tone(DOMAIN);
 
   return {
     actions: false,
@@ -483,6 +381,7 @@ export function buildVegaEmbedOpts({
     ...(expressionInterpreter ? { expr: expressionInterpreter } : {}),
     formatLocale,
     config: {
+      ...paletteConfig(isDark),
       background: "transparent",
       font,
       view: { stroke: null },
@@ -528,16 +427,13 @@ export function buildVegaEmbedOpts({
       axisBand: {
         labelLimit: 240,
       },
-      axisQuantitative: {
-        gridDash: [2, 3],
-        gridColor: grid,
-      },
     },
   };
 }
 
 export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } = {}) {
-  const clone = deepClone(spec);
+  // Darkened first, so every later phone tweak and the map halo work on the colours that render.
+  const clone = isDark ? darkenSpec(deepClone(spec)) : deepClone(spec);
   delete clone.title;
   clone.background = "transparent";
 
@@ -551,7 +447,7 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
     ? Math.max(120, safeW - yLabelLimit - 34)
     : Math.max(180, safeW - 64);
 
-  adaptNodeEncoding(clone, { isCompact, isDark, mountWidth: safeW, yLabelLimit, plotAvail });
+  adaptNodeEncoding(clone, { isCompact, mountWidth: safeW, yLabelLimit, plotAvail });
   if (isCompact) {
     if (clone.usermeta?.compactRefLabels === "top") pinRefLabelsToTop(clone);
     const stacked = clone.usermeta?.compactStackLabels;
@@ -564,9 +460,6 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
       clone.usermeta = { ...clone.usermeta, wrapRowsChars: charsForWidth(yLabelLimit) };
     }
   }
-  // The spec's own axis/legend ink is dark slate and would beat the dark theme config.
-  if (isDark && clone.config) swapConfigInk(clone.config);
-
   if (isVconcat) {
     const hasMaps = clone.vconcat.some(isMapNode);
     if (isCompact && hasMaps) {

@@ -152,7 +152,7 @@
               "title": null,
               "scale": {
                 "domain": ["Women (n = 151)", "Men (n = 174)"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               }
             }
           }
@@ -195,7 +195,7 @@
               "title": null,
               "scale": {
                 "domain": ["Women (n = 151)", "Men (n = 174)"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               },
               "legend": {
                 "orient": "top",
@@ -289,7 +289,8 @@
             "dx": 8,
             "fontSize": 11,
             "fontWeight": 700,
-            "clip": false
+            "clip": false,
+            "color": "#1f2937"
           },
           "encoding": {
             "x": {
@@ -302,10 +303,6 @@
             },
             "text": {
               "field": "sensor_end_label",
-              "type": "nominal"
-            },
-            "color": {
-              "field": "pohlavi_kohorta",
               "type": "nominal"
             }
           }
@@ -361,7 +358,7 @@
               "title": null,
               "scale": {
                 "domain": ["Women (n = 151)", "Men (n = 174)"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               }
             }
           }
@@ -404,7 +401,7 @@
               "title": null,
               "scale": {
                 "domain": ["Women (n = 151)", "Men (n = 174)"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               }
             },
             "strokeDash": {
@@ -488,7 +485,8 @@
             "dx": 8,
             "fontSize": 11,
             "fontWeight": 700,
-            "clip": false
+            "clip": false,
+            "color": "#1f2937"
           },
           "encoding": {
             "x": {
@@ -502,10 +500,6 @@
             "text": {
               "field": "pump_end_label",
               "type": "nominal"
-            },
-            "color": {
-              "field": "pohlavi_kohorta",
-              "type": "nominal"
             }
           }
         }
@@ -516,11 +510,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

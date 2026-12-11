@@ -43,29 +43,12 @@
         },
         {
           "filter": "datum.year == datum.latest_year"
-        },
-        {
-          "lookup": "year",
-          "from": {
-            "data": {
-              "url": "../../data/processed/summary-metrics.json",
-              "format": {
-                "type": "json"
-              }
-            },
-            "key": "latestYears.ndrLatestYear",
-            "fields": ["kpis.youthPumpPct"]
-          },
-          "as": ["cz_pct_pump"]
-        },
-        {
-          "calculate": "datum.pct_pump >= datum.cz_pct_pump ? '≥ National average' : '< National average'",
-          "as": "pasmo"
         }
       ],
       "mark": {
         "type": "bar",
-        "cornerRadiusEnd": 3
+        "cornerRadiusEnd": 3,
+        "color": "#0072b2"
       },
       "encoding": {
         "y": {
@@ -92,20 +75,6 @@
           "axis": {
             "values": [0, 20, 40, 60, 80],
             "labelExpr": "datum.value + '%'"
-          }
-        },
-        "color": {
-          "field": "pasmo",
-          "type": "nominal",
-          "title": null,
-          "scale": {
-            "domain": ["≥ National average", "< National average"],
-            "range": ["#0072B2", "#B45309"]
-          },
-          "legend": {
-            "orient": "top",
-            "direction": "horizontal",
-            "labelLimit": 300
           }
         },
         "tooltip": [
@@ -281,11 +250,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   },
   "transform": [

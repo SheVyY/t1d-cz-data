@@ -125,7 +125,7 @@
           "title": null,
           "scale": {
             "domain": ["Provider running a ČDS center", "Other diabetology", "Pediatrics", "Other"],
-            "range": ["#009E73", "#0072B2", "#C26A00", "#64748b"]
+            "range": ["#0072b2", "#b45309", "#009e73", "#a8adb4"]
           },
           "legend": {
             "orient": "top",
@@ -204,10 +204,10 @@
         },
         "color": {
           "condition": {
-            "test": "datum.segment_order == 1 || datum.segment_order == 3",
+            "test": "contrast(scale('color', datum.segment), '#ffffff') >= contrast(scale('color', datum.segment), '#000000')",
             "value": "#ffffff"
           },
-          "value": "#111827"
+          "value": "#000000"
         }
       }
     }
@@ -217,7 +217,6 @@
       "stroke": null
     },
     "axis": {
-      "gridColor": "#ece8e0",
       "labelFontSize": 11,
       "titleFontSize": 11.5
     }

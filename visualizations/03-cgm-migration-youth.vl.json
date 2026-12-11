@@ -69,11 +69,11 @@
     },
     "color": {
       "field": "rok_label",
-      "type": "nominal",
+      "type": "ordinal",
       "title": null,
       "scale": {
         "domain": ["2024", "2025", "2026 (předb. Q1–Q2)"],
-        "range": ["#475569", "#0072B2", "#B45309"]
+        "range": ["#4293cf", "#096399", "#98c3e8"]
       },
       "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 260 }
     },
@@ -87,11 +87,34 @@
         "title": "Unikátní pacienti",
         "format": ","
       }
-    ]
+    ],
+    "stroke": {
+      "field": "rok_label",
+      "type": "ordinal",
+      "title": null,
+      "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 260 },
+      "scale": {
+        "domain": ["2024", "2025", "2026 (předb. Q1–Q2)"],
+        "range": ["#4293cf", "#096399", "#003658"]
+      }
+    },
+    "strokeDash": {
+      "field": "rok_label",
+      "type": "ordinal",
+      "title": null,
+      "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 260 },
+      "scale": {
+        "domain": ["2024", "2025", "2026 (předb. Q1–Q2)"],
+        "range": [
+          [1, 0],
+          [1, 0],
+          [3, 2]
+        ]
+      }
+    }
   },
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

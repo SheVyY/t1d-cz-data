@@ -190,7 +190,7 @@
               "Emergency admissions (subset)",
               "Youth aged 0–19 (subset)"
             ],
-            "range": ["#1e293b", "#B45309", "#0072B2"]
+            "range": ["#1e293b", "#b45309", "#0072b2"]
           },
           "legend": {
             "orient": "top",
@@ -255,11 +255,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

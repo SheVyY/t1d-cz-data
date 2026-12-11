@@ -104,7 +104,7 @@
                   "Inzulinová pumpa (ženy)",
                   "Inzulinová pumpa (muži)"
                 ],
-                "range": ["#B8336A", "#0072B2", "#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2", "#b5226d", "#0072b2"]
               },
               "legend": {
                 "orient": "top",
@@ -179,7 +179,7 @@
               "type": "nominal",
               "scale": {
                 "domain": ["Ženy", "Muži"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               },
               "legend": null
             },
@@ -277,7 +277,7 @@
               "title": null,
               "scale": {
                 "domain": ["Ženy", "Muži"],
-                "range": ["#B8336A", "#0072B2"]
+                "range": ["#b5226d", "#0072b2"]
               },
               "legend": { "orient": "top", "direction": "horizontal" }
             },
@@ -304,7 +304,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

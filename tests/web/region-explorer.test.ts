@@ -4,6 +4,13 @@ import path from "node:path";
 import { test } from "node:test";
 import { resolveAnnualUhsLimit } from "../../docs/explorer-logic.mjs";
 import {
+  CATEGORICAL,
+  contrastRatio,
+  DIVERGING,
+  EMPTY,
+  ON_FILL,
+} from "../../docs/chart-palette.mjs";
+import {
   buildCzMapPaths,
   buildLineCsvRows,
   buildMetricSeries,
@@ -16,9 +23,11 @@ import {
   formatBenchmarkDiff,
   formatMetricValue,
   getMetricDef,
+  MAX_SELECTED_REGIONS,
   parseExplorerUrlState,
   projectCzEqualArea,
   resolveDirectLabelY,
+  regionSeriesColor,
   resolveMapFill,
   shortRegionName,
   writeExplorerUrlState,
@@ -171,12 +180,41 @@ test("resolveMapFill, formatters, search filter, and NULLS LAST table sorting ha
   const asrMetric = getMetricDef("esp2013_asr");
 
   assert.equal(resolveMapFill(null, 55.7, pumpMetric).suppressed, true);
-  assert.equal(resolveMapFill(null, 55.7, pumpMetric).fill, "#e5e7eb");
-  assert.equal(resolveMapFill(70, 55.7, pumpMetric).ink, "#ffffff");
-  assert.equal(resolveMapFill(15, 55.7, pumpMetric).ink, "#0f172a");
-  assert.equal(resolveMapFill(441, 611, asrMetric).ink, "#ffffff");
-  assert.equal(resolveMapFill(755, 611, asrMetric).ink, "#ffffff");
-  assert.equal(resolveMapFill(620, 611, asrMetric).ink, "#0f172a");
+  assert.equal(resolveMapFill(null, 55.7, pumpMetric).fill, EMPTY.light);
+  assert.equal(resolveMapFill(null, 55.7, pumpMetric, true).fill, EMPTY.dark);
+  assert.equal(resolveMapFill(70, 55.7, pumpMetric).ink, ON_FILL.light);
+  assert.equal(resolveMapFill(15, 55.7, pumpMetric).ink, ON_FILL.dark);
+  assert.notEqual(
+    resolveMapFill(40, 55.7, pumpMetric).fill,
+    resolveMapFill(40, 55.7, pumpMetric, true).fill,
+    "dark mode uses its own ramp steps"
+  );
+  assert.equal(
+    resolveMapFill(611, 611, asrMetric).fill,
+    DIVERGING.light[1],
+    "average sits on the gray midpoint"
+  );
+
+  // Every map label must stay readable on its fill in both themes: the whole ramp, not samples.
+  const [lo, hi] = pumpMetric.domain ?? [0, 100];
+  for (const dark of [false, true]) {
+    for (let i = 0; i <= 1000; i++) {
+      const value = lo + ((hi - lo) * i) / 1000;
+      const { fill, ink } = resolveMapFill(value, 55.7, pumpMetric, dark);
+      assert.ok(
+        contrastRatio(fill, ink) >= 4.5,
+        `youth_pump ${value} dark=${dark}: ${fill}/${ink}`
+      );
+    }
+    for (let i = 0; i <= 1000; i++) {
+      const value = 611 * (0.6 + (0.8 * i) / 1000);
+      const { fill, ink } = resolveMapFill(value, 611, asrMetric, dark);
+      assert.ok(
+        contrastRatio(fill, ink) >= 4.5,
+        `esp2013_asr ${value} dark=${dark}: ${fill}/${ink}`
+      );
+    }
+  }
 
   assert.equal(formatMetricValue(null, "pct", "cs"), "skryto (ochrana soukromí)");
   assert.equal(formatMetricValue(null, "pct", "en"), "suppressed (privacy)");
@@ -292,7 +330,13 @@ test("explorer URL state survives a round trip and rejects anything unknown", ()
   const many = parseExplorerUrlState(
     new URLSearchParams("kraje=CZ010,CZ020,CZ031,CZ032,CZ041,CZ042,CZ051,CZ052")
   );
-  assert.equal(many.selected?.length, 6, "selection is capped like the picker");
+  assert.equal(many.selected?.length, MAX_SELECTED_REGIONS, "selection is capped like the picker");
+  assert.equal(MAX_SELECTED_REGIONS, CATEGORICAL.length, "one fixed hue per selected region");
+  for (let i = 0; i < MAX_SELECTED_REGIONS; i += 1) {
+    assert.equal(regionSeriesColor(i), CATEGORICAL[i]!.light);
+    assert.equal(regionSeriesColor(i, true), CATEGORICAL[i]!.dark);
+  }
+  assert.equal(regionSeriesColor(MAX_SELECTED_REGIONS), null, "no generated sixth hue");
 
   const params = new URLSearchParams("group=pump&ukazatel=old");
   writeExplorerUrlState(params, {

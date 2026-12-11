@@ -89,7 +89,7 @@
               "108 Nephrology",
               "102 Angiology"
             ],
-            "range": ["#B45309", "#6D28D9", "#0072B2", "#0F766E", "#334155"]
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9", "#b5226d"]
           },
           "legend": {
             "orient": "top",
@@ -206,7 +206,7 @@
               "603 Gynecology",
               "901 Clinical psychology"
             ],
-            "range": ["#991B1B", "#0072B2", "#0F766E", "#6D28D9", "#C26A00"]
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9", "#b5226d"]
           },
           "legend": {
             "orient": "top",
@@ -270,11 +270,6 @@
     "background": "transparent",
     "view": {
       "stroke": null
-    },
-    "axis": {
-      "gridColor": "#e7e5e0",
-      "labelColor": "#374151",
-      "titleColor": "#1f2937"
     }
   }
 }

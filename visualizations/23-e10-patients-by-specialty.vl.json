@@ -65,7 +65,7 @@
               "108 Nefrologie",
               "102 Angiologie"
             ],
-            "range": ["#B45309", "#6D28D9", "#0072B2", "#0F766E", "#334155"]
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9", "#b5226d"]
           },
           "legend": {
             "orient": "top",
@@ -155,7 +155,7 @@
               "603 Gynekologie",
               "901 Klinická psychologie"
             ],
-            "range": ["#991B1B", "#0072B2", "#0F766E", "#6D28D9", "#C26A00"]
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9", "#b5226d"]
           },
           "legend": {
             "orient": "top",
@@ -208,7 +208,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

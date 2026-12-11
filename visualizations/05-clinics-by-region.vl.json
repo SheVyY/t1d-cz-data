@@ -70,7 +70,7 @@
           "title": null,
           "scale": {
             "domain": ["Jen dětská", "Smíšená (oba obory)", "Jen dospělá"],
-            "range": ["#0072B2", "#B45309", "#64748b"]
+            "range": ["#0072b2", "#b45309", "#009e73"]
           },
           "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 260 }
         },
@@ -120,7 +120,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }

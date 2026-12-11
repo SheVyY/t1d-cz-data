@@ -75,7 +75,7 @@
               "title": null,
               "scale": {
                 "domain": ["O24.0 T1D v těhotenství celkem", "O24.0 Z toho s operací"],
-                "range": ["#B8336A", "#64748B"]
+                "range": ["#b5226d", "#b5226d"]
               },
               "legend": {
                 "orient": "top",
@@ -194,7 +194,7 @@
           "title": null,
           "scale": {
             "domain": ["O24.4 Gestační DM celkem", "O24.4 Z toho s operací"],
-            "range": ["#0072B2", "#64748B"]
+            "range": ["#0072b2", "#0072b2"]
           },
           "legend": {
             "orient": "top",
@@ -248,7 +248,6 @@
   ],
   "config": {
     "background": "transparent",
-    "view": { "stroke": null },
-    "axis": { "gridColor": "#e7e5e0", "labelColor": "#374151", "titleColor": "#1f2937" }
+    "view": { "stroke": null }
   }
 }
