@@ -263,7 +263,7 @@ Zdroje mění data bez ohlášení. Repozitář to pozná sám, ale bez člověk
 
 ## O projektu a upozornění
 
-Projekt vznikl původně pro vlastní orientaci v datech o péči o diabetes 1. typu v Česku, protože veřejné sady ÚZIS ČR, ČSÚ, VZP ČR a SÚKL jsou rozptýleny v různých registrech s vlastní metodikou. Jde o **nezávislou komunitní iniciativu**, nikoli oficiální výstup ÚZIS ČR, ČSÚ, VZP ČR ani SÚKL. Výpočty i citace zákonů jsou automaticky ověřené, **interpretace však zatím neprošly formální odbornou recenzí**.
+Projekt vznikl, protože veřejná data ÚZIS ČR, ČSÚ, VZP ČR a SÚKL jsou rozptýlená v různých registrech s vlastní metodikou. Jde o **nezávislou komunitní iniciativu**, nikoli oficiální výstup ÚZIS ČR, ČSÚ, VZP ČR ani SÚKL. Výpočty i citace zákonů jsou automaticky ověřené, **interpretace však zatím neprošly formální odbornou recenzí**.
 
 - **Závazné zdroje:** přednost mají vždy primární registry ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; data i skripty jsou poskytovány bez záruky bezchybnosti (CC BY 4.0 / MIT).
 - **Nejde o lékařskou ani úhradovou radu:** léčbu, výběr pomůcek i nárok na úhradu vždy řešte se svým diabetologem a zdravotní pojišťovnou.

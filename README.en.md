@@ -263,7 +263,7 @@ Sources change data without notice. The repository notices on its own, but chang
 
 ## About this project and disclaimer
 
-This project started as a personal effort to put Czech type 1 diabetes statistics from separate ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers into one reproducible place. It is an **independent community project**, not an official publication of any Czech authority. Calculations and statutory citations are checked automatically, **but the interpretations have not yet undergone formal clinical peer review**.
+This project started because public data from ÚZIS ČR, CZSO, VZP ČR, and SÚKL are spread across separate registers, each with its own methodology. It is an **independent community project**, not an official publication of any Czech authority. Calculations and statutory citations are checked automatically, **but the interpretations have not yet undergone formal clinical peer review**.
 
 - **Primary sources govern:** official ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers always take precedence; datasets and code are shared "as is" under CC BY 4.0 and MIT.
 - **Not medical or reimbursement advice:** always verify treatment decisions and coverage rules with a diabetologist and your health insurer.
