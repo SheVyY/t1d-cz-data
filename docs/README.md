@@ -23,3 +23,5 @@ Statický česko-anglický web publikovaný na GitHub Pages (`https://data.sjedn
 
 - Unit a paritní testy: `node --test tests/web/*.test.ts`
 - Plný vizuální a přístupnostní audit (Chromium + WebKit + `axe-core` WCAG 2.2 AA): `REQUIRE_AXE=1 pnpm audit:web` (zdroj v [`scripts/audit-web.ts`](../scripts/audit-web.ts) a `scripts/web-audit/`).
+  - Jen část: `pnpm audit:web --pages cs/okresy --browsers chromium --widths 375` (přepínače `--pages`, `--browsers`, `--widths`, `--schemes`, hodnoty oddělené čárkou; chybná hodnota skončí chybou).
+  - Rychlá sada z pull requestů: `pnpm audit:web --preset pr` (Chromium všechny šířky, WebKit 375 a 820, tmavý režim jen 375). Plná matice běží ručně (Actions, Web QA, `suite: full`) a před každým vydáním z `release.yml`.

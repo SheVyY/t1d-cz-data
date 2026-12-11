@@ -1,0 +1,63 @@
+name: Cache prohlížečů Playwright
+
+# Seeds the Playwright browser cache on main, so pull requests only restore it (web-qa.yml) and
+# never save their own 381 MB copy under refs/pull/N/merge (#74). Runs when the version or the
+# browser set changes, or by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/playwright.env"
+      - ".github/actions/playwright-config/**"
+      - ".github/workflows/playwright-cache.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    name: Uložit prohlížeče do cache z main
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+
+      - name: Verze Playwright a klíč cache
+        id: config
+        uses: ./.github/actions/playwright-config
+
+      # lookup-only avoids a pointless download when the key already exists (manual re-runs).
+      - name: Zjištění, zda cache už existuje
+        id: existing
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.config.outputs.cache-key }}
+          lookup-only: true
+
+      # Browsers only: system libraries are not cached, web-qa.yml runs install-deps itself.
+      - name: Stažení prohlížečů
+        if: steps.existing.outputs.cache-hit != 'true'
+        env:
+          PLAYWRIGHT_VERSION: ${{ steps.config.outputs.version }}
+          PLAYWRIGHT_BROWSERS: ${{ steps.config.outputs.browsers }}
+        run: |
+          # Word splitting of the browser list is intended.
+          # shellcheck disable=SC2086
+          npx --yes "playwright@${PLAYWRIGHT_VERSION}" install $PLAYWRIGHT_BROWSERS
+
+      - name: Uložení cache
+        if: steps.existing.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.config.outputs.cache-key }}
