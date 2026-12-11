@@ -2,6 +2,7 @@
 // metadata with data/processed/provenance.json so the refresh downloads only what changed, and lists
 // the ÚZIS data folders to find files the catalogue does not know yet, such as a new year's archive.
 // Why it never stops at the first error: one dead link must not hide a change in another source.
+// A host that stops answering is skipped for the rest of the run and named once (host-breaker.ts).
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { z } from "zod";
@@ -14,8 +15,16 @@ import {
   unknownFiles,
 } from "../src/archive-watch.ts";
 import { ProvenanceSchema, SourcesCatalogSchema } from "../src/contracts.ts";
+import type { Dispatcher } from "undici";
+import { HostBreaker, isConnectionFailure } from "../src/host-breaker.ts";
 import { hostnameOf, runByHost } from "../src/host-queue.ts";
-import { evaluateSourceProbe, frozenArchiveState, safeHeadRequest } from "../src/probe.ts";
+import {
+  evaluateSourceProbe,
+  frozenArchiveState,
+  refreshMode,
+  safeHeadRequest,
+} from "../src/probe.ts";
+import { withDispatcher } from "../src/retrying-dispatcher.ts";
 import { safeFetchText } from "../src/safe-fetch.ts";
 import { overdueSources } from "../src/source-overdue.ts";
 import {
@@ -41,14 +50,28 @@ const pause = () => new Promise((r) => setTimeout(r, 400));
 const brief = (err: unknown) =>
   (err instanceof Error ? err.message : String(err)).split("\n")[0]!.slice(0, 200);
 
+/** Every request of one run: one retry each, through the breaker, on a dispatcher torn down at the end. */
+type Net = { breaker: HostBreaker; text: (url: string) => Promise<string>; dispatcher: Dispatcher };
+
+const netFor = (breaker: HostBreaker, dispatcher: Dispatcher): Net => ({
+  breaker,
+  dispatcher,
+  text: (url) => breaker.run(url, () => safeFetchText(url, 20_000, 1500, undefined, dispatcher)),
+});
+
 /** Addresses to probe for one catalogue entry: SÚKL expands to one file per year, VZP to its newest version. */
-async function targetsOf(src: Source, prov: Provenance, year: number): Promise<DownloadTarget[]> {
+async function targetsOf(
+  src: Source,
+  prov: Provenance,
+  year: number,
+  net: Net
+): Promise<DownloadTarget[]> {
   if (src.id === SUKL_ERECEPT_ID || src.id === SUKL_DLP_ID) {
-    return targetsFor(src, year, safeFetchText);
+    return targetsFor(src, year, net.text);
   }
   let url = src.url;
   if (src.id === "vzp-pzt-poukaz" && src.indexUrl) {
-    const html = await safeFetchText(src.indexUrl);
+    const html = await net.text(src.indexUrl);
     const knownVersion = extractVzpVersion(prov.sources[src.id]?.finalUrl ?? "");
     url = resolveVzpLatestUrl({
       html,
@@ -61,10 +84,14 @@ async function targetsOf(src: Source, prov: Provenance, year: number): Promise<D
 }
 
 /** File addresses listed in every ÚZIS dataset folder of the catalogue and in its `Archiv/`. */
-async function listUpstream(urls: readonly string[], problems: string[]): Promise<string[]> {
+async function listUpstream(
+  urls: readonly string[],
+  problems: string[],
+  net: Net
+): Promise<string[]> {
   const listed: string[] = [];
   const list = async (folder: string) => {
-    const { files, folders } = parseListing(await safeFetchText(folder));
+    const { files, folders } = parseListing(await net.text(folder));
     listed.push(...files.map((name) => new URL(encodeURIComponent(name), folder).href));
     return folders;
   };
@@ -72,14 +99,14 @@ async function listUpstream(urls: readonly string[], problems: string[]): Promis
     try {
       if ((await list(folder)).includes("Archiv/")) await list(new URL("Archiv/", folder).href);
     } catch (err) {
-      problems.push(`výpis složky ${folder}: ${brief(err)}`);
+      if (!isConnectionFailure(err)) problems.push(`výpis složky ${folder}: ${brief(err)}`);
     }
     await pause();
   }
   return listed;
 }
 
-async function main() {
+async function main(net: Net) {
   const catalog = SourcesCatalogSchema.parse(await readJson("sources.json"));
   const prov = ProvenanceSchema.parse(await readJson("data", "processed", "provenance.json"));
   const watchList = ArchiveWatchSchema.parse(await readJson(".github", "archive-watch.json"));
@@ -96,9 +123,9 @@ async function main() {
     if (src.id === "vzp-pzt-prev") continue;
     let targets: DownloadTarget[];
     try {
-      targets = await targetsOf(src, prov, year);
+      targets = await targetsOf(src, prov, year, net);
     } catch (err) {
-      problems.push(`${src.id}: ${brief(err)}`);
+      if (!isConnectionFailure(err)) problems.push(`${src.id}: ${brief(err)}`);
       continue;
     }
     for (const target of targets) {
@@ -112,7 +139,9 @@ async function main() {
     (job) => hostnameOf(job.target.url),
     async ({ src, target }) => {
       try {
-        const head = await safeHeadRequest(target.url, 20_000, 1500);
+        const head = await net.breaker.run(target.url, () =>
+          safeHeadRequest(target.url, 20_000, 1500, net.dispatcher)
+        );
         await pause();
         return { src, target, head, err: null as unknown };
       } catch (err) {
@@ -127,6 +156,8 @@ async function main() {
       // A new year's file does not exist in early January; that is expected, not a problem.
       if (canSkipMissingYear(target, year, err)) {
         console.log(`[probe] ${target.key}: soubor za ${target.year} zatím neexistuje`);
+      } else if (isConnectionFailure(err)) {
+        console.log(`[probe] ${target.key}: neověřeno, ${brief(err)}`);
       } else {
         problems.push(`${target.key}: ${brief(err)}`);
       }
@@ -151,7 +182,7 @@ async function main() {
   }
 
   const catalogueUrls = catalog.sources.map((s) => s.url);
-  const listed = await listUpstream(catalogueUrls, problems);
+  const listed = await listUpstream(catalogueUrls, problems, net);
   const notUsed = watchList.notUsed.map((n) => n.url);
   const unknown = unknownFiles(listed, catalogueUrls, notUsed);
   const vzpYear = missingVzpYear(
@@ -159,8 +190,24 @@ async function main() {
     new Date()
   );
   console.log(`[watch] souborů ve výpisech: ${listed.length}, neznámých: ${unknown.length}`);
+  const full = process.env.FULL_REFRESH === "true";
+  const down = net.breaker.down;
+  const mode = refreshMode({
+    changed: changed.length > 0,
+    full,
+    manual: full && process.env.GITHUB_EVENT_NAME === "workflow_dispatch",
+    down,
+  });
+  const deferred =
+    mode !== "defer"
+      ? []
+      : [
+          full
+            ? "Měsíční plná obnova se kvůli tomu odložila. Až zdroj odpoví, spustit ji ručně: Actions, Run workflow, force_refresh."
+            : "Obnova dat počká, až zdroj znovu odpoví. Změny se nepromeškají, další kontrola je najde znovu.",
+        ];
   const issue = renderWatchIssue({
-    problems,
+    problems: [...net.breaker.problems(), ...problems, ...deferred],
     overdue: overdueSources(dates, new Date()),
     revised,
     unknown,
@@ -174,20 +221,28 @@ async function main() {
 
   const summary = changed.map((c) => `${c.id}:${c.reason}`).join(",") || "none";
   console.log(
-    changed.length > 0
-      ? `\n[probe] Změna u ${changed.length} zdrojů (${summary}), obnova dat proběhne.`
-      : "\n[probe] Žádný sledovaný soubor se nezměnil."
+    {
+      run: `\n[probe] Obnova dat proběhne (změny: ${summary}).`,
+      defer: `\n[probe] Změna u ${changed.length} zdrojů, ale ${down.join(", ")} neodpovídá: obnova počká.`,
+      skip: "\n[probe] Žádný sledovaný soubor se nezměnil.",
+    }[mode]
   );
   if (process.env.GITHUB_OUTPUT) {
     const ids = changed.map((c) => c.id).join(",");
     await appendFile(
       process.env.GITHUB_OUTPUT,
-      `changed=${changed.length > 0}\nreasons=${summary}\nchanged_ids=${ids}\nwatch=${issue !== null}\n`
+      `changed=${changed.length > 0}\nrefresh_mode=${mode}\nreasons=${summary}\nchanged_ids=${ids}\nwatch=${issue !== null}\n`
     );
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// One retry per request: a source that fails twice is reported, the next check six hours later tries again.
+withDispatcher({ maxRetries: 1 }, (dispatcher) => main(netFor(new HostBreaker(), dispatcher)))
+  .catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  })
+  .finally(() => {
+    // Backstop for a socket that outlives the dispatcher; the output is already written by now.
+    setTimeout(() => process.exit(), 5000).unref();
+  });

@@ -49,7 +49,7 @@ jobs:
             fi
             AGE_HOURS=$(( (NOW - $(date -d "$LAST" +%s)) / 3600 ))
             if [ "$AGE_HOURS" -gt "$MAX_HOURS" ]; then
-              PROBLEMS="${PROBLEMS}- \`${WF}\` naposledy běžel před ${AGE_HOURS} h (${LAST}), čekal bych nejpozději po ${MAX_HOURS} h."$'\n'
+              PROBLEMS="${PROBLEMS}- \`${WF}\` naposledy běžel před ${AGE_HOURS} h (${LAST}), limit je ${MAX_HOURS} h."$'\n'
             fi
           done
 
@@ -68,13 +68,14 @@ jobs:
             echo
             printf '%s' "$PROBLEMS"
             echo
-            echo "Běh hlídání: ${RUN_URL}"
+            echo "Poslední běh hlídání: ${RUN_URL}"
             echo
             echo "Issue se zavře samo, až kontroly zase poběží."
           } > /tmp/watchdog.md
           cat /tmp/watchdog.md
+          # The check runs daily: it rewrites the open issue instead of adding a comment every day.
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/watchdog.md
+            gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/watchdog.md
           else
             gh issue create --repo "$GITHUB_REPOSITORY" \
               --title "$TITLE" \

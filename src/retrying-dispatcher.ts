@@ -73,3 +73,20 @@ export function createRetryingDispatcher(overrides: RetryHandler.RetryOptions = 
 
 /** The one dispatcher every download and probe shares. */
 export const retryingDispatcher = createRetryingDispatcher();
+
+/**
+ * Runs `fn` with its own dispatcher and destroys it afterwards. Why: on 11. 12. 2026 retries to
+ * a dead host kept Node running 26 minutes after the probe had printed its result. Destroying
+ * the dispatcher ends every attempt still pending.
+ */
+export async function withDispatcher<T>(
+  overrides: RetryHandler.RetryOptions,
+  fn: (dispatcher: RetryAgent) => Promise<T>
+): Promise<T> {
+  const dispatcher = createRetryingDispatcher(overrides);
+  try {
+    return await fn(dispatcher);
+  } finally {
+    await dispatcher.destroy().catch(() => {});
+  }
+}

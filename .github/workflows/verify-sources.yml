@@ -55,17 +55,27 @@ jobs:
     permissions:
       issues: write
     steps:
-      - name: Otevřít nebo doplnit issue s odkazem na běh
+      - name: Otevřít issue, nebo přepsat jeho popis podle posledního běhu
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TITLE: "[verify]: Kontrola zákonů a externích zdrojů selhala"
         run: |
-          # Without an issue a failed check stays unseen until someone opens Actions.
+          # Without an issue a failed check stays unseen until someone opens Actions. A repeat failure
+          # rewrites the description with a count instead of adding a comment every week.
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-quality" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
+          COUNT=1
+          if [ -n "$EXISTING" ]; then
+            OLD_COUNT=$(gh issue view "$EXISTING" --repo "$GITHUB_REPOSITORY" --json body --jq .body \
+              | sed -n 's/.*<!-- count: \([0-9]*\) -->.*/\1/p' | head -n 1 || true)
+            COUNT=$(( ${OLD_COUNT:-1} + 1 ))
+          fi
           {
             echo "Týdenní kontrola zákonů a externích zdrojů selhala nebo nedoběhla v časovém limitu."
             echo
-            echo "Běh: ${RUN_URL} (výpis je v souhrnu běhu)"
+            echo "Poslední běh: ${RUN_URL} (výpis je v souhrnu běhu)"
+            echo "Selhání od otevření issue: ${COUNT}"
             echo
             echo "Co to obvykle znamená:"
             echo "- **Zákon má nové znění:** zkontrolovat citaci v \`legal-and-facts.json\` a v textech, které ji citují."
@@ -73,11 +83,11 @@ jobs:
             echo "- **Zdroj dočasně nefungoval:** spustit kontrolu znovu ručně (Actions, Run workflow)."
             echo
             echo "Issue se zavře samo, až kontrola znovu projde."
+            echo
+            echo "<!-- count: ${COUNT} -->"
           } > /tmp/failure.md
-          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-quality" --limit 30 \
-            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/failure.md
+            gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/failure.md
           else
             gh issue create --repo "$GITHUB_REPOSITORY" \
               --title "$TITLE" \

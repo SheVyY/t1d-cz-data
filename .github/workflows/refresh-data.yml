@@ -4,6 +4,7 @@ on:
   schedule:
     # Lehká kontrola každých 6 hodin (~1 minuta Actions, jen hlavičky): změnu u zdroje chytí do 6 hodin.
     # Plné stažení a přepočet se spustí pouze tehdy, když se některý zdroj skutečně změnil.
+    # Když některý zdroj neodpovídá, obnova počká na další kontrolu (refresh_mode z probe).
     # Minuty mimo celou hodinu: GitHub plány na celou hodinu často odkládá o mnoho hodin.
     - cron: "17 */6 * * *"
     # Měsíční plná obnova (~40 minut, hlavně roční soubory SÚKL): pojistka pro zdroj, který opraví
@@ -58,6 +59,8 @@ jobs:
 
       - name: Lehká kontrola zdrojů (změny, nové soubory, dostupnost)
         id: probe
+        # The probe skips a server after two failed connections, so a normal run ends in minutes.
+        timeout-minutes: 15
         run: pnpm probe:sources
 
       - name: Nahrát nález kontroly pro úlohu s issue
@@ -84,7 +87,7 @@ jobs:
       # failed or timed-out run left the next one with a cold cache again.
       - name: Obnovit stažené zdroje z cache
         id: raw_cache
-        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        if: steps.probe.outputs.refresh_mode == 'run'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .local/raw
@@ -94,7 +97,7 @@ jobs:
             raw-registers-v3-
 
       - name: Instalace Playwright Chromium pro generování OG karet (/tmp/pw)
-        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        if: steps.probe.outputs.refresh_mode == 'run'
         run: |
           mkdir -p /tmp/pw
           npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.65.2
@@ -102,7 +105,7 @@ jobs:
 
       - name: Stáhnout změněné zdroje a přepočítat data
         id: refresh
-        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        if: steps.probe.outputs.refresh_mode == 'run'
         # Below the job limit, so a slow run fails here and the cache save and the issue still run.
         timeout-minutes: ${{ env.FULL_REFRESH == 'true' && 75 || 45 }}
         env:
@@ -121,10 +124,10 @@ jobs:
           key: ${{ steps.raw_cache.outputs.cache-primary-key }}
 
       - name: Zformátovat výstupy
-        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        if: steps.probe.outputs.refresh_mode == 'run'
         run: pnpm format
       - name: Ověřit data, schémata, SDC, invarianty, typy a formátování (tvrdý gate)
-        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        if: steps.probe.outputs.refresh_mode == 'run'
         run: |
           mapfile -t CORE_TESTS < <(find tests -name '*.test.ts' ! -name 'narrative-parity.test.ts' ! -name 'chart-text-parity.test.ts' | sort)
           node --test "${CORE_TESTS[@]}" \
@@ -133,7 +136,7 @@ jobs:
 
       - name: Ověřit shodu ručních čísel v textech (při driftu otevřít koncept PR)
         id: parity
-        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        if: steps.probe.outputs.refresh_mode == 'run'
         run: |
           if node --test tests/quality/narrative-parity.test.ts tests/web/chart-text-parity.test.ts > parity-drift.txt 2>&1; then
             echo "needs_narrative_update=false" >> "$GITHUB_OUTPUT"
@@ -145,7 +148,7 @@ jobs:
 
       - name: Zjistit věcnou změnu dat a napsat popis PR
         id: diff
-        if: steps.probe.outputs.changed == 'true' || env.FULL_REFRESH == 'true'
+        if: steps.probe.outputs.refresh_mode == 'run'
         run: node scripts/refresh-summary.ts refresh-body.md
 
       - name: Nahrát ověřené výstupy pro izolovanou PR úlohu
@@ -371,7 +374,7 @@ jobs:
       actions: read
       issues: write
     steps:
-      - name: Otevřít nebo doplnit issue s názvem kroku, který selhal
+      - name: Otevřít issue, nebo přepsat jeho popis podle posledního běhu
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -381,6 +384,23 @@ jobs:
           # The failed step tells where to look: a source, the build, the checks or the PR.
           FAILED=$(gh run view "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json jobs \
             --jq '[.jobs[] | .name as $job | .steps[]? | select(.conclusion == "failure" or .conclusion == "cancelled") | "- \($job): \(.name)"] | join("\n")' || true)
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
+          # One issue that is rewritten, not a new comment per failed run: the count and the newest run
+          # stay in the description, and a comment (a notification) comes only when another step fails.
+          KEY=$(printf '%s' "$FAILED" | sha256sum | cut -c1-12)
+          COUNT=1
+          OLD_KEY=""
+          if [ -n "$EXISTING" ]; then
+            MARK=$(gh issue view "$EXISTING" --repo "$GITHUB_REPOSITORY" --json body --jq .body \
+              | sed -n 's/.*<!-- failed: \([0-9a-f]*\) count: \([0-9]*\) -->.*/\1 \2/p' | head -n 1 || true)
+            if [ -n "$MARK" ]; then
+              OLD_KEY=${MARK% *}
+              COUNT=$(( ${MARK#* } + 1 ))
+            else
+              COUNT=2
+            fi
+          fi
           {
             echo "Běh \`refresh-data.yml\` selhal nebo nedoběhl v časovém limitu, data na \`main\` zůstala beze změny."
             echo
@@ -391,7 +411,8 @@ jobs:
             echo "Selhalo:"
             echo "${FAILED:-- krok se nepodařilo zjistit, viz odkaz na běh}"
             echo
-            echo "Běh: ${RUN_URL}"
+            echo "Poslední běh: ${RUN_URL}"
+            echo "Selhání od otevření issue: ${COUNT}"
             echo
             echo "Kde hledat:"
             echo "- **Kontrola zdrojů:** zdroj neodpovídá nebo vrací něco jiného než dřív."
@@ -401,11 +422,14 @@ jobs:
             echo "- **Pull Request:** push nebo vytvoření PR."
             echo
             echo "Issue se zavře samo, až další obnova dat doběhne."
+            echo
+            echo "<!-- failed: ${KEY} count: ${COUNT} -->"
           } > /tmp/failure.md
-          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
-            --json number,title --jq '[.[] | select(.title == env.TITLE)] | .[0].number // ""')
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/failure.md
+            gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file /tmp/failure.md
+            if [ -n "$OLD_KEY" ] && [ "$OLD_KEY" != "$KEY" ]; then
+              gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "Teď selhal jiný krok, popis issue je aktualizovaný: ${RUN_URL}"
+            fi
           else
             gh label create "data-refresh" --repo "$GITHUB_REPOSITORY" --color "0075ca" --description "Automatická aktualizace dat" 2>/dev/null || true
             gh issue create --repo "$GITHUB_REPOSITORY" \

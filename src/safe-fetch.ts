@@ -231,13 +231,15 @@ export async function safeFetchText(
   url: string,
   timeoutMs = 20_000,
   politenessDelayMs = 1500,
-  maxBytes = 5 * 1024 * 1024
+  maxBytes = 5 * 1024 * 1024,
+  dispatcher: Dispatcher = retryingDispatcher
 ): Promise<string> {
   const { response } = await fetchWithAllowlistedRedirects(
     url,
     {},
     timeoutMs,
-    politenessDelayMs
+    politenessDelayMs,
+    dispatcher
   ).catch((err: unknown) => {
     throw describeTimeout(err, timeoutMs, url);
   });
