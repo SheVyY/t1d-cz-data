@@ -105,7 +105,7 @@
         },
         { "calculate": "datum.czk_sum / 2000000000", "as": "mid_bln" },
         {
-          "calculate": "replace(format(datum.czk_sum / 1000000000, '.2f'), '.', ',') + ' mld.'",
+          "calculate": "replace(format(datum.czk_sum / 1000000000, '.2f'), '.', ',')",
           "as": "sensor_label"
         }
       ],

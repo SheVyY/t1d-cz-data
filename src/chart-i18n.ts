@@ -447,8 +447,8 @@ const CALC_REPLACEMENTS: Array<[string, string]> = [
     "format(datum.total_czk / 1000000000, '.2f') + 'B CZK'",
   ],
   [
-    "replace(format(datum.czk_sum / 1000000000, '.2f'), '.', ',') + ' mld.'",
-    "format(datum.czk_sum / 1000000000, '.2f') + 'B'",
+    "replace(format(datum.czk_sum / 1000000000, '.2f'), '.', ',')",
+    "format(datum.czk_sum / 1000000000, '.2f')",
   ],
   ["' (předb. Q1–Q'", "' (prov. Q1–Q'"],
   ["'dětská: '", "'pediatric: '"],
