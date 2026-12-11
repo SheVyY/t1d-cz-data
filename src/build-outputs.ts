@@ -9,7 +9,7 @@ import { familyUrls } from "./source-family.ts";
 import { suklCoverage } from "./sukl-outputs.ts";
 import { writeProcessedTable, type BuildExportPayload, type TableRow } from "./table-writer.ts";
 
-export { writeProcessedTable, type BuildExportPayload, type TableRow };
+export { writeProcessedTable, type BuildExportPayload };
 
 /** Writes `provenance.json` and all build-stage processed tables (CSV + JSON) into `outDir`. */
 export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {

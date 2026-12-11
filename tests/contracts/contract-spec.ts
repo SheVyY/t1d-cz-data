@@ -14,15 +14,7 @@ import {
   type Row,
 } from "./contract-spec-types.ts";
 
-export type {
-  Field,
-  FieldType,
-  FileContract,
-  HeaderType,
-  Published,
-  Requirement,
-  Row,
-} from "./contract-spec-types.ts";
+export type { FileContract, Published } from "./contract-spec-types.ts";
 
 export const CONTRACT: readonly FileContract[] = [...CONTRACT_NDR, ...CONTRACT_OTHER];
 

@@ -12,14 +12,7 @@ import {
   type FieldType,
 } from "./schemas.ts";
 
-export {
-  DATASET_SCHEMAS,
-  LICENSE_CC_BY_4,
-  REPO_URL,
-  type DatasetSpec,
-  type FieldSpec,
-  type FieldType,
-};
+export { DATASET_SCHEMAS, LICENSE_CC_BY_4, REPO_URL, type DatasetSpec, type FieldSpec };
 
 import {
   CC_BY_UZIS_META,

@@ -5,8 +5,6 @@ import { z } from "zod";
 import { pctSchema, safeNonSmallCount, SuppressionFlagSchema } from "./contracts-shared.ts";
 import { assertAllowedUrl } from "./safe-fetch.ts";
 
-export { SuppressionFlagSchema } from "./contracts-shared.ts";
-
 const allowedHttpsUrlSchema = z
   .url()
   .startsWith("https://")

@@ -4,7 +4,6 @@
 // provider that runs it in NRPZS (NR-01-06); the IČO stays in code and is never published,
 // because the site-type table only says "a site of a provider that runs a ČDS centre".
 
-export const CDS_LIST_URL = "https://www.diab.cz/diabetologicka-centra/";
 export const CDS_LIST_VERIFIED_AT = "2026-12-09";
 
 export type CdsCentre = {

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["docs/app.js", "docs/theme-init.js"],
+  "ignoreFiles": ["docs/*.d.mts"],
+  "ignoreBinaries": ["gitleaks", "actionlint", "zizmor", "frictionless"],
+  "ignoreExportsUsedInFile": true
+}
