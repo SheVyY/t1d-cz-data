@@ -106,7 +106,7 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
       "Top: number of episodes · Bottom: mean days in ICU and ARO · No age bands for 2010",
     ],
     description:
-      "Acute hospital episodes with principal diagnosis E10 and at least one day in an intensive care unit (JIP) or anesthesiology and resuscitation unit (ARO) in Czechia by age (2011–2025, ÚZIS NRIP NR-23-01). In total they fell from 2,008 episodes in 2010 to 1,216 in 2025, and the mean stay in ICU and ARO from 3.9 to 2.8 days. Top: number of episodes, with ages 0–19 between 556 and 724 a year (2025: 643, 53% of all) and ages 60+ from 635 in 2011 to 80 in 2025. Bottom: mean days in ICU and ARO per episode in each band.",
+      "Acute hospital episodes with principal diagnosis E10 and at least one day in an intensive care unit (JIP) or anesthesiology and resuscitation unit (ARO) in Czechia by age (2011–2025, ÚZIS NRIP NR-23-01). In total they fell from 1,995 episodes in 2011 to 1,216 in 2025, and the mean stay in ICU and ARO from 3.7 to 2.8 days. Top: number of episodes, with ages 0–19 between 556 and 724 a year (2025: 643, 53% of all) and ages 60+ from 635 in 2011 to 80 in 2025. Bottom: mean days in ICU and ARO per episode in each band.",
   },
 };
 

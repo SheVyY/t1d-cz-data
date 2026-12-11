@@ -44,7 +44,6 @@ async function facts() {
       )
     ) as { rows: Row[] }
   ).rows.sort((a, b) => a.year - b.year);
-  const first = rows[0]!;
   const last = rows.at(-1)!;
   // The chart starts at the first year whose age bands are published.
   const banded = rows.filter((r) => r.youth_0_19_cases !== null && r.senior_60_plus_cases !== null);
@@ -55,7 +54,6 @@ async function facts() {
     return [Math.min(...values), Math.max(...values)] as const;
   };
   return {
-    first,
     last,
     firstBanded,
     banded,
@@ -97,13 +95,14 @@ test("chart 27 axes hold every published value", async () => {
 });
 
 test("chart 27 numbers in both specs match the table", async () => {
-  const { first, last, firstBanded, ...f } = await facts();
+  // Comparisons start at the first year with age bands, the first year the chart draws.
+  const { last, firstBanded: first, ...f } = await facts();
   const cs = await read(`visualizations/${SPEC}`);
   for (const quote of [
     `z ${thousands(first.intensive_cases, " ")} případů v roce ${first.year} na ${thousands(last.intensive_cases, " ")} v roce ${last.year}`,
     `z ${cs1(first.mean_intensive_days)} na ${cs1(last.mean_intensive_days)} dne`,
     `mezi ${f.youthMin} a ${f.youthMax} ročně (${last.year}: ${last.youth_0_19_cases}, ${f.youthShare} % všech)`,
-    `z ${firstBanded.senior_60_plus_cases} v roce ${firstBanded.year} na ${last.senior_60_plus_cases} v roce ${last.year}`,
+    `z ${first.senior_60_plus_cases} v roce ${first.year} na ${last.senior_60_plus_cases} v roce ${last.year}`,
   ]) {
     assert.ok(cs.includes(quote), `Czech chart 27 spec is missing: ${quote}`);
   }
@@ -112,19 +111,20 @@ test("chart 27 numbers in both specs match the table", async () => {
     `from ${thousands(first.intensive_cases, ",")} episodes in ${first.year} to ${thousands(last.intensive_cases, ",")} in ${last.year}`,
     `from ${en1(first.mean_intensive_days)} to ${en1(last.mean_intensive_days)} days`,
     `between ${f.youthMin} and ${f.youthMax} a year (${last.year}: ${last.youth_0_19_cases}, ${f.youthShare}% of all)`,
-    `from ${firstBanded.senior_60_plus_cases} in ${firstBanded.year} to ${last.senior_60_plus_cases} in ${last.year}`,
+    `from ${first.senior_60_plus_cases} in ${first.year} to ${last.senior_60_plus_cases} in ${last.year}`,
   ]) {
     assert.ok(en.includes(quote), `English chart 27 spec is missing: ${quote}`);
   }
 });
 
 test("chart 27 numbers on both pages match the table", async () => {
-  const { first, last, ...f } = await facts();
+  const { last, firstBanded: first, ...f } = await facts();
   const range = (r: readonly [number, number], fmt: (n: number) => string, to: string) =>
     `${fmt(r[0])} ${to} ${fmt(r[1])}`;
   const cs = plain(await read("docs/index.html"));
   for (const quote of [
     `ubylo z ${thousands(first.intensive_cases, " ")} v roce ${first.year} na ${thousands(last.intensive_cases, " ")} v roce ${last.year}.`,
+    `Nejvíc ubylo seniorů 60+, z ${first.senior_60_plus_cases} na ${last.senior_60_plus_cases} případů.`,
     `mají každý rok ${f.youthMin} až ${f.youthMax} případů a v roce ${last.year} tvoří přes polovinu.`,
     `Případy s JIP nebo ARO (${last.year}) ${thousands(last.intensive_cases, " ")} hospitalizací E10 (${first.year}: ${thousands(first.intensive_cases, " ")})`,
     `Děti a mladí 0–19 let (${last.year}) ${f.youthShare} % ${last.youth_0_19_cases} z ${thousands(last.intensive_cases, " ")} případů`,
@@ -134,10 +134,16 @@ test("chart 27 numbers on both pages match the table", async () => {
     assert.ok(cs.includes(quote), `docs/index.html chart 27 section is missing: ${quote}`);
   }
   assert.ok(f.youthShare > 50, "the Czech deck says youth make up more than half");
+  const years = `(${first.year}–${last.year})`;
+  assert.ok(
+    cs.includes(`Hospitalizace E10 s pobytem na JIP nebo ARO podle věku ${years}`),
+    "the Czech heading must span the years the chart draws"
+  );
 
   const en = plain(await read("docs/en/index.html"));
   for (const quote of [
     `fell from ${thousands(first.intensive_cases, ",")} in ${first.year} to ${thousands(last.intensive_cases, ",")} in ${last.year}.`,
+    `The largest drop is among seniors 60+, from ${first.senior_60_plus_cases} to ${last.senior_60_plus_cases} episodes.`,
     `have ${f.youthMin} to ${f.youthMax} episodes every year and in ${last.year} make up more than half.`,
     `Episodes with ICU or ARO (${last.year}) ${thousands(last.intensive_cases, ",")} E10 hospitalizations (${first.year}: ${thousands(first.intensive_cases, ",")})`,
     `Youth aged 0–19 (${last.year}) ${f.youthShare}% ${last.youth_0_19_cases} of ${thousands(last.intensive_cases, ",")} episodes`,
@@ -146,4 +152,8 @@ test("chart 27 numbers on both pages match the table", async () => {
   ]) {
     assert.ok(en.includes(quote), `docs/en/index.html chart 27 section is missing: ${quote}`);
   }
+  assert.ok(
+    en.includes(`E10 hospitalizations with ICU or ARO care by age ${years}`),
+    "the English heading must span the years the chart draws"
+  );
 });

@@ -8,7 +8,7 @@
     ],
     "anchor": "start"
   },
-  "description": "Akutní hospitalizace s hlavní diagnózou E10 a alespoň jedním dnem na JIP nebo ARO v ČR podle věku (2011–2025, ÚZIS NRIP NR-23-01). Celkem klesly z 2 008 případů v roce 2010 na 1 216 v roce 2025 a průměrný pobyt na JIP a ARO z 3,9 na 2,8 dne. Nahoře počet případů: děti a mladí 0–19 let mezi 556 a 724 ročně (2025: 643, 53 % všech), lidé nad 60 let z 635 v roce 2011 na 80 v roce 2025. Dole průměrné dny na JIP a ARO na případ v každém pásmu.",
+  "description": "Akutní hospitalizace s hlavní diagnózou E10 a alespoň jedním dnem na JIP nebo ARO v ČR podle věku (2011–2025, ÚZIS NRIP NR-23-01). Celkem klesly z 1 995 případů v roce 2011 na 1 216 v roce 2025 a průměrný pobyt na JIP a ARO z 3,7 na 2,8 dne. Nahoře počet případů: děti a mladí 0–19 let mezi 556 a 724 ročně (2025: 643, 53 % všech), lidé nad 60 let z 635 v roce 2011 na 80 v roce 2025. Dole průměrné dny na JIP a ARO na případ v každém pásmu.",
   "data": {
     "url": "../data/processed/t1d-hospitalizations-intensive-care.csv",
     "format": {
