@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { renderLlmsTxt, type StrictAllAgeSnapshot } from "../../src/llms-txt.ts";
@@ -462,7 +462,13 @@ test("MCP error handling guards invalid types, unknown tools, and resources", as
 
   // 1. docs/llms.txt uses dynamic chart count and contains zero Czech cadence strings
   const llms = r2.contents[0]!.text;
-  assert.ok(llms.includes("25 interactive charts"), "llms.txt must reflect live chart count");
+  const liveCharts = (await readdir(path.join(ROOT, "visualizations"))).filter((f) =>
+    f.endsWith(".vl.json")
+  ).length;
+  assert.ok(
+    llms.includes(`${liveCharts} interactive charts`),
+    "llms.txt must reflect live chart count"
+  );
   assert.ok(!llms.includes("kumulativně"), "no Czech cadence leak in llms.txt");
   assert.ok(!llms.includes("aktuální snímek"), "no Czech snapshot leak in llms.txt");
 

@@ -90,6 +90,15 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
     description:
       "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict 15-year NDR therapy-history T1D estimate at 34,294 (with nested youth 0–19 subset of 5,100; orientational estimate span 32k–42k covers cited point estimates 33.2k–38.6k with reserve for adults outside the strict definition, not a statistical interval).",
   },
+  "26-hospitalizations-by-region.vl.json": {
+    text: "E10 hospitalizations per 1,000 insulin-only patients by region (2024)",
+    subtitle: [
+      "ÚZIS ČR, NRHOSP (NR-05-01) and NDR (NR-18-01) · Crude ratio, not age-standardized · CC BY 4.0",
+      "Counts episodes, not people · Region = residence · Coding and patient age also shape the gaps",
+    ],
+    description:
+      "Hospital episodes with principal diagnosis E10 per 1,000 insulin-only patients in the National Diabetes Register, by region of residence in 2024: from 32.0 in Zlín to 64.8 in Prague, Czechia overall 51.8 (3,673 episodes, including those with no region recorded). Crude ratio across two registers without age standardization; one person can have more than one admission.",
+  },
 };
 
 export const EXTRA_PHRASE_EN: Record<string, string> = {
@@ -215,4 +224,16 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   "Horní mez": "Upper bound",
   "Podskupina v pruhu": "Nested subset in bar",
   Definice: "Definition",
+
+  // Chart 26
+  "Hospitalizace E10 na 1 000 pacientů čistě na inzulinu":
+    "E10 admissions per 1,000 insulin-only patients",
+  "Na 1 000 pacientů": "Per 1,000 patients",
+  "Na 1 000 pacientů o rok dříve": "Per 1,000 patients, prior year",
+  "Případů celkem": "Episodes total",
+  "Z toho neodkladných": "Of which emergency",
+  "Z toho plánovaných": "Of which planned",
+  "Z toho ve věku 0–19 let": "Of which aged 0–19",
+  "Celá ČR: ": "Czechia: ",
+  "Celá ČR": "Czechia overall",
 };

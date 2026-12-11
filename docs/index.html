@@ -50,7 +50,7 @@
     />
     <meta
       name="twitter:description"
-      content="Otevřená data o diabetu 1. typu v ČR z 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 25 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
+      content="Otevřená data o diabetu 1. typu v ČR z 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 26 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta
@@ -291,7 +291,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí nosí senzor a kolik se doplácí za
-            pomůcky? Odpovědi z veřejných registrů: 25 grafů, 48 tabulek, kalkulačka doplatků a
+            pomůcky? Odpovědi z veřejných registrů: 26 grafů, 48 tabulek, kalkulačka doplatků a
             všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -516,7 +516,7 @@
               klávesnici.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 25 grafů ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 26 grafů ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Čtyři kroky úvodního přehledu">
           <button
@@ -843,7 +843,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          Vše (25)
+          Vše (26)
         </button>
         <button
           type="button"
@@ -876,7 +876,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizace, DKA a prevence (4)
+          Hospitalizace, DKA a prevence (5)
         </button>
         <button
           type="button"
@@ -2678,6 +2678,121 @@
                 neuvádějí (pravděpodobně nově zachycené děti a plánovaná přijetí při nasazení
                 pumpy). Sada <code>NR-05-01</code> uvádí hospitalizační případy s hlavní diagnózou
                 <code>E10</code> zkrácenou na 3 znaky (překlad tvoří 2 případy).
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section
+          id="sekce-hospitalizace-kraje"
+          class="chart-section"
+          data-chart-group="hospitalizace"
+        >
+          <article class="chart-article">
+            <h2>Hospitalizace E10 podle krajů na 1 000 pacientů (2024)</h2>
+            <p class="chart-deck">
+              Rozdíly mezi kraji ovlivňuje i kódování diagnóz a věkové složení pacientů. V roce 2024
+              připadalo na 1 000 pacientů čistě na inzulinu od 32,0 hospitalizací ve Zlínském kraji
+              po 64,8 v Praze, za celou ČR 51,8. Jde o poměr dvou registrů, ne o riziko jednotlivce.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Celá ČR (2024)</span>
+                <span class="chart-stat-val">51,8</span>
+                <span class="chart-stat-label"
+                  >hospitalizací na 1 000 pacientů (3 673 případů)</span
+                >
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Rozpětí krajů (2024)</span>
+                <span class="chart-stat-val">32,0–64,8</span>
+                <span class="chart-stat-label">od Zlínského kraje po Prahu</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-mount" id="vis-26">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/26-hospitalizations-by-region.svg"
+                  alt="Seřazené pruhy: hospitalizace E10 na 1 000 pacientů čistě na inzulinu podle krajů v roce 2024, od 32,0 ve Zlínském kraji po 64,8 v Praze, celá ČR 51,8"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Zdroj:
+                <a
+                  href="https://www.nzip.cz/data/2521-hospitalizacni-pripady-dlouhodoba-casova-rada-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHOSP NR-05-01</a
+                >
+                +
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NDR NR-18-01</a
+                >
+                (2024, CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/26-hospitalizations-by-region.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): hospitalizace E10 podle krajů"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-26"
+                  data-png-name="26-hospitalizations-by-region.png"
+                  aria-label="Stáhnout PNG: hospitalizace E10 podle krajů"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/26-hospitalizations-by-region.svg"
+                  download
+                  aria-label="Stáhnout SVG: hospitalizace E10 podle krajů"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/26-hospitalizations-by-region.vl.json"
+                  aria-label="Specifikace Vega-Lite: hospitalizace E10 podle krajů"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/t1d-hospitalizations-by-region.csv"
+                  aria-label="CSV data: hospitalizace E10 podle krajů"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/t1d-hospitalizations-by-region.parquet"
+                  aria-label="Parquet data: hospitalizace E10 podle krajů"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: hospitalizace E10 podle krajů"
+                  data-cite="Graf Hospitalizace E10 na 1 000 pacientů čistě na inzulinu podle krajů (2024) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS ČR NR-05-01 a NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika: čitatel, jmenovatel a omezení</summary>
+              <div class="method-note-body">
+                Čitatel tvoří hospitalizační případy s hlavní diagnózou <code>E10</code> podle kraje
+                bydliště (<code>NR-05-01</code>), jmenovatel pacienti čistě na inzulinu v
+                <code>NDR</code> (<code>NR-18-01</code>) ve stejném roce a kraji, včetně části lidí
+                s diabetem 2. typu. Jeden člověk může mít více hospitalizací. Poměr není věkově
+                standardizovaný a mezi roky se mění i s kódováním. Hodnota za celou ČR zahrnuje i
+                případy bez uvedeného kraje, proto se liší od průměru krajů.
               </div>
             </details>
           </article>
