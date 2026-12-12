@@ -6729,6 +6729,32 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   section.chart-section[hidden] {
     display: block !important;
   }
+  /* Paper cannot scroll, so tables drop the scroll clip, pinned cells and sort arrows, and a row
+     never splits across two pages. */
+  .scroll-hint {
+    display: none !important;
+  }
+  .table-wrap {
+    overflow: visible;
+  }
+  table {
+    font-size: 8pt;
+  }
+  th,
+  td {
+    position: static !important;
+    padding: 5px 6px;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  /* Chromium leaves a button's text out of the header row it repeats on each new page. */
+  .sort-btn {
+    display: contents;
+  }
+  .sort-btn::after {
+    content: none !important;
+  }
   body.print-profile-mode > :not(#print-profile-sheet) {
     display: none !important;
   }
