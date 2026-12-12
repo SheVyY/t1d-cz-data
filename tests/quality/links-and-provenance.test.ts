@@ -324,13 +324,14 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
       const bodyStart = open.index + open[0].length;
       const closeIdx = lowerSub.indexOf("</script", bodyStart);
       assert.ok(closeIdx !== -1, `unclosed <script> in ${relSub}`);
+      const body = subHtml.slice(bodyStart, closeIdx);
+      if (/type="application\/ld\+json"/i.test(attrs)) {
+        assert.doesNotThrow(() => JSON.parse(body), `invalid JSON-LD metadata in ${relSub}`);
+        continue;
+      }
       const srcMatch = attrs.match(/src="([^"]+)"/i);
       assert.ok(srcMatch, `inline executable <script> disallowed in ${relSub}`);
-      assert.equal(
-        subHtml.slice(bodyStart, closeIdx).trim(),
-        "",
-        `non-empty script body in ${relSub}`
-      );
+      assert.equal(body.trim(), "", `non-empty script body in ${relSub}`);
     }
   }
 });

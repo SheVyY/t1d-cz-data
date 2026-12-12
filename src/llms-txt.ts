@@ -1,7 +1,13 @@
 // Deterministic generator for docs/llms.txt (published at https://data.sjednickou.cz/llms.txt).
 // Driven strictly from summary-metrics.json + strict NDR estimate so AI agents and search crawlers
 // always read verified numbers, exact denominators, and SDC < 5 caveats from a single source of truth.
-import { DATA_CONTACT_EMAIL, DATA_PORTAL_URL, DATA_REPO_URL } from "./portal-constants.ts";
+import {
+  DATA_CONTACT_EMAIL,
+  DATA_PORTAL_URL,
+  DATA_REPO_URL,
+  DATA_VERSION,
+} from "./portal-constants.ts";
+
 export type LlmsSummaryInput = {
   generatedAt: string;
   inventory: {
@@ -72,6 +78,7 @@ export function renderLlmsTxt(
   const yrs = metrics.latestYears;
   const kpi = metrics.kpis;
   const generatedDay = metrics.generatedAt.slice(0, 10);
+  const generatedYear = generatedDay.slice(0, 4);
 
   const lines: string[] = [
     "# t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia",
@@ -108,11 +115,33 @@ export function renderLlmsTxt(
     "## Machine-readable access (catalogs, bulk downloads)",
     `- Frictionless Data Package: ${DATA_PORTAL_URL}/data/datapackage.json`,
     `- Czech NKOD DCAT-AP-CZ catalog: ${DATA_PORTAL_URL}/data/catalog.dcat.jsonld`,
+    `- EU HealthDCAT-AP (EHDS) catalog: ${DATA_PORTAL_URL}/data/catalog.healthdcat-ap.jsonld`,
     `- Column codebook (CSV): ${DATA_PORTAL_URL}/data/processed/codebook.csv`,
     `- Cryptographic checksums: ${DATA_PORTAL_URL}/data/SHA256SUMS`,
     `- Provenance & upstream SHA-256: ${DATA_PORTAL_URL}/data/processed/provenance.json`,
+    `- Citation metadata (CFF 1.2.0): ${DATA_PORTAL_URL}/CITATION.cff`,
     `- Excel Overview (${inv.excelOverviewSheets} sheets): ${DATA_PORTAL_URL}/data/excel/t1d-cz-prehled.xlsx`,
     `- Full Excel Workbook (${inv.excelFullSheets} sheets): ${DATA_PORTAL_URL}/data/excel/t1d-cz-data.xlsx`,
+    "",
+    "## Quickstart",
+    `- Query Apache Parquet directly over HTTPS with DuckDB: \`duckdb -c "SELECT year, patients, pct_any_sensor, pct_pump FROM read_parquet('${DATA_PORTAL_URL}/data/parquet/t1d-ndr-trends.parquet') WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"\``,
+    `- Local read-only MCP server (STDIO, offline after clone): \`git clone ${DATA_REPO_URL}.git && cd t1d-cz-data && pnpm install && pnpm mcp:stdio\``,
+    "- Plain-language explanation of type 1 diabetes in Czechia for lay readers and families (Czech): https://sjednickou.cz/",
+    "",
+    "## Citation",
+    `- Citation File Format (CFF 1.2.0): ${DATA_PORTAL_URL}/CITATION.cff`,
+    "- Cite both t1d-cz-data (CC BY 4.0) and the primary official Czech register (UZIS CR / CZSO / VZP CR / SUKL) recorded in data/processed/provenance.json.",
+    "```bibtex",
+    `@dataset{hozak_t1d_cz_data_${generatedYear},`,
+    "  author  = {Hozák, Sebastian},",
+    "  title   = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},",
+    `  year    = {${generatedYear}},`,
+    `  date    = {${generatedDay}},`,
+    `  version = {${DATA_VERSION}},`,
+    `  url     = {${DATA_PORTAL_URL}/},`,
+    "  note    = {Derived from official UZIS CR, CZSO, VZP CR, and SUKL open registers; CC BY 4.0}",
+    "}",
+    "```",
     "",
     "## Web portal pages",
     `- Overview & ${inv.chartsCount} interactive charts (CS): ${DATA_PORTAL_URL}/docs/index.html`,
@@ -126,7 +155,7 @@ export function renderLlmsTxt(
 
   for (const ds of metrics.datasets) {
     lines.push(
-      `- ${ds.name} (${formatTimeRangeEn(ds.timeRange)}, ${ds.rowCount} rows): ${ds.titleEn} | Parquet: ${DATA_PORTAL_URL}/data/parquet/${ds.name}.parquet | JSON: ${DATA_PORTAL_URL}/data/processed/${ds.name}.json`
+      `- ${ds.name} (${formatTimeRangeEn(ds.timeRange)}, ${ds.rowCount} rows): ${ds.titleEn} | CSV: ${DATA_PORTAL_URL}/data/processed/${ds.name}.csv | Parquet: ${DATA_PORTAL_URL}/data/parquet/${ds.name}.parquet | JSON: ${DATA_PORTAL_URL}/data/processed/${ds.name}.json`
     );
   }
 

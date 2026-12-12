@@ -2,7 +2,14 @@
 // - W3C CSV on the Web (`data/processed/*.csv-metadata.json`)
 // - Frictionless Data Package v2 (`data/datapackage.json`)
 // - Czech NKOD / DIA OFN DCAT-AP-CZ 2024-05-28 (`data/catalog.dcat.jsonld` + `data/dcat/*.jsonld`)
+// - Companion EU HealthDCAT-AP (EHDS) (`data/catalog.healthdcat-ap.jsonld`, via `standards-healthdcat.ts`)
 import { CDS_NETWORK_PAGES } from "./cds-networks-data.ts";
+import {
+  DATA_CONTACT_EMAIL,
+  DATA_CONTACT_MAILTO,
+  DATA_PORTAL_URL,
+  DATA_VERSION,
+} from "./portal-constants.ts";
 import {
   DATASET_SCHEMAS,
   LICENSE_CC_BY_4,
@@ -11,9 +18,6 @@ import {
   type FieldSpec,
   type FieldType,
 } from "./schemas.ts";
-
-export { DATASET_SCHEMAS, LICENSE_CC_BY_4, REPO_URL, type DatasetSpec, type FieldSpec };
-
 import {
   CC_BY_UZIS_META,
   DATA_LICENSE_SCOPE_URL,
@@ -24,12 +28,27 @@ import {
   dcatTemporal,
   dcatTermsOfUse,
   findAllCcByUzisSources,
+  publisherSummary,
   SUKL_TERMS_URL,
   VOLNY_PRISTUP_URI,
 } from "./standards-dcat-parts.ts";
+import { buildHealthDcatApCatalog } from "./standards-healthdcat.ts";
 
-// Re-exported so callers keep importing the license helpers from `standards.ts`.
-export { DATA_LICENSE_SCOPE_URL, datasetLicenseUri };
+export {
+  buildHealthDcatApCatalog,
+  DATA_CONTACT_EMAIL,
+  DATA_CONTACT_MAILTO,
+  DATA_LICENSE_SCOPE_URL,
+  DATA_PORTAL_URL,
+  DATA_VERSION,
+  DATASET_SCHEMAS,
+  datasetLicenseUri,
+  LICENSE_CC_BY_4,
+  publisherSummary,
+  REPO_URL,
+  type DatasetSpec,
+  type FieldSpec,
+};
 
 export type SourceAttribution = {
   id: string;
@@ -39,13 +58,11 @@ export type SourceAttribution = {
   finalUrl: string;
 };
 
-import {
-  DATA_CONTACT_EMAIL,
-  DATA_CONTACT_MAILTO,
-  DATA_PORTAL_URL,
-  DATA_VERSION,
-} from "./portal-constants.ts";
-export { DATA_CONTACT_EMAIL, DATA_CONTACT_MAILTO, DATA_PORTAL_URL, DATA_VERSION };
+export type PackageSourceRef = {
+  title: string;
+  path: string;
+};
+
 const DATA_BASE = `${DATA_PORTAL_URL}/data`;
 const PUBLISHER_IRI = `${DATA_BASE}/publisher.jsonld#agent`;
 const DCAT_CONTEXT =
@@ -57,34 +74,6 @@ function csvwDatatype(t: FieldType): string {
   if (t === "boolean") return "boolean";
   if (t === "date") return "date";
   return "string";
-}
-
-function joinNatural(items: string[], conj: string): string {
-  if (items.length <= 1) return items[0] ?? "";
-  if (items.length === 2) return `${items[0]} ${conj} ${items[1]}`;
-  return `${items.slice(0, -1).join(", ")} ${conj} ${items[items.length - 1]}`;
-}
-
-export function publisherSummary(sourceIds: readonly string[]): { cs: string; en: string } {
-  const pairs: Array<[string, string, string]> = [
-    ["uzis-", "ÚZIS ČR", "UZIS CR"],
-    ["csu-", "ČSÚ", "CZSO"],
-    ["vzp-", "VZP ČR", "VZP CR"],
-    ["sukl-", "SÚKL", "SUKL"],
-  ];
-  const matched = pairs.filter(([prefix]) => sourceIds.some((id) => id.startsWith(prefix)));
-  return {
-    cs:
-      joinNatural(
-        matched.map(([, cs]) => cs),
-        "a"
-      ) || "ÚZIS ČR",
-    en:
-      joinNatural(
-        matched.map(([, , en]) => en),
-        "and"
-      ) || "UZIS CR",
-  };
 }
 
 function csvwRightsStatement(spec: DatasetSpec): string {
@@ -158,17 +147,186 @@ export function buildCsvwMetadata(
   };
 }
 
+/** Resolves direct and yearly-suffixed (`<id>-YYYY`) provenance records for a dataset. */
+export function resolveProvenanceSources(
+  sourceIds: readonly string[],
+  provSources: Record<
+    string,
+    { name: string; publisher: string; license: string; finalUrl: string }
+  >
+): SourceAttribution[] {
+  const out: SourceAttribution[] = [];
+  for (const id of sourceIds) {
+    const direct = provSources[id];
+    if (direct) {
+      out.push({ id, ...direct });
+      continue;
+    }
+    const yearlyRe = new RegExp(`^${id}-\\d{4}$`);
+    for (const key of Object.keys(provSources)
+      .filter((k) => yearlyRe.test(k))
+      .sort()) {
+      out.push({ id: key, ...provSources[key]! });
+    }
+  }
+  return out;
+}
+
+/** Maps `sources.json` entries to Frictionless v2 top-level `sources` without template URLs. */
+export function mapCatalogSources(
+  catalogSources: ReadonlyArray<{
+    name: string;
+    publisher: string;
+    license: string;
+    url: string;
+    landingPageUrl?: string;
+  }>
+): PackageSourceRef[] {
+  return catalogSources.map((src) => ({
+    title: `${src.name} (${src.publisher}, ${src.license})`,
+    path: src.url.includes("{") ? (src.landingPageUrl ?? src.url) : src.url,
+  }));
+}
+
+function deduplicateSources(items: ReadonlyArray<PackageSourceRef>): PackageSourceRef[] {
+  const seen = new Set<string>();
+  const out: PackageSourceRef[] = [];
+  for (const item of items) {
+    if (seen.has(item.path)) continue;
+    seen.add(item.path);
+    out.push(item);
+  }
+  return out;
+}
+
 export function buildFrictionlessPackage(
   entries: {
     spec: DatasetSpec;
     csvBytes: number;
     csvSha256: string;
+    parquetBytes?: number;
+    parquetSha256?: string;
+    jsonBytes?: number;
+    jsonSha256?: string;
     rowCount: number;
     sourceUrls: string[];
     sources?: SourceAttribution[];
   }[],
-  generatedAt: string
+  generatedAt: string,
+  packageSources?: ReadonlyArray<PackageSourceRef>
 ): Record<string, unknown> {
+  const collectedResourceSources: PackageSourceRef[] = [];
+  const resources = entries.map((e) => {
+    const ccByList = findAllCcByUzisSources(e.spec.sourceIds);
+    const hasSukl = e.spec.sourceIds.some((id) => id.startsWith("sukl-"));
+    const hasVzp = e.spec.sourceIds.some((id) => id.startsWith("vzp-"));
+    const resourceLicenses =
+      ccByList.length > 0
+        ? [
+            {
+              name: "CC-BY-4.0",
+              title: `CC BY 4.0 (includes UZIS ${ccByList.map((m) => `${m.label} by ${m.authorsEn}`).join(" and ")}, ISSN 2695-0340; see data/LICENSE.md)`,
+              path: LICENSE_CC_BY_4,
+            },
+          ]
+        : hasSukl
+          ? [
+              {
+                name: "sukl-open-data",
+                title:
+                  "SUKL Open Data Terms of Use (credit SUKL as source; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+                path: SUKL_TERMS_URL,
+              },
+            ]
+          : [
+              {
+                name: "cz-volny-pristup",
+                title: hasVzp
+                  ? "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking, VZP under § 2 odst. 1 and § 14c zák. 106/1999 Sb.; added schema/classification under CC BY 4.0 in data/LICENSE.md)"
+                  : "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+                path: VOLNY_PRISTUP_URI,
+              },
+            ];
+    const baseSources: PackageSourceRef[] =
+      e.sources && e.sources.length > 0
+        ? e.sources.map((s) => {
+            const ccBy = CC_BY_UZIS_META[s.id];
+            return {
+              title: ccBy
+                ? `${s.name} (${ccBy.authorsCs}, ${s.publisher}, ISSN 2695-0340, ${s.license})`
+                : `${s.name} (${s.publisher}, ${s.license})`,
+              path: s.finalUrl,
+            };
+          })
+        : e.sourceUrls.map((pathUrl) => ({ title: pathUrl, path: pathUrl }));
+    const extraCdsSources: PackageSourceRef[] =
+      e.spec.name === "t1d-cds-networks-by-region"
+        ? CDS_NETWORK_PAGES.filter((p) => !baseSources.some((s) => s.path === p.url)).map((p) => ({
+            title: `ČDS ČLS JEP: ${p.labelCs} (ověřeno ${p.verifiedAt})`,
+            path: p.url,
+          }))
+        : [];
+    const resourceSources = [...baseSources, ...extraCdsSources];
+    collectedResourceSources.push(...resourceSources);
+
+    // Keep one canonical CSV tabular resource per dataset (so Frictionless v2 table validation
+    // and FK checks stay strict without requiring pyarrow), while exposing verified Parquet & JSON
+    // companion distributions with canonical HTTPS URLs, byte sizes, and SHA-256 digests.
+    const distributions = [
+      {
+        format: "parquet",
+        mediatype: "application/vnd.apache.parquet",
+        path: `parquet/${e.spec.name}.parquet`,
+        url: `${DATA_BASE}/parquet/${e.spec.name}.parquet`,
+        ...(typeof e.parquetBytes === "number" ? { bytes: e.parquetBytes } : {}),
+        ...(e.parquetSha256 ? { hash: `sha256:${e.parquetSha256}` } : {}),
+      },
+      {
+        format: "json",
+        mediatype: "application/json",
+        path: `processed/${e.spec.name}.json`,
+        url: `${DATA_BASE}/processed/${e.spec.name}.json`,
+        ...(typeof e.jsonBytes === "number" ? { bytes: e.jsonBytes } : {}),
+        ...(e.jsonSha256 ? { hash: `sha256:${e.jsonSha256}` } : {}),
+      },
+    ];
+
+    return {
+      name: e.spec.name,
+      type: "table",
+      path: `processed/${e.spec.name}.csv`,
+      title: e.spec.titleCs,
+      description: `${e.spec.descriptionCs} ${e.spec.methodologyNoteCs}`,
+      format: "csv",
+      mediatype: "text/csv",
+      encoding: "utf-8",
+      bytes: e.csvBytes,
+      rowCount: e.rowCount,
+      hash: `sha256:${e.csvSha256}`,
+      licenses: resourceLicenses,
+      sources: resourceSources,
+      distributions,
+      schema: {
+        missingValues: [""],
+        primaryKey: e.spec.primaryKey,
+        ...(e.spec.foreignKeys && e.spec.foreignKeys.length > 0
+          ? { foreignKeys: e.spec.foreignKeys }
+          : {}),
+        fields: e.spec.fields.map((f) => ({
+          name: f.name,
+          type: f.type,
+          description: f.descriptionCs,
+          constraints: f.nullable ? undefined : { required: true },
+        })),
+      },
+    };
+  });
+
+  const topLevelSources =
+    packageSources && packageSources.length > 0
+      ? deduplicateSources(packageSources)
+      : deduplicateSources(collectedResourceSources);
+
   return {
     $schema: "https://datapackage.org/profiles/2.0/datapackage.json",
     name: "t1d-cz-data",
@@ -206,6 +364,7 @@ export function buildFrictionlessPackage(
         path: SUKL_TERMS_URL,
       },
     ],
+    sources: topLevelSources,
     keywords: [
       "diabetes 1. typu",
       "type 1 diabetes",
@@ -223,87 +382,7 @@ export function buildFrictionlessPackage(
       "inzulinová pumpa",
       "Česká republika",
     ],
-    resources: entries.map((e) => {
-      const ccByList = findAllCcByUzisSources(e.spec.sourceIds);
-      const hasSukl = e.spec.sourceIds.some((id) => id.startsWith("sukl-"));
-      const hasVzp = e.spec.sourceIds.some((id) => id.startsWith("vzp-"));
-      const resourceLicenses =
-        ccByList.length > 0
-          ? [
-              {
-                name: "CC-BY-4.0",
-                title: `CC BY 4.0 (includes UZIS ${ccByList.map((m) => `${m.label} by ${m.authorsEn}`).join(" and ")}, ISSN 2695-0340; see data/LICENSE.md)`,
-                path: LICENSE_CC_BY_4,
-              },
-            ]
-          : hasSukl
-            ? [
-                {
-                  name: "sukl-open-data",
-                  title:
-                    "SUKL Open Data Terms of Use (credit SUKL as source; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
-                  path: SUKL_TERMS_URL,
-                },
-              ]
-            : [
-                {
-                  name: "cz-volny-pristup",
-                  title: hasVzp
-                    ? "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking, VZP under § 2 odst. 1 and § 14c zák. 106/1999 Sb.; added schema/classification under CC BY 4.0 in data/LICENSE.md)"
-                    : "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
-                  path: VOLNY_PRISTUP_URI,
-                },
-              ];
-      const baseSources =
-        e.sources && e.sources.length > 0
-          ? e.sources.map((s) => {
-              const ccBy = CC_BY_UZIS_META[s.id];
-              return {
-                title: ccBy
-                  ? `${s.name} (${ccBy.authorsCs}, ${s.publisher}, ISSN 2695-0340, ${s.license})`
-                  : `${s.name} (${s.publisher}, ${s.license})`,
-                path: s.finalUrl,
-              };
-            })
-          : e.sourceUrls.map((pathUrl) => ({ title: pathUrl, path: pathUrl }));
-      const extraCdsSources =
-        e.spec.name === "t1d-cds-networks-by-region"
-          ? CDS_NETWORK_PAGES.filter((p) => !baseSources.some((s) => s.path === p.url)).map(
-              (p) => ({
-                title: `ČDS ČLS JEP: ${p.labelCs} (ověřeno ${p.verifiedAt})`,
-                path: p.url,
-              })
-            )
-          : [];
-      return {
-        name: e.spec.name,
-        type: "table",
-        path: `processed/${e.spec.name}.csv`,
-        title: e.spec.titleCs,
-        description: `${e.spec.descriptionCs} ${e.spec.methodologyNoteCs}`,
-        format: "csv",
-        mediatype: "text/csv",
-        encoding: "utf-8",
-        bytes: e.csvBytes,
-        rowCount: e.rowCount,
-        hash: `sha256:${e.csvSha256}`,
-        licenses: resourceLicenses,
-        sources: [...baseSources, ...extraCdsSources],
-        schema: {
-          missingValues: [""],
-          primaryKey: e.spec.primaryKey,
-          ...(e.spec.foreignKeys && e.spec.foreignKeys.length > 0
-            ? { foreignKeys: e.spec.foreignKeys }
-            : {}),
-          fields: e.spec.fields.map((f) => ({
-            name: f.name,
-            type: f.type,
-            description: f.descriptionCs,
-            constraints: f.nullable ? undefined : { required: true },
-          })),
-        },
-      };
-    }),
+    resources,
   };
 }
 
@@ -406,122 +485,6 @@ export function buildPublisherAgent(): Record<string, unknown> {
     "dct:type": {
       "@id": "http://purl.org/adms/publishertype/PrivateIndividual(s)",
     },
-  };
-}
-
-/**
- * EU DCAT-AP 3.0 + HealthDCAT-AP companion catalog aligned with EHDS Regulation (EU) 2025/327
- * (`data/catalog.healthdcat-ap.jsonld`), carrying byte sizes, SHA-256 checksums, coding systems,
- * population coverage, and upstream provenance links.
- */
-export function buildHealthDcatApCatalog(
-  entries: {
-    spec: DatasetSpec;
-    csvBytes: number;
-    csvSha256: string;
-    parquetBytes: number;
-    rowCount?: number;
-    sourceUrls: string[];
-  }[],
-  generatedAt: string
-): Record<string, unknown> {
-  const modifiedDate = generatedAt.slice(0, 10);
-  return {
-    "@context": {
-      dcat: "http://www.w3.org/ns/dcat#",
-      dcatap: "http://data.europa.eu/r5r/",
-      dct: "http://purl.org/dc/terms/",
-      foaf: "http://xmlns.com/foaf/0.1/",
-      prov: "http://www.w3.org/ns/prov#",
-      spdx: "http://spdx.org/rdf/terms#",
-      dpv: "https://w3id.org/dpv#",
-      healthdcatap: "http://healthdata.europa.eu/ns/healthdcatap#",
-    },
-    "@id": `${DATA_BASE}/catalog.healthdcat-ap.jsonld`,
-    "@type": "dcat:Catalog",
-    "dct:title": [
-      {
-        "@language": "en",
-        "@value": "t1d-cz-data: Czech Type 1 Diabetes Open Data (HealthDCAT-AP)",
-      },
-      {
-        "@language": "cs",
-        "@value": "t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (HealthDCAT-AP)",
-      },
-    ],
-    "dct:description": [
-      {
-        "@language": "en",
-        "@value":
-          "Reproducible population-wide open health datasets on type 1 diabetes (ICD-10 E10) in Czechia (~10.9M inhabitants under universal statutory health insurance), compiled from ÚZIS ČR, CZSO, VZP ČR, and SÚKL registers under < 5 statistical disclosure control.",
-      },
-      {
-        "@language": "cs",
-        "@value":
-          "Reprodukovatelné celopopulační otevřené zdravotnické datové sady o diabetu 1. typu (MKN-10 E10) v České republice (~10,9 mil. obyvatel ve veřejném zdravotním pojištění), sestavené z registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL s ochranou malých buněk < 5 SDC.",
-      },
-    ],
-    "dct:publisher": { "@id": PUBLISHER_IRI },
-    "foaf:homepage": { "@id": DATA_PORTAL_URL },
-    "dct:modified": modifiedDate,
-    "dct:spatial": { "@id": "http://publications.europa.eu/resource/authority/country/CZE" },
-    "dcatap:applicableLegislation": [
-      { "@id": "http://data.europa.eu/eli/reg/2025/327/oj" },
-      { "@id": "http://data.europa.eu/eli/reg/2016/679/oj" },
-    ],
-    "dcat:dataset": entries.map((e) => ({
-      "@id": `${DATA_BASE}/dcat/${e.spec.name}.jsonld`,
-      "@type": "dcat:Dataset",
-      "dct:identifier": e.spec.name,
-      "dct:title": [
-        { "@language": "en", "@value": e.spec.titleEn },
-        { "@language": "cs", "@value": e.spec.titleCs },
-      ],
-      "dct:modified": modifiedDate,
-      "dcat:version": DATA_VERSION,
-      "dcat:landingPage": {
-        "@id": `${DATA_PORTAL_URL}/docs/en/methodology.html?tabulka=${e.spec.name}`,
-      },
-      "dct:license": { "@id": datasetLicenseUri(e.spec.sourceIds) },
-      "dcat:theme": [{ "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL" }],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
-      "healthdcatap:populationCoverage":
-        "Czech Republic (~10.9M residents covered by universal statutory health insurance)",
-      "healthdcatap:codingSystem": [
-        "ICD-10",
-        "WHO ATC",
-        "Eurostat NUTS-3",
-        "Eurostat LAU-1",
-        "Czech VZP PZT Group 05",
-      ],
-      ...(typeof e.rowCount === "number" ? { "healthdcatap:numberOfRecords": e.rowCount } : {}),
-      "dpv:hasPersonalData":
-        e.spec.name === "t1d-clinics-sites"
-          ? "Institutional legal-entity directory (Art. 6(1)(f) GDPR, natural-person practices excluded)"
-          : "None (aggregated or catalog open data with < 5 SDC)",
-      "prov:wasDerivedFrom": e.sourceUrls.map((u) => ({ "@id": u })),
-      "dcat:distribution": [
-        {
-          "@type": "dcat:Distribution",
-          "dcat:accessURL": { "@id": `${DATA_BASE}/processed/${e.spec.name}.csv` },
-          "dcat:downloadURL": { "@id": `${DATA_BASE}/processed/${e.spec.name}.csv` },
-          "dcat:mediaType": "text/csv",
-          "dcat:byteSize": e.csvBytes,
-          "spdx:checksum": {
-            "@type": "spdx:Checksum",
-            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": e.csvSha256,
-          },
-        },
-        {
-          "@type": "dcat:Distribution",
-          "dcat:accessURL": { "@id": `${DATA_BASE}/parquet/${e.spec.name}.parquet` },
-          "dcat:downloadURL": { "@id": `${DATA_BASE}/parquet/${e.spec.name}.parquet` },
-          "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": e.parquetBytes,
-        },
-      ],
-    })),
   };
 }
 
