@@ -218,7 +218,7 @@ _CSV tip:_ prefer Apache Parquet (`data/parquet/`) to preserve column types and 
 ### Open-data standards and checksums
 
 - **Frictionless Data Package v2:** [`data/datapackage.json`](./data/datapackage.json)
-- **Czech National Open Data Catalog (`NKOD`) / `DIA` (`DCAT-AP-CZ 2024-05-28`):** [`data/catalog.dcat.jsonld`](./data/catalog.dcat.jsonld) + `data/dcat/*.jsonld`
+- **Czech National Open Data Catalog (`NKOD`) / `DIA` (`DCAT-AP-CZ 2026-09-23`):** [`data/catalog.dcat.jsonld`](./data/catalog.dcat.jsonld) + `data/dcat/*.jsonld`
 - **W3C `CSVW`, codebook, and codelists:** `data/processed/*.csv-metadata.json`, [`codebook.csv`](./data/processed/codebook.csv), [`codelists.csv`](./data/processed/codelists.csv)
 - **Output checksums:** [`data/SHA256SUMS`](./data/SHA256SUMS) (255 files verified by `(cd data && shasum -a 256 -c SHA256SUMS)`)
 

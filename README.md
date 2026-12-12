@@ -218,7 +218,7 @@ _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `docu
 ### Strojové standardy a ověření integrity
 
 - **Frictionless Data Package v2:** [`data/datapackage.json`](./data/datapackage.json)
-- **Český NKOD / DIA (`DCAT-AP-CZ 2024-05-28` LKOD):** [`data/catalog.dcat.jsonld`](./data/catalog.dcat.jsonld) + `data/dcat/*.jsonld`
+- **Český NKOD / DIA (`DCAT-AP-CZ 2026-09-23` LKOD):** [`data/catalog.dcat.jsonld`](./data/catalog.dcat.jsonld) + `data/dcat/*.jsonld`
 - **W3C CSVW, Codebook a číselníky:** `data/processed/*.csv-metadata.json`, [`codebook.csv`](./data/processed/codebook.csv), [`codelists.csv`](./data/processed/codelists.csv)
 - **Kontrolní součty (`SHA-256`):** [`data/SHA256SUMS`](./data/SHA256SUMS) (255 souborů, ověření: `(cd data && shasum -a 256 -c SHA256SUMS)`)
 
