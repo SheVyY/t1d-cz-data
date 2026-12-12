@@ -21,6 +21,7 @@ import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
 import { initChartTables } from "./chart-table.mjs";
 import { initChartZoom } from "./chart-zoom.mjs";
+import { clinicsPaediatricNode } from "./clinics-paediatric-link.mjs";
 import { renderCgmCopayAnswer, renderCoverageSummary } from "./coverage-view.mjs";
 import {
   buildDeviceShareUrl,
@@ -49,7 +50,6 @@ import {
   fmtCzk,
   formatCgmDeviceOption,
   formatDaysCount,
-  formatClinicsPaediatric,
   formatExactDistrictPct,
   formatVzpChangelogEntry,
   formatVzpLimitOrTerm,
@@ -2059,7 +2059,7 @@ function renderDistrictRows() {
     const hasClinics = r.clinics_total !== null && r.clinics_total !== undefined;
     const clinicsSub =
       hasClinics && Number(r.clinics_total) > 0
-        ? formatClinicsPaediatric(r.clinics_paediatric, LOCALE)
+        ? clinicsPaediatricNode(r.clinics_paediatric, LOCALE)
         : "";
     const cells = [
       { text: r.district_name || r.district_code, districtCode: r.district_code },
