@@ -22,6 +22,7 @@ import { listDocsHtml, pageLang, syncMetaDate } from "../src/meta-date-sync.ts";
 import { readFallbackSizes, syncChartFallbacks } from "../src/chart-fallback-sync.ts";
 import { syncChartViews } from "../src/chart-views-sync.ts";
 import { syncCopayAnswer } from "../src/copay-answer-sync.ts";
+import { buildCatalogPreviewsBundle } from "../src/catalog-previews.ts";
 import { syncDataCatalogJsonLd } from "../src/datacatalog-ld.ts";
 import type { VzpDeviceRow } from "../docs/explorer-logic.mjs";
 
@@ -133,6 +134,24 @@ async function main() {
   if (nextLlms !== prevLlms) {
     await writeFile(llmsPath, nextLlms);
     updatedFiles.push("docs/llms.txt");
+  }
+
+  // Regenerate compact docs/catalog-previews.json (first 15 rows per table) so the catalog preview
+  // UI never fetches multi-megabyte full JSON tables on click.
+  const previewsPath = path.join(ROOT, "docs", "catalog-previews.json");
+  const previewsBundle = await buildCatalogPreviewsBundle(ROOT, {
+    generatedAt: metrics.generatedAt,
+  });
+  const nextPreviews = `${JSON.stringify(previewsBundle)}\n`;
+  let prevPreviews = "";
+  try {
+    prevPreviews = await readFile(previewsPath, "utf8");
+  } catch {
+    prevPreviews = "";
+  }
+  if (nextPreviews !== prevPreviews) {
+    await writeFile(previewsPath, nextPreviews);
+    updatedFiles.push("docs/catalog-previews.json");
   }
 
   // Update DATA_CHANGELOG.md automated snapshot & append-only history log idempotently.

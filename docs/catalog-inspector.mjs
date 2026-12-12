@@ -4,6 +4,7 @@ import {
   buildDatasetteLiteUrl,
   buildDuckDbQuery,
   buildPreviewJsonUrl,
+  buildPreviewsBundleUrl,
   buildStarterSnippets,
   buildTableCitations,
   DUCKDB_SHELL_URL,
@@ -260,7 +261,32 @@ function buildPreviewSection({
   let activeReq = 0;
   const cache = previewCache || new Map();
   const pending = previewPending || new Map();
-  const loadJson = typeof fetchJson === "function" ? fetchJson : defaultFetchJson;
+  const hasCustomFetcher = typeof fetchJson === "function";
+  const loadJson = hasCustomFetcher ? fetchJson : defaultFetchJson;
+  const bundleUrl = buildPreviewsBundleUrl(rootPrefix);
+
+  const loadTablePreview = () => {
+    if (hasCustomFetcher) return loadJson(jsonUrl);
+    let bundlePromise = pending.get("__previews_bundle__");
+    if (!bundlePromise) {
+      bundlePromise = defaultFetchJson(bundleUrl)
+        .then((bundle) => {
+          const tables = bundle && typeof bundle.tables === "object" ? bundle.tables : null;
+          if (tables) {
+            for (const [name, slice] of Object.entries(tables)) {
+              if (slice && !cache.has(name)) cache.set(name, slice);
+            }
+          }
+          return tables;
+        })
+        .catch(() => null);
+      pending.set("__previews_bundle__", bundlePromise);
+    }
+    return bundlePromise.then((tables) => {
+      if (tables && tables[entry.name]) return tables[entry.name];
+      return defaultFetchJson(jsonUrl);
+    });
+  };
 
   const syncToggleUi = () => {
     toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
@@ -291,7 +317,7 @@ function buildPreviewSection({
     let promise = pending.get(entry.name);
     if (!promise) {
       promise = Promise.resolve()
-        .then(() => loadJson(jsonUrl))
+        .then(() => loadTablePreview())
         .then((payload) => {
           cache.set(entry.name, payload);
           pending.delete(entry.name);
@@ -650,40 +676,52 @@ export function buildCatalogInspector({
   });
   if (citeSec) frag.appendChild(citeSec);
 
-  // Column schema from lazy-loaded datapackage.json
+  // Column schema from lazy-loaded datapackage.json, collapsed by default so the inspector stays
+  // unclipped without pushing the methodology page past its vertical budget on initial load.
   const schemaSec = document.createElement("div");
   schemaSec.className = "catalog-insp-block";
-  const schemaHead = document.createElement("div");
-  schemaHead.className = "sql-toolbar";
-  const schemaLbl = document.createElement("strong");
   const fields = resource?.schema?.fields || [];
+  const pk = resource?.schema?.primaryKey;
+  const schemaDetails = document.createElement("details");
+  schemaDetails.className = "catalog-schema-details";
+  if (viewState?.schemaOpen) schemaDetails.open = true;
+  schemaDetails.addEventListener("toggle", () => {
+    if (typeof onViewStateChange === "function") {
+      onViewStateChange({ schemaOpen: Boolean(schemaDetails.open) });
+    }
+  });
+
+  const schemaSummary = document.createElement("summary");
+  schemaSummary.className = "catalog-schema-summary";
+  const schemaLbl = document.createElement("strong");
   schemaLbl.textContent = isEn
     ? `Columns (${fields.length || "…"})`
     : `Schéma sloupců (${fields.length || "…"})`;
-  schemaHead.appendChild(schemaLbl);
-  const pk = resource?.schema?.primaryKey;
+  schemaSummary.appendChild(schemaLbl);
   if (Array.isArray(pk) && pk.length > 0) {
     const pkSpan = document.createElement("span");
     pkSpan.className = "catalog-pk";
     pkSpan.textContent = `${isEn ? "Primary key" : "Primární klíč"}: ${pk.join(", ")}`;
-    schemaHead.appendChild(pkSpan);
+    schemaSummary.appendChild(pkSpan);
   }
-  schemaSec.appendChild(schemaHead);
+  schemaDetails.appendChild(schemaSummary);
 
+  const schemaBody = document.createElement("div");
+  schemaBody.className = "catalog-schema-body";
   if (loadingSchema) {
     const loading = document.createElement("p");
     loading.className = "catalog-schema-note";
     loading.textContent = isEn
       ? "Loading schema from data/datapackage.json…"
       : "Načítám schéma z data/datapackage.json…";
-    schemaSec.appendChild(loading);
+    schemaBody.appendChild(loading);
   } else if (fields.length > 0) {
     if (isEn && fields.some((f) => !f.description_en)) {
       const langNote = document.createElement("p");
       langNote.className = "catalog-schema-note";
       langNote.textContent =
         "Some column definitions fall back to Czech codebook descriptions from data/datapackage.json.";
-      schemaSec.appendChild(langNote);
+      schemaBody.appendChild(langNote);
     }
     const dl = document.createElement("dl");
     dl.className = "catalog-schema-list";
@@ -709,16 +747,18 @@ export function buildCatalogInspector({
       item.append(dt, dd);
       dl.appendChild(item);
     }
-    schemaSec.appendChild(dl);
+    schemaBody.appendChild(dl);
   } else {
     const err = document.createElement("p");
     err.className = "catalog-schema-note";
     err.textContent = isEn
       ? "Schema metadata unavailable offline; inspect data/datapackage.json directly."
       : "Metadata schématu nejsou offline dostupná; otevřete přímo data/datapackage.json.";
-    schemaSec.appendChild(err);
+    schemaBody.appendChild(err);
   }
 
+  schemaDetails.appendChild(schemaBody);
+  schemaSec.appendChild(schemaDetails);
   frag.appendChild(schemaSec);
   return frag;
 }

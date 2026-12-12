@@ -50,6 +50,7 @@ export const SAFE_DATASET_ID: RegExp;
 
 export function buildDatasetteLiteUrl(datasetName: string): string | null;
 export function buildPreviewJsonUrl(datasetName: string, rootPrefix?: string): string | null;
+export function buildPreviewsBundleUrl(rootPrefix?: string): string;
 export function buildDuckDbQuery(datasetName: string): string;
 export function buildStarterSnippets(datasetName: string): StarterSnippet[];
 export function buildTableCitations(

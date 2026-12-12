@@ -1,6 +1,9 @@
 // Enlarged view of one chart in a full-screen <dialog>. Dense charts keep their desktop layout:
 // the chart is drawn once at a fixed width and scaled to the screen, so its text grows with it,
 // and a phone pans the chart instead of squeezing it. Rotating only rescales, it never redraws.
+// Also offers an in-modal Chart / Table switch and direct CSV / SVG / PNG downloads so readers can
+// inspect and export numbers without leaving the zoomed view.
+import { renderWebTable, webTableUrl } from "./chart-table.mjs";
 import { makeCloseSvg } from "./sheet-close-icon.mjs";
 
 export const ZOOM_LAYOUT_WIDTH = 760;
@@ -14,18 +17,40 @@ const TEXT = {
   cs: {
     close: "Zavřít zvětšený graf",
     loading: "Načítám graf…",
+    loadingTable: "Načítám tabulku…",
     hint: "Graf posunete prstem. Otočte telefon na šířku a uvidíte víc.",
     region: "Zvětšený graf",
     failed: "Graf se nepodařilo načíst.",
+    tableFailed: "Tabulku se nepodařilo načíst.",
+    viewGroup: "Zobrazení ve zvětšeném okně",
+    chartBtn: "Graf",
+    tableBtn: "Tabulka",
+    csv: "CSV",
+    svg: "SVG",
+    png: "PNG",
   },
   en: {
     close: "Close enlarged chart",
     loading: "Loading chart…",
+    loadingTable: "Loading the table…",
     hint: "Drag to move the chart. Turn your phone sideways to see more.",
     region: "Enlarged chart",
     failed: "The chart could not be loaded.",
+    tableFailed: "The table could not load.",
+    viewGroup: "Enlarged modal view",
+    chartBtn: "Chart",
+    tableBtn: "Table",
+    csv: "CSV",
+    svg: "SVG",
+    png: "PNG",
   },
 };
+
+async function defaultFetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
 
 /** Width the chart is drawn at: the desktop layout, never narrower than 600 px (phones pan). */
 export function zoomLayoutWidth(availableWidth) {
@@ -71,18 +96,32 @@ function make(tag, className, text) {
   return node;
 }
 
+function findSectionSvgHref(section) {
+  if (!section) return "";
+  for (const a of section.querySelectorAll("a")) {
+    const href = a.getAttribute("href") || "";
+    if (href.endsWith(".svg")) return href;
+  }
+  return "";
+}
+
 /**
  * Wires every `.chart-zoom-btn` under `root`. `render(mount, id, readoutAnchor, layoutWidth)`
  * draws the chart into `mount` and resolves to the vega-embed result, or null when it cannot.
  */
-export function initChartZoom(root, { isEn = false, render } = {}) {
+export function initChartZoom(root, { isEn = false, render, fetchJson = defaultFetchJson } = {}) {
   const t = isEn ? TEXT.en : TEXT.cs;
   // The pre-rendered SVG is captured now: once Vega draws, the page mount no longer holds it.
   const fallbacks = new Map();
+  const tableCache = new Map();
   let dialog = null;
   let ui = null;
   let opener = null;
   let currentId = "";
+  let currentName = "";
+  let currentCsvHref = "";
+  let currentPngBtn = null;
+  let currentMode = "chart";
   let view = null;
   let drawToken = 0;
 
@@ -103,7 +142,7 @@ export function initChartZoom(root, { isEn = false, render } = {}) {
   }
 
   function fit() {
-    if (!dialog?.open) return;
+    if (!dialog?.open || currentMode !== "chart") return;
     const { scroll, canvas, hint } = ui;
     const mount = canvas.querySelector(".chart-zoom-mount");
     const natural = sizeOf(mount?.querySelector("svg")) || sizeOf(mount?.querySelector("img"));
@@ -123,6 +162,16 @@ export function initChartZoom(root, { isEn = false, render } = {}) {
     for (const [name, value] of Object.entries(data)) img.setAttribute(name, value);
     mount.appendChild(img);
     return true;
+  }
+
+  function syncToolbarMode() {
+    const { chartBtn, tableBtn, scroll, tableWrap, hint } = ui;
+    const isTable = currentMode === "table";
+    chartBtn.setAttribute("aria-pressed", String(!isTable));
+    tableBtn.setAttribute("aria-pressed", String(isTable));
+    scroll.hidden = isTable;
+    tableWrap.hidden = !isTable;
+    if (isTable) hint.hidden = true;
   }
 
   async function draw() {
@@ -159,6 +208,62 @@ export function initChartZoom(root, { isEn = false, render } = {}) {
     fit();
   }
 
+  async function showTable() {
+    const token = ++drawToken;
+    const { stage, canvas, tableWrap, status } = ui;
+    finalizeView();
+    canvas.replaceChildren();
+    stage.querySelector(".chart-readout")?.remove();
+    if (!currentCsvHref) return;
+    const cached = tableCache.get(currentCsvHref);
+    if (cached) {
+      status.hidden = true;
+      tableWrap.replaceChildren(renderWebTable(cached, { caption: currentName, isEn }));
+      return;
+    }
+    tableWrap.replaceChildren();
+    status.textContent = t.loadingTable;
+    status.hidden = false;
+    try {
+      const data = await fetchJson(webTableUrl(currentCsvHref));
+      if (token !== drawToken) return;
+      tableCache.set(currentCsvHref, data);
+      status.hidden = true;
+      tableWrap.replaceChildren(renderWebTable(data, { caption: currentName, isEn }));
+    } catch (err) {
+      if (token !== drawToken) return;
+      status.textContent = t.tableFailed;
+      status.hidden = false;
+      console.error(err);
+    }
+  }
+
+  function setMode(mode) {
+    currentMode = mode === "table" && currentCsvHref ? "table" : "chart";
+    syncToolbarMode();
+    return currentMode === "table" ? showTable() : draw();
+  }
+
+  function configureToolbar(section) {
+    const { toolbar, viewSwitch, exportsWrap, csvLink, svgLink, pngBtn } = ui;
+    currentCsvHref = section?.querySelector(".chart-data-link")?.getAttribute("href") || "";
+    const svgHref = findSectionSvgHref(section);
+    currentPngBtn = section?.querySelector(".png-btn") || null;
+
+    viewSwitch.hidden = !currentCsvHref;
+    csvLink.hidden = !currentCsvHref;
+    if (currentCsvHref) csvLink.setAttribute("href", currentCsvHref);
+
+    svgLink.hidden = !svgHref;
+    if (svgHref) svgLink.setAttribute("href", svgHref);
+
+    pngBtn.hidden = !currentPngBtn;
+
+    const hasExports = Boolean(currentCsvHref || svgHref || currentPngBtn);
+    exportsWrap.hidden = !hasExports;
+    toolbar.hidden = !currentCsvHref && !hasExports;
+  }
+
   function build() {
     dialog = make("dialog", "mobile-sheet chart-zoom-modal");
     dialog.setAttribute("aria-labelledby", "chart-zoom-title");
@@ -172,8 +277,44 @@ export function initChartZoom(root, { isEn = false, render } = {}) {
     close.appendChild(makeCloseSvg());
     close.addEventListener("click", () => dialog.close());
     header.append(title, close);
+
     // .chart-stage, so the tap readout of chart-touch.mjs finds its place here too.
     const stage = make("div", "chart-stage chart-zoom-stage");
+
+    const toolbar = make("div", "chart-zoom-toolbar");
+    toolbar.hidden = true;
+    const viewSwitch = make("div", "chart-view-switch chart-zoom-view-switch");
+    viewSwitch.setAttribute("role", "group");
+    viewSwitch.setAttribute("aria-label", t.viewGroup);
+    const chartBtn = make("button", "chart-view-btn", t.chartBtn);
+    chartBtn.type = "button";
+    chartBtn.setAttribute("data-zoom-view", "chart");
+    chartBtn.setAttribute("aria-pressed", "true");
+    chartBtn.addEventListener("click", () => {
+      if (currentMode !== "chart") setMode("chart").catch((err) => console.error(err));
+    });
+    const tableBtn = make("button", "chart-view-btn", t.tableBtn);
+    tableBtn.type = "button";
+    tableBtn.setAttribute("data-zoom-view", "table");
+    tableBtn.setAttribute("aria-pressed", "false");
+    tableBtn.addEventListener("click", () => {
+      if (currentMode !== "table") setMode("table").catch((err) => console.error(err));
+    });
+    viewSwitch.append(chartBtn, tableBtn);
+
+    const exportsWrap = make("div", "chart-zoom-exports");
+    const csvLink = make("a", "chart-zoom-export-link", t.csv);
+    csvLink.setAttribute("download", "");
+    const svgLink = make("a", "chart-zoom-export-link", t.svg);
+    svgLink.setAttribute("download", "");
+    const pngBtn = make("button", "chart-zoom-export-btn", t.png);
+    pngBtn.type = "button";
+    pngBtn.addEventListener("click", () => {
+      if (currentPngBtn && typeof currentPngBtn.click === "function") currentPngBtn.click();
+    });
+    exportsWrap.append(csvLink, svgLink, pngBtn);
+    toolbar.append(viewSwitch, exportsWrap);
+
     const hint = make("p", "chart-zoom-hint", t.hint);
     hint.hidden = true;
     const status = make("p", "chart-zoom-status");
@@ -183,10 +324,28 @@ export function initChartZoom(root, { isEn = false, render } = {}) {
     scroll.setAttribute("role", "region");
     const canvas = make("div", "chart-zoom-canvas");
     scroll.appendChild(canvas);
-    stage.append(hint, status, scroll);
+    const tableWrap = make("div", "chart-zoom-table");
+    tableWrap.hidden = true;
+    stage.append(toolbar, hint, status, scroll, tableWrap);
     surface.append(header, stage);
     dialog.appendChild(surface);
-    ui = { title, stage, scroll, canvas, status, hint };
+    ui = {
+      title,
+      stage,
+      toolbar,
+      viewSwitch,
+      chartBtn,
+      tableBtn,
+      exportsWrap,
+      csvLink,
+      svgLink,
+      pngBtn,
+      scroll,
+      canvas,
+      tableWrap,
+      status,
+      hint,
+    };
 
     // A click on the backdrop lands on the dialog itself; one inside the surface does not.
     dialog.addEventListener("click", (event) => {
@@ -196,8 +355,10 @@ export function initChartZoom(root, { isEn = false, render } = {}) {
       drawToken++;
       finalizeView();
       canvas.replaceChildren();
+      tableWrap.replaceChildren();
       stage.querySelector(".chart-readout")?.remove();
       moveTooltip(null);
+      currentMode = "chart";
       opener?.focus({ preventScroll: true });
     });
     // The surface, not the scroll box: the readout strip appearing on a tap must not rescale.
@@ -210,15 +371,19 @@ export function initChartZoom(root, { isEn = false, render } = {}) {
     opener = btn;
     currentId = btn.getAttribute("data-chart-zoom") || "";
     const section = btn.closest(".chart-section");
-    const name = (section?.querySelector("h2")?.textContent || "").replace(/\s+/g, " ").trim();
+    const stageEl = btn.closest(".chart-stage");
+    currentName = (section?.querySelector("h2")?.textContent || "").replace(/\s+/g, " ").trim();
     const fig = (section?.querySelector(".chart-fig-num")?.textContent || "").trim();
     ui.title.replaceChildren();
     if (fig) ui.title.appendChild(make("span", "chart-zoom-fig", fig));
-    ui.title.appendChild(document.createTextNode(fig ? ` ${name}` : name));
-    ui.scroll.setAttribute("aria-label", name ? `${t.region}: ${name}` : t.region);
+    ui.title.appendChild(document.createTextNode(fig ? ` ${currentName}` : currentName));
+    ui.scroll.setAttribute("aria-label", currentName ? `${t.region}: ${currentName}` : t.region);
+    configureToolbar(section);
     moveTooltip(dialog);
     dialog.showModal();
-    return draw();
+    const initialMode =
+      stageEl?.getAttribute("data-view") === "table" && currentCsvHref ? "table" : "chart";
+    return setMode(initialMode);
   }
 
   for (const btn of root.querySelectorAll(".chart-zoom-btn")) {
@@ -241,7 +406,7 @@ export function initChartZoom(root, { isEn = false, render } = {}) {
   return {
     /** Redraws the open chart, e.g. after a theme switch. */
     refresh() {
-      return dialog?.open ? draw() : Promise.resolve();
+      return dialog?.open && currentMode === "chart" ? draw() : Promise.resolve();
     },
   };
 }

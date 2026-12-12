@@ -69,8 +69,15 @@ function syncThemeUi(isEn) {
     btn.setAttribute("title", label);
     const sun = btn.querySelector(".icon-sun");
     const moon = btn.querySelector(".icon-moon");
-    if (sun) sun.hidden = !dark;
-    if (moon) moon.hidden = dark;
+    // SVGElement does not reflect the HTML `.hidden` property, so toggle the DOM attribute directly.
+    if (sun) {
+      if (dark) sun.removeAttribute("hidden");
+      else sun.setAttribute("hidden", "");
+    }
+    if (moon) {
+      if (dark) moon.setAttribute("hidden", "");
+      else moon.removeAttribute("hidden");
+    }
   }
 
   for (const optBtn of document.querySelectorAll("[data-theme-choice]")) {

@@ -326,3 +326,92 @@ test("the English page gets English labels and works without ResizeObserver", as
   assert.equal(scroll.getAttribute("aria-label"), "Enlarged chart: Přechod generací CGM senzorů");
   assert.match(hint.textContent, /Turn your phone sideways/);
 });
+
+test("enlarged modal offers Chart/Table switching, opens in Table mode when stage is in Table view, and exposes CSV/SVG/PNG exports", async (t) => {
+  const error = t.mock.method(console, "error", () => {});
+  const btn = addSection();
+  const section = btn.closest(".chart-section")!;
+  const stage = btn.closest(".chart-stage")!;
+  stage.setAttribute("data-view", "table");
+
+  const csvLink = el("a", {
+    class: "chart-data-link",
+    href: "../visualizations/data/03-cgm-migration-youth.csv",
+  });
+  const svgLink = el("a", { href: "../visualizations/svg/03-cgm-migration-youth.svg" });
+  const pngBtn = el("button", { class: "png-btn" });
+  let pngClicks = 0;
+  pngBtn.addEventListener("click", () => {
+    pngClicks++;
+  });
+  section.appendChild(el("div", { class: "chart-footer" }, [csvLink, svgLink, pngBtn]));
+
+  const fetchedUrls: string[] = [];
+  const tableData = {
+    columns: ["Rok", "Počet"],
+    numeric: [false, true],
+    rows: [["2025", "5 193"]],
+  };
+  let failOnce = true;
+  const fetchJson = async (url: string) => {
+    fetchedUrls.push(url);
+    if (failOnce) {
+      failOnce = false;
+      throw new Error("offline");
+    }
+    return tableData;
+  };
+  const calls: unknown[][] = [];
+  const zoom = initChartZoom(body, { render: drawing(calls), fetchJson });
+
+  btn.click();
+  await flush();
+
+  const { dialog, status, scroll } = parts();
+  const toolbar = dialog.querySelector(".chart-zoom-toolbar")!;
+  const tableWrap = dialog.querySelector(".chart-zoom-table")!;
+  const [chartModeBtn, tableModeBtn] = dialog.querySelectorAll(".chart-view-btn");
+  assert.equal(toolbar.hidden, false);
+  assert.equal(scroll.hidden, true);
+  assert.equal(tableWrap.hidden, false);
+  assert.equal(tableModeBtn!.getAttribute("aria-pressed"), "true");
+  assert.equal(status.textContent, "Tabulku se nepodařilo načíst.");
+  assert.equal(error.mock.callCount(), 1);
+
+  // Refresh while in table mode is a no-op (does not render chart on top of table).
+  await zoom.refresh();
+  assert.equal(calls.length, 0);
+
+  // Switch to Chart mode, then back to Table mode (which now loads & caches the table).
+  chartModeBtn!.click();
+  await flush();
+  assert.equal(calls.length, 1);
+  assert.equal(scroll.hidden, false);
+  assert.equal(tableWrap.hidden, true);
+
+  tableModeBtn!.click();
+  await flush();
+  assert.equal(fetchedUrls.length, 2);
+  assert.ok(fetchedUrls[1]!.endsWith("03-cgm-migration-youth.json"));
+  assert.ok(tableWrap.textContent.includes("5 193"));
+
+  // Cached hit when reopening in Table mode.
+  parts().close.click();
+  btn.click();
+  await flush();
+  assert.equal(fetchedUrls.length, 2);
+  assert.ok(tableWrap.textContent.includes("5 193"));
+
+  // Export links and PNG button forward cleanly.
+  const exportLinks = dialog.querySelectorAll(".chart-zoom-export-link");
+  assert.equal(
+    exportLinks[0]!.getAttribute("href"),
+    "../visualizations/data/03-cgm-migration-youth.csv"
+  );
+  assert.equal(
+    exportLinks[1]!.getAttribute("href"),
+    "../visualizations/svg/03-cgm-migration-youth.svg"
+  );
+  dialog.querySelector(".chart-zoom-export-btn")!.click();
+  assert.equal(pngClicks, 1);
+});

@@ -8,6 +8,7 @@ import {
   buildDatasetteLiteUrl,
   buildDuckDbQuery,
   buildPreviewJsonUrl,
+  buildPreviewsBundleUrl,
   buildStarterSnippets,
   buildTableCitations,
   DUCKDB_SHELL_URL,
@@ -92,6 +93,9 @@ test("buildDatasetteLiteUrl and buildPreviewJsonUrl validate dataset IDs and con
     "../data/processed/t1d-ndr-trends.json",
     "untrusted rootPrefix must narrow to allowlisted relative root"
   );
+  assert.equal(buildPreviewsBundleUrl(".."), "../docs/catalog-previews.json");
+  assert.equal(buildPreviewsBundleUrl("../.."), "../../docs/catalog-previews.json");
+  assert.equal(buildPreviewsBundleUrl("https://evil.example"), "../docs/catalog-previews.json");
 
   for (const bad of ["", "../secret", "UPPER", "has space", "a/b"]) {
     assert.equal(buildDatasetteLiteUrl(bad), null, `must reject unsafe ID: ${bad}`);
@@ -174,6 +178,9 @@ test("extractPreviewRows, isSdcSuppressedCell, and formatPreviewCell preserve < 
   const wrapped = extractPreviewRows({ rows: Array.from({ length: 25 }, (_, i) => ({ id: i })) });
   assert.equal(wrapped.totalRows, 25);
   assert.equal(wrapped.rows.length, 15);
+  const sliced = extractPreviewRows({ totalRows: 4200, rows: [{ id: 1 }, { id: 2 }] });
+  assert.equal(sliced.totalRows, 4200);
+  assert.equal(sliced.rows.length, 2);
   assert.equal(extractPreviewRows([{ a: 1 }, { a: 2 }], 1).rows.length, 1);
   assert.deepEqual(extractPreviewRows(null), { totalRows: 0, rows: [] });
 
@@ -358,6 +365,10 @@ test("matchesCatalogQuery resolves Czech inflections, brand synonyms, English cl
     ["ketoacidosis", "t1d-hospitalizations-e10-subcodes"],
     ["DKA", "t1d-hospitalizations-e10-subcodes"],
     ["reimbursement", "vzp-diabetes-devices"],
+    ["co-payment", "vzp-diabetes-devices"],
+    ["co-pay", "vzp-diabetes-devices"],
+    ["co-payments", "vzp-diabetes-devices"],
+    ["co payment", "vzp-diabetes-devices"],
     ["pump", "t1d-ndr-trends"],
     ["sensor", "t1d-ndr-trends"],
     ["CGM", "t1d-ndr-by-district"],
@@ -390,4 +401,27 @@ test("matchesCatalogQuery resolves Czech inflections, brand synonyms, English cl
     `DKA hit count out of range: ${dkaHits.length}`
   );
   assert.equal(tableKeywordsFor({ name: "nonexistent", titleCs: "x" }), "");
+});
+
+test("pre-built docs/catalog-previews.json covers all 48 tables with exact totalRows and compact size", async () => {
+  const { buildCatalogPreviewsBundle, CATALOG_PREVIEW_ROWS } =
+    await import("../../src/catalog-previews.ts");
+  const raw = await readFile(path.join(ROOT, "docs", "catalog-previews.json"), "utf8");
+  assert.ok(
+    Buffer.byteLength(raw, "utf8") < 450_000,
+    `catalog-previews.json grew too large: ${Buffer.byteLength(raw, "utf8")} bytes`
+  );
+  const saved = JSON.parse(raw) as {
+    generatedAt: string | null;
+    limit: number;
+    tables: Record<string, { totalRows: number; rows: unknown[] }>;
+  };
+  const rebuilt = await buildCatalogPreviewsBundle(ROOT, { generatedAt: saved.generatedAt });
+  assert.equal(saved.limit, CATALOG_PREVIEW_ROWS);
+  assert.deepEqual(saved, rebuilt, "run `pnpm sync:docs` to refresh docs/catalog-previews.json");
+  assert.ok(Object.keys(saved.tables).length >= 48);
+  for (const [name, entry] of Object.entries(saved.tables)) {
+    assert.ok(entry.rows.length <= CATALOG_PREVIEW_ROWS, `${name}: exceeded preview row limit`);
+    assert.ok(entry.totalRows >= entry.rows.length, `${name}: totalRows < preview rows`);
+  }
 });

@@ -317,6 +317,42 @@ test("renderDeviceCompareTray renders CSP-safe DOM, hides when empty, and wires 
     assert.ok(container.textContent.includes("3/3"));
     assert.ok(container.querySelectorAll(".vzp-compare-history-list").length >= 1);
 
+    // Identical statutory cap/prior-auth prose across 2 same-group sensors collapses to one spanning cell.
+    const sameGroup = devices.filter(
+      (d) => d.category === "cgm_sensor" && d.reimbursement_group === "05.02.05.01"
+    );
+    const sameGroupOk = renderDeviceCompareTray({
+      container: container as unknown as Parameters<typeof renderDeviceCompareTray>[0]["container"],
+      devices: [sameGroup[0]!, sameGroup[1]!],
+      changelogRows: multiLogs,
+      locale: "cs",
+    });
+    assert.equal(sameGroupOk, true);
+    const sharedCells = container.querySelectorAll(".vzp-compare-shared");
+    assert.ok(sharedCells.length >= 1, "shared statutory prose should collapse with colspan");
+    assert.equal(sharedCells[0]!.getAttribute("colspan"), "2");
+    assert.ok(sharedCells[0]!.textContent.includes("Stejné pro všechny vybrané:"));
+
+    // Re-render 3 devices for interaction assertions below.
+    renderDeviceCompareTray({
+      container: container as unknown as Parameters<typeof renderDeviceCompareTray>[0]["container"],
+      devices: [d1, d2, d3],
+      changelogRows: multiLogs,
+      locale: "cs",
+      onRemove: (c) => {
+        removed = c;
+      },
+      onClear: () => {
+        cleared += 1;
+      },
+      onCopyCompareLink: () => {
+        copied += 1;
+      },
+      onSelectForCalc: (c) => {
+        calcCode = c;
+      },
+    });
+
     container.querySelector(".vzp-compare-copy-btn")?.click();
     container.querySelector(".reset-filter-btn")?.click();
     container.querySelector(".compare-col-rm")?.click();
