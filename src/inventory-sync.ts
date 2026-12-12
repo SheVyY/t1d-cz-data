@@ -194,7 +194,8 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
   },
   {
     id: "tables-en",
-    re: /(^|[^\d,.])(\d+)((?:\s+(?:(?:processed|published|typed Apache Parquet\/CSV)\s+)?tables|-table)(?![\p{L}\p{N}]))/gmu,
+    // A hyphen before the number is an element id (`vis-25-table`), not a count.
+    re: /(^|[^\d,.-])(\d+)((?:\s+(?:(?:processed|published|typed Apache Parquet\/CSV)\s+)?tables|-table)(?![\p{L}\p{N}]))/gmu,
     expected: datasets,
   },
   // Excel sheets and overview workbook size.
