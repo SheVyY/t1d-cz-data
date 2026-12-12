@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů)",
-  "dc:description": "Přepočet okresní čistě inzulinové kohorty NDR (0–19 let i všechny věky) a registrovaných diabetologických pracovišť (NRPZS) na 100 000 obyvatel pro všech 77 okresů ČR (LAU-1, nejnovější ročník) s 95% Byarovými intervaly spolehlivosti a < 5 SDC ochranou. Střední stav obyvatel k 1. 7. z ČSÚ OBY02D (od roku 2021 navazuje na sčítání lidu 2021; čitatel z NDR používá věk k 31. 12.; okres Praha CZ0100 přebírá NUTS-3 CZ010). Pacienti s neznámým bydlištěm (CZ0999) nejsou v čitateli okresních měr podle bydliště, takže okresní součty nedávají všechny pacienty celostátní kohorty. U menších okresů (Jeseník, Rokycany aj.) vždy sledujte šířku 95% CI.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS + CZSO OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Přepočet okresní čistě inzulinové kohorty NDR (0–19 let i všechny věky) a registrovaných diabetologických pracovišť (NRPZS) na 100 000 obyvatel pro všech 77 okresů ČR (LAU-1, nejnovější ročník) s 95% Byarovými intervaly spolehlivosti a < 5 SDC ochranou. Střední stav obyvatel k 1. 7. z ČSÚ OBY02D (od roku 2021 navazuje na sčítání lidu 2021; čitatel z NDR používá věk k 31. 12.; okres Praha CZ0100 přebírá NUTS-3 CZ010). Pacienti s neznámým bydlištěm (CZ0999) nejsou v čitateli okresních měr podle bydliště, takže okresní součty nedávají všechny pacienty celostátní kohorty. U menších okresů (Jeseník, Rokycany aj.) vždy sledujte šířku 95% CI.",
+      "@language": "cs"
+    },
+    {
+      "@value": "District-level population-standardized rates per 100,000 mid-year inhabitants across all 77 LAU-1 districts with 95% Byar Poisson CIs and < 5 SDC for the latest closed NDR year, combining UZIS CR NR-18-01 insulin-only cohorts (youth 0 to 19 and all ages), registered diabetology care sites (NR-01-06), and CZSO OBY02D denominators. Excludes unknown residence CZ0999 from numerators.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
@@ -50,105 +68,240 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok (2025)"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok (2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year (latest closed NDR and CZSO year).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_code",
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje"
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code (CZ010 to CZ080; CZ099 = unknown or outside Czechia).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_name",
         "titles": "region_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název kraje"
+        "dc:description": [
+          {
+            "@value": "Název kraje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Official Czech NUTS-3 region name.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "district_code",
         "titles": "district_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "LAU-1 kód okresu ČR (77 okresů)"
+        "dc:description": [
+          {
+            "@value": "LAU-1 kód okresu ČR (77 okresů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech LAU-1 district code (CZ0100 to CZ0806, 77 districts).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "district_name",
         "titles": "district_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název okresu"
+        "dc:description": [
+          {
+            "@value": "Název okresu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Official Czech LAU-1 district name (CZSO CIS0101).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pop_total",
         "titles": "pop_total",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Střední stav obyvatel okresu k 1. 7. (ČSÚ OBY02D)"
+        "dc:description": [
+          {
+            "@value": "Střední stav obyvatel okresu k 1. 7. (ČSÚ OBY02D)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mid-year total district population on July 1 from CZSO OBY02D.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pop_0_19",
         "titles": "pop_0_19",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Střední stav obyvatel 0–19 let v okrese k 1. 7. (ČSÚ OBY02D)"
+        "dc:description": [
+          {
+            "@value": "Střední stav obyvatel 0–19 let v okrese k 1. 7. (ČSÚ OBY02D)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mid-year district population aged 0 to 19 years on July 1 from CZSO OBY02D.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_patients",
         "titles": "youth_0_19_patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Děti a dospívající 0–19 let čistě na inzulinu v NDR (< 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Děti a dospívající 0–19 let čistě na inzulinu v NDR (< 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Children and adolescents aged 0 to 19 years on insulin monotherapy in NDR (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_per_100k",
         "titles": "youth_0_19_per_100k",
         "datatype": "number",
         "required": false,
-        "dc:description": "Prevalence kohorty 0–19 let na 100 000 obyvatel 0–19 let v okrese (bez pacientů s neznámým bydlištěm CZ0999 v čitateli)"
+        "dc:description": [
+          {
+            "@value": "Prevalence kohorty 0–19 let na 100 000 obyvatel 0–19 let v okrese (bez pacientů s neznámým bydlištěm CZ0999 v čitateli)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Prevalence of the insulin-only cohort aged 0 to 19 years per 100,000 inhabitants aged 0 to 19 years (excludes patients with unknown residence CZ099/CZ0999 from the numerator).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_per_100k_ci_low",
         "titles": "youth_0_19_per_100k_ci_low",
         "datatype": "number",
         "required": false,
-        "dc:description": "Dolní mez 95% Byarova CI na 100 000 obyvatel 0–19 let"
+        "dc:description": [
+          {
+            "@value": "Dolní mez 95% Byarova CI na 100 000 obyvatel 0–19 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Lower bound of the 95% Byar Poisson confidence interval per 100,000 inhabitants aged 0 to 19 years.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_per_100k_ci_high",
         "titles": "youth_0_19_per_100k_ci_high",
         "datatype": "number",
         "required": false,
-        "dc:description": "Horní mez 95% Byarova CI na 100 000 obyvatel 0–19 let"
+        "dc:description": [
+          {
+            "@value": "Horní mez 95% Byarova CI na 100 000 obyvatel 0–19 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Upper bound of the 95% Byar Poisson confidence interval per 100,000 inhabitants aged 0 to 19 years.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "insulin_only_all_patients",
         "titles": "insulin_only_all_patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Všichni pacienti čistě na inzulinu v okrese (< 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Všichni pacienti čistě na inzulinu v okrese (< 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "All-age insulin-only NDR patients residing in the district (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "insulin_only_all_crude_per_100k",
         "titles": "insulin_only_all_crude_per_100k",
         "datatype": "number",
         "required": false,
-        "dc:description": "Hrubá prevalence všech čistě na inzulinu na 100 000 obyvatel okresu"
+        "dc:description": [
+          {
+            "@value": "Hrubá prevalence všech čistě na inzulinu na 100 000 obyvatel okresu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Crude prevalence of the all-age insulin-only cohort per 100,000 district inhabitants.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "clinics_per_100k",
         "titles": "clinics_per_100k",
         "datatype": "number",
         "required": false,
-        "dc:description": "Registrovaná diabetologická pracoviště (NRPZS) na 100 000 obyvatel okresu"
+        "dc:description": [
+          {
+            "@value": "Registrovaná diabetologická pracoviště (NRPZS) na 100 000 obyvatel okresu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Registered diabetology care sites (NRPZS) per 100,000 district inhabitants.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

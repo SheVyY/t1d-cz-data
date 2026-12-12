@@ -67,7 +67,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05). Itemized Czech health-insurance reimbursement catalog (Group 05) derived from VZP CR PZT and Act No. 288/2025 Sb., with pack size, per-unit copayment, and statutory annual UHS caps."
+          "@value": "Current VZP CR (General Health Insurance Company) Group 05 medical device reimbursement catalog on voucher, deterministically classified by 4-level statutory reimbursement groups (UHS). Includes pack size, tier-1 and tier-2 reimbursement, maximum statutory copayment (MFC minus UHR1, incl. 12% VAT), insurer medical-reviewer prior authorization (LIM1 = Z), statutory replacement cycle (UDO), and combined annual statutory reimbursement caps (UHS under Act No. 288/2025 Sb.). Non-diabetes infusion items (UHS 05.03.04.* and 05.03.05.08-12) are flagged as non_diabetes_infusion. (Open data derived from VZP CR.)"
         },
         {
           "@language": "cs",
@@ -204,7 +204,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05). Aggregated Czech public health open dataset derived from VZP CR. No directly identifiable personal data is published."
+          "@value": "Idempotent append-only history of monthly additions, removals, and field-level updates to watched Group 05 diabetes medical devices (CGM sensors, transmitters, insulin pumps, consumables, test strips, meters, pens, needles, and lancets) in the VZP CR PZT catalog, including prescribing limits, insurer medical-reviewer prior authorization (LIM1 = Z), pack sizes, and combined annual statutory reimbursement caps (UHS). (Open data derived from VZP CR.)"
         },
         {
           "@language": "cs",
@@ -344,7 +344,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-82: Medical Devices with Explicit ICD-10 E10 Diagnosis (2024–2026). Pre-aggregated Czech open dataset derived from UZIS CR and VZP CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+          "@value": "Annual counts of unique insured patients with explicit ICD-10 E10 diagnosis billed for medical devices in UZIS CR NR-04-82 by 7-digit VZP code and document type, with historical translations for retired codes. Never sum unique patients across codes or E10 subcodes; years with max_quarter < 4 are provisional partial years. (Open data derived from UZIS CR and VZP CR.)"
         },
         {
           "@language": "cs",
@@ -504,7 +504,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2). Pre-aggregated Czech open dataset derived from UZIS CR and VZP CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+          "@value": "Quarterly counts of unique insured patients (rok_ctvrtleti_kod_vek) for modern diabetes technologies (CGM/FGM sensors, transmitters, insulin pumps, and infusion sets/reservoirs) by 10-year NZIS age group from UZIS CR NR-04-82 for clean year-over-year quarter comparisons. Never sum unique patients across quarters or VZP codes. (Open data derived from UZIS CR and VZP CR.)"
         },
         {
           "@language": "cs",
@@ -654,7 +654,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026). Pre-aggregated Czech open dataset derived from UZIS CR and VZP CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+          "@value": "Nationwide annual unique patient counts by 7-digit VZP Group 05 diabetes device code and 10-year NZIS age group from UZIS CR NR-04-82 regardless of diagnosis completion (excludes non-diabetes infusion pumps and accessories UHS 05.03.04.* and 05.03.05.08-12). Pediatric age groups (0-9, 10-19) are predominantly type 1 diabetes while adult groups also include type 2 diabetes; never sum unique patients across codes. (Open data derived from UZIS CR and VZP CR.)"
         },
         {
           "@language": "cs",
@@ -804,7 +804,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025). Annual nominal CZK reimbursements and package counts across all 7 Czech public health insurers derived from UZIS CR and VZP CR (covers all Group 05 claims including T2D strips, meters, and part of CGM; unlike unique patients, CZK totals and packages are additive)."
+          "@value": "Annual package volumes and total health insurer reimbursements in CZK incl. VAT of the year (uhrada_ZP) for Group 05 diabetes medical devices across all 7 Czech statutory health insurers (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP) from UZIS CR NR-04-30 (2021 to 2025). Covers all diagnoses including type 2 diabetes meters, test strips, and part of CGM; excludes non-diabetes infusion pumps and zero-CZK signal codes. Unlike unique patient counts, CZK totals and packages are additive. (Open data derived from UZIS CR and VZP CR.)"
         },
         {
           "@language": "cs",
@@ -960,7 +960,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026). Pre-aggregated Czech open dataset derived from UZIS CR and VZP CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+          "@value": "Monthly time series of Group 05 diabetes device packages and CZK reimbursements capturing seasonal patterns (January peaks after annual UHS cap resets and late-year declines) and legislative breaks (Act No. 288/2025 Sb.). Combines two separate series that must never be summed together: nationwide all-diagnosis claims across all 7 insurers from UZIS CR NR-04-30 (2021 to 2025) and explicit ICD-10 E10 pump and CGM claims from UZIS CR NR-04-68 (2025 to 2026) with < 5 patients / < 3 prescribing providers SDC. (Open data derived from UZIS CR and VZP CR.)"
         },
         {
           "@language": "cs",
@@ -1119,7 +1119,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-80: Insulins (A10A) & Glucagon (H04AA01) with Explicit E10 (2024–2026). Pre-aggregated Czech open dataset derived from UZIS CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+          "@value": "Annual counts of unique insured patients with explicit ICD-10 E10 diagnosis by medicinal product name, WHO ATC group (A10A* insulins and H04AA01 glucagon), and billing document type from UZIS CR NR-04-80. Diagnoses are frequently blank on prescriptions (document 10); never sum unique patients across products or ATC groups. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -1273,7 +1273,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-80: Insulins (A10A) & Glucagon by ATC and Age Group (2024–2026). Pre-aggregated Czech open dataset derived from UZIS CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+          "@value": "Nationwide annual unique patient counts by WHO ATC insulin or glucagon group (A10A*, H04AA01) and 10-year NZIS age group from UZIS CR NR-04-80 regardless of diagnosis completion. Because one patient commonly combines basal (A10AE) and bolus (A10AB) insulin, never sum unique patients across ATC groups. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -1419,7 +1419,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-80: Rescue Glucagon (Nasal vs. Injectable) & Insulins by Brand and Age Group (2024–2026). Pre-aggregated Czech open dataset derived from UZIS CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+          "@value": "Population-wide annual unique patient counts by exact medicinal product brand and 10-year NZIS age group from UZIS CR NR-04-80 (rok_nazev_vek, avoiding the 84.5% missing-diagnosis bias on eRecept claims). Separates rescue nasal glucagon (Baqsimi) vs. injectable glucagon (GlucaGen), ultra-rapid prandial insulin analogs (Fiasp, Lyumjev), and second-generation basal analogs (Toujeo, Tresiba); never sum across brands and treat years with max_quarter < 4 as provisional partial years. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -1565,7 +1565,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region. Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Counts of unique registered care sites offering adult or pediatric endocrinology and diabetology across all 14 Czech NUTS-3 regions from UZIS CR NRPZS (NR-01-06), excluding pharmacies, standalone labs, spas, long-term care, and physiotherapy. Counts registered care sites rather than full-time equivalent (FTE) capacity or insurer contracts; adult + pediatric minus both equals total_sites. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -1715,7 +1715,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRPZS NR-01-06: Diabetology Sites Across All 77 Czech Districts (LAU-1). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Counts of unique registered adult and pediatric diabetology care sites across all 77 official Czech LAU-1 districts from UZIS CR NRPZS (NR-01-06), joinable 1:1 to t1d-ndr-by-district via district_code. A zero in paediatric_diabetology_sites does not imply absence of pediatric care because some centers are registered under general pediatrics plus diabetology and families commute to regional centers. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -1857,7 +1857,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia. Institutional directory of Czech legal-entity and hospital diabetology sites derived from UZIS NRPZS (NR-01-06), excluding natural-person practices, personal physician titles, and mobile numbers (see LEGAL.md)."
+          "@value": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md). (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -1999,7 +1999,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends (2010–2025, 16 Annual Snapshots). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Long-term annual prevalence and reimbursed CGM/FGM sensor and insulin pump adoption trends from the Czech National Diabetes Register (UZIS CR NR-18-01, 2010 to 2025, 16 million patient-years) across 5 cohorts, led by the primary pediatric insulin-only cohort (youth_0_19_insulin_only, WHO ATC A10A without A10B). NR-18-01 does not separate ICD-10 E10 and E11; small-cell statistical disclosure control (< 5 SDC) suppresses counts 1 to 4 and nested differences 1 to 4. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -2147,7 +2147,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Annual regional prevalence and reimbursed CGM/FGM sensor and insulin pump shares with 95% Wilson confidence intervals across all 14 Czech NUTS-3 regions (plus CZ099 unknown residence) from UZIS CR NR-18-01 (2010 to 2025) for youth aged 0 to 19 and insulin-only proxy cohorts under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -2300,7 +2300,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Pediatric-to-Adult Transition (Ages 14–25, Cross-Sectional & 1-Year Follow-Up). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Cross-sectional and 1-year follow-up pediatric-to-adult transition analysis for insulin-only patients aged 14 to 25 years from UZIS CR NR-18-01 stratified by sex (all, male, female). Tracks reimbursed sensor and pump shares in patient-years, year-over-year care gaps in NDR (checked against the full register, excluding deaths), and next-year loss of reimbursed sensors under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -2449,7 +2449,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Closed Longitudinal Transition Cohorts Followed by Patient ID (2018–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Closed longitudinal pediatric-to-adult transition cohorts tracked by anonymous patient ID across 8 calendar years (2018 to 2025) from UZIS CR NR-18-01 (cohort_2018_age14 ages 14 to 21; cohort_2018_age16 ages 16 to 23), stratified by sex. Separates individual trajectories from birth-cohort effects using fixed intention-to-treat denominators (baseline_patients) and < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -2598,7 +2598,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression. Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "District-level reimbursed CGM/FGM sensor and insulin pump adoption with 95% Wilson confidence intervals across all 77 Czech LAU-1 districts for the latest closed NDR year from UZIS CR NR-18-01 (youth_0_19_insulin_only and insulin_only_all). Excludes unknown residence CZ0999 and applies primary, complementary, and secondary small-cell statistical disclosure control (< 5 SDC). (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -2756,7 +2756,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Insulin-only NDR cohort (WHO ATC A10A without A10B or GLP-1 RA) stratified into 6 age bands (0-19 through 60+) and 3 sex strata (all, male, female) from UZIS CR NR-18-01 (2018 to 2025). Tracks the migration from FGM to rtCGM and concurrent pump plus rtCGM use (automated insulin delivery / AID proxy) under < 5 SDC; use sex = male for ages 20 to 39 comparisons free of gestational diabetes bias. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -2904,7 +2904,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Breakdown of the primary pediatric insulin-only NDR cohort (youth_0_19_insulin_only) into four 5-year age bands (0-4 preschool, 5-9 primary, 10-14 lower secondary, 15-19 upper secondary) by sex from UZIS CR NR-18-01 (2015 to 2025), tracking sensors, rtCGM, FGM, insulin pumps, and pump + rtCGM (AID proxy) under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -3053,7 +3053,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Pooled 10-year first-record window (2015 to 2024 after a 5-year washout 2010 to 2014 per NZIP 1768) showing age distribution at first insulin-only NDR record across twelve 5-year bands (0-4 through 55-59) by sex from UZIS CR NR-18-01. Separates initial Y0 entries from persistent Y0+Y+1 insulin-only patients to filter out transient gestational diabetes among women aged 25 to 39 under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -3202,7 +3202,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Sensor, Pump & AID-Proxy Adoption in Calendar Year of First NDR Record (Youth 0–19, 2013–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "First-year (Y0) and next-year (Y+1) sensor, rtCGM, insulin pump, and pump + rtCGM (AID proxy) adoption among newly recorded insulin-only children and adolescents aged 0 to 19 years from UZIS CR NR-18-01 (2013 to 2025 after a 3-year washout 2010 to 2012). Y+1 columns are empty for 2025 (not yet observable), 2022 likely includes newly insured children entering Czech statutory coverage, and small cells are protected under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -3351,7 +3351,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR + CZSO OBY02D: Annual Newly Recorded Insulin-Only Cases & Proxy Rates per 100,000 Inhabitants by Age Band and Sex (2015–2024). Aggregated Czech open dataset derived from UZIS CR and CZSO (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Annual nationwide newly recorded insulin-only counts (after a 5-year washout 2010 to 2014) and proxy incidence rates per 100,000 Czech inhabitants with 95% Byar Poisson confidence intervals across twelve 5-year age bands (0-4 to 55-59) and sex from UZIS CR NR-18-01 and CZSO OBY02D (2015 to 2024). Distinguishes Y0 entries from persistent Y0+Y+1 cases under < 5 SDC; reflects therapy-history proxy incidence rather than a laboratory autoantibody registry. (Open data derived from UZIS CR and CZSO.)"
         },
         {
           "@language": "cs",
@@ -3498,7 +3498,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Annual share of insulin-treated NDR patients who entered on insulin monotherapy and receive add-on non-insulin antidiabetics (metformin, SGLT2 inhibitors, GLP-1 RA or dual GIP/GLP-1 agonists, or other A10B classes) by age band from UZIS CR NR-18-01 (2015 to 2025). Drug classes can overlap; the cleanest type 1 diabetes signal is in ages 0 to 19 and 20 to 39 while older bands include insulin-initiated type 2 diabetes; protected under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -3641,7 +3641,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025). Aggregated Czech open dataset derived from UZIS CR and CZSO (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Annual all-cause mortality of the strict insulin-only NDR cohort compared against expected deaths from official CZSO OBY04BCR Czech life tables (indirect age- and sex-standardized mortality ratio SMR = O/E with 95% Byar Poisson CIs across all, 0-39, 40-59, and 60+ by sex, 2015 to 2025). Subject to two opposing biases (NR-18-01 death-year under-capture vs. immortal-time exclusion of later non-insulin users), so do not read years as a direct trend; protected under < 5 SDC. (Open data derived from UZIS CR and CZSO.)"
         },
         {
           "@language": "cs",
@@ -3790,7 +3790,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Strict Insulin-Only Cohort by Age Band & Sex (Type 1 Diabetes Estimate from Therapy History, 2010–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "All-age strict therapy-history estimate of type 1 diabetes in Czechia from UZIS CR NR-18-01 (2010 to 2025) by age band and sex: patients on insulin monotherapy in year Y with zero non-insulin antidiabetics in any register year and insulin initiated within 1 year of first NDR record. Includes broader insulin_only_patients and all_dm_patients for comparison; early years near 2010 are inflated by shorter medication history (prior_history_years); protected under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -3933,7 +3933,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends by Sex (2010–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Sex-stratified companion to t1d-ndr-trends from UZIS CR NR-18-01 (2010 to 2025) splitting all 5 cohorts into all, male, and female strata with exact sex = all parity. Adult female insulin-only cohorts include part of insulin-treated gestational diabetes, so male/female differences do not reflect type 1 diabetes alone; paired sex suppression applies under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -4081,7 +4081,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption by Sex (2010–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Sex-stratified regional CGM/FGM sensor and insulin pump adoption across all 14 Czech NUTS-3 regions (plus CZ099) and 4 cohorts from UZIS CR NR-18-01 (2010 to 2025), with 95% Wilson confidence intervals and exact sex = all parity against t1d-ndr-by-region under paired < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -4234,7 +4234,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NDR NR-18-01: Sensor & Pump Adoption in Year of First NDR Record by Sex (Youth 0–19, 2013–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+          "@value": "Sex-stratified companion to t1d-ndr-onset-adoption from UZIS CR NR-18-01 (2013 to 2025) comparing newly recorded insulin-only girls and boys aged 0 to 19 years for Y0 and Y+1 sensor, rtCGM, pump, and AID-proxy adoption with paired < 5 SDC (Y+1 columns empty for 2025 as not yet observable). (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -4383,7 +4383,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRHOSP NR-05-01: Hospitalization Cases for Primary ICD-10 E10 (1994–2024, 31 Years). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "31-year national time series of inpatient hospitalization episodes with primary 3-character ICD-10 diagnosis E10 from UZIS CR NRHOSP (NR-05-01, 1994 to 2024), broken down by sex (< 5 SDC), emergency (unscheduled) vs. planned vs. other admissions, youth aged 0 to 19, surgical procedures (note 2020 to 2021 diabetic foot coding break U69.74), and in-hospital deaths. Counts hospitalization episodes rather than unique patients. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -4526,7 +4526,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by Czech Region (2010–2024). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Annual counts of inpatient hospitalization episodes with primary ICD-10 diagnosis E10 across Czech NUTS-3 regions of patient residence from UZIS CR NRHOSP (NR-05-01, 2010 to 2024), including emergency vs. planned splits, youth aged 0 to 19 episodes, and crude rates per 1,000 insulin-only NDR patients under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -4674,7 +4674,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by 5-Year Age Band (2015–2024). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Annual inpatient hospitalization episodes with primary ICD-10 diagnosis E10 by 5-year age band (0-4 through 80+) from UZIS CR NRHOSP (NR-05-01, 2015 to 2024), enabling direct 15-19 vs. 20-24 transition comparisons across emergency, planned, and other admission types under < 5 SDC. Counts hospitalization episodes rather than unique patients. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -4817,7 +4817,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRHZS NR-04-40: Acute Hospitalizations by 4-Character ICD-10 Subcode E10.0–E10.9 (2010–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "16-year series of acute inpatient hospitalization episodes by 4-character primary ICD-10 subcode E10.0 to E10.9 from UZIS CR NRHZS (NR-04-40, CZ-DRG methodology, 2010 to 2025), separating diabetic ketoacidosis (E10.1 DKA), coma (E10.0), organ complications (E10.2 to E10.5), and uncomplicated stays (E10.9) by 4 age bands, sex, and surgery under < 5 SDC. Counts acute episodes rather than unique patients and cannot separate onset DKA from recurrent DKA. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -4960,7 +4960,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRIP NR-23-01: E10 Hospitalizations with Intensive Care in ICU and ARO Units (2010–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Annual acute ICD-10 E10 hospitalization episodes requiring at least one day in an ICU or ARO resuscitation unit from the Czech National Register of Intensive Care (UZIS CR NRIP NR-23-01, 2010 to 2025), reporting ICU, ARO, and combined pediatric/neonatal intensive-care bed days and mean intensive-care stay across 4 age bands under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -5103,7 +5103,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRHZS NR-04-09: Acute E10 Hospitalizations, Bed Days and Length of Stay by Hospital Type (2010–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Annual acute ICD-10 E10 hospitalization episodes, standard-ward and ICU/ARO bed days, and mean hospital length of stay across all acute hospitals, university hospitals, and other inpatient facilities by 4 age bands from UZIS CR NRHZS (NR-04-09, 2010 to 2025) under < 5 SDC. Counts hospitalization episodes rather than unique patients; ICU days match NR-23-01. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -5246,7 +5246,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRHZS NR-04-40: Acute Pregnancy Diabetes Hospitalizations by 4-Character Subcode O24.0–O24.9 (2010–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "16-year series of acute inpatient hospitalization episodes in pregnancy, delivery, and puerperium by 4-character primary ICD-10 subcode O24.0 to O24.9 from UZIS CR NRHZS (NR-04-40, 2010 to 2025), separating pre-existing type 1 diabetes (O24.0), pre-existing type 2 diabetes (O24.1), and gestational diabetes (O24.4) by maternal age (< 30 vs. 30+) and surgical procedures under < 5 SDC. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -5388,7 +5388,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025). Pre-aggregated Czech open dataset derived from UZIS CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+          "@value": "Annual reimbursed Czech SZV healthcare procedures billed under primary ICD-10 diagnosis E10 from UZIS CR NR-04-77 (2021 to 2025), covering all 29 key diabetology procedures (19 specialty 103 codes, 3 nursing specialty 911 codes, and 7 VZP-only HbA1c/AI retinopathy signal codes), top-20 annual codes by patient count, and 4 always-retained routine screening codes under < 5 SDC. Never sum unique patients across procedure codes. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -5539,7 +5539,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NRHZS + NRHOSP: Cross-Register Comparison of All ICD-10 Diabetes Types (E10–E14, O24, P70; 2021–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Cross-register annual comparison of all 7 three-character ICD-10 diabetes categories (E10 type 1, E11 type 2, E12 malnutrition-related, E13 other specified including type 3c/CFRD/PTDM/part of MODY, E14 unspecified, O24 pregnancy, and P70 neonatal) combining UZIS CR outpatient procedures (NR-04-77) and inpatient hospitalizations (NR-05-01, 2021 to 2025) under < 5 SDC. Never sum outpatient procedure columns across codes. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -5686,7 +5686,7 @@
       "dct:title": [
         {
           "@language": "en",
-          "@value": "UZIS + CSU OBY02D: Regional Rates per 100,000 Inhabitants & Direct ESP 2013 Age Standardization (2010–2025)"
+          "@value": "UZIS + CZSO OBY02D: Regional Rates per 100,000 Inhabitants & Direct ESP 2013 Age Standardization (2010–2025)"
         },
         {
           "@language": "cs",
@@ -5696,7 +5696,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS + CSU OBY02D: Regional Rates per 100,000 Inhabitants & Direct ESP 2013 Age Standardization (2010–2025). Population-standardized Czech T1D rates per 100,000 inhabitants (including direct European Standard Population 2013 age standardization and Byar/Fay-Feuer 95% CIs) derived from UZIS CR and CZSO with < 5 statistical disclosure control."
+          "@value": "Population-standardized Czech regional rates per 100,000 mid-year inhabitants across all 14 NUTS-3 regions combining UZIS CR NDR cohorts, E10 hospitalizations (NR-05-01), registered diabetology care sites (NR-01-06), and CZSO OBY02D population denominators (2010 to 2025), including direct European Standard Population 2013 (18 five-year bands) age standardization and 95% Byar and Fay-Feuer gamma CIs under < 5 SDC. (Open data derived from UZIS CR and CZSO.)"
         },
         {
           "@language": "cs",
@@ -5854,7 +5854,7 @@
       "dct:title": [
         {
           "@language": "en",
-          "@value": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)"
+          "@value": "UZIS + CZSO OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)"
         },
         {
           "@language": "cs",
@@ -5864,7 +5864,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts). Population-standardized Czech district T1D rates per 100,000 inhabitants (77 LAU-1 districts with 95% Byar Poisson CIs and diabetology site density) derived from UZIS CR and CZSO with < 5 statistical disclosure control."
+          "@value": "District-level population-standardized rates per 100,000 mid-year inhabitants across all 77 LAU-1 districts with 95% Byar Poisson CIs and < 5 SDC for the latest closed NDR year, combining UZIS CR NR-18-01 insulin-only cohorts (youth 0 to 19 and all ages), registered diabetology care sites (NR-01-06), and CZSO OBY02D denominators. Excludes unknown residence CZ0999 from numerators. (Open data derived from UZIS CR and CZSO.)"
         },
         {
           "@language": "cs",
@@ -6026,7 +6026,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-78: Outpatient & Hospital Procedures for Primary ICD-10 E10 by Medical Specialty (2021–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Annual billed healthcare procedure volumes, contacts, SZV points, distinct procedure codes, and single-code peak unique patients under primary ICD-10 diagnosis E10 across 14 verified medical specialties from UZIS CR NR-04-78 (2021 to 2025). Never sum patient counts across procedure codes; specialty 302 in Czech coding is pediatric neurology, not pediatric diabetology. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -6177,7 +6177,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "16-year series of exact deduplicated unique patients billed under primary ICD-10 diagnosis E10 in each of 30 verified Czech contracted medical specialties across 6 care groups from UZIS CR NRHZS NR-04-79 (2010 to 2025) under < 5 SDC. Never sum unique patients across specialties; long-term decline in specialty 103 reflects improved E10 vs. E11 coding specificity rather than falling type 1 diabetes prevalence. (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -6326,7 +6326,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025). Aggregated Czech public health open dataset derived from UZIS CR and VZP CR. No directly identifiable personal data is published."
+          "@value": "Cross-district and inter-regional patient commuting shares for CGM/FGM sensor and insulin pump prescriptions across all 77 Czech LAU-1 districts from UZIS CR NR-04-46 (2021 to 2025), computed from additive dispensed package volumes across all 7 insurers together with top destination districts and out-of-district dispensing shares under < 5 packages primary and complementary SDC. (Open data derived from UZIS CR and VZP CR.)"
         },
         {
           "@language": "cs",
@@ -6492,7 +6492,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Region of the Prescriber (2025 onwards). Aggregated Czech public health open dataset derived from UZIS CR and VZP CR. No directly identifiable personal data is published."
+          "@value": "Insured person-months, package volumes, and CZK reimbursements for insulin pumps, pump consumables, CGM/FGM sensors, and transmitters billed under ICD-10 E10 by Czech NUTS-3 region of the prescribing provider (mapped via NRPZS ICO) and age group (0-19 vs. 20+) from UZIS CR NR-04-68 (2025 onwards). Region reflects prescriber location rather than patient residence; compare mean_monthly_persons for provisional partial years and note < 5 peak-month patients / < 3 prescribing providers ICO SDC. (Open data derived from UZIS CR and VZP CR.)"
         },
         {
           "@language": "cs",
@@ -6666,7 +6666,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards). Aggregated Czech public health open dataset derived from UZIS CR and VZP CR. No directly identifiable personal data is published."
+          "@value": "Nationwide insured person-months, package volumes, and CZK reimbursements for insulin pumps and CGM devices billed under ICD-10 E10 stratified by prescribing care-site category (accredited CDS Diabetes Center providers, other diabetology 103, other pediatrics 301, and other specialties) and age group (0-19 vs. 20+) from UZIS CR NR-04-68 (2025 onwards), protected under < 5 peak-month patients and < 3 prescribing providers ICO SDC. (Open data derived from UZIS CR and VZP CR.)"
         },
         {
           "@language": "cs",
@@ -6835,7 +6835,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region. Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+          "@value": "Regional counts across all 14 Czech NUTS-3 regions of the five specialized care networks guaranteed by the Czech Diabetes Society (CDS) matched to UZIS CR NRPZS (NR-01-06): accredited Diabetes Centers (20 adult and 6 tertiary pediatric VSPC), podiatry clinics (45), education sites (46), psychology support sites (29, including 7 pediatric), and extended dietitian clinics (11, joint CDS and VZP CR program). (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
@@ -6972,7 +6972,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards). Aggregated Czech public health open dataset derived from SUKL. No directly identifiable personal data is published."
+          "@value": "Monthly community pharmacy eRecept dispensing volumes (packages, not unique patients) of insulins (WHO ATC A10A) across all 14 Czech NUTS-3 regions and Czechia nationwide by WHO ATC insulin group and container type (pen, cartridge, vial, other) from SUKL (State Institute for Drug Control) eRecept and DLP (2018 onwards). Covers all insulin users across diabetes types; partial current years cannot be summed directly against full 12-month years; protected under < 5 packages SDC. (Open data derived from SUKL.)"
         },
         {
           "@language": "cs",
@@ -7150,7 +7150,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards). Aggregated Czech public health open dataset derived from SUKL. No directly identifiable personal data is published."
+          "@value": "Annual community pharmacy eRecept dispensing volumes (packages, not unique patients or severe hypoglycemia episodes) of rescue glucagon (WHO ATC H04AA) across all 14 Czech NUTS-3 regions and Czechia nationwide split by formulation (injection vs. nasal) from SUKL eRecept and DLP (2018 onwards). Includes months_covered to flag provisional partial years and applies < 5 packages primary and complementary SDC. (Open data derived from SUKL.)"
         },
         {
           "@language": "cs",

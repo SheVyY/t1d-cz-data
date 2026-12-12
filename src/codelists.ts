@@ -7,6 +7,8 @@ import {
 } from "./classify.ts";
 import { CZ_DISTRICTS } from "./districts.ts";
 import { CZ_REGIONS } from "./regions.ts";
+import { codelistLabelEn } from "./codelists-en.ts";
+import { resolveFieldDescriptionEn } from "./schema-en-columns.ts";
 import type { DatasetSpec, FieldSpec } from "./standards.ts";
 import { PRESCRIBER_REGION_EXTRA_LABELS_CS } from "./prescriber-region.ts";
 import { SITE_TYPE_LABELS_CS } from "./uzis-device-prescribing.ts";
@@ -103,6 +105,7 @@ export function buildCodebookRows(specs: readonly DatasetSpec[]) {
         primary_key: spec.primaryKey.includes(f.name),
         foreign_key: fkTarget,
         description_cs: f.descriptionCs,
+        description_en: resolveFieldDescriptionEn(spec.name, f),
         source_ids: spec.sourceIds.join(";"),
       };
     })
@@ -110,8 +113,13 @@ export function buildCodebookRows(specs: readonly DatasetSpec[]) {
 }
 
 /** Generates explicit Czech DIA codelists (`codelists.csv`) covering every categorical column. */
-export function buildCodelistRows(): { codelist: string; code: string; label_cs: string }[] {
-  return [
+export function buildCodelistRows(): {
+  codelist: string;
+  code: string;
+  label_cs: string;
+  label_en: string;
+}[] {
+  const base: { codelist: string; code: string; label_cs: string }[] = [
     ...Object.entries(DEVICE_CATEGORY_LABELS_CS).map(([code, label_cs]) => ({
       codelist: "device_category",
       code,
@@ -415,4 +423,5 @@ export function buildCodelistRows(): { codelist: string; code: string; label_cs:
         "Uzavřená kohorta 16letých čistě na inzulinu v roce 2018 (sledována 2018–2025, věk 16–23 let)",
     },
   ];
+  return base.map((row) => ({ ...row, label_en: codelistLabelEn(row.codelist, row.code) }));
 }

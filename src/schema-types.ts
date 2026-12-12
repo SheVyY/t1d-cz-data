@@ -16,6 +16,7 @@ export type FieldSpec = {
   name: string;
   type: FieldType;
   descriptionCs: string;
+  descriptionEn?: string;
   nullable?: boolean;
   unit?: string;
   missingSemantics?: MissingValueSemantics;
@@ -35,6 +36,7 @@ export type DatasetSpec = {
   titleCs: string;
   titleEn: string;
   descriptionCs: string;
+  descriptionEn: string;
   methodologyNoteCs: string;
   sourceIds: string[];
   primaryKey: string[];

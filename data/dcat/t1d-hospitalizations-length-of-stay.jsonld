@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Akutní hospitalizace s hlavní diagnózou E10, ošetřovací dny na standardním lůžku a na JIP a průměrná délka pobytu, pro všechna zařízení, fakultní nemocnice a ostatní nemocnice, podle 4 věkových pásem. Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-09, licence CC BY 4.0. Typy zařízení 2 a 3 (nemocnice a ostatní) jsou sloučené do jednoho, aby žádná skupina nebyla malá. Jde o hospitalizační případy, ne unikátní osoby. Počty se liší od t1d-hospitalizations-e10 (NR-05-01), protože registry mají jiné pokrytí; dny na JIP se přesně shodují s NR-23-01. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny; když je skrytá jedna buňka z trojice všechna = fakultní + ostatní, je skrytá i druhá. V roce 2010 je malý počet (< 5) případů s neznámým věkem ve fakultní nemocnici, proto jsou toho roku skrytá věková pásma u všech a fakultních zařízení.",
-    "en": "UZIS NRHZS NR-04-09: Acute E10 Hospitalizations, Bed Days and Length of Stay by Hospital Type (2010–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+    "en": "Annual acute ICD-10 E10 hospitalization episodes, standard-ward and ICU/ARO bed days, and mean hospital length of stay across all acute hospitals, university hospitals, and other inpatient facilities by 4 age bands from UZIS CR NRHZS (NR-04-09, 2010 to 2025) under < 5 SDC. Counts hospitalization episodes rather than unique patients; ICU days match NR-23-01. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

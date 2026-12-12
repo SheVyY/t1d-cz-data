@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
-  "dc:description": "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Jen elektronické recepty (eRecept). Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku.",
+  "dc:title": [
+    {
+      "@value": "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
+      "@language": "cs"
+    },
+    {
+      "@value": "SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Jen elektronické recepty (eRecept). Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual community pharmacy eRecept dispensing volumes (packages, not unique patients or severe hypoglycemia episodes) of rescue glucagon (WHO ATC H04AA) across all 14 Czech NUTS-3 regions and Czechia nationwide split by formulation (injection vs. nasal) from SUKL eRecept and DLP (2018 onwards). Includes months_covered to flag provisional partial years and applies < 5 packages primary and complementary SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2018.zip"
@@ -72,49 +90,112 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok výdeje"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok výdeje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of community pharmacy dispensing (2018 onwards).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "form",
         "titles": "form",
         "datatype": "string",
         "required": true,
-        "dc:description": "Forma glukagonu: injection nebo nasal"
+        "dc:description": [
+          {
+            "@value": "Forma glukagonu: injection nebo nasal",
+            "@language": "cs"
+          },
+          {
+            "@value": "Dispensed rescue glucagon formulation from SUKL DLP: injection or nasal.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "months_covered",
         "titles": "months_covered",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Počet měsíců roku, které soubor eRecept obsahuje (pod 12 = neúplný rok)"
+        "dc:description": [
+          {
+            "@value": "Počet měsíců roku, které soubor eRecept obsahuje (pod 12 = neúplný rok)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Number of calendar months included in the SUKL eRecept file for the year (fewer than 12 indicates a provisional partial year).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_code",
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko"
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code of the dispensing pharmacy or facility, or CZ for the nationwide Czechia total.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_name",
         "titles": "region_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název kraje, nebo Česko pro celostátní řádek"
+        "dc:description": [
+          {
+            "@value": "Název kraje, nebo Česko pro celostátní řádek",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region name of dispensing, or Czechia for the nationwide row.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "packages",
         "titles": "packages",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)"
+        "dc:description": [
+          {
+            "@value": "Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Dispensed rescue glucagon packages summed from SUKL eRecept MNOZSTVI and rounded to whole packages (package count, not unique patients or hypoglycemia events; empty when suppressed under < 5 packages SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque privacy disclosure flag: none or primary (suppressed under < 5 packages primary or complementary SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

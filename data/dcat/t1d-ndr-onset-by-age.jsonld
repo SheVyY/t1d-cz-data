@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Sloučené 10leté okno (2015–2024 po 5letém očistném období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes. Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i sourozenecké pohlaví jsou chráněny pod < 5 SDC.",
-    "en": "UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+    "en": "Pooled 10-year first-record window (2015 to 2024 after a 5-year washout 2010 to 2014 per NZIP 1768) showing age distribution at first insulin-only NDR record across twelve 5-year bands (0-4 through 55-59) by sex from UZIS CR NR-18-01. Separates initial Y0 entries from persistent Y0+Y+1 insulin-only patients to filter out transient gestational diabetes among women aged 25 to 39 under < 5 SDC. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

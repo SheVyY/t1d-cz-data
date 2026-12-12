@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
-  "dc:description": "Longitudinální roční rozpad pacientů aktivně léčených inzulinem v letech 2015–2025, kteří do registru vstoupili čistě na inzulinu (inzulin do 1 roku od prvního záznamu a bez neinzulinových antidiabetik v roce zahájení inzulinu ani dříve), a v daném roce k inzulinu užívají přídatné neinzulinové antidiabetikum: metformin, SGLT2i, GLP-1 RA nebo jiná A10B podle věkového pásma (all, 0-19, 20-39, 40-59, 60+). Výchozí kohorta (baseline_insulin_only_patients) v roce Y zahrnuje pacienty v NR-18-01 na inzulinu v roce Y, kteří zahájili léčbu čistě inzulinem do 1 roku od prvního záznamu v registru bez předchozí či souběžné neinzulinové léčby v roce zahájení. Klasifikace přídatných lékových tříd zahrnuje i starší kódy WHO ATC před rokem 2017 (SGLT2i: A10BK* a A10BX09/11/12; GLP-1 RA: A10BJ*, fixní kombinace A10AE5*, A10BX04/07/10 a duální GIP/GLP-1 A10BX16; metformin: A10BA* a metforminové fixní kombinace A10BD* včetně A10BD15/16/20/23 počítaných do metforminu i SGLT2i). Třídy se mohou překrývat (pacient může mít současně metformin i SGLT2i), takže jejich součet může převýšit with_any_adjunct. KLÍČOVÉ OMEZENÍ: registr nerozlišuje T1D a T2D; ve věkových pásmech 40–59 a 60+ zahrnuje kohorta i pacienty s T2D zahájeným inzulinem (nejčistší signál přídatné léčby u T1D je v pásmech 0–19 a 20–39 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4, rozdíly 1–4 a provádí doplňkovou sekundární ochranu přes věková pásma proti součtu all.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Longitudinální roční rozpad pacientů aktivně léčených inzulinem v letech 2015–2025, kteří do registru vstoupili čistě na inzulinu (inzulin do 1 roku od prvního záznamu a bez neinzulinových antidiabetik v roce zahájení inzulinu ani dříve), a v daném roce k inzulinu užívají přídatné neinzulinové antidiabetikum: metformin, SGLT2i, GLP-1 RA nebo jiná A10B podle věkového pásma (all, 0-19, 20-39, 40-59, 60+). Výchozí kohorta (baseline_insulin_only_patients) v roce Y zahrnuje pacienty v NR-18-01 na inzulinu v roce Y, kteří zahájili léčbu čistě inzulinem do 1 roku od prvního záznamu v registru bez předchozí či souběžné neinzulinové léčby v roce zahájení. Klasifikace přídatných lékových tříd zahrnuje i starší kódy WHO ATC před rokem 2017 (SGLT2i: A10BK* a A10BX09/11/12; GLP-1 RA: A10BJ*, fixní kombinace A10AE5*, A10BX04/07/10 a duální GIP/GLP-1 A10BX16; metformin: A10BA* a metforminové fixní kombinace A10BD* včetně A10BD15/16/20/23 počítaných do metforminu i SGLT2i). Třídy se mohou překrývat (pacient může mít současně metformin i SGLT2i), takže jejich součet může převýšit with_any_adjunct. KLÍČOVÉ OMEZENÍ: registr nerozlišuje T1D a T2D; ve věkových pásmech 40–59 a 60+ zahrnuje kohorta i pacienty s T2D zahájeným inzulinem (nejčistší signál přídatné léčby u T1D je v pásmech 0–19 a 20–39 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4, rozdíly 1–4 a provádí doplňkovou sekundární ochranu přes věková pásma proti součtu all.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual share of insulin-treated NDR patients who entered on insulin monotherapy and receive add-on non-insulin antidiabetics (metformin, SGLT2 inhibitors, GLP-1 RA or dual GIP/GLP-1 agonists, or other A10B classes) by age band from UZIS CR NR-18-01 (2015 to 2025). Drug classes can overlap; the cleanest type 1 diabetes signal is in ages 0 to 19 and 20 to 39 while older bands include insulin-initiated type 2 diabetes; protected under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
@@ -44,91 +62,208 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok sledování (2015–2025)"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok sledování (2015–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Observed calendar year (2015 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_band",
         "titles": "age_band",
         "datatype": "string",
         "required": true,
-        "dc:description": "Věkové pásmo pacienta v daném roce k 31. 12. (all, 0-19, 20-39, 40-59, 60+)"
+        "dc:description": [
+          {
+            "@value": "Věkové pásmo pacienta v daném roce k 31. 12. (all, 0-19, 20-39, 40-59, 60+)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patient age band on December 31: all, 0-19, 20-39, 40-59, or 60+.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany malých buněk (< 5 SDC: none, partial, primary, secondary)"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (< 5 SDC: none, partial, primary, secondary)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Small-cell statistical disclosure control (< 5 SDC) flag: none, partial, primary, or secondary.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "baseline_insulin_only_patients",
         "titles": "baseline_insulin_only_patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Unikátní pacienti na inzulinu v roce Y, kteří v NDR začali čistě na inzulinu bez předchozích neinzulinových antidiabetik"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti na inzulinu v roce Y, kteří v NDR začali čistě na inzulinu bez předchozích neinzulinových antidiabetik",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique insulin-treated patients in year Y who entered NDR on insulin monotherapy with no prior or same-year non-insulin antidiabetics (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_any_adjunct",
         "titles": "with_any_adjunct",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Počet pacientů z výchozí kohorty s alespoň jedním přídatným neinzulinovým antidiabetikem (A10B* nebo A10AE5*) v roce Y"
+        "dc:description": [
+          {
+            "@value": "Počet pacientů z výchozí kohorty s alespoň jedním přídatným neinzulinovým antidiabetikem (A10B* nebo A10AE5*) v roce Y",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients from the baseline insulin-only cohort receiving at least one add-on non-insulin antidiabetic (A10B* or A10AE5*) in year Y (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_metformin",
         "titles": "with_metformin",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s přídatným metforminem (A10BA* nebo metforminová fixní kombinace A10BD*)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s přídatným metforminem (A10BA* nebo metforminová fixní kombinace A10BD*)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients receiving add-on metformin (A10BA* or metformin fixed-dose combinations A10BD*; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_sglt2",
         "titles": "with_sglt2",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s přídatným inhibitorem SGLT2 (A10BK*, A10BD15/16/20/23 nebo před-2017 A10BX09/11/12)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s přídatným inhibitorem SGLT2 (A10BK*, A10BD15/16/20/23 nebo před-2017 A10BX09/11/12)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients receiving an add-on SGLT2 inhibitor (A10BK*, A10BD15/16/20/23, or pre-2017 A10BX09/11/12; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_glp1",
         "titles": "with_glp1",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s přídatným GLP-1 RA či duálním GIP/GLP-1 (A10BJ*, A10AE5*, před-2017 A10BX04/07/10, A10BX16)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s přídatným GLP-1 RA či duálním GIP/GLP-1 (A10BJ*, A10AE5*, před-2017 A10BX04/07/10, A10BX16)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients receiving an add-on GLP-1 RA or dual GIP/GLP-1 agonist (A10BJ*, A10AE5*, pre-2017 A10BX04/07/10, A10BX16; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_other_non_insulin",
         "titles": "with_other_non_insulin",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s jiným neinzulinovým antidiabetikem (např. sulfonylurea A10BB*, DPP-4i A10BH*, pioglitazon A10BG*)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s jiným neinzulinovým antidiabetikem (např. sulfonylurea A10BB*, DPP-4i A10BH*, pioglitazon A10BG*)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients receiving another add-on non-insulin antidiabetic (such as sulfonylureas A10BB*, DPP-4i A10BH*, or pioglitazone A10BG*; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_any_adjunct",
         "titles": "pct_any_adjunct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl výchozí kohorty s jakoukoli přídatnou neinzulinovou léčbou (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl výchozí kohorty s jakoukoli přídatnou neinzulinovou léčbou (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the baseline insulin-only cohort receiving any add-on non-insulin antidiabetic drug (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_metformin",
         "titles": "pct_metformin",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl výchozí kohorty s přídatným metforminem (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl výchozí kohorty s přídatným metforminem (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the baseline insulin-only cohort receiving add-on metformin (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_sglt2",
         "titles": "pct_sglt2",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl výchozí kohorty s přídatným inhibitorem SGLT2 (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl výchozí kohorty s přídatným inhibitorem SGLT2 (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the baseline insulin-only cohort receiving an add-on SGLT2 inhibitor (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_glp1",
         "titles": "pct_glp1",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl výchozí kohorty s přídatným GLP-1 RA / GIP-GLP-1 (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl výchozí kohorty s přídatným GLP-1 RA / GIP-GLP-1 (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the baseline insulin-only cohort receiving an add-on GLP-1 RA or dual GIP/GLP-1 agonist (%).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

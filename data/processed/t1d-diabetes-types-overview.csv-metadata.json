@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRHZS + NRHOSP: Srovnání všech typů diabetu v MKN-10 (E10–E14, O24, P70; 2021–2025)",
-  "dc:description": "Roční přehled všech 7 diabetických kategorií MKN-10 (E10 T1D, E11 T2D, E12 podvýživový, E13 jiný určený včetně typu 3c/CFRD/PTDM/části MODY, E14 neurčený, O24 těhotenský a P70 novorozenecký) v ambulantních výkonech (NR-04-77) a hospitalizacích (NR-05-01). Ambulantní sloupce z NR-04-77 představují unikátní pacienty u jednoho konkrétního výkonu na přesnou 3znakovou hlavní diagnózu (nikdy nesčítejte sloupce mezi sebou) a stejně jako hospitalizace z NR-05-01 uplatňují < 5 SDC ochranu malých počtů (rok 2025 v NRHOSP zatím není uzavřen). LADA a MODY nemají vlastní 3znakový kód MKN-10.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRHZS + NRHOSP: Srovnání všech typů diabetu v MKN-10 (E10–E14, O24, P70; 2021–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRHZS + NRHOSP: Cross-Register Comparison of All ICD-10 Diabetes Types (E10–E14, O24, P70; 2021–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Roční přehled všech 7 diabetických kategorií MKN-10 (E10 T1D, E11 T2D, E12 podvýživový, E13 jiný určený včetně typu 3c/CFRD/PTDM/části MODY, E14 neurčený, O24 těhotenský a P70 novorozenecký) v ambulantních výkonech (NR-04-77) a hospitalizacích (NR-05-01). Ambulantní sloupce z NR-04-77 představují unikátní pacienty u jednoho konkrétního výkonu na přesnou 3znakovou hlavní diagnózu (nikdy nesčítejte sloupce mezi sebou) a stejně jako hospitalizace z NR-05-01 uplatňují < 5 SDC ochranu malých počtů (rok 2025 v NRHOSP zatím není uzavřen). LADA a MODY nemají vlastní 3znakový kód MKN-10.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Cross-register annual comparison of all 7 three-character ICD-10 diabetes categories (E10 type 1, E11 type 2, E12 malnutrition-related, E13 other specified including type 3c/CFRD/PTDM/part of MODY, E14 unspecified, O24 pregnancy, and P70 neonatal) combining UZIS CR outpatient procedures (NR-04-77) and inpatient hospitalizations (NR-05-01, 2021 to 2025) under < 5 SDC. Never sum outpatient procedure columns across codes.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Otevrena-data-NR-04-77-vykony-diagnoza.csv.gz"
@@ -47,77 +65,176 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok (2021–2025)"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok (2021–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year (2021 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "icd10_code",
         "titles": "icd10_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "3znakový kód MKN-10 (E10, E11, E12, E13, E14, O24, P70)"
+        "dc:description": [
+          {
+            "@value": "3znakový kód MKN-10 (E10, E11, E12, E13, E14, O24, P70)",
+            "@language": "cs"
+          },
+          {
+            "@value": "3-character ICD-10 diabetes category code (E10, E11, E12, E13, E14, O24, or P70).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "type_label_cs",
         "titles": "type_label_cs",
         "datatype": "string",
         "required": true,
-        "dc:description": "Český klinický popis kategorie diabetu v MKN-10"
+        "dc:description": [
+          {
+            "@value": "Český klinický popis kategorie diabetu v MKN-10",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech clinical description of the 3-character ICD-10 diabetes category.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Stav SDC potlačení malých buněk (< 5): none, partial, primary"
+        "dc:description": [
+          {
+            "@value": "Stav SDC potlačení malých buněk (< 5): none, partial, primary",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "outpatient_diab_patients_13022",
         "titles": "outpatient_diab_patients_13022",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Unikátní pacienti na cíleném diabetologickém vyšetření (výkon 13022, NR-04-77; null při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti na cíleném diabetologickém vyšetření (výkon 13022, NR-04-77; null při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients receiving a targeted diabetologist examination (SZV procedure 13022, NR-04-77; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "outpatient_complex_patients_13021",
         "titles": "outpatient_complex_patients_13021",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Unikátní pacienti na komplexním diabetologickém vyšetření (výkon 13021, NR-04-77; null při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti na komplexním diabetologickém vyšetření (výkon 13021, NR-04-77; null při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients receiving a full diabetologist examination (SZV procedure 13021, NR-04-77; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pump_care_patients_13081",
         "titles": "pump_care_patients_13081",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Unikátní pacienti s vykázanou optimalizací inzulinové pumpy (výkon 13081, NR-04-77; null při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti s vykázanou optimalizací inzulinové pumpy (výkon 13081, NR-04-77; null při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients with billed insulin pump optimization (SZV procedure 13081, NR-04-77; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "hba1c_lab_patients_81449",
         "titles": "hba1c_lab_patients_81449",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Unikátní pacienti s laboratorním HbA1c pod danou hlavní dg. (výkon 81449, NR-04-77; null při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti s laboratorním HbA1c pod danou hlavní dg. (výkon 81449, NR-04-77; null při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients with laboratory HbA1c procedure 81449 billed under the primary ICD-10 diagnosis (NR-04-77; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "hospitalizations_total",
         "titles": "hospitalizations_total",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Ukončené hospitalizační případy pro hlavní dg. (NR-05-01; null pro neuzavřený rok či < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Ukončené hospitalizační případy pro hlavní dg. (NR-05-01; null pro neuzavřený rok či < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Completed hospitalization episodes with the given primary ICD-10 diagnosis (NR-05-01; null for unclosed years or when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "hospitalizations_urgent",
         "titles": "hospitalizations_urgent",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Neodkladná (akutní) hospitalizační přijetí (druh_prijeti = 1, < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Neodkladná (akutní) hospitalizační přijetí (druh_prijeti = 1, < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Emergency (unscheduled) hospitalization admissions (druh_prijeti = 1; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "hospitalizations_urgent_pct",
         "titles": "hospitalizations_urgent_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl neodkladných přijetí mezi hospitalizacemi daného typu (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl neodkladných přijetí mezi hospitalizacemi daného typu (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of emergency (unscheduled) admissions among hospitalization episodes for the given diabetes type (%).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

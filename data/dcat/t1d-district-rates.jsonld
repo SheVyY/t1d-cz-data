@@ -4,11 +4,11 @@
   "typ": "Datová sada",
   "název": {
     "cs": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů)",
-    "en": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)"
+    "en": "UZIS + CZSO OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)"
   },
   "popis": {
     "cs": "Přepočet okresní čistě inzulinové kohorty NDR (0–19 let i všechny věky) a registrovaných diabetologických pracovišť (NRPZS) na 100 000 obyvatel pro všech 77 okresů ČR (LAU-1, nejnovější ročník) s 95% Byarovými intervaly spolehlivosti a < 5 SDC ochranou. Střední stav obyvatel k 1. 7. z ČSÚ OBY02D (od roku 2021 navazuje na sčítání lidu 2021; čitatel z NDR používá věk k 31. 12.; okres Praha CZ0100 přebírá NUTS-3 CZ010). Pacienti s neznámým bydlištěm (CZ0999) nejsou v čitateli okresních měr podle bydliště, takže okresní součty nedávají všechny pacienty celostátní kohorty. U menších okresů (Jeseník, Rokycany aj.) vždy sledujte šířku 95% CI.",
-    "en": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts). Population-standardized Czech district T1D rates per 100,000 inhabitants (77 LAU-1 districts with 95% Byar Poisson CIs and diabetology site density) derived from UZIS CR and CZSO with < 5 statistical disclosure control."
+    "en": "District-level population-standardized rates per 100,000 mid-year inhabitants across all 77 LAU-1 districts with 95% Byar Poisson CIs and < 5 SDC for the latest closed NDR year, combining UZIS CR NR-18-01 insulin-only cohorts (youth 0 to 19 and all ages), registered diabetology care sites (NR-01-06), and CZSO OBY02D denominators. Excludes unknown residence CZ0999 from numerators. (Open data derived from UZIS CR and CZSO.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {
@@ -57,7 +57,7 @@
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů) (CSV UTF-8)",
-        "en": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts) (CSV UTF-8)"
+        "en": "UZIS + CZSO OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts) (CSV UTF-8)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-district-rates.csv",
       "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-district-rates.csv",
@@ -81,7 +81,7 @@
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů) (Apache Parquet)",
-        "en": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts) (Apache Parquet)"
+        "en": "UZIS + CZSO OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts) (Apache Parquet)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet",
       "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet",
@@ -104,7 +104,7 @@
       "typ": "Distribuce",
       "název": {
         "cs": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů) (JSON)",
-        "en": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts) (JSON)"
+        "en": "UZIS + CZSO OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts) (JSON)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-district-rates.json",
       "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-district-rates.json",

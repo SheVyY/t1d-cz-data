@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NDR NR-18-01: Vývoj využívání CGM/FGM a pump podle pohlaví (2010–2025)",
-  "dc:description": "Tabulka t1d-ndr-trends rozdělená na ženy a muže, se stejnými kohortami a sloupci. Řádky sex = all se přesně shodují s t1d-ndr-trends a u každého zveřejněného počtu platí ženy + muži = all. Pohlaví je pohlaví uvedené v záznamu daného roku; záznam bez pohlaví v datech není. Kohorty jsou odhad z historie léčby, ne diagnóza: insulin_only_0_39 a insulin_only_all zahrnují u žen i část těhotenského diabetu léčeného inzulinem a insulin_only_all u lidí nad 60 let i jiné typy diabetu na inzulinu. Rozdíl žen a mužů v těchto kohortách proto není jen rozdíl ve výskytu diabetu 1. typu. Hodnoty 1–4, jejich doplňky do celku, rozdíly 1–4 mezi vnořenými kohortami a buňky, které by šly dopočítat z jiných tabulek NDR (kraje, okresy, věková pásma, přísná kohorta), jsou skryté (< 5 SDC). Když je skrytá buňka jednoho pohlaví, je skrytá i buňka druhého, aby ji nešlo dopočítat z řádku all.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NDR NR-18-01: Vývoj využívání CGM/FGM a pump podle pohlaví (2010–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends by Sex (2010–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Tabulka t1d-ndr-trends rozdělená na ženy a muže, se stejnými kohortami a sloupci. Řádky sex = all se přesně shodují s t1d-ndr-trends a u každého zveřejněného počtu platí ženy + muži = all. Pohlaví je pohlaví uvedené v záznamu daného roku; záznam bez pohlaví v datech není. Kohorty jsou odhad z historie léčby, ne diagnóza: insulin_only_0_39 a insulin_only_all zahrnují u žen i část těhotenského diabetu léčeného inzulinem a insulin_only_all u lidí nad 60 let i jiné typy diabetu na inzulinu. Rozdíl žen a mužů v těchto kohortách proto není jen rozdíl ve výskytu diabetu 1. typu. Hodnoty 1–4, jejich doplňky do celku, rozdíly 1–4 mezi vnořenými kohortami a buňky, které by šly dopočítat z jiných tabulek NDR (kraje, okresy, věková pásma, přísná kohorta), jsou skryté (< 5 SDC). Když je skrytá buňka jednoho pohlaví, je skrytá i buňka druhého, aby ji nešlo dopočítat z řádku all.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Sex-stratified companion to t1d-ndr-trends from UZIS CR NR-18-01 (2010 to 2025) splitting all 5 cohorts into all, male, and female strata with exact sex = all parity. Adult female insulin-only cohorts include part of insulin-treated gestational diabetes, so male/female differences do not reflect type 1 diabetes alone; paired sex suppression applies under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
@@ -45,91 +63,208 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Hodnocený rok (2010–2025)"
+        "dc:description": [
+          {
+            "@value": "Hodnocený rok (2010–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Reference calendar year (2010 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "cohort",
         "titles": "cohort",
         "datatype": "string",
         "required": true,
-        "dc:description": "Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all, all_dm)"
+        "dc:description": [
+          {
+            "@value": "Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all, all_dm)",
+            "@language": "cs"
+          },
+          {
+            "@value": "NDR register cohort: youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all, or all_dm.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "sex",
         "titles": "sex",
         "datatype": "string",
         "required": true,
-        "dc:description": "Pohlaví (all = celkem, male = muži, female = ženy)"
+        "dc:description": [
+          {
+            "@value": "Pohlaví (all = celkem, male = muži, female = ženy)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Sex stratum: all, male, or female.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytá aspoň jedna metrika, primary = skrytý celý řádek; příznak záměrně nerozlišuje primární a sekundární ochranu"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytá aspoň jedna metrika, primary = skrytý celý řádek; příznak záměrně nerozlišuje primární a sekundární ochranu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "patients",
         "titles": "patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Unikátní pacienti v daném roce, kohortě a pohlaví (jmenovatel podílů)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti v daném roce, kohortě a pohlaví (jmenovatel podílů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients in the given year and cohort (share denominator; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_insulin",
         "titles": "with_insulin",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s vykázaným inzulinem (ATC A10A)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s vykázaným inzulinem (ATC A10A)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with reimbursed insulin therapy (WHO ATC A10A).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_pump",
         "titles": "with_pump",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s inzulinovou pumpou / sety (DM_prostredky_IP)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed insulin pump or pump consumables (DM_prostredky_IP; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_cgm",
         "titles": "with_cgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s CGM (DM_prostredky_CGM)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s CGM (DM_prostredky_CGM)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed real-time CGM (rtCGM) sensor (DM_prostredky_CGM; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_fgm",
         "titles": "with_fgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s FGM (DM_prostredky_FGM)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s FGM (DM_prostredky_FGM)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed flash glucose monitoring (FGM / isCGM) sensor (DM_prostredky_FGM; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_any_sensor",
         "titles": "with_any_sensor",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s jakýmkoliv senzorem CGM nebo FGM"
+        "dc:description": [
+          {
+            "@value": "Pacienti s jakýmkoliv senzorem CGM nebo FGM",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with any reimbursed CGM or FGM glucose sensor in the calendar year (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "deaths_in_year",
         "titles": "deaths_in_year",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Úmrtí v daném roce bez ohledu na příčinu. Počítá jen pacienty se záznamem v registru v roce úmrtí, proto je o něco nižší než celková úmrtnost ÚZIS NR-18-02, která zahrnuje i zemřelé léčené jen v předchozím roce."
+        "dc:description": [
+          {
+            "@value": "Úmrtí v daném roce bez ohledu na příčinu. Počítá jen pacienty se záznamem v registru v roce úmrtí, proto je o něco nižší než celková úmrtnost ÚZIS NR-18-02, která zahrnuje i zemřelé léčené jen v předchozím roce.",
+            "@language": "cs"
+          },
+          {
+            "@value": "All-cause deaths in the calendar year among patients recorded in NDR during that year (lower than total UZIS NR-18-02 mortality, which also counts patients treated only in the prior year; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump",
         "titles": "pct_pump",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl pacientů s inzulinovou pumpou (%, jmenovatel patients)"
+        "dc:description": [
+          {
+            "@value": "Podíl pacientů s inzulinovou pumpou (%, jmenovatel patients)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients with a reimbursed insulin pump or pump consumables (%, denominator patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_any_sensor",
         "titles": "pct_any_sensor",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl pacientů se senzorem CGM/FGM (%, jmenovatel patients)"
+        "dc:description": [
+          {
+            "@value": "Podíl pacientů se senzorem CGM/FGM (%, jmenovatel patients)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients with any reimbursed CGM or FGM glucose sensor (%, denominator patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

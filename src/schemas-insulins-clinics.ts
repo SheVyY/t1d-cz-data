@@ -10,6 +10,8 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "UZIS NR-04-80: Insulins (A10A) & Glucagon (H04AA01) with Explicit E10 (2024–2026)",
     descriptionCs:
       "Unikátní pojištěnci s explicitní diagnózou E10 podle názvu léčivého přípravku, ATC skupiny a typu dokladu.",
+    descriptionEn:
+      "Annual counts of unique insured patients with explicit ICD-10 E10 diagnosis by medicinal product name, WHO ATC group (A10A* insulins and H04AA01 glucagon), and billing document type from UZIS CR NR-04-80. Diagnoses are frequently blank on prescriptions (document 10); never sum unique patients across products or ATC groups.",
     methodologyNoteCs:
       "METODIKA ÚZIS: Na receptech (doklad 10) často chybí diagnóza. Nikdy nesčítejte unikátní pacienty napříč přípravky ani ATC skupinami.",
     sourceIds: ["uzis-nr-04-80", "uzis-nr-04-80-2024"],
@@ -65,6 +67,8 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "UZIS NR-04-80: Insulins (A10A) & Glucagon by ATC and Age Group (2024–2026)",
     descriptionCs:
       "Celostátní počty unikátních pojištěnců podle ATC skupiny inzulinu / glukagonu a věkové skupiny bez omezení na vyplnění diagnózy.",
+    descriptionEn:
+      "Nationwide annual unique patient counts by WHO ATC insulin or glucagon group (A10A*, H04AA01) and 10-year NZIS age group from UZIS CR NR-04-80 regardless of diagnosis completion. Because one patient commonly combines basal (A10AE) and bolus (A10AB) insulin, never sum unique patients across ATC groups.",
     methodologyNoteCs:
       "METODIKA ÚZIS: Jeden pacient často kombinuje bazální (A10AE) a bolusový (A10AB) inzulin, proto hodnoty nesčítejte napříč ATC skupinami.",
     sourceIds: ["uzis-nr-04-80", "uzis-nr-04-80-2024"],
@@ -98,6 +102,8 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NR-04-80: Rescue Glucagon (Nasal vs. Injectable) & Insulins by Brand and Age Group (2024–2026)",
     descriptionCs:
       "Celopopulační roční počty unikátních pojištěnců podle přesného názvu přípravku a 10leté věkové skupiny (sloupec rok_nazev_vek, bez zkreslení 84,5 % chybějících diagnóz na eReceptech): rozlišuje nosní glukagon (Baqsimi) vs. injekční (GlucaGen), ultra-rychlá prandiální analoga (Fiasp, Lyumjev) a 2. generaci bazálů (Toujeo, Tresiba).",
+    descriptionEn:
+      "Population-wide annual unique patient counts by exact medicinal product brand and 10-year NZIS age group from UZIS CR NR-04-80 (rok_nazev_vek, avoiding the 84.5% missing-diagnosis bias on eRecept claims). Separates rescue nasal glucagon (Baqsimi) vs. injectable glucagon (GlucaGen), ultra-rapid prandial insulin analogs (Fiasp, Lyumjev), and second-generation basal analogs (Toujeo, Tresiba); never sum across brands and treat years with max_quarter < 4 as provisional partial years.",
     methodologyNoteCs:
       "METODIKA ÚZIS: Jeden pacient může během roku přejít mezi přípravky nebo kombinovat bazální a bolusový inzulin; hodnoty unique_patients_name_year NIKDY nesčítejte napříč přípravky ani řádky. Roky s max_quarter < 4 (2026 Q1–Q2) jsou předběžné a zejména u glukagonu (preskripce po 1–2 letech) nelze půlrok přímo srovnávat s celým rokem.",
     sourceIds: ["uzis-nr-04-80", "uzis-nr-04-80-2024"],
@@ -141,6 +147,8 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region",
     descriptionCs:
       "Počty unikátních míst poskytování zdravotních služeb s přesným oborem endokrinologie a diabetologie nebo dětská endokrinologie a diabetologie po 14 krajích ČR (bez lékáren, samostatných laboratoří, lázní, psychiatrických nemocnic, LDN a samostatných fyzioterapií).",
+    descriptionEn:
+      "Counts of unique registered care sites offering adult or pediatric endocrinology and diabetology across all 14 Czech NUTS-3 regions from UZIS CR NRPZS (NR-01-06), excluding pharmacies, standalone labs, spas, long-term care, and physiotherapy. Counts registered care sites rather than full-time equivalent (FTE) capacity or insurer contracts; adult + pediatric minus both equals total_sites.",
     methodologyNoteCs:
       "Registr NRPZS eviduje registrovaná místa poskytování, nikoliv úvazky (FTE), smlouvy s pojišťovnami ani akreditovaná Diabetologická centra. Platí adult_diabetology_sites + paediatric_diabetology_sites - both_diabetology_sites = total_sites.",
     // Derived column `clinics_per_1000_ndr` joins UZIS NR-18-01 (CC BY 4.0) onto NR-01-06.
@@ -189,6 +197,8 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "UZIS NRPZS NR-01-06: Diabetology Sites Across All 77 Czech Districts (LAU-1)",
     descriptionCs:
       "Všech 77 oficiálních českých okresů (LAU-1) s počty registrovaných míst poskytování dospělé a dětské diabetologie z NRPZS (NR-01-06), připojitelné 1:1 přes district_code na t1d-ndr-by-district.",
+    descriptionEn:
+      "Counts of unique registered adult and pediatric diabetology care sites across all 77 official Czech LAU-1 districts from UZIS CR NRPZS (NR-01-06), joinable 1:1 to t1d-ndr-by-district via district_code. A zero in paediatric_diabetology_sites does not imply absence of pediatric care because some centers are registered under general pediatrics plus diabetology and families commute to regional centers.",
     methodologyNoteCs:
       "Hodnota 0 u paediatric_diabetology_sites (has_registered_paediatric_specialty = false) neznamená absenci dětské péče: část reálných dětských center je v NRPZS zapsána pod obecným dětským lékařstvím + diabetologií a rodiny dojíždějí do krajských/fakultních center.",
     sourceIds: ["uzis-nr-01-06"],
@@ -240,6 +250,8 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
     descriptionCs:
       "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR.",
+    descriptionEn:
+      "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
     methodologyNoteCs:
       "Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (ALLOWED_FACILITY_TYPES + NOT_A_CLINIC_HARD), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
     sourceIds: ["uzis-nr-01-06"],

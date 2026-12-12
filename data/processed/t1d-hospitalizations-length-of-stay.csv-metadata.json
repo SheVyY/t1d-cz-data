@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)",
-  "dc:description": "Akutní hospitalizace s hlavní diagnózou E10, ošetřovací dny na standardním lůžku a na JIP a průměrná délka pobytu, pro všechna zařízení, fakultní nemocnice a ostatní nemocnice, podle 4 věkových pásem. Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-09, licence CC BY 4.0. Typy zařízení 2 a 3 (nemocnice a ostatní) jsou sloučené do jednoho, aby žádná skupina nebyla malá. Jde o hospitalizační případy, ne unikátní osoby. Počty se liší od t1d-hospitalizations-e10 (NR-05-01), protože registry mají jiné pokrytí; dny na JIP se přesně shodují s NR-23-01. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny; když je skrytá jedna buňka z trojice všechna = fakultní + ostatní, je skrytá i druhá. V roce 2010 je malý počet (< 5) případů s neznámým věkem ve fakultní nemocnici, proto jsou toho roku skrytá věková pásma u všech a fakultních zařízení.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRHZS NR-04-09: Acute E10 Hospitalizations, Bed Days and Length of Stay by Hospital Type (2010–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Akutní hospitalizace s hlavní diagnózou E10, ošetřovací dny na standardním lůžku a na JIP a průměrná délka pobytu, pro všechna zařízení, fakultní nemocnice a ostatní nemocnice, podle 4 věkových pásem. Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-09, licence CC BY 4.0. Typy zařízení 2 a 3 (nemocnice a ostatní) jsou sloučené do jednoho, aby žádná skupina nebyla malá. Jde o hospitalizační případy, ne unikátní osoby. Počty se liší od t1d-hospitalizations-e10 (NR-05-01), protože registry mají jiné pokrytí; dny na JIP se přesně shodují s NR-23-01. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny; když je skrytá jedna buňka z trojice všechna = fakultní + ostatní, je skrytá i druhá. V roce 2010 je malý počet (< 5) případů s neznámým věkem ve fakultní nemocnici, proto jsou toho roku skrytá věková pásma u všech a fakultních zařízení.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual acute ICD-10 E10 hospitalization episodes, standard-ward and ICU/ARO bed days, and mean hospital length of stay across all acute hospitals, university hospitals, and other inpatient facilities by 4 age bands from UZIS CR NRHZS (NR-04-09, 2010 to 2025) under < 5 SDC. Counts hospitalization episodes rather than unique patients; ICU days match NR-23-01.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz"
@@ -44,119 +62,272 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok propuštění z hospitalizace (2010–2025)"
+        "dc:description": [
+          {
+            "@value": "Rok propuštění z hospitalizace (2010–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of hospital discharge (2010 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "hospital_type",
         "titles": "hospital_type",
         "datatype": "string",
         "required": true,
-        "dc:description": "Typ zařízení (all = všechna, faculty = fakultní nemocnice, other = nemocnice a ostatní zařízení)"
+        "dc:description": [
+          {
+            "@value": "Typ zařízení (all = všechna, faculty = fakultní nemocnice, other = nemocnice a ostatní zařízení)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute inpatient hospital category from codelist hospital_type: all, faculty (university hospitals), or other (other hospitals and facilities).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "hospital_type_label_cs",
         "titles": "hospital_type_label_cs",
         "datatype": "string",
         "required": true,
-        "dc:description": "Český název typu zařízení"
+        "dc:description": [
+          {
+            "@value": "Český název typu zařízení",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech display label of the acute inpatient hospital type.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "acute_cases",
         "titles": "acute_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace s hlavní diagnózou E10"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace s hlavní diagnózou E10",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes with primary ICD-10 diagnosis E10 (not unique patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "standard_days",
         "titles": "standard_days",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Ošetřovací dny na standardním lůžku"
+        "dc:description": [
+          {
+            "@value": "Ošetřovací dny na standardním lůžku",
+            "@language": "cs"
+          },
+          {
+            "@value": "Inpatient bed days spent on standard (non-ICU) hospital wards (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "icu_days",
         "titles": "icu_days",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Ošetřovací dny na JIP a ARO (shodné s NR-23-01)"
+        "dc:description": [
+          {
+            "@value": "Ošetřovací dny na JIP a ARO (shodné s NR-23-01)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Combined ICU and ARO intensive-care bed days, matching UZIS NR-23-01 (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_bed_days",
         "titles": "total_bed_days",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Ošetřovací dny celkem (standardní lůžko + JIP a ARO)"
+        "dc:description": [
+          {
+            "@value": "Ošetřovací dny celkem (standardní lůžko + JIP a ARO)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total inpatient bed days combining standard wards and ICU/ARO units (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "mean_length_of_stay_days",
         "titles": "mean_length_of_stay_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrná délka pobytu ve dnech (ošetřovací dny celkem / hospitalizace)"
+        "dc:description": [
+          {
+            "@value": "Průměrná délka pobytu ve dnech (ošetřovací dny celkem / hospitalizace)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean hospital length of stay in days (total_bed_days divided by acute_cases; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_cases",
         "titles": "youth_0_19_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace ve věku 0–19 let"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace ve věku 0–19 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes for patients aged 0 to 19 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_mean_stay_days",
         "titles": "youth_0_19_mean_stay_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrná délka pobytu ve dnech ve věku 0–19 let"
+        "dc:description": [
+          {
+            "@value": "Průměrná délka pobytu ve dnech ve věku 0–19 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean hospital length of stay in days for patients aged 0 to 19 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "young_adult_20_39_cases",
         "titles": "young_adult_20_39_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace ve věku 20–39 let"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace ve věku 20–39 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes for patients aged 20 to 39 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "young_adult_20_39_mean_stay_days",
         "titles": "young_adult_20_39_mean_stay_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrná délka pobytu ve dnech ve věku 20–39 let"
+        "dc:description": [
+          {
+            "@value": "Průměrná délka pobytu ve dnech ve věku 20–39 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean hospital length of stay in days for patients aged 20 to 39 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "adult_40_59_cases",
         "titles": "adult_40_59_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace ve věku 40–59 let"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace ve věku 40–59 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes for patients aged 40 to 59 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "adult_40_59_mean_stay_days",
         "titles": "adult_40_59_mean_stay_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrná délka pobytu ve dnech ve věku 40–59 let"
+        "dc:description": [
+          {
+            "@value": "Průměrná délka pobytu ve dnech ve věku 40–59 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean hospital length of stay in days for patients aged 40 to 59 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "senior_60_plus_cases",
         "titles": "senior_60_plus_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace ve věku 60 a více let"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace ve věku 60 a více let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes for patients aged 60 years and older (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "senior_60_plus_mean_stay_days",
         "titles": "senior_60_plus_mean_stay_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrná délka pobytu ve dnech ve věku 60 a více let"
+        "dc:description": [
+          {
+            "@value": "Průměrná délka pobytu ve dnech ve věku 60 a více let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean hospital length of stay in days for patients aged 60 years and older (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

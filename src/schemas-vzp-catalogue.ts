@@ -10,6 +10,8 @@ export const VZP_CATALOGUE_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "VZP CR: Reimbursed Diabetes Medical Devices (Group 05)",
     descriptionCs:
       "Aktuální Úhradový katalog VZP ČR (PZT na poukaz, skupina 05) s deterministickou klasifikací dle 4úrovňových úhradových skupin UHS.",
+    descriptionEn:
+      "Current VZP CR (General Health Insurance Company) Group 05 medical device reimbursement catalog on voucher, deterministically classified by 4-level statutory reimbursement groups (UHS). Includes pack size, tier-1 and tier-2 reimbursement, maximum statutory copayment (MFC minus UHR1, incl. 12% VAT), insurer medical-reviewer prior authorization (LIM1 = Z), statutory replacement cycle (UDO), and combined annual statutory reimbursement caps (UHS under Act No. 288/2025 Sb.). Non-diabetes infusion items (UHS 05.03.04.* and 05.03.05.08-12) are flagged as non_diabetes_infusion.",
     methodologyNoteCs:
       "Položky UHS 05.03.04.* a 05.03.05.08–12 jsou označeny jako non_diabetes_infusion (CADD/imunoglobuliny a jehly/stříkačky pro PAH dle zákona č. 288/2025 Sb.) a nepatří do diabetologických souhrnů.",
     sourceIds: ["vzp-pzt-poukaz"],
@@ -179,6 +181,8 @@ export const VZP_CATALOGUE_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05)",
     descriptionCs:
       "Idempotentní append-only historie nově zařazených, vyřazených a upravených diabetologických pomůcek skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety, proužky, pera, jehly, lancety i glukometry) v Úhradovém katalogu VZP ČR, včetně preskripčního omezení, souhlasu revizního lékaře a velikosti balení.",
+    descriptionEn:
+      "Idempotent append-only history of monthly additions, removals, and field-level updates to watched Group 05 diabetes medical devices (CGM sensors, transmitters, insulin pumps, consumables, test strips, meters, pens, needles, and lancets) in the VZP CR PZT catalog, including prescribing limits, insurer medical-reviewer prior authorization (LIM1 = Z), pack sizes, and combined annual statutory reimbursement caps (UHS).",
     methodologyNoteCs:
       "Každý řádek zachycuje jednu změnu mezi dvěma po sobě jdoucími verzemi číselníku VZP PZT (např. v1150 -> v1151). U typů added a removed má sloupec changed_field hodnotu 'record'; u typu changed obsahuje název konkrétního sledovaného pole a hodnoty před/po změně.",
     sourceIds: ["vzp-pzt-prev", "vzp-pzt-poukaz"],

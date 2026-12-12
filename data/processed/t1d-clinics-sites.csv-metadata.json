@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
-  "dc:description": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (ALLOWED_FACILITY_TYPES + NOT_A_CLINIC_HARD), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (ALLOWED_FACILITY_TYPES + NOT_A_CLINIC_HARD), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
+      "@language": "cs"
+    },
+    {
+      "@value": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
@@ -43,105 +61,240 @@
         "titles": "site_id",
         "datatype": "string",
         "required": true,
-        "dc:description": "Stabilní identifikátor místa poskytování v NRPZS (ZZ_misto_poskytovani_ID)"
+        "dc:description": [
+          {
+            "@value": "Stabilní identifikátor místa poskytování v NRPZS (ZZ_misto_poskytovani_ID)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Stable healthcare care-site identifier in UZIS NRPZS (ZZ_misto_poskytovani_ID).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "name",
         "titles": "name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název místa poskytování (ZZ_nazev)"
+        "dc:description": [
+          {
+            "@value": "Název místa poskytování (ZZ_nazev)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Registered care site name from UZIS NRPZS (ZZ_nazev).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "facility_type",
         "titles": "facility_type",
         "datatype": "string",
         "required": true,
-        "dc:description": "Oficiální druh zdravotnického zařízení dle NRPZS (ZZ_druh_nazev)"
+        "dc:description": [
+          {
+            "@value": "Oficiální druh zdravotnického zařízení dle NRPZS (ZZ_druh_nazev)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Official healthcare facility type from UZIS NRPZS (ZZ_druh_nazev).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "facility_kind",
         "titles": "facility_kind",
         "datatype": "string",
         "required": true,
-        "dc:description": "Zjednodušená kategorie pro mapové zobrazení (hospital, polyclinic, practice)"
+        "dc:description": [
+          {
+            "@value": "Zjednodušená kategorie pro mapové zobrazení (hospital, polyclinic, practice)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Simplified facility category for map display: hospital, polyclinic, or practice.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "adult",
         "titles": "adult",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "Přesná shoda oboru endokrinologie a diabetologie pro dospělé"
+        "dc:description": [
+          {
+            "@value": "Přesná shoda oboru endokrinologie a diabetologie pro dospělé",
+            "@language": "cs"
+          },
+          {
+            "@value": "Exact specialty match for adult endocrinology and diabetology in UZIS NRPZS.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "paediatric",
         "titles": "paediatric",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "Přesná shoda oboru dětská endokrinologie a diabetologie"
+        "dc:description": [
+          {
+            "@value": "Přesná shoda oboru dětská endokrinologie a diabetologie",
+            "@language": "cs"
+          },
+          {
+            "@value": "Exact specialty match for pediatric endocrinology and diabetology in UZIS NRPZS.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_code",
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje (CZ010–CZ080)"
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje (CZ010–CZ080)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code (CZ010 to CZ080; CZ099 = unknown or outside Czechia).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "district_code",
         "titles": "district_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "LAU-1 kód okresu (CZ0100–CZ0806)"
+        "dc:description": [
+          {
+            "@value": "LAU-1 kód okresu (CZ0100–CZ0806)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech LAU-1 district code (CZ0100 to CZ0806, 77 districts).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "municipality",
         "titles": "municipality",
         "datatype": "string",
         "required": true,
-        "dc:description": "Obec místa poskytování (ZZ_obec)"
+        "dc:description": [
+          {
+            "@value": "Obec místa poskytování (ZZ_obec)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Municipality of the registered care site from UZIS NRPZS (ZZ_obec).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "street",
         "titles": "street",
         "datatype": "string",
         "required": false,
-        "dc:description": "Ulice a číslo domovní/orientační (ZZ_ulice + ZZ_cislo_domovni_orientacni)"
+        "dc:description": [
+          {
+            "@value": "Ulice a číslo domovní/orientační (ZZ_ulice + ZZ_cislo_domovni_orientacni)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Street name and building number of the registered care site from UZIS NRPZS (ZZ_ulice + ZZ_cislo_domovni_orientacni).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "postcode",
         "titles": "postcode",
         "datatype": "string",
         "required": false,
-        "dc:description": "PSČ místa poskytování (ZZ_PSC)"
+        "dc:description": [
+          {
+            "@value": "PSČ místa poskytování (ZZ_PSC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Postal code of the registered care site from UZIS NRPZS (ZZ_PSC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "lat",
         "titles": "lat",
         "datatype": "number",
         "required": false,
-        "dc:description": "Zeměpisná šířka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)"
+        "dc:description": [
+          {
+            "@value": "Zeměpisná šířka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)",
+            "@language": "cs"
+          },
+          {
+            "@value": "WGS-84 latitude from UZIS NRPZS (ZZ_GPS; null for university hospitals lacking GPS coordinates in the source register).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "lon",
         "titles": "lon",
         "datatype": "number",
         "required": false,
-        "dc:description": "Zeměpisná délka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)"
+        "dc:description": [
+          {
+            "@value": "Zeměpisná délka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)",
+            "@language": "cs"
+          },
+          {
+            "@value": "WGS-84 longitude from UZIS NRPZS (ZZ_GPS; null for university hospitals lacking GPS coordinates in the source register).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "phone",
         "titles": "phone",
         "datatype": "string",
         "required": false,
-        "dc:description": "Telefon poskytovatele z NRPZS (údaj poskytovatele, nikoliv konkrétní ambulance)"
+        "dc:description": [
+          {
+            "@value": "Telefon poskytovatele z NRPZS (údaj poskytovatele, nikoliv konkrétní ambulance)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Provider landline telephone number from NRPZS (institutional provider contact, not necessarily a specific outpatient desk; mobile numbers stripped).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "web",
         "titles": "web",
         "datatype": "string",
         "required": false,
-        "dc:description": "Webová adresa poskytovatele z NRPZS (neověřovaná, převzatá z registru)"
+        "dc:description": [
+          {
+            "@value": "Webová adresa poskytovatele z NRPZS (neověřovaná, převzatá z registru)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Provider website URL from UZIS NRPZS (unverified as recorded in the register; personal physician domains stripped).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

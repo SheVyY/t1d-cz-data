@@ -310,32 +310,7 @@ export function dcatKeywords(name: string, sourceIds: string[]): { cs: string[];
 }
 
 export function dcatEnglishDescription(spec: DatasetSpec, pubEn: string): string {
-  if (spec.name === "t1d-clinics-sites") {
-    return `${spec.titleEn}. Institutional directory of Czech legal-entity and hospital diabetology sites derived from UZIS NRPZS (NR-01-06), excluding natural-person practices, personal physician titles, and mobile numbers (see LEGAL.md).`;
-  }
-  if (spec.name === "t1d-devices-by-insurer") {
-    return `${spec.titleEn}. Annual nominal CZK reimbursements and package counts across all 7 Czech public health insurers derived from ${pubEn} (covers all Group 05 claims including T2D strips, meters, and part of CGM; unlike unique patients, CZK totals and packages are additive).`;
-  }
-  if (spec.name === "vzp-diabetes-devices") {
-    return `${spec.titleEn}. Itemized Czech health-insurance reimbursement catalog (Group 05) derived from VZP CR PZT and Act No. 288/2025 Sb., with pack size, per-unit copayment, and statutory annual UHS caps.`;
-  }
-  if (spec.name === "t1d-regional-rates-esp2013") {
-    return `${spec.titleEn}. Population-standardized Czech T1D rates per 100,000 inhabitants (including direct European Standard Population 2013 age standardization and Byar/Fay-Feuer 95% CIs) derived from ${pubEn} with < 5 statistical disclosure control.`;
-  }
-  if (spec.name === "t1d-district-rates") {
-    return `${spec.titleEn}. Population-standardized Czech district T1D rates per 100,000 inhabitants (77 LAU-1 districts with 95% Byar Poisson CIs and diabetology site density) derived from ${pubEn} with < 5 statistical disclosure control.`;
-  }
-  if (spec.name.startsWith("t1d-ndr-")) {
-    return `${spec.titleEn}. Aggregated Czech open dataset derived from ${pubEn} (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control).`;
-  }
-  if (
-    spec.name.startsWith("t1d-devices-") ||
-    spec.name.startsWith("t1d-insulins-") ||
-    spec.name === "t1d-procedures-e10"
-  ) {
-    return `${spec.titleEn}. Pre-aggregated Czech open dataset derived from ${pubEn}. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md).`;
-  }
-  return `${spec.titleEn}. Aggregated Czech public health open dataset derived from ${pubEn}. No directly identifiable personal data is published.`;
+  return spec.descriptionEn + " (Open data derived from " + pubEn + ".)";
 }
 
 function joinNatural(items: string[], conj: string): string {

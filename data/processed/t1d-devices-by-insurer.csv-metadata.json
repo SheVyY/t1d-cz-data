@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025)",
-  "dc:description": "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro zdravotnické prostředky skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety/zásobníky, proužky, glukometry, jehly/pera) rozdělená podle všech 7 českých veřejných zdravotních pojišťoven (111 VZP ČR, 201 VoZP, 205 ČPZP, 207 OZP, 209 ZPŠ, 211 ZPMV ČR, 213 RBP) v letech 2021–2025. METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a 0-Kč signální kódy jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro zdravotnické prostředky skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety/zásobníky, proužky, glukometry, jehly/pera) rozdělená podle všech 7 českých veřejných zdravotních pojišťoven (111 VZP ČR, 201 VoZP, 205 ČPZP, 207 OZP, 209 ZPŠ, 211 ZPMV ČR, 213 RBP) v letech 2021–2025. METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a 0-Kč signální kódy jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual package volumes and total health insurer reimbursements in CZK incl. VAT of the year (uhrada_ZP) for Group 05 diabetes medical devices across all 7 Czech statutory health insurers (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP) from UZIS CR NR-04-30 (2021 to 2025). Covers all diagnoses including type 2 diabetes meters, test strips, and part of CGM; excludes non-diabetes infusion pumps and zero-CZK signal codes. Unlike unique patient counts, CZK totals and packages are additive.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz"
@@ -60,70 +78,160 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok vykázání"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok vykázání",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of reimbursement claim.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "max_month",
         "titles": "max_month",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Nejvyšší uzavřený měsíc v daném roce (1–12)"
+        "dc:description": [
+          {
+            "@value": "Nejvyšší uzavřený měsíc v daném roce (1–12)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Highest closed calendar month included in the reference year (1 to 12).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "provisional",
         "titles": "provisional",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "True, pokud rok nemá uzavřeno všech 12 měsíců"
+        "dc:description": [
+          {
+            "@value": "True, pokud rok nemá uzavřeno všech 12 měsíců",
+            "@language": "cs"
+          },
+          {
+            "@value": "True when the calendar year is a provisional partial year without all 12 months closed.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "insurer_code",
         "titles": "insurer_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "Trojmístný kód české zdravotní pojišťovny (111, 201, 205, 207, 209, 211, 213)"
+        "dc:description": [
+          {
+            "@value": "Trojmístný kód české zdravotní pojišťovny (111, 201, 205, 207, 209, 211, 213)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Three-digit code of the Czech statutory health insurer (111, 201, 205, 207, 209, 211, 213).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "insurer_name",
         "titles": "insurer_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Zkrácený název zdravotní pojišťovny (VZP ČR, VoZP, ČPZP, OZP, ZPŠ, ZPMV ČR, RBP)"
+        "dc:description": [
+          {
+            "@value": "Zkrácený název zdravotní pojišťovny (VZP ČR, VoZP, ČPZP, OZP, ZPŠ, ZPMV ČR, RBP)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Short name of the Czech statutory health insurer (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "category",
         "titles": "category",
         "datatype": "string",
         "required": true,
-        "dc:description": "Standardizovaná kategorie diabetologického prostředku VZP sk. 05"
+        "dc:description": [
+          {
+            "@value": "Standardizovaná kategorie diabetologického prostředku VZP sk. 05",
+            "@language": "cs"
+          },
+          {
+            "@value": "Standardized Group 05 diabetes medical device category from codelist device_category (cgm_sensor, insulin_pump, etc.).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "category_label_cs",
         "titles": "category_label_cs",
         "datatype": "string",
         "required": true,
-        "dc:description": "Český název kategorie prostředku"
+        "dc:description": [
+          {
+            "@value": "Český název kategorie prostředku",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech display label of the medical device category.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "packages",
         "titles": "packages",
         "datatype": "number",
         "required": true,
-        "dc:description": "Celkový počet vykázaných balení za rok (lze sčítat)"
+        "dc:description": [
+          {
+            "@value": "Celkový počet vykázaných balení za rok (lze sčítat)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total reimbursed packages across the calendar year (additive across categories and insurers).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "reimbursement_czk",
         "titles": "reimbursement_czk",
         "datatype": "number",
         "required": true,
-        "dc:description": "Celková úhrada zdravotní pojišťovny v Kč za rok včetně DPH platné v daném roce (uhrada_ZP; lze sčítat)"
+        "dc:description": [
+          {
+            "@value": "Celková úhrada zdravotní pojišťovny v Kč za rok včetně DPH platné v daném roce (uhrada_ZP; lze sčítat)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total health insurer reimbursement in CZK for the calendar year incl. VAT of the year (uhrada_ZP; additive across categories and insurers).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "insurer_share_of_category_czk_pct",
         "titles": "insurer_share_of_category_czk_pct",
         "datatype": "number",
         "required": true,
-        "dc:description": "Podíl dané pojišťovny na celostátní roční úhradě dané kategorie prostředků (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl dané pojišťovny na celostátní roční úhradě dané kategorie prostředků (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Insurer share of national annual reimbursement in the given medical device category (%).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

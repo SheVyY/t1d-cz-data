@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025)",
-  "dc:description": "Klíčové diabetologické výkony odbornosti 103 (19 kódů) a sesterské výkony odbornosti 911 (3 kódy) dle vyhl. č. 134/1998 Sb., 7 VZP-specifických kódů HbA1c a AI screeningu retinopatie (13111–13114, 13117–13119, pouze VZP ČR), 20 výkonů s nejvíce pacienty v daném roce a 4 vždy ponechané rutinní screeningové kódy (81675, 81449, 09543, 01445) u hlavní diagnózy E10. METODIKA ÚZIS: Unikátní pacienty (unique_patients) nikdy nesčítejte napříč různými kódy výkonů. Pravidlo výběru řádků za každý rok: všech 29 klíčových kódů v KEY_DIABETOLOGY_PROCEDURES (19 kódů odb. 103, 3 sesterské kódy odb. 911 a 7 kódů VZP 13111–13114, 13117–13119; is_key_diabetology = true), dále 20 výkonů s nejvyšším počtem unikátních pacientů v daném roce (včetně klíčových) a 4 vždy ponechané rutinní kódy (81675 UACR, 81449 laboratorní HbA1c, 09543 signální vyšetření specialisty, 01445 POCT HbA1c; is_key_diabetology = false). Výkony označené (VZP) pokrývají pouze pojištěnce VZP ČR (~60 % populace). Bodové výkony mají total_czk = null (úhrada se stanovuje přes úhradovou vyhlášku / PURO). OCHRANA SOUKROMÍ (SDC): u výkonů s 1–4 pacienty v roce jsou všechny počty řádku null a suppression_flag = primary.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Klíčové diabetologické výkony odbornosti 103 (19 kódů) a sesterské výkony odbornosti 911 (3 kódy) dle vyhl. č. 134/1998 Sb., 7 VZP-specifických kódů HbA1c a AI screeningu retinopatie (13111–13114, 13117–13119, pouze VZP ČR), 20 výkonů s nejvíce pacienty v daném roce a 4 vždy ponechané rutinní screeningové kódy (81675, 81449, 09543, 01445) u hlavní diagnózy E10. METODIKA ÚZIS: Unikátní pacienty (unique_patients) nikdy nesčítejte napříč různými kódy výkonů. Pravidlo výběru řádků za každý rok: všech 29 klíčových kódů v KEY_DIABETOLOGY_PROCEDURES (19 kódů odb. 103, 3 sesterské kódy odb. 911 a 7 kódů VZP 13111–13114, 13117–13119; is_key_diabetology = true), dále 20 výkonů s nejvyšším počtem unikátních pacientů v daném roce (včetně klíčových) a 4 vždy ponechané rutinní kódy (81675 UACR, 81449 laboratorní HbA1c, 09543 signální vyšetření specialisty, 01445 POCT HbA1c; is_key_diabetology = false). Výkony označené (VZP) pokrývají pouze pojištěnce VZP ČR (~60 % populace). Bodové výkony mají total_czk = null (úhrada se stanovuje přes úhradovou vyhlášku / PURO). OCHRANA SOUKROMÍ (SDC): u výkonů s 1–4 pacienty v roce jsou všechny počty řádku null a suppression_flag = primary.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual reimbursed Czech SZV healthcare procedures billed under primary ICD-10 diagnosis E10 from UZIS CR NR-04-77 (2021 to 2025), covering all 29 key diabetology procedures (19 specialty 103 codes, 3 nursing specialty 911 codes, and 7 VZP-only HbA1c/AI retinopathy signal codes), top-20 annual codes by patient count, and 4 always-retained routine screening codes under < 5 SDC. Never sum unique patients across procedure codes.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Otevrena-data-NR-04-77-vykony-diagnoza.csv.gz"
@@ -44,70 +62,160 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok vykázání výkonu"
+        "dc:description": [
+          {
+            "@value": "Rok vykázání výkonu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of billed healthcare procedure (2021 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "procedure_code",
         "titles": "procedure_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "5místný kód výkonu dle Seznamu zdravotních výkonů MZČR / VZP"
+        "dc:description": [
+          {
+            "@value": "5místný kód výkonu dle Seznamu zdravotních výkonů MZČR / VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "5-digit healthcare procedure code from the Czech SZV List of Healthcare Procedures (Ministry of Health / VZP CR).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "procedure_label",
         "titles": "procedure_label",
         "datatype": "string",
         "required": true,
-        "dc:description": "Zkrácený název výkonu podle číselníku VZP"
+        "dc:description": [
+          {
+            "@value": "Zkrácený název výkonu podle číselníku VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "Short procedure label from the VZP CR procedure codebook.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "is_key_diabetology",
         "titles": "is_key_diabetology",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "Zda kód patří do výběru 29 klíčových diabetologických výkonů (19 kódů odb. 103, 3 sesterské kódy odb. 911 a 7 kódů VZP 13111–13114, 13117–13119); false u rutinních výkonů z roční top 20 nebo vždy ponechané čtveřice 81675, 81449, 09543, 01445"
+        "dc:description": [
+          {
+            "@value": "Zda kód patří do výběru 29 klíčových diabetologických výkonů (19 kódů odb. 103, 3 sesterské kódy odb. 911 a 7 kódů VZP 13111–13114, 13117–13119); false u rutinních výkonů z roční top 20 nebo vždy ponechané čtveřice 81675, 81449, 09543, 01445",
+            "@language": "cs"
+          },
+          {
+            "@value": "Whether the procedure code belongs to the 29 key diabetology procedures (19 specialty 103 codes, 3 nursing specialty 911 codes, and 7 VZP-specific codes 13111-13114, 13117-13119); false for routine top-20 or always-retained screening codes (81675, 81449, 09543, 01445).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany malých buněk (<5 pacientů): none, nebo primary (skryty všechny počty řádku, protože množství, kontakty i body by počet pacientů prozradily)"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (<5 pacientů): none, nebo primary (skryty všechny počty řádku, protože množství, kontakty i body by počet pacientů prozradily)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Small-cell statistical disclosure control (< 5 patients SDC) flag: none or primary (all row counts hidden so quantity, contacts, and points cannot reveal 1 to 4 patients).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_points",
         "titles": "total_points",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Celková suma vykázaných bodů (null u řádků pod 5 pacientů)"
+        "dc:description": [
+          {
+            "@value": "Celková suma vykázaných bodů (null u řádků pod 5 pacientů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total billed Czech SZV procedure points (additive; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_czk",
         "titles": "total_czk",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Celková přímá úhrada v Kč (prázdné/null u bodových výkonů, kde zdrojové pole KC není vyplněno)"
+        "dc:description": [
+          {
+            "@value": "Celková přímá úhrada v Kč (prázdné/null u bodových výkonů, kde zdrojové pole KC není vyplněno)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total direct reimbursement in CZK without VAT (health services are VAT-exempt; null for point-valued procedures where source field KC is empty).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "quantity",
         "titles": "quantity",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Celkové množství vykázaných výkonů (null u řádků pod 5 pacientů)"
+        "dc:description": [
+          {
+            "@value": "Celkové množství vykázaných výkonů (null u řádků pod 5 pacientů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total billed procedure volume (empty when suppressed under < 5 patients SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unique_patients",
         "titles": "unique_patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Unikátní pacienti s daným výkonem v roce (nesčítat napříč výkony!; null, pokud jich bylo 1–4)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti s daným výkonem v roce (nesčítat napříč výkony!; null, pokud jich bylo 1–4)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients for the billed procedure in the calendar year (never sum across procedures; empty when 1 to 4 patients are suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "contacts",
         "titles": "contacts",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Počet kontaktů pacienta se systémem (null u řádků pod 5 pacientů)"
+        "dc:description": [
+          {
+            "@value": "Počet kontaktů pacienta se systémem (null u řádků pod 5 pacientů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total reported patient healthcare contacts for the procedure (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

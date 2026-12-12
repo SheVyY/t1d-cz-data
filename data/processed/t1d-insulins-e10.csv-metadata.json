@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon (H04AA01) s diagnózou E10 (2024–2026)",
-  "dc:description": "Unikátní pojištěnci s explicitní diagnózou E10 podle názvu léčivého přípravku, ATC skupiny a typu dokladu. METODIKA ÚZIS: Na receptech (doklad 10) často chybí diagnóza. Nikdy nesčítejte unikátní pacienty napříč přípravky ani ATC skupinami.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon (H04AA01) s diagnózou E10 (2024–2026)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-80: Insulins (A10A) & Glucagon (H04AA01) with Explicit E10 (2024–2026)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Unikátní pojištěnci s explicitní diagnózou E10 podle názvu léčivého přípravku, ATC skupiny a typu dokladu. METODIKA ÚZIS: Na receptech (doklad 10) často chybí diagnóza. Nikdy nesčítejte unikátní pacienty napříč přípravky ani ATC skupinami.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual counts of unique insured patients with explicit ICD-10 E10 diagnosis by medicinal product name, WHO ATC group (A10A* insulins and H04AA01 glucagon), and billing document type from UZIS CR NR-04-80. Diagnoses are frequently blank on prescriptions (document 10); never sum unique patients across products or ATC groups.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz"
@@ -50,77 +68,176 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "max_quarter",
         "titles": "max_quarter",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Nejvyšší uzavřené čtvrtletí (1–4)"
+        "dc:description": [
+          {
+            "@value": "Nejvyšší uzavřené čtvrtletí (1–4)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Highest closed calendar quarter included in the reference year (1 to 4).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "provisional",
         "titles": "provisional",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "Předběžný neúplný rok"
+        "dc:description": [
+          {
+            "@value": "Předběžný neúplný rok",
+            "@language": "cs"
+          },
+          {
+            "@value": "True when the calendar year is a provisional partial year without all quarters or months closed.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "atc",
         "titles": "atc",
         "datatype": "string",
         "required": true,
-        "dc:description": "ATC kód léčiva (A10A* nebo H04AA01)"
+        "dc:description": [
+          {
+            "@value": "ATC kód léčiva (A10A* nebo H04AA01)",
+            "@language": "cs"
+          },
+          {
+            "@value": "WHO ATC medication code (A10A* insulins or H04AA01 glucagon).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "substance_name",
         "titles": "substance_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Účinná látka dle WHO ATC / SÚKL (např. inzulin aspart, glukagon)"
+        "dc:description": [
+          {
+            "@value": "Účinná látka dle WHO ATC / SÚKL (např. inzulin aspart, glukagon)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Active pharmaceutical substance name from WHO ATC / SUKL (for example insulin aspart, glucagon).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "insulin_group",
         "titles": "insulin_group",
         "datatype": "string",
         "required": true,
-        "dc:description": "Klasifikovaná skupina (fast_bolus, long_basal, glucagon, ...)"
+        "dc:description": [
+          {
+            "@value": "Klasifikovaná skupina (fast_bolus, long_basal, glucagon, ...)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Classified insulin or glucagon group from codelist insulin_group (fast_bolus, long_basal, glucagon, etc.).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "medicine_name",
         "titles": "medicine_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název léčivého přípravku dle SÚKL/ÚZIS"
+        "dc:description": [
+          {
+            "@value": "Název léčivého přípravku dle SÚKL/ÚZIS",
+            "@language": "cs"
+          },
+          {
+            "@value": "Medicinal product name from SUKL / UZIS CR (for example BAQSIMI, GLUCAGEN HYPOKIT, FIASP FLEXTOUCH).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "document_type",
         "titles": "document_type",
         "datatype": "string",
         "required": true,
-        "dc:description": "Typ dokladu vyúčtování ÚZIS/NRHZS (např. 10 = recept, 03 = ZULP)"
+        "dc:description": [
+          {
+            "@value": "Typ dokladu vyúčtování ÚZIS/NRHZS (např. 10 = recept, 03 = ZULP)",
+            "@language": "cs"
+          },
+          {
+            "@value": "UZIS NRHZS billing document type code (for example 10 = prescription, 03 = separately billed drug ZULP).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "icd10",
         "titles": "icd10",
         "datatype": "string",
         "required": true,
-        "dc:description": "Kód vykázané diagnózy MKN-10 na dokladu/řádku (E10, E100–E109, příp. 5znakové podkódy)"
+        "dc:description": [
+          {
+            "@value": "Kód vykázané diagnózy MKN-10 na dokladu/řádku (E10, E100–E109, příp. 5znakové podkódy)",
+            "@language": "cs"
+          },
+          {
+            "@value": "ICD-10 diagnosis code reported on the billing document or line item (E10, E100 to E109, or 5-character subcodes such as E1074).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unique_patients_name_year",
         "titles": "unique_patients_name_year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Unikátní pacienti pro daný název přípravku v roce, kombinaci dokladu a diagnózy (nesčítat napříč řádky!)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti pro daný název přípravku v roce, kombinaci dokladu a diagnózy (nesčítat napříč řádky!)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients in the calendar year for the medicinal product name, document type, and diagnosis (never sum across rows).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unique_patients_atc_year",
         "titles": "unique_patients_atc_year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Unikátní pacienti pro ATC skupinu a doklad (nesčítat!)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti pro ATC skupinu a doklad (nesčítat!)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients in the calendar year for the WHO ATC group and document type (never sum across rows or ATC groups).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

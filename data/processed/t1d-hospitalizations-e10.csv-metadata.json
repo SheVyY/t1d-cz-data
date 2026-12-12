@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRHOSP NR-05-01: Vývoj hospitalizací pro hlavní dg. E10 (1994–2024, 31 ročníků)",
-  "dc:description": "Počty hospitalizačních případů v ČR s hlavní diagnózou E10 od roku 1994, rozdělené podle pohlaví (s ochranou < 5), na neodkladná (akutní) vs. plánovaná přijetí, mládež 0–19 let, operace a úmrtí. Jde o počty hospitalizačních případů (nikoliv unikátních pacientů). Z GDPR důvodů má otevřený NRHOSP diagnózu zkrácenou na 3 znaky (E10). Sloupce male_cases a female_cases jsou potlačeny na null v ročnících, kde počet případů s neuvedeným pohlavím spadá do intervalu 1–4.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRHOSP NR-05-01: Vývoj hospitalizací pro hlavní dg. E10 (1994–2024, 31 ročníků)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRHOSP NR-05-01: Hospitalization Cases for Primary ICD-10 E10 (1994–2024, 31 Years)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Počty hospitalizačních případů v ČR s hlavní diagnózou E10 od roku 1994, rozdělené podle pohlaví (s ochranou < 5), na neodkladná (akutní) vs. plánovaná přijetí, mládež 0–19 let, operace a úmrtí. Jde o počty hospitalizačních případů (nikoliv unikátních pacientů). Z GDPR důvodů má otevřený NRHOSP diagnózu zkrácenou na 3 znaky (E10). Sloupce male_cases a female_cases jsou potlačeny na null v ročnících, kde počet případů s neuvedeným pohlavím spadá do intervalu 1–4.",
+      "@language": "cs"
+    },
+    {
+      "@value": "31-year national time series of inpatient hospitalization episodes with primary 3-character ICD-10 diagnosis E10 from UZIS CR NRHOSP (NR-05-01, 1994 to 2024), broken down by sex (< 5 SDC), emergency (unscheduled) vs. planned vs. other admissions, youth aged 0 to 19, surgical procedures (note 2020 to 2021 diabetic foot coding break U69.74), and in-hospital deaths. Counts hospitalization episodes rather than unique patients.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
@@ -43,84 +61,192 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok propuštění z hospitalizace (1994–2024)"
+        "dc:description": [
+          {
+            "@value": "Rok propuštění z hospitalizace (1994–2024)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of hospital discharge (1994 to 2024).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_cases",
         "titles": "total_cases",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Celkem hospitalizačních případů s hlavní dg. E10"
+        "dc:description": [
+          {
+            "@value": "Celkem hospitalizačních případů s hlavní dg. E10",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total hospitalization episodes with primary ICD-10 diagnosis E10 (not unique patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "male_cases",
         "titles": "male_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Hospitalizace mužů (pohlavi = 1; null při ochraně < 5 zbytkových případů)"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace mužů (pohlavi = 1; null při ochraně < 5 zbytkových případů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes among men (pohlavi = 1; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "female_cases",
         "titles": "female_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Hospitalizace žen (pohlavi = 2; null při ochraně < 5 zbytkových případů)"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace žen (pohlavi = 2; null při ochraně < 5 zbytkových případů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes among women (pohlavi = 2; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "urgent_cases",
         "titles": "urgent_cases",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Neodkladná (akutní) přijetí (druh_prijeti = 1)"
+        "dc:description": [
+          {
+            "@value": "Neodkladná (akutní) přijetí (druh_prijeti = 1)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Emergency (unscheduled) hospitalization admissions with primary ICD-10 diagnosis E10 (druh_prijeti = 1; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "planned_cases",
         "titles": "planned_cases",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Plánovaná přijetí (druh_prijeti = 2)"
+        "dc:description": [
+          {
+            "@value": "Plánovaná přijetí (druh_prijeti = 2)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Planned (scheduled) hospitalization admissions with primary ICD-10 diagnosis E10 (druh_prijeti = 2; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "other_admission_cases",
         "titles": "other_admission_cases",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Ostatní typy přijetí (druh_prijeti = 3)"
+        "dc:description": [
+          {
+            "@value": "Ostatní typy přijetí (druh_prijeti = 3)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Other hospitalization admission types including transfers (druh_prijeti = 3; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_cases",
         "titles": "youth_0_19_cases",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Hospitalizace E10 ve věku 0–19 let"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace E10 ve věku 0–19 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes with primary ICD-10 diagnosis E10 for patients aged 0 to 19 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_urgent_cases",
         "titles": "youth_0_19_urgent_cases",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Neodkladná přijetí E10 ve věku 0–19 let"
+        "dc:description": [
+          {
+            "@value": "Neodkladná přijetí E10 ve věku 0–19 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Emergency (unscheduled) hospitalization admissions with primary ICD-10 diagnosis E10 for patients aged 0 to 19 years.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_surgery_cases",
         "titles": "with_surgery_cases",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Hospitalizace s operačním výkonem (operace > 0; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10)"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace s operačním výkonem (operace > 0; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes involving a surgical procedure (operace > 0; note 2020 to 2021 coding break when diabetic foot syndrome U69.74 became eligible as a primary diagnosis under Czech DRG Coding Rules v03 rule 4.22.2.4).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "in_hospital_deaths",
         "titles": "in_hospital_deaths",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Úmrtí během hospitalizace"
+        "dc:description": [
+          {
+            "@value": "Úmrtí během hospitalizace",
+            "@language": "cs"
+          },
+          {
+            "@value": "In-hospital deaths during hospitalization episodes with primary ICD-10 diagnosis E10.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "urgent_share_pct",
         "titles": "urgent_share_pct",
         "datatype": "number",
         "required": true,
-        "dc:description": "Podíl neodkladných přijetí (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl neodkladných přijetí (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of emergency (unscheduled) admissions among all E10 hospitalization episodes (%; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025)",
-  "dc:description": "Podíl vykázaných balení CGM/FGM senzorů a inzulinových pump předepsaných v jiném okrese nebo jiném kraji, než kde pacient bydlí, pro všech 77 okresů ČR (LAU-1), včetně nejčastějšího cílového okresu předepsání, podílu výdeje mimo okres a celostátního podílu za rok a kategorii. Počty balení 1 až 4 a podíly, ze kterých by šly dopočítat, jsou skryté. METODIKA ÚZIS (NR-04-46): Všechny podíly jsou počítány ze sčitatelného objemu vykázaných balení (mnozstvi) bez duplicitního sčítání unikátních pacientů napříč kódy VZP. Zahrnuje všechny pojištěnce s vykázanými CGM/FGM senzory (vč. části T2D) a inzulinovými pumpami napříč všemi 7 pojišťovnami. Balení bez známého okresu předepsání ani balení s neurčeným bydlištěm pacienta (obojí kód CZ0999) nejsou v žádném sloupci; balení bez okresu předepsání je v datech 2021–2025 méně než 0,1 %. OCHRANA MALÝCH BUNĚK: počet balení je horní mez počtu lidí, proto se skrývá každý počet 1 až 4, podíl, který po vynásobení celkem dá počet 1 až 4, a doplňkově i další řádky, aby se skryté počty nedaly dopočítat z celostátního podílu.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Podíl vykázaných balení CGM/FGM senzorů a inzulinových pump předepsaných v jiném okrese nebo jiném kraji, než kde pacient bydlí, pro všech 77 okresů ČR (LAU-1), včetně nejčastějšího cílového okresu předepsání, podílu výdeje mimo okres a celostátního podílu za rok a kategorii. Počty balení 1 až 4 a podíly, ze kterých by šly dopočítat, jsou skryté. METODIKA ÚZIS (NR-04-46): Všechny podíly jsou počítány ze sčitatelného objemu vykázaných balení (mnozstvi) bez duplicitního sčítání unikátních pacientů napříč kódy VZP. Zahrnuje všechny pojištěnce s vykázanými CGM/FGM senzory (vč. části T2D) a inzulinovými pumpami napříč všemi 7 pojišťovnami. Balení bez známého okresu předepsání ani balení s neurčeným bydlištěm pacienta (obojí kód CZ0999) nejsou v žádném sloupci; balení bez okresu předepsání je v datech 2021–2025 méně než 0,1 %. OCHRANA MALÝCH BUNĚK: počet balení je horní mez počtu lidí, proto se skrývá každý počet 1 až 4, podíl, který po vynásobení celkem dá počet 1 až 4, a doplňkově i další řádky, aby se skryté počty nedaly dopočítat z celostátního podílu.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Cross-district and inter-regional patient commuting shares for CGM/FGM sensor and insulin pump prescriptions across all 77 Czech LAU-1 districts from UZIS CR NR-04-46 (2021 to 2025), computed from additive dispensed package volumes across all 7 insurers together with top destination districts and out-of-district dispensing shares under < 5 packages primary and complementary SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/Otevrena-data-NR-04-46-poukazy-zdravotnicke-prostredky-okres-predepsani-vydej-bydliste.csv.gz"
@@ -60,119 +78,272 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok vykázání poukazu"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok vykázání poukazu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of reimbursed medical device voucher (2021 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_code",
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje bydliště pacienta"
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje bydliště pacienta",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code of patient residence.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_name",
         "titles": "region_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název kraje bydliště pacienta"
+        "dc:description": [
+          {
+            "@value": "Název kraje bydliště pacienta",
+            "@language": "cs"
+          },
+          {
+            "@value": "Official Czech NUTS-3 region name of patient residence.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "district_code",
         "titles": "district_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "LAU-1 kód okresu bydliště pacienta (77 okresů)"
+        "dc:description": [
+          {
+            "@value": "LAU-1 kód okresu bydliště pacienta (77 okresů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech LAU-1 district code of patient residence (77 districts).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "district_name",
         "titles": "district_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název okresu bydliště pacienta"
+        "dc:description": [
+          {
+            "@value": "Název okresu bydliště pacienta",
+            "@language": "cs"
+          },
+          {
+            "@value": "Official Czech LAU-1 district name of patient residence.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "category",
         "titles": "category",
         "datatype": "string",
         "required": true,
-        "dc:description": "Kategorie pomůcky: cgm_sensor nebo insulin_pump"
+        "dc:description": [
+          {
+            "@value": "Kategorie pomůcky: cgm_sensor nebo insulin_pump",
+            "@language": "cs"
+          },
+          {
+            "@value": "Medical device category: cgm_sensor or insulin_pump.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_packages",
         "titles": "total_packages",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Celkový objem vydaných balení (mnozstvi) pro obyvatele okresu; prázdné = skryto (< 5)"
+        "dc:description": [
+          {
+            "@value": "Celkový objem vydaných balení (mnozstvi) pro obyvatele okresu; prázdné = skryto (< 5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total dispensed packages (mnozstvi) for residents of the district (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "same_district_prescribed_packages",
         "titles": "same_district_prescribed_packages",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Balení předepsaná pracovištěm ve stejném okrese bydliště; prázdné = skryto (< 5)"
+        "dc:description": [
+          {
+            "@value": "Balení předepsaná pracovištěm ve stejném okrese bydliště; prázdné = skryto (< 5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Packages prescribed by a care site located in the patient's own district of residence (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "out_of_district_prescribed_packages",
         "titles": "out_of_district_prescribed_packages",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Balení předepsaná pracovištěm v jiném okrese ČR; prázdné = skryto (< 5)"
+        "dc:description": [
+          {
+            "@value": "Balení předepsaná pracovištěm v jiném okrese ČR; prázdné = skryto (< 5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Packages prescribed by a care site in a different Czech district than the patient's residence (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "out_of_district_prescribing_pct",
         "titles": "out_of_district_prescribing_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl balení předepsaných mimo okres bydliště (% dojíždění za předpisem); prázdné = skryto spolu s počty"
+        "dc:description": [
+          {
+            "@value": "Podíl balení předepsaných mimo okres bydliště (% dojíždění za předpisem); prázdné = skryto spolu s počty",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of packages prescribed outside the patient's district of residence (% commuting for prescription; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "out_of_region_prescribing_pct",
         "titles": "out_of_region_prescribing_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl balení předepsaných mimo kraj bydliště (% mezikrajského dojíždění); prázdné = skryto, protože by dal počet 1 až 4"
+        "dc:description": [
+          {
+            "@value": "Podíl balení předepsaných mimo kraj bydliště (% mezikrajského dojíždění); prázdné = skryto, protože by dal počet 1 až 4",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of packages prescribed outside the patient's region of residence (% inter-regional commuting; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "out_of_district_dispensing_pct",
         "titles": "out_of_district_dispensing_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl balení vydaných lékárnou/výdejnou mimo okres bydliště (%); prázdné = skryto, protože by dal počet 1 až 4"
+        "dc:description": [
+          {
+            "@value": "Podíl balení vydaných lékárnou/výdejnou mimo okres bydliště (%); prázdné = skryto, protože by dal počet 1 až 4",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of packages dispensed by a pharmacy or dispensary outside the patient's district of residence (%; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "top_dest_district_code",
         "titles": "top_dest_district_code",
         "datatype": "string",
         "required": false,
-        "dc:description": "LAU-1 kód nejčastějšího cílového okresu předepsání mimo bydliště; prázdné = nikdo mimo okres nebo skryto (< 5)"
+        "dc:description": [
+          {
+            "@value": "LAU-1 kód nejčastějšího cílového okresu předepsání mimo bydliště; prázdné = nikdo mimo okres nebo skryto (< 5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "LAU-1 code of the top destination district for out-of-district prescriptions (empty when none or suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "top_dest_district_name",
         "titles": "top_dest_district_name",
         "datatype": "string",
         "required": false,
-        "dc:description": "Název nejčastějšího cílového okresu předepsání mimo bydliště; prázdné = nikdo mimo okres nebo skryto (< 5)"
+        "dc:description": [
+          {
+            "@value": "Název nejčastějšího cílového okresu předepsání mimo bydliště; prázdné = nikdo mimo okres nebo skryto (< 5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Name of the top destination district for out-of-district prescriptions (empty when none or suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "top_dest_share_pct",
         "titles": "top_dest_share_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl balení předepsaných v hlavním cílovém okrese (% ze všech balení); prázdné = nikdo mimo okres nebo skryto (< 5)"
+        "dc:description": [
+          {
+            "@value": "Podíl balení předepsaných v hlavním cílovém okrese (% ze všech balení); prázdné = nikdo mimo okres nebo skryto (< 5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of all district packages prescribed in the top out-of-district destination district (%; empty when none or suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "national_out_of_district_prescribing_pct",
         "titles": "national_out_of_district_prescribing_pct",
         "datatype": "number",
         "required": true,
-        "dc:description": "Celostátní podíl balení předepsaných mimo okres bydliště za rok a kategorii, spočtený ze všech okresů před skrytím; stejný na všech řádcích roku a kategorie"
+        "dc:description": [
+          {
+            "@value": "Celostátní podíl balení předepsaných mimo okres bydliště za rok a kategorii, spočtený ze všech okresů před skrytím; stejný na všech řádcích roku a kategorie",
+            "@language": "cs"
+          },
+          {
+            "@value": "National share of packages prescribed outside the patient's district of residence for the year and category, computed across all districts before suppression (identical on all rows of the year and category).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany malých buněk (<5): none, partial (skryta část počtů nebo podílů), primary (skryt celý řádek kromě celostátního podílu); veřejný příznak záměrně nerozlišuje primární a doplňkové skrytí"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (<5): none, partial (skryta část počtů nebo podílů), primary (skryt celý řádek kromě celostátního podílu); veřejný příznak záměrně nerozlišuje primární a doplňkové skrytí",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 packages SDC) flag: none, partial (part of counts or shares hidden), or primary (entire row hidden except national share).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

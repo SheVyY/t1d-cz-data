@@ -646,10 +646,12 @@ export function matchesCatalogQuery(entry, resource, rawQuery) {
     [
       entry?.titleCs,
       entry?.titleEn,
+      entry?.descriptionEn || "",
       entry?.name,
       entry?.excelSheetName,
       Array.isArray(entry?.sourceIds) ? entry.sourceIds.join(" ") : "",
       resource?.description || "",
+      resource?.description_en || "",
       colNames,
       tableKeywordsFor(entry),
     ].join(" ")

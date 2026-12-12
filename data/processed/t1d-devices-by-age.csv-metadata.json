@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026)",
-  "dc:description": "Celostátní počty unikátních pojištěnců podle kódu VZP diabetologických položek skupiny 05 a 10leté věkové skupiny NZIS bez omezení na vyplnění diagnózy. Neobsahuje neinzulinové infuzní pumpy a jejich příslušenství (UHS 05.03.04.* a 05.03.05.08–12, tj. CADD/imunoglobuliny a PAH), které do skupiny 05 patří, ale s cukrovkou nesouvisejí. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč kódy. V dětských skupinách (0–9, 10–19) dominuje T1D; u dospělých zahrnuje i T2D.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Celostátní počty unikátních pojištěnců podle kódu VZP diabetologických položek skupiny 05 a 10leté věkové skupiny NZIS bez omezení na vyplnění diagnózy. Neobsahuje neinzulinové infuzní pumpy a jejich příslušenství (UHS 05.03.04.* a 05.03.05.08–12, tj. CADD/imunoglobuliny a PAH), které do skupiny 05 patří, ale s cukrovkou nesouvisejí. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč kódy. V dětských skupinách (0–9, 10–19) dominuje T1D; u dospělých zahrnuje i T2D.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Nationwide annual unique patient counts by 7-digit VZP Group 05 diabetes device code and 10-year NZIS age group from UZIS CR NR-04-82 regardless of diagnosis completion (excludes non-diabetes infusion pumps and accessories UHS 05.03.04.* and 05.03.05.08-12). Pediatric age groups (0-9, 10-19) are predominantly type 1 diabetes while adult groups also include type 2 diabetes; never sum unique patients across codes.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza.csv.gz"
@@ -57,77 +75,176 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok vykázání"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok vykázání",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of reimbursement claim.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "max_quarter",
         "titles": "max_quarter",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Nejvyšší uzavřené čtvrtletí (1–4)"
+        "dc:description": [
+          {
+            "@value": "Nejvyšší uzavřené čtvrtletí (1–4)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Highest closed calendar quarter included in the reference year (1 to 4).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "provisional",
         "titles": "provisional",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "Předběžný neúplný rok"
+        "dc:description": [
+          {
+            "@value": "Předběžný neúplný rok",
+            "@language": "cs"
+          },
+          {
+            "@value": "True when the calendar year is a provisional partial year without all 4 quarters closed.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "vzp_code",
         "titles": "vzp_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "Sedmimístný kód VZP"
+        "dc:description": [
+          {
+            "@value": "Sedmimístný kód VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "7-digit VZP CR medical device catalog code.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "category",
         "titles": "category",
         "datatype": "string",
         "required": true,
-        "dc:description": "Kategorie pomůcky"
+        "dc:description": [
+          {
+            "@value": "Kategorie pomůcky",
+            "@language": "cs"
+          },
+          {
+            "@value": "Standardized Group 05 diabetes medical device category from codelist device_category (cgm_sensor, insulin_pump, etc.).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "active_in_current_vzp",
         "titles": "active_in_current_vzp",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "Zda je kód aktivní v aktuálním číselníku VZP"
+        "dc:description": [
+          {
+            "@value": "Zda je kód aktivní v aktuálním číselníku VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "Whether the 7-digit VZP code is active in the current VZP CR medical device catalog.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "vzp_name",
         "titles": "vzp_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název prostředku"
+        "dc:description": [
+          {
+            "@value": "Název prostředku",
+            "@language": "cs"
+          },
+          {
+            "@value": "Commercial product name of the medical device from the VZP CR catalog (including historical 2024 to 2025 translations for retired codes).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "manufacturer",
         "titles": "manufacturer",
         "datatype": "string",
         "required": false,
-        "dc:description": "Čitelný název výrobce / značky (případně distributor OHL; odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)"
+        "dc:description": [
+          {
+            "@value": "Čitelný název výrobce / značky (případně distributor OHL; odpovídá vzp-diabetes-devices.manufacturer_name, nikoliv 3znakovému kódu VYR)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Readable manufacturer or brand name (mapped from VZP VYR or distributor OHL, matching vzp-diabetes-devices.manufacturer_name).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_group_code",
         "titles": "age_group_code",
         "datatype": "integer",
         "required": true,
-        "dc:description": "8místný kód věkové skupiny NZIS (66000009 = 0–9 let)"
+        "dc:description": [
+          {
+            "@value": "8místný kód věkové skupiny NZIS (66000009 = 0–9 let)",
+            "@language": "cs"
+          },
+          {
+            "@value": "8-digit NZIS 10-year age group code (for example 66000009 = 0 to 9 years).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_group",
         "titles": "age_group",
         "datatype": "string",
         "required": true,
-        "dc:description": "Čitelný štítek věkové skupiny (0-9, 10-19, ...)"
+        "dc:description": [
+          {
+            "@value": "Čitelný štítek věkové skupiny (0-9, 10-19, ...)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Human-readable 10-year NZIS age group label (for example 0-9, 10-19).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unique_patients_year",
         "titles": "unique_patients_year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Unikátní pacienti v roce pro daný kód a věk (nesčítat!)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti v roce pro daný kód a věk (nesčítat!)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients in the calendar year for the VZP device code and 10-year age group (never sum across codes).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

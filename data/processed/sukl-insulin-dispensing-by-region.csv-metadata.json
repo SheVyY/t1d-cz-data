@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
-  "dc:description": "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách v 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, patrona, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Jen elektronické recepty (eRecept). Poslední rok je neúplný, dokud SÚKL nezveřejní všech 12 měsíců; jeho součet proto nesrovnávejte s celými roky. Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí. Inzulin používají lidé se všemi typy diabetu, proto tabulka popisuje všechny uživatele inzulinu. Množství může být zlomek balení; sčítá se přesně a zaokrouhluje se až při zveřejnění. Kraj určuje okres výdeje (ČSÚ kód okresu); řádky bez okresu jsou jen v celostátním součtu. Přípravek se zařazuje podle ATC z číselníku DLP; kódy, které v aktuálním DLP chybí, se zařadí podle shodného názvu, jen když se ATC všech shodných názvů shoduje. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku. Publikují se jen kombinace, které mají v měsíci celostátně nenulový součet.",
+  "dc:title": [
+    {
+      "@value": "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
+      "@language": "cs"
+    },
+    {
+      "@value": "SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách v 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, patrona, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Jen elektronické recepty (eRecept). Poslední rok je neúplný, dokud SÚKL nezveřejní všech 12 měsíců; jeho součet proto nesrovnávejte s celými roky. Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí. Inzulin používají lidé se všemi typy diabetu, proto tabulka popisuje všechny uživatele inzulinu. Množství může být zlomek balení; sčítá se přesně a zaokrouhluje se až při zveřejnění. Kraj určuje okres výdeje (ČSÚ kód okresu); řádky bez okresu jsou jen v celostátním součtu. Přípravek se zařazuje podle ATC z číselníku DLP; kódy, které v aktuálním DLP chybí, se zařadí podle shodného názvu, jen když se ATC všech shodných názvů shoduje. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku. Publikují se jen kombinace, které mají v měsíci celostátně nenulový součet.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Monthly community pharmacy eRecept dispensing volumes (packages, not unique patients) of insulins (WHO ATC A10A) across all 14 Czech NUTS-3 regions and Czechia nationwide by WHO ATC insulin group and container type (pen, cartridge, vial, other) from SUKL (State Institute for Drug Control) eRecept and DLP (2018 onwards). Covers all insulin users across diabetes types; partial current years cannot be summed directly against full 12-month years; protected under < 5 packages SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2018.zip"
@@ -74,56 +92,128 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok výdeje"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok výdeje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of community pharmacy dispensing (2018 onwards).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "month",
         "titles": "month",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Měsíc výdeje (1 až 12)"
+        "dc:description": [
+          {
+            "@value": "Měsíc výdeje (1 až 12)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar month of community pharmacy dispensing (1 to 12).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "insulin_group",
         "titles": "insulin_group",
         "datatype": "string",
         "required": true,
-        "dc:description": "Skupina inzulinu podle ATC: fast_acting, intermediate, premixed, long_acting, basal_glp1_combo, other"
+        "dc:description": [
+          {
+            "@value": "Skupina inzulinu podle ATC: fast_acting, intermediate, premixed, long_acting, basal_glp1_combo, other",
+            "@language": "cs"
+          },
+          {
+            "@value": "WHO ATC insulin group: fast_acting, intermediate, premixed, long_acting, basal_glp1_combo, or other.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "container",
         "titles": "container",
         "datatype": "string",
         "required": true,
-        "dc:description": "Obal: pen, cartridge, vial, other"
+        "dc:description": [
+          {
+            "@value": "Obal: pen, cartridge, vial, other",
+            "@language": "cs"
+          },
+          {
+            "@value": "Dispensed insulin container type from SUKL DLP: pen, cartridge, vial, or other.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_code",
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko"
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje výdeje (okres zdravotnického zařízení, kde byl přípravek vydán, většinou lékárny) nebo CZ pro celé Česko",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code of the dispensing pharmacy or facility, or CZ for the nationwide Czechia total.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_name",
         "titles": "region_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název kraje, nebo Česko pro celostátní řádek"
+        "dc:description": [
+          {
+            "@value": "Název kraje, nebo Česko pro celostátní řádek",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region name of dispensing, or Czechia for the nationwide row.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "packages",
         "titles": "packages",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)"
+        "dc:description": [
+          {
+            "@value": "Vydaná balení (součet MNOZSTVI z eRecept, zaokrouhleno na celá balení; počet balení, ne počet lidí); prázdné = skryto (součet 1 až 4 a doplňková ochrana)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Dispensed insulin packages summed from SUKL eRecept MNOZSTVI and rounded to whole packages (package count, not unique patients; empty when suppressed under < 5 packages SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque privacy disclosure flag: none or primary (suppressed under < 5 packages primary or complementary SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

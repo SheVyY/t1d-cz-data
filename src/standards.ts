@@ -10,6 +10,7 @@ import {
   DATA_PORTAL_URL,
   DATA_VERSION,
 } from "./portal-constants.ts";
+import { resolveFieldDescriptionEn } from "./schema-en-columns.ts";
 import {
   DATASET_SCHEMAS,
   LICENSE_CC_BY_4,
@@ -121,8 +122,14 @@ export function buildCsvwMetadata(
       header: true,
       quoteChar: '"',
     },
-    "dc:title": spec.titleCs,
-    "dc:description": `${spec.descriptionCs} ${spec.methodologyNoteCs}`,
+    "dc:title": [
+      { "@value": spec.titleCs, "@language": "cs" },
+      { "@value": spec.titleEn, "@language": "en" },
+    ],
+    "dc:description": [
+      { "@value": spec.descriptionCs + " " + spec.methodologyNoteCs, "@language": "cs" },
+      { "@value": spec.descriptionEn, "@language": "en" },
+    ],
     "dc:source": csvwSourceUrls.map((id) => ({ "@id": id })),
     "dc:publisher": {
       "schema:name": `t1d-cz-data (z veřejných dat ${pub.cs})`,
@@ -141,7 +148,10 @@ export function buildCsvwMetadata(
         titles: f.name,
         datatype: csvwDatatype(f.type),
         required: !f.nullable,
-        "dc:description": f.descriptionCs,
+        "dc:description": [
+          { "@value": f.descriptionCs, "@language": "cs" },
+          { "@value": resolveFieldDescriptionEn(spec.name, f), "@language": "en" },
+        ],
       })),
     },
   };
@@ -296,7 +306,9 @@ export function buildFrictionlessPackage(
       type: "table",
       path: `processed/${e.spec.name}.csv`,
       title: e.spec.titleCs,
-      description: `${e.spec.descriptionCs} ${e.spec.methodologyNoteCs}`,
+      title_en: e.spec.titleEn,
+      description: e.spec.descriptionCs + " " + e.spec.methodologyNoteCs,
+      description_en: e.spec.descriptionEn,
       format: "csv",
       mediatype: "text/csv",
       encoding: "utf-8",
@@ -316,6 +328,7 @@ export function buildFrictionlessPackage(
           name: f.name,
           type: f.type,
           description: f.descriptionCs,
+          description_en: resolveFieldDescriptionEn(e.spec.name, f),
           constraints: f.nullable ? undefined : { required: true },
         })),
       },
@@ -331,7 +344,14 @@ export function buildFrictionlessPackage(
     $schema: "https://datapackage.org/profiles/2.0/datapackage.json",
     name: "t1d-cz-data",
     title: "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
+    title_en: "Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR, and SUKL)",
     description: `Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (${entries.length - 1} ze ${entries.length} tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).`,
+    description_en:
+      "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (" +
+      String(entries.length - 1) +
+      " of the " +
+      String(entries.length) +
+      " tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
     version: DATA_VERSION,
     created: generatedAt,
     snapshot_date: generatedAt.slice(0, 10),

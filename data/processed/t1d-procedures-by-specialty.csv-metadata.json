@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-78: Výkony u hlavní diagnózy E10 podle lékařských odborností (2021–2025)",
-  "dc:description": "Roční přehled vykázaných výkonů s hlavní diagnózou E10 rozdělený podle 14 ověřených odborností (103 diabetologie, 104 endokrinologie, 301 ambulantní pediatrie, 3F1 lůžková pediatrie, 705 oftalmologie, 801 biochemie aj.). METODIKA ÚZIS (NR-04-78): Sloupec max_unique_patients_single_code udává maximum unikátních pacientů u jednoho výkonu dané odbornosti (počty pacientů napříč kódy nikdy nesčítejte). Oproti deduplikované sadě NR-04-79 (t1d-patients-by-specialty) zachytí NR-04-79 více osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), zatímco u laboratorní a vyžádané péče (801 biochemie 52 687 vs. 18 986, 818 hematologie 12 730 vs. 174) i části konziliárních či lůžkových odborností (705 oční 19 538 vs. 15 484, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie, 925 domácí péče) vykazuje nejčetnější kód v NR-04-78 vyšší počet než přímé hlavičky s hlavní E10 v NR-04-79. Odbornost 302 v číselníku MZČR je dětská neurologie, nikoliv dětská diabetologie (dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1).",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-78: Výkony u hlavní diagnózy E10 podle lékařských odborností (2021–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-78: Outpatient & Hospital Procedures for Primary ICD-10 E10 by Medical Specialty (2021–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Roční přehled vykázaných výkonů s hlavní diagnózou E10 rozdělený podle 14 ověřených odborností (103 diabetologie, 104 endokrinologie, 301 ambulantní pediatrie, 3F1 lůžková pediatrie, 705 oftalmologie, 801 biochemie aj.). METODIKA ÚZIS (NR-04-78): Sloupec max_unique_patients_single_code udává maximum unikátních pacientů u jednoho výkonu dané odbornosti (počty pacientů napříč kódy nikdy nesčítejte). Oproti deduplikované sadě NR-04-79 (t1d-patients-by-specialty) zachytí NR-04-79 více osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), zatímco u laboratorní a vyžádané péče (801 biochemie 52 687 vs. 18 986, 818 hematologie 12 730 vs. 174) i části konziliárních či lůžkových odborností (705 oční 19 538 vs. 15 484, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie, 925 domácí péče) vykazuje nejčetnější kód v NR-04-78 vyšší počet než přímé hlavičky s hlavní E10 v NR-04-79. Odbornost 302 v číselníku MZČR je dětská neurologie, nikoliv dětská diabetologie (dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1).",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual billed healthcare procedure volumes, contacts, SZV points, distinct procedure codes, and single-code peak unique patients under primary ICD-10 diagnosis E10 across 14 verified medical specialties from UZIS CR NR-04-78 (2021 to 2025). Never sum patient counts across procedure codes; specialty 302 in Czech coding is pediatric neurology, not pediatric diabetology.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost.csv.gz"
@@ -44,70 +62,160 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok vykázání výkonu"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok vykázání výkonu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of billed healthcare procedure (2021 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "specialty_code",
         "titles": "specialty_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "Kód odbornosti dle číselníku MZČR/VZP (např. 103, 301, 705)"
+        "dc:description": [
+          {
+            "@value": "Kód odbornosti dle číselníku MZČR/VZP (např. 103, 301, 705)",
+            "@language": "cs"
+          },
+          {
+            "@value": "3-character contracted medical specialty code under Czech Decree No. 134/1998 Sb. and VZP ODBORN (for example 103, 301, 705).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "specialty_name_cs",
         "titles": "specialty_name_cs",
         "datatype": "string",
         "required": true,
-        "dc:description": "Český název lékařské odbornosti"
+        "dc:description": [
+          {
+            "@value": "Český název lékařské odbornosti",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech name of the contracted medical specialty (Decree No. 134/1998 Sb. / VZP ODBORN).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "specialty_name_en",
         "titles": "specialty_name_en",
         "datatype": "string",
         "required": true,
-        "dc:description": "Anglický název lékařské odbornosti"
+        "dc:description": [
+          {
+            "@value": "Anglický název lékařské odbornosti",
+            "@language": "cs"
+          },
+          {
+            "@value": "English display name of the contracted medical specialty.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "distinct_procedure_codes",
         "titles": "distinct_procedure_codes",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Počet různých kódů výkonů vykázaných v dané odbornosti na dg. E10"
+        "dc:description": [
+          {
+            "@value": "Počet různých kódů výkonů vykázaných v dané odbornosti na dg. E10",
+            "@language": "cs"
+          },
+          {
+            "@value": "Count of distinct Czech SZV healthcare procedure codes billed under primary diagnosis E10 in the specialty.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_quantity",
         "titles": "total_quantity",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Celkový objem vykázaných výkonů (množství, sčitatelné)"
+        "dc:description": [
+          {
+            "@value": "Celkový objem vykázaných výkonů (množství, sčitatelné)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total volume of billed healthcare procedures in the specialty (additive).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_contacts",
         "titles": "total_contacts",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Součet vykázaných kontaktů přes výkony (nikoliv unikátní osoby)"
+        "dc:description": [
+          {
+            "@value": "Součet vykázaných kontaktů přes výkony (nikoliv unikátní osoby)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Sum of billed contacts summed across procedures in the specialty (not unique individuals).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_points",
         "titles": "total_points",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Celkový počet vykázaných bodů SZV (sčitatelné)"
+        "dc:description": [
+          {
+            "@value": "Celkový počet vykázaných bodů SZV (sčitatelné)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total billed Czech SZV procedure points (additive; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "max_unique_patients_single_code",
         "titles": "max_unique_patients_single_code",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Maximum unikátních pacientů na 1 výkon v odbornosti (dolní mez osob)"
+        "dc:description": [
+          {
+            "@value": "Maximum unikátních pacientů na 1 výkon v odbornosti (dolní mez osob)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Maximum unique patients billed under any single procedure code in the specialty (lower bound on unique patients; never sum across codes).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "top_procedure_code",
         "titles": "top_procedure_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "Kód výkonu s nejvyšším počtem unikátních pacientů v odbornosti"
+        "dc:description": [
+          {
+            "@value": "Kód výkonu s nejvyšším počtem unikátních pacientů v odbornosti",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech SZV procedure code with the highest count of unique patients in the specialty.",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }
