@@ -67,24 +67,31 @@ export function compareNullableNum(a, b, dir) {
   return dir === "asc" ? an - bn : bn - an;
 }
 
+// Non-breaking spaces keep each fact on one line, and the "·" stays with the fact before it. The
+// catalog cell may wrap only after a "·" and before the years 2–4 amount, so the pump table fits
+// beside the calculator without side scrolling.
+const NBSP = "\u00a0";
+const keepTogether = (text) => text.replace(/ /g, NBSP);
+
 export function formatVzpLimitOrTerm(s, locale = "cs") {
   const isEn = locale === "en";
   if (s.annual_uhs_limit_czk) {
-    return `${fmtCzk(s.annual_uhs_limit_czk, locale)} / ${isEn ? "yr" : "rok"}`;
+    return keepTogether(`${fmtCzk(s.annual_uhs_limit_czk, locale)} / ${isEn ? "yr" : "rok"}`);
   }
   const parts = [];
   if (s.period_months) {
-    parts.push(`1× / ${s.period_months} ${isEn ? "mo." : "měs."}`);
+    parts.push(keepTogether(`1× / ${s.period_months} ${isEn ? "mo." : "měs."}`));
   }
   if (s.reimbursement_tier2_czk) {
-    parts.push(
-      `${isEn ? "yrs 2–4" : "2.–4. rok"} ${fmtCzk(s.reimbursement_tier2_czk, locale)}/${isEn ? "yr" : "rok"}`
+    const amount = keepTogether(
+      `${fmtCzk(s.reimbursement_tier2_czk, locale)}/${isEn ? "yr" : "rok"}`
     );
+    parts.push(`${keepTogether(isEn ? "yrs 2–4" : "2.–4. rok")} ${amount}`);
   }
   if (s.approval_flag === "Z") {
-    parts.push(isEn ? "prior auth." : "schválení RL");
+    parts.push(keepTogether(isEn ? "prior auth." : "schválení RL"));
   }
-  return parts.length > 0 ? parts.join(" · ") : "-";
+  return parts.length > 0 ? parts.join(`${NBSP}· `) : "-";
 }
 
 // A hidden cell is small or would let someone work out a small one, so it can sit near 0 % or near

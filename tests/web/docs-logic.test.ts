@@ -59,14 +59,18 @@ test("normQuery, fmtCzk, formatDistrictPct, and formatVzpLimitOrTerm handle Czec
   assert.match(fmtCzk(53144), /53\s144\sKč/);
   assert.equal(formatDistrictPct(null), "skryto, není nula");
   assert.equal(formatDistrictPct(69.8), "69,8 %");
-  assert.match(formatVzpLimitOrTerm({ annual_uhs_limit_czk: 53144 }), /53\s144\sKč \/ rok/);
+  assert.equal(
+    formatVzpLimitOrTerm({ annual_uhs_limit_czk: 53144 }),
+    "53\u00a0144\u00a0Kč\u00a0/\u00a0rok"
+  );
+  // Lines may break only after a "·" and before the years 2–4 amount; every other space is non-breaking.
   assert.equal(
     formatVzpLimitOrTerm({ period_months: 48, approval_flag: "Z" }),
-    "1× / 48 měs. · schválení RL"
+    "1×\u00a0/\u00a048\u00a0měs.\u00a0· schválení\u00a0RL"
   );
-  assert.match(
+  assert.equal(
     formatVzpLimitOrTerm({ period_months: 48, reimbursement_tier2_czk: 73043.04 }),
-    /2\.–4\. rok 73\s043,04\sKč\/rok/
+    "1×\u00a0/\u00a048\u00a0měs.\u00a0· 2.–4.\u00a0rok 73\u00a0043,04\u00a0Kč/rok"
   );
   // Null/suppressed values must sort last in BOTH ascending and descending order (NULLS LAST).
   assert.ok(compareNullableNum(null, 78, "asc") > 0);

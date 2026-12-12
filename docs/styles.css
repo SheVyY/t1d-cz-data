@@ -2796,6 +2796,19 @@ details.method-note .method-note-body p:last-child {
     padding: 12px 0;
     gap: 10px 14px;
   }
+  /* At 340 px two fields per row and a title with its price on one line cut the device names short. */
+  .devices-calc-pane .calc-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .devices-calc-pane .cselect-trigger-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .devices-calc-pane .cselect-trigger-title {
+    max-width: 100%;
+    white-space: normal;
+  }
   .devices-catalog-pane table {
     font-size: 13.5px;
   }
@@ -2956,13 +2969,12 @@ tbody tr:hover {
   white-space: nowrap;
 }
 
+/* The limit column wraps between items (non-breaking spaces inside each), so only the codes stay on one line. */
 @media (min-width: 900px) {
   #senzory-vzp > .table-wrap td:nth-child(2) code,
   #senzory-vzp > .table-wrap td:nth-child(4) code,
-  #senzory-vzp > .table-wrap td:nth-child(7),
   #vzp-catalog-panel > .table-wrap td:nth-child(2) code,
-  #vzp-catalog-panel > .table-wrap td:nth-child(4) code,
-  #vzp-catalog-panel > .table-wrap td:nth-child(7) {
+  #vzp-catalog-panel > .table-wrap td:nth-child(4) code {
     white-space: nowrap;
   }
 }
