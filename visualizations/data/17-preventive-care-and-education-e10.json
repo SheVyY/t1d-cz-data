@@ -1,0 +1,94 @@
+{
+  "columns": ["Část grafu", "Rok", "Výkon", "Unikátní pacienti", "Kontakty"],
+  "numeric": [false, true, false, true, true],
+  "rows": [
+    ["Unikátní pacienti (základní péče)", "2021", "13022 Cílená kontrola", "53 697", "128 554"],
+    ["Unikátní pacienti (základní péče)", "2022", "13022 Cílená kontrola", "50 956", "124 038"],
+    ["Unikátní pacienti (základní péče)", "2023", "13022 Cílená kontrola", "50 309", "124 515"],
+    ["Unikátní pacienti (základní péče)", "2024", "13022 Cílená kontrola", "50 367", "124 007"],
+    ["Unikátní pacienti (základní péče)", "2025", "13022 Cílená kontrola", "50 666", "124 688"],
+    ["Unikátní pacienti (základní péče)", "2021", "13051 Cílená edukace", "45 652", "98 508"],
+    ["Unikátní pacienti (základní péče)", "2022", "13051 Cílená edukace", "43 368", "97 063"],
+    ["Unikátní pacienti (základní péče)", "2023", "13051 Cílená edukace", "43 442", "98 856"],
+    ["Unikátní pacienti (základní péče)", "2024", "13051 Cílená edukace", "43 389", "97 769"],
+    ["Unikátní pacienti (základní péče)", "2025", "13051 Cílená edukace", "43 733", "99 056"],
+    [
+      "Unikátní pacienti (základní péče)",
+      "2021",
+      "81675 Screening ledvin (UACR)",
+      "27 490",
+      "34 964"
+    ],
+    [
+      "Unikátní pacienti (základní péče)",
+      "2022",
+      "81675 Screening ledvin (UACR)",
+      "28 214",
+      "35 898"
+    ],
+    [
+      "Unikátní pacienti (základní péče)",
+      "2023",
+      "81675 Screening ledvin (UACR)",
+      "28 694",
+      "36 631"
+    ],
+    [
+      "Unikátní pacienti (základní péče)",
+      "2024",
+      "81675 Screening ledvin (UACR)",
+      "29 864",
+      "37 792"
+    ],
+    [
+      "Unikátní pacienti (základní péče)",
+      "2025",
+      "81675 Screening ledvin (UACR)",
+      "32 408",
+      "40 930"
+    ],
+    ["Unikátní pacienti (spec. screening)", "2021", "13024 Screening nohy", "5 535", "5 542"],
+    ["Unikátní pacienti (spec. screening)", "2022", "13024 Screening nohy", "5 884", "5 892"],
+    ["Unikátní pacienti (spec. screening)", "2023", "13024 Screening nohy", "6 409", "6 415"],
+    ["Unikátní pacienti (spec. screening)", "2024", "13024 Screening nohy", "6 938", "6 949"],
+    ["Unikátní pacienti (spec. screening)", "2025", "13024 Screening nohy", "7 527", "7 531"],
+    ["Unikátní pacienti (spec. screening)", "2021", "13082 Riziko hypoglykémie", "808", "1 076"],
+    ["Unikátní pacienti (spec. screening)", "2022", "13082 Riziko hypoglykémie", "1 524", "2 387"],
+    ["Unikátní pacienti (spec. screening)", "2023", "13082 Riziko hypoglykémie", "3 554", "6 132"],
+    ["Unikátní pacienti (spec. screening)", "2024", "13082 Riziko hypoglykémie", "5 160", "9 981"],
+    ["Unikátní pacienti (spec. screening)", "2025", "13082 Riziko hypoglykémie", "6 820", "13 799"],
+    [
+      "Unikátní pacienti (spec. screening)",
+      "2023",
+      "13118 (VZP) AI sítnice neg.",
+      "1 117",
+      "1 121"
+    ],
+    [
+      "Unikátní pacienti (spec. screening)",
+      "2024",
+      "13118 (VZP) AI sítnice neg.",
+      "3 335",
+      "3 338"
+    ],
+    [
+      "Unikátní pacienti (spec. screening)",
+      "2025",
+      "13118 (VZP) AI sítnice neg.",
+      "4 148",
+      "4 157"
+    ],
+    [
+      "Unikátní pacienti (spec. screening)",
+      "2021",
+      "13055 Ošetření defektu nohy",
+      "1 107",
+      "4 811"
+    ],
+    ["Unikátní pacienti (spec. screening)", "2022", "13055 Ošetření defektu nohy", "960", "4 189"],
+    ["Unikátní pacienti (spec. screening)", "2023", "13055 Ošetření defektu nohy", "902", "3 627"],
+    ["Unikátní pacienti (spec. screening)", "2024", "13055 Ošetření defektu nohy", "808", "3 132"],
+    ["Unikátní pacienti (spec. screening)", "2025", "13055 Ošetření defektu nohy", "732", "2 797"]
+  ],
+  "panels": true
+}

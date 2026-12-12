@@ -1,0 +1,64 @@
+{
+  "columns": ["Chart panel", "Year", "Procedure", "Unique patients", "Contacts"],
+  "numeric": [false, true, false, true, true],
+  "rows": [
+    ["Unique patients (core care)", "2021", "13022 Targeted visit", "53,697", "128,554"],
+    ["Unique patients (core care)", "2022", "13022 Targeted visit", "50,956", "124,038"],
+    ["Unique patients (core care)", "2023", "13022 Targeted visit", "50,309", "124,515"],
+    ["Unique patients (core care)", "2024", "13022 Targeted visit", "50,367", "124,007"],
+    ["Unique patients (core care)", "2025", "13022 Targeted visit", "50,666", "124,688"],
+    ["Unique patients (core care)", "2021", "13051 Individual education", "45,652", "98,508"],
+    ["Unique patients (core care)", "2022", "13051 Individual education", "43,368", "97,063"],
+    ["Unique patients (core care)", "2023", "13051 Individual education", "43,442", "98,856"],
+    ["Unique patients (core care)", "2024", "13051 Individual education", "43,389", "97,769"],
+    ["Unique patients (core care)", "2025", "13051 Individual education", "43,733", "99,056"],
+    ["Unique patients (core care)", "2021", "81675 Renal screening (UACR)", "27,490", "34,964"],
+    ["Unique patients (core care)", "2022", "81675 Renal screening (UACR)", "28,214", "35,898"],
+    ["Unique patients (core care)", "2023", "81675 Renal screening (UACR)", "28,694", "36,631"],
+    ["Unique patients (core care)", "2024", "81675 Renal screening (UACR)", "29,864", "37,792"],
+    ["Unique patients (core care)", "2025", "81675 Renal screening (UACR)", "32,408", "40,930"],
+    ["Unique patients (targeted screening)", "2021", "13024 Foot screening", "5,535", "5,542"],
+    ["Unique patients (targeted screening)", "2022", "13024 Foot screening", "5,884", "5,892"],
+    ["Unique patients (targeted screening)", "2023", "13024 Foot screening", "6,409", "6,415"],
+    ["Unique patients (targeted screening)", "2024", "13024 Foot screening", "6,938", "6,949"],
+    ["Unique patients (targeted screening)", "2025", "13024 Foot screening", "7,527", "7,531"],
+    ["Unique patients (targeted screening)", "2021", "13082 Hypoglycemia risk", "808", "1,076"],
+    ["Unique patients (targeted screening)", "2022", "13082 Hypoglycemia risk", "1,524", "2,387"],
+    ["Unique patients (targeted screening)", "2023", "13082 Hypoglycemia risk", "3,554", "6,132"],
+    ["Unique patients (targeted screening)", "2024", "13082 Hypoglycemia risk", "5,160", "9,981"],
+    ["Unique patients (targeted screening)", "2025", "13082 Hypoglycemia risk", "6,820", "13,799"],
+    [
+      "Unique patients (targeted screening)",
+      "2023",
+      "13118 (VZP) AI retina neg.",
+      "1,117",
+      "1,121"
+    ],
+    [
+      "Unique patients (targeted screening)",
+      "2024",
+      "13118 (VZP) AI retina neg.",
+      "3,335",
+      "3,338"
+    ],
+    [
+      "Unique patients (targeted screening)",
+      "2025",
+      "13118 (VZP) AI retina neg.",
+      "4,148",
+      "4,157"
+    ],
+    [
+      "Unique patients (targeted screening)",
+      "2021",
+      "13055 Foot ulcer treatment",
+      "1,107",
+      "4,811"
+    ],
+    ["Unique patients (targeted screening)", "2022", "13055 Foot ulcer treatment", "960", "4,189"],
+    ["Unique patients (targeted screening)", "2023", "13055 Foot ulcer treatment", "902", "3,627"],
+    ["Unique patients (targeted screening)", "2024", "13055 Foot ulcer treatment", "808", "3,132"],
+    ["Unique patients (targeted screening)", "2025", "13055 Foot ulcer treatment", "732", "2,797"]
+  ],
+  "panels": true
+}

@@ -278,7 +278,8 @@ test("rules catch every stale wording that was found in the docs, and sync repai
   // Counts that are right stay untouched: the 14-sheet overview and per-source row counts.
   const fine =
     "Excel přehled (14 listů) · NRHOSP (`NR-05-01`, 11,3 mil. řádků) · `NR-04-30` (2.63M rows) · " +
-    "7 pojišťoven · 77 okresů · 2 tabulky · SHA-256 všech vstupních souborů";
+    "7 pojišťoven · 77 okresů · 2 tabulky · SHA-256 všech vstupních souborů · " +
+    '<div class="chart-table" id="vis-25-table" hidden></div>';
   assert.deepEqual(findInventoryMismatches(fine, metrics), []);
   assert.equal(syncInventoryText(fine, metrics), fine);
   // A stale per-source count is reported but never overwritten with the total.

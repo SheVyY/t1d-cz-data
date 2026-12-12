@@ -1,15 +1,19 @@
 // Phone and dark-mode chart adjustments are pure spec rewrites; these pin what a 320–375 px
 // reader gets (11 px text, wrapped notes, no labels on top of each other) without a browser.
 import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
 import { test } from "node:test";
 import {
   adaptChartSpecForViewport,
   buildVegaEmbedOpts,
   concatOverflowPx,
   growRowsAfterRender,
+  labelChartSvg,
   narrowConcatPanels,
 } from "../../docs/chart-responsive.mjs";
 import { ON_FILL } from "../../docs/chart-palette.mjs";
+import { el } from "./fake-dom.ts";
 
 const YEARS = [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
@@ -443,4 +447,30 @@ test("embed options follow the colour scheme and the CSP-safe interpreter", () =
   assert.equal("axisQuantitative" in dark.config, false, "solid grid, no dashes");
   assert.equal(dark.ast, true);
   assert.equal(dark.expr, interp);
+});
+
+test("every drawn chart is one image named by its spec on both pages (#60)", async () => {
+  const root = path.resolve(import.meta.dirname, "..", "..");
+  let checked = 0;
+  for (const dir of ["visualizations", "visualizations/en"]) {
+    for (const name of await readdir(path.join(root, dir))) {
+      if (!name.endsWith(".vl.json")) continue;
+      const spec = JSON.parse(await readFile(path.join(root, dir, name), "utf8"));
+      const svg = el("svg");
+      labelChartSvg(el("div", {}, [svg]), spec);
+      assert.equal(svg.getAttribute("role"), "img", `${dir}/${name}: role`);
+      assert.equal(svg.getAttribute("aria-label"), spec.description.trim(), `${dir}/${name}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked >= 40, `expected CS and EN specs, found ${checked}`);
+});
+
+test("a chart without a drawing or a description is left unnamed", () => {
+  const svg = el("svg");
+  labelChartSvg(el("div", {}, [svg]), { description: "   " });
+  labelChartSvg(el("div", {}, [svg]), {});
+  assert.equal(svg.getAttribute("role"), null);
+  assert.doesNotThrow(() => labelChartSvg(el("div"), { description: "Graf" }));
+  assert.doesNotThrow(() => labelChartSvg(null, null));
 });

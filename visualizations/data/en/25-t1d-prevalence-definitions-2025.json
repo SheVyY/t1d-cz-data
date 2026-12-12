@@ -1,0 +1,12 @@
+{
+  "columns": ["Definition", "Lower bound", "Upper bound", "People", "Year", "Nested subset in bar"],
+  "numeric": [false, true, true, true, true, false],
+  "rows": [
+    ["Orientational estimate span", "32,000", "42,000", "", "", ""],
+    ["NDR: 1-yr insulin-only (incl. T2D)", "", "", "68,109", "2025", ""],
+    ["NRHZS 09543: E10 adults 18+", "", "", "66,418", "2025", ""],
+    ["NRHZS 13022: E10 diabetologist", "", "", "50,666", "2025", ""],
+    ["NDR: strict T1D estimate (15 yrs)", "", "", "34,294", "2025", ""],
+    ["NDR: strict T1D estimate (15 yrs)", "", "", "5,100", "2025", "Youth 0–19"]
+  ]
+}

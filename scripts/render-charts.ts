@@ -3,6 +3,7 @@
 // US English (`visualizations/en/*.vl.json` + `visualizations/svg/en/*.svg`) offline from data/processed/*.csv.
 // Next to each SVG it writes the chart's own CSV (`visualizations/data/{,en/}*.csv`) with the
 // values the tooltips show, and stops if a number printed in the chart is missing from it.
+// A JSON beside each CSV holds the same rows as the tooltips print them, for the web table (#60).
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import * as vega from "vega";
@@ -14,6 +15,7 @@ import { loadChartCatalog } from "../src/chart-catalog.ts";
 import {
   buildChartTable,
   chartTableToCsv,
+  chartTableToWebTable,
   collectLabelTexts,
   missingLabelNumbers,
   type ChartTable,
@@ -334,6 +336,13 @@ function titleText(title: unknown): string | undefined {
   return typeof text === "string" ? text : Array.isArray(text) ? text.join(" ") : undefined;
 }
 
+async function writeWebTable(filePath: string, table: ChartTable): Promise<void> {
+  await writeFile(
+    filePath,
+    await formatForRepo(JSON.stringify(chartTableToWebTable(table)), filePath)
+  );
+}
+
 async function main() {
   await mkdir(SVG_DIR, { recursive: true });
   await mkdir(VIS_EN_DIR, { recursive: true });
@@ -362,6 +371,7 @@ async function main() {
     const outName = `${id}.svg`;
     await writeFile(path.join(SVG_DIR, outName), `${cs.svg}\n`);
     await writeFile(path.join(DATA_DIR, `${id}.csv`), chartTableToCsv(cs.table));
+    await writeWebTable(path.join(DATA_DIR, `${id}.json`), cs.table);
     mismatches.push(...cs.missing);
 
     const enSpec = translateVegaLiteSpecToEn(file, csSpec) as VlSpecLike;
@@ -370,6 +380,7 @@ async function main() {
     const en = await renderSpecToSvg(file, width, enSpec, enLoader, "en");
     await writeFile(path.join(SVG_EN_DIR, outName), `${en.svg}\n`);
     await writeFile(path.join(DATA_EN_DIR, `${id}.csv`), chartTableToCsv(en.table));
+    await writeWebTable(path.join(DATA_EN_DIR, `${id}.json`), en.table);
     mismatches.push(...en.missing);
 
     console.log(

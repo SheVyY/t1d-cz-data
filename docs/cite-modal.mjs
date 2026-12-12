@@ -1,7 +1,7 @@
 // Academic and press citation modal (<dialog>) for t1d-cz-data.
 // Provides 1-click copy for APA 7th, Vancouver/ICMJE, BibTeX, and press attribution.
 // Strict CSP, zero innerHTML, full keyboard tab navigation, and focus restoration.
-import { makeCloseSvg } from "./districts-detail-parts.mjs";
+import { makeCloseSvg } from "./sheet-close-icon.mjs";
 
 const PORTAL_URL = "https://data.sjednickou.cz/";
 const CFF_URL = "https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff";

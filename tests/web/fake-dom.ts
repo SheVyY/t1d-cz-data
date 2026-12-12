@@ -1,5 +1,6 @@
 // Just enough DOM for the chart helpers that run after Vega draws, so their tests need no
-// browser and no jsdom dependency. Selectors: a tag name or a single ".class".
+// browser and no jsdom dependency. Selectors: a tag name or a single ".class". Events do not
+// bubble; a <dialog> needs only showModal() and close().
 
 export interface Rect {
   left: number;
@@ -10,17 +11,27 @@ export interface Rect {
 
 export const NO_RECT: Rect = { left: 0, right: 0, width: 0, height: 0 };
 
+export interface FakeEvent {
+  type: string;
+  target: FakeNode;
+  preventDefault(): void;
+}
+
 export class FakeNode {
   readonly tagName: string;
   readonly attrs = new Map<string, string>();
+  readonly style: Record<string, string> = {};
   children: FakeNode[] = [];
   parent: FakeNode | null = null;
   hidden = false;
+  open = false;
   type = "";
   clientWidth = 0;
+  clientHeight = 0;
+  focusCalls: unknown[] = [];
   rect: (node: FakeNode) => Rect = () => NO_RECT;
   private ownText = "";
-  private readonly clicks: Array<() => void> = [];
+  private readonly listeners = new Map<string, Array<(event: FakeEvent) => void>>();
 
   constructor(tagName: string) {
     this.tagName = tagName.toLowerCase();
@@ -47,6 +58,7 @@ export class FakeNode {
     this.attrs.set(name, value);
   }
   appendChild(node: FakeNode): FakeNode {
+    node.remove();
     node.parent = this;
     this.children.push(node);
     return node;
@@ -55,6 +67,7 @@ export class FakeNode {
     for (const node of nodes) this.appendChild(node);
   }
   insertBefore(node: FakeNode, ref: FakeNode): void {
+    node.remove();
     node.parent = this;
     const at = this.children.indexOf(ref);
     this.children.splice(at < 0 ? this.children.length : at, 0, node);
@@ -86,11 +99,31 @@ export class FakeNode {
   getBoundingClientRect(): Rect {
     return this.rect(this);
   }
-  addEventListener(type: string, listener: () => void): void {
-    if (type === "click") this.clicks.push(listener);
+  remove(): void {
+    if (!this.parent) return;
+    this.parent.children = this.parent.children.filter((c) => c !== this);
+    this.parent = null;
+  }
+  focus(options?: unknown): void {
+    this.focusCalls.push(options);
+  }
+  addEventListener(type: string, listener: (event: FakeEvent) => void): void {
+    this.listeners.set(type, [...(this.listeners.get(type) ?? []), listener]);
+  }
+  dispatch(type: string): void {
+    const event = { type, target: this, preventDefault() {} };
+    for (const listener of this.listeners.get(type) ?? []) listener(event);
   }
   click(): void {
-    for (const listener of this.clicks) listener();
+    this.dispatch("click");
+  }
+  showModal(): void {
+    this.open = true;
+  }
+  close(): void {
+    if (!this.open) return;
+    this.open = false;
+    this.dispatch("close");
   }
 }
 
