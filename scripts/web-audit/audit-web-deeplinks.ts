@@ -33,6 +33,14 @@ export async function runWave2DeepLinkChecks(
           '(document.getElementById("district-detail-panel")?.textContent || "").includes("Brno-město")'
         );
         assert.equal(hasDest, true, "CZ0643 commuting must show Brno-město destination");
+        const enDistrictHref = await page.evaluate<string>(
+          'document.querySelector(".nav-lang")?.getAttribute("href") || ""'
+        );
+        assert.equal(
+          enDistrictHref,
+          "./en/districts.html?district=CZ0643",
+          "okresy language switch link must preserve ?okres= as ?district="
+        );
       },
     },
     {
@@ -154,6 +162,48 @@ export async function runWave2DeepLinkChecks(
           counts.section3Datasets,
           { timeout: 15000 }
         );
+      },
+    },
+    {
+      label: "deeplink/lang-switch-table-1280",
+      url: `${baseUrl}/docs/metodika.html?tabulka=t1d-ndr-by-district`,
+      vp: { width: 1280, height: 800, hasTouch: false, isMobile: false },
+      assertFn: async (page: AuditPage) => {
+        await page.waitForFunction(
+          (expectedTitle: string) => {
+            const doc = (globalThis as unknown as BrowserEnv).document;
+            const allTab = doc.querySelector('.catalog-tab[data-catalog-section="all"]');
+            const langHref = doc.querySelector(".nav-lang")?.getAttribute("href") || "";
+            return (
+              allTab?.getAttribute("title") === expectedTitle &&
+              langHref === "./en/methodology.html?table=t1d-ndr-by-district"
+            );
+          },
+          `Všech ${counts.datasets} publikovaných tabulek`,
+          { timeout: 15000 }
+        );
+        await page.click(".nav-lang");
+        await page.waitForFunction(
+          (expectedTitle: string) => {
+            const doc = (globalThis as unknown as BrowserEnv).document;
+            const allTab = doc.querySelector('.catalog-tab[data-catalog-section="all"]');
+            const active = doc.querySelector(
+              '#catalog-rail [data-catalog-id="t1d-ndr-by-district"]'
+            );
+            return (
+              allTab?.getAttribute("title") === expectedTitle &&
+              active?.getAttribute("aria-current") === "true"
+            );
+          },
+          `All ${counts.datasets} published tables`,
+          { timeout: 15000 }
+        );
+        await page.click('#catalog-rail [data-catalog-id="t1d-devices-e10"]');
+        const urlState = await page.evaluate<{ search: string; csHref: string }>(
+          '({ search: window.location.search, csHref: document.querySelector(".nav-lang")?.getAttribute("href") || "" })'
+        );
+        assert.equal(urlState.search, "?table=t1d-devices-e10");
+        assert.equal(urlState.csHref, "../metodika.html?tabulka=t1d-devices-e10");
       },
     },
   ];

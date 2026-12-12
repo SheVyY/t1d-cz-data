@@ -1,4 +1,4 @@
-// Interactive 42-dataset catalog controller for metodika.html / en/methodology.html.
+// Interactive dataset catalog controller for metodika.html / en/methodology.html.
 // Reads data/processed/summary-metrics.json on load and lazy-loads data/datapackage.json
 // only when inspecting a table's column schema. Strict CSP, zero innerHTML.
 import {
@@ -9,6 +9,7 @@ import {
   sdcLabelFor,
 } from "./catalog-inspector.mjs";
 import { makeCloseSvg } from "./sheet-close-icon.mjs";
+import { replacePageUrl } from "./page-url.mjs";
 
 export function initCatalogExplorer({
   rootPrefix = "..",
@@ -47,19 +48,22 @@ export function initCatalogExplorer({
   };
 
   const syncUrl = ({ sectionChanged = false, tableChanged = false } = {}) => {
-    if (!window.history || typeof window.history.replaceState !== "function") return;
-    const u = new URL(window.location.href);
-    if (sectionChanged) {
-      if (activeSection === "all") u.searchParams.delete("sekce");
-      else u.searchParams.set("sekce", activeSection);
-      u.searchParams.delete("section");
-    }
-    if (tableChanged) {
-      if (selectedId) u.searchParams.set("tabulka", selectedId);
-      else u.searchParams.delete("tabulka");
-      u.searchParams.delete("table");
-    }
-    window.history.replaceState(null, "", `${u.pathname}${u.search}${u.hash}`);
+    replacePageUrl((params) => {
+      if (sectionChanged) {
+        const secKey = isEn ? "section" : "sekce";
+        const otherSecKey = isEn ? "sekce" : "section";
+        if (activeSection === "all") params.delete(secKey);
+        else params.set(secKey, activeSection);
+        params.delete(otherSecKey);
+      }
+      if (tableChanged) {
+        const tableKey = isEn ? "table" : "tabulka";
+        const otherTableKey = isEn ? "tabulka" : "table";
+        if (selectedId) params.set(tableKey, selectedId);
+        else params.delete(tableKey);
+        params.delete(otherTableKey);
+      }
+    });
   };
 
   const loadDatapackage = () => {
@@ -365,8 +369,15 @@ export function initCatalogExplorer({
       const selected = sec.id === activeSection;
       btn.setAttribute("aria-selected", selected ? "true" : "false");
       btn.setAttribute("tabindex", selected ? "0" : "-1");
-      btn.title = isEn ? sec.fullEn : sec.fullCs;
       const cnt = counts.get(sec.id) || 0;
+      btn.title =
+        sec.id === "all"
+          ? isEn
+            ? `All ${cnt} published tables`
+            : `Všech ${cnt} publikovaných tabulek`
+          : isEn
+            ? sec.fullEn
+            : sec.fullCs;
       btn.textContent =
         sec.id === "all"
           ? isEn
@@ -450,8 +461,14 @@ export function initCatalogExplorer({
     .then((summary) => {
       datasets = Array.isArray(summary?.datasets) ? summary.datasets : [];
       const params = new URLSearchParams(window.location.search);
-      const reqSec = params.get("sekce") || params.get("section") || "";
-      const reqTable = params.get("tabulka") || params.get("table") || "";
+      const reqSec =
+        (isEn
+          ? params.get("section") || params.get("sekce")
+          : params.get("sekce") || params.get("section")) || "";
+      const reqTable =
+        (isEn
+          ? params.get("table") || params.get("tabulka")
+          : params.get("tabulka") || params.get("table")) || "";
       const validSec = CATALOG_SECTION_META.some((s) => s.id === reqSec) ? reqSec : "all";
       const matchedTable = datasets.find((d) => d.name === reqTable) || null;
       activeSection = matchedTable ? "all" : validSec;

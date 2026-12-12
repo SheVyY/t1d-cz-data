@@ -324,22 +324,32 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
   // ÚZIS open data sets and the registers they come from (counted from sources.json).
   {
     id: "uzis-sets-cs",
-    re: /(^|[^\d,.])(\d+)(\s+(?:(?:otevřených|veřejných|oficiálních)\s+)?sad\s+(?:ze\s+\d+\s+registrů|ÚZIS))/gmu,
+    re: /(^|[^\d,.])(\d+)(\s+(?:(?:otevřených|veřejných|oficiálních)\s+)?sad\s+(?:ze?\s+\d+\s+(?:veřejných\s+)?registrů|ÚZIS))/gmu,
+    expected: (m) => String(m.inventory.uzisOpenDatasets),
+  },
+  {
+    id: "uzis-sets-paren-cs",
+    re: /(registrů\s+ÚZIS(?:\s+ČR)?\s*\()(\d+)(\s+sad\))/gu,
     expected: (m) => String(m.inventory.uzisOpenDatasets),
   },
   {
     id: "uzis-registers-cs",
-    re: /(sad\s+ze\s+)(\d+)(\s+registrů)/gu,
+    re: /(sad\s+ze?\s+)(\d+)(\s+(?:veřejných\s+)?registrů(?![\p{L}\p{N}]))/gu,
+    expected: (m) => String(m.inventory.uzisRegisters),
+  },
+  {
+    id: "uzis-registers-uzis-cs",
+    re: /((?<!sad\s)ze?\s+)(\d+)(\s+(?:veřejných\s+)?registrů\s+ÚZIS(?![\p{L}\p{N}]))/gu,
     expected: (m) => String(m.inventory.uzisRegisters),
   },
   {
     id: "uzis-sets-en",
-    re: /(^|[^\d,.])(\d+)(\s+(?:open|official)\s+datasets\s+(?:from|across)\s+\d+)/gmu,
+    re: /(^|[^\d,.])(\d+)(\s+(?:(?:open|official|public)\s+)?datasets\s+(?:from|across)\s+\d+)/gmu,
     expected: (m) => String(m.inventory.uzisOpenDatasets),
   },
   {
     id: "uzis-registers-en",
-    re: /(datasets\s+(?:from|across)\s+)(\d+)(\s+(?:UZIS CR\s+|ÚZIS ČR\s+)?registers)/gu,
+    re: /(datasets\s+(?:from|across)\s+)(\d+)(\s+(?:(?:public|official)\s+)?(?:UZIS CR\s+|ÚZIS ČR\s+)?registers)/gu,
     expected: (m) => String(m.inventory.uzisRegisters),
   },
 ];

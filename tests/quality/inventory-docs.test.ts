@@ -104,6 +104,18 @@ test("the places that quote the totals still quote them in a wording the rules r
     ["AGENTS.md", `${inv.datasetsCount}-table`],
     [".zenodo.json", `${inv.uzisOpenDatasets} otevřených sad ze ${inv.uzisRegisters} registrů`],
     ["DATA_CARD.md", `${inv.uzisOpenDatasets} otevřených sad ze ${inv.uzisRegisters} registrů`],
+    [
+      ".github/workflows/pages.yml",
+      `${inv.uzisRegisters} veřejných registrů ÚZIS ČR (${inv.uzisOpenDatasets} sad)`,
+    ],
+    [
+      ".github/workflows/pages.yml",
+      `${inv.uzisRegisters} registrů ÚZIS ČR (${inv.uzisOpenDatasets} sad)`,
+    ],
+    [
+      ".github/workflows/pages.yml",
+      `${inv.uzisOpenDatasets} official datasets across ${inv.uzisRegisters} UZIS CR registers`,
+    ],
     ["DATA_CHANGELOG.md", `${rowsCs} mil. vstupních řádků`],
   ];
   for (const [file, text] of expectations) {
@@ -207,6 +219,15 @@ test("rules catch every stale wording that was found in the docs, and sync repai
     ["**ÚZIS ČR** (8 sad ze 4 registrů, 1994–2026)", "11 sad ze 4 registrů"],
     ["ÚZIS ČR**, 8 open datasets from 4 registers", "11 open datasets from 4 registers"],
     ["z 8 veřejných sad ÚZIS ČR, ČSÚ", "z 11 veřejných sad ÚZIS"],
+    [
+      "v ČR ze 3 veřejných registrů ÚZIS ČR (8 sad), demografie",
+      "ze 4 veřejných registrů ÚZIS ČR (11 sad)",
+    ],
+    ["v ČR z 3 registrů ÚZIS ČR (8 sad), ČSÚ", "z 4 registrů ÚZIS ČR (11 sad)"],
+    [
+      "from 8 public datasets across 3 UZIS CR registers",
+      "11 public datasets across 4 UZIS CR registers",
+    ],
     ["(2010–2025; celkem 60,12 mil. řádků) a VZP", "celkem 82,83 mil. řádků"],
     ["VZP ČR (60,12 mil. řádků, 33 tabulek): 98,6 %", "(82,83 mil. řádků, 33 tabulek)"],
     ["`data/SHA256SUMS` (145 files)", "(177 files)"],
@@ -335,4 +356,65 @@ test("every per-source row count in the docs names a register that sync knows", 
     [],
     "add the register to REGISTER_ROW_COUNTERS in src/inventory-sync.ts"
   );
+});
+
+test("JSON-LD Dataset.description and methodology pages list all UZIS registers and active dataset codes", async () => {
+  const metrics = await savedMetrics();
+  const inv = metrics.inventory;
+  const regByPrefix: Record<string, string> = {
+    "NR-18": "NDR",
+    "NR-04": "NRHZS",
+    "NR-05": "NRHOSP",
+    "NR-23": "NRIP",
+    "NR-01": "NRPZS",
+  };
+  const expandNrCodes = (text: string): Set<string> => {
+    const out = new Set<string>();
+    for (const m of text.matchAll(/NR-(\d{2})-(\d{2}(?:\/\d{2})*)/g)) {
+      for (const suffix of m[2]!.split("/")) {
+        out.add(`NR-${m[1]}-${suffix}`);
+      }
+    }
+    return out;
+  };
+
+  for (const rel of ["docs/index.html", "docs/en/index.html"]) {
+    const html = await readFile(path.join(ROOT, rel), "utf8");
+    const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(m, `${rel}: missing JSON-LD block`);
+    const ld = JSON.parse(m[1]!) as { description: string; isBasedOn: string[] };
+    const basedCodes = new Set<string>();
+    const basedRegs = new Set<string>();
+    for (const url of ld.isBasedOn) {
+      const code = /NR-\d{2}-\d{2}/.exec(url)?.[0];
+      if (!code) continue;
+      basedCodes.add(code);
+      const reg = regByPrefix[code.slice(0, 5)];
+      assert.ok(reg, `${rel}: unknown UZIS register prefix for ${code}`);
+      basedRegs.add(reg);
+    }
+    assert.equal(basedRegs.size, inv.uzisRegisters, `${rel}: JSON-LD register count drift`);
+    assert.equal(basedCodes.size, inv.uzisOpenDatasets, `${rel}: JSON-LD dataset count drift`);
+
+    const descCodes = expandNrCodes(ld.description);
+    for (const reg of basedRegs) {
+      assert.ok(
+        new RegExp(`\\b${reg}\\b`).test(ld.description),
+        `${rel}: JSON-LD description missing UZIS register ${reg}`
+      );
+    }
+    for (const code of basedCodes) {
+      assert.ok(
+        descCodes.has(code),
+        `${rel}: JSON-LD description missing UZIS dataset code ${code}`
+      );
+    }
+  }
+
+  for (const rel of ["docs/metodika.html", "docs/en/methodology.html"]) {
+    const html = await readFile(path.join(ROOT, rel), "utf8");
+    for (const reg of Object.values(regByPrefix)) {
+      assert.ok(new RegExp(`\\b${reg}\\b`).test(html), `${rel}: missing UZIS register ${reg}`);
+    }
+  }
 });

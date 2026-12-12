@@ -92,6 +92,7 @@ jobs:
     outputs:
       css_file: ${{ steps.fingerprint.outputs.css_file }}
       js_file: ${{ steps.fingerprint.outputs.js_file }}
+      theme_init_file: ${{ steps.fingerprint.outputs.theme_init_file }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -107,6 +108,7 @@ jobs:
           mkdir -p _site
           printf '%s\n' 'data.sjednickou.cz' > _site/CNAME
           cp -r docs visualizations data reports examples _site/
+          rm -f _site/docs/sitemap.xml
           cp README.md README.en.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTING.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md METHODOLOGY.md SOURCES.md GAPS.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md SECURITY.md LICENSE CITATION.cff .zenodo.json _site/
           if [ -f docs/robots.txt ]; then
             cp docs/robots.txt _site/robots.txt
@@ -157,7 +159,7 @@ jobs:
               <meta property="og:title" content="Diabetes 1. typu v Česku: otevřená data (ÚZIS, ČSÚ, VZP a SÚKL)" />
               <meta
                 property="og:description"
-                content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR ze 4 veřejných registrů ÚZIS ČR, demografie ČSÚ, katalogu VZP ČR a výdeje SÚKL: grafy, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a všech 77 okresů. CC BY 4.0."
+                content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR z 5 veřejných registrů ÚZIS ČR (14 sad), demografie ČSÚ, katalogu VZP ČR a výdeje SÚKL: grafy, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a všech 77 okresů. CC BY 4.0."
               />
               <meta property="og:url" content="https://data.sjednickou.cz/docs/" />
               <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
@@ -171,7 +173,7 @@ jobs:
               <meta name="twitter:title" content="Diabetes 1. typu v Česku: otevřená data (ÚZIS, ČSÚ, VZP a SÚKL)" />
               <meta
                 name="twitter:description"
-                content="Otevřená data o diabetu 1. typu v ČR ze 4 registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL: 28 grafů, úhrady 7 pojišťoven, kalkulačka pomůcek 2026 a 77 okresů. CC BY 4.0."
+                content="Otevřená data o diabetu 1. typu v ČR z 5 registrů ÚZIS ČR (14 sad), ČSÚ, VZP ČR a SÚKL: 28 grafů, úhrady 7 pojišťoven, kalkulačka pomůcek 2026 a 77 okresů. CC BY 4.0."
               />
               <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
               <meta
@@ -181,6 +183,70 @@ jobs:
             </head>
             <body>
               <p>Přesměrovávám na <a href="./docs/">t1d-cz-data</a>…</p>
+            </body>
+          </html>
+          EOF
+          mkdir -p _site/en
+          cat > _site/en/index.html <<EOF
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8" />
+              <meta name="referrer" content="no-referrer" />
+          ${NOINDEX_META}
+              <meta
+                http-equiv="Content-Security-Policy"
+                content="default-src 'none'; img-src 'self'; base-uri 'self'; form-action 'none'"
+              />
+              <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+              <meta name="theme-color" content="#faf9f6" />
+              <meta http-equiv="refresh" content="0; url=../docs/en/" />
+              <link rel="canonical" href="https://data.sjednickou.cz/docs/en/" />
+              <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/" />
+              <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/" />
+              <link rel="alternate" hreflang="x-default" href="https://data.sjednickou.cz/docs/" />
+              <title>t1d-cz-data: Open Data on Type 1 Diabetes in Czechia</title>
+              <meta
+                name="description"
+                content="Open, reproducible public health dataset on type 1 diabetes (ICD-10 E10) in Czechia from official UZIS CR, CZSO, VZP CR, and SUKL registers."
+              />
+              <meta property="og:type" content="website" />
+              <meta property="og:locale" content="en_US" />
+              <meta property="og:locale:alternate" content="cs_CZ" />
+              <meta property="og:site_name" content="t1d-cz-data" />
+              <meta
+                property="og:title"
+                content="Type 1 Diabetes in Czechia: Open Data (UZIS CR, CZSO, VZP CR &amp; SUKL)"
+              />
+              <meta
+                property="og:description"
+                content="Open Czech type 1 diabetes data from 14 official datasets across 5 UZIS CR registers, CZSO demographics, VZP CR catalog, and SUKL dispensing: 28 charts, 7-insurer spending, 2026 device copay explorer, and 77 districts. CC BY 4.0."
+              />
+              <meta property="og:url" content="https://data.sjednickou.cz/docs/en/" />
+              <meta property="og:image" content="https://data.sjednickou.cz/docs/en/og.png" />
+              <meta property="og:image:width" content="1200" />
+              <meta property="og:image:height" content="630" />
+              <meta
+                property="og:image:alt"
+                content="t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR &amp; SUKL, CC BY 4.0)"
+              />
+              <meta name="twitter:card" content="summary_large_image" />
+              <meta
+                name="twitter:title"
+                content="Type 1 Diabetes in Czechia: Open Data (UZIS CR, CZSO, VZP CR &amp; SUKL)"
+              />
+              <meta
+                name="twitter:description"
+                content="Open Czech type 1 diabetes data from 14 official datasets across 5 UZIS CR registers, CZSO, VZP CR, and SUKL: 28 charts, 7-insurer spending, 2026 device calculator, and 77 districts. CC BY 4.0."
+              />
+              <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
+              <meta
+                name="twitter:image:alt"
+                content="t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR &amp; SUKL, CC BY 4.0)"
+              />
+            </head>
+            <body>
+              <p>Redirecting to <a href="../docs/en/">t1d-cz-data</a>...</p>
             </body>
           </html>
           EOF
@@ -222,10 +288,11 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
           CSS_FILE: ${{ needs.build.outputs.css_file }}
           JS_FILE: ${{ needs.build.outputs.js_file }}
+          THEME_INIT_FILE: ${{ needs.build.outputs.theme_init_file }}
         run: |
           set -euo pipefail
           BASE="${PAGE_URL%/}"
-          for asset in "docs/${CSS_FILE}" "docs/${JS_FILE}" ".well-known/security.txt"; do
+          for asset in "docs/${CSS_FILE}" "docs/${JS_FILE}" "docs/${THEME_INIT_FILE}" "en/index.html" ".well-known/security.txt"; do
             code=""
             for _ in 1 2 3 4 5; do
               code=$(curl -sS -o /dev/null -w '%{http_code}' "${BASE}/${asset}") || true
