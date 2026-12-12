@@ -14,10 +14,13 @@ const RELATIVE_MJS_FROM_RE = /\bfrom\s+(["'])\.\/([a-z0-9-]+)\.mjs\1/g;
 export interface FingerprintResult {
   cssHash: string;
   jsHash: string;
+  themeInitHash: string;
   cssFile: string;
   jsFile: string;
+  themeInitFile: string;
   prevCssFile: string | null;
   prevJsFile: string | null;
+  prevThemeInitFile: string | null;
   htmlFilesUpdated: number;
 }
 
@@ -64,15 +67,13 @@ function runGit(repoRoot: string, args: string[]): string | null {
   }
 }
 
-function loadPreviousGitCss(repoRoot: string): string | null {
-  const commits = (
-    runGit(repoRoot, ["log", "-n", "2", "--format=%H", "--", "docs/styles.css"]) ?? ""
-  )
+function loadPreviousGitFile(repoRoot: string, relPath: string): string | null {
+  const commits = (runGit(repoRoot, ["log", "-n", "2", "--format=%H", "--", relPath]) ?? "")
     .trim()
     .split(/\r?\n/)
     .filter(Boolean);
   if (commits.length < 2) return null;
-  return runGit(repoRoot, ["show", `${commits[1]}:docs/styles.css`]);
+  return runGit(repoRoot, ["show", `${commits[1]}:${relPath}`]);
 }
 
 function loadPreviousGitJsBundle(repoRoot: string): Map<string, string> | null {
@@ -154,6 +155,11 @@ export async function fingerprintPagesSite(
   const cssFile = withHashSuffix("styles.css", cssHash);
   await writeFile(path.join(docsDir, cssFile), cssContent, "utf8");
 
+  const themeInitContent = await readFile(path.join(docsDir, "theme-init.js"), "utf8");
+  const themeInitHash = shortSha256([themeInitContent]);
+  const themeInitFile = withHashSuffix("theme-init.js", themeInitHash);
+  await writeFile(path.join(docsDir, themeInitFile), themeInitContent, "utf8");
+
   const entries = (await readdir(docsDir, { withFileTypes: true }))
     .filter((e) => e.isFile() && isRuntimeJsModule(e.name))
     .map((e) => e.name)
@@ -171,13 +177,22 @@ export async function fingerprintPagesSite(
 
   let prevCssFile: string | null = null;
   let prevJsFile: string | null = null;
+  let prevThemeInitFile: string | null = null;
   if (options.repoRoot) {
-    const prevCss = loadPreviousGitCss(options.repoRoot);
+    const prevCss = loadPreviousGitFile(options.repoRoot, "docs/styles.css");
     if (prevCss !== null) {
       const prevCssHash = shortSha256([prevCss]);
       if (prevCssHash !== cssHash) {
         prevCssFile = withHashSuffix("styles.css", prevCssHash);
         await writeFile(path.join(docsDir, prevCssFile), prevCss, "utf8");
+      }
+    }
+    const prevThemeInit = loadPreviousGitFile(options.repoRoot, "docs/theme-init.js");
+    if (prevThemeInit !== null) {
+      const prevThemeInitHash = shortSha256([prevThemeInit]);
+      if (prevThemeInitHash !== themeInitHash) {
+        prevThemeInitFile = withHashSuffix("theme-init.js", prevThemeInitHash);
+        await writeFile(path.join(docsDir, prevThemeInitFile), prevThemeInit, "utf8");
       }
     }
     const prevJs = loadPreviousGitJsBundle(options.repoRoot);
@@ -197,6 +212,8 @@ export async function fingerprintPagesSite(
     const updated = original
       .replaceAll('href="./styles.css"', `href="./${cssFile}"`)
       .replaceAll('href="../styles.css"', `href="../${cssFile}"`)
+      .replaceAll('src="./theme-init.js"', `src="./${themeInitFile}"`)
+      .replaceAll('src="../theme-init.js"', `src="../${themeInitFile}"`)
       .replaceAll('src="./app.js"', `src="./${jsFile}"`)
       .replaceAll('src="../app.js"', `src="../${jsFile}"`);
     if (updated !== original) {
@@ -208,10 +225,13 @@ export async function fingerprintPagesSite(
   return {
     cssHash,
     jsHash,
+    themeInitHash,
     cssFile,
     jsFile,
+    themeInitFile,
     prevCssFile,
     prevJsFile,
+    prevThemeInitFile,
     htmlFilesUpdated,
   };
 }
