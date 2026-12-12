@@ -6534,6 +6534,43 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   font-size: 13px;
 }
 
+.catalog-schema-details {
+  margin: 0;
+}
+
+.catalog-schema-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-height: 44px;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.catalog-schema-summary::-webkit-details-marker {
+  display: none;
+}
+
+.catalog-schema-summary strong::before {
+  content: "▸ ";
+  color: var(--ink-muted);
+}
+
+.catalog-schema-details[open] .catalog-schema-summary strong::before {
+  content: "▾ ";
+}
+
+.catalog-schema-summary .catalog-pk {
+  margin: 0;
+}
+
+.catalog-schema-body {
+  padding-top: 6px;
+}
+
 .catalog-pk,
 .catalog-schema-note {
   font-size: 12.5px;
