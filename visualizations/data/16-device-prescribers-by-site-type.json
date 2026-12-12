@@ -1,0 +1,16 @@
+{
+  "columns": ["Skupina", "Předepisující pracoviště", "Podíl (%)", "Pojištěnec-měsíce"],
+  "numeric": [false, false, true, true],
+  "rows": [
+    ["Pumpy, děti 0–19", "Poskytovatel s centrem ČDS", "90,5", "939"],
+    ["Senzory, děti 0–19", "Poskytovatel s centrem ČDS", "79,9", "16 111"],
+    ["Senzory, dospělí 20+", "Poskytovatel s centrem ČDS", "41,7", "41 402"],
+    ["Pumpy, děti 0–19", "Ostatní diabetologie", "3,7", "38"],
+    ["Senzory, děti 0–19", "Ostatní diabetologie", "8,8", "1 782"],
+    ["Senzory, dospělí 20+", "Ostatní diabetologie", "58,3", "57 770"],
+    ["Pumpy, děti 0–19", "Pediatrie", "2,1", "22"],
+    ["Senzory, děti 0–19", "Pediatrie", "7,2", "1 453"],
+    ["Pumpy, děti 0–19", "Ostatní", "3,7", "38"],
+    ["Senzory, děti 0–19", "Ostatní", "4,1", "829"]
+  ]
+}

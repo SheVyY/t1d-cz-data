@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "Odbornost",
+    "Kód odbornosti",
+    "Max. pacientů u 1 výkonu",
+    "Kontakty celkem",
+    "Různých kódů výkonů"
+  ],
+  "numeric": [false, true, true, true, true],
+  "rows": [
+    ["Diabetologie", "103", "51 671", "883 279", "135"],
+    ["Oftalmologie (oční)", "705", "19 538", "176 206", "100"],
+    ["Všeobecné praktické lékařství", "001", "5 679", "30 712", "130"],
+    ["Vnitřní lékařství", "101", "4 575", "44 645", "129"],
+    ["Domácí zdravotní péče", "925", "2 243", "388 838", "32"],
+    ["Chirurgie", "501", "1 795", "31 537", "116"],
+    ["Neurologie", "209", "1 425", "7 678", "55"],
+    ["Dětské lékařství (ambulantní)", "301", "1 371", "29 784", "68"],
+    ["Endokrinologie", "104", "951", "16 606", "55"],
+    ["Dětské lékařství (lůžková péče)", "3F1", "629", "2 194", "13"],
+    ["Nefrologie", "108", "497", "3 988", "41"],
+    ["Praktické lékařství pro děti a dorost", "002", "189", "1 494", "47"]
+  ]
+}

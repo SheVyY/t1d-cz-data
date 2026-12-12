@@ -5,7 +5,12 @@ import { toCsv } from "./csv.ts";
 
 export type ChartLang = "cs" | "en";
 export type ChartCell = string | number;
-export type ChartTable = { columns: string[]; rows: Record<string, ChartCell>[] };
+/** `shown` repeats each row as the tooltip printed it ("68 109", "2025"), for the web table. */
+export type ChartTable = {
+  columns: string[];
+  rows: Record<string, ChartCell>[];
+  shown: Record<string, string>[];
+};
 
 /** The parts of a Vega scenegraph node this module reads. */
 export type SceneNode = {
@@ -87,19 +92,22 @@ export function buildChartTable(
   const percentKeys = new Set<string>();
   const parsed = entries.map(({ panel, tooltip }) => {
     const row = new Map<string, ChartCell>();
+    const shown = new Map<string, string>();
     for (const [key, raw] of Object.entries(tooltip)) {
       if (raw === null || raw === undefined || raw === "") continue;
       if (!keys.includes(key)) keys.push(key);
       if (typeof raw === "number") {
         row.set(key, raw);
+        shown.set(key, String(raw));
         continue;
       }
       const text = String(raw).trim();
       const number = parseDisplayedNumber(text, lang);
       if (number?.percent) percentKeys.add(key);
       row.set(key, number ? number.value : text);
+      shown.set(key, text);
     }
-    return { panel, row };
+    return { panel, row, shown };
   });
 
   const merged = mergeMatchingRows(parsed);
@@ -111,19 +119,29 @@ export function buildChartTable(
 
   const seen = new Set<string>();
   const rows: Record<string, ChartCell>[] = [];
-  for (const { panel, row } of merged) {
+  const shownRows: Record<string, string>[] = [];
+  for (const { panel, row, shown } of merged) {
     const record: Record<string, ChartCell> = {};
-    if (withPanel) record[PANEL_COLUMN[lang]] = panelName(panel);
-    for (const key of keys) record[header(key)] = row.get(key) ?? "";
+    const shownRecord: Record<string, string> = {};
+    if (withPanel) record[PANEL_COLUMN[lang]] = shownRecord[PANEL_COLUMN[lang]] = panelName(panel);
+    for (const key of keys) {
+      record[header(key)] = row.get(key) ?? "";
+      shownRecord[header(key)] = shown.get(key) ?? "";
+    }
     const id = JSON.stringify(columns.map((c) => record[c]));
     if (seen.has(id)) continue;
     seen.add(id);
     rows.push(record);
+    shownRows.push(shownRecord);
   }
-  return { columns, rows };
+  return { columns, rows, shown: shownRows };
 }
 
-type ParsedRow = { panel: number | undefined; row: Map<string, ChartCell> };
+type ParsedRow = {
+  panel: number | undefined;
+  row: Map<string, ChartCell>;
+  shown: Map<string, string>;
+};
 
 /** Two panels can plot two measures of the same rows (cases above, days below) with one shared
  * tooltip. Then the panel column would only repeat every row, so the table keeps one copy. */
@@ -144,8 +162,11 @@ function mergeMatchingRows(rows: readonly ParsedRow[]): ParsedRow[] {
   const merged: ParsedRow[] = [];
   for (const entry of rows) {
     const target = merged.find((m) => canMerge(m, entry));
-    if (target) for (const [key, value] of entry.row) target.row.set(key, value);
-    else merged.push({ panel: entry.panel, row: new Map(entry.row) });
+    if (target) {
+      for (const [key, value] of entry.row) target.row.set(key, value);
+      for (const [key, text] of entry.shown) target.shown.set(key, text);
+    } else
+      merged.push({ panel: entry.panel, row: new Map(entry.row), shown: new Map(entry.shown) });
   }
   return sortNumericRows(merged);
 }
@@ -182,6 +203,26 @@ function canMerge(a: ParsedRow, b: ParsedRow): boolean {
 /** CSV with a byte order mark so Excel opens the Czech headers in UTF-8. */
 export function chartTableToCsv(table: ChartTable): string {
   return `\uFEFF${toCsv(table.columns, table.rows)}`;
+}
+
+/** What the web table under a chart reads (#60): headers as in the CSV, which columns hold
+ * numbers (right-aligned there) and every cell as the tooltip printed it, so a year stays "2025",
+ * a VZP code is never grouped and "skryto (< 5)" stays words. "%" is said once, in the header. */
+export type ChartWebTable = { columns: string[]; numeric: boolean[]; rows: string[][] };
+
+const PERCENT_TAIL = /[\u00a0\u202f ]?%$/;
+
+export function chartTableToWebTable(table: ChartTable): ChartWebTable {
+  const numeric = table.columns.map((column) =>
+    table.rows.some((row) => typeof row[column] === "number")
+  );
+  const rows = table.shown.map((cells, r) =>
+    table.columns.map((column) => {
+      const text = cells[column] ?? "";
+      return typeof table.rows[r]?.[column] === "number" ? text.replace(PERCENT_TAIL, "") : text;
+    })
+  );
+  return { columns: table.columns, numeric, rows };
 }
 
 /** Text of every data label (text marks), never axis ticks, legends or titles. */

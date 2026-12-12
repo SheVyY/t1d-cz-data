@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "Specialty",
+    "Specialty code",
+    "Max patients (single code)",
+    "Total contacts",
+    "Distinct procedure codes"
+  ],
+  "numeric": [false, true, true, true, true],
+  "rows": [
+    ["Diabetology", "103", "51,671", "883,279", "135"],
+    ["Ophthalmology", "705", "19,538", "176,206", "100"],
+    ["General practice (adults)", "001", "5,679", "30,712", "130"],
+    ["Internal medicine", "101", "4,575", "44,645", "129"],
+    ["Home nursing care", "925", "2,243", "388,838", "32"],
+    ["Surgery", "501", "1,795", "31,537", "116"],
+    ["Neurology", "209", "1,425", "7,678", "55"],
+    ["Pediatrics (outpatient)", "301", "1,371", "29,784", "68"],
+    ["Endocrinology", "104", "951", "16,606", "55"],
+    ["Pediatrics (inpatient/hospital)", "3F1", "629", "2,194", "13"],
+    ["Nephrology", "108", "497", "3,988", "41"],
+    ["General pediatrics (PLDD)", "002", "189", "1,494", "47"]
+  ]
+}

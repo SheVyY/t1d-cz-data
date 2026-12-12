@@ -7,6 +7,7 @@ import { test } from "node:test";
 import {
   buildChartTable,
   chartTableToCsv,
+  chartTableToWebTable,
   collectLabelTexts,
   labelNumbers,
   missingLabelNumbers,
@@ -132,6 +133,28 @@ test("buildChartTable keeps one copy when every panel shows the same rows", () =
   assert.equal(table.rows.length, 2);
 });
 
+test("chartTableToWebTable keeps the tooltip text: years and codes ungrouped, % in the header", () => {
+  const table = buildChartTable(
+    scene(
+      mark("layer_0_marks", [
+        { Rok: "2025", "Kód VZP": "5018789", Pacienti: `68${NBSP}109`, Podíl: `55,7${NBSP}%` },
+        { Rok: "2024", "Kód VZP": "5018790", Pacienti: "−12", Podíl: "skryto (< 5)" },
+        { Rok: "2023", "Kód VZP": "5018791", Pacienti: "3" },
+      ])
+    ),
+    "cs"
+  );
+  assert.deepEqual(chartTableToWebTable(table), {
+    columns: ["Rok", "Kód VZP", "Pacienti", "Podíl (%)"],
+    numeric: [true, true, true, true],
+    rows: [
+      ["2023", "5018791", "3", ""],
+      ["2024", "5018790", "−12", "skryto (< 5)"],
+      ["2025", "5018789", `68${NBSP}109`, "55,7"],
+    ],
+  });
+});
+
 test("labelNumbers keeps stated values and skips ranges, open ends and names", () => {
   const values = (text: string, lang: "cs" | "en" = "cs") =>
     labelNumbers(text, lang).map((n) => n.value);
@@ -149,6 +172,7 @@ test("missingLabelNumbers checks each label at its own precision", () => {
   const table: ChartTable = {
     columns: ["Věk", "Hodnota"],
     rows: [{ Věk: "40-49", Hodnota: 2.68 }],
+    shown: [{ Věk: "40-49", Hodnota: "2,68" }],
   };
   assert.deepEqual(missingLabelNumbers(["2,7 mld.", "2,68", "40 let"], table, "cs"), []);
   assert.deepEqual(missingLabelNumbers(["2,6 mld."], table, "cs"), ['2.6 in "2,6 mld."']);
@@ -180,6 +204,7 @@ function toTable({ header, rows }: CsvFile): ChartTable {
   return {
     columns: header,
     rows: rows.map((row) => Object.fromEntries(header.map((h, i) => [h, cell(row[i] ?? "")]))),
+    shown: rows.map((row) => Object.fromEntries(header.map((h, i) => [h, row[i] ?? ""]))),
   };
 }
 
@@ -271,6 +296,37 @@ test("every number printed in a chart can be found in its CSV", async () => {
       const table = toTable(await readCsv(path.join(VIS_DIR, data, `${id}.csv`)));
       const labels = svgLabels(await readFile(path.join(VIS_DIR, svg, `${id}.svg`), "utf8"));
       assert.deepEqual(missingLabelNumbers(labels, table, lang), [], `${lang} ${id}`);
+    }
+  }
+});
+
+test("every chart CSV has a web table with the same rows, as the tooltips print them", async () => {
+  for (const { lang, data } of LANGS) {
+    for (const file of specFiles) {
+      const id = file.replace(/\.vl\.json$/, "");
+      const csv = await readCsv(path.join(VIS_DIR, data, `${id}.csv`));
+      const web = JSON.parse(await readFile(path.join(VIS_DIR, data, `${id}.json`), "utf8")) as {
+        columns: string[];
+        numeric: boolean[];
+        rows: string[][];
+      };
+      assert.deepEqual(web.columns, csv.header, `${id} (${lang}): web table columns differ`);
+      assert.equal(web.numeric.length, csv.header.length, `${id} (${lang}): numeric flags`);
+      assert.equal(web.rows.length, csv.rows.length, `${id} (${lang}): web table rows differ`);
+      web.rows.forEach((cells, r) => {
+        cells.forEach((text, c) => {
+          const raw = csv.rows[r]?.[c] ?? "";
+          const where = `${id} (${lang}) row ${r + 1} "${web.columns[c]}"`;
+          if (!/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(raw)) {
+            assert.equal(text, raw, `${where}: text differs from the CSV`);
+            return;
+          }
+          assert.ok(web.numeric[c], `${where}: number in a column not marked numeric`);
+          const shown = parseDisplayedNumber(text, lang);
+          assert.ok(shown, `${where}: "${text}" is not a number`);
+          assert.equal(shown.value, Number(raw), `${where}: "${text}" is not ${raw}`);
+        });
+      });
     }
   }
 });
