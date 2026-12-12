@@ -1,9 +1,8 @@
-// Automated Playwright visual, mobile/tablet, WebKit, dark-mode, PNG export, and WCAG 2.2 AA audit (#33).
+// Automated Playwright visual, mobile/tablet, WebKit, dark-mode, PNG export, WCAG 2.2 AA and layout-shift audit (#33).
 // Flags (--preset pr, --pages, --browsers, --widths, --schemes, --site-checks) narrow the matrix; none runs all of it.
 // Runs locally (`pnpm audit:web`) or in `.github/workflows/web-qa.yml` against an ephemeral server.
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
-import http from "node:http";
 import path from "node:path";
 import { loadPlaywright } from "../src/playwright-loader.ts";
 import { DATASET_SCHEMAS } from "../src/schemas.ts";
@@ -27,21 +26,11 @@ import {
 import type { BrowserEnv } from "./web-audit/audit-web-snap.ts";
 import { parseAuditOptions, planAudit, siteChecksRun } from "./web-audit/audit-web-options.ts";
 import { runAnchorJumpChecks } from "./web-audit/audit-web-anchors.ts";
+import { runLayoutShiftChecks } from "./web-audit/audit-web-cls.ts";
 import { runWave2DeepLinkChecks } from "./web-audit/audit-web-deeplinks.ts";
+import { startStaticServer } from "./web-audit/static-server.ts";
 
 const ROOT = process.cwd();
-const MIME: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "application/javascript; charset=utf-8",
-  ".mjs": "application/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".csv": "text/csv; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".xml": "application/xml",
-  ".woff2": "font/woff2",
-};
 
 type PlaywrightModule = {
   chromium: AuditBrowserType;
@@ -106,34 +95,6 @@ async function loadAuditCounts(): Promise<AuditCounts> {
     sampleSensorCode: sampleSensor.vzp_code,
     sampleSensorName: sampleSensor.name,
   };
-}
-
-async function startStaticServer(): Promise<{ server: http.Server; baseUrl: string }> {
-  const server = http.createServer(async (request, res) => {
-    const rawPath = decodeURIComponent((request.url || "/").split("?")[0] ?? "/");
-    let rel = rawPath === "/" ? "docs/index.html" : rawPath.replace(/^\/+/, "");
-    if (rel.endsWith("/")) rel = `${rel}index.html`;
-    const full = path.resolve(ROOT, rel);
-    if (!full.startsWith(`${path.resolve(ROOT)}${path.sep}`)) {
-      res.writeHead(403);
-      res.end("Forbidden");
-      return;
-    }
-    try {
-      const data = await readFile(full);
-      res.writeHead(200, {
-        "Content-Type": MIME[path.extname(full)] ?? "application/octet-stream",
-      });
-      res.end(data);
-    } catch {
-      res.writeHead(404);
-      res.end("Not found");
-    }
-  });
-  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const addr = server.address();
-  if (!addr || typeof addr === "string") throw new Error("Nepodařilo se otevřít lokální port.");
-  return { server, baseUrl: `http://127.0.0.1:${addr.port}` };
 }
 
 async function auditTargetViewport(
@@ -238,7 +199,7 @@ async function main() {
       "[audit:web] WARN: @axe-core/playwright not found, skipping axe WCAG 2.2 AA check"
     );
   }
-  const { server, baseUrl } = await startStaticServer();
+  const { server, baseUrl } = await startStaticServer(ROOT);
 
   const chromiumPlan = planAudit("chromium", opts);
   const webkitPlan = planAudit("webkit", opts);
@@ -263,6 +224,7 @@ async function main() {
       if (siteChecksRun(opts)) {
         await runWave2DeepLinkChecks(chromiumBrowser, baseUrl, counts);
         await runAnchorJumpChecks(chromiumBrowser, baseUrl);
+        await runLayoutShiftChecks(chromium, baseUrl, ROOT);
       }
     } finally {
       await chromiumBrowser.close();

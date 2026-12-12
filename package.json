@@ -28,6 +28,7 @@
     "check-types": "tsc --noEmit && tsc -p tsconfig.edge.json",
     "audit:raw": "node scripts/audit-raw.ts && node scripts/audit-raw-strict.ts",
     "audit:web": "node scripts/audit-web.ts",
+    "fonts:fit": "node scripts/font-fit.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "knip": "knip",

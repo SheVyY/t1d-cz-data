@@ -87,7 +87,7 @@ export type AuditPage = {
 };
 
 export type AuditBrowserType = {
-  launch: () => Promise<{
+  launch: (opts?: { args?: string[] }) => Promise<{
     newContext: (opts: {
       viewport: { width: number; height: number };
       hasTouch?: boolean;
