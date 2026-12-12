@@ -1523,6 +1523,148 @@ table {
   height: 16px;
 }
 
+/* Chart / table switch (#60), sitting on the chart it switches. It is in the page from the start
+   and shows only with scripts (theme-init.js sets .js before first paint), so it never pushes the
+   chart down and never sits dead without scripts. Same look as the explorer's view tabs. */
+.chart-views {
+  display: none;
+}
+
+.js .chart-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -6px 0 12px;
+}
+
+.chart-view-switch {
+  display: inline-flex;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.chart-view-btn {
+  appearance: none;
+  min-height: 32px;
+  padding: 5px 14px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.chart-view-btn:last-child {
+  border-right: 0;
+}
+
+/* The switch clips its corners, so the focus ring is drawn inside the button. */
+.chart-view-btn:focus-visible {
+  outline-offset: -4px;
+}
+
+.chart-view-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.chart-view-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.chart-stage[data-view="table"] .chart-mount,
+.chart-stage[data-view="table"] .chart-readout,
+.chart-table[hidden] {
+  display: none;
+}
+
+/* Long tables scroll inside the chart frame: the header row and the first column stay in view. */
+.chart-table-scroll {
+  max-height: min(70vh, 560px);
+  overflow: auto;
+}
+
+.chart-table-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Natural width, at least the frame's: a table wider than the frame scrolls sideways instead of
+   squeezing its labels into tall columns. Separate borders keep the header line on screen. */
+.chart-table table {
+  width: max-content;
+  min-width: 100%;
+  margin-top: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.chart-table-label {
+  display: inline-block;
+  max-width: 16ch;
+  white-space: normal;
+}
+
+.chart-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  vertical-align: bottom;
+  border-bottom-color: var(--rule-strong);
+}
+
+.chart-table tbody th {
+  font-weight: 500;
+  background: var(--surface);
+}
+
+.chart-table thead th:first-child,
+.chart-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: inset -1px 0 0 var(--rule);
+}
+
+/* Row names get more room than column names, but never most of a phone screen. */
+.chart-table thead th:first-child .chart-table-label,
+.chart-table tbody th .chart-table-label {
+  max-width: min(28ch, 40vw);
+}
+
+.chart-table thead th:first-child {
+  z-index: 3;
+}
+
+.chart-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.chart-table-note {
+  margin: 0;
+  padding: 16px 2px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
 .chart-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1585,6 +1727,10 @@ table {
   }
   .finding-jump {
     margin-left: -8px;
+  }
+  .chart-view-btn {
+    min-height: 44px;
+    padding: 9px 16px;
   }
 }
 
@@ -5830,6 +5976,11 @@ dialog.mobile-sheet::backdrop {
     background: transparent;
     color: Highlight;
   }
+  .chart-view-btn[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
   .btn-primary,
   .btn-secondary,
   .rex-btn,
@@ -5872,6 +6023,7 @@ dialog.mobile-sheet::backdrop {
   .catalog-filter-bar,
   .catalog-tabs,
   .chart-readout,
+  .chart-views,
   .chart-tabs,
   .category-tabs,
   .filter-bar,

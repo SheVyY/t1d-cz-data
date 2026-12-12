@@ -6,3 +6,6 @@ try {
 } catch (e) {
   // Storage blocked: the site follows the device.
 }
+// Controls that only work with scripts (the chart/table switch) show from the first paint, so
+// they never push the chart down later and never sit dead on a page without scripts.
+document.documentElement.classList.add("js");

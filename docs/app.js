@@ -18,6 +18,7 @@ import {
 } from "./chart-responsive.mjs";
 import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
+import { initChartTables } from "./chart-table.mjs";
 import { renderCgmCopayAnswer, renderCoverageSummary } from "./coverage-view.mjs";
 import {
   enrichDistrictRows,
@@ -157,6 +158,12 @@ initMobileShell({ isEn: IS_EN, rootPrefix: ROOT_PREFIX, announceStatus });
 initMobileText({ isEn: IS_EN });
 const citationModal = initCitationModal({ isEn: IS_EN, announceStatus });
 const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
+// The table view needs no Vega: it is also the way to the numbers when a chart fails to draw.
+// A chart embedded while hidden got no width, so showing it again re-embeds it at its real width.
+initChartTables(document.getElementById("charts-panel") || document, {
+  isEn: IS_EN,
+  onChartShown: () => scheduleChartReembed(),
+});
 
 // Progressive OWID/Lancet figure numbering (Obr. 1..25 / Fig. 1..25) and GitHub spec/methodology links.
 (function enhanceChartFigures() {
