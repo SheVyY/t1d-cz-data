@@ -15,6 +15,7 @@ import {
   attachChartTapReadout,
   buildVegaEmbedOpts,
   fitSvgTextsToViewport,
+  labelChartSvg,
 } from "./chart-responsive.mjs";
 import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
@@ -319,15 +320,6 @@ async function resolveSpecForStrictCsp(spec) {
     );
   }
   return clone;
-}
-
-// Screen readers announce each chart as one image named by its spec description.
-function labelChartSvg(mount, spec) {
-  const svg = mount?.querySelector("svg");
-  const name = typeof spec?.description === "string" ? spec.description.trim() : "";
-  if (!svg || !name) return;
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", name);
 }
 
 // Draws one chart into `mount` at `mountWidth`. The page and the enlarged view share it; only the

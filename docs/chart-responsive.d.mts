@@ -13,3 +13,4 @@ export function adaptChartSpecForViewport(
 export function growRowsAfterRender(view: any, spec: any): Promise<boolean>;
 export function concatOverflowPx(view: any, spec: any, mountWidth: number): number;
 export function narrowConcatPanels(spec: any, excess: number): any;
+export function labelChartSvg(mount: any, spec: any): void;

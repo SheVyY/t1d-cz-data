@@ -561,3 +561,16 @@ export function narrowConcatPanels(spec, excess) {
     ),
   };
 }
+
+/**
+ * Screen readers announce each drawn chart as one image named by its spec description.
+ * @param {any} mount the element the chart was drawn into
+ * @param {any} spec the source spec (reads description)
+ */
+export function labelChartSvg(mount, spec) {
+  const svg = mount?.querySelector?.("svg");
+  const name = typeof spec?.description === "string" ? spec.description.trim() : "";
+  if (!svg || !name) return;
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", name);
+}
