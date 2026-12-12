@@ -23,6 +23,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 - **Zdroj v obsahu sešitu zvlášť:** úvodní list má sloupce Název tabulky a Zdroj, takže jde tabulky řadit a filtrovat podle zdroje.
 - **Inzuliny podle věku v přehledovém sešitu:** přehled má nově i list z `t1d-insulins-by-age`. Podle věku, ne podle diagnózy `E10`, protože e-recept u většiny pacientů diagnózu neuvádí.
 - **MCP server mimo veřejnou dokumentaci (Issue #17):** README, metodika, portál a náhledové obrázky už MCP server nenabízejí. Veřejný server vznikne, pokud o něj bude zájem. Kód v `workers/mcp/` zůstává, ale není nasazený. Zastaralé počty „42 tabulek“ a „44 listů“ v portálu jsou pryč.
+- **Neuvedené bydliště bez „mimo ČR“ (Issue #34):** kraj `CZ099` a okres `CZ0999` mají popisek „Neuvedeno“ místo „Neuvedeno / mimo ČR“. ÚZIS k těmto kódům popis nedává a nic ve zdrojích neříká, že jde o bydliště v zahraničí. Týká se sloupce `region_name` v tabulkách `t1d-ndr-by-region`, `t1d-ndr-by-region-sex` a `t1d-hospitalizations-by-region`, souboru `codelists.csv` a Excelu. Zveřejněné soubory nový popisek dostanou při příští obnově dat. Kdo filtruje podle názvu, ať filtruje podle `region_code`. Není zlomové.
 
 ### Opraveno
 

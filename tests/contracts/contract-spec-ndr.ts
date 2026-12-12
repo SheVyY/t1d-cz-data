@@ -306,7 +306,7 @@ export const CONTRACT_NDR: readonly FileContract[] = [
     },
     requires: [
       perGroup(3, "sex", ["year", "region_code", "cohort"], "ženy, muži i celkem v každém kraji"),
-      // 14 regions plus CZ099 (residence unknown or abroad), as in `t1d-ndr-by-region`.
+      // 14 regions plus CZ099 (residence not stated), as in `t1d-ndr-by-region`.
       perGroup(
         15,
         "region_code",

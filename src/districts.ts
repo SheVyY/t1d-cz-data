@@ -1,5 +1,7 @@
 // Official Czech LAU-1 district codebook (CSU CIS0101 / UZIS NRPZS NR-01-06):
-// all 77 Czech districts (`CZ0100`-`CZ0806`) plus `CZ0999` for unknown/foreign residence.
+// all 77 Czech districts (`CZ0100`-`CZ0806`) plus `CZ0999` when the source does not state the residence.
+
+import { RESIDENCE_NOT_STATED } from "./regions.ts";
 
 export const CZ_DISTRICTS: Record<string, string> = {
   CZ0100: "Hlavní město Praha",
@@ -79,10 +81,10 @@ export const CZ_DISTRICTS: Record<string, string> = {
   CZ0804: "Nový Jičín",
   CZ0805: "Opava",
   CZ0806: "Ostrava-město",
-  CZ0999: "Neuvedeno / mimo ČR",
+  CZ0999: RESIDENCE_NOT_STATED,
 };
 
 export function districtName(code: string): string {
   const clean = code.trim().toUpperCase();
-  return CZ_DISTRICTS[clean] ?? (clean || "Neuvedeno / mimo ČR");
+  return CZ_DISTRICTS[clean] ?? (clean || RESIDENCE_NOT_STATED);
 }
