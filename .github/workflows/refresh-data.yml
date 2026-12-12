@@ -117,7 +117,7 @@ jobs:
           # The open data PR may already hold newer files than main; reusing main's would roll them back.
           if ! BRANCH=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 20 \
             --json headRefName,isCrossRepository,author \
-            --jq '[.[] | select(.isCrossRepository == false and .author.login == "app/github-actions" and (.headRefName | startswith("data/refresh-")))] | .[0].headRefName // ""'); then
+            --jq '[.[] | select(.isCrossRepository == false and (.author.login | startswith("app/")) and (.headRefName | startswith("data/refresh-")))] | .[0].headRefName // ""'); then
             echo "[reuse] Otevřený datový PR nejde zjistit, obnova počká na server."
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -133,11 +133,25 @@ jobs:
           fi
           node scripts/check-reuse.ts
 
+      - name: Verze Playwright a klíč cache prohlížečů
+        id: pw_config
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
+        uses: ./.github/actions/playwright-config
+
+      - name: Obnovit prohlížeč Playwright z cache (pokud existuje)
+        if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.pw_config.outputs.cache-key }}
+
       - name: Instalace Playwright Chromium pro generování OG karet (/tmp/pw)
         if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
+        env:
+          PLAYWRIGHT_VERSION: ${{ steps.pw_config.outputs.version }}
         run: |
           mkdir -p /tmp/pw
-          npm --prefix /tmp/pw install --no-save --ignore-scripts playwright@1.65.2
+          npm --prefix /tmp/pw install --no-save --ignore-scripts "playwright@${PLAYWRIGHT_VERSION}"
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
 
       - name: Stáhnout změněné zdroje a přepočítat data
@@ -204,24 +218,34 @@ jobs:
             reports/
             visualizations/svg/
             visualizations/en/
+            visualizations/data/
             visualizations/README.md
             README.md
             README.en.md
             SOURCES.md
             METHODOLOGY.md
             LEGAL.md
+            LEGAL.en.md
+            GLOSSARY.md
+            GLOSSARY.en.md
             DATA_CARD.md
             DATA_CARD.en.md
             DATA_CHANGELOG.md
             CHANGELOG.md
             AGENTS.md
             CONTRIBUTING.md
+            CONTRIBUTING.en.md
             .zenodo.json
             CITATION.cff
+            docs/README.md
             docs/index.html
+            docs/pomucky.html
+            docs/okresy.html
             docs/metodika.html
             docs/og.png
             docs/en/index.html
+            docs/en/devices.html
+            docs/en/districts.html
             docs/en/methodology.html
             docs/en/og.png
             docs/pro-lekare.md
@@ -230,6 +254,8 @@ jobs:
             docs/en/for-journalists.md
             docs/llms.txt
             docs/vzp-feed.xml
+            docs/catalog-previews.json
+            docs/mobile-shell.mjs
             parity-drift.txt
             refresh-body.md
 
@@ -253,9 +279,21 @@ jobs:
           name: data-refresh-outputs
           path: /tmp/refresh-out
 
+      # Optional minimal GitHub App token (#2): when REFRESH_APP_CLIENT_ID + REFRESH_APP_PRIVATE_KEY
+      # are configured, the automated data PR triggers CI / CodeQL / Web QA without admin bypass.
+      - name: Získat token GitHub App pro spuštění CI na datovém PR (pokud je nastavená)
+        id: app_token
+        if: vars.REFRESH_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.REFRESH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.REFRESH_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Vytvořit nebo aktualizovat Pull Request (bez zdvojování)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token || secrets.GITHUB_TOKEN }}
           NEEDS_NARRATIVE: ${{ needs.build.outputs.needs_narrative_update }}
           NEEDS_REVIEW: ${{ needs.build.outputs.needs_review }}
           STALE_SOURCES: ${{ needs.build.outputs.stale_sources }}
@@ -266,7 +304,7 @@ jobs:
 
           EXISTING_BRANCH=$(gh pr list --state open --label "data-refresh" --limit 20 \
             --json headRefName,isCrossRepository,author \
-            --jq '[.[] | select(.isCrossRepository == false and .author.login == "app/github-actions" and (.headRefName | startswith("data/refresh-")))] | .[0].headRefName // ""')
+            --jq '[.[] | select(.isCrossRepository == false and (.author.login | startswith("app/")) and (.headRefName | startswith("data/refresh-")))] | .[0].headRefName // ""')
           HAS_HUMAN_COMMITS="false"
           HUMAN_FILES=""
           if [ -n "$EXISTING_BRANCH" ]; then
@@ -315,7 +353,7 @@ jobs:
             PR_BODY=$(printf "%s\n\nTyto soubory mají na větvi ruční úpravy, proto zůstaly beze změny. Nová čísla do nich dostane až lokální \`pnpm build:data\`:\n\n%b" "$PR_BODY" "$KEPT_FILES")
           fi
 
-          git add data/ reports/ visualizations/svg/ visualizations/en/ visualizations/README.md README.md README.en.md SOURCES.md METHODOLOGY.md LEGAL.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md CHANGELOG.md AGENTS.md CONTRIBUTING.md .zenodo.json CITATION.cff docs/index.html docs/metodika.html docs/og.png docs/en/index.html docs/en/methodology.html docs/en/og.png docs/pro-lekare.md docs/en/for-clinicians.md docs/pro-novinare.md docs/en/for-journalists.md docs/llms.txt docs/vzp-feed.xml
+          git add data/ reports/ visualizations/svg/ visualizations/en/ visualizations/data/ visualizations/README.md README.md README.en.md SOURCES.md METHODOLOGY.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md CHANGELOG.md AGENTS.md CONTRIBUTING.md CONTRIBUTING.en.md .zenodo.json CITATION.cff docs/README.md docs/index.html docs/pomucky.html docs/okresy.html docs/metodika.html docs/og.png docs/en/index.html docs/en/devices.html docs/en/districts.html docs/en/methodology.html docs/en/og.png docs/pro-lekare.md docs/en/for-clinicians.md docs/pro-novinare.md docs/en/for-journalists.md docs/llms.txt docs/vzp-feed.xml docs/catalog-previews.json docs/mobile-shell.mjs
           if git diff --cached --quiet; then
             echo "Žádné změny k zapsání do commitu."
             exit 0

@@ -31,3 +31,12 @@ if command -v frictionless >/dev/null 2>&1; then
 else
   echo "Upozornění: frictionless není v PATH; lokální kontrola datového balíčku přeskočena (CI ji spustí povinně)." >&2
 fi
+
+if command -v cffconvert >/dev/null 2>&1; then
+  cffconvert --validate >/dev/null || {
+    echo "CITATION.cff neprošel kontrolou schématu CFF. Podrobnosti: pnpm check:citation" >&2
+    exit 1
+  }
+else
+  echo "Upozornění: cffconvert není v PATH; lokální kontrola CITATION.cff přeskočena (CI ji spustí povinně)." >&2
+fi

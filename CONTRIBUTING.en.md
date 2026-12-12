@@ -38,7 +38,7 @@ pnpm validate       # tests + coverage floor + TypeScript + Prettier + knip (abo
 - **When you add or move a chart:** list it in `visualizations/charts.json` (topic, chart form and why) and run `pnpm sync:docs`. The table in `visualizations/README.md` and the tab counts on the website are generated from it. A new chart takes the next free number.
 - **Live check of laws and external facts:** run `pnpm verify:sources` (it checks the current wording and the cited sections on `e-sbirka.gov.cz` and EUR-Lex, and the content of key external pages).
 - **Secret scan:** if you have `gitleaks` installed, you can run `pnpm scan:secrets` (optional; CI always runs it).
-- **Workflow and data package checks:** if you have `actionlint`, `shellcheck`, `zizmor` and `frictionless` installed, run `pnpm lint:actions` and `pnpm check:datapackage` (optional; the pre-push hook runs them on its own, CI always runs them). You can install them with, for example, `brew install actionlint shellcheck`, `uv tool install zizmor` and `uv tool install frictionless`.
+- **Workflow, data package, and citation checks:** if you have `actionlint`, `shellcheck`, `zizmor`, `frictionless`, and `cffconvert` installed, run `pnpm lint:actions`, `pnpm check:datapackage`, and `pnpm check:citation` (optional; the pre-push hook runs them on its own, CI always runs them). You can install them with, for example, `brew install actionlint shellcheck`, `uv tool install zizmor`, `uv tool install frictionless`, and `uv tool install cffconvert`.
 
 > **Note on issue history:** Issue and Pull Request numbers up to `#29` cited in older `CHANGELOG.md`, `DATA_CHANGELOG.md`, and documentation entries refer to private pre-release history before public release `v1.0.0`.
 
