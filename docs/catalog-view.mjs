@@ -8,7 +8,7 @@ import {
   fmtRowsCount,
   sdcLabelFor,
 } from "./catalog-inspector.mjs";
-import { makeCloseSvg } from "./districts-detail-parts.mjs";
+import { makeCloseSvg } from "./sheet-close-icon.mjs";
 
 export function initCatalogExplorer({
   rootPrefix = "..",

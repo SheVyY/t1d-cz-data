@@ -1,7 +1,7 @@
 // Enlarged view of one chart in a full-screen <dialog>. Dense charts keep their desktop layout:
 // the chart is drawn once at a fixed width and scaled to the screen, so its text grows with it,
 // and a phone pans the chart instead of squeezing it. Rotating only rescales, it never redraws.
-import { makeCloseSvg } from "./districts-detail-parts.mjs";
+import { makeCloseSvg } from "./sheet-close-icon.mjs";
 
 export const ZOOM_LAYOUT_WIDTH = 760;
 export const ZOOM_MIN_LAYOUT = 600;
