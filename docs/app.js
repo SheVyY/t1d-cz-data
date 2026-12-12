@@ -23,6 +23,15 @@ import { initChartTables } from "./chart-table.mjs";
 import { initChartZoom } from "./chart-zoom.mjs";
 import { renderCgmCopayAnswer, renderCoverageSummary } from "./coverage-view.mjs";
 import {
+  buildDeviceShareUrl,
+  isValidVzpCode,
+  MAX_COMPARE_DEVICES,
+  parseDeviceUrlState,
+  renderDeviceCompareTray,
+  toggleCompareCode,
+  writeDeviceUrlState,
+} from "./devices-compare.mjs";
+import {
   enrichDistrictRows,
   isDistrictSheetOpen,
   openDistrictSheet,
@@ -66,6 +75,7 @@ import {
   revealTablist,
 } from "./mobile-views.mjs";
 import { replacePageUrl } from "./page-url.mjs";
+import { openDistrictPrintProfile } from "./print-profile.mjs";
 import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
 
 const IS_EN = (document.documentElement.getAttribute("lang") || "").toLowerCase().startsWith("en");
@@ -815,8 +825,11 @@ for (const btn of document.querySelectorAll(".cite-btn")) {
 
 // 3. Load live VZP 2026 Group 05 table (CGM sensors, transmitters/receivers, insulin pumps)
 let allVzpRows = [];
+let allVzpChangelogRows = [];
 let vzpLoaded = false;
 let vzpSort = { key: "reimbursement_group", dir: "asc" };
+let vzpCompareCodes = [];
+let vzpFocusedCode = "";
 
 const VZP_CATEGORY_NOUNS = IS_EN
   ? {
@@ -876,6 +889,114 @@ function selectSensorInCalculator(vzpCode) {
   }
 }
 
+function syncVzpCompareUrl() {
+  replacePageUrl((params) =>
+    writeDeviceUrlState(params, {
+      focusedCode: vzpFocusedCode,
+      compareCodes: vzpCompareCodes,
+      locale: LOCALE,
+    })
+  );
+}
+
+function copyVzpShareUrl(urlText, btnEl, statusMsg) {
+  if (!urlText) return;
+  const orig = btnEl ? btnEl.textContent : "";
+  const done = () => {
+    if (btnEl) {
+      btnEl.textContent = IS_EN ? "Copied" : "Zkopírováno";
+      setTimeout(() => {
+        btnEl.textContent = orig;
+      }, 1600);
+    }
+    announceStatus(statusMsg);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(urlText).then(done, () => {
+      window.prompt(IS_EN ? "Copy device link:" : "Zkopírujte odkaz na pomůcku:", urlText);
+    });
+  } else {
+    window.prompt(IS_EN ? "Copy device link:" : "Zkopírujte odkaz na pomůcku:", urlText);
+  }
+}
+
+function copySingleVzpDeviceLink(code, btnEl) {
+  if (!isValidVzpCode(code)) return;
+  const urlText = buildDeviceShareUrl(window.location.href, { code, locale: LOCALE });
+  copyVzpShareUrl(
+    urlText,
+    btnEl,
+    IS_EN
+      ? "Direct link to VZP code " + code + " copied."
+      : "Přímý odkaz na kód VZP " + code + " zkopírován do schránky."
+  );
+}
+
+function renderVzpCompare() {
+  const tray = document.getElementById("vzp-compare-tray");
+  if (!tray || !vzpLoaded) return;
+  const byCode = new Map(allVzpRows.map((r) => [r.vzp_code, r]));
+  const selectedDevices = vzpCompareCodes.map((c) => byCode.get(c)).filter(Boolean);
+  renderDeviceCompareTray({
+    container: tray,
+    devices: selectedDevices,
+    changelogRows: allVzpChangelogRows,
+    locale: LOCALE,
+    onRemove: (code) => handleToggleVzpCompare(code),
+    onClear: () => {
+      vzpCompareCodes = [];
+      vzpFocusedCode = "";
+      syncVzpCompareUrl();
+      renderVzpCompare();
+      renderVzpRows();
+      announceStatus(IS_EN ? "Comparison cleared." : "Srovnání pomůcek vymazáno.");
+    },
+    onCopyCompareLink: (btnEl) => {
+      const urlText = buildDeviceShareUrl(window.location.href, {
+        compareCodes: vzpCompareCodes,
+        locale: LOCALE,
+      });
+      copyVzpShareUrl(
+        urlText,
+        btnEl,
+        IS_EN
+          ? "Comparison link copied to clipboard."
+          : "Odkaz na srovnání pomůcek zkopírován do schránky."
+      );
+    },
+    onSelectForCalc: selectSensorInCalculator,
+  });
+}
+
+function handleToggleVzpCompare(code) {
+  const res = toggleCompareCode(vzpCompareCodes, code, MAX_COMPARE_DEVICES);
+  if (res.limitReached) {
+    announceStatus(
+      IS_EN
+        ? "Maximum of 3 devices can be compared at once."
+        : "Lze porovnat nejvýše 3 pomůcky najednou."
+    );
+    return;
+  }
+  if (!res.changed) return;
+  vzpCompareCodes = res.codes;
+  if (res.action === "removed" && vzpFocusedCode === code) {
+    vzpFocusedCode = "";
+  }
+  syncVzpCompareUrl();
+  renderVzpCompare();
+  renderVzpRows();
+  announceStatus(
+    res.action === "added"
+      ? IS_EN
+        ? "Added VZP code " + code + " to comparison (" + vzpCompareCodes.length + "/3)."
+        : "Kód VZP " + code + " přidán do srovnání (" + vzpCompareCodes.length + "/3)."
+      : IS_EN
+        ? "Removed VZP code " + code + " from comparison."
+        : "Kód VZP " + code + " odebrán ze srovnání."
+  );
+}
+
 function renderVzpRows() {
   const tbody = document.getElementById("vzp-cgm-body");
   if (!tbody) return;
@@ -916,6 +1037,11 @@ function renderVzpRows() {
     fmtCzk,
     formatVzpLimitOrTerm,
     onSelectForCalc: selectSensorInCalculator,
+    compareCodes: vzpCompareCodes,
+    focusedCode: vzpFocusedCode,
+    maxCompare: MAX_COMPARE_DEVICES,
+    onToggleCompare: handleToggleVzpCompare,
+    onCopyDeviceLink: copySingleVzpDeviceLink,
     announceStatus,
   });
   if (filtered.length === 0) {
@@ -930,6 +1056,8 @@ function renderVzpRows() {
   tbody.replaceChildren();
   for (const s of filtered) {
     const tr = document.createElement("tr");
+    if (s.vzp_code) tr.setAttribute("data-vzp-code", s.vzp_code);
+    if (vzpFocusedCode && s.vzp_code === vzpFocusedCode) tr.className = "is-focused-device";
 
     // 1. Name + supplement first so readers scan product names immediately (especially on mobile)
     const tdName = document.createElement("td");
@@ -944,14 +1072,49 @@ function renderVzpRows() {
       subSpan.textContent = displayItem.supplement;
       tdName.appendChild(subSpan);
     }
+    const rowActions = document.createElement("div");
+    rowActions.className = "vzp-row-actions";
     if (s.category === "cgm_sensor") {
       const calcBtn = document.createElement("button");
       calcBtn.type = "button";
       calcBtn.className = "row-calc-btn";
       calcBtn.textContent = IS_EN ? "Calculate annual cap →" : "Spočítat roční limit →";
       calcBtn.addEventListener("click", () => selectSensorInCalculator(s.vzp_code));
-      tdName.appendChild(calcBtn);
+      rowActions.appendChild(calcBtn);
     }
+    if (isValidVzpCode(s.vzp_code)) {
+      const isCompared = vzpCompareCodes.includes(s.vzp_code);
+      const atLimit = !isCompared && vzpCompareCodes.length >= MAX_COMPARE_DEVICES;
+      const cmpBtn = document.createElement("button");
+      cmpBtn.type = "button";
+      cmpBtn.className = isCompared ? "row-action-btn is-active" : "row-action-btn";
+      cmpBtn.setAttribute("data-compare-code", s.vzp_code);
+      cmpBtn.setAttribute("aria-pressed", isCompared ? "true" : "false");
+      cmpBtn.disabled = atLimit;
+      if (atLimit) {
+        cmpBtn.title = IS_EN
+          ? "Up to 3 devices can be compared at once"
+          : "Lze porovnat nejvýše 3 pomůcky najednou";
+      }
+      cmpBtn.textContent = isCompared
+        ? IS_EN
+          ? "Comparing"
+          : "Ve srovnání"
+        : IS_EN
+          ? "+ Compare"
+          : "+ Porovnat";
+      cmpBtn.addEventListener("click", () => handleToggleVzpCompare(s.vzp_code));
+
+      const linkBtn = document.createElement("button");
+      linkBtn.type = "button";
+      linkBtn.className = "row-action-btn";
+      linkBtn.setAttribute("data-link-code", s.vzp_code);
+      linkBtn.textContent = IS_EN ? "Link" : "Odkaz";
+      linkBtn.addEventListener("click", () => copySingleVzpDeviceLink(s.vzp_code, linkBtn));
+
+      rowActions.append(cmpBtn, linkBtn);
+    }
+    if (rowActions.childNodes.length > 0) tdName.appendChild(rowActions);
     tr.appendChild(tdName);
 
     // 2. VZP code
@@ -1490,8 +1653,34 @@ if (
       } catch (err) {
         console.error(err);
       }
-      renderVzpRows();
+      const validCodes = new Set(allVzpRows.map((r) => r.vzp_code).filter(Boolean));
+      const urlDev = parseDeviceUrlState(new URLSearchParams(window.location.search), validCodes);
+      vzpFocusedCode = urlDev.focusedCode;
+      vzpCompareCodes = urlDev.compareCodes;
+      let targetCat = urlDev.category;
+      if (!targetCat && vzpFocusedCode) {
+        const matchedDev = allVzpRows.find((r) => r.vzp_code === vzpFocusedCode);
+        if (
+          matchedDev &&
+          ["cgm_sensor", "cgm_transmitter_receiver", "insulin_pump"].includes(matchedDev.category)
+        ) {
+          targetCat = matchedDev.category;
+        }
+      }
+      if (targetCat && targetCat !== activeVzpCategory) {
+        selectVzpCategory(targetCat, { announce: false, reveal: false });
+      } else {
+        renderVzpRows();
+      }
+      renderVzpCompare();
       populateCgmCalculator();
+      if (vzpFocusedCode) {
+        const tray = document.getElementById("vzp-compare-tray");
+        if (tray && !tray.hidden && typeof tray.scrollIntoView === "function") {
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          tray.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+        }
+      }
     })
     .catch(() => {
       const tbody = document.getElementById("vzp-cgm-body");
@@ -1515,6 +1704,10 @@ if (
 
 // 4. Load interactive 77-district Czech explorer (NDR + NRPZS clinics + NR-04-46 commuting + CZSO rates)
 let allDistrictRows = [];
+let rawDistrictTrendRows = [];
+let rawDistrictClinicRows = [];
+let rawDistrictCommutingRows = [];
+let provenanceSnapshotDate = "";
 let lastFilteredDistrictRows = [];
 let districtsLoaded = false;
 let districtSort = { ...DEFAULT_DISTRICT_SORT };
@@ -1641,6 +1834,35 @@ function buildSelectedDistrictNode(code, { hideHeading = false } = {}) {
       },
       onSelectDistrict: (targetCode) => {
         selectDistrictCode(targetCode, { syncUrl: true, openSheetIfMobile: isDistrictSheetOpen() });
+      },
+      onPrintProfile: async (targetCode, btnEl) => {
+        if (!targetCode || !btnEl || btnEl.disabled) return;
+        const orig = btnEl.textContent;
+        btnEl.disabled = true;
+        btnEl.textContent = IS_EN ? "Preparing…" : "Připravuji…";
+        try {
+          await openDistrictPrintProfile({
+            districtCode: targetCode,
+            rootPrefix: ROOT_PREFIX,
+            locale: LOCALE,
+            ndrDistrictRows: allDistrictRows,
+            ndrTrendRows: rawDistrictTrendRows,
+            clinicDistrictRows: rawDistrictClinicRows,
+            commutingRows: rawDistrictCommutingRows,
+            snapshotDate: provenanceSnapshotDate,
+            announceStatus,
+          });
+        } catch (err) {
+          console.error(err);
+          announceStatus(
+            IS_EN
+              ? "Could not prepare the printable district profile."
+              : "Tiskový profil okresu se nepodařilo připravit."
+          );
+        } finally {
+          btnEl.textContent = orig;
+          btnEl.disabled = false;
+        }
       },
       hideHeading,
     }),
@@ -1990,6 +2212,9 @@ if (document.getElementById("district-body")) {
         commutingDist.rows || [],
         ratesDist.rows || []
       );
+      rawDistrictTrendRows = trendRows;
+      rawDistrictClinicRows = clinicsDist.rows || [];
+      rawDistrictCommutingRows = commutingDist.rows || [];
       allDistrictRows = enriched.rows;
       districtCzRates = enriched.czRates;
       districtCommutingYear = enriched.commutingYear || 2025;
@@ -2093,6 +2318,7 @@ if (
       return r.json();
     })
     .then((prov) => {
+      if (prov.generatedAt) provenanceSnapshotDate = String(prov.generatedAt).slice(0, 10);
       const strip = document.getElementById("meta-date");
       if (strip && prov.generatedAt) {
         strip.textContent = IS_EN
@@ -2196,7 +2422,9 @@ if (document.getElementById("vzp-changelog-body")) {
     .then((data) => {
       const tbody = document.getElementById("vzp-changelog-body");
       if (!tbody) return;
-      const rows = Array.isArray(data.rows) ? data.rows.slice(0, 60) : [];
+      allVzpChangelogRows = Array.isArray(data.rows) ? data.rows : [];
+      renderVzpCompare();
+      const rows = allVzpChangelogRows.slice(0, 60);
       const headingEl = document.getElementById("vzp-historie-heading");
       if (headingEl && rows.length > 0) {
         const latestDate = rows[0]?.effective_date || "";
