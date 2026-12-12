@@ -5,11 +5,13 @@ import { toCsv } from "./csv.ts";
 
 export type ChartLang = "cs" | "en";
 export type ChartCell = string | number;
-/** `shown` repeats each row as the tooltip printed it ("68 109", "2025"), for the web table. */
+/** `shown` repeats each row as the tooltip printed it ("68 109", "2025"), for the web table.
+ * `byPanel` says the first column names the chart panel each row comes from. */
 export type ChartTable = {
   columns: string[];
   rows: Record<string, ChartCell>[];
   shown: Record<string, string>[];
+  byPanel?: boolean;
 };
 
 /** The parts of a Vega scenegraph node this module reads. */
@@ -134,7 +136,7 @@ export function buildChartTable(
     rows.push(record);
     shownRows.push(shownRecord);
   }
-  return { columns, rows, shown: shownRows };
+  return { columns, rows, shown: shownRows, ...(withPanel ? { byPanel: true } : {}) };
 }
 
 type ParsedRow = {
@@ -207,8 +209,14 @@ export function chartTableToCsv(table: ChartTable): string {
 
 /** What the web table under a chart reads (#60): headers as in the CSV, which columns hold
  * numbers (right-aligned there) and every cell as the tooltip printed it, so a year stays "2025",
- * a VZP code is never grouped and "skryto (< 5)" stays words. "%" is said once, in the header. */
-export type ChartWebTable = { columns: string[]; numeric: boolean[]; rows: string[][] };
+ * a VZP code is never grouped and "skryto (< 5)" stays words. "%" is said once, in the header.
+ * `panels` marks a first column naming the chart panel: the page shows one table per panel. */
+export type ChartWebTable = {
+  columns: string[];
+  numeric: boolean[];
+  rows: string[][];
+  panels?: true;
+};
 
 const PERCENT_TAIL = /[\u00a0\u202f ]?%$/;
 
@@ -222,7 +230,7 @@ export function chartTableToWebTable(table: ChartTable): ChartWebTable {
       return typeof table.rows[r]?.[column] === "number" ? text.replace(PERCENT_TAIL, "") : text;
     })
   );
-  return { columns: table.columns, numeric, rows };
+  return { columns: table.columns, numeric, rows, ...(table.byPanel ? { panels: true } : {}) };
 }
 
 /** Text of every data label (text marks), never axis ticks, legends or titles. */

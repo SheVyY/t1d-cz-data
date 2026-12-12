@@ -71,5 +71,6 @@
     ["Případy O24.4 (GDM)", "2023", "O24.4 Z toho s operací", "28", "53", "109"],
     ["Případy O24.4 (GDM)", "2024", "O24.4 Z toho s operací", "48", "59", "115"],
     ["Případy O24.4 (GDM)", "2025", "O24.4 Z toho s operací", "49", "80", "143"]
-  ]
+  ],
+  "panels": true
 }

@@ -21,6 +21,11 @@ export function webTableUrl(csvHref) {
   return String(csvHref).replace(/\.csv$/, ".json");
 }
 
+/** A wrapped heading never breaks "100 000" between its digit groups or "100 tis." before the unit. */
+function keepDigitGroups(text) {
+  return String(text).replace(/(\d) (?=\d{3}(?!\d)|(?:tis|mil|mld)\.|Kč)/g, "$1\u00a0");
+}
+
 function cell(tag, text, numeric) {
   const node = document.createElement(tag);
   if (tag === "th") {
@@ -28,13 +33,70 @@ function cell(tag, text, numeric) {
     // instead of the table squeezing them into tall columns or stretching one column wide.
     const label = document.createElement("span");
     label.className = "chart-table-label";
-    label.textContent = text;
+    label.textContent = keepDigitGroups(text);
     node.appendChild(label);
   } else {
     node.textContent = text;
   }
   if (numeric) node.className = "num";
   return node;
+}
+
+/** One table. A chart part's table shows its name above it; a whole chart's name is in the region. */
+function tableNode({ columns, numeric, rows }, caption, visible) {
+  const table = document.createElement("table");
+  const cap = document.createElement("caption");
+  if (visible) {
+    // The span keeps a long part name inside the frame while a wide table scrolls under it.
+    cap.className = "chart-table-caption";
+    const label = document.createElement("span");
+    label.textContent = keepDigitGroups(caption);
+    cap.appendChild(label);
+  } else {
+    cap.className = "sr-only";
+    cap.textContent = caption;
+  }
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  columns.forEach((name, i) => {
+    const th = cell("th", name, numeric[i]);
+    th.setAttribute("scope", "col");
+    headRow.appendChild(th);
+  });
+  head.appendChild(headRow);
+
+  const body = document.createElement("tbody");
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+    row.forEach((text, i) => {
+      const node = cell(i === 0 ? "th" : "td", text, numeric[i]);
+      if (i === 0) node.setAttribute("scope", "row");
+      tr.appendChild(node);
+    });
+    body.appendChild(tr);
+  }
+  table.append(cap, head, body);
+  return table;
+}
+
+/**
+ * A chart drawn in parts (cases above, share below) gives each part its own table with only the
+ * columns that part fills, instead of one wide table repeating the part name on every row.
+ */
+function panelTables(data) {
+  const parts = new Map();
+  for (const row of data.rows) parts.set(row[0], [...(parts.get(row[0]) ?? []), row]);
+  return [...parts].map(([name, rows]) => {
+    const keep = data.columns
+      .map((_, i) => i)
+      .filter((i) => i > 0 && rows.some((row) => row[i] !== ""));
+    return {
+      name,
+      columns: keep.map((i) => data.columns[i]),
+      numeric: keep.map((i) => data.numeric[i]),
+      rows: rows.map((row) => keep.map((i) => row[i])),
+    };
+  });
 }
 
 /**
@@ -49,32 +111,11 @@ export function renderWebTable(data, { caption, isEn = false }) {
   region.setAttribute("tabindex", "0");
   region.setAttribute("role", "region");
   region.setAttribute("aria-label", `${t.region}: ${caption}`);
-
-  const table = document.createElement("table");
-  const cap = document.createElement("caption");
-  cap.className = "sr-only";
-  cap.textContent = caption;
-  const head = document.createElement("thead");
-  const headRow = document.createElement("tr");
-  data.columns.forEach((name, i) => {
-    const th = cell("th", name, data.numeric[i]);
-    th.setAttribute("scope", "col");
-    headRow.appendChild(th);
-  });
-  head.appendChild(headRow);
-
-  const body = document.createElement("tbody");
-  for (const row of data.rows) {
-    const tr = document.createElement("tr");
-    row.forEach((text, i) => {
-      const node = cell(i === 0 ? "th" : "td", text, data.numeric[i]);
-      if (i === 0) node.setAttribute("scope", "row");
-      tr.appendChild(node);
-    });
-    body.appendChild(tr);
+  if (data.panels) {
+    for (const part of panelTables(data)) region.appendChild(tableNode(part, part.name, true));
+  } else {
+    region.appendChild(tableNode(data, caption, false));
   }
-  table.append(cap, head, body);
-  region.appendChild(table);
   return region;
 }
 

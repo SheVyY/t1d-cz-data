@@ -1591,9 +1591,11 @@ table {
 }
 
 /* Long tables scroll inside the chart frame: the header row and the first column stay in view. */
+/* The container lets a part heading measure the frame (cqw) rather than its wider table. */
 .chart-table-scroll {
   max-height: min(70vh, 560px);
   overflow: auto;
+  container-type: inline-size;
 }
 
 .chart-table-scroll:focus-visible {
@@ -1611,10 +1613,37 @@ table {
   font-size: 13.5px;
 }
 
+.chart-table table + table {
+  margin-top: 28px;
+}
+
+/* A chart part's name heads its table and stays in the frame while the table scrolls sideways. */
+.chart-table-caption {
+  caption-side: top;
+  text-align: left;
+}
+
+.chart-table-caption span {
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  max-width: 100cqw;
+  padding: 0 10px 8px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 .chart-table th,
 .chart-table td {
-  padding: 8px 12px;
+  padding: 8px 10px;
   white-space: nowrap;
+}
+
+.chart-table th:last-child,
+.chart-table td:last-child {
+  padding-right: 12px;
 }
 
 .chart-table-label {

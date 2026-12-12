@@ -142,5 +142,6 @@
     ["Unique patients (team & emergency)", "2023", "901 Clinical psychology", "24"],
     ["Unique patients (team & emergency)", "2024", "901 Clinical psychology", "20"],
     ["Unique patients (team & emergency)", "2025", "901 Clinical psychology", "26"]
-  ]
+  ],
+  "panels": true
 }

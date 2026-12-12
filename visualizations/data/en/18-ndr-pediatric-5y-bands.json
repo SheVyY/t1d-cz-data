@@ -118,5 +118,6 @@
     ["Share with real-time CGM (%)", "2023", "15–19 yrs", "", "", "2,241", "55.69"],
     ["Share with real-time CGM (%)", "2024", "15–19 yrs", "", "", "2,339", "60.28"],
     ["Share with real-time CGM (%)", "2025", "15–19 yrs", "", "", "2,409", "64.43"]
-  ]
+  ],
+  "panels": true
 }

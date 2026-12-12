@@ -80,5 +80,6 @@
     ["Rok bez hrazeného senzoru (%)", "24", "", "", "983", "Ženy", "1,86"],
     ["Rok bez hrazeného senzoru (%)", "25", "", "", "1 120", "Muži", "4,38"],
     ["Rok bez hrazeného senzoru (%)", "25", "", "", "1 017", "Ženy", "2,19"]
-  ]
+  ],
+  "panels": true
 }

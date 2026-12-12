@@ -80,5 +80,6 @@
     ["Next yr without reimbursed sensor (%)", "24", "", "", "983", "Women", "1.86"],
     ["Next yr without reimbursed sensor (%)", "25", "", "", "1,120", "Men", "4.38"],
     ["Next yr without reimbursed sensor (%)", "25", "", "", "1,017", "Women", "2.19"]
-  ]
+  ],
+  "panels": true
 }

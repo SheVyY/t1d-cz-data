@@ -73,6 +73,49 @@ test("renderWebTable names the region in English on the English page", () => {
   assert.equal(region.getAttribute("aria-label"), "Table: Pumps by region");
 });
 
+test("a chart in parts gets one headed table per part with only the columns it fills", () => {
+  const region = renderWebTable(
+    {
+      columns: ["Část grafu", "Rok", "Případy", "Na 100 tis."],
+      numeric: [false, true, true, true],
+      rows: [
+        ["Nové případy", "2024", "626", ""],
+        ["Nové případy", "2025", "643", ""],
+        ["Počet na 100 000 obyvatel", "2025", "", "2,2"],
+      ],
+      panels: true,
+    },
+    { caption: "Hospitalizace" }
+  ) as FakeNode;
+  assert.equal(region.getAttribute("aria-label"), "Tabulka: Hospitalizace");
+  const tables = region.querySelectorAll("table");
+  assert.equal(tables.length, 2, "one table per part, inside one scroll region");
+  assert.deepEqual(
+    tables.map((table) => {
+      const caption = table.querySelector("caption")!;
+      return [
+        caption.className,
+        caption.textContent,
+        table
+          .querySelector("thead")!
+          .querySelectorAll("th")
+          .map((th) => th.textContent),
+        table.querySelectorAll("tr").length - 1,
+      ];
+    }),
+    [
+      ["chart-table-caption", "Nové případy", ["Rok", "Případy"], 2],
+      ["chart-table-caption", "Počet na 100\u00a0000 obyvatel", ["Rok", "Na 100\u00a0tis."], 1],
+    ]
+  );
+  const [year, share] = tables[1]!.querySelector("tbody")!.querySelectorAll("tr")[0]!.children;
+  assert.deepEqual(
+    [year!.tagName, year!.getAttribute("scope"), year!.textContent],
+    ["th", "row", "2025"]
+  );
+  assert.deepEqual([share!.className, share!.textContent], ["num", "2,2"]);
+});
+
 function chartSection(): {
   section: FakeNode;
   stage: FakeNode;

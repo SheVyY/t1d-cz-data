@@ -114,6 +114,9 @@ test("buildChartTable marks percent columns, drops repeats and names chart panel
   ]);
   const csv = chartTableToCsv(table);
   assert.ok(csv.startsWith("﻿Část grafu,Kraj,Podíl (%),Pumpy (%)\n"), csv);
+  // The CSV keeps one flat sheet; the web table says the first column names the part.
+  assert.equal(table.byPanel, true);
+  assert.equal(chartTableToWebTable(table).panels, true);
 });
 
 test("buildChartTable keeps one copy when every panel shows the same rows", () => {
@@ -131,6 +134,7 @@ test("buildChartTable keeps one copy when every panel shows the same rows", () =
   );
   assert.deepEqual(table.columns, ["Rok", "Pásmo", "Případy", "Dny"]);
   assert.equal(table.rows.length, 2);
+  assert.equal("panels" in chartTableToWebTable(table), false);
 });
 
 test("chartTableToWebTable keeps the tooltip text: years and codes ungrouped, % in the header", () => {

@@ -46,5 +46,6 @@
     ["Adults ages 40–49", "Diabecare DANA-i", "5014079", "40-49", "2024", "10"],
     ["Adults ages 40–49", "Medtrum A8 Nano (yr*)", "5014469", "40-49", "2024", "34"],
     ["Adults ages 40–49", "YpsoPump CamAPS FX", "5015109", "40-49", "2024", "61"]
-  ]
+  ],
+  "panels": true
 }
