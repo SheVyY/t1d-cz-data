@@ -75,6 +75,7 @@ import {
   revealTablist,
 } from "./mobile-views.mjs";
 import { replacePageUrl } from "./page-url.mjs";
+import { initPrintChrome } from "./print-chrome.mjs";
 import { openDistrictPrintProfile } from "./print-profile.mjs";
 import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
 
@@ -166,6 +167,8 @@ const jsonTableCache = new Map();
 const geoJsonCache = new Map();
 let activeChartGroup = "featured";
 
+// First, so a later failure on the page still leaves a clean printed header and footer.
+initPrintChrome();
 initMobileShell({ isEn: IS_EN, rootPrefix: ROOT_PREFIX, announceStatus });
 initMobileText({ isEn: IS_EN });
 const citationModal = initCitationModal({ isEn: IS_EN, announceStatus });
