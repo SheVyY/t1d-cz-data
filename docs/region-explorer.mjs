@@ -1044,10 +1044,10 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       const valEl = document.createElement("span");
       valEl.className = val === null ? "rex-picker-val is-sdc" : "rex-picker-val";
       if (val === null) {
-        valEl.textContent = isEn ? "suppressed (< 5)" : "skryto (< 5)";
+        valEl.textContent = isEn ? "suppressed (SDC)" : "skryto (SDC)";
         valEl.title = isEn
-          ? "Suppressed for privacy (< 5 patients)"
-          : "Skryto z důvodu ochrany soukromí (< 5 osob)";
+          ? "Suppressed for disclosure control (primary 1–4 or complementary suppression; not zero)"
+          : "Skryto kvůli ochraně důvěrnosti (primární 1–4 nebo doplňkové potlačení; nejde o nulu)";
       } else {
         valEl.textContent = formatMetricValue(val, series.metric.unit, locale);
       }

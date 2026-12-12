@@ -155,9 +155,19 @@ test("published data/catalog.healthdcat-ap.jsonld satisfies EHDS HealthDCAT-AP p
   const sums = parseChecksums(sumsRaw);
   const catalog = JSON.parse(rawCatalog) as {
     "@context": Record<string, string>;
+    "dcat:contactPoint": {
+      "@type": string;
+      "vcard:fn": string;
+      "vcard:hasEmail": { "@id": string };
+    };
     "dcat:dataset": Array<{
       "dct:identifier": string;
       "dct:description": Array<{ "@language": string; "@value": string }>;
+      "dcat:contactPoint": {
+        "@type": string;
+        "vcard:fn": string;
+        "vcard:hasEmail": { "@id": string };
+      };
       "dct:conformsTo": Array<{ "@id": string; "dct:title": string }>;
       "healthdcatap:healthCategory": Array<{ "@id": string }>;
       "healthdcatap:populationCoverage": Array<{ "@language": string; "@value": string }>;
@@ -174,9 +184,16 @@ test("published data/catalog.healthdcat-ap.jsonld satisfies EHDS HealthDCAT-AP p
     }>;
   };
 
+  assert.equal(catalog["@context"].vcard, "http://www.w3.org/2006/vcard/ns#");
+  assert.equal(catalog["dcat:contactPoint"]["vcard:hasEmail"]["@id"], "mailto:data@sjednickou.cz");
   assert.equal(catalog["dcat:dataset"].length, DATASET_SCHEMAS.length);
   for (const ds of catalog["dcat:dataset"]) {
     const id = ds["dct:identifier"];
+    assert.equal(
+      ds["dcat:contactPoint"]["vcard:hasEmail"]["@id"],
+      "mailto:data@sjednickou.cz",
+      `${id}: missing HealthDCAT-AP dcat:contactPoint`
+    );
     assert.ok(ds["dct:description"].length === 2, `${id}: missing bilingual dct:description`);
     assert.ok(
       ds["healthdcatap:healthCategory"].length >= 1,

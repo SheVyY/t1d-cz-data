@@ -357,6 +357,9 @@ export function translateProvenanceField(value, locale = "cs") {
   if (s.startsWith("Veřejný provozní úhradový katalog")) {
     return "Public operational reimbursement catalog (Act 106/1999 Sb., SÚKL List under Act 48/1997 Sb. & Act 288/2025 Sb.)";
   }
+  if (s.startsWith("Otevřená data SÚKL")) {
+    return "SÚKL open data: credit source and preserve data meaning (opendata.sukl.gov.cz)";
+  }
   return s;
 }
 

@@ -324,7 +324,7 @@ test("renderPrintProfileSheet, openDistrictPrintProfile, and openRegionPrintProf
     const sheet = ensurePrintSheetContainer();
     assert.equal(sheet.getAttribute("data-profile-kind"), "district");
     assert.ok((sheet.textContent || "").includes("Benešov"));
-    assert.ok((sheet.textContent || "").includes("Potlačeno (< 5)"));
+    assert.ok((sheet.textContent || "").includes("Skryto (SDC)"));
     assert.ok(notices[0]?.includes("Benešov"));
 
     // afterprint removes print-profile-mode cleanly
@@ -343,7 +343,7 @@ test("renderPrintProfileSheet, openDistrictPrintProfile, and openRegionPrintProf
     assert.equal(okReg, true);
     assert.equal(printCalls, 2);
     assert.equal(sheet.getAttribute("data-profile-kind"), "region");
-    assert.ok((sheet.textContent || "").includes("Suppressed (< 5)"));
+    assert.ok((sheet.textContent || "").includes("Suppressed (SDC)"));
 
     // Unknown codes return false without printing
     assert.equal(

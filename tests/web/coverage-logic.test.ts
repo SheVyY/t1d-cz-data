@@ -83,9 +83,21 @@ test("published catalog: rows, order, CGM split by limit group and folded approv
   for (const item of cgm) {
     // Each limit group carries a plain name before its code, so nobody has to know what 05.02.05.01 is.
     assert.match(item.label, /: (plnohodnotné|základní) CGM, skupina \d/);
-    assert.match(item.approval, /^ano, revizní lékař/);
+    if (item.label.includes("05.02.04.02")) {
+      assert.match(item.approval, /u DM1, dětí, těhotných a pokračování bez RL/);
+      assert.match(item.approval, /po 8\. měsíci/);
+    } else if (item.label.includes("05.02.05.01")) {
+      assert.match(
+        item.approval,
+        /u dětí s DM1, těhotných, po transplantaci a při pokračování bez RL/
+      );
+      assert.match(item.approval, /u dospělých s DM1 při 1\. preskripci/);
+    }
     assert.match(item.note, /^společný roční limit [\d\s ,]+ Kč/);
   }
+  const pump = items.find((i) => i.category === "insulin_pump");
+  assert.ok(pump, "insulin_pump row must be present");
+  assert.match(pump.prescribers, /smluvní diabetologické centrum/);
   for (const item of items) {
     assert.ok(item.noCopay <= item.total);
     assert.equal(item.noCopayText, `${item.noCopay} z ${item.total}`);
@@ -118,7 +130,7 @@ test("pump row reports the unpaid product and the partial quantity limit honestl
   assert.equal(cs!.reimbursement, "80 000 Kč".replace(" ", " "));
   const [en] = coverageSummary(rows, { lang: "en" });
   assert.equal(en!.quantity, "1 pcs per 4 years (for 2 of 3)");
-  assert.equal(en!.prescribers, "diabetologist");
+  assert.equal(en!.prescribers, "diabetologist (contracted diabetes center)");
 });
 
 test("prescribers list the common specialty first and the rest as 'u některých'", () => {

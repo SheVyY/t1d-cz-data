@@ -1,6 +1,6 @@
 // EU DCAT-AP 3.0 + HealthDCAT-AP companion catalog builder aligned with EHDS Regulation (EU) 2025/327
 // (`data/catalog.healthdcat-ap.jsonld`), split out of src/standards.ts to stay compact and modular.
-import { DATA_PORTAL_URL, DATA_VERSION } from "./portal-constants.ts";
+import { DATA_CONTACT_MAILTO, DATA_PORTAL_URL, DATA_VERSION } from "./portal-constants.ts";
 import type { DatasetSpec } from "./schemas.ts";
 import {
   datasetLicenseUri,
@@ -434,6 +434,7 @@ export function buildHealthDcatApCatalog(
       foaf: "http://xmlns.com/foaf/0.1/",
       prov: "http://www.w3.org/ns/prov#",
       spdx: "http://spdx.org/rdf/terms#",
+      vcard: "http://www.w3.org/2006/vcard/ns#",
       dpv: "https://w3id.org/dpv#",
       healthdcatap: "http://healthdata.europa.eu/ns/healthdcatap#",
     },
@@ -462,6 +463,11 @@ export function buildHealthDcatApCatalog(
       },
     ],
     "dct:publisher": { "@id": PUBLISHER_IRI },
+    "dcat:contactPoint": {
+      "@type": "vcard:Organization",
+      "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+      "vcard:hasEmail": { "@id": DATA_CONTACT_MAILTO },
+    },
     "foaf:homepage": { "@id": DATA_PORTAL_URL },
     "dct:modified": modifiedDate,
     "dct:spatial": { "@id": "http://publications.europa.eu/resource/authority/country/CZE" },
@@ -526,6 +532,11 @@ export function buildHealthDcatApCatalog(
           "@id": `${DATA_PORTAL_URL}/docs/en/methodology.html?tabulka=${e.spec.name}`,
         },
         "dct:license": { "@id": datasetLicenseUri(e.spec.sourceIds) },
+        "dcat:contactPoint": {
+          "@type": "vcard:Organization",
+          "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+          "vcard:hasEmail": { "@id": DATA_CONTACT_MAILTO },
+        },
         "dcat:theme": [
           { "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL" },
         ],

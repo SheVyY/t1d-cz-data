@@ -102,7 +102,15 @@ const T = {
     partial: (text, n, m) => `${text} (u ${n} z ${m})`,
     years: (n) => (n === 1 ? "1 rok" : n < 5 ? `${n} roky` : `${n} let`),
     months: (n) => `${n} měsíců`,
+    pumpCenterNote: "smluvní diabetologické centrum",
     approvalSignal: "ano, revizní lékař schvaluje indikaci (signální kód)",
+    approvalSignalBasic:
+      "u DM1, dětí, těhotných a pokračování bez RL; u dospělých s DM2/jiným DM po 8. měsíci (signální kód)",
+    approvalSignalRt:
+      "u dětí s DM1, těhotných, po transplantaci a při pokračování bez RL; u dospělých s DM1 při 1. preskripci, u DM2/jiného DM po 8. měsíci (signální kód)",
+    approvalSignalMixed:
+      "podle indikace: u části signálních kódů bez RL, u vybraných indikací RL schvaluje",
+    approvalSignalNone: "bez schválení revizním lékařem (signální kód)",
     approvalAll: "ano, revizní lékař",
     approvalSome: (n, m) => `ano u ${n} z ${m}`,
     limit: (v) => `společný roční limit ${v} Kč na senzory, vysílače a přijímače této skupiny`,
@@ -128,7 +136,15 @@ const T = {
     partial: (text, n, m) => `${text} (for ${n} of ${m})`,
     years: (n) => (n === 1 ? "1 year" : `${n} years`),
     months: (n) => `${n} months`,
+    pumpCenterNote: "contracted diabetes center",
     approvalSignal: "yes, the insurer's medical officer approves the indication (signal code)",
+    approvalSignalBasic:
+      "not required for T1D, children, pregnancy or continuation; required after month 8 for adults with T2D/other DM (signal code)",
+    approvalSignalRt:
+      "not required for children with T1D, pregnancy, transplant or continuation; required on first prescription for adults with T1D and after month 8 for T2D/other DM (signal code)",
+    approvalSignalMixed:
+      "depends on indication: signal codes include both no-approval and prior-authorization indications",
+    approvalSignalNone: "no prior authorization required (signal code)",
     approvalAll: "yes, insurer's medical officer",
     approvalSome: (n, m) => `yes for ${n} of ${m}`,
     limit: (v) =>
@@ -183,7 +199,7 @@ function range(t, lang, values) {
   return min === max ? t.one(fmt(lang, min)) : t.range(fmt(lang, min), fmt(lang, max));
 }
 
-function prescribers(t, lang, rows) {
+function prescribers(t, lang, rows, category) {
   const lists = rows.map((r) =>
     String(r.prescription_limit ?? "")
       .split(",")
@@ -196,9 +212,10 @@ function prescribers(t, lang, rows) {
   const always = all.filter((c) => lists.every((l) => l.includes(c)));
   const sometimes = all.filter((c) => !always.includes(c));
   const head = always.map(label).join(", ");
-  if (sometimes.length === 0) return head;
+  const withCenter = category === "insulin_pump" && head ? `${head} (${t.pumpCenterNote})` : head;
+  if (sometimes.length === 0) return withCenter;
   const tail = t.some(sometimes.map(label).join(", "));
-  return head ? `${head}; ${tail}` : tail;
+  return withCenter ? `${withCenter}; ${tail}` : tail;
 }
 
 function quantity(t, rows, variesText) {
@@ -214,10 +231,25 @@ function quantity(t, rows, variesText) {
 }
 
 function approval(t, category, rows, signal) {
-  // CGM devices carry no flag themselves: the approval sits on the signal code of the same group.
+  // CGM devices carry no flag themselves: prior-authorization rules sit on the signal codes of the
+  // same reimbursement group (VZP supplement distinguishes SENZORY NESCHVALOVÁNY vs. SCHVALOVÁNY).
   const groups = new Set(rows.map((r) => r.reimbursement_group));
-  if (SPLIT_BY_GROUP.has(category) && signal.some((s) => groups.has(s.reimbursement_group))) {
-    return t.approvalSignal;
+  if (SPLIT_BY_GROUP.has(category)) {
+    const matched = signal.filter((s) => groups.has(s.reimbursement_group));
+    if (matched.length > 0) {
+      const hasNoApproval = matched.some((s) => /NESCHVALOV/i.test(String(s.supplement ?? "")));
+      const hasApproval = matched.some((s) => {
+        const text = String(s.supplement ?? "");
+        return /SCHVALOV/i.test(text) && !/NESCHVALOV/i.test(text);
+      });
+      if (hasNoApproval && hasApproval) {
+        if (groups.has("05.02.04.02")) return t.approvalSignalBasic;
+        if (groups.has("05.02.05.01")) return t.approvalSignalRt;
+        return t.approvalSignalMixed;
+      }
+      if (hasNoApproval && !hasApproval) return t.approvalSignalNone;
+      return t.approvalSignal;
+    }
   }
   const flagged = rows.filter((r) => r.approval_flag === "Z").length;
   if (flagged === 0) return t.notListed;
@@ -276,7 +308,7 @@ export function coverageSummary(rows, { lang = "cs", seeAlso = "" } = {}) {
       noCopayText: t.of(copays.filter((v) => v === 0).length, r.length),
       copay: copays.length > 0 ? range(t, l, copays) : t.notListed,
       reimbursement: paid.length > 0 ? range(t, l, paid) : t.notListed,
-      prescribers: prescribers(t, l, r),
+      prescribers: prescribers(t, l, r, category),
       approval: approval(t, category, r, signal),
       quantity: quantity(t, r, t.varies(seeAlso)),
       note: note(t, l, r),

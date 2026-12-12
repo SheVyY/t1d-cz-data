@@ -5,6 +5,7 @@ export type CoverageDeviceRow = {
   reimbursement_group?: string | null;
   prescription_limit?: string | null;
   approval_flag?: string | null;
+  supplement?: string | null;
   unit?: string | null;
   reimbursement_czk?: number | null;
   reimbursement_tier2_czk?: number | null;

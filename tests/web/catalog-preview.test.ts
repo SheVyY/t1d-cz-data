@@ -188,12 +188,12 @@ test("extractPreviewRows, isSdcSuppressedCell, and formatPreviewCell preserve < 
   assert.equal(isSdcSuppressedCell(partialRow, "with_any_sensor", DISTRICT_ENTRY), true);
   assert.equal(isSdcSuppressedCell(partialRow, "suppression_flag", DISTRICT_ENTRY), false);
   assert.deepEqual(formatPreviewCell(null, "with_any_sensor", partialRow, DISTRICT_ENTRY, false), {
-    text: "skryto (< 5)",
+    text: "skryto (SDC)",
     isSdc: true,
     isEmpty: false,
   });
   assert.deepEqual(formatPreviewCell(null, "pct_any_sensor", partialRow, DISTRICT_ENTRY, true), {
-    text: "suppressed (< 5)",
+    text: "suppressed (SDC)",
     isSdc: true,
     isEmpty: false,
   });
@@ -274,7 +274,7 @@ test("renderPreviewContent and renderPreviewError render accessible bare-hairlin
   const bodyRows = csDom.querySelector("tbody")!.querySelectorAll("tr");
   assert.equal(bodyRows.length, 2);
   const suppressedCell = bodyRows[1]!.children[2]!;
-  assert.equal(suppressedCell.textContent, "skryto (< 5)");
+  assert.equal(suppressedCell.textContent, "skryto (SDC)");
   assert.ok(suppressedCell.className.includes("is-sdc"));
   assert.ok(suppressedCell.getAttribute("title")?.includes("< 5 SDC"));
   assert.ok(
