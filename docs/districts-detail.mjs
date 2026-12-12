@@ -123,6 +123,7 @@ export function renderDistrictDetailContent({
   onTogglePin,
   onClearPins,
   onSelectDistrict,
+  onPrintProfile,
   hideHeading = false,
 }) {
   const frag = document.createDocumentFragment();
@@ -196,7 +197,15 @@ export function renderDistrictDetailContent({
   pinBtn.addEventListener("click", () => {
     if (typeof onTogglePin === "function") onTogglePin(row.district_code);
   });
-  actions.append(copyBtn, pinBtn);
+  const printBtn = document.createElement("button");
+  printBtn.type = "button";
+  printBtn.className = "district-action-btn";
+  printBtn.setAttribute("data-print-district-profile", row.district_code || "");
+  printBtn.textContent = isEn ? "Print data profile (A4)" : "Vytisknout datový profil (A4)";
+  printBtn.addEventListener("click", () => {
+    if (typeof onPrintProfile === "function") onPrintProfile(row.district_code, printBtn);
+  });
+  actions.append(copyBtn, pinBtn, printBtn);
   head.append(titleWrap, actions);
   frag.appendChild(head);
 

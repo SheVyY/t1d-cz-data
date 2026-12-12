@@ -35,6 +35,11 @@ export function renderVzpMobileCards({
   fmtCzk,
   formatVzpLimitOrTerm,
   onSelectForCalc,
+  compareCodes = [],
+  focusedCode = "",
+  maxCompare = 3,
+  onToggleCompare,
+  onCopyDeviceLink,
   announceStatus,
 }) {
   if (!container) return;
@@ -52,7 +57,9 @@ export function renderVzpMobileCards({
 
   for (const s of rows) {
     const li = document.createElement("li");
-    li.className = "vzp-card";
+    const isFocused = Boolean(focusedCode && s.vzp_code === focusedCode);
+    li.className = isFocused ? "vzp-card is-focused-device" : "vzp-card";
+    if (s.vzp_code) li.setAttribute("data-vzp-code", s.vzp_code);
     const displayItem = formatVzpTableDisplay(s, locale);
 
     const head = document.createElement("div");
@@ -164,6 +171,8 @@ export function renderVzpMobileCards({
 
     li.append(head, meta, strip);
 
+    const actionsBar = document.createElement("div");
+    actionsBar.className = "vzp-card-actions";
     if (s.category === "cgm_sensor") {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -172,8 +181,43 @@ export function renderVzpMobileCards({
       btn.addEventListener("click", () => {
         if (typeof onSelectForCalc === "function") onSelectForCalc(s.vzp_code);
       });
-      li.appendChild(btn);
+      actionsBar.appendChild(btn);
     }
+    if (/^\d{7}$/.test(String(s.vzp_code || ""))) {
+      const isCompared = compareCodes.includes(s.vzp_code);
+      const atLimit = !isCompared && compareCodes.length >= maxCompare;
+      const cmpBtn = document.createElement("button");
+      cmpBtn.type = "button";
+      cmpBtn.className = isCompared ? "vzp-card-action-btn is-active" : "vzp-card-action-btn";
+      cmpBtn.setAttribute("data-compare-code", s.vzp_code);
+      cmpBtn.setAttribute("aria-pressed", isCompared ? "true" : "false");
+      cmpBtn.disabled = atLimit;
+      if (atLimit) {
+        cmpBtn.title = isEn
+          ? "Up to 3 devices can be compared at once"
+          : "Lze porovnat nejvýše 3 pomůcky najednou";
+      }
+      cmpBtn.textContent = isCompared
+        ? isEn
+          ? "Comparing"
+          : "Ve srovnání"
+        : isEn
+          ? "+ Compare"
+          : "+ Porovnat";
+      cmpBtn.addEventListener("click", () => {
+        if (typeof onToggleCompare === "function") onToggleCompare(s.vzp_code);
+      });
+      const linkBtn = document.createElement("button");
+      linkBtn.type = "button";
+      linkBtn.className = "vzp-card-action-btn";
+      linkBtn.setAttribute("data-link-code", s.vzp_code);
+      linkBtn.textContent = isEn ? "Link" : "Odkaz";
+      linkBtn.addEventListener("click", () => {
+        if (typeof onCopyDeviceLink === "function") onCopyDeviceLink(s.vzp_code, linkBtn);
+      });
+      actionsBar.append(cmpBtn, linkBtn);
+    }
+    if (actionsBar.childNodes.length > 0) li.appendChild(actionsBar);
     container.appendChild(li);
   }
 }

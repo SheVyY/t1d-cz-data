@@ -4,6 +4,7 @@ import { DOMAIN, GRID, SURFACE } from "./chart-palette.mjs";
 import { serializeSafeCsv } from "./explorer-logic.mjs";
 import { isDarkTheme, onThemeChange } from "./mobile-shell.mjs";
 import { replacePageUrl } from "./page-url.mjs";
+import { openRegionPrintProfile } from "./print-profile.mjs";
 import {
   composeExportSvg,
   downloadBlob,
@@ -216,6 +217,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     metricId: DEFAULT_METRIC_ID,
     view: "line",
     selected: [...DEFAULT_SELECTED_REGIONS],
+    activeProfileRegion: DEFAULT_SELECTED_REGIONS[0],
     year: 2025,
     focusYear: 2025,
     hoverRegion: null,
@@ -231,7 +233,10 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
   const restoredFromUrl = Object.keys(urlState).length > 0;
   if (urlState.metricId) state.metricId = urlState.metricId;
   if (urlState.view) state.view = urlState.view;
-  if (urlState.selected) state.selected = urlState.selected;
+  if (urlState.selected) {
+    state.selected = urlState.selected;
+    state.activeProfileRegion = urlState.selected[0] || DEFAULT_SELECTED_REGIONS[0];
+  }
   if (urlState.year) state.year = urlState.year;
   metricSelect.value = state.metricId;
 
@@ -271,7 +276,11 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
         return;
       }
       state.selected = state.selected.filter((c) => c !== code);
+      if (state.activeProfileRegion === code) {
+        state.activeProfileRegion = state.selected[0] || DEFAULT_SELECTED_REGIONS[0];
+      }
     } else {
+      state.activeProfileRegion = code;
       if (state.selected.length >= MAX_SELECTED) {
         state.selected = [...state.selected.slice(1), code];
       } else {
@@ -1145,6 +1154,47 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
   }
   for (const btn of exportBtns) btn.addEventListener("click", () => handleExport(btn));
 
+  // Mount printable A4 region profile button beside PNG/SVG/CSV (no HTML edits needed on index.html).
+  const actionsRow = root.querySelector(".rex-actions");
+  let printProfileBtn = null;
+  if (actionsRow) {
+    printProfileBtn = document.createElement("button");
+    printProfileBtn.type = "button";
+    printProfileBtn.className = "rex-export-btn rex-print-btn";
+    printProfileBtn.textContent = isEn
+      ? "Print region profile (A4)"
+      : "Vytisknout profil kraje (A4)";
+    printProfileBtn.addEventListener("click", async () => {
+      if (!state.raw || printProfileBtn.disabled) return;
+      const targetCode =
+        state.activeProfileRegion || state.selected[0] || DEFAULT_SELECTED_REGIONS[0];
+      const orig = printProfileBtn.textContent;
+      printProfileBtn.disabled = true;
+      printProfileBtn.textContent = isEn ? "Preparing…" : "Připravuji…";
+      try {
+        await openRegionPrintProfile({
+          regionCode: targetCode,
+          rootPrefix,
+          locale,
+          ndrRegionRows: state.raw.regionRows,
+          ndrTrendRows: state.raw.trendRows,
+          announceStatus,
+        });
+      } catch (err) {
+        console.error(err);
+        announceStatus(
+          isEn
+            ? "Could not prepare the printable region profile."
+            : "Tiskový profil kraje se nepodařilo připravit."
+        );
+      } finally {
+        printProfileBtn.textContent = orig;
+        printProfileBtn.disabled = false;
+      }
+    });
+    actionsRow.appendChild(printProfileBtn);
+  }
+
   function renderAll() {
     const series = getSeries();
     if (!series) return;
@@ -1170,6 +1220,18 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     // The table is already the data, so it offers only CSV.
     for (const btn of exportBtns) {
       btn.hidden = state.view === "table" && btn.getAttribute("data-format") !== "csv";
+    }
+    if (printProfileBtn) {
+      const targetCode =
+        state.activeProfileRegion || state.selected[0] || DEFAULT_SELECTED_REGIONS[0];
+      const regInfo = series.regions.find((r) => r.code === targetCode);
+      const regName = regInfo ? regInfo.name : targetCode;
+      printProfileBtn.setAttribute("data-print-region", targetCode);
+      printProfileBtn.setAttribute(
+        "aria-label",
+        isEn ? "Print region profile (A4): " + regName : "Vytisknout profil kraje (A4): " + regName
+      );
+      printProfileBtn.title = regName;
     }
 
     if (state.view === "line") renderLineView(series);
@@ -1228,6 +1290,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       state.selected = [...DEFAULT_SELECTED_REGIONS];
+      state.activeProfileRegion = DEFAULT_SELECTED_REGIONS[0];
       state.search = "";
       if (searchInput) searchInput.value = "";
       renderAll();
