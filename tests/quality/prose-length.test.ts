@@ -37,22 +37,42 @@ const countWords = (text: string) =>
 type Block = { line: number; text: string };
 
 function proseBlocks(html: string): Block[] {
+  // Closing tags allow whitespace: Prettier writes `</svg\n>`, and a strict `</svg>` would skip the page.
   let rest = html
     .replace(/<!--[\s\S]*?-->/g, blank)
-    .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, blank);
+    .replace(/<(script|style|svg)\b[\s\S]*?<\/\1\s*>/gi, blank)
+    // Headings, controls and tables are not prose: left in, they would merge into the <div> around them.
+    .replace(
+      /<(h[1-6]|summary|button|label|select|table|caption|legend|dt)\b[\s\S]*?<\/\1\s*>/gi,
+      blank
+    );
   const lineAt = (index: number) => rest.slice(0, index).split("\n").length;
   const blocks: Block[] = [];
 
   // Innermost lists first: each item is measured on its own text, without the lists nested in it.
-  const innermostList = /<(ul|ol)\b[^>]*>(?:(?!<(?:ul|ol)\b)[\s\S])*?<\/\1>/i;
+  const innermostList = /<(ul|ol)\b[^>]*>(?:(?!<(?:ul|ol)\b)[\s\S])*?<\/\1\s*>/i;
   for (let match = innermostList.exec(rest); match; match = innermostList.exec(rest)) {
-    for (const item of match[0].matchAll(/<li\b[^>]*>([\s\S]*?)(?=<\/li>|<li\b|$)/gi)) {
+    for (const item of match[0].matchAll(/<li\b[^>]*>([\s\S]*?)(?=<\/li\s*>|<li\b|$)/gi)) {
       blocks.push({ line: lineAt(match.index + (item.index ?? 0)), text: toText(item[1] ?? "") });
     }
     rest = rest.slice(0, match.index) + blank(match[0]) + rest.slice(match.index + match[0].length);
   }
-  for (const paragraph of rest.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
-    blocks.push({ line: lineAt(paragraph.index ?? 0), text: toText(paragraph[1] ?? "") });
+  // Then paragraphs and the other text containers, blanked so a wrapping <div> is measured only
+  // on the text it holds itself (method notes write prose straight into a <div>).
+  for (const element of [
+    /<p\b[^>]*>([\s\S]*?)<\/p\s*>/gi,
+    /<(?:dd|figcaption|blockquote)\b[^>]*>([\s\S]*?)<\/(?:dd|figcaption|blockquote)\s*>/gi,
+  ]) {
+    for (const match of rest.matchAll(element)) {
+      blocks.push({ line: lineAt(match.index ?? 0), text: toText(match[1] ?? "") });
+    }
+    rest = rest.replace(element, blank);
+  }
+  const innermostDiv = /<div\b[^>]*>((?:(?!<div\b)[\s\S])*?)<\/div\s*>/i;
+  for (let match = innermostDiv.exec(rest); match; match = innermostDiv.exec(rest)) {
+    const text = toText(match[1] ?? "");
+    if (text) blocks.push({ line: lineAt(match.index), text });
+    rest = rest.slice(0, match.index) + blank(match[0]) + rest.slice(match.index + match[0].length);
   }
   return blocks;
 }

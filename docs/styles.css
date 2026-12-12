@@ -1546,6 +1546,15 @@ section.chart-section[hidden] {
   text-wrap: pretty;
 }
 
+/* A long lede is split into short paragraphs; the phone clamp still counts 3 lines across them. */
+.chart-deck > p {
+  margin: 0;
+}
+
+.chart-deck > p + p {
+  margin-top: 8px;
+}
+
 .chart-stats {
   display: flex;
   flex-wrap: wrap;
@@ -3449,6 +3458,14 @@ code {
   font-size: 14px;
   line-height: 1.58;
   color: var(--ink-secondary);
+}
+
+.glossary-item dd p {
+  margin: 0 0 6px;
+}
+
+.glossary-item dd p:last-child {
+  margin-bottom: 0;
 }
 
 .glossary-more {
