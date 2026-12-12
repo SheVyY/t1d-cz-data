@@ -202,7 +202,7 @@ export function dcatTemporal(
   return { začátek: temporalStartOverride ?? today, konec: temporalEndOverride ?? today };
 }
 
-// Per-dataset Czech DCAT-AP-CZ 2024-05-28 terms of use respecting Act No. 121/2000 Sb.,
+// Per-dataset Czech DCAT-AP-CZ 2026-09-23 terms of use respecting Act No. 121/2000 Sb.,
 // Act No. 106/1999 Sb. (§ 14c), GDPR, and DIA guidance:
 // - NR-05-01 (NZIP CC BY 4.0): numeric statistics are not copyrightable works under sec. 2(6) AZ;
 //   CC BY 4.0 applies to the authorial database/compilation (`databáze_jako_autorské_dílo`) with

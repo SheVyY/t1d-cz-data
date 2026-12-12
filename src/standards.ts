@@ -1,7 +1,7 @@
 // Metadata builders for open-data publication standards:
 // - W3C CSV on the Web (`data/processed/*.csv-metadata.json`)
 // - Frictionless Data Package v2 (`data/datapackage.json`)
-// - Czech NKOD / DIA OFN DCAT-AP-CZ 2024-05-28 (`data/catalog.dcat.jsonld` + `data/dcat/*.jsonld`)
+// - Czech NKOD / DIA OFN DCAT-AP-CZ 2026-09-23 (`data/catalog.dcat.jsonld` + `data/dcat/*.jsonld`)
 // - Companion EU HealthDCAT-AP (EHDS) (`data/catalog.healthdcat-ap.jsonld`, via `standards-healthdcat.ts`)
 import { CDS_NETWORK_PAGES } from "./cds-networks-data.ts";
 import {
@@ -66,8 +66,11 @@ export type PackageSourceRef = {
 
 const DATA_BASE = `${DATA_PORTAL_URL}/data`;
 const PUBLISHER_IRI = `${DATA_BASE}/publisher.jsonld#agent`;
-const DCAT_CONTEXT =
-  "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-otevřených-dat/2024-05-28/kontexty/rozhraní-katalogů-otevřených-dat.jsonld";
+export const DCAT_CATALOG_CONTEXT =
+  "https://ofn.gov.cz/dcat-ap-cz-rozhraní-katalogů-dat/2026-09-23/katalog/kontext.jsonld";
+export const DCAT_DATASET_CONTEXT =
+  "https://ofn.gov.cz/dcat-ap-cz-otevřená-data/2026-09-23/datová-sada/kontext.jsonld";
+export const OPEN_DATA_LEGISLATION_ELI = "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19";
 
 function csvwDatatype(t: FieldType): string {
   if (t === "integer") return "integer";
@@ -423,7 +426,7 @@ export function buildDcatApCzDataset(
   const temporal = dcatTemporal(e.spec.name, generatedAt, e.temporalStart, e.temporalEnd);
   const datasetIri = `${DATA_BASE}/dcat/${e.spec.name}.jsonld`;
   return {
-    "@context": DCAT_CONTEXT,
+    "@context": DCAT_DATASET_CONTEXT,
     iri: datasetIri,
     typ: "Datová sada",
     název: { cs: e.spec.titleCs, en: e.spec.titleEn },
@@ -448,6 +451,8 @@ export function buildDcatApCzDataset(
     klíčové_slovo: dcatKeywords(e.spec.name, e.spec.sourceIds),
     periodicita_aktualizace: dcatFrequency(e.spec.name, e.spec.sourceIds),
     dokumentace: `${REPO_URL}/blob/main/METHODOLOGY.md`,
+    vstupní_stránka: `${DATA_PORTAL_URL}/docs/metodika.html?tabulka=${e.spec.name}`,
+    právní_předpis: [OPEN_DATA_LEGISLATION_ELI],
     distribuce: [
       {
         iri: `${datasetIri}#dist-csv`,
@@ -458,6 +463,7 @@ export function buildDcatApCzDataset(
         formát: "http://publications.europa.eu/resource/authority/file-type/CSV",
         typ_média: "http://www.iana.org/assignments/media-types/text/csv",
         schéma: `${DATA_BASE}/processed/${e.spec.name}.csv-metadata.json`,
+        právní_předpis: [OPEN_DATA_LEGISLATION_ELI],
         podmínky_užití: termsOfUse,
       },
       {
@@ -471,6 +477,7 @@ export function buildDcatApCzDataset(
         soubor_ke_stažení: `${DATA_BASE}/parquet/${e.spec.name}.parquet`,
         formát: "http://publications.europa.eu/resource/authority/file-type/PARQUET",
         typ_média: "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+        právní_předpis: [OPEN_DATA_LEGISLATION_ELI],
         podmínky_užití: termsOfUse,
       },
       {
@@ -481,6 +488,7 @@ export function buildDcatApCzDataset(
         soubor_ke_stažení: `${DATA_BASE}/processed/${e.spec.name}.json`,
         formát: "http://publications.europa.eu/resource/authority/file-type/JSON",
         typ_média: "http://www.iana.org/assignments/media-types/application/json",
+        právní_předpis: [OPEN_DATA_LEGISLATION_ELI],
         podmínky_užití: termsOfUse,
       },
     ],
@@ -508,7 +516,7 @@ export function buildPublisherAgent(): Record<string, unknown> {
   };
 }
 
-// DIA OFN DCAT-AP-CZ 2024-05-28 (`katalog.json`) compliant LKOD root catalog:
+// DIA OFN DCAT-AP-CZ 2026-09-23 (`katalog/schéma.json`) compliant LKOD root catalog:
 // `datová_sada` holds dereferenceable `https://` IRIs pointing to per-dataset files in `data/dcat/*.jsonld`.
 export function buildDcatApCzCatalog(
   entries: {
@@ -522,9 +530,10 @@ export function buildDcatApCzCatalog(
 ): Record<string, unknown> {
   // Counted, not typed: a hard-coded number went stale (said 26, published 33 aggregated tables).
   const aggregated = entries.filter((e) => e.spec.name !== "t1d-clinics-sites").length;
+  const catalogIri = `${DATA_BASE}/catalog.dcat.jsonld`;
   return {
-    "@context": DCAT_CONTEXT,
-    iri: `${DATA_BASE}/catalog.dcat.jsonld`,
+    "@context": DCAT_CATALOG_CONTEXT,
+    iri: catalogIri,
     typ: "Katalog",
     název: {
       cs: "t1d-cz-data: Otevřená data o diabetu 1. typu v Česku",
@@ -541,6 +550,7 @@ export function buildDcatApCzCatalog(
       "e-mail": DATA_CONTACT_MAILTO,
     },
     domovská_stránka: DATA_PORTAL_URL,
+    přístupový_bod: catalogIri,
     datová_sada: entries.map((e) => `${DATA_BASE}/dcat/${e.spec.name}.jsonld`),
   };
 }

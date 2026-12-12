@@ -45,7 +45,7 @@ export function buildDataCatalogJsonLd(
     encoding: [
       {
         "@type": "MediaObject",
-        name: "NKOD DCAT-AP-CZ 2024-05-28",
+        name: "NKOD DCAT-AP-CZ 2026-09-23",
         encodingFormat: "application/ld+json",
         contentUrl: `${DATA_BASE}/catalog.dcat.jsonld`,
       },

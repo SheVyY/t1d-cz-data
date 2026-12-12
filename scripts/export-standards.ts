@@ -239,7 +239,7 @@ async function main() {
     `${JSON.stringify(datapackage, null, 2)}\n`
   );
 
-  // NKOD DCAT-AP-CZ 2024-05-28 + EU HealthDCAT-AP (EHDS) Catalogs
+  // NKOD DCAT-AP-CZ 2026-09-23 + EU HealthDCAT-AP (EHDS) Catalogs
   const coverage = prov.coverage as {
     uzisDevicesMaxQuarterByYear?: Record<string, number>;
     uzisInsulinsMaxQuarterByYear?: Record<string, number>;

@@ -15,6 +15,9 @@ import {
   DATA_LICENSE_SCOPE_URL,
   DATASET_SCHEMAS,
   datasetLicenseUri,
+  DCAT_CATALOG_CONTEXT,
+  DCAT_DATASET_CONTEXT,
+  OPEN_DATA_LEGISLATION_ELI,
   publisherSummary,
 } from "../../src/standards.ts";
 import { SUKL_TERMS_URL } from "../../src/standards-dcat-parts.ts";
@@ -104,7 +107,10 @@ test("CSVW, Frictionless datapackage, and DCAT-AP-CZ builders produce valid stru
     ],
     "2026-11-25T12:00:00Z"
   );
+  assert.equal(dcat["@context"], DCAT_CATALOG_CONTEXT);
   assert.equal(dcat.typ, "Katalog");
+  assert.equal(dcat["přístupový_bod"], "https://data.sjednickou.cz/data/catalog.dcat.jsonld");
+  assert.equal(dcat["přístupový_bod"], dcat.iri);
   assert.equal(dcat["domovská_stránka"], "https://data.sjednickou.cz");
   assert.equal(
     (dcat["kontaktní_bod"] as Record<string, unknown>)["e-mail"],
@@ -162,11 +168,20 @@ test("CSVW, Frictionless datapackage, and DCAT-AP-CZ builders produce valid stru
     },
     "2026-12-01T00:00:00Z"
   );
-  const espTerms = (
-    espDcat["distribuce"] as Array<{
-      podmínky_užití: { autor_databáze: { cs: string; en: string } };
-    }>
-  )[0]!.podmínky_užití.autor_databáze;
+  assert.equal(espDcat["@context"], DCAT_DATASET_CONTEXT);
+  assert.deepEqual(espDcat["právní_předpis"], [OPEN_DATA_LEGISLATION_ELI]);
+  assert.equal(
+    espDcat["vstupní_stránka"],
+    "https://data.sjednickou.cz/docs/metodika.html?tabulka=t1d-regional-rates-esp2013"
+  );
+  const espDists = espDcat["distribuce"] as Array<{
+    právní_předpis: string[];
+    podmínky_užití: { autor_databáze: { cs: string; en: string } };
+  }>;
+  for (const dist of espDists) {
+    assert.deepEqual(dist.právní_předpis, [OPEN_DATA_LEGISLATION_ELI]);
+  }
+  const espTerms = espDists[0]!.podmínky_užití.autor_databáze;
   assert.match(espTerms.cs, /Benešová K\. a kol\..*Davidová H\. a kol\./);
   assert.match(espTerms.en, /Benešová K\. et al\..*Davidová H\. et al\./);
 

@@ -62,7 +62,7 @@ region_nuts3,CZ064,Jihomoravský kraj,South Moravia
 region_nuts3,CZ071,Olomoucký kraj,Olomouc
 region_nuts3,CZ072,Zlínský kraj,Zlín
 region_nuts3,CZ080,Moravskoslezský kraj,Moravian-Silesian
-region_nuts3,CZ099,Neuvedeno / mimo ČR,Unknown / outside Czechia
+region_nuts3,CZ099,Neuvedeno,Unknown / outside Czechia
 district_lau1,CZ0100,Hlavní město Praha,Prague
 district_lau1,CZ0201,Benešov,Benešov
 district_lau1,CZ0202,Beroun,Beroun
@@ -140,7 +140,7 @@ district_lau1,CZ0803,Karviná,Karviná
 district_lau1,CZ0804,Nový Jičín,Nový Jičín
 district_lau1,CZ0805,Opava,Opava
 district_lau1,CZ0806,Ostrava-město,Ostrava-City
-district_lau1,CZ0999,Neuvedeno / mimo ČR,Unknown / outside Czechia
+district_lau1,CZ0999,Neuvedeno,Unknown / outside Czechia
 nzis_age_group,66000009,0-9,0-9
 nzis_age_group,66010019,10-19,10-19
 nzis_age_group,66020029,20-29,20-29

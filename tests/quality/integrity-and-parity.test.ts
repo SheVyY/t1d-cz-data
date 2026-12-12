@@ -1,4 +1,4 @@
-// Cross-table invariants, row-level Frictionless foreignKeys integrity, DIA DCAT-AP-CZ 2024-05-28
+// Cross-table invariants, row-level Frictionless foreignKeys integrity, DIA DCAT-AP-CZ 2026-09-23
 // validation, multi-workbook Excel roundtrip, SVG freshness, and published metadata parity.
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
@@ -7,6 +7,11 @@ import { test } from "node:test";
 import readXlsxFile from "read-excel-file/node";
 import { splitCsvLine } from "../../src/csv.ts";
 import { DATASET_SCHEMAS } from "../../src/schemas.ts";
+import {
+  DCAT_CATALOG_CONTEXT,
+  DCAT_DATASET_CONTEXT,
+  OPEN_DATA_LEGISLATION_ELI,
+} from "../../src/standards.ts";
 import {
   EXCEL_GLOSSARY_SHEET_NAME,
   EXCEL_SUPPORT_SHEET_NAMES,
@@ -30,7 +35,7 @@ async function readCsvObjects(csvPath: string): Promise<Record<string, string>[]
   });
 }
 
-test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2024-05-28 JSON-LD is complete", async () => {
+test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2026-09-23 JSON-LD is complete", async () => {
   const pkg = JSON.parse(await readFile(path.join(DATA_DIR, "datapackage.json"), "utf8")) as {
     resources: Array<{
       name: string;
@@ -74,7 +79,7 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2024-05-28 JS
   }
   assert.ok(fkCount >= 4, `expected >= 4 verified foreignKeys, got ${fkCount}`);
 
-  // Validate DIA OFN DCAT-AP-CZ 2024-05-28 root catalog and every per-dataset JSON-LD file.
+  // Validate DIA OFN DCAT-AP-CZ 2026-09-23 root catalog and every per-dataset JSON-LD file.
   const catalog = JSON.parse(
     await readFile(path.join(DATA_DIR, "catalog.dcat.jsonld"), "utf8")
   ) as {
@@ -82,11 +87,21 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2024-05-28 JS
     iri: string;
     typ: string;
     poskytovatel: string;
+    přístupový_bod: string;
+    kontaktní_bod: { typ: string; jméno: { cs: string; en: string }; "e-mail": string };
     datová_sada: string[];
   };
-  assert.match(catalog["@context"], /2024-05-28/);
+  assert.equal(catalog["@context"], DCAT_CATALOG_CONTEXT);
   assert.equal(catalog.typ, "Katalog");
+  assert.equal(catalog.iri, "https://data.sjednickou.cz/data/catalog.dcat.jsonld");
+  assert.equal(catalog["přístupový_bod"], catalog.iri);
+  assert.equal(new URL(catalog["přístupový_bod"]).protocol, "https:");
+  assert.equal(catalog.kontaktní_bod.typ, "Organizace");
+  assert.ok(catalog.kontaktní_bod.jméno.cs && catalog.kontaktní_bod.jméno.en);
+  assert.equal(catalog.kontaktní_bod["e-mail"], "mailto:data@sjednickou.cz");
+  assert.equal(catalog.poskytovatel, "https://data.sjednickou.cz/data/publisher.jsonld#agent");
   assert.equal(catalog.datová_sada.length, DATASET_SCHEMAS.length);
+  const catalogDatasetIris = new Set(catalog.datová_sada);
   const catalogText = JSON.stringify(catalog);
   assert.ok(
     catalogText.includes(`(${DATASET_SCHEMAS.length - 1} agregovaných/katalogových sad`),
@@ -105,13 +120,31 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2024-05-28 JS
       prvek_rúian: string[];
       časové_pokrytí: { začátek: string; konec: string };
       periodicita_aktualizace: string;
+      vstupní_stránka: string;
+      právní_předpis: string[];
       distribuce: Array<{
+        typ: string;
         přístupové_url: string;
+        soubor_ke_stažení: string;
+        formát: string;
         typ_média: string;
+        právní_předpis: string[];
         podmínky_užití: { osobní_údaje: string; databáze_jako_autorské_dílo: string };
       }>;
     };
+    assert.equal(ds["@context"], DCAT_DATASET_CONTEXT, `${spec.name}.jsonld @context mismatch`);
     assert.equal(ds.typ, "Datová sada");
+    assert.ok(catalogDatasetIris.has(ds.iri), `${spec.name}.jsonld iri missing from catalog`);
+    assert.ok(
+      Array.isArray(ds.právní_předpis) &&
+        ds.právní_předpis.some((iri) => iri === OPEN_DATA_LEGISLATION_ELI),
+      `${spec.name}.jsonld missing mandatory 2026-09-23 právní_předpis`
+    );
+    assert.equal(
+      ds.vstupní_stránka,
+      `https://data.sjednickou.cz/docs/metodika.html?tabulka=${spec.name}`,
+      `${spec.name}.jsonld vstupní_stránka mismatch`
+    );
     assert.ok(ds.název.cs && ds.název.en, `${spec.name}.jsonld missing cs/en title`);
     assert.ok(ds.prvek_rúian.length >= 1, `${spec.name}.jsonld missing prvek_rúian`);
     assert.match(ds.časové_pokrytí.začátek, /^\d{4}-\d{2}-\d{2}$/);
@@ -134,7 +167,18 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2024-05-28 JS
     }
     assert.equal(ds.distribuce.length, 3, `${spec.name}.jsonld should expose CSV, Parquet, JSON`);
     for (const dist of ds.distribuce) {
-      assert.match(dist.přístupové_url, /^https:\/\//);
+      assert.equal(dist.typ, "Distribuce");
+      assert.ok(
+        Array.isArray(dist.právní_předpis) &&
+          dist.právní_předpis.some((iri) => iri === OPEN_DATA_LEGISLATION_ELI),
+        `${spec.name}.jsonld distribution missing mandatory 2026-09-23 právní_předpis`
+      );
+      assert.equal(new URL(dist.přístupové_url).protocol, "https:");
+      assert.equal(new URL(dist.soubor_ke_stažení).protocol, "https:");
+      assert.match(
+        dist.formát,
+        /^http:\/\/publications\.europa\.eu\/resource\/authority\/file-type\//
+      );
       assert.match(dist.typ_média, /^http:\/\/www\.iana\.org\/assignments\/media-types\//);
       const expectedPersonal =
         spec.name === "t1d-clinics-sites"
