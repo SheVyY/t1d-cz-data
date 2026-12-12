@@ -4,11 +4,11 @@
     "text": "Preventivní screening a edukace u diagnózy E10 (2021–2025)",
     "subtitle": [
       "ÚZIS ČR, NRHZS (NR-04-77) · Unikátní pacienti u výkonu (nesčítat) · CC BY 4.0",
-      "Nahoře: kontroly, edukace a UACR · Dole: noha, hypoglykémie a (VZP) AI sítnice"
+      "Nahoře: kontroly, edukace a UACR · Dole: noha, hypoglykemie a (VZP) AI sítnice"
     ],
     "anchor": "start"
   },
-  "description": "Pětiletý vývoj unikátních pacientů s hlavní diagnózou E10 u vybraných preventivních a edukačních výkonů v ČR (2021–2025, ÚZIS NR-04-77): nahoře cílené vyšetření 13022 (50 666 v 2025), cílená edukace 13051 (43 733) a laboratorní screening ledvin UACR 81675 (nárůst z 27 490 na 32 408); dole vyšetření rizika syndromu diabetické nohy 13024 (5 535 na 7 527), porucha rozpoznávání hypoglykémie 13082 (808 na 6 820), VZP AI screening retinopatie 13118 (1 117 v 2023 na 4 148 v 2025) a ošetření defektů nohy 13055 (pokles z 1 107 na 732).",
+  "description": "Pětiletý vývoj unikátních pacientů s hlavní diagnózou E10 u vybraných preventivních a edukačních výkonů v ČR (2021–2025, ÚZIS NR-04-77): nahoře cílené vyšetření 13022 (50 666 v 2025), cílená edukace 13051 (43 733) a vyšetření albuminurie UACR 81675 (nárůst z 27 490 na 32 408); dole vyšetření rizika syndromu diabetické nohy 13024 (5 535 na 7 527), vyšetření rizika hypoglykemie 13082 (808 na 6 820), VZP AI screening retinopatie 13118 (1 117 v 2023 na 4 148 v 2025) a ošetření defektů nohy 13055 (pokles z 1 107 na 732).",
   "data": {
     "url": "../data/processed/t1d-procedures-e10.csv",
     "format": {
@@ -35,7 +35,7 @@
           "filter": "datum.procedure_code === '13022' || datum.procedure_code === '13051' || datum.procedure_code === '81675'"
         },
         {
-          "calculate": "datum.procedure_code === '13022' ? '13022 Cílená kontrola' : datum.procedure_code === '13051' ? '13051 Cílená edukace' : '81675 Screening ledvin (UACR)'",
+          "calculate": "datum.procedure_code === '13022' ? '13022 Cílená kontrola' : datum.procedure_code === '13051' ? '13051 Cílená edukace' : '81675 Albuminurie (UACR)'",
           "as": "vykon_serie"
         }
       ],
@@ -60,11 +60,7 @@
           "type": "nominal",
           "title": null,
           "scale": {
-            "domain": [
-              "13022 Cílená kontrola",
-              "13051 Cílená edukace",
-              "81675 Screening ledvin (UACR)"
-            ],
+            "domain": ["13022 Cílená kontrola", "13051 Cílená edukace", "81675 Albuminurie (UACR)"],
             "range": ["#0072b2", "#b45309", "#009e73"]
           },
           "legend": {
@@ -80,11 +76,7 @@
           "type": "nominal",
           "title": null,
           "scale": {
-            "domain": [
-              "13022 Cílená kontrola",
-              "13051 Cílená edukace",
-              "81675 Screening ledvin (UACR)"
-            ],
+            "domain": ["13022 Cílená kontrola", "13051 Cílená edukace", "81675 Albuminurie (UACR)"],
             "range": [
               [1, 0],
               [6, 3],
@@ -120,7 +112,7 @@
           "filter": "datum.procedure_code === '13024' || datum.procedure_code === '13082' || datum.procedure_code === '13118' || datum.procedure_code === '13055'"
         },
         {
-          "calculate": "datum.procedure_code === '13024' ? '13024 Screening nohy' : datum.procedure_code === '13082' ? '13082 Riziko hypoglykémie' : datum.procedure_code === '13118' ? '13118 (VZP) AI sítnice neg.' : '13055 Ošetření defektu nohy'",
+          "calculate": "datum.procedure_code === '13024' ? '13024 Screening nohy' : datum.procedure_code === '13082' ? '13082 Riziko hypoglykemie' : datum.procedure_code === '13118' ? '13118 (VZP) AI sítnice neg.' : '13055 Ošetření defektu nohy'",
           "as": "screening_serie"
         }
       ],
@@ -147,7 +139,7 @@
           "scale": {
             "domain": [
               "13024 Screening nohy",
-              "13082 Riziko hypoglykémie",
+              "13082 Riziko hypoglykemie",
               "13118 (VZP) AI sítnice neg.",
               "13055 Ošetření defektu nohy"
             ],
@@ -168,7 +160,7 @@
           "scale": {
             "domain": [
               "13024 Screening nohy",
-              "13082 Riziko hypoglykémie",
+              "13082 Riziko hypoglykemie",
               "13118 (VZP) AI sítnice neg.",
               "13055 Ošetření defektu nohy"
             ],

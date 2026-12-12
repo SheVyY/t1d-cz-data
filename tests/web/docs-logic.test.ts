@@ -423,13 +423,13 @@ test("VZP catalog annual UHS limits match UHS_ANNUAL_LIMITS_2026 and src/vzp.ts 
 });
 
 test("district clinics read as a subset of the total, with Czech plurals (#67)", () => {
-  assert.equal(formatClinicsSummary(31, 1), "31 ambulancí, z toho 1 s dětským oborem");
-  assert.equal(formatClinicsSummary(1, 0), "1 ambulance, z toho 0 s dětským oborem");
-  assert.equal(formatClinicsSummary(3, 2), "3 ambulance, z toho 2 s dětským oborem");
+  assert.equal(formatClinicsSummary(31, 1), "31 ambulancí, z toho 1 s dětskou diabetologií");
+  assert.equal(formatClinicsSummary(1, 0), "1 ambulance, z toho 0 s dětskou diabetologií");
+  assert.equal(formatClinicsSummary(3, 2), "3 ambulance, z toho 2 s dětskou diabetologií");
   assert.equal(formatClinicsSummary(0, 0), "0 ambulancí");
   assert.equal(formatClinicsSummary(null, null), "Ambulance: neuvedeno");
-  assert.equal(formatClinicsSummary(1, 1, "en"), "1 clinic, 1 with a pediatric specialty");
-  assert.equal(formatClinicsSummary(12, 0, "en"), "12 clinics, 0 with a pediatric specialty");
+  assert.equal(formatClinicsSummary(1, 1, "en"), "1 clinic, 1 with pediatric diabetology");
+  assert.equal(formatClinicsSummary(12, 0, "en"), "12 clinics, 0 with pediatric diabetology");
 });
 
 test("district sort round-trips through the address and rejects unknown keys (#67)", () => {

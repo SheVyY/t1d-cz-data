@@ -41,7 +41,7 @@
       "as": ["network_key", "sites_count"]
     },
     {
-      "calculate": "datum.network_key == 'adult_centres' ? 'Centra dospělá' : datum.network_key == 'paediatric_centres' ? 'Centra dětská' : datum.network_key == 'podiatry_sites' ? 'Podiatrie' : datum.network_key == 'education_sites' ? 'Edukace' : datum.network_key == 'psychology_sites' ? 'Psychologie' : 'Nutrice'",
+      "calculate": "datum.network_key == 'adult_centres' ? 'Centra dospělá' : datum.network_key == 'paediatric_centres' ? 'Centra dětská' : datum.network_key == 'podiatry_sites' ? 'Podiatrie' : datum.network_key == 'education_sites' ? 'Edukace' : datum.network_key == 'psychology_sites' ? 'Psychologie' : 'Nutriční terapie'",
       "as": "network_label"
     },
     {
@@ -75,7 +75,7 @@
             "Podiatrie",
             "Edukace",
             "Psychologie",
-            "Nutrice"
+            "Nutriční terapie"
           ],
           "axis": { "labelAngle": 0, "orient": "top", "titlePadding": 10, "labelPadding": 6 }
         },
@@ -127,7 +127,7 @@
             "Podiatrie",
             "Edukace",
             "Psychologie",
-            "Nutrice"
+            "Nutriční terapie"
           ]
         },
         "text": {

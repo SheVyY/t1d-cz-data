@@ -45,7 +45,7 @@
       "as": ["network_key", "sites_count"]
     },
     {
-      "calculate": "datum.network_key == 'adult_centres' ? 'Adult centers' : datum.network_key == 'paediatric_centres' ? 'Ped. centers' : datum.network_key == 'podiatry_sites' ? 'Podiatry' : datum.network_key == 'education_sites' ? 'Education' : datum.network_key == 'psychology_sites' ? 'Psychology' : 'Nutrition'",
+      "calculate": "datum.network_key == 'adult_centres' ? 'Adult centers' : datum.network_key == 'paediatric_centres' ? 'Ped. centers' : datum.network_key == 'podiatry_sites' ? 'Podiatry' : datum.network_key == 'education_sites' ? 'Education' : datum.network_key == 'psychology_sites' ? 'Psychology' : 'Nutrition therapy'",
       "as": "network_label"
     },
     {
@@ -85,7 +85,7 @@
             "Podiatry",
             "Education",
             "Psychology",
-            "Nutrition"
+            "Nutrition therapy"
           ],
           "axis": {
             "labelAngle": 0,
@@ -158,7 +158,7 @@
             "Podiatry",
             "Education",
             "Psychology",
-            "Nutrition"
+            "Nutrition therapy"
           ]
         },
         "text": {

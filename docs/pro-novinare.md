@@ -16,6 +16,6 @@ Stručný tahák na jednu obrazovku pro články, infografiky a rozhlasové či 
 - **Práce přes AI asistenty bez halucinací:** strojový přehled [`docs/llms.txt`](./llms.txt) s metodickými pravidly a odkazy na zdroje.
 - **Veřejná data a datum posledního snímku:** přesné datum změny každého primárního zdroje ÚZIS ČR, ČSÚ, VZP ČR a SÚKL je v [`data/processed/provenance.json`](../data/processed/provenance.json).
 - **Krátká citace pod graf nebo do textu (CC BY 4.0):**
-  `Zdroj: ÚZIS ČR, zpracování t1d-cz-data (CC BY 4.0)`
+  `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0.`
 - **Plná citace:** [`CITATION.cff`](../CITATION.cff).
 - **Konzultace a upřesnění dat:** přes [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues) nebo e-mailem na `data@sjednickou.cz` (k hodnocení léčby vždy oslovte dětského či dospělého diabetologa, např. ČDS ČLS JEP nebo síť ČENDA).

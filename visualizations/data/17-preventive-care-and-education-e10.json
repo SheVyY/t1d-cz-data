@@ -12,51 +12,21 @@
     ["Unikátní pacienti (základní péče)", "2023", "13051 Cílená edukace", "43 442", "98 856"],
     ["Unikátní pacienti (základní péče)", "2024", "13051 Cílená edukace", "43 389", "97 769"],
     ["Unikátní pacienti (základní péče)", "2025", "13051 Cílená edukace", "43 733", "99 056"],
-    [
-      "Unikátní pacienti (základní péče)",
-      "2021",
-      "81675 Screening ledvin (UACR)",
-      "27 490",
-      "34 964"
-    ],
-    [
-      "Unikátní pacienti (základní péče)",
-      "2022",
-      "81675 Screening ledvin (UACR)",
-      "28 214",
-      "35 898"
-    ],
-    [
-      "Unikátní pacienti (základní péče)",
-      "2023",
-      "81675 Screening ledvin (UACR)",
-      "28 694",
-      "36 631"
-    ],
-    [
-      "Unikátní pacienti (základní péče)",
-      "2024",
-      "81675 Screening ledvin (UACR)",
-      "29 864",
-      "37 792"
-    ],
-    [
-      "Unikátní pacienti (základní péče)",
-      "2025",
-      "81675 Screening ledvin (UACR)",
-      "32 408",
-      "40 930"
-    ],
+    ["Unikátní pacienti (základní péče)", "2021", "81675 Albuminurie (UACR)", "27 490", "34 964"],
+    ["Unikátní pacienti (základní péče)", "2022", "81675 Albuminurie (UACR)", "28 214", "35 898"],
+    ["Unikátní pacienti (základní péče)", "2023", "81675 Albuminurie (UACR)", "28 694", "36 631"],
+    ["Unikátní pacienti (základní péče)", "2024", "81675 Albuminurie (UACR)", "29 864", "37 792"],
+    ["Unikátní pacienti (základní péče)", "2025", "81675 Albuminurie (UACR)", "32 408", "40 930"],
     ["Unikátní pacienti (spec. screening)", "2021", "13024 Screening nohy", "5 535", "5 542"],
     ["Unikátní pacienti (spec. screening)", "2022", "13024 Screening nohy", "5 884", "5 892"],
     ["Unikátní pacienti (spec. screening)", "2023", "13024 Screening nohy", "6 409", "6 415"],
     ["Unikátní pacienti (spec. screening)", "2024", "13024 Screening nohy", "6 938", "6 949"],
     ["Unikátní pacienti (spec. screening)", "2025", "13024 Screening nohy", "7 527", "7 531"],
-    ["Unikátní pacienti (spec. screening)", "2021", "13082 Riziko hypoglykémie", "808", "1 076"],
-    ["Unikátní pacienti (spec. screening)", "2022", "13082 Riziko hypoglykémie", "1 524", "2 387"],
-    ["Unikátní pacienti (spec. screening)", "2023", "13082 Riziko hypoglykémie", "3 554", "6 132"],
-    ["Unikátní pacienti (spec. screening)", "2024", "13082 Riziko hypoglykémie", "5 160", "9 981"],
-    ["Unikátní pacienti (spec. screening)", "2025", "13082 Riziko hypoglykémie", "6 820", "13 799"],
+    ["Unikátní pacienti (spec. screening)", "2021", "13082 Riziko hypoglykemie", "808", "1 076"],
+    ["Unikátní pacienti (spec. screening)", "2022", "13082 Riziko hypoglykemie", "1 524", "2 387"],
+    ["Unikátní pacienti (spec. screening)", "2023", "13082 Riziko hypoglykemie", "3 554", "6 132"],
+    ["Unikátní pacienti (spec. screening)", "2024", "13082 Riziko hypoglykemie", "5 160", "9 981"],
+    ["Unikátní pacienti (spec. screening)", "2025", "13082 Riziko hypoglykemie", "6 820", "13 799"],
     [
       "Unikátní pacienti (spec. screening)",
       "2023",

@@ -359,8 +359,7 @@ export function initMobileShell({ isEn = false, rootPrefix = "..", announceStatu
   }
 
   // Auto-open any enclosing or nested <details> when a hash targets an anchor inside it.
-  const openDetailsForHash = () => {
-    const hashId = (window.location.hash || "").replace(/^#/, "");
+  const openDetailsById = (hashId) => {
     if (!hashId) return;
     const target = document.getElementById(hashId);
     if (!target) return;
@@ -373,8 +372,18 @@ export function initMobileShell({ isEn = false, rootPrefix = "..", announceStatu
     const childDetails = target.querySelector("details");
     if (childDetails) childDetails.open = true;
   };
+  const openDetailsForHash = () => {
+    openDetailsById((window.location.hash || "").replace(/^#/, ""));
+  };
   openDetailsForHash();
   window.addEventListener("hashchange", openDetailsForHash);
+  // Repeat clicks on the same in-page #details anchor do not fire hashchange.
+  document.addEventListener("click", (e) => {
+    const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    const id = (link.getAttribute("href") || "").slice(1);
+    if (id) openDetailsById(id);
+  });
 
   // Keep CS <-> EN switcher links carrying active query parameters (?tabulka/?table, ?okres/?district, etc.).
   syncLangSwitchLinks();

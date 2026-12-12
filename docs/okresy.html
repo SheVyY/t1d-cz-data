@@ -277,7 +277,8 @@
         <p id="district-cohort-warning" class="cohort-warning" hidden>
           <strong>Pozor:</strong> Všechny věky zahrnují i starší lidi s diabetem 2. typu léčené jen
           inzulinem (67 823 osob v 77 okresech, dalších 286 bez okresu). V roce 2025 většinou
-          nesplňovali podmínky úhrady senzoru či pumpy, proto jsou podíly nižší než u samotného T1D.
+          nesplňovali podmínky úhrady senzoru či pumpy, proto jsou podíly nižší než u samotného
+          diabetu 1. typu (DM1).
         </p>
 
         <p id="district-benchmark-legend" class="district-benchmark-legend" hidden></p>
@@ -348,7 +349,14 @@
                     <button type="button" class="sort-btn" data-sort="region_name">Kraj</button>
                   </th>
                   <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="patients">Pacienti</button>
+                    <button
+                      type="button"
+                      class="sort-btn"
+                      id="district-patients-heading"
+                      data-sort="patients"
+                    >
+                      Pacienti 0–19 let (jen inzulin)
+                    </button>
                   </th>
                   <th scope="col" class="num" aria-sort="none">
                     <button type="button" class="sort-btn" data-sort="pct_any_sensor">
@@ -362,7 +370,7 @@
                     scope="col"
                     class="num"
                     aria-sort="none"
-                    title="Registrovaná místa poskytování v NRPZS (0 u dětského oboru neznamená chybějící péči)"
+                    title="Registrovaná místa poskytování v NRPZS (0 u dětské diabetologie neznamená chybějící péči)"
                   >
                     <button type="button" class="sort-btn" data-sort="clinics_total">
                       Diabetologické ambulance
@@ -379,9 +387,9 @@
           </div>
         </div>
 
-        <details class="method-note">
+        <details id="okresy-metodika" class="method-note">
           <summary>
-            Co znamená „skryto, není nula“, dětský obor a 95% interval spolehlivosti
+            Co znamená „skryto, není nula“, dětská diabetologie a 95% interval spolehlivosti
           </summary>
           <div class="method-note-body">
             <p>
@@ -392,16 +400,18 @@
               nezveřejňuje.
             </p>
             <p>
-              <strong><code>z toho 0 s dětským oborem</code> u ambulancí:</strong> neznamená
+              <strong><code>z toho 0 s dětskou diabetologií</code> u ambulancí:</strong> neznamená
               chybějící dětskou péči; část dětských pracovišť je v registru poskytovatelů zapsána
               pod obecnou pediatrií nebo rodiny dojíždějí do centra v sousedním okrese.
             </p>
             <p>
               <strong>Kohorta a interval:</strong> Národní diabetologický registr
-              (<code>NR-18-01</code>) neodděluje typ 1 od typu 2; jako přiblížení T1D slouží osoby
-              čistě na inzulinu bez neinzulinových antidiabetik (<code>ATC A10A</code> bez
-              <code>A10B</code> a fixních kombinací <code>A10AE5*</code>). Interval pod procentem je
-              95% Wilsonův interval spolehlivosti. Podrobnosti k pojmům najdete ve
+              (<code>NR-18-01</code>) neodděluje typ 1 od typu 2; jako přiblížení diabetu 1. typu
+              (DM1) slouží osoby čistě na inzulinu bez neinzulinových antidiabetik (<code
+                >ATC A10A</code
+              >
+              bez <code>A10B</code> a fixních kombinací <code>A10AE5*</code>). Interval pod
+              procentem je 95% Wilsonův interval spolehlivosti. Podrobnosti k pojmům najdete ve
               <a href="./metodika.html#slovnicek">slovníčku pojmů</a>.
             </p>
           </div>

@@ -31,9 +31,9 @@ For zero-code spreadsheet work, download the **[Excel overview (`t1d-cz-prehled.
 For strict reproducibility, always cite both a frozen repository release and the exact primary ÚZIS ČR file modification date recorded in [`data/processed/provenance.json`](../../data/processed/provenance.json) (ÚZIS overwrites live URLs in place).
 
 - **Short slide/figure credit (CC BY 4.0):**
-  `Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (CC BY 4.0)`
+  `Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (data.sjednickou.cz), CC BY 4.0.`
 - **Vancouver / ICMJE:**
-  `Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://github.com/SheVyY/t1d-cz-data`
+  `Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`
 - **APA 7, ČSN ISO 690, and BibTeX:** see [`README.en.md`](../../README.en.md#license-and-citation) and [`CITATION.cff`](../../CITATION.cff).
 
 ## 4. Clinical peer feedback welcome

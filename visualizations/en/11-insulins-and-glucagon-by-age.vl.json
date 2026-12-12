@@ -1,14 +1,14 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Modern insulins and reimbursed glucagon by age (ages 0–39, 2025)",
+    "text": "Insulin analogs and reimbursed glucagon by age (ages 0–39, 2025)",
     "subtitle": [
       "ÚZIS NR-04-80 (2025, publicly reimbursed fills only, all diagnoses) · 1 SÚKL name per bar · CC BY 4.0",
       "Never sum across products · Other forms of the same brand (pen vs. vial) are listed separately"
     ],
     "anchor": "start"
   },
-  "description": "Two-panel view of reimbursed modern insulins and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; adults mostly self-pay).",
+  "description": "Two-panel view of reimbursed insulin analogs and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; adults mostly self-pay).",
   "data": {
     "url": "../../data/processed/t1d-insulins-products-by-age.csv",
     "format": {

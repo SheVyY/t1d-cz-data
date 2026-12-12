@@ -42,7 +42,7 @@
     },
     {
       "data": {
-        "values": [{ "year": 2019, "y": 99, "compactWrap": 10, "label": "Úhrady CGM (2019)" }]
+        "values": [{ "year": 2019, "y": 99, "compactWrap": 10, "label": "Úhrady CGM/FGM (2019)" }]
       },
       "mark": {
         "type": "text",

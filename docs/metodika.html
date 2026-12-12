@@ -1668,7 +1668,7 @@
                 nebo kombinuje bazální a bolusový inzulin).
               </li>
               <li>
-                <strong>Kohorta čistě na inzulinu v NDR není laboratorní registr T1D:</strong>
+                <strong>Kohorta čistě na inzulinu v NDR není laboratorní registr DM1:</strong>
                 Národní diabetologický registr (<code>NR-18-01</code>) neodděluje typ 1 od typu 2,
                 proto pracujeme s lidmi léčenými čistě inzulinem bez neinzulinových antidiabetik
                 (<code>ATC A10A</code> bez <code>A10B</code> a fixních kombinací
@@ -1714,14 +1714,15 @@
               </div>
               <div id="cite-full-text">
                 <p>
-                  <strong>Krátký zdroj pod graf:</strong> Zdroj: ÚZIS ČR, zpracování t1d-cz-data (CC
-                  BY 4.0)
+                  <strong>Krátký zdroj pod graf:</strong> Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL,
+                  zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0.
                 </p>
                 <p>
-                  <strong>Plná citace (v1.0.0):</strong> Hozák, S. (2026).
+                  <strong>Plná citace (APA 7, v1.0.0):</strong> Hozák, S. (2026).
                   <em>t1d-cz-data: Otevřená data o diabetu 1. typu v Česku</em> (verze 1.0.0)
-                  [datová sada]. GitHub. https://github.com/SheVyY/t1d-cz-data (v odborných pracích
-                  uveďte i primární sadu ÚZIS ČR / VZP ČR a datum z <code>provenance.json</code>).
+                  [datová sada]. https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS
+                  ČR, ČSÚ, VZP ČR a SÚKL; v odborných pracích uveďte i konkrétní primární sadu a
+                  datum snímku z <code>provenance.json</code>).
                 </p>
               </div>
             </div>
@@ -1732,8 +1733,8 @@
             <ul class="gaps-list">
               <li>
                 <strong
-                  >Národní klinický registr dospělých s T1D (dlouhý cukr HbA1c, čas v cíli
-                  TIR):</strong
+                  >Národní klinický registr dospělých s DM1 (glykovaný hemoglobin HbA1c, čas v
+                  cílovém rozmezí TIR):</strong
                 >
                 dětský registr ČENDA pokrývá přes 90 % dětí, zatímco registr dospělých DiaPanther
                 (IKEM) pokrýval v srpnu 2025 celkem 15 center (~4 800 pacientů).
@@ -1742,9 +1743,10 @@
                 <strong
                   >Ketoacidóza při prvním záchytu (<code>E10.1</code> při manifestaci):</strong
                 >
-                sada <code>NR-04-40</code> zachycuje přesné počty DKA (971 případů v roce 2025, z
-                toho 395 u dětí 0–19 let), ale bez identifikátoru pacienta neoddělí první záchyt od
-                opakované DKA.
+                sada <code>NR-04-40</code> zachycuje počty hospitalizací s hlavní diagnózou
+                <code>E10.1</code> (971 případů v roce 2025, z toho 395 u dětí 0–19 let; nejde o
+                unikátní osoby ani o všechny ketoacidózy) a bez identifikátoru pacienta neoddělí
+                první záchyt od opakované DKA.
               </li>
               <li>
                 <strong>Skutečné čekací doby a volné kapacity ambulancí:</strong> registr
@@ -1793,7 +1795,7 @@
               </div>
               <div id="press-cite-text">
                 <p>
-                  <strong>Krátká citace:</strong> Zdroj: ÚZIS ČR / VZP ČR / SÚKL, zpracování
+                  <strong>Krátká citace:</strong> Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování
                   t1d-cz-data (data.sjednickou.cz), CC BY 4.0.
                 </p>
                 <p>
@@ -1916,7 +1918,7 @@
             <h3 class="glossary-group-heading">Diabetes, technologie a úhrady pojišťoven</h3>
             <dl class="glossary-grid">
               <div class="glossary-item">
-                <dt>T1D / MKN-10 <code>E10</code></dt>
+                <dt>DM1 (T1D) / MKN-10 <code>E10</code></dt>
                 <dd>
                   Diabetes mellitus 1. typu (autoimunitní onemocnění vyžadující celoživotní léčbu
                   inzulinem). Kód <code>E11</code> označuje diabetes 2. typu, <code>E13</code> jiný
@@ -1924,13 +1926,15 @@
                   těhotenství.
                 </dd>
               </div>
-              <div class="glossary-item">
-                <dt>CGM / rtCGM vs. FGM</dt>
+              <div class="glossary-item" id="slovnicek-cgm">
+                <dt>CGM / rtCGM vs. FGM (isCGM)</dt>
                 <dd>
-                  <strong>rtCGM</strong> (<code>05.02.05.01</code>) průběžně posílá hodnoty glykémie
+                  <strong>rtCGM</strong> (<code>05.02.05.01</code>) průběžně posílá hodnoty glykemie
                   do telefonu, přijímače či pumpy včetně výstražných alarmů. <strong>FGM</strong>
-                  (<code>05.02.04.02</code>, dříve „skenovací“ senzory jako FreeStyle Libre) tvoří
-                  samostatnou úhradovou skupinu s nižším ročním limitem.
+                  (<code>05.02.04.02</code>, dříve „skenovací“ senzory, mezinárodně isCGM) tvoří
+                  samostatnou úhradovou skupinu s nižším ročním limitem; novější generace jako
+                  FreeStyle Libre 2 Plus a 3 Plus měří průběžně v reálném čase, ale v zákonném
+                  úhradovém stromu zůstávají vedeny pod FGM.
                 </dd>
               </div>
               <div class="glossary-item">
@@ -1944,17 +1948,19 @@
               <div class="glossary-item">
                 <dt>DKA (<code>E10.1</code>) a kóma (<code>E10.0</code>)</dt>
                 <dd>
-                  <strong>DKA</strong> je akutní diabetická ketoacidóza při nedostatku inzulinu (u
-                  dětí často při prvním záchytu T1D). <strong><code>E10.0</code></strong> zahrnuje
-                  diabetické kóma včetně těžkého hypoglykemického kómatu.
+                  <strong>DKA</strong> je akutní diabetická ketoacidóza při nedostatku inzulinu
+                  (podle klinické literatury u dětí často při prvním záchytu DM1).
+                  <strong><code>E10.0</code></strong> zahrnuje diabetické kóma včetně těžkého
+                  hypoglykemického kómatu.
                 </dd>
               </div>
               <div class="glossary-item">
-                <dt>HbA1c a TIR (čas v cíli)</dt>
+                <dt>Glykovaný hemoglobin (HbA1c) a čas v cílovém rozmezí (TIR)</dt>
                 <dd>
-                  <strong>HbA1c</strong> (glykovaný hemoglobin, „dlouhý cukr“) ukazuje průměrnou
-                  kompenzaci za 2–3 měsíce; <strong>TIR</strong> je podíl času v cílovém rozmezí
-                  glykémie (obvykle 3,9–10,0 mmol/l). V otevřených datech ÚZIS celostátně chybí.
+                  <strong>Glykovaný hemoglobin (HbA1c</strong>, lidově „dlouhý cukr“) ukazuje
+                  průměrnou kompenzaci za 2–3 měsíce; <strong>čas v cílovém rozmezí (TIR</strong>,
+                  „čas v cíli“) je podíl času v cílovém rozmezí glykemie (obvykle 3,9–10,0 mmol/l).
+                  V otevřených datech ÚZIS celostátně chybí.
                 </dd>
               </div>
               <div class="glossary-item">
@@ -1977,9 +1983,9 @@
                 <dd>
                   Předchozí schválení pojišťovnou. Povinné u všech inzulinových pump (indikují je
                   smluvní dospělá a dětská diabetologická centra; u náplasťových pump i při ročních
-                  obnovách), při první preskripci dospělého s T1D na <code>05.02.05.01</code> a po
-                  8. měsíci u pacientů mimo T1D (včetně T2D). Děti a těhotné s T1D, pacienti po
-                  transplantaci či pankreatektomii a celá skupina <code>05.02.04.02</code> pro T1D
+                  obnovách), při první preskripci dospělého s DM1 na <code>05.02.05.01</code> a po
+                  8. měsíci u pacientů mimo DM1 (včetně DM2). Děti a těhotné s DM1, pacienti po
+                  transplantaci či pankreatektomii a celá skupina <code>05.02.04.02</code> pro DM1
                   souhlas RL u CGM nepotřebují.
                 </dd>
               </div>
@@ -1987,7 +1993,7 @@
                 <dt>GDM (<code>O24.4</code>; 3zn. <code>O24</code>) a LADA</dt>
                 <dd>
                   <strong>GDM</strong> je těhotenský diabetes (<code>O24.4</code>; 3znakový kód
-                  <code>O24</code> zahrnuje i pregestační T1D/T2D; po porodu GDM obvykle odezní a
+                  <code>O24</code> zahrnuje i pregestační DM1/DM2; po porodu GDM obvykle odezní a
                   ovlivňuje statistiky žen 20–39 let v NDR). <strong>LADA</strong> je pomalu
                   nastupující autoimunitní diabetes dospělých bez samostatného kódu MKN-10.
                 </dd>

@@ -121,13 +121,13 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       "Average annual count of newly recorded insulin-only patients in Czechia (2015–2024 after a 5-year washout 2010–2014) remaining insulin-only in Y+1 (filtering ~80% of new female Y0 records in ages 20–39, chiefly transient GDM), across 5-year age bands 0–4 to 55–59 by sex.",
   },
   "11-insulins-and-glucagon-by-age.vl.json": {
-    text: "Modern insulins and reimbursed glucagon by age (ages 0–39, 2025)",
+    text: "Insulin analogs and reimbursed glucagon by age (ages 0–39, 2025)",
     subtitle: [
       "ÚZIS NR-04-80 (2025, publicly reimbursed fills only, all diagnoses) · 1 SÚKL name per bar · CC BY 4.0",
       "Never sum across products · Other forms of the same brand (pen vs. vial) are listed separately",
     ],
     description:
-      "Two-panel view of reimbursed modern insulins and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; adults mostly self-pay).",
+      "Two-panel view of reimbursed insulin analogs and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; adults mostly self-pay).",
   },
   "12-dka-and-complications-16y.vl.json": {
     text: "Acute hospitalizations by 4-character ICD-10 E10 subcode (2010–2025)",
@@ -157,7 +157,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows that insulin-only youth aged 0–19 prevalence is broadly similar across Czech regions (204–251 per 100k, -10% to +11%); bottom map shows a west-to-east gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%), appearing mainly in older adults (mostly insulin-treated T2D).",
   },
   "15-device-commuting-by-district.vl.json": {
-    text: "Cross-district commuting for CGM & pump prescriptions (top 15, 2025)",
+    text: "Prescribed outside home district: CGM & pumps (top 15, 2025)",
     subtitle: [
       "ÚZIS ČR, NRHZS (NR-04-46) + VZP PZT · Packages prescribed outside district (%) · CC BY 4.0",
       "Dashed: national share (all 77 districts) · suppressed shares (< 5) are not drawn",
@@ -186,7 +186,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
 const EXACT_PHRASE_EN: Record<string, string> = {
   ...EXTRA_PHRASE_EN,
   // Chart 01
-  "2019: rozšíření úhrad\nCGM senzorů pro děti": "2019: expanded CGM\nreimbursement for youth",
+  "2019: rozšíření úhrad\nsenzorů CGM/FGM": "2019: expanded CGM/FGM\nsensor reimbursement",
   "Rozšíření úhrad CGM (2019)": "Expanded CGM reimbursement (2019)",
   "Kalendářní rok": "Calendar year",
   "Podíl mládeže 0–19 let (%)": "Share of youth aged 0–19 (%)",
@@ -281,7 +281,7 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "rtCGM celkem (%)": "Total rtCGM (%)",
 
   // Chart 08
-  "Úhrady CGM (2019)": "CGM reimbursement (2019)",
+  "Úhrady CGM/FGM (2019)": "CGM/FGM reimbursement (2019)",
   "důvod neuveden)": "reason not recorded)",
   "Rok prvního záznamu v NDR (Y0)": "Year of first NDR record (Y0)",
   "Podíl osob 0–19 let s prvním záznamem (%)": "Share of newly recorded youth 0–19 (%)",

@@ -31,9 +31,9 @@ Pro práci bez programování stáhněte **[Excel přehled (`t1d-cz-prehled.xlsx
 Pro přesnou reprodukovatelnost v odborném textu vždy uvádějte také konkrétní primární sadu ÚZIS ČR a její datum poslední změny ze souboru [`data/processed/provenance.json`](../data/processed/provenance.json) (živé soubory na `datanzis.uzis.gov.cz` ÚZIS při aktualizacích přepisuje).
 
 - **Krátký zdroj pod graf v prezentaci (CC BY 4.0):**
-  `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (CC BY 4.0)`
+  `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0.`
 - **Vancouver / ICMJE:**
-  `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://github.com/SheVyY/t1d-cz-data`
+  `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`
 - **APA 7, ČSN ISO 690 a BibTeX:** kompletní šablony jsou v [`README.md`](../README.md#licence-a-citace) a strojově v [`CITATION.cff`](../CITATION.cff).
 
 ## 4. Zpětná vazba a odborná recenze

@@ -37,7 +37,7 @@ function buildFormats(isEn, meta) {
         label: "APA 7th",
         hint: "Scientific and policy publications (also cite the primary ÚZIS ČR, CZSO, VZP ČR, or SÚKL extract from provenance.json).",
         code: false,
-        text: `Hozák, S. (${year}). t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia (Version ${version}, snapshot ${snapshotDate}) [Data set]. ${apaLocator}`,
+        text: `Hozák, S. (${year}). t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia (Version ${version}, snapshot ${snapshotDate}) [Data set]. ${apaLocator} (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`,
       },
       {
         id: "vancouver",
@@ -68,7 +68,7 @@ function buildFormats(isEn, meta) {
       label: "APA 7",
       hint: "Odborné texty, závěrečné práce a veřejné analýzy (uveďte i primární sadu ÚZIS ČR, ČSÚ, VZP ČR či SÚKL z provenance.json).",
       code: false,
-      text: `Hozák, S. (${year}). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${version}, snímek ${snapshotDate}) [datová sada]. ${apaLocator}`,
+      text: `Hozák, S. (${year}). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${version}, snímek ${snapshotDate}) [datová sada]. ${apaLocator} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
     },
     {
       id: "vancouver",

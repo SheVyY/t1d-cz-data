@@ -16,6 +16,6 @@ A single-screen reference sheet for articles, graphics, and broadcasts citing [`
 - **AI-assisted querying without hallucinated counts:** machine-readable [`docs/llms.txt`](../llms.txt) with methodology rules and source links.
 - **Snapshot dates and source hashes:** exact upstream modification dates for every ÚZIS ČR, CZSO, VZP ČR, and SÚKL file live in [`data/processed/provenance.json`](../../data/processed/provenance.json).
 - **Short media credit (CC BY 4.0):**
-  `Source: ÚZIS ČR, processed by t1d-cz-data (CC BY 4.0)`
+  `Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (data.sjednickou.cz), CC BY 4.0.`
 - **Full citation:** [`CITATION.cff`](../../CITATION.cff).
 - **Data questions and verification:** open a question in [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues) or email `data@sjednickou.cz` (for clinical commentary, always contact a pediatric or adult diabetologist, e.g. Czech Diabetes Society ČDS or the ČENDA network).

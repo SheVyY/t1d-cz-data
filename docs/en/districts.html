@@ -350,7 +350,14 @@
                     <button type="button" class="sort-btn" data-sort="region_name">Region</button>
                   </th>
                   <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="patients">Patients</button>
+                    <button
+                      type="button"
+                      class="sort-btn"
+                      id="district-patients-heading"
+                      data-sort="patients"
+                    >
+                      Patients 0–19 (insulin-only)
+                    </button>
                   </th>
                   <th scope="col" class="num" aria-sort="none">
                     <button type="button" class="sort-btn" data-sort="pct_any_sensor">
@@ -364,7 +371,7 @@
                     scope="col"
                     class="num"
                     aria-sort="none"
-                    title="Registered care sites in NRPZS (0 pediatric-specialty sites does not imply absent pediatric care)"
+                    title="Registered care sites in NRPZS (0 pediatric diabetology sites does not imply absent pediatric care)"
                   >
                     <button type="button" class="sort-btn" data-sort="clinics_total">
                       Diabetology clinics
@@ -381,8 +388,8 @@
           </div>
         </div>
 
-        <details class="method-note">
-          <summary>What “hidden, not zero”, the pediatric specialty, and 95% CIs mean</summary>
+        <details id="okresy-metodika" class="method-note">
+          <summary>What “hidden, not zero”, pediatric diabetology, and 95% CIs mean</summary>
           <div class="method-note-body">
             <p>
               <strong><code>hidden, not zero</code> (privacy protection):</strong> the number is not
@@ -392,7 +399,7 @@
               applies to a given district is not published.
             </p>
             <p>
-              <strong><code>0 with a pediatric specialty</code>:</strong> A zero count does not
+              <strong><code>0 with pediatric diabetology</code>:</strong> A zero count does not
               imply absent pediatric care; many clinics are registered under general pediatrics or
               families travel to neighboring regional centers.
             </p>

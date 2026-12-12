@@ -301,17 +301,17 @@
           </p>
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
-            Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí nosí senzor a kolik se doplácí za
-            pomůcky? Odpovědi z veřejných registrů: 28 grafů, 48 tabulek, kalkulačka doplatků a
-            všech 77 okresů.
+            Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí má hrazený senzor a kolik se
+            doplácí za pomůcky? Odpovědi z veřejných registrů: 28 grafů, 48 tabulek, kalkulačka
+            doplatků a všech 77 okresů.
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Prozkoumat grafy ↓</a>
             <button type="button" class="btn-secondary" data-cite-modal-open>Citovat data</button>
           </div>
           <p class="meta-strip">
-            Diabetes 1. typu (diagnóza <code>E10</code>) · 118,30 mil. vstupních řádků z veřejných
-            registrů · Počty pod 5 skryté kvůli soukromí · Bez osobních údajů pacientů ·
+            Diagnóza <code>E10</code> a přísný odhad diabetu 1. typu (DM1) · Veřejné zdravotní
+            registry ČR · Počty pod 5 skryté kvůli soukromí · Bez osobních údajů pacientů ·
             <a href="./metodika.html#slovnicek">Slovníček pojmů</a>
           </p>
         </div>
@@ -319,7 +319,7 @@
         <aside class="hero-plate" aria-labelledby="hero-plate-title">
           <div class="plate-head">
             <span id="hero-plate-title" class="plate-title">Národní snímek · 2025</span>
-            <span class="plate-source"><code>NR-18-01</code> · <code>NR-04-40</code></span>
+            <span class="plate-source">ÚZIS ČR · NDR a akutní lůžková péče</span>
           </div>
           <div class="plate-body">
             <dl class="plate-grid">
@@ -336,14 +336,14 @@
                 <dd class="plate-sub">kraje 40–70&nbsp;% (2015: 24,3&nbsp;%)</dd>
               </div>
               <div class="plate-cell">
-                <dt>Lidé s diabetem 1. typu</dt>
+                <dt>Přísný odhad DM1</dt>
                 <dd class="plate-val">34&nbsp;294</dd>
-                <dd class="plate-sub">přísný odhad (s kódem E10: 66&nbsp;418)</dd>
+                <dd class="plate-sub">pásmo 32–42 tis. (výkon 09543 u 18+: 66&nbsp;418)</dd>
               </div>
               <div class="plate-cell">
-                <dt>Ketoacidóza (DKA)</dt>
+                <dt>Hospitalizace pro DKA (E10.1)</dt>
                 <dd class="plate-val">971</dd>
-                <dd class="plate-sub">hospitalizací za rok (395 u mládeže 0–19)</dd>
+                <dd class="plate-sub">případů za rok (395 u mládeže 0–19; ne osob)</dd>
               </div>
             </dl>
             <figure class="plate-spark">
@@ -454,6 +454,27 @@
             </li>
           </ul>
         </nav>
+        <div class="reading-key" role="note" aria-labelledby="reading-key-title">
+          <p id="reading-key-title" class="reading-key-title">Jak číst tato data</p>
+          <ul class="reading-key-list">
+            <li>
+              Kód <code>E10</code> není totéž co diabetes 1. typu (53,7&nbsp;% má i
+              <code>E11</code>)
+            </li>
+            <li>Hospitalizační případ není unikátní osoba</li>
+            <li>Hrazený poukaz není každodenní nošení po celý rok</li>
+          </ul>
+          <p class="reading-key-links">
+            <a href="./metodika.html">Metodika a omezení</a>
+            ·
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Přehled pro lékaře&nbsp;↗</a
+            >
+          </p>
+        </div>
       </div>
     </header>
 
@@ -465,10 +486,19 @@
             <span class="finding-kicker">Senzory u dětí a do 39 let</span>
             <span class="finding-num">98,6 % / 87,2 %</span>
             <span class="finding-text"
-              >Děti 0–19 let (v roce 2015 jen 11,6 %) a celá skupina 0–39 let čistě na inzulinu se
-              senzorem v roce 2025.</span
+              >Děti 0–19 let (v roce 2015 jen 11,6 %) a celá skupina 0–39 let čistě na inzulinu s
+              hrazeným senzorem v roce 2025.</span
             >
             <a class="finding-jump" href="#sekce-trendy">Zobrazit graf ↓</a>
+          </li>
+          <li>
+            <span class="finding-kicker">Předškoláci vedou v pumpách</span>
+            <span class="finding-num">73,7 % vs. 50,5 %</span>
+            <span class="finding-text"
+              >Děti 0–4 let oproti dospívajícím 15–19 let v roce 2025 (u předškoláků nárůst z 15,4 %
+              v roce 2015; časově souvisí s nástupem hybridních smyček).</span
+            >
+            <a class="finding-jump" href="#detska-pasma">Zobrazit graf ↓</a>
           </li>
           <li>
             <span class="finding-kicker">Dětské pumpy podle kraje</span>
@@ -481,29 +511,21 @@
             <a class="finding-jump" href="#sekce-kraje">Zobrazit graf ↓</a>
           </li>
           <li>
-            <span class="finding-kicker">Záchyt v dětství vs. v dospělosti</span>
-            <span class="finding-num">60,0 % vs. 40,0 %</span>
+            <span class="finding-kicker">Předpis mimo okres bydliště</span>
+            <span class="finding-num">54,9 % / 40,3 %</span>
             <span class="finding-text"
-              >Trvalé nové záznamy čistě na inzulinu do 39 let (2015–2024): děti 0–19 let vs. mladí
-              dospělí 20–39 let.</span
+              >Podíl balení inzulinových pump a CGM/FGM senzorů předepsaných v jiném okrese, než kde
+              pacient bydlí (2025, všechny diagnózy).</span
             >
-            <a class="finding-jump" href="#sekce-zachyt">Zobrazit graf ↓</a>
+            <a class="finding-jump" href="#sekce-dojizdeni">Zobrazit graf ↓</a>
           </li>
           <li>
-            <span class="finding-kicker">Individuální vs. skupinová edukace</span>
-            <span class="finding-num">43 733 vs. 146</span>
-            <span class="finding-text"
-              >Pacienti s individuální edukací pod E10 v roce 2025 oproti smluvní týmové edukaci (50
-              666 na cílené kontrole).</span
-            >
-            <a class="finding-jump" href="#sekce-prevence">Zobrazit graf ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Akutní ketoacidóza (DKA)</span>
+            <span class="finding-kicker">Hospitalizace pro ketoacidózu (E10.1)</span>
             <span class="finding-num">971 případů</span>
             <span class="finding-text"
-              >Akutních hospitalizací pro E10.1 v roce 2025 (395 u dětí 0–19 let); kóma (E10.0) za
-              16 let kleslo 7,3×.</span
+              >Hospitalizačních případů s hlavní diagnózou E10.1 v roce 2025 (395 u dětí 0–19 let;
+              ne unikátních osob); průměrný pobyt E10 klesl od roku 2011 z 9,9 na 4,7 dne, kóma
+              (E10.0) 7,3× (část je změna kódování).</span
             >
             <a class="finding-jump" href="#sekce-dka">Zobrazit graf ↓</a>
           </li>
@@ -511,8 +533,8 @@
             <span class="finding-kicker">Roční výdaje 7 pojišťoven</span>
             <span class="finding-num">2,68 mld. Kč</span>
             <span class="finding-text"
-              >Nominální úhrady za diabetologické pomůcky sk. 05 v roce 2025 (+48 % za 4 roky
-              2021–2025, vč. T2D; senzory 55 %).</span
+              >Úhrady za diabetologické pomůcky sk. 05 v roce 2025 (+48 % nominálně od 2021, ale jen
+              +11 % reálně po očištění o inflaci; vč. DM2, senzory 55 %).</span
             >
             <a class="finding-jump" href="#sekce-pomucky">Zobrazit graf ↓</a>
           </li>
@@ -594,15 +616,15 @@
           >
             <div class="story-stat">
               <span class="story-stat-main">34&nbsp;294</span>
-              <span class="story-stat-sub">vs. 66&nbsp;418 pod kódem E10</span>
+              <span class="story-stat-sub">přísný odhad (výkon 09543 u 18+: 66&nbsp;418)</span>
             </div>
             <div class="story-copy">
-              <h3>Proč v Česku koluje dvojnásobné číslo lidí s T1D</h3>
+              <h3>Proč v Česku koluje dvojnásobné číslo lidí s DM1</h3>
               <p>
                 Pod kódem <code>E10</code> se vykazuje i část pacientů s diabetem 2. typu na
-                inzulinu (podle ÚZIS OIS-14-41 má 53,7 % osob pod E10 u diabetologů i diagnózu E11,
+                inzulinu (podle souhrnu ÚZIS má 53,7 % osob pod E10 u diabetologů i diagnózu E11,
                 tedy diabetes 2. typu). Když se započítají jen lidé, kteří se léčí výhradně
-                inzulinem a od roku 2010 nedostali žádný jiný lék na cukrovku, vychází
+                inzulinem a od roku 2010 nedostali žádný jiný lék na cukrovku, vychází přísný odhad
                 <strong>34 294</strong>
                 osob (z toho 5 100 dětí a mládeže 0–19 let); citované odhady leží mezi 33,2 a 38,6
                 tisíci (orientační pásmo 32–42 tisíc s rezervou pro dospělé mimo přísnou definici,
@@ -624,7 +646,9 @@
               <span class="story-stat-sub">z 11,6&nbsp;% v roce 2015</span>
             </div>
             <div class="story-copy">
-              <h3>Po rozšíření úhrady senzorů v roce 2019 mají senzor téměř všechny děti</h3>
+              <h3>
+                Po rozšíření úhrady senzorů CGM/FGM v roce 2019 má hrazený senzor téměř každé dítě
+              </h3>
               <p>
                 U mládeže 0–19 let čistě na inzulinu vyskočil podíl senzorů CGM/FGM z 11,6 % v roce
                 2015 na <strong>98,6 %</strong> v roce 2025. Výdaje 7 pojišťoven za pomůcky vzrostly
@@ -654,7 +678,7 @@
                 kohorty (<code>n = 325</code> od 14 do 21 let) ale ukazuje, že ve 21 letech si
                 senzor drží <strong>94,7 % žen a 85,6 % mužů</strong> a podíl pump dál roste.
               </p>
-              <a class="finding-jump" href="#prechod">Otevřít graf přechodu ↓</a>
+              <a class="finding-jump" href="#prechod-kohorta">Otevřít graf uzavřené kohorty ↓</a>
             </div>
           </div>
           <div
@@ -670,11 +694,12 @@
               <span class="story-stat-sub">dětské pumpy podle kraje</span>
             </div>
             <div class="story-copy">
-              <h3>Výskyt u mladých je napříč kraji podobný, liší se hlavně podíl pump</h3>
+              <h3>Prevalence u mladých je napříč kraji podobná, liší se hlavně podíl pump</h3>
               <p>
                 Prevalence mládeže 0–19 let se drží v úzkém rozpětí 204–251 na 100 tis. obyvatel
                 (všechny kraje do ±11 % od průměru ČR). Výrazněji se liší podíl dětských pump (40 %
-                v Jihočeském vs. 70 % v Ústeckém kraji) a dojíždění za receptem mimo okres bydliště.
+                v Jihočeském vs. 70 % v Ústeckém kraji) a předpisy mimo okres bydliště (54,9 %
+                balení pump a 40,3 % balení CGM/FGM senzorů).
               </p>
               <a class="finding-jump" href="#srovnavac-kraju">Porovnat vlastní kraj ↓</a>
             </div>
@@ -692,7 +717,7 @@
           <h2 id="rex-heading">Interaktivní srovnávač krajů ČR (2010–2025)</h2>
           <p class="rex-sub">
             Porovnejte vybrané kraje s celorepublikovým průměrem v čase, na plochojevné mapě nebo v
-            tabulce. Zdroje: ÚZIS NDR (NR-18-01) a ČSÚ OBY02D. Pojmy:
+            tabulce. Zdroje: Národní diabetologický registr ÚZIS a ČSÚ. Pojmy:
             <button
               type="button"
               class="glossary-term"
@@ -718,7 +743,7 @@
               aria-expanded="false"
               aria-controls="rex-glossary-panel"
             >
-              SDC &lt; 5</button
+              počty pod 5 skryté</button
             >.
           </p>
           <div id="rex-glossary-panel" class="rex-glossary-panel" hidden></div>
@@ -913,25 +938,26 @@
           <article class="chart-article">
             <h2>66 tisíc nebo 34 tisíc? Kolik lidí má v Česku skutečně diabetes 1. typu</h2>
             <p class="chart-deck">
-              V médiích a prezentacích často koluje číslo přes 60 tisíc, ale podle souhrnu ÚZIS
-              <code>OIS-14-41</code> má 53,7 % pacientů pod kódem <code>E10</code> u diabetologů
-              vykázanou i diagnózu <code>E11</code> (diabetes 2. typu). Přísný odhad z lékové
-              historie NDR (bez jiných léků na diabetes od roku 2010) ukazuje 34 294 lidí v roce
-              2025.
+              V médiích a prezentacích často koluje číslo přes 60 tisíc, ale podle souhrnu ÚZIS má
+              53,7 % pacientů pod kódem <code>E10</code> u diabetologů vykázanou i diagnózu
+              <code>E11</code> (diabetes 2. typu). Přísný odhad z lékové historie NDR (bez jiných
+              léků na diabetes od roku 2010) ukazuje 34 294 lidí v roce 2025 (orientační pásmo 32–42
+              tisíc).
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Přísný odhad T1D (NDR, 2025)</span>
+                <span class="chart-stat-kicker">Přísný odhad DM1 (NDR, 2025)</span>
                 <span class="chart-stat-val">34 294</span>
                 <span class="chart-stat-label"
-                  >15 let čistě na inzulinu bez A10B (2,96 % všech DM)</span
+                  >bez jiného léku na diabetes od roku 2010 (2,96 % všech DM; pásmo 32–42
+                  tis.)</span
                 >
               </li>
               <li>
                 <span class="chart-stat-kicker">Vykázané E10 u diabetologa (13022)</span>
                 <span class="chart-stat-val">50 666</span>
                 <span class="chart-stat-label"
-                  >zahrnuje i část T2D na inzulinu (53,7 % má i E11)</span
+                  >zahrnuje i část DM2 na inzulinu (53,7 % má i E11)</span
                 >
               </li>
               <li>
@@ -945,7 +971,7 @@
                 <div
                   class="chart-view-switch"
                   role="group"
-                  aria-label="Zobrazení: Srovnání odhadů počtu lidí s T1D v ČR"
+                  aria-label="Zobrazení: Srovnání odhadů počtu lidí s DM1 v ČR"
                 >
                   <button
                     type="button"
@@ -970,7 +996,7 @@
                   class="chart-zoom-btn"
                   data-chart-zoom="vis-25"
                   aria-haspopup="dialog"
-                  aria-label="Zvětšit graf: Srovnání odhadů počtu lidí s T1D v ČR"
+                  aria-label="Zvětšit graf: Srovnání odhadů počtu lidí s DM1 v ČR"
                 >
                   <svg
                     class="chart-zoom-icon"
@@ -1018,7 +1044,7 @@
                   class="chart-data-link"
                   href="../visualizations/data/25-t1d-prevalence-definitions-2025.csv"
                   download
-                  aria-label="Data k tomuto grafu (CSV): Srovnání odhadů počtu lidí s T1D v ČR"
+                  aria-label="Data k tomuto grafu (CSV): Srovnání odhadů počtu lidí s DM1 v ČR"
                   >Data k tomuto grafu (CSV)</a
                 >
                 <button
@@ -1026,19 +1052,19 @@
                   class="png-btn"
                   data-png-target="vis-25"
                   data-png-name="25-t1d-prevalence-definitions-2025.png"
-                  aria-label="Stáhnout PNG: Srovnání odhadů počtu lidí s T1D v ČR"
+                  aria-label="Stáhnout PNG: Srovnání odhadů počtu lidí s DM1 v ČR"
                 >
                   PNG
                 </button>
                 <a
                   href="../visualizations/svg/25-t1d-prevalence-definitions-2025.svg"
                   download
-                  aria-label="Stáhnout SVG: Srovnání odhadů počtu lidí s T1D v ČR"
+                  aria-label="Stáhnout SVG: Srovnání odhadů počtu lidí s DM1 v ČR"
                   >SVG</a
                 >
                 <a
                   href="../visualizations/25-t1d-prevalence-definitions-2025.vl.json"
-                  aria-label="Specifikace Vega-Lite: Srovnání odhadů počtu lidí s T1D v ČR"
+                  aria-label="Specifikace Vega-Lite: Srovnání odhadů počtu lidí s DM1 v ČR"
                   >Vega-Lite</a
                 >
                 <a
@@ -1054,8 +1080,8 @@
                 <button
                   type="button"
                   class="cite-btn"
-                  aria-label="Citovat graf: Srovnání odhadů počtu lidí s T1D v ČR"
-                  data-cite="Graf 66 tisíc nebo 34 tisíc? Proč se odhady T1D v Česku liší téměř dvojnásobně (2025) ze sady t1d-cz-data (ÚZIS ČR NR-18-01 a NR-04-77), CC BY 4.0. https://data.sjednickou.cz/"
+                  aria-label="Citovat graf: Srovnání odhadů počtu lidí s DM1 v ČR"
+                  data-cite="Graf 66 tisíc nebo 34 tisíc? Proč se odhady DM1 v Česku liší téměř dvojnásobně (2025) ze sady t1d-cz-data (ÚZIS ČR NR-18-01 a NR-04-77), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Citovat
                 </button>
@@ -1074,10 +1100,12 @@
                 </p>
                 <p>
                   <strong>Omezení přísné kohorty (34 294):</strong> vyžaduje čistě inzulinovou léčbu
-                  od roku 2010 bez <code>A10B</code> a bez fixních kombinací <code>A10AE5*</code>.
-                  Nezachytí proto lidi s T1D/LADA s přidaným metforminem či GLP-1 (mimo ni zůstává
-                  17,2 % uživatelů inzulinových pump), naopak v 60+ a u jednorázového GDM 2025 mírně
-                  nadhodnocuje. Orientační pásmo 32 až 42 tisíc osob pokrývá rozsah citovaných
+                  od roku 2010 bez <code>A10B</code> a bez fixních kombinací
+                  <code>A10AE5*</code> (zdroj souběhu E10/E11: ÚZIS <code>OIS-14-41</code>).
+                  Nezachytí proto lidi s DM1/LADA s přidaným metforminem či GLP-1 RA (mimo ni
+                  zůstává 17,2 % uživatelů inzulinových pump; podrobnosti v
+                  <code>t1d-ndr-adjunct-therapy</code>), naopak v 60+ a u jednorázového GDM 2025
+                  mírně nadhodnocuje. Orientační pásmo 32 až 42 tisíc osob pokrývá rozsah citovaných
                   bodových odhadů (33 205 až 38 612) s rezervou pro dospělé mimo přísnou lékovou
                   definici; nejde o statistický interval.
                 </p>
@@ -1242,7 +1270,7 @@
                   <strong>Kohorta 0–39 let (15 980 osob):</strong> Obsahuje čistě inzulinovou léčbu
                   (<code>ATC A10A</code> bez <code>A10B</code> a fixních kombinací
                   <code>A10AE5*</code>); zahrnuje i děti 0–19 let, část těhotenského diabetu a
-                  mladého T2D na samotném inzulinu, naopak nezahrnuje T1D s přidaným metforminem (u
+                  mladého DM2 na samotném inzulinu, naopak nezahrnuje DM1 s přidaným metforminem (u
                   samotných dospělých 20–39 let je senzor 81,7 % a pumpa 35,0 %).
                 </p>
               </div>
@@ -1255,15 +1283,22 @@
             <h2>Přechod z dětské do dospělé péče (14–25 let, ženy i muži)</h2>
             <p class="chart-deck">
               Kolem 18.–19. roku přecházejí pacienti k dospělému diabetologovi a u mladých mužů
-              roste podíl meziročních výpadků senzoru. Pojišťovny přitom úhradu v 18 letech
-              neukončují (pokles z 95 % na 72 % porovnává různé ročníky v období 2020–2024; při
-              sledování týchž 14letých do 21 let má senzor 89,8 % z nich).
+              roste podíl případů s rokem bez hrazeného senzoru. Pojišťovny přitom úhradu v 18
+              letech neukončují (pokles z 95 % na 72 % porovnává různé ročníky v období 2020–2024;
+              při sledování týchž 14letých do 21 let má senzor 89,8 % z nich).
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Senzory u mužů (14 vs. 25 let)</span>
                 <span class="chart-stat-val">95,1 % → 71,9 %</span>
-                <span class="chart-stat-label">sloučené paciento-roky 2020–2024</span>
+                <span class="chart-stat-label">souhrn let 2020–2024 (každý rok zvlášť)</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Senzory u žen (14 vs. 25 let)</span>
+                <span class="chart-stat-val">96,0 % → 76,9 %</span>
+                <span class="chart-stat-label"
+                  >rok bez senzoru 0,88 % → 2,19 %; v 2025 (20–29 let): 87,5 %</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">Rok bez hrazeného senzoru (muži)</span>
@@ -1429,7 +1464,9 @@
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Senzory ve věku 21 let (ITT, 2025)</span>
+                <span class="chart-stat-kicker"
+                  >Senzory ve věku 21 let (z výchozí skupiny, 2025)</span
+                >
                 <span class="chart-stat-val">94,7 % vs. 85,6 %</span>
                 <span class="chart-stat-label">ženy (n = 151) vs. muži (n = 174)</span>
               </li>
@@ -1731,13 +1768,16 @@
           <article class="chart-article">
             <h2>Uzavřené smyčky (AID), rtCGM vs. FGM a rozdíl žen a mužů</h2>
             <p class="chart-deck">
-              U dětí 0–19 let už většina používá průběžné senzory (rtCGM) a odhad uzavřené smyčky
-              (pumpa + rtCGM: 54,4 %), u dvacátníků 38,7 %. Ve všech pásmech do 60 let volí pumpu se
-              senzorem častěji ženy (ve věku 20–39 let i kvůli plánování těhotenství a graviditě).
+              U dětí 0–19 let už většina používá průběžné senzory (rtCGM) a pumpu s rtCGM ve stejném
+              roce (orientační odhad uzavřené smyčky AID: 54,4 %), u dvacátníků 38,7 %. Ve všech
+              pásmech do 60 let volí pumpu se senzorem častěji ženy (ve věku 20–39 let pravděpodobně
+              i v souvislosti s plánováním těhotenství a graviditou).
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Odhad uzavřené smyčky (pumpa + rtCGM)</span>
+                <span class="chart-stat-kicker"
+                  >Pumpa a rtCGM ve stejném roce (orientační odhad AID)</span
+                >
                 <span class="chart-stat-val">54,4 % / 38,7 %</span>
                 <span class="chart-stat-label">děti 0–19 let vs. mladí dospělí 20–29 let</span>
               </li>
@@ -1749,7 +1789,13 @@
               <li>
                 <span class="chart-stat-kicker">Zlom typu senzoru (30–39 let)</span>
                 <span class="chart-stat-val">40,9 % vs. 38,7 %</span>
-                <span class="chart-stat-label">FGM poprvé předbíhá rtCGM</span>
+                <span class="chart-stat-label"
+                  >FGM poprvé předbíhá rtCGM (<a
+                    class="chart-stat-link"
+                    href="./metodika.html#slovnicek-cgm"
+                    >proč sem patří Libre 2/3 Plus</a
+                  >)</span
+                >
               </li>
             </ul>
             <div class="chart-stage">
@@ -2200,7 +2246,7 @@
             <h2>Dětská 5letá věková pásma: předškoláci vedou v pumpách (2015–2025)</h2>
             <p class="chart-deck">
               V roce 2015 měly nejmenší děti 0–4 let poloviční podíl inzulinových pump oproti
-              dospívajícím. S nástupem hybridních smyček se pořadí obrátilo: dnes mají pumpu téměř
+              dospívajícím. Časově se to kryje s nástupem hybridních smyček: dnes mají pumpu téměř
               tři čtvrtiny předškoláků oproti polovině středoškoláků.
             </p>
             <ul class="chart-stats">
@@ -2501,34 +2547,43 @@
         >
           <article class="chart-article">
             <h2>
-              Mapa 14 krajů: výskyt u mladých 0–19 let je podobný, východní gradient tvoří hlavně
-              starší dospělí (ESP 2013)
+              Mapa 14 krajů: prevalence u mladých 0–19 let je podobná, východní gradient se
+              projevuje hlavně u starších dospělých (ESP 2013)
             </h2>
             <p class="chart-deck">
-              Po přepočtu na střední stav obyvatel ČSÚ (OBY02D k 1. 7. 2025) je prevalence mládeže
-              0–19 let čistě na inzulinu (proxy T1D) napříč všemi 14 kraji ČR podobná v rozmezí
-              <strong>204 až 251 případů na 100 000 obyvatel</strong> (přibližně 1 ze 440 dětí a
+              Po přepočtu na střední stav obyvatel ČSÚ (k 1. 7. 2025) je prevalence mládeže 0–19 let
+              čistě na inzulinu napříč všemi 14 kraji ČR podobná v rozmezí
+              <strong>204 až 251 osob na 100 000 obyvatel</strong> (přibližně 1 ze 440 dětí a
               dospívajících). Naproti tomu u všech pacientů čistě na inzulinu přetrvává výrazný
               západovýchodní gradient (Praha 441 vs. Olomoucký kraj 755 na 100 000) i po odstranění
               vlivu věkové struktury přímou standardizací
-              <strong>European Standard Population 2013</strong>; tento východní gradient tvoří
-              hlavně starší dospělí s diabetem 2. typu léčení inzulinem, nikoli diabetes 1. typu.
+              <strong>European Standard Population 2013</strong>; u mladých do 19 let tento gradient
+              mizí, takže u všech věků se v něm pravděpodobně promítají především starší dospělí na
+              samotném inzulinu (včetně DM2).
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Mládež 0–19 (T1D proxy)</span>
+                <span class="chart-stat-kicker">Mládež 0–19 let (čistě na inzulinu)</span>
                 <span class="chart-stat-val">204–251 / 100 tis.</span>
-                <span class="chart-stat-label">podobný výskyt napříč 14 kraji ČR</span>
+                <span class="chart-stat-label">podobná prevalence napříč 14 kraji ČR</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Nejnižší ESP 2013 (všichni)</span>
+                <span class="chart-stat-kicker"
+                  >Nejnižší věkově standardizovaná prevalence (ESP 2013)</span
+                >
                 <span class="chart-stat-val">441 / 447</span>
-                <span class="chart-stat-label">Praha / Karlovarský kraj (na 100 tis.)</span>
+                <span class="chart-stat-label"
+                  >Praha / Karlovarský kraj (osob na 100 tis., všechny věky)</span
+                >
               </li>
               <li>
-                <span class="chart-stat-kicker">Nejvyšší ESP 2013 (všichni)</span>
+                <span class="chart-stat-kicker"
+                  >Nejvyšší věkově standardizovaná prevalence (ESP 2013)</span
+                >
                 <span class="chart-stat-val">755 / 728</span>
-                <span class="chart-stat-label">Olomoucký / Zlínský kraj (na 100 tis.)</span>
+                <span class="chart-stat-label"
+                  >Olomoucký / Zlínský kraj (osob na 100 tis., všechny věky)</span
+                >
               </li>
             </ul>
             <div class="chart-stage">
@@ -3132,12 +3187,12 @@
 
         <section class="chart-section" data-chart-group="pomucky">
           <article class="chart-article">
-            <h2>Moderní inzuliny a hrazený glukagon podle věku (2025)</h2>
+            <h2>Inzulinová analoga a hrazený glukagon podle věku (2025)</h2>
             <p class="chart-deck">
-              Dlouhodobě působícím (bazálním) inzulinovým analogům v datech pojišťoven
-              (<code>NR-04-80</code>) dominují Tresiba a Toujeo (data nerozlišují DM1 a DM2). U
-              záchranného glukagonu vede v hrazených výdejích injekční GlucaGen HypoKit;
-              samoplátcovské nákupy nosního Baqsimi v datech pojišťoven nejsou.
+              Dlouhodobě působícím (bazálním) inzulinovým analogům v datech pojišťoven dominují
+              Tresiba a Toujeo (data nerozlišují DM1 a DM2). U záchranného glukagonu vede v
+              hrazených výdejích injekční GlucaGen HypoKit; samoplátcovské nákupy nosního Baqsimi v
+              datech pojišťoven nejsou.
             </p>
             <ul class="chart-stats">
               <li>
@@ -3158,7 +3213,7 @@
                 <div
                   class="chart-view-switch"
                   role="group"
-                  aria-label="Zobrazení: Moderní inzuliny a hrazený glukagon podle věku"
+                  aria-label="Zobrazení: Inzulinová analoga a hrazený glukagon podle věku"
                 >
                   <button
                     type="button"
@@ -3183,7 +3238,7 @@
                   class="chart-zoom-btn"
                   data-chart-zoom="vis-11"
                   aria-haspopup="dialog"
-                  aria-label="Zvětšit graf: Moderní inzuliny a hrazený glukagon podle věku"
+                  aria-label="Zvětšit graf: Inzulinová analoga a hrazený glukagon podle věku"
                 >
                   <svg
                     class="chart-zoom-icon"
@@ -3204,7 +3259,7 @@
                   height="749"
                   loading="lazy"
                   decoding="async"
-                  alt="Moderní inzuliny a hrazený glukagon podle věku (0–39 let, 2025)"
+                  alt="Inzulinová analoga a hrazený glukagon podle věku (0–39 let, 2025)"
                 />
               </div>
             </div>
@@ -3224,7 +3279,7 @@
                   class="chart-data-link"
                   href="../visualizations/data/11-insulins-and-glucagon-by-age.csv"
                   download
-                  aria-label="Data k tomuto grafu (CSV): Moderní inzuliny a hrazený glukagon podle věku"
+                  aria-label="Data k tomuto grafu (CSV): Inzulinová analoga a hrazený glukagon podle věku"
                   >Data k tomuto grafu (CSV)</a
                 >
                 <button
@@ -3232,36 +3287,36 @@
                   class="png-btn"
                   data-png-target="vis-11"
                   data-png-name="11-insulins-and-glucagon-by-age.png"
-                  aria-label="Stáhnout PNG: Moderní inzuliny a hrazený glukagon podle věku"
+                  aria-label="Stáhnout PNG: Inzulinová analoga a hrazený glukagon podle věku"
                 >
                   PNG
                 </button>
                 <a
                   href="../visualizations/svg/11-insulins-and-glucagon-by-age.svg"
                   download
-                  aria-label="Stáhnout SVG: Moderní inzuliny a hrazený glukagon podle věku"
+                  aria-label="Stáhnout SVG: Inzulinová analoga a hrazený glukagon podle věku"
                   >SVG</a
                 >
                 <a
                   href="../visualizations/11-insulins-and-glucagon-by-age.vl.json"
-                  aria-label="Specifikace Vega-Lite: Moderní inzuliny a hrazený glukagon podle věku"
+                  aria-label="Specifikace Vega-Lite: Inzulinová analoga a hrazený glukagon podle věku"
                   >Vega-Lite</a
                 >
                 <a
                   href="../data/processed/t1d-insulins-products-by-age.csv"
-                  aria-label="CSV data: Moderní inzuliny a hrazený glukagon podle věku"
+                  aria-label="CSV data: Inzulinová analoga a hrazený glukagon podle věku"
                   >CSV</a
                 >
                 <a
                   href="../data/parquet/t1d-insulins-products-by-age.parquet"
-                  aria-label="Parquet data: Moderní inzuliny a hrazený glukagon podle věku"
+                  aria-label="Parquet data: Inzulinová analoga a hrazený glukagon podle věku"
                   >Parquet</a
                 >
                 <button
                   type="button"
                   class="cite-btn"
-                  aria-label="Citovat graf: Moderní inzuliny a hrazený glukagon podle věku"
-                  data-cite="Graf Moderní inzuliny a hrazený glukagon podle věku (0–39 let, 2025) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS NR-04-80), CC BY 4.0. https://data.sjednickou.cz/"
+                  aria-label="Citovat graf: Inzulinová analoga a hrazený glukagon podle věku"
+                  data-cite="Graf Inzulinová analoga a hrazený glukagon podle věku (0–39 let, 2025) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS NR-04-80), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Citovat
                 </button>
@@ -3291,7 +3346,7 @@
             <h2>31 let hospitalizací s hlavní diagnózou E10 (1994–2024)</h2>
             <p class="chart-deck">
               Celkový pokles případů E10 od roku 2010 (13 199 → 3 673) se týká hlavně seniorů 60+ a
-              nejspíš odráží zpřesnění kódování (přeřazení T2D na E11). Zlom 2020–2021 přišel v době
+              nejspíš odráží zpřesnění kódování (přeřazení DM2 na E11). Zlom 2020–2021 přišel v době
               pandemie a nástupu CZ-DRG; jeho příčinu data neukazují. U dětí 0–19 let počty
               neklesají, přičemž zhruba 40 % tvoří plánovaná přijetí (edukace, nasazení pumpy).
             </p>
@@ -3445,10 +3500,9 @@
             <p class="chart-deck">
               V roce 2024 připadalo na 1 000 pacientů čistě na inzulinu od 32,0 hospitalizací ve
               Zlínském kraji po 64,8 v Praze, za celou ČR 51,8. Údaje jsou podle kraje bydliště
-              pacienta (<code>NR-05-01</code> / <code>NR-18-01</code>); vyšší poměr v Praze odráží i
-              menší podíl starších pacientů s DM2 ve jmenovateli a vyšší podíl dětských případů (51
-              % v Praze vs. 41 % ve Zlínském kraji). Jde o hrubý poměr dvou registrů, ne o věkově
-              standardizované riziko jednotlivce.
+              pacienta; vyšší poměr v Praze odráží i menší podíl starších pacientů s DM2 ve
+              jmenovateli a vyšší podíl dětských případů (51 % v Praze vs. 41 % ve Zlínském kraji).
+              Jde o hrubý poměr dvou registrů, ne o věkově standardizované riziko jednotlivce.
             </p>
             <ul class="chart-stats">
               <li>
@@ -3610,14 +3664,16 @@
             <p class="chart-deck">
               Hospitalizační případy diabetického kómatu (E10.0, včetně hypoglykemického) a
               mnohočetných komplikací (E10.7) za 16 let prudce klesly i díky překódování seniorů 60+
-              na E11. Akutní ketoacidóza (E10.1 DKA) ale zůstává těsně pod tisícem případů ročně (u
-              dětí často při prvním záchytu dosud nerozpoznaného T1D).
+              na E11. Akutní ketoacidóza (E10.1 DKA) ale zůstává těsně pod tisícem případů ročně
+              (podle klinické literatury u dětí často při prvním záchytu dosud nerozpoznaného DM1).
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Akutní ketoacidóza E10.1 (2025)</span>
                 <span class="chart-stat-val">971 případů</span>
-                <span class="chart-stat-label">27,8 % všech akutních hospitalizací E10</span>
+                <span class="chart-stat-label"
+                  >hospitalizačních případů (27,8 % akutních E10; ne osob)</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">DKA u dětí a mladých dospělých</span>
@@ -3627,7 +3683,9 @@
               <li>
                 <span class="chart-stat-kicker">Diabetické kóma E10.0 (2010 → 2025)</span>
                 <span class="chart-stat-val">867 → 118</span>
-                <span class="chart-stat-label">pokles 7,3×; komplikace E10.7: 2 757 → 280</span>
+                <span class="chart-stat-label"
+                  >pokles 7,3× (část je změna kódování); E10.7: 2 757 → 280</span
+                >
               </li>
             </ul>
             <div class="chart-stage">
@@ -4075,23 +4133,29 @@
 
         <section id="sekce-tehotenstvi" class="chart-section" data-chart-group="hospitalizace">
           <article class="chart-article">
-            <h2>Akutní hospitalizace v těhotenství: pregestační T1D (O24.0) vs. GDM (O24.4)</h2>
+            <h2>
+              Akutní hospitalizace v těhotenství: pregestační diabetes léčený inzulinem (O24.0) vs.
+              GDM (O24.4)
+            </h2>
             <p class="chart-deck">
               Otevřený registr rodiček typ diabetu nerozlišuje. Čtyřznakové akutní hospitalizace
               ukazují výrazný pokles hospitalizací pro gestační diabetes (O24.4), který může
               souviset s přesunem péče do ambulancí, i klesající počet primárních diabetických
-              hospitalizací u těhotných s T1D (O24.0).
+              hospitalizací u těhotných s pregestačním diabetem léčeným inzulinem (O24.0; zahrnuje
+              DM1 i část inzulinem léčeného DM2).
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Pregestační T1D O24.0 (2016 → 2025)</span>
+                <span class="chart-stat-kicker"
+                  >Pregestační diabetes léčený inzulinem O24.0 (2016 → 2025)</span
+                >
                 <span class="chart-stat-val">57 → 19</span>
                 <span class="chart-stat-label">případů (v roce 2025 z toho 8 s operací)</span>
               </li>
               <li>
                 <span class="chart-stat-kicker">Gestační diabetes O24.4 (2010 → 2025)</span>
                 <span class="chart-stat-val">1 017 → 223</span>
-                <span class="chart-stat-label">pokles 4,6× , možná přesun péče do ambulancí</span>
+                <span class="chart-stat-label">pokles 4,6×, možná přesun péče do ambulancí</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -4142,10 +4206,10 @@
                   class="chart-fallback"
                   src="../visualizations/svg/21-pregnancy-hospitalizations-o24.svg"
                   width="778"
-                  height="695"
+                  height="701"
                   loading="lazy"
                   decoding="async"
-                  alt="Akutní hospitalizace v těhotenství: pregestační T1D O24.0 vs. gestační diabetes O24.4 (2010–2025)"
+                  alt="Akutní hospitalizace v těhotenství: pregestační diabetes léčený inzulinem O24.0 vs. gestační diabetes O24.4 (2010–2025)"
                 />
               </div>
             </div>
@@ -4209,7 +4273,7 @@
               </span>
             </div>
             <details class="method-note">
-              <summary>Proč hlavní diagnóza O24.0 nezahrnuje všechny porody žen s T1D</summary>
+              <summary>Proč hlavní diagnóza O24.0 nezahrnuje všechny porody žen s DM1</summary>
               <div class="method-note-body">
                 Sada <code>NR-04-40</code> eviduje hospitalizační případy podle hlavní propouštěcí
                 diagnózy <code>zdg</code>. Při samotném porodu porodnice často vykazují na hlavní
@@ -4234,7 +4298,7 @@
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Screening ledvin UACR (81675)</span>
+                <span class="chart-stat-kicker">Vyšetření albuminurie (UACR, 81675)</span>
                 <span class="chart-stat-val">27 490 → 32 408</span>
                 <span class="chart-stat-label">pacientů s E10 (+17,9 % za 4 roky)</span>
               </li>
@@ -4244,7 +4308,7 @@
                 <span class="chart-stat-label">screening +36 %, léčba defektů −34 %</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Riziko hypoglykémie / (VZP) AI sítnice</span>
+                <span class="chart-stat-kicker">„Riziko hypoglykémie“ / (VZP) AI sítnice</span>
                 <span class="chart-stat-val">6 820 / 4 148</span>
                 <span class="chart-stat-label">výkon 13082 (8,4×) / negativní AI 13118</span>
               </li>
@@ -4370,8 +4434,9 @@
                 diagnózou <code>E10</code> v daném roce (nikdy nesčítejte pacienty napříč kódy).
                 Kódy <code>13117–13119</code> (AI analýza snímků sítnice, v roce 2025 navíc 605
                 pozitivních nálezů pod <code>13117</code>) se v období 2023–2025 týkaly pojištěnců
-                VZP ČR v ambulancích se smluvním dodatkem. Skupinovou edukaci
-                <code>13053</code> mělo v roce 2025 vykázáno 146 pacientů.
+                VZP ČR v ambulancích se smluvním dodatkem. Cílenou individuální edukaci
+                (<code>13051</code>) mělo v roce 2025 vykázáno 43 733 pacientů, smluvní týmovou
+                edukaci (<code>13053</code>) 146 pacientů.
               </div>
             </details>
           </article>
@@ -4382,9 +4447,10 @@
             <h2>Síť diabetologických pracovišť v krajích</h2>
             <p class="chart-deck">
               Registr poskytovatelů eviduje 814 diabetologických pracovišť (bez údajů o volných
-              kapacitách či úvazcích), samostatný dětský obor má 28 z nich. Pumpy indikují smluvní
-              dospělá a dětská diabetologická centra (referenční síť ČDS: 20 dospělých + 6
-              fakultních dětských center).
+              kapacitách či úvazcích), samostatnou dětskou diabetologii má 28 z nich. Pumpy indikují
+              smluvní dospělá a dětská diabetologická centra (referenční síť ČDS: 20 dospělých + 6
+              fakultních dětských center; v dětském registru ČENDA je 48 pracovišť, z nichž řada
+              regionálních dětských center se smlouvou s pojišťovnou pumpy rovněž indikuje).
             </p>
             <ul class="chart-stats" aria-label="Klíčová čísla sítě pracovišť">
               <li>
@@ -4393,7 +4459,7 @@
                 <span class="chart-stat-label">celkem v NRPZS (bez praktiků a laboratoří)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Dospělý vs. dětský obor</span>
+                <span class="chart-stat-kicker">Dospělá vs. dětská diabetologie</span>
                 <span class="chart-stat-val">806 / 28</span>
                 <span class="chart-stat-label">z toho 20 smíšených nemocničních pracovišť</span>
               </li>
@@ -4547,8 +4613,8 @@
           <article class="chart-article">
             <h2>Klinické odbornosti pečující o hlavní diagnózu E10 (2025)</h2>
             <p class="chart-deck">
-              Péče o pacienty s diabetem 1. typu je mezioborová: vedle diabetologie a pediatrie se
-              na ní nejvýrazněji podílí oftalmologie, praktičtí lékaři, interna, domácí
+              Péče o pacienty s hlavní diagnózou E10 je mezioborová: vedle diabetologie a pediatrie
+              se na ní nejvýrazněji podílí oftalmologie, praktičtí lékaři, interna, domácí
               ošetřovatelská péče, chirurgie, neurologie a nefrologie.
             </p>
             <ul class="chart-stats">
@@ -4697,23 +4763,22 @@
           <article class="chart-article">
             <h2>16 let mezioborové péče o hlavní diagnózu E10 (2010–2025)</h2>
             <p class="chart-deck">
-              Zatímco výkonová sada <code>NR-04-78</code> dává jen dolní mez na jeden výkon, sada
-              <code>NR-04-79</code> je na straně ÚZIS ČR přímo deduplikována na jednoho unikátního
-              pacienta za kalendářní rok v dané odbornosti. Od roku 2010 ukazuje stabilní dětskou
-              ambulanci (1 229 → 1 234 pacientů), rychlý nástup klinické farmacie (220 v roce 2025)
-              a nutričních terapeutů (6 v roce 2011 → 91 v roce 2025), a velmi nízký počet pacientů
-              vykázaných u klinické psychologie pod hlavní diagnózou <code>E10</code> (26 pacientů v
-              celém Česku; psychologové obvykle vykazují péči pod diagnózami kapitoly F, nejde tedy
-              o celkovou dostupnost psychologické péče).
+              Na rozdíl od předchozího grafu počítá tento přehled každého pacienta v dané odbornosti
+              za kalendářní rok jen jednou (přímo ze zdrojových dat ÚZIS ČR). Od roku 2010 ukazuje
+              stabilní dětskou ambulanci (1 229 → 1 234 pacientů), rychlý nástup klinické farmacie
+              (220 v roce 2025) a nutričních terapeutů (6 v roce 2011 → 91 v roce 2025), a velmi
+              nízký počet pacientů vykázaných u klinické psychologie pod hlavní diagnózou
+              <code>E10</code> (26 pacientů v celém Česku; psychologové obvykle vykazují péči pod
+              diagnózami kapitoly F, nejde tedy o celkovou dostupnost psychologické péče).
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Diabetologie / Oftalmologie (2025)</span>
                 <span class="chart-stat-val">53 353 / 15 484</span>
-                <span class="chart-stat-label">deduplikovaní pacienti v odb. 103 a 705</span>
+                <span class="chart-stat-label">unikátní pacienti v odb. 103 a 705</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Klinická farmacie / Nutrice (2025)</span>
+                <span class="chart-stat-kicker">Klinická farmacie / Nutriční terapie (2025)</span>
                 <span class="chart-stat-val">220 / 91</span>
                 <span class="chart-stat-label">odb. 006 (od r. 2020 +150 %) / odb. 916</span>
               </li>
@@ -4839,7 +4904,7 @@
             </div>
             <details class="method-note">
               <summary>
-                Zákaz sčítání oborů, překryv E10/E11 a vykazování psychologie a nutrice
+                Zákaz sčítání oborů, překryv E10/E11 a vykazování psychologie a nutriční terapie
               </summary>
               <div class="method-note-body">
                 Počty unikátních pacientů v <code>t1d-patients-by-specialty.csv</code> platí vždy
@@ -4858,16 +4923,18 @@
 
         <section id="sekce-dojizdeni" class="chart-section" data-chart-group="pracoviste">
           <article class="chart-article">
-            <h2>Dojíždění mimo okres bydliště za předepsáním CGM a pump (77 okresů)</h2>
+            <h2>
+              Předepsáno mimo okres bydliště: CGM a pumpy (balení, všechny diagnózy, 77 okresů)
+            </h2>
             <p class="chart-deck">
               V roce 2025 bylo celostátně předepsáno
               <strong>40,3 % balení CGM/FGM senzorů</strong> a
-              <strong>54,9 % inzulinových pump</strong> v jiném okrese, než kde pacient bydlí. U
-              zázemních okresů velkých center dosahuje podíl balení CGM/FGM senzorů předepsaných
-              mimo okres téměř 100 % (CGM senzory: Praha-západ 95,7 %, Rokycany 93,1 %, Plzeň-sever
-              92,7 %, Praha-východ 91,7 %, Brno-venkov 88,1 %) a u inzulinových pump dosahuje v
-              zázemních i menších okresech bez vlastního diabetologického centra až 100 % vydaných
-              balení pump.
+              <strong>54,9 % inzulinových pump</strong> v jiném okrese, než kde pacient bydlí
+              (všechny diagnózy, počítáno v baleních, ne v osobách). U zázemních okresů velkých
+              center dosahuje podíl balení CGM/FGM senzorů předepsaných mimo okres téměř 100 % (CGM
+              senzory: Praha-západ 95,7 %, Rokycany 93,1 %, Plzeň-sever 92,7 %, Praha-východ 91,7 %,
+              Brno-venkov 88,1 %) a u inzulinových pump dosahuje v zázemních i menších okresech bez
+              vlastního diabetologického centra až 100 % vydaných balení pump.
             </p>
             <ul class="chart-stats">
               <li>
@@ -4883,7 +4950,7 @@
                 <span class="chart-stat-label">balení pump předepsaných v jiném okrese (2025)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Nejvyšší soběstačnost (CGM senzory)</span>
+                <span class="chart-stat-kicker">Nejnižší podíl předpisů mimo okres (CGM)</span>
                 <span class="chart-stat-val">Praha / Olomouc</span>
                 <span class="chart-stat-label">jen 3,4 % / 4,4 % CGM mimo okres</span>
               </li>
@@ -5027,7 +5094,7 @@
               poskytovatele s centrem ČDS, u pump dětí <strong>91 %</strong>. U dospělých 20+ šlo o
               <strong>42 %</strong> senzorů, dalších <strong>58 %</strong> předepsaly ostatní
               diabetologie. U pump dospělých a části malých skupin jsou jednotlivé buňky skryté
-              kvůli ochraně důvěrnosti (SDC), proto v grafu chybějí.
+              kvůli ochraně soukromí (počty pod 5), proto v grafu chybějí.
             </p>
             <ul class="chart-stats">
               <li>
@@ -5256,7 +5323,7 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/22-cds-specialized-networks-by-region.svg"
-                  width="780"
+                  width="795"
                   height="647"
                   loading="lazy"
                   decoding="async"

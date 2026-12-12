@@ -41,7 +41,7 @@ export function summarizeCgmAnnualCopay(rows) {
 
 const T = {
   cs: {
-    lead: "Senzor CGM hradí pojišťovna dětem i dospělým s diabetem 1. typu do ročního limitu.",
+    lead: "Senzor CGM hradí pojišťovna dětem i dospělým s diabetem 1. typu do jednoho ze dvou ročních limitů podle indikovaného typu senzoru (53 144 Kč pro plnohodnotný rtCGM nebo 36 433,84 Kč pro základní CGM/isCGM; oba limity nelze kombinovat).",
     czk: (v) => `${v} Kč`,
     range: (a, b) => `${a} až ${b} Kč`,
     sensors: (n) => (n === 1 ? "senzoru" : "senzorů"),
@@ -56,7 +56,7 @@ const T = {
     after: ".",
   },
   en: {
-    lead: "Insurers cover CGM sensors for children and adults with type 1 diabetes up to an annual limit.",
+    lead: "Insurers cover CGM sensors for children and adults with type 1 diabetes up to one of two annual statutory caps set by clinical indication (CZK 53,144 for full rtCGM or CZK 36,433.84 for basic CGM/isCGM; the two caps cannot be combined).",
     czk: (v) => `CZK ${v}`,
     range: (a, b) => `CZK ${a} to ${b}`,
     sensors: (n) => (n === 1 ? "sensor" : "sensors"),

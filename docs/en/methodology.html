@@ -1727,15 +1727,16 @@
               </div>
               <div id="cite-full-text">
                 <p>
-                  <strong>Short credit:</strong> Source: ÚZIS ČR, processed by t1d-cz-data (CC BY
-                  4.0)
+                  <strong>Short credit:</strong> Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed
+                  by t1d-cz-data (data.sjednickou.cz), CC BY 4.0.
                 </p>
                 <p>
-                  <strong>APA 7:</strong> Hozák, S. (2026).
+                  <strong>APA 7 (v1.0.0):</strong> Hozák, S. (2026).
                   <em>t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia</em>
-                  (Version 1.0.0) [Dataset]. GitHub. https://github.com/SheVyY/t1d-cz-data (for
-                  academic publications, also cite the primary ÚZIS ČR / VZP ČR dataset and date
-                  from <code>provenance.json</code>).
+                  (Version 1.0.0) [Data set]. https://data.sjednickou.cz/ (derived from official
+                  ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; for academic publications, also
+                  cite the primary source extract and snapshot date from
+                  <code>provenance.json</code>).
                 </p>
               </div>
             </div>
@@ -1752,9 +1753,10 @@
               </li>
               <li>
                 <strong>DKA at disease onset (<code>E10.1</code> at diagnosis):</strong>
-                <code>NR-04-40</code> captures 4-character acute DKA (971 cases in 2025, including
-                395 in youth 0–19), but lacks a patient identifier (<code>id_pacient</code>) to
-                separate DKA at initial onset from recurrent DKA in established T1D.
+                <code>NR-04-40</code> captures acute inpatient episodes with primary diagnosis
+                <code>E10.1</code> (971 episodes in 2025, including 395 in youth 0–19; not unique
+                people or all DKA cases), and lacks a patient identifier (<code>id_pacient</code>)
+                to separate DKA at initial onset from recurrent DKA in established T1D.
               </li>
               <li>
                 <strong>Real clinic wait times and FTE staffing capacity:</strong> NRPZS lists
@@ -1802,8 +1804,8 @@
               </div>
               <div id="press-cite-text">
                 <p>
-                  <strong>Short credit:</strong> Source: ÚZIS ČR / VZP ČR / SÚKL, processed by
-                  t1d-cz-data (data.sjednickou.cz), CC BY 4.0.
+                  <strong>Short credit:</strong> Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed
+                  by t1d-cz-data (data.sjednickou.cz), CC BY 4.0.
                 </p>
                 <p>
                   <strong>Press contact:</strong> data@sjednickou.cz (for research papers, please
@@ -1935,14 +1937,16 @@
                   in pregnancy.
                 </dd>
               </div>
-              <div class="glossary-item">
-                <dt>CGM / rtCGM vs. FGM</dt>
+              <div class="glossary-item" id="glossary-cgm">
+                <dt>CGM / rtCGM vs. FGM (isCGM)</dt>
                 <dd>
                   <strong>rtCGM</strong> (reimbursement group <code>05.02.05.01</code>) streams
                   glucose readings continuously to a phone, receiver, or pump with real-time alerts.
-                  <strong>FGM</strong> (<code>05.02.04.02</code>, flash/intermittent sensors such as
-                  FreeStyle Libre) sits in a separate statutory reimbursement tier with a lower
-                  annual cap.
+                  <strong>FGM</strong> (<code>05.02.04.02</code>, formerly flash/intermittent
+                  sensors, internationally isCGM) sits in a separate statutory reimbursement tier
+                  with a lower annual cap; newer generations such as FreeStyle Libre 2 Plus and 3
+                  Plus measure continuously in real time yet remain classified under FGM in the
+                  Czech statutory reimbursement tree.
                 </dd>
               </div>
               <div class="glossary-item">
@@ -1957,18 +1961,18 @@
                 <dt>DKA (<code>E10.1</code>) &amp; diabetic coma (<code>E10.0</code>)</dt>
                 <dd>
                   <strong>DKA</strong> is diabetic ketoacidosis, an acute metabolic emergency caused
-                  by insulin deficiency (common at initial pediatric T1D onset).
-                  <strong><code>E10.0</code></strong> covers diabetic coma, including severe
-                  hypoglycemic coma.
+                  by insulin deficiency (in clinical literature, often presenting at initial
+                  pediatric T1D onset). <strong><code>E10.0</code></strong> covers diabetic coma,
+                  including severe hypoglycemic coma.
                 </dd>
               </div>
               <div class="glossary-item">
-                <dt>HbA1c &amp; TIR (Time in Range)</dt>
+                <dt>Glycated hemoglobin (HbA1c) &amp; Time in Range (TIR)</dt>
                 <dd>
-                  <strong>HbA1c</strong> reflects average glycemia over 2–3 months;
-                  <strong>TIR</strong>
-                  is the share of time spent within target glucose range (typically 3.9–10.0
-                  mmol/L). Neither metric is published nationwide in open ÚZIS registers.
+                  <strong>Glycated hemoglobin (HbA1c)</strong> reflects average glycemia over 2–3
+                  months; <strong>Time in Range (TIR)</strong> is the share of time spent within
+                  target glucose range (typically 3.9–10.0 mmol/L). Neither metric is published
+                  nationwide in open ÚZIS registers.
                 </dd>
               </div>
               <div class="glossary-item">

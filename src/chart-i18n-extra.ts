@@ -15,7 +15,7 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
       "Top: visits, education & UACR · Bottom: foot, hypoglycemia & (VZP) AI retina",
     ],
     description:
-      "Five-year trend of unique patients with primary ICD-10 diagnosis E10 across key preventive and educational procedures in Czechia (2021–2025, ÚZIS NR-04-77): top panel shows targeted visit 13022 (50,666 in 2025), individual education 13051 (43,733), and renal UACR screening 81675 (27,490 to 32,408); bottom panel shows diabetic foot screening 13024 (5,535 to 7,527), impaired hypoglycemia awareness exam 13082 (808 to 6,820), VZP AI retinopathy screening 13118 (1,117 in 2023 to 4,148 in 2025), and diabetic foot ulcer treatment 13055 (down from 1,107 to 732).",
+      "Five-year trend of unique patients with primary ICD-10 diagnosis E10 across key preventive and educational procedures in Czechia (2021–2025, ÚZIS NR-04-77): top panel shows targeted visit 13022 (50,666 in 2025), individual education 13051 (43,733), and albuminuria testing (UACR) 81675 (27,490 to 32,408); bottom panel shows diabetic foot screening 13024 (5,535 to 7,527), hypoglycemia risk exam 13082 (808 to 6,820), VZP AI retinopathy screening 13118 (1,117 in 2023 to 4,148 in 2025), and diabetic foot ulcer treatment 13055 (down from 1,107 to 732).",
   },
   "18-ndr-pediatric-5y-bands.vl.json": {
     text: "Pediatric 5-year bands: preschoolers lead in pumps (2015–2025)",
@@ -45,13 +45,13 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
       "Multidisciplinary distribution of care billed with primary ICD-10 diagnosis E10 across 12 clinical and nursing specialties in Czechia in 2025 (ÚZIS NR-04-78, lower bound of unique patients max_unique_patients_single_code, excluding pure laboratory specialties 801 and 818): diabetology 51,671, ophthalmology 19,538, adult general practice 5,679, internal medicine 4,575, and home nursing care 2,243.",
   },
   "21-pregnancy-hospitalizations-o24.vl.json": {
-    text: "Pregnancy hospitalizations: pre-existing T1D (O24.0) vs. GDM (O24.4)",
+    text: "Pregnancy hospitalizations: pre-existing insulin-treated DM (O24.0) vs. GDM (O24.4)",
     subtitle: [
       "ÚZIS ČR, NRHZS (NR-04-40, 2010–2025) · Primary O24 episodes · CC BY 4.0",
       "O24.4 drop (1,017 → 223): possibly outpatient GDM shift · Surg. 2011/24: SDC < 5",
     ],
     description:
-      "Sixteen-year trend of acute inpatient episodes in pregnancy, childbirth, and the puerperium with primary 4-character O24 diagnosis in Czechia (2010–2025, ÚZIS NR-04-40): top panel shows pre-existing type 1 diabetes O24.0 (down from a peak of 57 episodes in 2016 to 19 in 2025, including 8 with surgery); bottom panel shows gestational diabetes O24.4 (down from 1,017 in 2010 to 223 in 2025; possibly linked to care moving to outpatient clinics, which the register does not measure).",
+      "Sixteen-year trend of acute inpatient episodes in pregnancy, childbirth, and the puerperium with primary 4-character O24 diagnosis in Czechia (2010–2025, ÚZIS NR-04-40): top panel shows pre-existing insulin-treated diabetes O24.0 (down from a peak of 57 episodes in 2016 to 19 in 2025, including 8 with surgery); bottom panel shows gestational diabetes O24.4 (down from 1,017 in 2010 to 223 in 2025; possibly linked to care moving to outpatient clinics, which the register does not measure).",
   },
   "22-cds-specialized-networks-by-region.vl.json": {
     text: "Guaranteed ČDS care networks across 14 regions: team-care gaps",
@@ -88,7 +88,7 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
       "Per ÚZIS OIS-14-41, 53.7% of E10 diabetology patients also carry an E11 (T2D) code",
     ],
     description:
-      "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict 15-year NDR therapy-history T1D estimate at 34,294 (with nested youth 0–19 subset of 5,100; orientational estimate span 32k–42k covers cited point estimates 33.2k–38.6k with reserve for adults outside the strict definition, not a statistical interval).",
+      "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict NDR therapy-history T1D estimate since 2010 at 34,294 (with nested youth 0–19 subset of 5,100; orientational estimate span 32k–42k covers cited point estimates 33.2k–38.6k with reserve for adults outside the strict definition, not a statistical interval).",
   },
   "26-hospitalizations-by-region.vl.json": {
     text: "E10 hospitalizations per 1,000 insulin-only patients by region (2024)",
@@ -123,9 +123,9 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   // Chart 17
   "13022 Cílená kontrola": "13022 Targeted visit",
   "13051 Cílená edukace": "13051 Individual education",
-  "81675 Screening ledvin (UACR)": "81675 Renal screening (UACR)",
+  "81675 Albuminurie (UACR)": "81675 Albuminuria (UACR)",
   "13024 Screening nohy": "13024 Foot screening",
-  "13082 Riziko hypoglykémie": "13082 Hypoglycemia risk",
+  "13082 Riziko hypoglykemie": "13082 Hypoglycemia risk",
   "13118 (VZP) AI sítnice neg.": "13118 (VZP) AI retina neg.",
   "13055 Ošetření defektu nohy": "13055 Foot ulcer treatment",
   "Unikátní pacienti (základní péče)": "Unique patients (core care)",
@@ -176,11 +176,11 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   "Různých kódů výkonů": "Distinct procedure codes",
 
   // Chart 21
-  "O24.0 T1D v těhotenství celkem": "O24.0 Pre-existing T1D total",
+  "O24.0 Pregestační DM celkem": "O24.0 Pre-existing DM total",
   "O24.0 Z toho s operací": "O24.0 With surgery",
   "O24.4 Gestační DM celkem": "O24.4 Gestational DM total",
   "O24.4 Z toho s operací": "O24.4 With surgery",
-  "Případy O24.0 (T1D)": "O24.0 episodes (T1D)",
+  "Případy O24.0 (pregest. DM)": "O24.0 episodes (pre-existing)",
   "Případy O24.4 (GDM)": "O24.4 episodes (GDM)",
   "Počet případů": "Episodes",
   "Věk matky do 29 let": "Maternal age ≤ 29",
@@ -192,7 +192,7 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   Podiatrie: "Podiatry",
   Edukace: "Education",
   Psychologie: "Psychology",
-  Nutrice: "Nutrition",
+  "Nutriční terapie": "Nutrition therapy",
   "0 (chybí v kraji)": "0 (absent in region)",
   "1–2 pracoviště": "1–2 sites",
   "3 a více pracovišť": "3+ sites",
@@ -229,10 +229,10 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   "NDR: 1 rok jen inzulin (vč. T2D)": "NDR: 1-yr insulin-only (incl. T2D)",
   "NRHZS 09543: E10 dospělí 18+": "NRHZS 09543: E10 adults 18+",
   "NRHZS 13022: E10 diabetolog": "NRHZS 13022: E10 diabetologist",
-  "NDR: přísný odhad T1D (15 let)": "NDR: strict T1D estimate (15 yrs)",
+  "NDR: přísný odhad DM1 (od 2010)": "NDR: strict T1D (since 2010)",
   "NDR: děti 0–19 let (přísná)": "NDR: youth 0–19 (strict)",
   "Široké / vč. T2D": "Broad / incl. T2D",
-  "Přísný odhad T1D (~35 tis.)": "Strict T1D estimate (~35k)",
+  "Přísný odhad DM1 (~35 tis.)": "Strict T1D estimate (~35k)",
   "Děti 0–19 let": "Youth 0–19",
   "Počet osob (2025)": "People (2025)",
   "Počet osob (referenční rok 2025)": "People (reference year 2025)",

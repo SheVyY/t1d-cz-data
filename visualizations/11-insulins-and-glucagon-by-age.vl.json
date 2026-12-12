@@ -1,14 +1,14 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Moderní inzuliny a hrazený glukagon podle věku (0–39 let, 2025)",
+    "text": "Inzulinová analoga a hrazený glukagon podle věku (0–39 let, 2025)",
     "subtitle": [
       "ÚZIS NR-04-80 (2025, jen hrazené výdeje, bez omezení dg.) · 1 název SÚKL na pruh · CC BY 4.0",
       "Hodnoty nesčítejte napříč přípravky · Jiné formy téže značky (pero vs. lahvička) jsou zvlášť"
     ],
     "anchor": "start"
   },
-  "description": "Dvoupanelový graf hrazených moderních inzulinů a záchranného glukagonu u věkových skupin 0–9, 10–19, 20–29 a 30–39 let v roce 2025 (ÚZIS NR-04-80, rok_nazev_vek). Každý pruh představuje jeden vybraný registrovaný název SÚKL (nejčastější formy podle počtu pacientů; u značek Lantus, Fiasp, Lyumjev a NovoRapid jsou jiná balení či pera vedena pod samostatnými názvy SÚKL a nejsou v pruhu sečtena, Tresiba a Toujeo sdružují 2 síly/balení pod stejným názvem SÚKL). Dolní panel ukazuje hrazený injekční GlucaGen HypoKit (1 mg, 1+1 ml) vs. nosní Baqsimi (3 mg, 1 dávka; u dospělých jde většina Baqsimi na samoplátcovský recept mimo data ÚZIS).",
+  "description": "Dvoupanelový graf hrazených inzulinových analogů a záchranného glukagonu u věkových skupin 0–9, 10–19, 20–29 a 30–39 let v roce 2025 (ÚZIS NR-04-80, rok_nazev_vek). Každý pruh představuje jeden vybraný registrovaný název SÚKL (nejčastější formy podle počtu pacientů; u značek Lantus, Fiasp, Lyumjev a NovoRapid jsou jiná balení či pera vedena pod samostatnými názvy SÚKL a nejsou v pruhu sečtena, Tresiba a Toujeo sdružují 2 síly/balení pod stejným názvem SÚKL). Dolní panel ukazuje hrazený injekční GlucaGen HypoKit (1 mg, 1+1 ml) vs. nosní Baqsimi (3 mg, 1 dávka; u dospělých jde většina Baqsimi na samoplátcovský recept mimo data ÚZIS).",
   "data": {
     "url": "../data/processed/t1d-insulins-products-by-age.csv",
     "format": {

@@ -91,10 +91,10 @@ test("the places that quote the totals still quote them in a wording the rules r
     ["CONTRIBUTING.md", `${inv.datasetsCount} tabulek`],
     ["CONTRIBUTING.md", `${inv.excelFullSheets} listů`],
     ["docs/index.html", `${inv.chartsCount} grafů`],
-    ["docs/index.html", `${rowsCs} mil. vstupních řádků`],
+    ["docs/index.html", `${rowsCs} mil. řádků`],
     ["docs/metodika.html", `${rowsCs} mil. vstupních řádků`],
     ["docs/en/methodology.html", `${rowsEn}M source rows`],
-    ["docs/en/index.html", `${rowsEn}M source rows`],
+    ["docs/en/index.html", `${rowsEn}M public register rows`],
     ["SOURCES.md", `(${inv.chartsCount} CZ + ${inv.chartsCount} EN)`],
     [
       "AGENTS.md",

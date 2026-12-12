@@ -1,6 +1,11 @@
 // Mobile-native (< 768px) vertical list view for all 77 Czech LAU-1 districts.
 // Hidden cells (null) read "skryto, není nula" / "hidden, not zero", never as a zero value.
-import { districtHiddenLabel, formatClinicsSummary } from "./explorer-logic.mjs";
+import {
+  districtHiddenLabel,
+  formatClinicsCount,
+  formatClinicsPaediatric,
+  formatClinicsSummary,
+} from "./explorer-logic.mjs";
 
 export function clampPct(v) {
   if (v === null || v === undefined || !Number.isFinite(Number(v))) return null;
@@ -244,7 +249,23 @@ export function renderDistrictMobileCards({
     foot.className = "district-card-foot-row";
     const clinicsEl = document.createElement("span");
     clinicsEl.className = "district-card-foot";
-    clinicsEl.textContent = formatClinicsSummary(r.clinics_total, r.clinics_paediatric, locale);
+    if (
+      r.clinics_total !== null &&
+      r.clinics_total !== undefined &&
+      Number(r.clinics_total) > 0 &&
+      Number(r.clinics_paediatric ?? 0) === 0
+    ) {
+      const noteLink = document.createElement("a");
+      noteLink.className = "district-clinic-note-link";
+      noteLink.href = "#okresy-metodika";
+      noteLink.textContent = formatClinicsPaediatric(0, locale);
+      clinicsEl.append(
+        document.createTextNode(`${formatClinicsCount(r.clinics_total, locale)}, `),
+        noteLink
+      );
+    } else {
+      clinicsEl.textContent = formatClinicsSummary(r.clinics_total, r.clinics_paediatric, locale);
+    }
 
     const detailBtn = document.createElement("button");
     detailBtn.type = "button";
