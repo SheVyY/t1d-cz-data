@@ -1190,7 +1190,8 @@ section.findings-section {
   margin: 0 0 14px;
 }
 
-.chart-tabs,
+/* The baseline is an inset shadow, not a border: a scroll row clips its children at the
+   border, so a tab's underline drawn over a border lost half its height. */
 .category-tabs,
 .catalog-tabs {
   display: flex;
@@ -1198,12 +1199,18 @@ section.findings-section {
   overflow-x: auto;
   white-space: nowrap;
   gap: 4px 18px;
-  border-bottom: 1px solid var(--rule);
+  box-shadow: inset 0 -1px 0 var(--rule);
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 
-.chart-tabs::-webkit-scrollbar,
+/* Topic chips wrap instead of scrolling, so every topic stays in view on a phone too. */
+.chart-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .category-tabs::-webkit-scrollbar,
 .catalog-tabs::-webkit-scrollbar {
   display: none;
@@ -1228,7 +1235,6 @@ section.findings-section {
 }
 
 @supports (animation-timeline: scroll()) {
-  .chart-tabs,
   .category-tabs,
   .catalog-tabs,
   .story-tabs {
@@ -1283,15 +1289,20 @@ section.findings-section {
 }
 
 @media (min-width: 768px) {
+  #charts-panel section.chart-section {
+    scroll-margin-top: 56px;
+  }
+}
+
+/* The chips stay on screen only where they fit one row; two sticky rows would cover a
+   fifth of a landscape tablet. */
+@media (min-width: 1180px) {
   .chart-tabs {
     position: sticky;
     top: 57px;
     z-index: 30;
     background: var(--page);
-    padding-top: 2px;
-  }
-  #charts-panel section.chart-section {
-    scroll-margin-top: 56px;
+    padding-block: 8px;
   }
 }
 
@@ -1304,7 +1315,6 @@ section.findings-section {
   content: "\a0";
 }
 
-.chart-tab,
 .vzp-tab,
 .catalog-tab,
 .catalog-tabs:empty::before {
@@ -1314,7 +1324,6 @@ section.findings-section {
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
   padding: 11px 2px;
   font: inherit;
   font-size: 14.5px;
@@ -1328,19 +1337,64 @@ section.findings-section {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .chart-tab:hover,
   .vzp-tab:hover,
   .catalog-tab:hover {
     color: var(--ink);
   }
 }
 
-.chart-tab[aria-selected="true"],
 .vzp-tab[aria-selected="true"],
 .catalog-tab[aria-selected="true"] {
   color: var(--ink);
   font-weight: 600;
   border-bottom-color: var(--accent);
+}
+
+/* The selected topic is filled like the Graf/Tabulka switch on each chart. One weight for
+   every state, so selecting a chip never changes its width and reflows the row. */
+.chart-tab {
+  appearance: none;
+  flex: 0 0 auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    color 140ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chart-tab:hover {
+    border-color: var(--rule-hover);
+    color: var(--ink);
+  }
+}
+
+.chart-tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 767px) {
+  .chart-tabs {
+    gap: 6px;
+  }
+  .chart-tab {
+    padding: 0 10px;
+    font-size: 13.5px;
+  }
 }
 
 /* Vertical Magazine Chart Sections */
@@ -3448,7 +3502,7 @@ footer {
   max-width: 100%;
   min-width: 0;
   gap: 4px 24px;
-  border-bottom: 1px solid var(--rule);
+  box-shadow: inset 0 -1px 0 var(--rule);
   margin-bottom: 0;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -3465,7 +3519,6 @@ footer {
   align-items: baseline;
   gap: 7px;
   padding: 11px 2px;
-  margin-bottom: -1px;
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -4406,7 +4459,7 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   overflow-x: auto;
   white-space: nowrap;
   gap: 4px 18px;
-  border-bottom: 1px solid var(--rule);
+  box-shadow: inset 0 -1px 0 var(--rule);
   margin-bottom: 12px;
   scrollbar-width: none;
 }
@@ -4420,7 +4473,6 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   flex: 0 0 auto;
   min-height: 44px;
   padding: 10px 2px;
-  margin-bottom: -1px;
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -6248,7 +6300,7 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   overflow-x: auto;
   white-space: nowrap;
   gap: 4px 16px;
-  border-bottom: 1px solid var(--rule);
+  box-shadow: inset 0 -1px 0 var(--rule);
   margin-bottom: 10px;
   scrollbar-width: none;
 }
@@ -6262,7 +6314,6 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   flex: 0 0 auto;
   min-height: 38px;
   padding: 8px 2px;
-  margin-bottom: -1px;
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -6559,9 +6610,16 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   pre {
     border-color: CanvasText;
   }
+  /* Forced colors drop box-shadow, so the tab rows get their baseline back as a border. */
+  .category-tabs,
+  .catalog-tabs,
+  .story-tabs,
+  .cite-tabs,
+  .catalog-snippet-tabs {
+    border-bottom: 1px solid CanvasText;
+  }
   .nav-links a[aria-current="page"]::after,
   .bottom-nav a[aria-current="page"]::before,
-  .chart-tab[aria-selected="true"],
   .vzp-tab[aria-selected="true"],
   .catalog-tab[aria-selected="true"],
   .catalog-snippet-tab[aria-selected="true"],
@@ -6571,6 +6629,7 @@ dialog.chart-zoom-modal .chart-zoom-stage {
     background: transparent;
     color: Highlight;
   }
+  .chart-tab[aria-selected="true"],
   .chart-view-btn[aria-pressed="true"] {
     forced-color-adjust: none;
     background: Highlight;
