@@ -94,7 +94,16 @@ test(`web pages keep paragraphs and list items within ${MAX_BLOCK_WORDS} words a
   const failures: string[] = [];
   for (const file of files) {
     const rel = path.relative(ROOT, file);
-    for (const { line, text } of proseBlocks(await readFile(file, "utf8"))) {
+    const html = await readFile(file, "utf8");
+    const blocks = proseBlocks(html);
+    // Canary: a stripping regex that overruns (it once ran from `</svg\n>` to the end of the page)
+    // would measure far fewer blocks than the page has paragraphs, and pass silently.
+    const paragraphs = (html.match(/<p\b/gi) ?? []).length;
+    assert.ok(
+      blocks.length >= paragraphs,
+      `${rel}: measured ${blocks.length} blocks but the page has ${paragraphs} <p>; the guard skips text`
+    );
+    for (const { line, text } of blocks) {
       const words = countWords(text);
       if (words > MAX_BLOCK_WORDS)
         failures.push(`${rel}:${line} block of ${words} words: ${excerpt(text)}`);
