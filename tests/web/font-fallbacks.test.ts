@@ -24,7 +24,12 @@ const MEASURED_FONTS: Record<string, string> = {
 const CH_ALLOWED = new Set([".footer-about p"]);
 
 const STACKS = {
-  "--serif": ["Newsreader", "Newsreader Fallback: Georgia", "Newsreader Fallback: Noto Serif"],
+  "--serif": [
+    "Newsreader",
+    "Newsreader Fallback: Georgia",
+    "Newsreader Fallback: Times",
+    "Newsreader Fallback: Noto Serif",
+  ],
   "--sans": ["Geist", "Geist Fallback: Arial", "Geist Fallback: Roboto"],
 } as const;
 

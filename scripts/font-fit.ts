@@ -42,13 +42,15 @@ function measureScript(faces: FitFace[]): string {
       const cs = getComputedStyle(el);
       if (cs.fontStyle !== "normal") continue;
       const family = cs.fontFamily.split(",")[0].replace(/"/g, "").trim();
-      const i = faces.findIndex((f) => f.web === family && f.weights.includes(cs.fontWeight));
-      if (i < 0) continue;
-      ctx.font = cs.fontWeight + ' 100px "' + family + '"';
-      totals[i].web += ctx.measureText(text).width;
-      ctx.font = '100px "Fit ' + i + '"';
-      totals[i].local += ctx.measureText(text).width;
-      totals[i].chars += text.length;
+      // Every face for this font and weight measures the same text: each is a fallback on another system.
+      faces.forEach((f, i) => {
+        if (f.web !== family || !f.weights.includes(cs.fontWeight)) return;
+        ctx.font = cs.fontWeight + ' 100px "' + family + '"';
+        totals[i].web += ctx.measureText(text).width;
+        ctx.font = '100px "Fit ' + i + '"';
+        totals[i].local += ctx.measureText(text).width;
+        totals[i].chars += text.length;
+      });
     }
     return totals;
   })()`;

@@ -100,11 +100,26 @@ async function settle(page: AuditPage, traffic: Traffic, label: string): Promise
 
 /** Loads every docs page on a phone, a tablet and a desktop and checks its layout shift. */
 export async function runLayoutShiftChecks(
-  browser: Awaited<ReturnType<AuditBrowserType["launch"]>>,
+  chromium: AuditBrowserType,
   baseUrl: string,
   root: string
 ): Promise<void> {
   const pages = await listDocsHtml(root);
+  // Headless Chromium on Linux (CI) rounds glyph widths to whole pixels, so lines wrap unlike in a
+  // desktop browser and the guard fails on shifts no reader sees. Unhinted text measures like macOS.
+  const browser = await chromium.launch({ args: ["--font-render-hinting=none"] });
+  try {
+    await checkEveryPage(browser, baseUrl, pages);
+  } finally {
+    await browser.close();
+  }
+}
+
+async function checkEveryPage(
+  browser: Awaited<ReturnType<AuditBrowserType["launch"]>>,
+  baseUrl: string,
+  pages: string[]
+): Promise<void> {
   for (const vp of VIEWPORTS) {
     for (const file of pages) {
       const label = `cls /${file} ${vp.label}`;

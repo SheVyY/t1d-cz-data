@@ -224,7 +224,7 @@ async function main() {
       if (siteChecksRun(opts)) {
         await runWave2DeepLinkChecks(chromiumBrowser, baseUrl, counts);
         await runAnchorJumpChecks(chromiumBrowser, baseUrl);
-        await runLayoutShiftChecks(chromiumBrowser, baseUrl, ROOT);
+        await runLayoutShiftChecks(chromium, baseUrl, ROOT);
       }
     } finally {
       await chromiumBrowser.close();
