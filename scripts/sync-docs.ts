@@ -18,6 +18,10 @@ import {
   syncChartTabLabels,
 } from "../src/chart-catalog.ts";
 import { formatForRepo } from "../src/format-output.ts";
+import { listDocsHtml, pageLang, syncMetaDate } from "../src/meta-date-sync.ts";
+import { readFallbackSizes, syncChartFallbacks } from "../src/chart-fallback-sync.ts";
+import { syncCopayAnswer } from "../src/copay-answer-sync.ts";
+import type { VzpDeviceRow } from "../docs/explorer-logic.mjs";
 
 const ROOT = process.cwd();
 
@@ -141,6 +145,30 @@ async function main() {
   } catch {
     vzpDiff = null;
   }
+  // Every page: the snapshot date line follows provenance.json (src/meta-date-sync.ts), the CGM
+  // copay sentence follows the VZP catalog (src/copay-answer-sync.ts) and the chart fallback
+  // images take the size of their SVG (src/chart-fallback-sync.ts).
+  const generatedAt = provenance.generatedAt;
+  const vzpRows = (
+    JSON.parse(
+      await readFile(path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json"), "utf8")
+    ) as { rows: VzpDeviceRow[] }
+  ).rows;
+  for (const rel of await listDocsHtml(ROOT)) {
+    await rewriteFile(
+      rel,
+      async (prev) => {
+        const lang = pageLang(rel);
+        const dated = generatedAt ? syncMetaDate(prev, generatedAt, lang) : prev;
+        const answered = syncCopayAnswer(dated, vzpRows, lang);
+        const sizes = await readFallbackSizes(answered, path.join(ROOT, rel));
+        const sized = syncChartFallbacks(answered, sizes);
+        return sized === prev ? prev : formatForRepo(sized, rel);
+      },
+      updatedFiles
+    );
+  }
+
   const dataChangelogPath = path.join(ROOT, "DATA_CHANGELOG.md");
   const prevChangelog = await readFile(dataChangelogPath, "utf8");
   const nextChangelog = syncDataChangelog(prevChangelog, metrics, provenance, vzpDiff);
