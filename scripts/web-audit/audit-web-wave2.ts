@@ -1,5 +1,5 @@
 // Wave 2 Playwright assertions: dataset catalog, district Master-Detail & Mobile Inspector,
-// commuting/Wilson CI rendering, and sticky tablet chart-tabs.
+// commuting/Wilson CI rendering, and chart topic chips (wrapping on tablet, sticky on desktop).
 import assert from "node:assert/strict";
 import { assertOpenDialogContract, closeDialogWithEscapeAndVerifyFocus } from "./audit-web-a11y.ts";
 import type { AuditCounts, AuditPage, BrowserEnv, PageTarget } from "./audit-web-snap.ts";
@@ -149,6 +149,11 @@ export async function runWave2TabletDesktopChecks(
       counts.charts,
       `${vpName}: expected ${counts.charts} GitHub spec links on charts`
     );
+    // From 1180 px the chips fit one row, so they stay pinned under the top bar while scrolling.
+    const deskPos = await page.evaluate<string>(
+      'getComputedStyle(document.querySelector(".chart-tabs")).position'
+    );
+    assert.equal(deskPos, "sticky", `${vpName}: .chart-tabs must be sticky on desktop`);
 
     await page.click("header [data-cite-modal-open]");
     await assertOpenDialogContract(page, "cite-modal", vpName);
@@ -174,10 +179,13 @@ export async function runWave2TabletDesktopChecks(
       vpName
     );
   } else if (target.kind === "charts" && vpWidth === 820) {
-    const pos = await page.evaluate<string>(
-      'getComputedStyle(document.querySelector(".chart-tabs")).position'
-    );
-    assert.equal(pos, "sticky", `${vpName}: .chart-tabs must be sticky on tablet/desktop`);
+    // On tablets the chips wrap into rows; pinning them too would cover a fifth of a landscape screen.
+    const tabs = await page.evaluate<{ pos: string; wrap: string }>(`(() => {
+      const cs = getComputedStyle(document.querySelector(".chart-tabs"));
+      return { pos: cs.position, wrap: cs.flexWrap };
+    })()`);
+    assert.equal(tabs.pos, "static", `${vpName}: .chart-tabs must not be sticky on tablet`);
+    assert.equal(tabs.wrap, "wrap", `${vpName}: .chart-tabs must wrap on tablet`);
   } else if (target.kind === "districts") {
     if (vpWidth === 820) {
       const mode = await page.evaluate<string | null>(
