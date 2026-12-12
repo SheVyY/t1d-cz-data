@@ -4,8 +4,8 @@
 import { fmtCzk, formatExactDistrictPct, translateRegionName } from "./explorer-logic.mjs";
 
 export const PRINT_SUPPRESSED_LABEL = Object.freeze({
-  cs: "Potlačeno (< 5)",
-  en: "Suppressed (< 5)",
+  cs: "Skryto (SDC)",
+  en: "Suppressed (SDC)",
 });
 
 const CANONICAL_DOCS_BASE = "https://data.sjednickou.cz/docs";
@@ -462,12 +462,12 @@ export function buildDistrictPrintModel({
   const caveats = isEn
     ? [
         "Not a district ranking: 95% Wilson confidence intervals overlap across small districts, and 1 to 2 youth shift shares by several percentage points. Data reflect patient residence (NR-18-01), not quality of care.",
-        "Disclosure control: Suppressed (< 5) marks primary small cells (1–4 patients) and complementary/secondary cells protecting small totals. Never interpret suppressed cells as zero.",
+        "Disclosure control: Suppressed (SDC) marks primary small cells (1–4 patients) and complementary/secondary cells protecting small totals. Never interpret suppressed cells as zero.",
         "Privacy & clinics: Registered natural-person private practices are reported strictly as an aggregate count (no individual physician names). Zero standalone pediatric-specialty sites in NRPZS does not imply absent care (ČENDA clinics may be listed under general pediatrics or nearby centers).",
       ]
     : [
         "Nejde o žebříček okresů: 95% Wilsonovy intervaly spolehlivosti se u menších okresů překrývají a 1 až 2 děti posunou podíl o několik procentních bodů. Údaje odpovídají bydlišti pacienta (NR-18-01), neměří kvalitu péče.",
-        "Ochrana důvěrnosti: Potlačeno (< 5) označuje primárně malé buňky (1–4 osoby) i doplňkové/sekundární potlačení. Potlačenou hodnotu nikdy nelze číst jako nulu.",
+        "Ochrana důvěrnosti: Skryto (SDC) označuje primárně malé buňky (1–4 osoby) i doplňkové/sekundární potlačení. Skrytou hodnotu nikdy nelze číst jako nulu.",
         "Soukromí a ambulance: Soukromé praxe fyzických osob jsou uvedeny pouze jako souhrnný počet bez jmen lékařů. Nula u samostatného dětského oboru v NRPZS neznamená chybějící péči (část pracovišť ČENDA je vedena pod obecnou pediatrií nebo v sousedním centru).",
       ];
 
@@ -787,19 +787,19 @@ export function buildRegionPrintModel({
 
   const caveats = isEn
     ? [
-        "Not a regional ranking: NDR (NR-18-01) reflects patient residence, whereas prescribing counts (NR-04-82) reflect the clinic location. Differences reflect Diabetes Center networks and commuting, not quality of care.",
-        "Disclosure control: Suppressed (< 5) marks cells with fewer than 5 patients (or fewer than 3 prescribing providers) and complementary cells. Never interpret suppressed cells as zero.",
+        "Not a regional ranking: NDR (NR-18-01) reflects patient residence, whereas prescribing counts (NR-04-68) reflect the clinic location. Differences reflect Diabetes Center networks and commuting, not quality of care.",
+        "Disclosure control: Suppressed (SDC) marks cells with fewer than 5 patients (or fewer than 3 prescribing providers) and complementary cells. Never interpret suppressed cells as zero.",
         "Privacy & clinics: Registered natural-person private practices are reported strictly as an aggregate count (no individual physician names).",
       ]
     : [
-        "Nejde o žebříček krajů: NDR (NR-18-01) odpovídá bydlišti pacienta, zatímco předepisování pomůcek (NR-04-82) sídlu pracoviště. Rozdíly odrážejí rozložení diabetologických center a dojíždění, neměří kvalitu péče.",
-        "Ochrana důvěrnosti: Potlačeno (< 5) označuje buňky s méně než 5 osobami (nebo méně než 3 předepisujícími pracovišti) i doplňkové potlačení. Potlačenou hodnotu nikdy nelze číst jako nulu.",
+        "Nejde o žebříček krajů: NDR (NR-18-01) odpovídá bydlišti pacienta, zatímco předepisování pomůcek (NR-04-68) sídlu pracoviště. Rozdíly odrážejí rozložení diabetologických center a dojíždění, neměří kvalitu péče.",
+        "Ochrana důvěrnosti: Skryto (SDC) označuje buňky s méně než 5 osobami (nebo méně než 3 předepisujícími pracovišti) i doplňkové potlačení. Skrytou hodnotu nikdy nelze číst jako nulu.",
         "Soukromí a ambulance: Soukromé praxe fyzických osob jsou uvedeny pouze jako souhrnný počet bez jmen lékařů.",
       ];
 
   const sourcesLine = isEn
-    ? "Primary sources: ÚZIS ČR (NDR NR-18-01, NRPZS NR-01-06, NR-04-82, NRHOSP NR-05-01), VZP ČR, ČDS."
-    : "Primární zdroje: ÚZIS ČR (NDR NR-18-01, NRPZS NR-01-06, NR-04-82, NRHOSP NR-05-01), VZP ČR, ČDS.";
+    ? "Primary sources: ÚZIS ČR (NDR NR-18-01, NRPZS NR-01-06, NR-04-68, NRHOSP NR-05-01), VZP ČR, ČDS."
+    : "Primární zdroje: ÚZIS ČR (NDR NR-18-01, NRPZS NR-01-06, NR-04-68, NRHOSP NR-05-01), VZP ČR, ČDS.";
 
   const citationLine = isEn
     ? "License: CC BY 4.0 (t1d-cz-data, independent open-data publication, no medical advice) · Snapshot: " +

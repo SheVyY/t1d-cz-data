@@ -300,6 +300,10 @@ test("English explorer helpers translate Czech regions, provenance labels, and V
     translateProvenanceField("Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)", "en"),
     "Institute of Health Information and Statistics (ÚZIS ČR)"
   );
+  assert.equal(
+    translateProvenanceField("Otevřená data SÚKL: uvést zdroj a nezměnit význam dat", "en"),
+    "SÚKL open data: credit source and preserve data meaning (opendata.sukl.gov.cz)"
+  );
 
   const pumpEn = formatVzpTableDisplay(
     {

@@ -172,7 +172,7 @@ export function formatPreviewCell(value, colName, row, entry, isEn = false) {
   if (value === null || value === undefined || value === "") {
     if (isSdcSuppressedCell(row, colName, entry)) {
       return {
-        text: isEn ? "suppressed (< 5)" : "skryto (< 5)",
+        text: isEn ? "suppressed (SDC)" : "skryto (SDC)",
         isSdc: true,
         isEmpty: false,
       };
@@ -315,8 +315,8 @@ export function renderPreviewContent({
     const note = document.createElement("p");
     note.className = "catalog-preview-sdc-note";
     note.textContent = isEn
-      ? "suppressed (< 5): cell hidden for small-cell privacy (primary 1–4 or complementary suppression; not zero)."
-      : "skryto (< 5): buňka skryta kvůli ochraně soukromí (primární 1–4 nebo doplňkové potlačení; nejde o nulu).";
+      ? "suppressed (SDC): cell hidden for statistical disclosure control (primary 1–4 or complementary suppression; not zero)."
+      : "skryto (SDC): buňka skryta kvůli ochraně důvěrnosti (primární 1–4 nebo doplňkové potlačení; nejde o nulu).";
     wrap.appendChild(note);
   }
   return wrap;

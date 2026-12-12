@@ -87,7 +87,7 @@
         "@type": "Dataset",
         "name": "t1d-cz-data: Otevřená data o diabetu 1. typu v České republice (MKN-10 E10)",
         "alternateName": "Czech Type 1 Diabetes Open Data (UZIS CR + CZSO + VZP CR + SUKL)",
-        "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v ČR z 14 oficiálních sad ze 5 registrů ÚZIS ČR (NDR NR-18-01 2010-2025, NRHZS NR-04-82/80/79/77/78/68/46/40/30/09, NRHOSP NR-05-01 1994-2024, NRIP NR-23-01 2010-2025, NRPZS NR-01-06), ČSÚ DataStat OBY02D (2010-2025; celkem 118,30 mil. řádků), SÚKL (eRecept výdej a DLP) a VZP ČR (skupina 05) ve 48 tabulkách. Bez přímých osobních údajů pacientů (47 agregovaných/katalogových tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+        "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v ČR z 14 oficiálních sad ze 5 registrů ÚZIS ČR (NDR NR-18-01 2010-2025, NRHZS NR-04-82/80/79/77/78/68/46/40/30/09, NRHOSP NR-05-01 1994-2024, NRIP NR-23-01 2010-2025, NRPZS NR-01-06), ČSÚ DataStat OBY02D a OBY04BCR (2010-2025; celkem 118,30 mil. řádků), SÚKL (eRecept výdej a DLP) a VZP ČR (skupina 05) ve 48 tabulkách. Bez přímých osobních údajů pacientů (47 agregovaných/katalogových tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
         "url": "https://github.com/SheVyY/t1d-cz-data",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
@@ -118,6 +118,7 @@
           "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
           "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
           "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
+          "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
           "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky",
           "https://opendata.sukl.gov.cz/katalog-otevrenych-dat",
           "https://opendata.sukl.gov.cz/katalog-otevrenych-dat/databaze-lecivych-pripravku-dlp"
@@ -353,7 +354,7 @@
           </nav>
           <p class="meta-strip">
             Diabetes 1. typu (diagnóza <code>E10</code>) · 118,30 mil. vstupních řádků z veřejných
-            registrů · Počty pod 5 skryté kvůli soukromí · Bez osobních údajů ·
+            registrů · Počty pod 5 skryté kvůli soukromí · Bez osobních údajů pacientů ·
             <a href="./metodika.html#slovnicek">Slovníček pojmů</a>
           </p>
         </div>
@@ -913,8 +914,9 @@
             <p class="chart-deck">
               V médiích a prezentacích často koluje číslo přes 60 tisíc, ale podle souhrnu ÚZIS
               <code>OIS-14-41</code> má 53,7 % pacientů pod kódem <code>E10</code> u diabetologů
-              vykázanou i diagnózu <code>E11</code> (diabetes 2. typu). Přísná 15letá léková kohorta
-              NDR ukazuje zhruba 35 tisíc lidí.
+              vykázanou i diagnózu <code>E11</code> (diabetes 2. typu). Přísný odhad z lékové
+              historie NDR (bez jiných léků na diabetes od roku 2010) ukazuje 34 294 lidí v roce
+              2025.
             </p>
             <ul class="chart-stats">
               <li>
@@ -2043,9 +2045,9 @@
             <h2>Věk při prvním záchytu čistě na inzulinu (2015–2024)</h2>
             <p class="chart-deck">
               Mezi novými přetrvávajícími záchyty čistě na inzulinu do 40 let připadají čtyři z
-              deseti na mladé dospělé. Nad 40 let registr bez autoprotilátek neoddělí T1D/LADA od
-              diabetu 2. typu, takže v celé populaci vzniká v dospělosti ve skutečnosti více než
-              polovina T1D.
+              deseti na mladé dospělé (20–39 let). Nad 40 let registr bez autoprotilátek neoddělí
+              DM1/LADA od diabetu 2. typu; podle epidemiologické literatury však v celé populaci
+              vzniká více než polovina případů diabetu 1. typu až v dospělosti.
             </p>
             <ul class="chart-stats">
               <li>
@@ -2835,9 +2837,10 @@
           <article class="chart-article">
             <h2>Přechod mezi generacemi CGM senzorů (2024–2026, 2026 jen 1. pololetí)</h2>
             <p class="chart-deck">
-              Dospívající (10–19 let) rychle přecházejí z vyřazeného FreeStyle Libre 2 na Libre 2
-              Plus a 3 Plus, z Dexcom G6 na G7 a na Medtrum A8 Nano, hlavně kvůli propojení s
-              uzavřenými smyčkami. Rok 2026 pokrývá zatím jen 1. pololetí (Q1–Q2).
+              U dospívajících (10–19 let) klesají výdeje starších generací (FreeStyle Libre 2,
+              Dexcom G6) a rychle rostou FreeStyle Libre 2 Plus, Libre 3 Plus, Dexcom G7 a Medtrum
+              A8 Nano. Přechod časově souvisí s obměnou generací senzorů a rozšiřováním hybridních
+              uzavřených smyček. Rok 2026 pokrývá zatím jen 1. pololetí (Q1–Q2).
             </p>
             <div class="chart-stage">
               <div class="chart-views">
@@ -3130,9 +3133,10 @@
           <article class="chart-article">
             <h2>Moderní inzuliny a hrazený glukagon podle věku (2025)</h2>
             <p class="chart-deck">
-              Dlouhodobým (bazálním) inzulinům na eRecept dominují Tresiba a Toujeo (data
-              nerozlišují T1D a T2D). U záchranného glukagonu vede v hrazených výdejích injekční
-              GlucaGen HypoKit; samoplátcovské nákupy nosního Baqsimi v datech pojišťoven nejsou.
+              Dlouhodobě působícím (bazálním) inzulinovým analogům v datech pojišťoven
+              (<code>NR-04-80</code>) dominují Tresiba a Toujeo (data nerozlišují DM1 a DM2). U
+              záchranného glukagonu vede v hrazených výdejích injekční GlucaGen HypoKit;
+              samoplátcovské nákupy nosního Baqsimi v datech pojišťoven nejsou.
             </p>
             <ul class="chart-stats">
               <li>
@@ -3263,7 +3267,7 @@
               </span>
             </div>
             <details class="method-note">
-              <summary>Metodika eReceptů a samoplátcovské výdeje Baqsimi</summary>
+              <summary>Metodika vykázaných léků (NR-04-80) a samoplátcovské výdeje Baqsimi</summary>
               <div class="method-note-body">
                 Každý pruh v grafu odpovídá jednomu vybranému registrovanému názvu SÚKL v tabulce
                 <code>rok_nazev_vek</code> (vybrané nejčastější formy: u značek Lantus, Fiasp,
@@ -3271,10 +3275,11 @@
                 <code>LYUMJEV</code> je pouze lahvička 1×10 ml bez pera
                 <code>LYUMJEV KWIKPEN</code>; u Tresiba a Toujeo sdružuje stejný název 2 síly či
                 balení). Graf se vyhýbá zkreslení způsobenému 84,5 % chybějících diagnóz na
-                eReceptech, zachycuje však <strong>pouze hrazené výdeje</strong>. Úhrada SÚKL u
-                nosního Baqsimi je v ČR omezena věkem <strong>4–18 let</strong> (dle SPC od 4 let),
-                takže dospělí 18+ jej kromě výjimek dle <code>§ 16</code> hradí na samoplátcovský
-                recept mimo data ÚZIS. Hodnoty nikdy nesčítejte napříč přípravky.
+                receptech vykázaných pojišťovnám (doklad 10), zachycuje však
+                <strong>pouze hrazené výdeje</strong>. Úhrada SÚKL u nosního Baqsimi je v ČR omezena
+                věkem <strong>4–18 let</strong> (dle SPC od 4 let), takže dospělí 18+ jej kromě
+                výjimek dle <code>§ 16</code> hradí na samoplátcovský recept mimo data ÚZIS. Hodnoty
+                nikdy nesčítejte napříč přípravky.
               </div>
             </details>
           </article>
@@ -3437,9 +3442,12 @@
           <article class="chart-article">
             <h2>Hospitalizace E10 podle krajů na 1 000 pacientů (2024)</h2>
             <p class="chart-deck">
-              Rozdíly mezi kraji ovlivňuje i kódování diagnóz a věkové složení pacientů. V roce 2024
-              připadalo na 1 000 pacientů čistě na inzulinu od 32,0 hospitalizací ve Zlínském kraji
-              po 64,8 v Praze, za celou ČR 51,8. Jde o poměr dvou registrů, ne o riziko jednotlivce.
+              V roce 2024 připadalo na 1 000 pacientů čistě na inzulinu od 32,0 hospitalizací ve
+              Zlínském kraji po 64,8 v Praze, za celou ČR 51,8. Údaje jsou podle kraje bydliště
+              pacienta (<code>NR-05-01</code> / <code>NR-18-01</code>); vyšší poměr v Praze odráží i
+              menší podíl starších pacientů s DM2 ve jmenovateli a vyšší podíl dětských případů (51
+              % v Praze vs. 41 % ve Zlínském kraji). Jde o hrubý poměr dvou registrů, ne o věkově
+              standardizované riziko jednotlivce.
             </p>
             <ul class="chart-stats">
               <li>
@@ -4219,8 +4227,9 @@
             <p class="chart-deck">
               Mezi lety 2021 a 2025 u pacientů s hlavní diagnózou E10 vzrostlo laboratorní vyšetření
               ledvin (UACR), vyšetření rizika syndromu diabetické nohy, AI screening sítnice přímo u
-              diabetologa i záchyt poruchy rozpoznávání hypoglykémie, zatímco ošetření rozvinutých
-              defektů nohy kleslo o třetinu.
+              diabetologa i vyšetření rizika hypoglykemie, zatímco ošetření rozvinutých defektů nohy
+              vykázaných pod E10 kleslo o třetinu (souvislost z dat neplyne; od roku 2021 lze
+              syndrom diabetické nohy vykazovat jako hlavní diagnózu <code>U69.74</code> mimo E10).
             </p>
             <ul class="chart-stats">
               <li>
@@ -4691,9 +4700,10 @@
               <code>NR-04-79</code> je na straně ÚZIS ČR přímo deduplikována na jednoho unikátního
               pacienta za kalendářní rok v dané odbornosti. Od roku 2010 ukazuje stabilní dětskou
               ambulanci (1 229 → 1 234 pacientů), rychlý nástup klinické farmacie (220 v roce 2025)
-              a nutričních terapeutů (6 v roce 2011 → 91 v roce 2025), ale i přetrvávající úzké
-              hrdlo klinické psychologie pod hlavní diagnózou <code>E10</code> (26 pacientů v celém
-              Česku).
+              a nutričních terapeutů (6 v roce 2011 → 91 v roce 2025), a velmi nízký počet pacientů
+              vykázaných u klinické psychologie pod hlavní diagnózou <code>E10</code> (26 pacientů v
+              celém Česku; psychologové obvykle vykazují péči pod diagnózami kapitoly F, nejde tedy
+              o celkovou dostupnost psychologické péče).
             </p>
             <ul class="chart-stats">
               <li>
@@ -5015,8 +5025,8 @@
               <strong>80 % pojištěnec-měsíců senzorů CGM u dětí 0–19 let</strong> na pracoviště
               poskytovatele s centrem ČDS, u pump dětí <strong>91 %</strong>. U dospělých 20+ šlo o
               <strong>42 %</strong> senzorů, dalších <strong>58 %</strong> předepsaly ostatní
-              diabetologie. Pumpy dospělých a část malých skupin jsou skryté (&lt; 5), proto nejsou
-              v grafu.
+              diabetologie. U pump dospělých a části malých skupin jsou jednotlivé buňky skryté
+              kvůli ochraně důvěrnosti (SDC), proto v grafu chybějí.
             </p>
             <ul class="chart-stats">
               <li>
@@ -5171,12 +5181,15 @@
         <section id="sekce-site-cds" class="chart-section" data-chart-group="pracoviste">
           <article class="chart-article">
             <h2>
-              Garantované specializované sítě ČDS ve 14 krajích: kde chybí psychologie a nutrice
+              Garantované specializované sítě ČDS ve 14 krajích: pokrytí psychologie a nutriční
+              terapie
             </h2>
             <p class="chart-deck">
-              Zatímco akreditované podiatrické ambulance (45) a edukační pracoviště (46) působí ve
-              všech 14 krajích ČR, psychologické pevné body ČDS (29) chybí ve 3 krajích a rozšířené
-              diabetologické ambulance s nutričním terapeutem (11) chybí zatím v 8 ze 14 krajů.
+              Akreditované podiatrické ambulance (45) a edukační pracoviště (46) působí ve všech 14
+              krajích ČR. Garantované psychologické pevné body sítě ČDS (29) zatím nemají zastoupení
+              ve 3 krajích a rozšířené diabetologické ambulance s nutričním terapeutem (11) v 8 ze
+              14 krajů (graf počítá akreditovanou síť ČDS, nikoli všechny psychology či nutriční
+              terapeuty v kraji).
             </p>
             <ul class="chart-stats">
               <li>

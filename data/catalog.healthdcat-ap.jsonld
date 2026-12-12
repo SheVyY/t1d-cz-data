@@ -6,6 +6,7 @@
     "foaf": "http://xmlns.com/foaf/0.1/",
     "prov": "http://www.w3.org/ns/prov#",
     "spdx": "http://spdx.org/rdf/terms#",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
     "dpv": "https://w3id.org/dpv#",
     "healthdcatap": "http://healthdata.europa.eu/ns/healthdcatap#"
   },
@@ -33,6 +34,13 @@
   ],
   "dct:publisher": {
     "@id": "https://data.sjednickou.cz/data/publisher.jsonld#agent"
+  },
+  "dcat:contactPoint": {
+    "@type": "vcard:Organization",
+    "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+    "vcard:hasEmail": {
+      "@id": "mailto:data@sjednickou.cz"
+    }
   },
   "foaf:homepage": {
     "@id": "https://data.sjednickou.cz"
@@ -95,6 +103,13 @@
       },
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -232,6 +247,13 @@
       },
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -372,6 +394,13 @@
       },
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -533,6 +562,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -683,6 +719,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -832,6 +875,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -988,6 +1038,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -1148,6 +1205,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -1302,6 +1366,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -1448,6 +1519,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -1593,6 +1671,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -1744,6 +1829,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -1886,6 +1978,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -2027,6 +2126,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -2175,6 +2281,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -2329,6 +2442,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -2478,6 +2598,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -2626,6 +2753,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -2785,6 +2919,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -2932,6 +3073,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -3082,6 +3230,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -3230,6 +3385,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -3380,6 +3542,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -3527,6 +3696,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -3669,6 +3845,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -3819,6 +4002,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -3961,6 +4151,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -4109,6 +4306,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -4263,6 +4467,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -4412,6 +4623,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -4554,6 +4772,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -4703,6 +4928,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -4845,6 +5077,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -4989,6 +5228,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -5131,6 +5377,13 @@
       },
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -5275,6 +5528,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -5416,6 +5676,13 @@
       },
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -5567,6 +5834,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -5724,6 +5998,13 @@
       },
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -5893,6 +6174,13 @@
       "dct:license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -6055,6 +6343,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -6206,6 +6501,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -6354,6 +6656,13 @@
       },
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -6520,6 +6829,13 @@
       },
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -6695,6 +7011,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -6864,6 +7187,13 @@
       "dct:license": {
         "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
       },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
@@ -7000,6 +7330,13 @@
       },
       "dct:license": {
         "@id": "https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {
@@ -7178,6 +7515,13 @@
       },
       "dct:license": {
         "@id": "https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
       },
       "dcat:theme": [
         {

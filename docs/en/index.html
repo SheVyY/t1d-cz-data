@@ -87,7 +87,7 @@
         "@type": "Dataset",
         "name": "t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)",
         "alternateName": "Otevřená data o diabetu 1. typu v České republice (ÚZIS ČR + ČSÚ + VZP ČR + SÚKL)",
-        "description": "Reproducible, anonymized open public-health datasets on type 1 diabetes (ICD-10 E10) in Czechia from 14 official datasets across 5 UZIS CR registers (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), CZSO DataStat OBY02D, SUKL eRecept/DLP, and the VZP CR Group 05 reimbursement catalog. No direct patient PII.",
+        "description": "Reproducible, anonymized open public-health datasets on type 1 diabetes (ICD-10 E10) in Czechia from 14 official datasets across 5 UZIS CR registers (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), CZSO DataStat OBY02D and OBY04BCR, SUKL eRecept/DLP, and the VZP CR Group 05 reimbursement catalog. No direct patient PII.",
         "url": "https://github.com/SheVyY/t1d-cz-data",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
@@ -118,6 +118,7 @@
           "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
           "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
           "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
+          "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
           "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky",
           "https://opendata.sukl.gov.cz/katalog-otevrenych-dat",
           "https://opendata.sukl.gov.cz/katalog-otevrenych-dat/databaze-lecivych-pripravku-dlp"
@@ -353,7 +354,7 @@
           </nav>
           <p class="meta-strip">
             Type 1 diabetes (diagnosis code <code>E10</code>) · 118.30M source rows from public
-            registers · Counts under 5 hidden for privacy · No personal data ·
+            registers · Counts under 5 hidden for privacy · No patient personal data ·
             <a href="./methodology.html#glossary">Glossary</a>
           </p>
         </div>
@@ -917,7 +918,8 @@
               Figures over 60,000 are widely repeated in Czech media, yet official ÚZIS summary
               <code>OIS-14-41</code> shows 53.7% of patients billed under <code>E10</code> at
               diabetology clinics also carry an <code>E11</code> (type 2 diabetes) diagnosis. A
-              strict 15-year NDR therapy-history cohort points to roughly 35,000 people.
+              strict NDR therapy-history estimate (no non-insulin diabetes drugs in any year since
+              2010) points to 34,294 people in 2025.
             </p>
             <ul class="chart-stats">
               <li>
@@ -2037,9 +2039,9 @@
             <h2>Age at first insulin-only record across the life course (2015–2024)</h2>
             <p class="chart-deck">
               Among persistent new insulin-only records under age 40, four in ten appear in young
-              adults. Above age 40, the register cannot separate T1D/LADA from T2D without islet
-              autoantibody data; in the full population, more than half of all T1D cases begin in
-              adulthood.
+              adults (ages 20–39). Above age 40, the register cannot separate T1D/LADA from T2D
+              without islet autoantibody data; epidemiological literature indicates that more than
+              half of all T1D cases begin in adulthood.
             </p>
             <ul class="chart-stats">
               <li>
@@ -2828,8 +2830,10 @@
           <article class="chart-article">
             <h2>CGM sensor generation migration in adolescents (2024–2026; 2026 H1 only)</h2>
             <p class="chart-deck">
-              Adolescents aged 10–19 shifted rapidly from retired FreeStyle Libre 2 to Libre 2 Plus
-              and 3 Plus, from Dexcom G6 to G7, and onto Medtrum A8 Nano (2026 covers Q1–Q2 only).
+              Among adolescents (ages 10–19), issuances of earlier sensor generations (FreeStyle
+              Libre 2, Dexcom G6) are declining while FreeStyle Libre 2 Plus, Libre 3 Plus, Dexcom
+              G7, and Medtrum A8 Nano grow rapidly, coinciding with generational transitions and
+              broader hybrid closed-loop use (2026 covers Q1–Q2 only).
             </p>
             <div class="chart-stage">
               <div class="chart-views">
@@ -3106,10 +3110,10 @@
           <article class="chart-article">
             <h2>Modern insulins and reimbursed rescue glucagon by age (2025)</h2>
             <p class="chart-deck">
-              Second-generation basal insulins are led by Tresiba and Toujeo (ePrescription claims
-              do not separate T1D from T2D). In reimbursed rescue glucagon, injectable GlucaGen
-              HypoKit outnumbers nasal Baqsimi (out-of-pocket Baqsimi purchases are absent from
-              insurer data).
+              Second-generation basal insulin analogs in public-insurer claims
+              (<code>NR-04-80</code>) are led by Tresiba and Toujeo (claims do not separate T1D from
+              T2D). In reimbursed rescue glucagon, injectable GlucaGen HypoKit outnumbers nasal
+              Baqsimi (out-of-pocket Baqsimi purchases are absent from insurer data).
             </p>
             <ul class="chart-stats">
               <li>
@@ -3245,11 +3249,11 @@
                 Lyumjev, and NovoRapid, other forms or pens carry separate SÚKL names, e.g.
                 <code>LYUMJEV</code> covers only the 1×10 ml vial without
                 <code>LYUMJEV KWIKPEN</code>; Tresiba and Toujeo group 2 strengths/packs under one
-                SÚKL name). This avoids 84.5% missing ePrescription diagnoses but covers
-                public-insurance claims only. In Czechia, public SÚKL reimbursement for nasal
-                Baqsimi is limited to ages <strong>4–18</strong> (SmPC label 4+), so adults 18+ pay
-                out of pocket except rare <code>§ 16</code> approvals and do not appear in ÚZIS
-                claims. Never sum across products.
+                SÚKL name). This avoids 84.5% missing diagnoses on reimbursed pharmacy claims
+                (voucher type 10) and covers public-insurance claims only. In Czechia, public SÚKL
+                reimbursement for nasal Baqsimi is limited to ages <strong>4–18</strong> (SmPC label
+                4+), so adults 18+ pay out of pocket except rare <code>§ 16</code> approvals and do
+                not appear in ÚZIS claims. Never sum across products.
               </div>
             </details>
           </article>
@@ -3413,10 +3417,12 @@
           <article class="chart-article">
             <h2>E10 hospitalizations by region per 1,000 patients (2024)</h2>
             <p class="chart-deck">
-              Regional gaps also reflect diagnosis coding and the age mix of patients. In 2024,
-              hospitalizations per 1,000 insulin-only patients ranged from 32.0 in Zlín to 64.8 in
-              Prague, with 51.8 for Czechia overall. It is a ratio of two registers, not an
-              individual's risk.
+              In 2024, hospitalizations per 1,000 insulin-only patients ranged from 32.0 in Zlín to
+              64.8 in Prague, with 51.8 for Czechia overall. Counts follow the patient's region of
+              residence (<code>NR-05-01</code> / <code>NR-18-01</code>); Prague's higher ratio
+              partly reflects fewer older T2D patients diluting its denominator and a higher youth
+              share (51% in Prague vs. 41% in Zlín). It is a crude ratio of two registers, not
+              age-standardized individual risk.
             </p>
             <ul class="chart-stats">
               <li>
@@ -4194,10 +4200,12 @@
           <article class="chart-article">
             <h2>Preventive complication screening and education in primary E10 (2021–2025)</h2>
             <p class="chart-deck">
-              Between 2021 and 2025, renal UACR screening, diabetic foot risk exams, point-of-care
-              AI retinopathy screening, and hypoglycemia unawareness evaluations all expanded under
-              primary E10, while physician treatment of active diabetic foot ulcers declined by a
-              third.
+              Between 2021 and 2025, renal albuminuria (UACR) screening, diabetic foot risk exams,
+              point-of-care AI retinopathy screening, and hypoglycemia-risk evaluations all expanded
+              under primary E10, while physician treatment of active diabetic foot ulcers billed
+              under E10 declined by a third (these data do not establish causality; since 2021,
+              diabetic foot syndrome may also be billed as principal diagnosis
+              <code>U69.74</code> outside E10).
             </p>
             <ul class="chart-stats">
               <li>
@@ -4665,8 +4673,10 @@
               <code>NR-04-79</code> is deduplicated upstream by ÚZIS ČR to exact unique patients per
               specialty and calendar year. Across 2010–2025 it reveals steady outpatient pediatric
               care (1,229 → 1,234 patients), rapid expansion of clinical pharmacy (220 in 2025) and
-              dietitians (6 in 2011 → 91 in 2025), alongside a persistent bottleneck in clinical
-              psychology billed under primary <code>E10</code> (26 patients nationwide).
+              dietitians (6 in 2011 → 91 in 2025), and very few patients billed in clinical
+              psychology under primary <code>E10</code> (26 patients nationwide; psychologists
+              typically bill under ICD-10 chapter F diagnoses, so this does not measure total access
+              to psychological care).
             </p>
             <ul class="chart-stats">
               <li>
@@ -4986,8 +4996,9 @@
               In 2025, <strong>80% of person-months with a CGM sensor in children 0–19</strong> came
               from sites of a provider running a ČDS center, and <strong>91%</strong> for children's
               insulin pumps. For adults 20+, <strong>42%</strong> of sensors came from such sites
-              and another <strong>58%</strong> from other diabetology. Adult pumps and some small
-              groups are suppressed (&lt; 5), so they are not in the chart.
+              and another <strong>58%</strong> from other diabetology. For adult pumps and some
+              small groups, individual cells are suppressed for disclosure control (SDC) and omitted
+              from the chart.
             </p>
             <ul class="chart-stats">
               <li>
@@ -5144,9 +5155,10 @@
             <h2>ČDS-accredited specialist care networks across 14 regions: coverage &amp; gaps</h2>
             <p class="chart-deck">
               While accredited podiatry clinics (45) and diabetes education clinics (46) operate in
-              all 14 Czech regions, designated ČDS psychology clinics (29) are absent in 3 regions
-              and expanded clinics with an embedded nutrition therapist (11) are still absent in 8
-              of 14 regions.
+              all 14 Czech regions, accredited ČDS psychology sites (29) are not yet listed in 3
+              regions and expanded clinics with an embedded nutrition therapist (11) in 8 of 14
+              regions (counts cover the ČDS accredited network only, not all psychologists or
+              dietitians in a region).
             </p>
             <ul class="chart-stats">
               <li>

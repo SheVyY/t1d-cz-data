@@ -127,7 +127,7 @@ export function buildExcelCoverageSheet(input: readonly Record<string, unknown>[
     sheet: EXCEL_COVERAGE_SHEET_NAME,
     orientation: "landscape",
     showGridLines: false,
-    columns: [32, 12, 22, 22, 26, 26, 22, 36].map((width) => ({ width })),
+    columns: [32, 12, 22, 22, 30, 36, 22, 36].map((width) => ({ width })),
     data,
   };
 }
