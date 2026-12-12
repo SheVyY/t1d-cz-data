@@ -2094,6 +2094,16 @@ details.method-note .method-note-body p:last-child {
   margin-bottom: 0;
 }
 
+/* Caps, quotas and approval groups read as short lists instead of one long paragraph (#116). */
+details.method-note .method-note-body ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+details.method-note .method-note-body li {
+  margin-bottom: 4px;
+}
+
 /* Quiet editorial note (replaces thick left-stripe callout boxes) */
 .editorial-note {
   margin: 0 0 18px;
@@ -2876,6 +2886,10 @@ details.method-note .method-note-body p:last-child {
   font-size: 13px;
   color: var(--ink-muted);
   max-width: 49.03em;
+}
+
+.calc-note + .calc-note {
+  margin-top: 6px;
 }
 
 /* Tables */
