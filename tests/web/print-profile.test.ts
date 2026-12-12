@@ -69,7 +69,10 @@ test("buildDistrictPrintModel preserves < 5 SDC nulls, joins real tables, exclud
     assert.equal(model.title, "Benešov");
     assert.ok(model.subtitle.includes("CZ0201"));
     assert.ok(model.subtitle.includes(snapshotDate));
-    assert.ok(model.canonicalUrl.includes("okres=CZ0201"));
+    assert.ok(
+      model.canonicalUrl.includes(locale === "en" ? "district=CZ0201" : "okres=CZ0201"),
+      `expected localized district query param in ${model.canonicalUrl}`
+    );
 
     // Youth CGM must be explicitly suppressed, never "0%" or "-"
     const cgmMetric = model.metrics[0]!;
@@ -148,6 +151,75 @@ test("buildDistrictPrintModel preserves < 5 SDC nulls, joins real tables, exclud
   assert.ok(synth);
   assert.equal(synth.metrics[2]!.value, "-");
   assert.ok(synth.sections[0]!.rows[2]![4]!.includes("None (0%)"));
+
+  // Czech & English pluralization for 1, 2-4, and 0/5+ ČDS Diabetes Centers
+  for (const [total, adult, paed, psych, psychPaed, expectedCs, expectedEn] of [
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      "1 diabetologické centrum (1 dospělé, 0 dětských)",
+      "1 Diabetes Center (1 adult, 0 pediatric)",
+    ],
+    [
+      3,
+      2,
+      1,
+      2,
+      2,
+      "3 diabetologická centra (2 dospělá, 1 dětské)",
+      "3 Diabetes Centers (2 adult, 1 pediatric)",
+    ],
+    [
+      5,
+      5,
+      0,
+      0,
+      0,
+      "5 diabetologických center (5 dospělých, 0 dětských)",
+      "5 Diabetes Centers (5 adult, 0 pediatric)",
+    ],
+  ] as const) {
+    const cdsRow = {
+      region_code: "CZ099",
+      total_centres: total,
+      adult_centres: adult,
+      paediatric_centres: paed,
+      psychology_sites: psych,
+      psychology_paediatric_sites: psychPaed,
+      nutrition_sites: 0,
+      education_sites: 1,
+      podiatry_sites: 1,
+    };
+    const baseDist = [
+      {
+        district_code: "CZ0991",
+        district_name: "Test District",
+        region_code: "CZ099",
+        region_name: "Test Region",
+        cohort: "youth_0_19_insulin_only",
+        patients: 20,
+        pct_any_sensor: 80,
+        pct_pump: 50,
+      },
+    ];
+    const mCs = buildDistrictPrintModel({
+      districtCode: "CZ0991",
+      ndrDistrictRows: baseDist,
+      cdsRegionRows: [cdsRow],
+      locale: "cs",
+    });
+    const mEn = buildDistrictPrintModel({
+      districtCode: "CZ0991",
+      ndrDistrictRows: baseDist,
+      cdsRegionRows: [cdsRow],
+      locale: "en",
+    });
+    assert.equal(mCs!.sections[1]!.rows[0]![1], expectedCs);
+    assert.equal(mEn!.sections[1]!.rows[0]![1], expectedEn);
+  }
 });
 
 test("buildRegionPrintModel joins regional tables, computes multi-year deltas, and preserves < 5 SDC nulls on Karlovarský kraj", async () => {

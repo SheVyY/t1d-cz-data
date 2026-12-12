@@ -9,5 +9,6 @@ export function initChartZoom(
   opts?: {
     isEn?: boolean;
     render?: (mount: any, id: string, readoutAnchor: any, layoutWidth: number) => Promise<any>;
+    fetchJson?: (url: string) => Promise<any>;
   }
 ): { refresh(): Promise<void> };

@@ -75,34 +75,57 @@ function fmtDeltaPp(current, baseline, isEn) {
   return isEn ? sign + abs + " pp" : sign + abs + " p. b.";
 }
 
+function csPlural(n, one, few, many) {
+  const v = Math.abs(Number(n));
+  if (v === 1) return one;
+  if (v >= 2 && v <= 4) return few;
+  return many;
+}
+
 function formatCdsSummary(cdsRow, isEn) {
   if (!cdsRow) return isEn ? "Not available" : "Nedostupné";
+  const total = Number(cdsRow.total_centres ?? 0);
+  const adult = Number(cdsRow.adult_centres ?? 0);
+  const paed = Number(cdsRow.paediatric_centres ?? 0);
+  const psychTotal = Number(cdsRow.psychology_sites ?? 0);
+  const psychPaed = Number(cdsRow.psychology_paediatric_sites ?? 0);
   const centers = isEn
-    ? cdsRow.total_centres +
-      " Diabetes Centers (" +
-      cdsRow.adult_centres +
+    ? total +
+      " " +
+      (total === 1 ? "Diabetes Center" : "Diabetes Centers") +
+      " (" +
+      adult +
       " adult, " +
-      cdsRow.paediatric_centres +
+      paed +
       " pediatric)"
-    : cdsRow.total_centres +
-      " diabetologická centra (" +
-      cdsRow.adult_centres +
-      " dospělá, " +
-      cdsRow.paediatric_centres +
-      " dětská)";
+    : total +
+      " " +
+      csPlural(
+        total,
+        "diabetologické centrum",
+        "diabetologická centra",
+        "diabetologických center"
+      ) +
+      " (" +
+      adult +
+      " " +
+      csPlural(adult, "dospělé", "dospělá", "dospělých") +
+      ", " +
+      paed +
+      " " +
+      csPlural(paed, "dětské", "dětská", "dětských") +
+      ")";
   const psych =
-    cdsRow.psychology_sites > 0
+    psychTotal > 0
       ? isEn
-        ? "Psychology: " +
-          cdsRow.psychology_sites +
-          " (" +
-          cdsRow.psychology_paediatric_sites +
-          " pediatric)"
+        ? "Psychology: " + psychTotal + " (" + psychPaed + " pediatric)"
         : "Psychologie: " +
-          cdsRow.psychology_sites +
+          psychTotal +
           " (z toho " +
-          cdsRow.psychology_paediatric_sites +
-          " dětská)"
+          psychPaed +
+          " " +
+          csPlural(psychPaed, "dětské", "dětská", "dětských") +
+          ")"
       : isEn
         ? "Psychology: 0 (none listed in ČDS)"
         : "Psychologie: 0 (v síti ČDS neuvedeno)";
@@ -347,7 +370,7 @@ export function buildDistrictPrintModel({
   const cdsFormatted = formatCdsSummary(cdsRow, isEn);
 
   const canonicalUrl = isEn
-    ? CANONICAL_DOCS_BASE + "/en/districts.html?okres=" + encodeURIComponent(normCode)
+    ? CANONICAL_DOCS_BASE + "/en/districts.html?district=" + encodeURIComponent(normCode)
     : CANONICAL_DOCS_BASE + "/okresy.html?okres=" + encodeURIComponent(normCode);
 
   const metrics = [

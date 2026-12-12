@@ -53,6 +53,12 @@ export function buildPreviewJsonUrl(datasetName, rootPrefix) {
   return `${safeRoot}/data/processed/${id}.json`;
 }
 
+/** Returns the relative URL of the compact pre-sliced 15-row catalog preview bundle. */
+export function buildPreviewsBundleUrl(rootPrefix) {
+  const safeRoot = rootPrefix === "../.." ? "../.." : "..";
+  return `${safeRoot}/docs/catalog-previews.json`;
+}
+
 /** Returns a ready-to-run DuckDB SQL query over the published HTTPS Parquet file. */
 export function buildDuckDbQuery(datasetName) {
   const id = String(datasetName || "");
@@ -145,11 +151,15 @@ export function buildTableCitations(
   return { apa, bibtex };
 }
 
-/** Extracts total row count and the first N rows from a published JSON object or array. */
+/** Extracts total row count and the first N rows from a published JSON object, preview slice, or array. */
 export function extractPreviewRows(payload, limit = PREVIEW_ROW_LIMIT) {
   const all = Array.isArray(payload) ? payload : Array.isArray(payload?.rows) ? payload.rows : [];
   const cap = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : PREVIEW_ROW_LIMIT;
-  return { totalRows: all.length, rows: all.slice(0, cap) };
+  const declaredTotal =
+    !Array.isArray(payload) && Number.isFinite(Number(payload?.totalRows))
+      ? Math.max(all.length, Math.floor(Number(payload.totalRows)))
+      : all.length;
+  return { totalRows: declaredTotal, rows: all.slice(0, cap) };
 }
 
 /** Returns true when a null cell in this row represents < 5 SDC privacy suppression. */
@@ -565,7 +575,9 @@ const SYNONYM_GROUPS = [
     "reimbursement",
     "reimbursements",
     "copay",
+    "copays",
     "copayment",
+    "copayments",
     "spending",
     "cost",
     "costs",
@@ -608,6 +620,7 @@ function normalizeSearchText(text) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\bco[-\s]+pay(ments?|s)?\b/g, (_, suf = "") => `copay${suf}`)
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }

@@ -596,6 +596,7 @@ export function renderDeviceCompareTray({
   }
   thead.appendChild(hr);
 
+  const SHARED_PROSE_KEYS = new Set(["cap_strips", "prior_auth"]);
   const tbody = document.createElement("tbody");
   const specRows = buildDeviceComparisonRows(list, changelogRows, locale);
   for (const row of specRows) {
@@ -604,6 +605,24 @@ export function renderDeviceCompareTray({
     th.scope = "row";
     th.textContent = row.label;
     tr.appendChild(th);
+
+    const canCollapseShared =
+      list.length >= 2 &&
+      SHARED_PROSE_KEYS.has(row.key) &&
+      row.values.every((v) => typeof v === "string" && v === row.values[0] && v !== "-");
+
+    if (canCollapseShared) {
+      const td = document.createElement("td");
+      td.setAttribute("colspan", String(list.length));
+      td.className = "vzp-compare-shared";
+      const badge = document.createElement("span");
+      badge.className = "vzp-compare-shared-label";
+      badge.textContent = isEn ? "Same for all selected: " : "Stejné pro všechny vybrané: ";
+      td.append(badge, document.createTextNode(String(row.values[0])));
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      continue;
+    }
 
     for (const val of row.values) {
       const td = document.createElement("td");

@@ -4,6 +4,7 @@ import {
   buildDatasetteLiteUrl,
   buildDuckDbQuery,
   buildPreviewJsonUrl,
+  buildPreviewsBundleUrl,
   buildStarterSnippets,
   buildTableCitations,
   DUCKDB_SHELL_URL,
@@ -260,7 +261,32 @@ function buildPreviewSection({
   let activeReq = 0;
   const cache = previewCache || new Map();
   const pending = previewPending || new Map();
-  const loadJson = typeof fetchJson === "function" ? fetchJson : defaultFetchJson;
+  const hasCustomFetcher = typeof fetchJson === "function";
+  const loadJson = hasCustomFetcher ? fetchJson : defaultFetchJson;
+  const bundleUrl = buildPreviewsBundleUrl(rootPrefix);
+
+  const loadTablePreview = () => {
+    if (hasCustomFetcher) return loadJson(jsonUrl);
+    let bundlePromise = pending.get("__previews_bundle__");
+    if (!bundlePromise) {
+      bundlePromise = defaultFetchJson(bundleUrl)
+        .then((bundle) => {
+          const tables = bundle && typeof bundle.tables === "object" ? bundle.tables : null;
+          if (tables) {
+            for (const [name, slice] of Object.entries(tables)) {
+              if (slice && !cache.has(name)) cache.set(name, slice);
+            }
+          }
+          return tables;
+        })
+        .catch(() => null);
+      pending.set("__previews_bundle__", bundlePromise);
+    }
+    return bundlePromise.then((tables) => {
+      if (tables && tables[entry.name]) return tables[entry.name];
+      return defaultFetchJson(jsonUrl);
+    });
+  };
 
   const syncToggleUi = () => {
     toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
@@ -291,7 +317,7 @@ function buildPreviewSection({
     let promise = pending.get(entry.name);
     if (!promise) {
       promise = Promise.resolve()
-        .then(() => loadJson(jsonUrl))
+        .then(() => loadTablePreview())
         .then((payload) => {
           cache.set(entry.name, payload);
           pending.delete(entry.name);
