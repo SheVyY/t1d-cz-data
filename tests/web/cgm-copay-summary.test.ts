@@ -61,30 +61,36 @@ test("phrases all-zero, none-zero, mixed and single-amount answers in both langu
   const all: CgmCopaySummary = { total: 3, zero: 3, minPositive: null, max: null };
   assert.equal(
     cgmCopayAnswer(all)?.body,
-    "S běžnou výdrží senzoru vychází doplatek 0 Kč za rok u všech 3 senzorů."
+    "S běžnou výdrží senzoru vychází doplatek 0\u00a0Kč za rok u všech 3 senzorů."
   );
   assert.equal(
     cgmCopayAnswer(all, "en")?.body,
-    "With typical sensor wear, the copay is CZK 0 a year for all 3 sensors."
+    "With typical sensor wear, the copay is CZK\u00a00 a year for all 3 sensors."
   );
 
   const none: CgmCopaySummary = { total: 2, zero: 0, minPositive: 1012, max: 24722 };
   assert.equal(
     cgmCopayAnswer(none)?.body,
-    "S běžnou výdrží senzoru vychází doplatek 1 012 až 24 722 Kč za rok (horní odhad)."
+    "S běžnou výdrží senzoru vychází doplatek 1 012 až 24 722\u00a0Kč za rok (horní odhad)."
   );
   assert.equal(
     cgmCopayAnswer(none, "en")?.body,
-    "With typical sensor wear, the copay is CZK 1,012 to 24,722 a year (upper estimate)."
+    "With typical sensor wear, the copay is CZK\u00a01,012 to 24,722 a year (upper estimate)."
   );
 
   const mixed: CgmCopaySummary = { total: 29, zero: 8, minPositive: 1012, max: 24722 };
-  assert.match(cgmCopayAnswer(mixed)?.body ?? "", /0 Kč za rok u 8 z 29 senzorů, u ostatních 1/);
-  assert.match(cgmCopayAnswer(mixed, "en")?.body ?? "", /for 8 of 29 sensors and CZK 1,012 to/);
+  assert.match(
+    cgmCopayAnswer(mixed)?.body ?? "",
+    /0\u00a0Kč za rok u 8 z 29 senzorů, u ostatních 1/
+  );
+  assert.match(
+    cgmCopayAnswer(mixed, "en")?.body ?? "",
+    /for 8 of 29 sensors and CZK\u00a01,012 to/
+  );
 
   const single: CgmCopaySummary = { total: 1, zero: 0, minPositive: 500, max: 500 };
-  assert.match(cgmCopayAnswer(single)?.body ?? "", /doplatek 500 Kč za rok/);
-  assert.match(cgmCopayAnswer(single, "en")?.body ?? "", /copay is CZK 500 a year/);
+  assert.match(cgmCopayAnswer(single)?.body ?? "", /doplatek 500\u00a0Kč za rok/);
+  assert.match(cgmCopayAnswer(single, "en")?.body ?? "", /copay is CZK\u00a0500 a year/);
 });
 
 test("returns no answer when nothing is covered and ignores input that is not a list", () => {

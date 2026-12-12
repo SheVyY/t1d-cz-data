@@ -47,10 +47,10 @@ const T = {
     range: (a, b) => `${a} až ${b} Kč`,
     sensors: (n) => (n === 1 ? "senzoru" : "senzorů"),
     allZero: (total, s) =>
-      `S běžnou výdrží senzoru vychází doplatek 0 Kč za rok u všech ${total} ${s}.`,
+      `S běžnou výdrží senzoru vychází doplatek 0\u00a0Kč za rok u všech ${total} ${s}.`,
     noneZero: (span) => `S běžnou výdrží senzoru vychází doplatek ${span} za rok (horní odhad).`,
     mixed: (zero, total, s, span) =>
-      `S běžnou výdrží senzoru vychází doplatek 0 Kč za rok u ${zero} z ${total} ${s}, ` +
+      `S běžnou výdrží senzoru vychází doplatek 0\u00a0Kč za rok u ${zero} z ${total} ${s}, ` +
       `u ostatních ${span} za rok (horní odhad).`,
     before: "Částku pro konkrétní senzor spočítá ",
     link: "kalkulačka níže",
@@ -62,10 +62,10 @@ const T = {
     range: (a, b) => `CZK ${a} to ${b}`,
     sensors: (n) => (n === 1 ? "sensor" : "sensors"),
     allZero: (total, s) =>
-      `With typical sensor wear, the copay is CZK 0 a year for all ${total} ${s}.`,
+      `With typical sensor wear, the copay is CZK\u00a00 a year for all ${total} ${s}.`,
     noneZero: (span) => `With typical sensor wear, the copay is ${span} a year (upper estimate).`,
     mixed: (zero, total, s, span) =>
-      `With typical sensor wear, the copay is CZK 0 a year for ${zero} of ${total} ${s} ` +
+      `With typical sensor wear, the copay is CZK\u00a00 a year for ${zero} of ${total} ${s} ` +
       `and ${span} for the rest (upper estimate).`,
     before: "The ",
     link: "calculator below",
