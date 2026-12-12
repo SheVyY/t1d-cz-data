@@ -600,9 +600,30 @@ if (chartTabButtons.length > 0) {
     settleOnTarget(m.target);
   });
 } else {
-  for (const [el, specUrl] of charts) {
-    ensureChartMounted(el, specUrl);
-  }
+  chartGroupReady = Promise.allSettled(
+    charts.map(([el, specUrl]) => ensureChartMounted(el, specUrl))
+  );
+
+  // Source codes in the texts link to glossary terms inside a closed <details>. Open every
+  // closed ancestor and land on the term once the charts above it have grown.
+  const landOnHash = () => {
+    const target = hashTarget(window.location.hash);
+    if (!target) return;
+    for (let d = target.closest("details:not([open])"); d; d = d.closest("details:not([open])")) {
+      d.open = true;
+    }
+    settleOnTarget(target);
+  };
+  landOnHash();
+  window.addEventListener("hashchange", landOnHash);
+  // A link to the hash already in the URL fires no hashchange, e.g. after closing the glossary.
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (link && link.getAttribute("href") === window.location.hash) landOnHash();
+  });
 }
 
 // Re-embed ALL visible charts on container resize / orientation change or theme switch.

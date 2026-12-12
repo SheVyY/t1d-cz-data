@@ -1682,8 +1682,11 @@
                 insulins within the same year).
               </li>
               <li>
-                <strong>NDR (<code>NR-18-01</code>) does not separate T1D from T2D:</strong> we
-                anchor on insulin-only monotherapy cohorts (<code>ATC A10A</code> without
+                <strong
+                  >NDR (<a href="#ndr"><code>NR-18-01</code></a
+                  >) does not separate T1D from T2D:</strong
+                >
+                we anchor on insulin-only monotherapy cohorts (<code>ATC A10A</code> without
                 <code>A10B</code> or fixed-ratio insulin + GLP-1 RA combinations
                 <code>A10AE5*</code>).
               </li>
@@ -1907,7 +1910,7 @@
       <section id="glossary" class="glossary-section" aria-labelledby="glossary-heading">
         <h2 id="glossary-heading">Glossary of medical, reimbursement &amp; statistical terms</h2>
         <p class="section-intro">
-          Plain-language definitions of 16 clinical, Czech insurer-reimbursement, and statistical
+          Plain-language definitions of 18 clinical, Czech insurer-reimbursement, and statistical
           abbreviations used across the charts, 2026 cap calculator, and 77-district table. Full
           code definitions live in
           <a
@@ -1920,7 +1923,7 @@
 
         <details class="tech-details" id="glossary-details">
           <summary>
-            Show all 16 terms (diabetes, devices, reimbursement &amp; Czech registers)
+            Show all 18 terms (diabetes, devices, reimbursement &amp; Czech registers)
           </summary>
           <div>
             <h3 class="glossary-group-heading">Diabetes, technologies &amp; Czech reimbursement</h3>
@@ -2015,7 +2018,7 @@
 
             <h3 class="glossary-group-heading">Czech health registers &amp; statistical terms</h3>
             <dl class="glossary-grid">
-              <div class="glossary-item">
+              <div class="glossary-item" id="ndr">
                 <dt>NDR (<code>NR-18-01</code>) &amp; patient-year</dt>
                 <dd>
                   National Diabetes Register (2010–2025). One
@@ -2024,16 +2027,24 @@
                   1 reimbursed voucher in that year.
                 </dd>
               </div>
-              <div class="glossary-item">
-                <dt>NRHZS (<code>NR-04-82 / 80 / 77 / 40 / 30</code>)</dt>
+              <div class="glossary-item" id="nrhzs">
+                <dt>NRHZS (<code>NR-04-…</code>)</dt>
                 <dd>
-                  National Register of Reimbursed Health Services: aggregate tables for medical
-                  devices (<code>82</code>), prescription drugs (<code>80</code>), outpatient
-                  procedures (<code>77</code>), 4-character acute hospitalizations
-                  (<code>40</code>), and 7-insurer CZK reimbursements (<code>30</code>).
+                  <p>
+                    National Register of Reimbursed Health Services: aggregate tables for medical
+                    devices (<code>82</code>), prescription drugs (<code>80</code>), outpatient
+                    procedures (<code>77</code>), 4-character acute hospitalizations
+                    (<code>40</code>), and 7-insurer CZK reimbursements (<code>30</code>).
+                  </p>
+                  <p>
+                    Further sets: procedures and unique patients by specialty (<code>78</code>,
+                    <code>79</code>), CGM and pumps prescribed outside the home district
+                    (<code>46</code>), pumps and CGM by month and prescribing site
+                    (<code>68</code>), and bed days and length of hospital stay (<code>09</code>).
+                  </p>
                 </dd>
               </div>
-              <div class="glossary-item">
+              <div class="glossary-item" id="nrhosp">
                 <dt>NRHOSP (<code>NR-05-01</code>) &amp; CZ-DRG</dt>
                 <dd>
                   National Register of Hospitalized Patients (1994–2024): counts discharged
@@ -2043,12 +2054,39 @@
                   rolled out in 2020–2021.
                 </dd>
               </div>
-              <div class="glossary-item">
+              <div class="glossary-item" id="nrip">
+                <dt>NRIP (<code>NR-23-01</code>)</dt>
+                <dd>
+                  National Intensive Care Register (2010–2025). It counts only hospitalizations with
+                  at least 1 day in an ICU or ARO, and the days spent there.
+                </dd>
+              </div>
+              <div class="glossary-item" id="nrpzs">
                 <dt>NRPZS (<code>NR-01-06</code>) &amp; FTE</dt>
                 <dd>
                   National Register of Health Care Providers: directory of registered care sites. It
                   does not record physician full-time equivalents (<strong>FTE</strong>), insurer
                   contracts, or open slots for new patients.
+                </dd>
+              </div>
+              <div class="glossary-item" id="ois-14-41">
+                <dt>ÚZIS summary <code>OIS-14-41</code></dt>
+                <dd>
+                  <p>
+                    Official ÚZIS data summary on diabetes billing at 759 diabetology clinics
+                    (2023–2025,
+                    <a
+                      href="https://www.nzip.cz/data/2902-diabetes-mellitus-vykazovani-datovy-souhrn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >NZIP 2902 ↗</a
+                    >). It is not a register and not a table in this dataset.
+                  </p>
+                  <p>
+                    It shows that 53.7% of diabetology patients billed under <code>E10</code> also
+                    carry <code>E11</code>. 38,612 unique patients had <code>E10</code> only, each
+                    counted once.
+                  </p>
                 </dd>
               </div>
               <div class="glossary-item">

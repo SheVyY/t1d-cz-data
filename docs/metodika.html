@@ -1902,7 +1902,7 @@
       <section id="slovnicek" class="glossary-section" aria-labelledby="slovnicek-heading">
         <h2 id="slovnicek-heading">Slovníček pojmů a zkratek</h2>
         <p class="section-intro">
-          Stručné vysvětlení 16 lékařských, úhradových a statistických pojmů používaných v grafech,
+          Stručné vysvětlení 18 lékařských, úhradových a statistických pojmů používaných v grafech,
           kalkulačce doplatků a přehledu 77 okresů. Úplný seznam výkonů SZV je v
           <a
             href="https://github.com/SheVyY/t1d-cz-data/blob/main/GLOSSARY.md"
@@ -1913,7 +1913,7 @@
         </p>
 
         <details class="tech-details" id="slovnicek-details">
-          <summary>Zobrazit 16 pojmů (diabetes, technologie, úhrady a české registry)</summary>
+          <summary>Zobrazit 18 pojmů (diabetes, technologie, úhrady a české registry)</summary>
           <div>
             <h3 class="glossary-group-heading">Diabetes, technologie a úhrady pojišťoven</h3>
             <dl class="glossary-grid">
@@ -2002,7 +2002,7 @@
 
             <h3 class="glossary-group-heading">České zdravotní registry a statistika</h3>
             <dl class="glossary-grid">
-              <div class="glossary-item">
+              <div class="glossary-item" id="ndr">
                 <dt>NDR (<code>NR-18-01</code>) a paciento-rok</dt>
                 <dd>
                   Národní diabetologický registr (2010–2025). Jeden <strong>paciento-rok</strong> je
@@ -2010,16 +2010,24 @@
                   paciento-roků). Příznak senzoru či pumpy znamená alespoň 1 vykázaný poukaz za rok.
                 </dd>
               </div>
-              <div class="glossary-item">
-                <dt>NRHZS (<code>NR-04-82 / 80 / 77 / 40 / 30</code>)</dt>
+              <div class="glossary-item" id="nrhzs">
+                <dt>NRHZS (<code>NR-04-…</code>)</dt>
                 <dd>
-                  Národní registr hrazených zdravotních služeb: souhrny vydaných pomůcek
-                  (<code>82</code>), léčiv (<code>80</code>), ambulantních výkonů (<code>77</code>),
-                  4znakových akutních hospitalizací (<code>40</code>) a úhrad 7 pojišťoven v Kč
-                  (<code>30</code>).
+                  <p>
+                    Národní registr hrazených zdravotních služeb: souhrny vydaných pomůcek
+                    (<code>82</code>), léčiv (<code>80</code>), ambulantních výkonů
+                    (<code>77</code>), 4znakových akutních hospitalizací (<code>40</code>) a úhrad 7
+                    pojišťoven v Kč (<code>30</code>).
+                  </p>
+                  <p>
+                    Další sady: výkony a unikátní pacienti podle odbornosti (<code>78</code>,
+                    <code>79</code>), předepsání CGM a pump mimo okres bydliště (<code>46</code>),
+                    pumpy a CGM po měsících a pracovištích (<code>68</code>) a ošetřovací dny a
+                    délka pobytu v nemocnici (<code>09</code>).
+                  </p>
                 </dd>
               </div>
-              <div class="glossary-item">
+              <div class="glossary-item" id="nrhosp">
                 <dt>NRHOSP (<code>NR-05-01</code>) a CZ-DRG</dt>
                 <dd>
                   Národní registr hospitalizovaných (1994–2024): počítá ukončené hospitalizační
@@ -2028,12 +2036,39 @@
                   2020–2021.
                 </dd>
               </div>
-              <div class="glossary-item">
+              <div class="glossary-item" id="nrip">
+                <dt>NRIP (<code>NR-23-01</code>)</dt>
+                <dd>
+                  Národní registr intenzivní péče (2010–2025). Počítá jen hospitalizace s alespoň 1
+                  dnem na JIP nebo ARO a dny, které tam pacienti strávili.
+                </dd>
+              </div>
+              <div class="glossary-item" id="nrpzs">
                 <dt>NRPZS (<code>NR-01-06</code>) a FTE</dt>
                 <dd>
                   Registr poskytovatelů zdravotních služeb: seznam registrovaných ordinací a
                   pracovišť. Neobsahuje přepočtené plné úvazky lékařů (<strong>FTE</strong>),
                   smlouvy s pojišťovnami ani volnou kapacitu pro nové pacienty.
+                </dd>
+              </div>
+              <div class="glossary-item" id="ois-14-41">
+                <dt>Souhrn ÚZIS <code>OIS-14-41</code></dt>
+                <dd>
+                  <p>
+                    Oficiální datový souhrn ÚZIS o vykazování diabetu na 759 diabetologických
+                    pracovištích (2023–2025,
+                    <a
+                      href="https://www.nzip.cz/data/2902-diabetes-mellitus-vykazovani-datovy-souhrn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >NZIP 2902 ↗</a
+                    >). Není to registr ani tabulka této sady.
+                  </p>
+                  <p>
+                    Ukazuje, že 53,7&nbsp;% pacientů s <code>E10</code> u diabetologů má vykázanou i
+                    <code>E11</code>. Jen s <code>E10</code> bylo 38&nbsp;612 unikátních pacientů,
+                    každý započten jednou.
+                  </p>
                 </dd>
               </div>
               <div class="glossary-item">

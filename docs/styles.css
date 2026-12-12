@@ -3396,6 +3396,13 @@ code {
   overflow-wrap: anywhere;
 }
 
+/* Source codes linked to the glossary are at most 9 characters: keep "OIS-14-41" on one line. */
+a[href^="#"] > code,
+a[href*=".html#"] > code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 .arch-wrap {
   margin-top: 16px;
   overflow-x: auto;
