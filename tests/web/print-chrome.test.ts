@@ -114,7 +114,8 @@ test("every page has one heading, a public canonical address and loads app.js", 
 
 /** Returns the body of the `@page <selector>` block, matching nested braces. */
 function pageRule(css: string, selector: string): string {
-  const head = new RegExp(`@page\\s*${selector.replace(/[:]/g, "\\$&")}\\s*\\{`).exec(css);
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const head = new RegExp(`@page\\s*${escaped}\\s*\\{`).exec(css);
   assert.ok(head, `missing @page ${selector}`);
   const open = head.index + head[0].length;
   let depth = 1;
