@@ -2611,10 +2611,6 @@ details.method-note .method-note-body p:last-child {
 }
 
 /* 2026 Shared Annual CGM Cap Calculator & Devices Workspace */
-.wrap-devices {
-  max-width: 1240px;
-}
-
 .devices-pane-switch {
   display: none;
 }
@@ -2766,7 +2762,9 @@ details.method-note .method-note-body p:last-child {
 @media (min-width: 960px) {
   .devices-workspace {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 390px;
+    /* The page keeps the header's 1140 px width, so one left edge runs from the menu to the
+       footer. A 340 px calculator leaves the catalog tables room to fit without side scrolling. */
+    grid-template-columns: minmax(0, 1fr) 340px;
     gap: 28px;
     align-items: start;
     padding: 36px 0 52px;
@@ -2803,7 +2801,7 @@ details.method-note .method-note-body p:last-child {
   }
   .devices-catalog-pane th,
   .devices-catalog-pane td {
-    padding: 10px 10px;
+    padding: 10px 8px;
   }
 }
 
