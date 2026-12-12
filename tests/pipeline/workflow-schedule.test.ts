@@ -58,14 +58,14 @@ test("the monthly full refresh sets FULL_REFRESH and the longer time limit from 
   );
 });
 
-// The pinned action, path, key and restore keys of the one actions/cache/restore step in a file.
-function cacheRestore(text: string, name: string) {
+// The pinned action, path, key and restore keys of the raw-register actions/cache/restore step in a file.
+function rawCacheRestore(text: string, name: string) {
   const all = [
     ...text.matchAll(
-      /uses: (actions\/cache\/restore@\S+)[^\n]*\n[ \t]+with:\n[ \t]+path: (\S+)\n[ \t]+key: ([^\n]+)\n([ \t]+)restore-keys: \|\n((?:\4[ \t]+\S[^\n]*\n)+)/g
+      /uses: (actions\/cache\/restore@\S+)[^\n]*\n[ \t]+with:\n[ \t]+path: (\.local\/raw)\n[ \t]+key: ([^\n]+)\n([ \t]+)restore-keys: \|\n((?:\4[ \t]+\S[^\n]*\n)+)/g
     ),
   ];
-  assert.equal(all.length, 1, `${name}: exactly one actions/cache/restore step`);
+  assert.equal(all.length, 1, `${name}: exactly one .local/raw actions/cache/restore step`);
   const [, pin = "", cachePath = "", key = "", , restoreKeys = ""] = all[0] ?? [];
   return {
     pin,
@@ -83,8 +83,8 @@ test("the cache keep-alive restores exactly what a refresh restores, and never s
   // one stale mode needs expires after 7 days; a save would let this run put files into the cache.
   const refresh = await readFile(path.join(WORKFLOWS, "refresh-data.yml"), "utf8");
   const keep = await readFile(path.join(WORKFLOWS, "raw-cache-keepalive.yml"), "utf8");
-  const spec = cacheRestore(keep, "raw-cache-keepalive.yml");
-  assert.deepEqual(spec, cacheRestore(refresh, "refresh-data.yml"));
+  const spec = rawCacheRestore(keep, "raw-cache-keepalive.yml");
+  assert.deepEqual(spec, rawCacheRestore(refresh, "refresh-data.yml"));
   assert.doesNotMatch(keep, /actions\/cache(\/save)?@/, "restore only, never save");
   // A lookup counts as use and downloads nothing; the refresh itself needs the files.
   assert.match(keep, /^[ \t]+lookup-only: true$/m, "the keep-alive only looks the cache up");
@@ -115,4 +115,75 @@ test("scheduled workflows avoid minute 0", async () => {
       assert.notEqual(m[1], "0", `${name}: move the cron off minute 0`);
     }
   }
+});
+
+test("refresh-data.yml uploads and commits every generated output, uses shared Playwright config, and supports optional GitHub App token", async () => {
+  const refresh = await readFile(path.join(WORKFLOWS, "refresh-data.yml"), "utf8");
+  const artifactMatch = /name: data-refresh-outputs[\s\S]*?path: \|\n((?:[ \t]+\S+\n)+)/.exec(
+    refresh
+  );
+  assert.ok(artifactMatch?.[1], "data-refresh-outputs upload-artifact path block exists");
+  const uploaded = artifactMatch[1]
+    .trim()
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((p) => p !== "parity-drift.txt" && p !== "refresh-body.md");
+  const gitAddMatch = /^\s+git add (.+)$/m.exec(refresh);
+  assert.ok(gitAddMatch?.[1], "open-pr stages refreshed files with git add");
+  const staged = gitAddMatch[1].trim().split(/\s+/);
+  assert.deepEqual(
+    staged,
+    uploaded,
+    "refresh-data.yml upload-artifact and git add file lists must stay in 1:1 parity"
+  );
+
+  for (const required of [
+    "data/",
+    "reports/",
+    "visualizations/svg/",
+    "visualizations/en/",
+    "visualizations/data/",
+    "docs/index.html",
+    "docs/pomucky.html",
+    "docs/okresy.html",
+    "docs/metodika.html",
+    "docs/en/index.html",
+    "docs/en/devices.html",
+    "docs/en/districts.html",
+    "docs/en/methodology.html",
+    "docs/catalog-previews.json",
+    "docs/llms.txt",
+    "docs/vzp-feed.xml",
+    "LEGAL.en.md",
+    "CONTRIBUTING.en.md",
+    "GLOSSARY.md",
+    "GLOSSARY.en.md",
+  ]) {
+    assert.ok(staged.includes(required), `refresh-data.yml missing generated output: ${required}`);
+  }
+
+  assert.match(refresh, /uses: \.\/\.github\/actions\/playwright-config/);
+  assert.doesNotMatch(
+    refresh,
+    /playwright@\d+\.\d+\.\d+/,
+    "refresh-data.yml must read Playwright version from .github/actions/playwright-config"
+  );
+  assert.match(
+    refresh,
+    /uses: actions\/create-github-app-token@[a-f0-9]{40}/,
+    "optional GitHub App token step must be SHA-pinned"
+  );
+  assert.match(refresh, /vars\.REFRESH_APP_CLIENT_ID/);
+  assert.match(refresh, /steps\.app_token\.outputs\.token \|\| secrets\.GITHUB_TOKEN/);
+  assert.doesNotMatch(
+    refresh,
+    /\.author\.login == "app\/github-actions"/,
+    "open data PR matcher must accept any app/ bot author when a GitHub App token is configured"
+  );
+});
+
+test("ci.yml validates CITATION.cff with hash-pinned cffconvert", async () => {
+  const ci = await readFile(path.join(WORKFLOWS, "ci.yml"), "utf8");
+  assert.match(ci, /--require-hashes --no-deps -r \.github\/requirements\/cffconvert\.txt/);
+  assert.match(ci, /cffconvert" --validate/);
 });

@@ -36,7 +36,7 @@ pnpm validate       # testy + spodní hranice pokrytí + TypeScript + Prettier +
 - **Když graf přidáváte nebo přesouváte:** zapište ho do `visualizations/charts.json` (téma, forma grafu a proč) a spusťte `pnpm sync:docs`. Tabulka v `visualizations/README.md` a počty v záložkách webu se vygenerují samy. Nový graf dostane další volné číslo.
 - **Živá kontrola zákonů a externích faktů:** spusťte `pnpm verify:sources` (ověřuje platné znění a citované paragrafy na `e-sbirka.gov.cz` a EUR-Lex i obsah klíčových externích stránek).
 - **Kontrola tajemství:** pokud máte lokálně `gitleaks`, můžete spustit `pnpm scan:secrets` (volitelné; v CI běží vždy automaticky).
-- **Kontrola workflow a datového balíčku:** pokud máte lokálně `actionlint`, `shellcheck`, `zizmor` a `frictionless`, spusťte `pnpm lint:actions` a `pnpm check:datapackage` (volitelné; hook před pushem je spustí sám, v CI běží vždy). Nainstalujete je třeba přes `brew install actionlint shellcheck`, `uv tool install zizmor` a `uv tool install frictionless`.
+- **Kontrola workflow, datového balíčku a citace:** pokud máte lokálně `actionlint`, `shellcheck`, `zizmor`, `frictionless` a `cffconvert`, spusťte `pnpm lint:actions`, `pnpm check:datapackage` a `pnpm check:citation` (volitelné; hook před pushem je spustí sám, v CI běží vždy). Nainstalujete je třeba přes `brew install actionlint shellcheck`, `uv tool install zizmor`, `uv tool install frictionless` a `uv tool install cffconvert`.
 
 > **Poznámka k historii odkazů:** čísla Issue a Pull Requestů do `#29` uváděná ve starších záznamech `CHANGELOG.md`, `DATA_CHANGELOG.md` a dokumentaci patří do soukromé vývojové historie před veřejným vydáním `v1.0.0`.
 

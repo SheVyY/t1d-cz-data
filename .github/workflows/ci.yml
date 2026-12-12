@@ -77,6 +77,13 @@ jobs:
             --require-hashes --no-deps -r .github/requirements/frictionless.txt
           "$RUNNER_TEMP/frictionless/bin/frictionless" validate data/datapackage.json
 
+      - name: Ověření citačního souboru (cffconvert)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cffconvert"
+          "$RUNNER_TEMP/cffconvert/bin/pip" install --quiet --disable-pip-version-check \
+            --require-hashes --no-deps -r .github/requirements/cffconvert.txt
+          "$RUNNER_TEMP/cffconvert/bin/cffconvert" --validate
+
       - name: Bezpečnostní audit produkčních závislostí (high/critical)
         run: pnpm audit --prod --audit-level=high
 
