@@ -1,5 +1,5 @@
 // Shared metadata, download links, and Schema + DuckDB SQL + Citation inspector builder
-// for the 42-dataset interactive catalog on metodika.html / en/methodology.html.
+// for the interactive dataset catalog on metodika.html / en/methodology.html.
 
 const PORTAL_BASE = "https://data.sjednickou.cz";
 const SAFE_DATASET_ID = /^[a-z0-9-]+$/;
@@ -7,10 +7,10 @@ const SAFE_DATASET_ID = /^[a-z0-9-]+$/;
 export const CATALOG_SECTION_META = [
   {
     id: "all",
-    shortCs: "Všech 42",
-    shortEn: "All 42",
-    fullCs: "Všech 42 publikovaných tabulek",
-    fullEn: "All 42 published tables",
+    shortCs: "Všechny",
+    shortEn: "All",
+    fullCs: "Všechny publikované tabulky",
+    fullEn: "All published tables",
   },
   {
     id: "1",
@@ -197,7 +197,8 @@ export function buildCatalogInspector({
   linkBtn.textContent = isEn ? "Copy table link" : "Kopírovat odkaz";
   linkBtn.addEventListener("click", () => {
     const u = new URL(window.location.href);
-    u.searchParams.set("tabulka", entry.name);
+    u.searchParams.set(isEn ? "table" : "tabulka", entry.name);
+    u.searchParams.delete(isEn ? "tabulka" : "table");
     u.hash = "katalog-dat";
     copyText(
       u.toString(),

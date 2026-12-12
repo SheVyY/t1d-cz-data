@@ -87,12 +87,66 @@ test("release metadata (package.json, DATA_VERSION, CITATION.cff, .zenodo.json, 
   }
 });
 
-test("root redirect page CSP allows its own favicon", async () => {
+test("pages.yml deduplicates sitemap.xml and generates hardened CS and EN redirect stubs", async () => {
   const workflow = await readFile(path.join(ROOT, ".github", "workflows", "pages.yml"), "utf8");
-  const csp = /http-equiv="Content-Security-Policy"\s+content="([^"]+)"/.exec(workflow)?.[1] ?? "";
+  assert.ok(
+    workflow.includes("rm -f _site/docs/sitemap.xml"),
+    "pages.yml must delete _site/docs/sitemap.xml so no duplicate sitemap is served"
+  );
+  assert.ok(
+    workflow.includes("cp docs/sitemap.xml _site/sitemap.xml"),
+    "pages.yml must copy docs/sitemap.xml to _site/sitemap.xml when indexing is enabled"
+  );
+  assert.ok(
+    workflow.includes("cat > _site/en/index.html <<EOF"),
+    "pages.yml must generate _site/en/index.html redirecting /en/ to /docs/en/"
+  );
+  assert.match(workflow, /<meta http-equiv="refresh" content="0; url=\.\.\/docs\/en\/" \/>/);
+  assert.match(
+    workflow,
+    /<link rel="canonical" href="https:\/\/data\.sjednickou\.cz\/docs\/en\/" \/>/
+  );
   assert.match(workflow, /<link rel="icon"[^>]+href="\.\/favicon\.svg"/);
-  // default-src 'none' blocks images too, so the favicon needs an explicit img-src.
-  assert.match(csp, /img-src 'self'/);
+  assert.match(workflow, /<link rel="icon"[^>]+href="\.\.\/favicon\.svg"/);
+
+  const csps = [...workflow.matchAll(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/g)];
+  assert.equal(csps.length, 2, "both root and /en/ redirect stubs must declare CSP");
+  for (const m of csps) {
+    // default-src 'none' blocks images too, so the favicon needs an explicit img-src.
+    assert.match(m[1]!, /img-src 'self'/);
+  }
+  const referrers = [...workflow.matchAll(/<meta name="referrer" content="no-referrer" \/>/g)];
+  assert.equal(referrers.length, 2, "both root and /en/ redirect stubs must set no-referrer");
+});
+
+test("docs/.well-known/security.txt follows RFC 9116 with Expires within 365 days", async () => {
+  const [secRaw, workflow] = await Promise.all([
+    readFile(path.join(ROOT, "docs", ".well-known", "security.txt"), "utf8"),
+    readFile(path.join(ROOT, ".github", "workflows", "pages.yml"), "utf8"),
+  ]);
+  const expiresMatch = /^Expires:\s+(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)$/m.exec(
+    secRaw
+  );
+  assert.ok(expiresMatch, "security.txt must declare a valid RFC 3339 UTC Expires timestamp");
+  const expiresMs = Date.parse(expiresMatch[1]!);
+  assert.ok(Number.isFinite(expiresMs), "security.txt Expires must parse as a valid date");
+  const deltaMs = expiresMs - Date.now();
+  const maxWindowMs = 365 * 24 * 60 * 60 * 1000;
+  assert.ok(deltaMs > 0, `security.txt Expires (${expiresMatch[1]}) must be in the future`);
+  assert.ok(
+    deltaMs <= maxWindowMs,
+    `security.txt Expires (${expiresMatch[1]}) must be <= 365 days ahead per RFC 9116 §2.5.5`
+  );
+  assert.match(
+    secRaw,
+    /^Canonical:\s+https:\/\/data\.sjednickou\.cz\/\.well-known\/security\.txt$/m
+  );
+  assert.match(secRaw, /^Contact:\s+/m);
+  assert.ok(
+    workflow.includes("cp docs/.well-known/security.txt _site/.well-known/security.txt") &&
+      workflow.includes("include-hidden-files: true"),
+    "pages.yml must stage .well-known/security.txt with include-hidden-files: true"
+  );
 });
 
 test("the data site carries no promotional or donation links", async () => {

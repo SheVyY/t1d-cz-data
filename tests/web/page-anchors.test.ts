@@ -23,12 +23,12 @@ test("every #id link on the web pages points to an id that exists on its target 
   for (const folder of FOLDERS) {
     const pages = await pagesIn(folder);
     for (const [name, html] of pages) {
-      for (const m of html.matchAll(/href="(?:\.\/([a-z-]+\.html))?#([^"]+)"/g)) {
-        const targetPage = m[1] ?? name;
+      for (const m of html.matchAll(/href="(?:(\.\/)([a-z-]+\.html)?)?#([^"]+)"/g)) {
+        const targetPage = m[2] ?? (m[1] ? "index.html" : name);
         const targetHtml = pages.get(targetPage);
         checked += 1;
         if (!targetHtml) broken.push(`${folder}/${name}: ${m[0]} (page missing)`);
-        else if (!idsOf(targetHtml).has(m[2]!)) broken.push(`${folder}/${name}: ${m[0]}`);
+        else if (!idsOf(targetHtml).has(m[3]!)) broken.push(`${folder}/${name}: ${m[0]}`);
       }
     }
   }
@@ -55,4 +55,17 @@ test("the hero router offers the same places in Czech and English", async () => 
     cs.map((h) => localized.get(h) ?? h),
     en
   );
+});
+
+test("internal index links use canonical directory URLs instead of index.html", async () => {
+  const hits: string[] = [];
+  for (const folder of FOLDERS) {
+    const pages = await pagesIn(folder);
+    for (const [name, html] of pages) {
+      for (const m of html.matchAll(/href="((?:\.{1,2}\/(?:en\/)?)index\.html(?:#[^"]*)?)"/g)) {
+        hits.push(`${folder}/${name}: ${m[1]}`);
+      }
+    }
+  }
+  assert.deepEqual(hits, []);
 });

@@ -1256,8 +1256,8 @@ function populateCgmCalculator() {
   const syncSensorUrl = (code) => {
     if (!code) return;
     replacePageUrl((params) => {
-      params.set("senzor", code);
-      params.delete("sensor");
+      params.set(IS_EN ? "sensor" : "senzor", code);
+      params.delete(IS_EN ? "senzor" : "sensor");
     });
   };
   syncCustomSelect(sensorSelect);
@@ -1518,9 +1518,11 @@ function syncDistrictListUrl({ query, region }) {
 
 function syncDistrictUrl(code) {
   replacePageUrl((params) => {
-    if (code) params.set("okres", code);
-    else params.delete("okres");
-    params.delete("district");
+    const key = IS_EN ? "district" : "okres";
+    const other = IS_EN ? "okres" : "district";
+    if (code) params.set(key, code);
+    else params.delete(key);
+    params.delete(other);
   });
 }
 
@@ -1550,8 +1552,8 @@ function setDistrictViewMode(mode, { announce = false } = {}) {
 function copyDistrictShareLink(code, btnEl) {
   if (!code) return;
   const u = new URL(window.location.href);
-  u.searchParams.set("okres", code);
-  u.searchParams.delete("district");
+  u.searchParams.set(IS_EN ? "district" : "okres", code);
+  u.searchParams.delete(IS_EN ? "okres" : "district");
   const urlText = u.toString();
   const orig = btnEl ? btnEl.textContent : "";
   const done = () => {

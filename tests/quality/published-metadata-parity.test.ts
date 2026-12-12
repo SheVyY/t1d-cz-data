@@ -52,19 +52,57 @@ test("published metadata (Schema.org JSON-LD, sitemap, CITATION.cff, .zenodo.jso
     }
   }
 
-  // Sitemap must expose all Czech and English web explorer routes.
-  for (const route of [
-    "/docs/",
-    "/docs/pomucky.html",
-    "/docs/okresy.html",
-    "/docs/metodika.html",
-    "/docs/en/",
-    "/docs/en/devices.html",
-    "/docs/en/districts.html",
-    "/docs/en/methodology.html",
-  ]) {
-    assert.ok(sitemapRaw.includes(`${route}</loc>`), `docs/sitemap.xml missing ${route}`);
+  // Sitemap must expose all 8 CS/EN routes with reciprocal xhtml:link hreflang alternates.
+  assert.ok(
+    sitemapRaw.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'),
+    "docs/sitemap.xml must declare xmlns:xhtml"
+  );
+  const routePairs: ReadonlyArray<readonly [string, string]> = [
+    ["https://data.sjednickou.cz/docs/", "https://data.sjednickou.cz/docs/en/"],
+    [
+      "https://data.sjednickou.cz/docs/pomucky.html",
+      "https://data.sjednickou.cz/docs/en/devices.html",
+    ],
+    [
+      "https://data.sjednickou.cz/docs/okresy.html",
+      "https://data.sjednickou.cz/docs/en/districts.html",
+    ],
+    [
+      "https://data.sjednickou.cz/docs/metodika.html",
+      "https://data.sjednickou.cz/docs/en/methodology.html",
+    ],
+  ];
+  const urlBlocks = [...sitemapRaw.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]!);
+  assert.equal(
+    urlBlocks.length,
+    routePairs.length * 2,
+    "docs/sitemap.xml must contain 8 URL blocks"
+  );
+  for (const [csUrl, enUrl] of routePairs) {
+    for (const locUrl of [csUrl, enUrl]) {
+      const block = urlBlocks.find((b) => b.includes(`<loc>${locUrl}</loc>`));
+      assert.ok(block, `docs/sitemap.xml missing <url> for ${locUrl}`);
+      assert.ok(
+        block.includes(`<xhtml:link rel="alternate" hreflang="cs" href="${csUrl}" />`),
+        `docs/sitemap.xml missing cs hreflang in ${locUrl}`
+      );
+      assert.ok(
+        block.includes(`<xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />`),
+        `docs/sitemap.xml missing en hreflang in ${locUrl}`
+      );
+      assert.ok(
+        block.includes(`<xhtml:link rel="alternate" hreflang="x-default" href="${csUrl}" />`),
+        `docs/sitemap.xml missing x-default hreflang in ${locUrl}`
+      );
+    }
   }
+
+  // Author website in CITATION.cff matches JSON-LD creator.url on both landing pages.
+  assert.match(
+    cffRaw,
+    /^\s+website:\s+"https:\/\/github\.com\/SheVyY"\s*$/m,
+    "CITATION.cff author website must point to https://github.com/SheVyY"
+  );
 
   // Both CS and EN web explorers must carry valid Schema.org Dataset JSON-LD referencing all active UZIS sources and both Excel workbooks.
   const activeUzisUrls = catalog.sources
@@ -78,10 +116,16 @@ test("published metadata (Schema.org JSON-LD, sitemap, CITATION.cff, .zenodo.jso
     assert.ok(m, `${label}: missing Schema.org JSON-LD block`);
     const ld = JSON.parse(m[1]!) as {
       "@type": string;
+      creator?: { url?: string };
       isBasedOn: string[];
       distribution: Array<{ contentUrl: string }>;
     };
     assert.equal(ld["@type"], "Dataset", `${label}: JSON-LD @type must be Dataset`);
+    assert.equal(
+      ld.creator?.url,
+      "https://github.com/SheVyY",
+      `${label}: JSON-LD creator.url must match CITATION.cff author website`
+    );
     for (const u of activeUzisUrls) {
       assert.ok(ld.isBasedOn.includes(u), `${label}: JSON-LD isBasedOn missing active source ${u}`);
     }
@@ -93,6 +137,26 @@ test("published metadata (Schema.org JSON-LD, sitemap, CITATION.cff, .zenodo.jso
     assert.ok(
       distUrls.some((u) => u.endsWith("/data/excel/t1d-cz-data.xlsx")),
       `${label}: JSON-LD distribution missing t1d-cz-data.xlsx`
+    );
+  }
+});
+
+test("README.md and README.en.md omit top-of-page companion links while keeping the downstream consumer note", async () => {
+  for (const rel of ["README.md", "README.en.md"]) {
+    const md = await readFile(path.join(ROOT, rel), "utf8");
+    const firstSection = md.indexOf("\n## ");
+    assert.ok(firstSection > 0, `${rel}: missing ## section heading`);
+    const intro = md.slice(0, firstSection);
+    const body = md.slice(firstSection);
+    assert.doesNotMatch(
+      intro,
+      /https?:\/\/(?:www\.)?sjednickou\.cz/i,
+      `${rel}: top-of-page intro must not link to sjednickou.cz`
+    );
+    assert.match(
+      body,
+      /https:\/\/sjednickou\.cz/,
+      `${rel}: downstream consumer note should remain in the body`
     );
   }
 });

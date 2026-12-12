@@ -3,6 +3,7 @@
 //   the device. Only two options: a third "system" one confused people. Zero localStorage writes on load.
 // - Native <dialog> "More" bottom sheet on phones (< 768px)
 // - Active bottom-nav smooth scroll-to-top and mobile default collapse for long methodology blocks
+import { syncLangSwitchLinks } from "./page-url.mjs";
 export { openPickerSheet } from "./picker-sheet.mjs";
 
 const THEME_KEY = "t1d-cz-data-theme";
@@ -367,4 +368,8 @@ export function initMobileShell({ isEn = false, rootPrefix = "..", announceStatu
   };
   openDetailsForHash();
   window.addEventListener("hashchange", openDetailsForHash);
+
+  // Keep CS <-> EN switcher links carrying active query parameters (?tabulka/?table, ?okres/?district, etc.).
+  syncLangSwitchLinks();
+  window.addEventListener("popstate", () => syncLangSwitchLinks());
 }
