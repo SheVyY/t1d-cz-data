@@ -104,6 +104,7 @@ export function formatClinicsPaediatric(
   paediatric: number | null | undefined,
   locale?: "cs" | "en"
 ): string;
+export function districtPatientsHeading(cohort: string, locale?: "cs" | "en"): string;
 export function formatClinicsSummary(
   total: number | null | undefined,
   paediatric: number | null | undefined,
