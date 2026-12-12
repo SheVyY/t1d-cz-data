@@ -5,6 +5,7 @@ import {
   calculateAnnualCgmBudget,
   getCompatibleTransmittersForSensor,
   inferSensorWearDays,
+  UHS_ANNUAL_LIMITS_2026,
 } from "./explorer-logic.mjs";
 
 const isCovered = (row, category) =>
@@ -65,10 +66,10 @@ const T = {
     noneZero: (span) => `With typical sensor wear, the copay is ${span} a year (upper estimate).`,
     mixed: (zero, total, s, span) =>
       `With typical sensor wear, the copay is CZK 0 a year for ${zero} of ${total} ${s} ` +
-      `and ${span} a year for the rest (upper estimate).`,
+      `and ${span} for the rest (upper estimate).`,
     before: "The ",
     link: "calculator below",
-    after: " shows the amount for a specific sensor.",
+    after: " shows the amount for each sensor.",
   },
 };
 
@@ -92,7 +93,11 @@ export function cgmCopayAnswer(summary, lang = "cs") {
         : t.range(n(summary.minPositive), n(summary.max));
     body = summary.zero > 0 ? t.mixed(summary.zero, summary.total, s, span) : t.noneZero(span);
   }
-  return { lead: t.lead, body, before: t.before, link: t.link, after: t.after };
+  const lead = t.lead(
+    n(UHS_ANNUAL_LIMITS_2026["05.02.05.01"]),
+    n(UHS_ANNUAL_LIMITS_2026["05.02.04.02"])
+  );
+  return { lead, body, before: t.before, link: t.link, after: t.after };
 }
 
 /** Lead and figures as one plain line, without the on-page calculator pointer (Excel sheet). */
