@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)",
-  "dc:description": "Sledování unikátních pojištěnců čistě na inzulinu (A10A bez A10B) ve věku 14–25 let napříč roky rozdělené podle pohlaví (all / male / female): podíl senzorů a pump, skutečný výpadek z NDR a ztráta senzoru v následujícím roce. Přítomnost v následujícím roce se ověřuje vůči celému NDR (přidání metforminu není započteno jako výpadek) a nezahrnuje zemřelé (rok_umrti). Pohlaví male odděluje zkreslení těhotenským diabetem (GDM).",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NDR NR-18-01: Pediatric-to-Adult Transition (Ages 14–25, Cross-Sectional & 1-Year Follow-Up)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Sledování unikátních pojištěnců čistě na inzulinu (A10A bez A10B) ve věku 14–25 let napříč roky rozdělené podle pohlaví (all / male / female): podíl senzorů a pump, skutečný výpadek z NDR a ztráta senzoru v následujícím roce. Přítomnost v následujícím roce se ověřuje vůči celému NDR (přidání metforminu není započteno jako výpadek) a nezahrnuje zemřelé (rok_umrti). Pohlaví male odděluje zkreslení těhotenským diabetem (GDM).",
+      "@language": "cs"
+    },
+    {
+      "@value": "Cross-sectional and 1-year follow-up pediatric-to-adult transition analysis for insulin-only patients aged 14 to 25 years from UZIS CR NR-18-01 stratified by sex (all, male, female). Tracks reimbursed sensor and pump shares in patient-years, year-over-year care gaps in NDR (checked against the full register, excluding deaths), and next-year loss of reimbursed sensors under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
@@ -44,91 +62,208 @@
         "titles": "age",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Přesný věk pacienta k 31. 12. (14–25 let)"
+        "dc:description": [
+          {
+            "@value": "Přesný věk pacienta k 31. 12. (14–25 let)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Exact patient age on December 31 (14 to 25 years).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "sex",
         "titles": "sex",
         "datatype": "string",
         "required": true,
-        "dc:description": "Stratifikace pohlaví (all = celkem, male = muži bez GDM, female = ženy)"
+        "dc:description": [
+          {
+            "@value": "Stratifikace pohlaví (all = celkem, male = muži bez GDM, female = ženy)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Sex stratum: all, male (men without gestational diabetes bias), or female.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "window",
         "titles": "window",
         "datatype": "string",
         "required": true,
-        "dc:description": "Sledované časové okno s plným následným rokem (např. 2020-2024)"
+        "dc:description": [
+          {
+            "@value": "Sledované časové okno s plným následným rokem (např. 2020-2024)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Pooled multi-year observation window with a complete follow-up year (for example 2020-2024).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "patient_years",
         "titles": "patient_years",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Počet paciento-roků čistě na inzulinu v daném věku"
+        "dc:description": [
+          {
+            "@value": "Počet paciento-roků čistě na inzulinu v daném věku",
+            "@language": "cs"
+          },
+          {
+            "@value": "Insulin-only patient-years pooled across the observation window at the given age.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_pump",
         "titles": "with_pump",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Paciento-roky s inzulinovou pumpou"
+        "dc:description": [
+          {
+            "@value": "Paciento-roky s inzulinovou pumpou",
+            "@language": "cs"
+          },
+          {
+            "@value": "Insulin-only patient-years with a reimbursed insulin pump.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_any_sensor",
         "titles": "with_any_sensor",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Paciento-roky se senzorem CGM/FGM"
+        "dc:description": [
+          {
+            "@value": "Paciento-roky se senzorem CGM/FGM",
+            "@language": "cs"
+          },
+          {
+            "@value": "Insulin-only patient-years with a reimbursed CGM or FGM sensor.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump",
         "titles": "pct_pump",
         "datatype": "number",
         "required": true,
-        "dc:description": "Podíl s pumpou (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl s pumpou (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of insulin-only patient-years with a reimbursed insulin pump (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_any_sensor",
         "titles": "pct_any_sensor",
         "datatype": "number",
         "required": true,
-        "dc:description": "Podíl se senzorem CGM/FGM (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl se senzorem CGM/FGM (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of insulin-only patient-years with any reimbursed CGM or FGM sensor (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "eligible_next_year",
         "titles": "eligible_next_year",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Žijící pacienti s možností sledování v následujícím roce (prázdné při potlačení 1–4 úmrtí)"
+        "dc:description": [
+          {
+            "@value": "Žijící pacienti s možností sledování v následujícím roce (prázdné při potlačení 1–4 úmrtí)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Living patients eligible for follow-up in the following calendar year (empty when 1 to 4 deaths are suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "observed_next_year",
         "titles": "observed_next_year",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti zachycení v NDR i v následujícím roce (prázdné při ochraně malých buněk <5)"
+        "dc:description": [
+          {
+            "@value": "Pacienti zachycení v NDR i v následujícím roce (prázdné při ochraně malých buněk <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients also observed in NDR in the following calendar year (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "care_gap_next_year",
         "titles": "care_gap_next_year",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti bez záznamu v NDR v následujícím roce (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Pacienti bez záznamu v NDR v následujícím roce (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with no NDR record in the following calendar year (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "care_gap_pct",
         "titles": "care_gap_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl meziročního výpadku z evidence NDR (%, prázdné při ochraně malých buněk <5 u úmrtí nebo výpadku)"
+        "dc:description": [
+          {
+            "@value": "Podíl meziročního výpadku z evidence NDR (%, prázdné při ochraně malých buněk <5 u úmrtí nebo výpadku)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Year-over-year share of eligible patients without an NDR record in the following year (%; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "sensor_dropped_next_year_pct",
         "titles": "sensor_dropped_next_year_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl uživatelů senzoru zůstávajících v NDR, kteří v následujícím roce neměli hrazený senzor (rok bez hrazeného senzoru; nezahrnuje samoplátce a příčinu data neukazují; %, prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Podíl uživatelů senzoru zůstávajících v NDR, kteří v následujícím roce neměli hrazený senzor (rok bez hrazeného senzoru; nezahrnuje samoplátce a příčinu data neukazují; %, prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of sensor users retained in NDR who had no reimbursed sensor in the following calendar year (excludes self-pay; data do not show clinical reason; %; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

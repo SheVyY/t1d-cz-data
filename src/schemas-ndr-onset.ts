@@ -12,6 +12,8 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1)",
     descriptionCs:
       "Sloučené 10leté okno (2015–2024 po 5letém očistném období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes.",
+    descriptionEn:
+      "Pooled 10-year first-record window (2015 to 2024 after a 5-year washout 2010 to 2014 per NZIP 1768) showing age distribution at first insulin-only NDR record across twelve 5-year bands (0-4 through 55-59) by sex from UZIS CR NR-18-01. Separates initial Y0 entries from persistent Y0+Y+1 insulin-only patients to filter out transient gestational diabetes among women aged 25 to 39 under < 5 SDC.",
     methodologyNoteCs:
       "Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i sourozenecké pohlaví jsou chráněny pod < 5 SDC.",
     sourceIds: ["uzis-nr-18-01"],
@@ -104,6 +106,8 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NDR NR-18-01: Sensor, Pump & AID-Proxy Adoption in Calendar Year of First NDR Record (Youth 0–19, 2013–2025)",
     descriptionCs:
       "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém washout okně (2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (proxy AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1).",
+    descriptionEn:
+      "First-year (Y0) and next-year (Y+1) sensor, rtCGM, insulin pump, and pump + rtCGM (AID proxy) adoption among newly recorded insulin-only children and adolescents aged 0 to 19 years from UZIS CR NR-18-01 (2013 to 2025 after a 3-year washout 2010 to 2012). Y+1 columns are empty for 2025 (not yet observable), 2022 likely includes newly insured children entering Czech statutory coverage, and small cells are protected under < 5 SDC.",
     methodologyNoteCs:
       "Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění. Registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Pro poslední uzavřený rok (2025) jsou sloupce Y+1 prázdné (rok 2026 ještě není uzavřen). Veškeré malé buňky (1–4), doplňky, duální překryvy i úbytek new_patients - observed_y1 v intervalu 1–4 jsou potlačeny (< 5 SDC).",
     sourceIds: ["uzis-nr-18-01"],
@@ -219,6 +223,8 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NDR + CZSO OBY02D: Annual Newly Recorded Insulin-Only Cases & Proxy Rates per 100,000 Inhabitants by Age Band and Sex (2015–2024)",
     descriptionCs:
       "Roční celostátní počty nově zachycených osob čistě na inzulinu (po 5letém očistném okně 2010–2014) a zástupné míry incidence na 100 000 obyvatel ČR s 95% Byarovými intervaly spolehlivosti pro 12 pětiletých věkových pásem (0–4 až 55–59 let) a pohlaví (all, male, female) v letech 2015–2024.",
+    descriptionEn:
+      "Annual nationwide newly recorded insulin-only counts (after a 5-year washout 2010 to 2014) and proxy incidence rates per 100,000 Czech inhabitants with 95% Byar Poisson confidence intervals across twelve 5-year age bands (0-4 to 55-59) and sex from UZIS CR NR-18-01 and CZSO OBY02D (2015 to 2024). Distinguishes Y0 entries from persistent Y0+Y+1 cases under < 5 SDC; reflects therapy-history proxy incidence rather than a laboratory autoantibody registry.",
     methodologyNoteCs:
       "Čitatel pochází z ÚZIS NDR (NR-18-01, věk k 31. 12. v roce prvního záznamu Y0 po 5letém washout okně 2010–2014); jmenovatel je střední stav obyvatel ČR k 1. 7. daného roku z ČSÚ DataStat OBY02D (IndicatorType 9379, území CZ) pro shodný rok, pětileté věkové pásmo a pohlaví (od roku 2021 navazuje ČSÚ na sčítání lidu 2021). Sloupec new_patients_y0 uvádí počet nových případů v roce Y0 (u žen 20–39 let zahrnuje přechodný těhotenský diabetes); persistent_y0_y1 vyžaduje čistě inzulinovou léčbu i v roce Y+1. Jde o zástupnou míru incidence podle léčby (srov. klinický registr PMC9538386), nikoliv laboratorně potvrzený registr T1D. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4, rozdíly y0 - persistent v 1–4, zbytkové neznámé pohlaví v 1–4, párově obě pohlaví i doplňkovou sekundární ochranu přes 10leté okno proti dopočtu z t1d-ndr-onset-by-age.",
     sourceIds: ["uzis-nr-18-01", "csu-oby02d"],

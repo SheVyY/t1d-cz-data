@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Rozpad primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, sourozenecké pohlaví i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s neprůhledným příznakem suppression_flag.",
-    "en": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+    "en": "Breakdown of the primary pediatric insulin-only NDR cohort (youth_0_19_insulin_only) into four 5-year age bands (0-4 preschool, 5-9 primary, 10-14 lower secondary, 15-19 upper secondary) by sex from UZIS CR NR-18-01 (2015 to 2025), tracking sensors, rtCGM, FGM, insulin pumps, and pump + rtCGM (AID proxy) under < 5 SDC. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle 5letých věkových pásem (2015–2024)",
-  "dc:description": "Hospitalizační případy s hlavní diagnózou E10 rozdělené do 5letých věkových pásem včetně přímého srovnání 15–19 vs. 20–24 let a ostatních typů přijetí/překladů. Počty hospitalizačních případů (ne unikátních osob); 80+ sdružuje starší 5letá pásma.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle 5letých věkových pásem (2015–2024)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by 5-Year Age Band (2015–2024)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Hospitalizační případy s hlavní diagnózou E10 rozdělené do 5letých věkových pásem včetně přímého srovnání 15–19 vs. 20–24 let a ostatních typů přijetí/překladů. Počty hospitalizačních případů (ne unikátních osob); 80+ sdružuje starší 5letá pásma.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual inpatient hospitalization episodes with primary ICD-10 diagnosis E10 by 5-year age band (0-4 through 80+) from UZIS CR NRHOSP (NR-05-01, 2015 to 2024), enabling direct 15-19 vs. 20-24 transition comparisons across emergency, planned, and other admission types under < 5 SDC. Counts hospitalization episodes rather than unique patients.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
@@ -44,56 +62,128 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok propuštění"
+        "dc:description": [
+          {
+            "@value": "Rok propuštění",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of hospital discharge (2015 to 2024).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_band",
         "titles": "age_band",
         "datatype": "string",
         "required": true,
-        "dc:description": "5leté věkové pásmo (0-4, 5-9, ..., 15-19, 20-24, ..., 80+)"
+        "dc:description": [
+          {
+            "@value": "5leté věkové pásmo (0-4, 5-9, ..., 15-19, 20-24, ..., 80+)",
+            "@language": "cs"
+          },
+          {
+            "@value": "5-year age band at discharge (0-4, 5-9, ..., 75-79, 80+).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_from",
         "titles": "age_from",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Spodní hranice věkového pásma pro řazení"
+        "dc:description": [
+          {
+            "@value": "Spodní hranice věkového pásma pro řazení",
+            "@language": "cs"
+          },
+          {
+            "@value": "Lower bound of the 5-year age band in years, used for numeric sorting.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_cases",
         "titles": "total_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Celkem hospitalizačních případů s hlavní dg. E10 (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Celkem hospitalizačních případů s hlavní dg. E10 (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total hospitalization episodes with primary ICD-10 diagnosis E10 (not unique patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "urgent_cases",
         "titles": "urgent_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Neodkladná (akutní) přijetí s hlavní dg. E10 (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Neodkladná (akutní) přijetí s hlavní dg. E10 (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Emergency (unscheduled) hospitalization admissions with primary ICD-10 diagnosis E10 (druh_prijeti = 1; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "planned_cases",
         "titles": "planned_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Plánovaná přijetí s hlavní dg. E10 (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Plánovaná přijetí s hlavní dg. E10 (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Planned (scheduled) hospitalization admissions with primary ICD-10 diagnosis E10 (druh_prijeti = 2; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "other_admission_cases",
         "titles": "other_admission_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Ostatní typy přijetí včetně překladů (druh_prijeti = 3; prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Ostatní typy přijetí včetně překladů (druh_prijeti = 3; prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Other hospitalization admission types including transfers (druh_prijeti = 3; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "urgent_share_pct",
         "titles": "urgent_share_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl neodkladných přijetí (%, prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Podíl neodkladných přijetí (%, prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of emergency (unscheduled) admissions among all E10 hospitalization episodes (%; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

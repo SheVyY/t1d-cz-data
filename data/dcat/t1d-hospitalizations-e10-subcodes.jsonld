@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "16letý vývoj akutních hospitalizačních případů s hlavní 4znakovou diagnózou E10.0–E10.9 z NRHZS (metodika CZ-DRG): diabetická ketoacidóza (E10.1 DKA), kóma (E10.0), ledvinné/oční/neurologické/cévní komplikace (E10.2–E10.5) i nekomplikovaná přijetí (E10.9), rozdělené podle 4 věkových pásem, pohlaví a operací. Jde o počty akutních hospitalizačních případů (nikoliv unikátních osob; neobsahuje následnou/dlouhodobou péči ani samoplátce). Bez vazby na id_pacient neoddělí DKA při prvním záchytu (manifestaci) od opakované DKA u již známého T1D. Všechny malé buňky (1–4), doplňky, sourozenecké pohlaví i sekundární buňky napříč věkovými pásmy a podkódy jsou chráněny pod < 5 SDC.",
-    "en": "UZIS NRHZS NR-04-40: Acute Hospitalizations by 4-Character ICD-10 Subcode E10.0–E10.9 (2010–2025). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+    "en": "16-year series of acute inpatient hospitalization episodes by 4-character primary ICD-10 subcode E10.0 to E10.9 from UZIS CR NRHZS (NR-04-40, CZ-DRG methodology, 2010 to 2025), separating diabetic ketoacidosis (E10.1 DKA), coma (E10.0), organ complications (E10.2 to E10.5), and uncomplicated stays (E10.9) by 4 age bands, sex, and surgery under < 5 SDC. Counts acute episodes rather than unique patients and cannot separate onset DKA from recurrent DKA. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

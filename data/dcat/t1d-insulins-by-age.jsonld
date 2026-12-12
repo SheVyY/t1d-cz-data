@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Celostátní počty unikátních pojištěnců podle ATC skupiny inzulinu / glukagonu a věkové skupiny bez omezení na vyplnění diagnózy. METODIKA ÚZIS: Jeden pacient často kombinuje bazální (A10AE) a bolusový (A10AB) inzulin, proto hodnoty nesčítejte napříč ATC skupinami.",
-    "en": "UZIS NR-04-80: Insulins (A10A) & Glucagon by ATC and Age Group (2024–2026). Pre-aggregated Czech open dataset derived from UZIS CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+    "en": "Nationwide annual unique patient counts by WHO ATC insulin or glucagon group (A10A*, H04AA01) and 10-year NZIS age group from UZIS CR NR-04-80 regardless of diagnosis completion. Because one patient commonly combines basal (A10AE) and bolus (A10AB) insulin, never sum unique patients across ATC groups. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

@@ -10,6 +10,8 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends by Sex (2010–2025)",
     descriptionCs:
       "Tabulka t1d-ndr-trends rozdělená na ženy a muže, se stejnými kohortami a sloupci. Řádky sex = all se přesně shodují s t1d-ndr-trends a u každého zveřejněného počtu platí ženy + muži = all.",
+    descriptionEn:
+      "Sex-stratified companion to t1d-ndr-trends from UZIS CR NR-18-01 (2010 to 2025) splitting all 5 cohorts into all, male, and female strata with exact sex = all parity. Adult female insulin-only cohorts include part of insulin-treated gestational diabetes, so male/female differences do not reflect type 1 diabetes alone; paired sex suppression applies under < 5 SDC.",
     methodologyNoteCs:
       "Pohlaví je pohlaví uvedené v záznamu daného roku; záznam bez pohlaví v datech není. Kohorty jsou odhad z historie léčby, ne diagnóza: insulin_only_0_39 a insulin_only_all zahrnují u žen i část těhotenského diabetu léčeného inzulinem a insulin_only_all u lidí nad 60 let i jiné typy diabetu na inzulinu. Rozdíl žen a mužů v těchto kohortách proto není jen rozdíl ve výskytu diabetu 1. typu. Hodnoty 1–4, jejich doplňky do celku, rozdíly 1–4 mezi vnořenými kohortami a buňky, které by šly dopočítat z jiných tabulek NDR (kraje, okresy, věková pásma, přísná kohorta), jsou skryté (< 5 SDC). Když je skrytá buňka jednoho pohlaví, je skrytá i buňka druhého, aby ji nešlo dopočítat z řádku all.",
     sourceIds: ["uzis-nr-18-01"],
@@ -105,6 +107,8 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption by Sex (2010–2025)",
     descriptionCs:
       "Tabulka t1d-ndr-by-region rozdělená na ženy a muže: 14 krajů bydliště a CZ099, 4 kohorty. Řádky sex = all se přesně shodují s t1d-ndr-by-region.",
+    descriptionEn:
+      "Sex-stratified regional CGM/FGM sensor and insulin pump adoption across all 14 Czech NUTS-3 regions (plus CZ099) and 4 cohorts from UZIS CR NR-18-01 (2010 to 2025), with 95% Wilson confidence intervals and exact sex = all parity against t1d-ndr-by-region under paired < 5 SDC.",
     methodologyNoteCs:
       "Kraj je kraj bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno), pohlaví je pohlaví uvedené v záznamu daného roku. Po rozdělení na pohlaví bývají počty v menších krajích a kohortách malé, proto je zde skrytých buněk víc než v t1d-ndr-by-region a součet krajů jednoho pohlaví často nejde sečíst. Ochrana malých buněk a výhrady ke kohortám jako v t1d-ndr-trends-by-sex. Intervaly spolehlivosti se počítají jen ze zveřejněných počtů.",
     sourceIds: ["uzis-nr-18-01"],
@@ -213,6 +217,8 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NDR NR-18-01: Sensor & Pump Adoption in Year of First NDR Record by Sex (Youth 0–19, 2013–2025)",
     descriptionCs:
       "Tabulka t1d-ndr-onset-adoption rozdělená na dívky a chlapce: nově zachycené děti a dospívající 0–19 let čistě na inzulinu a podíl se senzorem, rtCGM, pumpou a pumpou + rtCGM (proxy AID) v roce prvního záznamu (Y0) a v následujícím roce (Y+1). Řádky sex = all se přesně shodují s t1d-ndr-onset-adoption.",
+    descriptionEn:
+      "Sex-stratified companion to t1d-ndr-onset-adoption from UZIS CR NR-18-01 (2013 to 2025) comparing newly recorded insulin-only girls and boys aged 0 to 19 years for Y0 and Y+1 sensor, rtCGM, pump, and AID-proxy adoption with paired < 5 SDC (Y+1 columns empty for 2025 as not yet observable).",
     methodologyNoteCs:
       "Pohlaví je pohlaví uvedené v záznamu roku Y0. Ročník nově zachycených dětí má jen několik set osob, takže po rozdělení na pohlaví bývají malé hlavně počty s pumpou nebo pumpou + rtCGM v roce Y0; takové buňky jsou skryté u obou pohlaví. Pro poslední rok (2025) jsou sloupce Y+1 prázdné i v řádku all, protože navazující rok 2026 ještě není uzavřen; nejde o potlačení. Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění; registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Ochrana malých buněk jako v t1d-ndr-trends-by-sex.",
     sourceIds: ["uzis-nr-18-01"],

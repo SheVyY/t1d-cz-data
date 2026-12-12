@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle krajů ČR (2010–2024)",
-  "dc:description": "Roční počty hospitalizačních případů s hlavní diagnózou E10 v jednotlivých krajích ČR od roku 2010. Kraj odpovídá kraji bydliště pacienta; obsahuje absolutní počty případů a orientační hrubý přepočet hosp_per_1000_ndr (bez věkové standardizace na 100 tis. obyvatel ČSÚ; u CZ099 vzniká meziregistrový artefakt).",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle krajů ČR (2010–2024)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by Czech Region (2010–2024)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Roční počty hospitalizačních případů s hlavní diagnózou E10 v jednotlivých krajích ČR od roku 2010. Kraj odpovídá kraji bydliště pacienta; obsahuje absolutní počty případů a orientační hrubý přepočet hosp_per_1000_ndr (bez věkové standardizace na 100 tis. obyvatel ČSÚ; u CZ099 vzniká meziregistrový artefakt).",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual counts of inpatient hospitalization episodes with primary ICD-10 diagnosis E10 across Czech NUTS-3 regions of patient residence from UZIS CR NRHOSP (NR-05-01, 2010 to 2024), including emergency vs. planned splits, youth aged 0 to 19 episodes, and crude rates per 1,000 insulin-only NDR patients under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
@@ -44,63 +62,144 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok propuštění"
+        "dc:description": [
+          {
+            "@value": "Rok propuštění",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of hospital discharge (2010 to 2024).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_code",
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje"
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code of patient residence (CZ010 to CZ080; CZ099 = unknown or outside Czechia).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_name",
         "titles": "region_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název kraje"
+        "dc:description": [
+          {
+            "@value": "Název kraje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Official Czech NUTS-3 region name.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_cases",
         "titles": "total_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Celkem hospitalizací E10 (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Celkem hospitalizací E10 (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total hospitalization episodes with primary ICD-10 diagnosis E10 (not unique patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "urgent_cases",
         "titles": "urgent_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Neodkladná přijetí E10 (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Neodkladná přijetí E10 (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Emergency (unscheduled) hospitalization admissions with primary ICD-10 diagnosis E10 (druh_prijeti = 1; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "planned_cases",
         "titles": "planned_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Plánovaná přijetí E10 (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Plánovaná přijetí E10 (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Planned (scheduled) hospitalization admissions with primary ICD-10 diagnosis E10 (druh_prijeti = 2; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_cases",
         "titles": "youth_0_19_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Hospitalizace E10 ve věku 0–19 let (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace E10 ve věku 0–19 let (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes with primary ICD-10 diagnosis E10 for patients aged 0 to 19 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "hosp_per_1000_ndr",
         "titles": "hosp_per_1000_ndr",
         "datatype": "number",
         "required": false,
-        "dc:description": "Hrubý přepočet hospitalizací E10 na 1 000 pacientů čistě na inzulinu v NDR ve stejném roce a kraji (insulin_only_all; null při potlačení čitatele nebo jmenovatele)"
+        "dc:description": [
+          {
+            "@value": "Hrubý přepočet hospitalizací E10 na 1 000 pacientů čistě na inzulinu v NDR ve stejném roce a kraji (insulin_only_all; null při potlačení čitatele nebo jmenovatele)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Crude ICD-10 E10 hospitalization episodes per 1,000 insulin-only NDR patients in the same year and region (insulin_only_all; null when numerator or denominator is suppressed).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

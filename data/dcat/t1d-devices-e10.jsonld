@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Roční počty unikátních pojištěnců s explicitně vykázanou diagnózou E10 podle kódu VZP a druhu dokladu, s historickým překladem vyřazených kódů. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč kódy ani podkódy MKN-10 (E100–E109, E1074). Na poukazech sk. 05 (doklad 13) je diagnóza vyplněna v 99,999 % záznamů; roky s max_quarter < 4 jsou předběžné.",
-    "en": "UZIS NR-04-82: Medical Devices with Explicit ICD-10 E10 Diagnosis (2024–2026). Pre-aggregated Czech open dataset derived from UZIS CR and VZP CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+    "en": "Annual counts of unique insured patients with explicit ICD-10 E10 diagnosis billed for medical devices in UZIS CR NR-04-82 by 7-digit VZP code and document type, with historical translations for retired codes. Never sum unique patients across codes or E10 subcodes; years with max_quarter < 4 are provisional partial years. (Open data derived from UZIS CR and VZP CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

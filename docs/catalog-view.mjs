@@ -7,6 +7,7 @@ import {
   CATALOG_SECTION_META,
   fmtRowsCount,
   sdcLabelFor,
+  timeRangeFor,
 } from "./catalog-inspector.mjs";
 import { makeCloseSvg } from "./sheet-close-icon.mjs";
 import { matchesCatalogQuery } from "./catalog-preview.mjs";
@@ -263,7 +264,7 @@ export function initCatalogExplorer({ rootPrefix = "..", isEn = false, announceS
           meta.append(
             code,
             document.createTextNode(
-              ` · ${d.timeRange} · ${fmtRowsCount(d.rowCount, isEn)} · ${sdcLabelFor(d, isEn)}`
+              ` · ${timeRangeFor(d, isEn)} · ${fmtRowsCount(d.rowCount, isEn)} · ${sdcLabelFor(d, isEn)}`
             )
           );
 
@@ -335,7 +336,9 @@ export function initCatalogExplorer({ rootPrefix = "..", isEn = false, announceS
           code.textContent = d.name;
           sub.append(
             code,
-            document.createTextNode(` · ${d.timeRange} · ${fmtRowsCount(d.rowCount, isEn)}`)
+            document.createTextNode(
+              ` · ${timeRangeFor(d, isEn)} · ${fmtRowsCount(d.rowCount, isEn)}`
+            )
           );
 
           btn.append(title, sub);

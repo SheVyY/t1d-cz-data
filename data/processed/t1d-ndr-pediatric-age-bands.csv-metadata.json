@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
-  "dc:description": "Rozpad primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, sourozenecké pohlaví i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s neprůhledným příznakem suppression_flag.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Rozpad primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, sourozenecké pohlaví i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s neprůhledným příznakem suppression_flag.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Breakdown of the primary pediatric insulin-only NDR cohort (youth_0_19_insulin_only) into four 5-year age bands (0-4 preschool, 5-9 primary, 10-14 lower secondary, 15-19 upper secondary) by sex from UZIS CR NR-18-01 (2015 to 2025), tracking sensors, rtCGM, FGM, insulin pumps, and pump + rtCGM (AID proxy) under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
@@ -45,105 +63,240 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok (2015–2025)"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok (2015–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year (2015 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_band",
         "titles": "age_band",
         "datatype": "string",
         "required": true,
-        "dc:description": "Dětské 5leté pásmo (0-4, 5-9, 10-14, 15-19)"
+        "dc:description": [
+          {
+            "@value": "Dětské 5leté pásmo (0-4, 5-9, 10-14, 15-19)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Pediatric 5-year age band on December 31: 0-4, 5-9, 10-14, or 15-19.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "sex",
         "titles": "sex",
         "datatype": "string",
         "required": true,
-        "dc:description": "Pohlaví (all = celkem, male = chlapci, female = dívky)"
+        "dc:description": [
+          {
+            "@value": "Pohlaví (all = celkem, male = chlapci, female = dívky)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Sex stratum: all, male (boys), or female (girls).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "patients",
         "titles": "patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Počet dětí čistě na inzulinu"
+        "dc:description": [
+          {
+            "@value": "Počet dětí čistě na inzulinu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique children and adolescents aged 0 to 19 years on insulin monotherapy (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_any_sensor",
         "titles": "with_any_sensor",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Děti s jakýmkoliv senzorem (rtCGM/FGM)"
+        "dc:description": [
+          {
+            "@value": "Děti s jakýmkoliv senzorem (rtCGM/FGM)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with any reimbursed CGM or FGM glucose sensor in the calendar year (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_cgm",
         "titles": "with_cgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Děti se senzorem rtCGM"
+        "dc:description": [
+          {
+            "@value": "Děti se senzorem rtCGM",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed real-time CGM (rtCGM) sensor (DM_prostredky_CGM; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_fgm",
         "titles": "with_fgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Děti se senzorem FGM / isCGM"
+        "dc:description": [
+          {
+            "@value": "Děti se senzorem FGM / isCGM",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed flash glucose monitoring (FGM / isCGM) sensor (DM_prostredky_FGM; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_pump",
         "titles": "with_pump",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Děti s inzulinovou pumpou"
+        "dc:description": [
+          {
+            "@value": "Děti s inzulinovou pumpou",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed insulin pump or pump consumables (DM_prostredky_IP; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_pump_and_cgm",
         "titles": "with_pump_and_cgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Děti s pumpou a rtCGM (proxy AID)"
+        "dc:description": [
+          {
+            "@value": "Děti s pumpou a rtCGM (proxy AID)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients concurrently using an insulin pump and rtCGM in the same calendar year (automated insulin delivery / AID proxy; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_any_sensor",
         "titles": "pct_any_sensor",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl se senzorem (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl se senzorem (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients with any reimbursed CGM or FGM glucose sensor (%, denominator patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_cgm",
         "titles": "pct_cgm",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s rtCGM (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl s rtCGM (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients with a reimbursed real-time CGM (rtCGM) sensor (%; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_fgm",
         "titles": "pct_fgm",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s FGM (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl s FGM (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients with a reimbursed FGM / isCGM sensor (%; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump",
         "titles": "pct_pump",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s inzulinovou pumpou (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl s inzulinovou pumpou (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients with a reimbursed insulin pump or pump consumables (%, denominator patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump_and_cgm",
         "titles": "pct_pump_and_cgm",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s pumpou + rtCGM (proxy AID, %)"
+        "dc:description": [
+          {
+            "@value": "Podíl s pumpou + rtCGM (proxy AID, %)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients concurrently using an insulin pump and rtCGM in the same year (automated insulin delivery / AID proxy, %).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

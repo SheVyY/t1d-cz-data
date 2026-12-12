@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025)",
-  "dc:description": "Celostátní pojištěnec-měsíce, množství a úhrada pump a CGM u diagnózy E10 podle typu pracoviště: poskytovatelé center ČDS, ostatní diabetologie, ostatní dětské lékařství a ostatní odbornosti. cds_centre znamená pracoviště poskytovatele, který provozuje některé z 26 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-09, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Celostátní pojištěnec-měsíce, množství a úhrada pump a CGM u diagnózy E10 podle typu pracoviště: poskytovatelé center ČDS, ostatní diabetologie, ostatní dětské lékařství a ostatní odbornosti. cds_centre znamená pracoviště poskytovatele, který provozuje některé z 26 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-09, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Nationwide insured person-months, package volumes, and CZK reimbursements for insulin pumps and CGM devices billed under ICD-10 E10 stratified by prescribing care-site category (accredited CDS Diabetes Center providers, other diabetology 103, other pediatrics 301, and other specialties) and age group (0-19 vs. 20+) from UZIS CR NR-04-68 (2025 onwards), protected under < 5 peak-month patients and < 3 prescribing providers ICO SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz"
@@ -64,84 +82,192 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok vykázání prostředku"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok vykázání prostředku",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of medical device claim (2025 onwards).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "provisional",
         "titles": "provisional",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "true = rok ještě není v datech celý (ÚZIS doplňuje čtvrtletně)"
+        "dc:description": [
+          {
+            "@value": "true = rok ještě není v datech celý (ÚZIS doplňuje čtvrtletně)",
+            "@language": "cs"
+          },
+          {
+            "@value": "True when the calendar year is a provisional partial year (UZIS updates quarterly).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "months_covered",
         "titles": "months_covered",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Počet měsíců roku, které soubor NR-04-68 obsahuje"
+        "dc:description": [
+          {
+            "@value": "Počet měsíců roku, které soubor NR-04-68 obsahuje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Number of calendar months covered by UZIS NR-04-68 in the reference year.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "site_type",
         "titles": "site_type",
         "datatype": "string",
         "required": true,
-        "dc:description": "Typ pracoviště (codelist prescribing_site_type): cds_centre, diabetology, paediatrics, other"
+        "dc:description": [
+          {
+            "@value": "Typ pracoviště (codelist prescribing_site_type): cds_centre, diabetology, paediatrics, other",
+            "@language": "cs"
+          },
+          {
+            "@value": "Prescribing care-site category from codelist prescribing_site_type: cds_centre, diabetology, paediatrics, or other.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "device_category",
         "titles": "device_category",
         "datatype": "string",
         "required": true,
-        "dc:description": "Kategorie pomůcky (codelist device_category): insulin_pump, pump_consumables, cgm_sensor, cgm_transmitter_receiver"
+        "dc:description": [
+          {
+            "@value": "Kategorie pomůcky (codelist device_category): insulin_pump, pump_consumables, cgm_sensor, cgm_transmitter_receiver",
+            "@language": "cs"
+          },
+          {
+            "@value": "Medical device category from codelist device_category: insulin_pump, pump_consumables, cgm_sensor, or cgm_transmitter_receiver.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_group",
         "titles": "age_group",
         "datatype": "string",
         "required": true,
-        "dc:description": "Věková skupina pojištěnce: 0-19 nebo 20+ (codelist prescribing_age_group)"
+        "dc:description": [
+          {
+            "@value": "Věková skupina pojištěnce: 0-19 nebo 20+ (codelist prescribing_age_group)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Insured patient age group: 0-19 or 20+ (codelist prescribing_age_group).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany soukromí: none, nebo primary (celý řádek skryt primární či doplňkovou ochranou; příznak je záměrně nerozlišuje)"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany soukromí: none, nebo primary (celý řádek skryt primární či doplňkovou ochranou; příznak je záměrně nerozlišuje)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque privacy disclosure flag: none or primary (row hidden under < 5 peak-month patients, < 3 prescribing providers ICO, or complementary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "prescribing_sites",
         "titles": "prescribing_sites",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Počet různých předepisujících zdravotnických zařízení (IČZ) v buňce"
+        "dc:description": [
+          {
+            "@value": "Počet různých předepisujících zdravotnických zařízení (IČZ) v buňce",
+            "@language": "cs"
+          },
+          {
+            "@value": "Count of distinct prescribing healthcare facilities (ICZ) contributing to the cell (empty when suppressed under < 5 / < 3 ICO SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "person_months",
         "titles": "person_months",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pojištěnec-měsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok"
+        "dc:description": [
+          {
+            "@value": "Pojištěnec-měsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",
+            "@language": "cs"
+          },
+          {
+            "@value": "Insured person-months summed across calendar months; one person is counted in each dispensing month and multiple times if receiving multiple codes or prescribers in the same month (not unique annual patients).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "mean_monthly_persons",
         "titles": "mean_monthly_persons",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměr pojištěnců za měsíc: person_months / months_covered; horní odhad počtu lidí, protože člověk s více kódy v měsíci se počítá víckrát"
+        "dc:description": [
+          {
+            "@value": "Průměr pojištěnců za měsíc: person_months / months_covered; horní odhad počtu lidí, protože člověk s více kódy v měsíci se počítá víckrát",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean insured persons per month (person_months divided by months_covered; upper bound on unique individuals because a patient receiving multiple codes or prescribers in a month is counted multiple times).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "quantity",
         "titles": "quantity",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Vykázané množství (v baleních, součet, zaokrouhleno na celé balení)"
+        "dc:description": [
+          {
+            "@value": "Vykázané množství (v baleních, součet, zaokrouhleno na celé balení)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Reported device volume in packages (additive sum, rounded to whole packages; empty when suppressed).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "reimbursement_czk",
         "titles": "reimbursement_czk",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Úhrada zdravotních pojišťoven v Kč (uhrada_ZP, sčitatelné)"
+        "dc:description": [
+          {
+            "@value": "Úhrada zdravotních pojišťoven v Kč (uhrada_ZP, sčitatelné)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Health insurer reimbursement in CZK incl. VAT of the year (uhrada_ZP; additive; empty when suppressed).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

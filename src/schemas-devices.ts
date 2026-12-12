@@ -10,6 +10,8 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "UZIS NR-04-82: Medical Devices with Explicit ICD-10 E10 Diagnosis (2024–2026)",
     descriptionCs:
       "Roční počty unikátních pojištěnců s explicitně vykázanou diagnózou E10 podle kódu VZP a druhu dokladu, s historickým překladem vyřazených kódů.",
+    descriptionEn:
+      "Annual counts of unique insured patients with explicit ICD-10 E10 diagnosis billed for medical devices in UZIS CR NR-04-82 by 7-digit VZP code and document type, with historical translations for retired codes. Never sum unique patients across codes or E10 subcodes; years with max_quarter < 4 are provisional partial years.",
     methodologyNoteCs:
       "METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč kódy ani podkódy MKN-10 (E100–E109, E1074). Na poukazech sk. 05 (doklad 13) je diagnóza vyplněna v 99,999 % záznamů; roky s max_quarter < 4 jsou předběžné.",
     sourceIds: [
@@ -77,6 +79,8 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2)",
     descriptionCs:
       "Čtvrtletní počty unikátních pojištěnců (rok_ctvrtleti_kod_vek) pro moderní diabetologické technologie (CGM/FGM senzory, vysílače, inzulinové pumpy a sety/zásobníky) po 10letých věkových skupinách pro čisté meziroční srovnání stejných čtvrtletí.",
+    descriptionEn:
+      "Quarterly counts of unique insured patients (rok_ctvrtleti_kod_vek) for modern diabetes technologies (CGM/FGM sensors, transmitters, insulin pumps, and infusion sets/reservoirs) by 10-year NZIS age group from UZIS CR NR-04-82 for clean year-over-year quarter comparisons. Never sum unique patients across quarters or VZP codes.",
     methodologyNoteCs:
       "METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč čtvrtletími (čtvrtletní součet > roční unikátní pacienti v t1d-devices-by-age) ani napříč kódy VZP. Slouží k čistému srovnání srovnatelných 3měsíčních období (např. 2025 Q2 vs. 2026 Q2) bez zkreslení neúplným rokem.",
     sourceIds: [
@@ -128,6 +132,8 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
     titleEn: "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026)",
     descriptionCs:
       "Celostátní počty unikátních pojištěnců podle kódu VZP diabetologických položek skupiny 05 a 10leté věkové skupiny NZIS bez omezení na vyplnění diagnózy. Neobsahuje neinzulinové infuzní pumpy a jejich příslušenství (UHS 05.03.04.* a 05.03.05.08–12, tj. CADD/imunoglobuliny a PAH), které do skupiny 05 patří, ale s cukrovkou nesouvisejí.",
+    descriptionEn:
+      "Nationwide annual unique patient counts by 7-digit VZP Group 05 diabetes device code and 10-year NZIS age group from UZIS CR NR-04-82 regardless of diagnosis completion (excludes non-diabetes infusion pumps and accessories UHS 05.03.04.* and 05.03.05.08-12). Pediatric age groups (0-9, 10-19) are predominantly type 1 diabetes while adult groups also include type 2 diabetes; never sum unique patients across codes.",
     methodologyNoteCs:
       "METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč kódy. V dětských skupinách (0–9, 10–19) dominuje T1D; u dospělých zahrnuje i T2D.",
     sourceIds: [
@@ -183,6 +189,8 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025)",
     descriptionCs:
       "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro zdravotnické prostředky skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety/zásobníky, proužky, glukometry, jehly/pera) rozdělená podle všech 7 českých veřejných zdravotních pojišťoven (111 VZP ČR, 201 VoZP, 205 ČPZP, 207 OZP, 209 ZPŠ, 211 ZPMV ČR, 213 RBP) v letech 2021–2025.",
+    descriptionEn:
+      "Annual package volumes and total health insurer reimbursements in CZK incl. VAT of the year (uhrada_ZP) for Group 05 diabetes medical devices across all 7 Czech statutory health insurers (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP) from UZIS CR NR-04-30 (2021 to 2025). Covers all diagnoses including type 2 diabetes meters, test strips, and part of CGM; excludes non-diabetes infusion pumps and zero-CZK signal codes. Unlike unique patient counts, CZK totals and packages are additive.",
     methodologyNoteCs:
       "METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a 0-Kč signální kódy jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami.",
     sourceIds: [
@@ -259,6 +267,8 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)",
     descriptionCs:
       "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po resetu ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně pojištěnec-měsíců s < 5 SDC).",
+    descriptionEn:
+      "Monthly time series of Group 05 diabetes device packages and CZK reimbursements capturing seasonal patterns (January peaks after annual UHS cap resets and late-year declines) and legislative breaks (Act No. 288/2025 Sb.). Combines two separate series that must never be summed together: nationwide all-diagnosis claims across all 7 insurers from UZIS CR NR-04-30 (2021 to 2025) and explicit ICD-10 E10 pump and CGM claims from UZIS CR NR-04-68 (2025 to 2026) with < 5 patients / < 3 prescribing providers SDC.",
     methodologyNoteCs:
       "Dvě zřetelně oddělené řady (nikdy je nesčítejte dohromady): (1) source_scope = all_diagnoses_nr0430 pochází z ÚZIS NR-04-30 (2021–2025, všech 7 pojišťoven, všechny diagnózy sk. 05; roční součet měsíců přesně odpovídá t1d-devices-by-insurer; sloupec person_months je null); (2) source_scope = e10_nr0468 pochází z ÚZIS NR-04-68 (2025–2026, explicitní diagnóza E10 na dokladu či položce, 4 kategorie pump a CGM; person_months je součet pojištěnců v měsíci napříč kódy a pracovišti, nikoliv unikátní osoby za rok). OCHRANA SOUKROMÍ: u e10_nr0468 skrývá měsíce s < 5 pojištěnci u jednoho kódu nebo < 3 předepisujícími poskytovateli (IČO) i doplňkově v roční řadě proti dopočtu z t1d-device-prescribing-by-site-type.",
     sourceIds: [

@@ -11,6 +11,8 @@ export const NDR_PREVALENCE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends (2010–2025, 16 Annual Snapshots)",
     descriptionCs:
       "Dlouhodobý vývoj z Národního diabetologického registru (16 mil. paciento-roků, 2010–2025) rozdělený na kohorty: youth_0_19_insulin_only (primární dětská), youth_0_19, insulin_only_0_39, insulin_only_all a all_dm.",
+    descriptionEn:
+      "Long-term annual prevalence and reimbursed CGM/FGM sensor and insulin pump adoption trends from the Czech National Diabetes Register (UZIS CR NR-18-01, 2010 to 2025, 16 million patient-years) across 5 cohorts, led by the primary pediatric insulin-only cohort (youth_0_19_insulin_only, WHO ATC A10A without A10B). NR-18-01 does not separate ICD-10 E10 and E11; small-cell statistical disclosure control (< 5 SDC) suppresses counts 1 to 4 and nested differences 1 to 4.",
     methodologyNoteCs:
       "NR-18-01 neobsahuje MKN-10 rozlišení E10/E11. Primární dětskou kohortou je youth_0_19_insulin_only (A10A bez A10B). Hodnoty 1–4 a rozdíly 1–4 mezi vnořenými kohortami jsou potlačeny (null).",
     sourceIds: ["uzis-nr-18-01"],
@@ -89,6 +91,8 @@ export const NDR_PREVALENCE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025)",
     descriptionCs:
       "Podíly pacientů se senzory CGM/FGM a inzulinovými pumpami napříč 14 kraji ČR pro mládež 0–19 let a čistě inzulinové kohorty.",
+    descriptionEn:
+      "Annual regional prevalence and reimbursed CGM/FGM sensor and insulin pump shares with 95% Wilson confidence intervals across all 14 Czech NUTS-3 regions (plus CZ099 unknown residence) from UZIS CR NR-18-01 (2010 to 2025) for youth aged 0 to 19 and insulin-only proxy cohorts under < 5 SDC.",
     methodologyNoteCs: "Kraj odpovídá kraji bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno).",
     sourceIds: ["uzis-nr-18-01"],
     primaryKey: ["year", "region_code", "cohort"],
@@ -201,6 +205,8 @@ export const NDR_PREVALENCE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NDR NR-18-01: Pediatric-to-Adult Transition (Ages 14–25, Cross-Sectional & 1-Year Follow-Up)",
     descriptionCs:
       "Sledování unikátních pojištěnců čistě na inzulinu (A10A bez A10B) ve věku 14–25 let napříč roky rozdělené podle pohlaví (all / male / female): podíl senzorů a pump, skutečný výpadek z NDR a ztráta senzoru v následujícím roce.",
+    descriptionEn:
+      "Cross-sectional and 1-year follow-up pediatric-to-adult transition analysis for insulin-only patients aged 14 to 25 years from UZIS CR NR-18-01 stratified by sex (all, male, female). Tracks reimbursed sensor and pump shares in patient-years, year-over-year care gaps in NDR (checked against the full register, excluding deaths), and next-year loss of reimbursed sensors under < 5 SDC.",
     methodologyNoteCs:
       "Přítomnost v následujícím roce se ověřuje vůči celému NDR (přidání metforminu není započteno jako výpadek) a nezahrnuje zemřelé (rok_umrti). Pohlaví male odděluje zkreslení těhotenským diabetem (GDM).",
     sourceIds: ["uzis-nr-18-01"],

@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace podle 4znakové diagnózy E10.0–E10.9 (2010–2025)",
-  "dc:description": "16letý vývoj akutních hospitalizačních případů s hlavní 4znakovou diagnózou E10.0–E10.9 z NRHZS (metodika CZ-DRG): diabetická ketoacidóza (E10.1 DKA), kóma (E10.0), ledvinné/oční/neurologické/cévní komplikace (E10.2–E10.5) i nekomplikovaná přijetí (E10.9), rozdělené podle 4 věkových pásem, pohlaví a operací. Jde o počty akutních hospitalizačních případů (nikoliv unikátních osob; neobsahuje následnou/dlouhodobou péči ani samoplátce). Bez vazby na id_pacient neoddělí DKA při prvním záchytu (manifestaci) od opakované DKA u již známého T1D. Všechny malé buňky (1–4), doplňky, sourozenecké pohlaví i sekundární buňky napříč věkovými pásmy a podkódy jsou chráněny pod < 5 SDC.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace podle 4znakové diagnózy E10.0–E10.9 (2010–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRHZS NR-04-40: Acute Hospitalizations by 4-Character ICD-10 Subcode E10.0–E10.9 (2010–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "16letý vývoj akutních hospitalizačních případů s hlavní 4znakovou diagnózou E10.0–E10.9 z NRHZS (metodika CZ-DRG): diabetická ketoacidóza (E10.1 DKA), kóma (E10.0), ledvinné/oční/neurologické/cévní komplikace (E10.2–E10.5) i nekomplikovaná přijetí (E10.9), rozdělené podle 4 věkových pásem, pohlaví a operací. Jde o počty akutních hospitalizačních případů (nikoliv unikátních osob; neobsahuje následnou/dlouhodobou péči ani samoplátce). Bez vazby na id_pacient neoddělí DKA při prvním záchytu (manifestaci) od opakované DKA u již známého T1D. Všechny malé buňky (1–4), doplňky, sourozenecké pohlaví i sekundární buňky napříč věkovými pásmy a podkódy jsou chráněny pod < 5 SDC.",
+      "@language": "cs"
+    },
+    {
+      "@value": "16-year series of acute inpatient hospitalization episodes by 4-character primary ICD-10 subcode E10.0 to E10.9 from UZIS CR NRHZS (NR-04-40, CZ-DRG methodology, 2010 to 2025), separating diabetic ketoacidosis (E10.1 DKA), coma (E10.0), organ complications (E10.2 to E10.5), and uncomplicated stays (E10.9) by 4 age bands, sex, and surgery under < 5 SDC. Counts acute episodes rather than unique patients and cannot separate onset DKA from recurrent DKA.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/Otevrena-data-NR-04-40-hospitalizacni-pripady-akutni-pece-dg4znaky.csv.gz"
@@ -44,98 +62,224 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok propuštění z hospitalizace (2010–2025)"
+        "dc:description": [
+          {
+            "@value": "Rok propuštění z hospitalizace (2010–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of hospital discharge (2010 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "icd10_code",
         "titles": "icd10_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "4znakový kód hlavní diagnózy MKN-10 (E10.0–E10.9)"
+        "dc:description": [
+          {
+            "@value": "4znakový kód hlavní diagnózy MKN-10 (E10.0–E10.9)",
+            "@language": "cs"
+          },
+          {
+            "@value": "4-character primary ICD-10 diagnosis subcode (E10.0 to E10.9).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "subcode_label_cs",
         "titles": "subcode_label_cs",
         "datatype": "string",
         "required": true,
-        "dc:description": "Český název podkódu MKN-10"
+        "dc:description": [
+          {
+            "@value": "Český název podkódu MKN-10",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech description of the 4-character ICD-10 diagnosis subcode.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "subcode_label_en",
         "titles": "subcode_label_en",
         "datatype": "string",
         "required": true,
-        "dc:description": "Anglický název podkódu MKN-10"
+        "dc:description": [
+          {
+            "@value": "Anglický název podkódu MKN-10",
+            "@language": "cs"
+          },
+          {
+            "@value": "English description of the 4-character ICD-10 diagnosis subcode.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_cases",
         "titles": "total_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Celkem akutních hospitalizačních případů pro daný 4znakový kód (prázdné při < 5)"
+        "dc:description": [
+          {
+            "@value": "Celkem akutních hospitalizačních případů pro daný 4znakový kód (prázdné při < 5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total acute hospitalization episodes for the 4-character E10 subcode (not unique patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "share_of_year_pct",
         "titles": "share_of_year_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl podkódu ze všech akutních hospitalizací E10 v daném roce (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl podkódu ze všech akutních hospitalizací E10 v daném roce (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the 4-character ICD-10 subcode among all acute E10 hospitalization episodes in the calendar year (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_cases",
         "titles": "youth_0_19_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace ve věku 0–19 let (prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace ve věku 0–19 let (prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes for patients aged 0 to 19 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "young_adult_20_39_cases",
         "titles": "young_adult_20_39_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace ve věku 20–39 let (prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace ve věku 20–39 let (prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes for patients aged 20 to 39 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "adult_40_59_cases",
         "titles": "adult_40_59_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace ve věku 40–59 let (prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace ve věku 40–59 let (prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes for patients aged 40 to 59 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "senior_60_plus_cases",
         "titles": "senior_60_plus_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace ve věku 60+ let (prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace ve věku 60+ let (prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes for patients aged 60 years and older (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "male_cases",
         "titles": "male_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace u mužů (pohlavi = 1; prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace u mužů (pohlavi = 1; prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes among men (pohlavi = 1; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "female_cases",
         "titles": "female_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace u žen (pohlavi = 2; prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace u žen (pohlavi = 2; prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes among women (pohlavi = 2; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_surgery_cases",
         "titles": "with_surgery_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10 a téměř zmizelá E10.5)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace s operačním výkonem (operace = 1; prázdné při < 5 SDC; pozor na zlom 2020–2021: od roku 2021 smí být syndrom diabetické nohy U69.74 hlavní diagnózou podle Pravidel kódování v03, pravidlo 4.22.2.4, čemuž odpovídá pokles operací u E10 a téměř zmizelá E10.5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes involving a surgical procedure (operace = 1; empty when suppressed under < 5 SDC; note 2020 to 2021 coding break when diabetic foot syndrome U69.74 became eligible as a primary diagnosis).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

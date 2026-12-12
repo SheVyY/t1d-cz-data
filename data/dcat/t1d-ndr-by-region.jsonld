@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Podíly pacientů se senzory CGM/FGM a inzulinovými pumpami napříč 14 kraji ČR pro mládež 0–19 let a čistě inzulinové kohorty. Kraj odpovídá kraji bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno).",
-    "en": "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025). Aggregated Czech open dataset derived from UZIS CR (NR-18-01 does not separate ICD-10 E10/E11; uses insulin-only proxy cohorts with < 5 statistical disclosure control)."
+    "en": "Annual regional prevalence and reimbursed CGM/FGM sensor and insulin pump shares with 95% Wilson confidence intervals across all 14 Czech NUTS-3 regions (plus CZ099 unknown residence) from UZIS CR NR-18-01 (2010 to 2025) for youth aged 0 to 19 and insulin-only proxy cohorts under < 5 SDC. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

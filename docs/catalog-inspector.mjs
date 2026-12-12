@@ -92,6 +92,10 @@ export function sdcLabelFor(entry, isEn) {
   return isEn ? SDC_EN_MAP.get(raw) || raw : raw;
 }
 
+export function timeRangeFor(entry, isEn) {
+  return isEn ? entry.timeRangeEn || entry.timeRange || "" : entry.timeRange || "";
+}
+
 function copyText(text, btn, isEn, announceStatus, statusMsg) {
   const orig = btn.getAttribute("data-orig-label") || btn.textContent;
   btn.setAttribute("data-orig-label", orig || "");
@@ -555,8 +559,9 @@ export function buildCatalogInspector({
   metaLine.className = "catalog-insp-meta";
   const slugCode = document.createElement("code");
   slugCode.textContent = entry.name;
+  const periodText = timeRangeFor(entry, isEn);
   const restText = [
-    entry.timeRange,
+    periodText,
     fmtRowsCount(entry.rowCount, isEn),
     sdcLabelFor(entry, isEn),
     entry.excelSheetName ? `${isEn ? "Excel sheet" : "List Excel"}: ${entry.excelSheetName}` : "",
@@ -601,10 +606,13 @@ export function buildCatalogInspector({
   if (toolsRow) head.appendChild(toolsRow);
   frag.appendChild(head);
 
-  if (resource && resource.description) {
+  const descText = isEn
+    ? resource?.description_en || entry.descriptionEn || resource?.description || ""
+    : resource?.description || "";
+  if (descText) {
     const desc = document.createElement("p");
     desc.className = "catalog-insp-desc";
-    desc.textContent = resource.description;
+    desc.textContent = descText;
     frag.appendChild(desc);
   }
 
@@ -670,11 +678,11 @@ export function buildCatalogInspector({
       : "Načítám schéma z data/datapackage.json…";
     schemaSec.appendChild(loading);
   } else if (fields.length > 0) {
-    if (isEn) {
+    if (isEn && fields.some((f) => !f.description_en)) {
       const langNote = document.createElement("p");
       langNote.className = "catalog-schema-note";
       langNote.textContent =
-        "Column definitions from Frictionless data/datapackage.json (Czech codebook descriptions).";
+        "Some column definitions fall back to Czech codebook descriptions from data/datapackage.json.";
       schemaSec.appendChild(langNote);
     }
     const dl = document.createElement("dl");
@@ -697,7 +705,7 @@ export function buildCatalogInspector({
       typeSpan.textContent = `${f.type || "string"} · ${req}`;
       dt.append(nameCode, typeSpan);
       const dd = document.createElement("dd");
-      dd.textContent = f.description || "–";
+      dd.textContent = (isEn ? f.description_en || f.description : f.description) || "–";
       item.append(dt, dd);
       dl.appendChild(item);
     }

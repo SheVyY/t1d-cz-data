@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Roční počty hospitalizačních případů s hlavní diagnózou E10 v jednotlivých krajích ČR od roku 2010. Kraj odpovídá kraji bydliště pacienta; obsahuje absolutní počty případů a orientační hrubý přepočet hosp_per_1000_ndr (bez věkové standardizace na 100 tis. obyvatel ČSÚ; u CZ099 vzniká meziregistrový artefakt).",
-    "en": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by Czech Region (2010–2024). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+    "en": "Annual counts of inpatient hospitalization episodes with primary ICD-10 diagnosis E10 across Czech NUTS-3 regions of patient residence from UZIS CR NRHOSP (NR-05-01, 2010 to 2024), including emergency vs. planned splits, youth aged 0 to 19 episodes, and crude rates per 1,000 insulin-only NDR patients under < 5 SDC. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025)",
-  "dc:description": "16letý přehled přesného počtu unikátních pacientů, kterým byla v daném kalendářním roce vykázána hlavní diagnóza E10 v dané smluvní odbornosti (ÚZIS NRHZS NR-04-79: živá sada 2021–2025 + neměnné archivy 2020 a 2010–2019), napříč 30 ověřenými odbornostmi v 6 funkčních skupinách (diabetologie, primární péče, screening komplikací, psychologie/nutrice/gynekologie/klinická farmacie, urgentní a lůžková péče, diagnostika a ošetřovatelská péče). METODIKA ÚZIS (NR-04-79): Sada NR-04-79 je na straně ÚZIS ČR deduplikována na jednoho pojištěnce v kombinaci (rok, vykazující odbornost, 3znaková hlavní diagnóza E10). Oproti výkonové sadě NR-04-78 (t1d-procedures-by-specialty) zachytí NR-04-79 více unikátních osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), kdežto u laboratorních oborů a vyžádané či části konziliární péče (801 biochemie 18 986 vs. 52 687, 818 hematologie 174 vs. 12 730, 705 oční 15 484 vs. 19 538, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie) má NR-04-79 nižší počty, protože zahrnuje jen doklady vyúčtované přímo danou odborností s hlavní diagnózou E10. Názvy odborností vycházejí z vyhlášky č. 134/1998 Sb. a číselníku VZP ODBORN; zkrácená upřesnění v závorce (specialty_name_cs), anglické názvy (specialty_name_en) a 6 skupin péče (specialty_group) přiřazuje repozitář. Chybějící kombinace (rok, odbornost) v tabulce znamená buď 0 vykázaných pacientů pod hlavní diagnózou E10 v daném roce, nebo neaktivní/neexistující kód odbornosti v číselníku ODBORN v daném roce (např. 719 od 2021, 006 od 2018, 911 jen 2010–2014). Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi. U dospělých odrážejí počty pod E10 také historický překryv kódování u části inzulinem léčeného diabetu 2. typu (pokles v odb. 103 z 86 033 v roce 2010 na 53 353 v roce 2025 odpovídá zpřesňování kódování E10 vs. E11). Nízký počet pod hlavní dg. E10 u klinické psychologie (901: 26 osob v roce 2025) a samostatných nutričních terapeutů (916: 91 osob v roce 2025) odráží jak úzkou síť těchto pracovišť, tak vykazování psychologické péče pod diagnózami F43/F54 a nutriční péče pod odborností 103. Všechny buňky s 1 až 4 pacienty jsou skryty na null pod < 5 SDC.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "16letý přehled přesného počtu unikátních pacientů, kterým byla v daném kalendářním roce vykázána hlavní diagnóza E10 v dané smluvní odbornosti (ÚZIS NRHZS NR-04-79: živá sada 2021–2025 + neměnné archivy 2020 a 2010–2019), napříč 30 ověřenými odbornostmi v 6 funkčních skupinách (diabetologie, primární péče, screening komplikací, psychologie/nutrice/gynekologie/klinická farmacie, urgentní a lůžková péče, diagnostika a ošetřovatelská péče). METODIKA ÚZIS (NR-04-79): Sada NR-04-79 je na straně ÚZIS ČR deduplikována na jednoho pojištěnce v kombinaci (rok, vykazující odbornost, 3znaková hlavní diagnóza E10). Oproti výkonové sadě NR-04-78 (t1d-procedures-by-specialty) zachytí NR-04-79 více unikátních osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), kdežto u laboratorních oborů a vyžádané či části konziliární péče (801 biochemie 18 986 vs. 52 687, 818 hematologie 174 vs. 12 730, 705 oční 15 484 vs. 19 538, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie) má NR-04-79 nižší počty, protože zahrnuje jen doklady vyúčtované přímo danou odborností s hlavní diagnózou E10. Názvy odborností vycházejí z vyhlášky č. 134/1998 Sb. a číselníku VZP ODBORN; zkrácená upřesnění v závorce (specialty_name_cs), anglické názvy (specialty_name_en) a 6 skupin péče (specialty_group) přiřazuje repozitář. Chybějící kombinace (rok, odbornost) v tabulce znamená buď 0 vykázaných pacientů pod hlavní diagnózou E10 v daném roce, nebo neaktivní/neexistující kód odbornosti v číselníku ODBORN v daném roce (např. 719 od 2021, 006 od 2018, 911 jen 2010–2014). Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi. U dospělých odrážejí počty pod E10 také historický překryv kódování u části inzulinem léčeného diabetu 2. typu (pokles v odb. 103 z 86 033 v roce 2010 na 53 353 v roce 2025 odpovídá zpřesňování kódování E10 vs. E11). Nízký počet pod hlavní dg. E10 u klinické psychologie (901: 26 osob v roce 2025) a samostatných nutričních terapeutů (916: 91 osob v roce 2025) odráží jak úzkou síť těchto pracovišť, tak vykazování psychologické péče pod diagnózami F43/F54 a nutriční péče pod odborností 103. Všechny buňky s 1 až 4 pacienty jsou skryty na null pod < 5 SDC.",
+      "@language": "cs"
+    },
+    {
+      "@value": "16-year series of exact deduplicated unique patients billed under primary ICD-10 diagnosis E10 in each of 30 verified Czech contracted medical specialties across 6 care groups from UZIS CR NRHZS NR-04-79 (2010 to 2025) under < 5 SDC. Never sum unique patients across specialties; long-term decline in specialty 103 reflects improved E10 vs. E11 coding specificity rather than falling type 1 diabetes prevalence.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Otevrena-data-NR-04-79-diagnozy-odbornost.csv"
@@ -50,49 +68,112 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok vykázání hlavní diagnózy E10 (2010–2025)"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok vykázání hlavní diagnózy E10 (2010–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of primary ICD-10 E10 claim (2010 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "specialty_code",
         "titles": "specialty_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "3znakový kód smluvní odbornosti dle vyhl. č. 134/1998 Sb. a číselníku VZP ODBORN (např. 103, 301, 705, 901, 916)"
+        "dc:description": [
+          {
+            "@value": "3znakový kód smluvní odbornosti dle vyhl. č. 134/1998 Sb. a číselníku VZP ODBORN (např. 103, 301, 705, 901, 916)",
+            "@language": "cs"
+          },
+          {
+            "@value": "3-character contracted medical specialty code under Czech Decree No. 134/1998 Sb. and VZP ODBORN (for example 103, 301, 705).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "specialty_name_cs",
         "titles": "specialty_name_cs",
         "datatype": "string",
         "required": true,
-        "dc:description": "Český název smluvní odbornosti podle vyhl. č. 134/1998 Sb. / číselníku VZP ODBORN se zkráceným zobrazovacím upřesněním repozitáře v závorce (např. ambulantní/lůžková péče, oční)"
+        "dc:description": [
+          {
+            "@value": "Český název smluvní odbornosti podle vyhl. č. 134/1998 Sb. / číselníku VZP ODBORN se zkráceným zobrazovacím upřesněním repozitáře v závorce (např. ambulantní/lůžková péče, oční)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech name of the contracted medical specialty (Decree No. 134/1998 Sb. / VZP ODBORN).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "specialty_name_en",
         "titles": "specialty_name_en",
         "datatype": "string",
         "required": true,
-        "dc:description": "Anglický zobrazovací název odbornosti přiřazený repozitářem podle českého číselníku VZP ODBORN"
+        "dc:description": [
+          {
+            "@value": "Anglický zobrazovací název odbornosti přiřazený repozitářem podle českého číselníku VZP ODBORN",
+            "@language": "cs"
+          },
+          {
+            "@value": "English display name of the contracted medical specialty.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "specialty_group",
         "titles": "specialty_group",
         "datatype": "string",
         "required": true,
-        "dc:description": "Zkrácená funkční skupina péče přiřazená repozitářem (číselník e10_specialty_group; není součástí VZP ODBORN): core_diabetes, primary_care, screening_complications, multidisciplinary, inpatient_acute, diagnostics_nursing"
+        "dc:description": [
+          {
+            "@value": "Zkrácená funkční skupina péče přiřazená repozitářem (číselník e10_specialty_group; není součástí VZP ODBORN): core_diabetes, primary_care, screening_complications, multidisciplinary, inpatient_acute, diagnostics_nursing",
+            "@language": "cs"
+          },
+          {
+            "@value": "Repository-assigned care specialty group from codelist e10_specialty_group (not part of VZP ODBORN): core_diabetes, primary_care, screening_complications, multidisciplinary, inpatient_acute, or diagnostics_nursing.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany malých buněk (< 5 SDC): none = neskryto, primary = buňka 1–4 skryta"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (< 5 SDC): none = neskryto, primary = buňka 1–4 skryta",
+            "@language": "cs"
+          },
+          {
+            "@value": "Small-cell statistical disclosure control (< 5 SDC) flag: none (published) or primary (1 to 4 patients suppressed).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unique_patients",
         "titles": "unique_patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Přesný deduplikovaný počet unikátních pacientů s hlavní diagnózou E10 v dané odbornosti a roce (nesčítejte napříč odbornostmi; null při 1–4 osobách)"
+        "dc:description": [
+          {
+            "@value": "Přesný deduplikovaný počet unikátních pacientů s hlavní diagnózou E10 v dané odbornosti a roce (nesčítejte napříč odbornostmi; null při 1–4 osobách)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Exact deduplicated count of unique patients billed under primary ICD-10 diagnosis E10 in the specialty and year (never sum across specialties; empty when 1 to 4 patients are suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

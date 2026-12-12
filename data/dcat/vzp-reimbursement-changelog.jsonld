@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Idempotentní append-only historie nově zařazených, vyřazených a upravených diabetologických pomůcek skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety, proužky, pera, jehly, lancety i glukometry) v Úhradovém katalogu VZP ČR, včetně preskripčního omezení, souhlasu revizního lékaře a velikosti balení. Každý řádek zachycuje jednu změnu mezi dvěma po sobě jdoucími verzemi číselníku VZP PZT (např. v1150 -> v1151). U typů added a removed má sloupec changed_field hodnotu 'record'; u typu changed obsahuje název konkrétního sledovaného pole a hodnoty před/po změně.",
-    "en": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05). Aggregated Czech public health open dataset derived from VZP CR. No directly identifiable personal data is published."
+    "en": "Idempotent append-only history of monthly additions, removals, and field-level updates to watched Group 05 diabetes medical devices (CGM sensors, transmitters, insulin pumps, consumables, test strips, meters, pens, needles, and lancets) in the VZP CR PZT catalog, including prescribing limits, insurer medical-reviewer prior authorization (LIM1 = Z), pack sizes, and combined annual statutory reimbursement caps (UHS). (Open data derived from VZP CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

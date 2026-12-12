@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Počty unikátních míst poskytování zdravotních služeb s přesným oborem endokrinologie a diabetologie nebo dětská endokrinologie a diabetologie po 14 krajích ČR (bez lékáren, samostatných laboratoří, lázní, psychiatrických nemocnic, LDN a samostatných fyzioterapií). Registr NRPZS eviduje registrovaná místa poskytování, nikoliv úvazky (FTE), smlouvy s pojišťovnami ani akreditovaná Diabetologická centra. Platí adult_diabetology_sites + paediatric_diabetology_sites - both_diabetology_sites = total_sites.",
-    "en": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region. Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+    "en": "Counts of unique registered care sites offering adult or pediatric endocrinology and diabetology across all 14 Czech NUTS-3 regions from UZIS CR NRPZS (NR-01-06), excluding pharmacies, standalone labs, spas, long-term care, and physiotherapy. Counts registered care sites rather than full-time equivalent (FTE) capacity or insurer contracts; adult + pediatric minus both equals total_sites. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

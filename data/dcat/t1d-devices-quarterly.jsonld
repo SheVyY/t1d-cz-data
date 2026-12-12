@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Čtvrtletní počty unikátních pojištěnců (rok_ctvrtleti_kod_vek) pro moderní diabetologické technologie (CGM/FGM senzory, vysílače, inzulinové pumpy a sety/zásobníky) po 10letých věkových skupinách pro čisté meziroční srovnání stejných čtvrtletí. METODIKA ÚZIS: Unikátní pacienty nikdy nesčítejte napříč čtvrtletími (čtvrtletní součet > roční unikátní pacienti v t1d-devices-by-age) ani napříč kódy VZP. Slouží k čistému srovnání srovnatelných 3měsíčních období (např. 2025 Q2 vs. 2026 Q2) bez zkreslení neúplným rokem.",
-    "en": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2). Pre-aggregated Czech open dataset derived from UZIS CR and VZP CR. Never sum unique-patient counts across rows or codes (see METHODOLOGY.md)."
+    "en": "Quarterly counts of unique insured patients (rok_ctvrtleti_kod_vek) for modern diabetes technologies (CGM/FGM sensors, transmitters, insulin pumps, and infusion sets/reservoirs) by 10-year NZIS age group from UZIS CR NR-04-82 for clean year-over-year quarter comparisons. Never sum unique patients across quarters or VZP codes. (Open data derived from UZIS CR and VZP CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

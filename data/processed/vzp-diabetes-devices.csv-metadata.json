@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05)",
-  "dc:description": "Aktuální Úhradový katalog VZP ČR (PZT na poukaz, skupina 05) s deterministickou klasifikací dle 4úrovňových úhradových skupin UHS. Položky UHS 05.03.04.* a 05.03.05.08–12 jsou označeny jako non_diabetes_infusion (CADD/imunoglobuliny a jehly/stříkačky pro PAH dle zákona č. 288/2025 Sb.) a nepatří do diabetologických souhrnů.",
+  "dc:title": [
+    {
+      "@value": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05)",
+      "@language": "cs"
+    },
+    {
+      "@value": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Aktuální Úhradový katalog VZP ČR (PZT na poukaz, skupina 05) s deterministickou klasifikací dle 4úrovňových úhradových skupin UHS. Položky UHS 05.03.04.* a 05.03.05.08–12 jsou označeny jako non_diabetes_infusion (CADD/imunoglobuliny a jehly/stříkačky pro PAH dle zákona č. 288/2025 Sb.) a nepatří do diabetologických souhrnů.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Current VZP CR (General Health Insurance Company) Group 05 medical device reimbursement catalog on voucher, deterministically classified by 4-level statutory reimbursement groups (UHS). Includes pack size, tier-1 and tier-2 reimbursement, maximum statutory copayment (MFC minus UHR1, incl. 12% VAT), insurer medical-reviewer prior authorization (LIM1 = Z), statutory replacement cycle (UDO), and combined annual statutory reimbursement caps (UHS under Act No. 288/2025 Sb.). Non-diabetes infusion items (UHS 05.03.04.* and 05.03.05.08-12) are flagged as non_diabetes_infusion.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
@@ -43,182 +61,416 @@
         "titles": "vzp_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "Sedmimístný kód zdravotnického prostředku VZP"
+        "dc:description": [
+          {
+            "@value": "Sedmimístný kód zdravotnického prostředku VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "7-digit VZP CR medical device catalog code.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "group_code",
         "titles": "group_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "Hlavní skupina ZP (05)"
+        "dc:description": [
+          {
+            "@value": "Hlavní skupina ZP (05)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Main VZP CR medical device group code (05 = diabetes devices).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "reimbursement_group",
         "titles": "reimbursement_group",
         "datatype": "string",
         "required": false,
-        "dc:description": "4úrovňový kód úhradové skupiny VZP (UHS)"
+        "dc:description": [
+          {
+            "@value": "4úrovňový kód úhradové skupiny VZP (UHS)",
+            "@language": "cs"
+          },
+          {
+            "@value": "4-level VZP CR statutory reimbursement group code (UHS).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "category",
         "titles": "category",
         "datatype": "string",
         "required": true,
-        "dc:description": "Standardizovaná kategorie (cgm_sensor, insulin_pump, ...)"
+        "dc:description": [
+          {
+            "@value": "Standardizovaná kategorie (cgm_sensor, insulin_pump, ...)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Standardized Group 05 diabetes medical device category from codelist device_category (cgm_sensor, insulin_pump, etc.).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "name",
         "titles": "name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Obchodní název prostředku dle VZP"
+        "dc:description": [
+          {
+            "@value": "Obchodní název prostředku dle VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "Commercial product name of the medical device in the VZP CR catalog.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "supplement",
         "titles": "supplement",
         "datatype": "string",
         "required": false,
-        "dc:description": "Doplněk názvu / specifikace dle VZP"
+        "dc:description": [
+          {
+            "@value": "Doplněk názvu / specifikace dle VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "Product specification or name supplement from the VZP CR catalog (for example wear duration, dimensions, units per pack).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "manufacturer",
         "titles": "manufacturer",
         "datatype": "string",
         "required": false,
-        "dc:description": "Kód výrobce (VYR) dle VZP"
+        "dc:description": [
+          {
+            "@value": "Kód výrobce (VYR) dle VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "VZP CR manufacturer code (VYR).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "manufacturer_name",
         "titles": "manufacturer_name",
         "datatype": "string",
         "required": false,
-        "dc:description": "Čitelný název výrobce / značky (převod kódu VYR, případně distributor OHL; u fyzických osob nahrazeno kódem VYR)"
+        "dc:description": [
+          {
+            "@value": "Čitelný název výrobce / značky (převod kódu VYR, případně distributor OHL; u fyzických osob nahrazeno kódem VYR)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Readable manufacturer or brand name (mapped from VZP VYR code or distributor OHL; replaced by VYR code for natural persons).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "distributor",
         "titles": "distributor",
         "datatype": "string",
         "required": false,
-        "dc:description": "Ohlašovatel / distributor v ČR (OHL) dle VZP"
+        "dc:description": [
+          {
+            "@value": "Ohlašovatel / distributor v ČR (OHL) dle VZP",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech notifier or distributor identifier (OHL) from the VZP CR catalog.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "prescription_limit",
         "titles": "prescription_limit",
         "datatype": "string",
         "required": false,
-        "dc:description": "Omezení preskripce 1. pásma (OME1): jednotlivý kód nebo čárkou oddělená seřazená kombinace kódů odborností z codelists.csv (např. DIA, INT, PRL)"
+        "dc:description": [
+          {
+            "@value": "Omezení preskripce 1. pásma (OME1): jednotlivý kód nebo čárkou oddělená seřazená kombinace kódů odborností z codelists.csv (např. DIA, INT, PRL)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Tier-1 prescribing specialty restriction (VZP OME1): single code or comma-separated sorted specialty codes from codelists.csv (for example DIA, INT, PRL).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "prescription_limit_tier2",
         "titles": "prescription_limit_tier2",
         "datatype": "string",
         "required": false,
-        "dc:description": "Omezení preskripce 2. pásma (OME2): jednotlivý kód nebo čárkou oddělená seřazená kombinace kódů odborností z codelists.csv"
+        "dc:description": [
+          {
+            "@value": "Omezení preskripce 2. pásma (OME2): jednotlivý kód nebo čárkou oddělená seřazená kombinace kódů odborností z codelists.csv",
+            "@language": "cs"
+          },
+          {
+            "@value": "Tier-2 prescribing specialty restriction (VZP OME2): single code or comma-separated sorted specialty codes from codelists.csv.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "approval_flag",
         "titles": "approval_flag",
         "datatype": "string",
         "required": false,
-        "dc:description": "Příznak schválení revizním lékařem pojišťovny (LIM1 = Z)"
+        "dc:description": [
+          {
+            "@value": "Příznak schválení revizním lékařem pojišťovny (LIM1 = Z)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mandatory insurer medical-reviewer prior authorization flag (LIM1 = Z).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unit",
         "titles": "unit",
         "datatype": "string",
         "required": false,
-        "dc:description": "Měrná jednotka uvnitř balení (ks, set, bal)"
+        "dc:description": [
+          {
+            "@value": "Měrná jednotka uvnitř balení (ks, set, bal)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Measurement unit inside a package in the VZP CR catalog (MJ: ks, set, bal).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pack_size",
         "titles": "pack_size",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Počet měrných jednotek v jednom balení (MJD, např. 5 senzorů, 10 setů, 50 proužků)"
+        "dc:description": [
+          {
+            "@value": "Počet měrných jednotek v jednom balení (MJD, např. 5 senzorů, 10 setů, 50 proužků)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Number of measurement units per package in the VZP CR catalog (MJD, for example 5 sensors, 10 infusion sets, 50 test strips).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pack_type",
         "titles": "pack_type",
         "datatype": "string",
         "required": false,
-        "dc:description": "Typ balení dle VZP (TBAL: bal, ks, set, sys)"
+        "dc:description": [
+          {
+            "@value": "Typ balení dle VZP (TBAL: bal, ks, set, sys)",
+            "@language": "cs"
+          },
+          {
+            "@value": "VZP CR package type code (TBAL: bal, ks, set, sys).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "max_price_czk",
         "titles": "max_price_czk",
         "datatype": "number",
         "required": false,
-        "dc:description": "Maximální cena za balení v Kč (MFC, vč. 12 % DPH)"
+        "dc:description": [
+          {
+            "@value": "Maximální cena za balení v Kč (MFC, vč. 12 % DPH)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Maximum statutory price per package in CZK incl. 12% VAT (VZP MFC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "reimbursement_czk",
         "titles": "reimbursement_czk",
         "datatype": "number",
         "required": false,
-        "dc:description": "Úhrada zdravotní pojišťovny za balení v 1. pásmu v Kč (UHR1, vč. 12 % DPH)"
+        "dc:description": [
+          {
+            "@value": "Úhrada zdravotní pojišťovny za balení v 1. pásmu v Kč (UHR1, vč. 12 % DPH)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Tier-1 health insurer reimbursement per package in CZK incl. 12% VAT (VZP UHR1).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "reimbursement_tier2_czk",
         "titles": "reimbursement_tier2_czk",
         "datatype": "number",
         "required": false,
-        "dc:description": "Úhrada za balení ve 2. pásmu v Kč (UHR2: 2.–4. rok náplasťových pump nebo vyšší pásmo proužků)"
+        "dc:description": [
+          {
+            "@value": "Úhrada za balení ve 2. pásmu v Kč (UHR2: 2.–4. rok náplasťových pump nebo vyšší pásmo proužků)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Tier-2 health insurer reimbursement per package in CZK incl. 12% VAT (VZP UHR2: years 2 to 4 for patch pumps or higher tier for test strips).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "max_copay_czk",
         "titles": "max_copay_czk",
         "datatype": "number",
         "required": false,
-        "dc:description": "Maximální zákonný doplatek za balení v Kč u hrazených položek (reimbursement_czk > 0; horní mez MFC - UHR1)"
+        "dc:description": [
+          {
+            "@value": "Maximální zákonný doplatek za balení v Kč u hrazených položek (reimbursement_czk > 0; horní mez MFC - UHR1)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Maximum statutory copayment per package in CZK incl. 12% VAT for reimbursed items (upper bound MFC minus UHR1 when reimbursement_czk > 0).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unit_reimbursement_czk",
         "titles": "unit_reimbursement_czk",
         "datatype": "number",
         "required": false,
-        "dc:description": "Přepočtená úhrada VZP na 1 měrnou jednotku (UHR1 / MJD) v Kč vč. 12 % DPH"
+        "dc:description": [
+          {
+            "@value": "Přepočtená úhrada VZP na 1 měrnou jednotku (UHR1 / MJD) v Kč vč. 12 % DPH",
+            "@language": "cs"
+          },
+          {
+            "@value": "VZP CR reimbursement per single measurement unit (UHR1 / MJD) in CZK incl. 12% VAT.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unit_max_copay_czk",
         "titles": "unit_max_copay_czk",
         "datatype": "number",
         "required": false,
-        "dc:description": "Přepočtený maximální zákonný doplatek na 1 měrnou jednotku (max_copay_czk / MJD) v Kč"
+        "dc:description": [
+          {
+            "@value": "Přepočtený maximální zákonný doplatek na 1 měrnou jednotku (max_copay_czk / MJD) v Kč",
+            "@language": "cs"
+          },
+          {
+            "@value": "Maximum statutory copayment per single measurement unit (max_copay_czk / MJD) in CZK incl. 12% VAT.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "quantity_limit",
         "titles": "quantity_limit",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Množstevní limit za užitnou dobu dle VZP (UDOKS, např. 1 pumpa, 500 jehel, 2 500 proužků)"
+        "dc:description": [
+          {
+            "@value": "Množstevní limit za užitnou dobu dle VZP (UDOKS, např. 1 pumpa, 500 jehel, 2 500 proužků)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Statutory quantity cap per replacement cycle in the VZP CR catalog (UDOKS, for example 1 pump, 500 needles, 2,500 test strips).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "period_months",
         "titles": "period_months",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Užitná doba / opakovací cyklus v měsících (UDO, např. 48 měs. u pump, 12 měs. u proužků/jehel)"
+        "dc:description": [
+          {
+            "@value": "Užitná doba / opakovací cyklus v měsících (UDO, např. 48 měs. u pump, 12 měs. u proužků/jehel)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Statutory replacement cycle (UDO) in months for device renewal or quantity cap (for example 48 months for insulin pumps, 12 months for test strips and needles).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "effective_date",
         "titles": "effective_date",
         "datatype": "date",
         "required": false,
-        "dc:description": "Datum účinnosti aktuálního zařazení nebo úpravy ceny v číselníku VZP (DAT, ISO-8601 YYYY-MM-DD; v Parquet uloženo jako ISO STRING)"
+        "dc:description": [
+          {
+            "@value": "Datum účinnosti aktuálního zařazení nebo úpravy ceny v číselníku VZP (DAT, ISO-8601 YYYY-MM-DD; v Parquet uloženo jako ISO STRING)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Effective date of the current listing or price update in the VZP CR catalog (DAT, ISO-8601 YYYY-MM-DD; stored as ISO string in Parquet).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "previous_code",
         "titles": "previous_code",
         "datatype": "string",
         "required": false,
-        "dc:description": "Předchozí sedmimístný kód VZP při přečíslování položky (PKOD)"
+        "dc:description": [
+          {
+            "@value": "Předchozí sedmimístný kód VZP při přečíslování položky (PKOD)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Previous 7-digit VZP code when an item was renumbered (VZP PKOD).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "annual_uhs_limit_czk",
         "titles": "annual_uhs_limit_czk",
         "datatype": "number",
         "required": false,
-        "dc:description": "Sdružený kalendářní roční limit UHS skupiny v Kč vč. 12 % DPH (zákon č. 288/2025 Sb.: 05.02.04.02 = 36 433,84 Kč; 05.02.05.01 = 53 144 Kč pro standardní indikace DM1/děti/těhotné ř. 7–10, pro ř. 11–14 platí 38 959,84 Kč; null u signálních kódů)"
+        "dc:description": [
+          {
+            "@value": "Sdružený kalendářní roční limit UHS skupiny v Kč vč. 12 % DPH (zákon č. 288/2025 Sb.: 05.02.04.02 = 36 433,84 Kč; 05.02.05.01 = 53 144 Kč pro standardní indikace DM1/děti/těhotné ř. 7–10, pro ř. 11–14 platí 38 959,84 Kč; null u signálních kódů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Combined annual statutory reimbursement cap (UHS) in CZK incl. 12% VAT (Act No. 288/2025 Sb.: 05.02.04.02 = 36,433.84 CZK; 05.02.05.01 = 53,144 CZK for standard T1D, pediatric, and pregnancy indications, 38,959.84 CZK for lines 11 to 14; null for signal codes).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

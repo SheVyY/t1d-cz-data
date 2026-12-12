@@ -56,8 +56,10 @@
       "excelSheetName": "1.1 NDR trendy",
       "titleCs": "ÚZIS NDR NR-18-01: Vývoj využívání CGM/FGM a pump v ČR (2010–2025, 16 ročníků)",
       "titleEn": "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends (2010–2025, 16 Annual Snapshots)",
+      "descriptionEn": "Long-term annual prevalence and reimbursed CGM/FGM sensor and insulin pump adoption trends from the Czech National Diabetes Register (UZIS CR NR-18-01, 2010 to 2025, 16 million patient-years) across 5 cohorts, led by the primary pediatric insulin-only cohort (youth_0_19_insulin_only, WHO ATC A10A without A10B). NR-18-01 does not separate ICD-10 E10 and E11; small-cell statistical disclosure control (< 5 SDC) suppresses counts 1 to 4 and nested differences 1 to 4.",
       "rowCount": 80,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -69,8 +71,10 @@
       "excelSheetName": "1.2 NDR kraje",
       "titleCs": "ÚZIS NDR NR-18-01: Krajské využívání CGM/FGM a pump v ČR (2010–2025)",
       "titleEn": "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025)",
+      "descriptionEn": "Annual regional prevalence and reimbursed CGM/FGM sensor and insulin pump shares with 95% Wilson confidence intervals across all 14 Czech NUTS-3 regions (plus CZ099 unknown residence) from UZIS CR NR-18-01 (2010 to 2025) for youth aged 0 to 19 and insulin-only proxy cohorts under < 5 SDC.",
       "rowCount": 960,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -82,8 +86,10 @@
       "excelSheetName": "1.3 NDR 77 okresů",
       "titleCs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1)",
       "titleEn": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression",
+      "descriptionEn": "District-level reimbursed CGM/FGM sensor and insulin pump adoption with 95% Wilson confidence intervals across all 77 Czech LAU-1 districts for the latest closed NDR year from UZIS CR NR-18-01 (youth_0_19_insulin_only and insulin_only_all). Excludes unknown residence CZ0999 and applies primary, complementary, and secondary small-cell statistical disclosure control (< 5 SDC).",
       "rowCount": 154,
       "timeRange": "2025",
+      "timeRangeEn": "2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -95,8 +101,10 @@
       "excelSheetName": "1.4 Přechod 14-25 let",
       "titleCs": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)",
       "titleEn": "UZIS NDR NR-18-01: Pediatric-to-Adult Transition (Ages 14–25, Cross-Sectional & 1-Year Follow-Up)",
+      "descriptionEn": "Cross-sectional and 1-year follow-up pediatric-to-adult transition analysis for insulin-only patients aged 14 to 25 years from UZIS CR NR-18-01 stratified by sex (all, male, female). Tracks reimbursed sensor and pump shares in patient-years, year-over-year care gaps in NDR (checked against the full register, excluding deaths), and next-year loss of reimbursed sensors under < 5 SDC.",
       "rowCount": 36,
       "timeRange": "2020–2024",
+      "timeRangeEn": "2020–2024",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -108,8 +116,10 @@
       "excelSheetName": "1.5 Přechod, kohorta",
       "titleCs": "ÚZIS NDR NR-18-01: Uzavřená longitudinální kohorta přechodu do dospělosti (2018–2025)",
       "titleEn": "UZIS NDR NR-18-01: Closed Longitudinal Transition Cohorts Followed by Patient ID (2018–2025)",
+      "descriptionEn": "Closed longitudinal pediatric-to-adult transition cohorts tracked by anonymous patient ID across 8 calendar years (2018 to 2025) from UZIS CR NR-18-01 (cohort_2018_age14 ages 14 to 21; cohort_2018_age16 ages 16 to 23), stratified by sex. Separates individual trajectories from birth-cohort effects using fixed intention-to-treat denominators (baseline_patients) and < 5 SDC.",
       "rowCount": 48,
       "timeRange": "2018–2025",
+      "timeRangeEn": "2018–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -121,8 +131,10 @@
       "excelSheetName": "1.6 Věk, pohlaví, AID",
       "titleCs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)",
       "titleEn": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025)",
+      "descriptionEn": "Insulin-only NDR cohort (WHO ATC A10A without A10B or GLP-1 RA) stratified into 6 age bands (0-19 through 60+) and 3 sex strata (all, male, female) from UZIS CR NR-18-01 (2018 to 2025). Tracks the migration from FGM to rtCGM and concurrent pump plus rtCGM use (automated insulin delivery / AID proxy) under < 5 SDC; use sex = male for ages 20 to 39 comparisons free of gestational diabetes bias.",
       "rowCount": 144,
       "timeRange": "2018–2025",
+      "timeRangeEn": "2018–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -134,8 +146,10 @@
       "excelSheetName": "1.7 Děti, 5letá pásma",
       "titleCs": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
       "titleEn": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025)",
+      "descriptionEn": "Breakdown of the primary pediatric insulin-only NDR cohort (youth_0_19_insulin_only) into four 5-year age bands (0-4 preschool, 5-9 primary, 10-14 lower secondary, 15-19 upper secondary) by sex from UZIS CR NR-18-01 (2015 to 2025), tracking sensors, rtCGM, FGM, insulin pumps, and pump + rtCGM (AID proxy) under < 5 SDC.",
       "rowCount": 132,
       "timeRange": "2015–2025",
+      "timeRangeEn": "2015–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -147,8 +161,10 @@
       "excelSheetName": "1.8 Záchyt podle věku",
       "titleCs": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
       "titleEn": "UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1)",
+      "descriptionEn": "Pooled 10-year first-record window (2015 to 2024 after a 5-year washout 2010 to 2014 per NZIP 1768) showing age distribution at first insulin-only NDR record across twelve 5-year bands (0-4 through 55-59) by sex from UZIS CR NR-18-01. Separates initial Y0 entries from persistent Y0+Y+1 insulin-only patients to filter out transient gestational diabetes among women aged 25 to 39 under < 5 SDC.",
       "rowCount": 36,
       "timeRange": "2015–2024",
+      "timeRangeEn": "2015–2024",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -160,8 +176,10 @@
       "excelSheetName": "1.9 První rok záchytu",
       "titleCs": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a proxy AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
       "titleEn": "UZIS NDR NR-18-01: Sensor, Pump & AID-Proxy Adoption in Calendar Year of First NDR Record (Youth 0–19, 2013–2025)",
+      "descriptionEn": "First-year (Y0) and next-year (Y+1) sensor, rtCGM, insulin pump, and pump + rtCGM (AID proxy) adoption among newly recorded insulin-only children and adolescents aged 0 to 19 years from UZIS CR NR-18-01 (2013 to 2025 after a 3-year washout 2010 to 2012). Y+1 columns are empty for 2025 (not yet observable), 2022 likely includes newly insured children entering Czech statutory coverage, and small cells are protected under < 5 SDC.",
       "rowCount": 13,
       "timeRange": "2013–2025",
+      "timeRangeEn": "2013–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -172,9 +190,11 @@
       "section": "1",
       "excelSheetName": "1.10 Krajské míry ESP",
       "titleCs": "ÚZIS + ČSÚ OBY02D: Krajské míry na 100 000 obyvatel a věková standardizace ESP 2013 (2010–2025)",
-      "titleEn": "UZIS + CSU OBY02D: Regional Rates per 100,000 Inhabitants & Direct ESP 2013 Age Standardization (2010–2025)",
+      "titleEn": "UZIS + CZSO OBY02D: Regional Rates per 100,000 Inhabitants & Direct ESP 2013 Age Standardization (2010–2025)",
+      "descriptionEn": "Population-standardized Czech regional rates per 100,000 mid-year inhabitants across all 14 NUTS-3 regions combining UZIS CR NDR cohorts, E10 hospitalizations (NR-05-01), registered diabetology care sites (NR-01-06), and CZSO OBY02D population denominators (2010 to 2025), including direct European Standard Population 2013 (18 five-year bands) age standardization and 95% Byar and Fay-Feuer gamma CIs under < 5 SDC.",
       "rowCount": 224,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01",
@@ -188,9 +208,11 @@
       "section": "1",
       "excelSheetName": "1.11 Okresní míry",
       "titleCs": "ÚZIS + ČSÚ OBY02D: Okresní míry mládeže 0–19 let a pracovišť na 100 000 obyvatel (77 okresů)",
-      "titleEn": "UZIS + CSU OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)",
+      "titleEn": "UZIS + CZSO OBY02D: District Rates per 100,000 Inhabitants for Youth 0–19 & Diabetology Sites (77 Districts)",
+      "descriptionEn": "District-level population-standardized rates per 100,000 mid-year inhabitants across all 77 LAU-1 districts with 95% Byar Poisson CIs and < 5 SDC for the latest closed NDR year, combining UZIS CR NR-18-01 insulin-only cohorts (youth 0 to 19 and all ages), registered diabetology care sites (NR-01-06), and CZSO OBY02D denominators. Excludes unknown residence CZ0999 from numerators.",
       "rowCount": 77,
       "timeRange": "2025",
+      "timeRangeEn": "2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01",
@@ -204,8 +226,10 @@
       "excelSheetName": "1.12 Přísná kohorta inzulin",
       "titleCs": "ÚZIS NDR NR-18-01: Přísná kohorta jen na inzulinu podle věku a pohlaví (odhad diabetu 1. typu z historie léčby, 2010–2025)",
       "titleEn": "UZIS NDR NR-18-01: Strict Insulin-Only Cohort by Age Band & Sex (Type 1 Diabetes Estimate from Therapy History, 2010–2025)",
+      "descriptionEn": "All-age strict therapy-history estimate of type 1 diabetes in Czechia from UZIS CR NR-18-01 (2010 to 2025) by age band and sex: patients on insulin monotherapy in year Y with zero non-insulin antidiabetics in any register year and insulin initiated within 1 year of first NDR record. Includes broader insulin_only_patients and all_dm_patients for comparison; early years near 2010 are inflated by shorter medication history (prior_history_years); protected under < 5 SDC.",
       "rowCount": 240,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -217,8 +241,10 @@
       "excelSheetName": "1.13 NDR trendy, pohlaví",
       "titleCs": "ÚZIS NDR NR-18-01: Vývoj využívání CGM/FGM a pump podle pohlaví (2010–2025)",
       "titleEn": "UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends by Sex (2010–2025)",
+      "descriptionEn": "Sex-stratified companion to t1d-ndr-trends from UZIS CR NR-18-01 (2010 to 2025) splitting all 5 cohorts into all, male, and female strata with exact sex = all parity. Adult female insulin-only cohorts include part of insulin-treated gestational diabetes, so male/female differences do not reflect type 1 diabetes alone; paired sex suppression applies under < 5 SDC.",
       "rowCount": 240,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -230,8 +256,10 @@
       "excelSheetName": "1.14 NDR kraje, pohlaví",
       "titleCs": "ÚZIS NDR NR-18-01: Krajské využívání CGM/FGM a pump podle pohlaví (2010–2025)",
       "titleEn": "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption by Sex (2010–2025)",
+      "descriptionEn": "Sex-stratified regional CGM/FGM sensor and insulin pump adoption across all 14 Czech NUTS-3 regions (plus CZ099) and 4 cohorts from UZIS CR NR-18-01 (2010 to 2025), with 95% Wilson confidence intervals and exact sex = all parity against t1d-ndr-by-region under paired < 5 SDC.",
       "rowCount": 2880,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -243,8 +271,10 @@
       "excelSheetName": "1.15 První rok záchytu, pohlaví",
       "titleCs": "ÚZIS NDR NR-18-01: Nasazení senzoru a pumpy v roce prvního záznamu u dívek a chlapců 0–19 let (2013–2025)",
       "titleEn": "UZIS NDR NR-18-01: Sensor & Pump Adoption in Year of First NDR Record by Sex (Youth 0–19, 2013–2025)",
+      "descriptionEn": "Sex-stratified companion to t1d-ndr-onset-adoption from UZIS CR NR-18-01 (2013 to 2025) comparing newly recorded insulin-only girls and boys aged 0 to 19 years for Y0 and Y+1 sensor, rtCGM, pump, and AID-proxy adoption with paired < 5 SDC (Y+1 columns empty for 2025 as not yet observable).",
       "rowCount": 39,
       "timeRange": "2013–2025",
+      "timeRangeEn": "2013–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -256,8 +286,10 @@
       "excelSheetName": "1.16 Nové případy na 100 tis.",
       "titleCs": "ÚZIS NDR + ČSÚ OBY02D: Roční počty nových případů čistě na inzulinu a zástupná míra na 100 000 obyvatel podle věku a pohlaví (2015–2024)",
       "titleEn": "UZIS NDR + CZSO OBY02D: Annual Newly Recorded Insulin-Only Cases & Proxy Rates per 100,000 Inhabitants by Age Band and Sex (2015–2024)",
+      "descriptionEn": "Annual nationwide newly recorded insulin-only counts (after a 5-year washout 2010 to 2014) and proxy incidence rates per 100,000 Czech inhabitants with 95% Byar Poisson confidence intervals across twelve 5-year age bands (0-4 to 55-59) and sex from UZIS CR NR-18-01 and CZSO OBY02D (2015 to 2024). Distinguishes Y0 entries from persistent Y0+Y+1 cases under < 5 SDC; reflects therapy-history proxy incidence rather than a laboratory autoantibody registry.",
       "rowCount": 360,
       "timeRange": "2015–2024",
+      "timeRangeEn": "2015–2024",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01",
@@ -270,8 +302,10 @@
       "excelSheetName": "1.17 Přídatná léčba",
       "titleCs": "ÚZIS NDR NR-18-01: Přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA) u původně čistě inzulinových pacientů (2015–2025)",
       "titleEn": "UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025)",
+      "descriptionEn": "Annual share of insulin-treated NDR patients who entered on insulin monotherapy and receive add-on non-insulin antidiabetics (metformin, SGLT2 inhibitors, GLP-1 RA or dual GIP/GLP-1 agonists, or other A10B classes) by age band from UZIS CR NR-18-01 (2015 to 2025). Drug classes can overlap; the cleanest type 1 diabetes signal is in ages 0 to 19 and 20 to 39 while older bands include insulin-initiated type 2 diabetes; protected under < 5 SDC.",
       "rowCount": 55,
       "timeRange": "2015–2025",
+      "timeRangeEn": "2015–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -283,8 +317,10 @@
       "excelSheetName": "1.18 Nadúmrtnost SMR",
       "titleCs": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025)",
       "titleEn": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025)",
+      "descriptionEn": "Annual all-cause mortality of the strict insulin-only NDR cohort compared against expected deaths from official CZSO OBY04BCR Czech life tables (indirect age- and sex-standardized mortality ratio SMR = O/E with 95% Byar Poisson CIs across all, 0-39, 40-59, and 60+ by sex, 2015 to 2025). Subject to two opposing biases (NR-18-01 death-year under-capture vs. immortal-time exclusion of later non-insulin users), so do not read years as a direct trend; protected under < 5 SDC.",
       "rowCount": 132,
       "timeRange": "2015–2025",
+      "timeRangeEn": "2015–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01",
@@ -297,8 +333,10 @@
       "excelSheetName": "2.1 Hospitalizace 31 let",
       "titleCs": "ÚZIS NRHOSP NR-05-01: Vývoj hospitalizací pro hlavní dg. E10 (1994–2024, 31 ročníků)",
       "titleEn": "UZIS NRHOSP NR-05-01: Hospitalization Cases for Primary ICD-10 E10 (1994–2024, 31 Years)",
+      "descriptionEn": "31-year national time series of inpatient hospitalization episodes with primary 3-character ICD-10 diagnosis E10 from UZIS CR NRHOSP (NR-05-01, 1994 to 2024), broken down by sex (< 5 SDC), emergency (unscheduled) vs. planned vs. other admissions, youth aged 0 to 19, surgical procedures (note 2020 to 2021 diabetic foot coding break U69.74), and in-hospital deaths. Counts hospitalization episodes rather than unique patients.",
       "rowCount": 31,
       "timeRange": "1994–2024",
+      "timeRangeEn": "1994–2024",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-05-01"
@@ -310,8 +348,10 @@
       "excelSheetName": "2.2 Hospitalizace E10.0-E10.9",
       "titleCs": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace podle 4znakové diagnózy E10.0–E10.9 (2010–2025)",
       "titleEn": "UZIS NRHZS NR-04-40: Acute Hospitalizations by 4-Character ICD-10 Subcode E10.0–E10.9 (2010–2025)",
+      "descriptionEn": "16-year series of acute inpatient hospitalization episodes by 4-character primary ICD-10 subcode E10.0 to E10.9 from UZIS CR NRHZS (NR-04-40, CZ-DRG methodology, 2010 to 2025), separating diabetic ketoacidosis (E10.1 DKA), coma (E10.0), organ complications (E10.2 to E10.5), and uncomplicated stays (E10.9) by 4 age bands, sex, and surgery under < 5 SDC. Counts acute episodes rather than unique patients and cannot separate onset DKA from recurrent DKA.",
       "rowCount": 160,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-40"
@@ -323,8 +363,10 @@
       "excelSheetName": "2.3 Hospitalizace podle krajů",
       "titleCs": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle krajů ČR (2010–2024)",
       "titleEn": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by Czech Region (2010–2024)",
+      "descriptionEn": "Annual counts of inpatient hospitalization episodes with primary ICD-10 diagnosis E10 across Czech NUTS-3 regions of patient residence from UZIS CR NRHOSP (NR-05-01, 2010 to 2024), including emergency vs. planned splits, youth aged 0 to 19 episodes, and crude rates per 1,000 insulin-only NDR patients under < 5 SDC.",
       "rowCount": 225,
       "timeRange": "2010–2024",
+      "timeRangeEn": "2010–2024",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-05-01"
@@ -336,8 +378,10 @@
       "excelSheetName": "2.4 Hospitalizace podle věku",
       "titleCs": "ÚZIS NRHOSP NR-05-01: Hospitalizace E10 podle 5letých věkových pásem (2015–2024)",
       "titleEn": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by 5-Year Age Band (2015–2024)",
+      "descriptionEn": "Annual inpatient hospitalization episodes with primary ICD-10 diagnosis E10 by 5-year age band (0-4 through 80+) from UZIS CR NRHOSP (NR-05-01, 2015 to 2024), enabling direct 15-19 vs. 20-24 transition comparisons across emergency, planned, and other admission types under < 5 SDC. Counts hospitalization episodes rather than unique patients.",
       "rowCount": 170,
       "timeRange": "2015–2024",
+      "timeRangeEn": "2015–2024",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-05-01"
@@ -349,8 +393,10 @@
       "excelSheetName": "2.5 Výkony E10",
       "titleCs": "ÚZIS NR-04-77: Zdravotní výkony u hlavní diagnózy E10 (2021–2025)",
       "titleEn": "UZIS NR-04-77: Reimbursed Healthcare Procedures for Primary Diagnosis E10 (2021–2025)",
+      "descriptionEn": "Annual reimbursed Czech SZV healthcare procedures billed under primary ICD-10 diagnosis E10 from UZIS CR NR-04-77 (2021 to 2025), covering all 29 key diabetology procedures (19 specialty 103 codes, 3 nursing specialty 911 codes, and 7 VZP-only HbA1c/AI retinopathy signal codes), top-20 annual codes by patient count, and 4 always-retained routine screening codes under < 5 SDC. Never sum unique patients across procedure codes.",
       "rowCount": 228,
       "timeRange": "2021–2025",
+      "timeRangeEn": "2021–2025",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-77"
@@ -362,8 +408,10 @@
       "excelSheetName": "2.6 Typy diabetu E10-P70",
       "titleCs": "ÚZIS NRHZS + NRHOSP: Srovnání všech typů diabetu v MKN-10 (E10–E14, O24, P70; 2021–2025)",
       "titleEn": "UZIS NRHZS + NRHOSP: Cross-Register Comparison of All ICD-10 Diabetes Types (E10–E14, O24, P70; 2021–2025)",
+      "descriptionEn": "Cross-register annual comparison of all 7 three-character ICD-10 diabetes categories (E10 type 1, E11 type 2, E12 malnutrition-related, E13 other specified including type 3c/CFRD/PTDM/part of MODY, E14 unspecified, O24 pregnancy, and P70 neonatal) combining UZIS CR outpatient procedures (NR-04-77) and inpatient hospitalizations (NR-05-01, 2021 to 2025) under < 5 SDC. Never sum outpatient procedure columns across codes.",
       "rowCount": 35,
       "timeRange": "2021–2025",
+      "timeRangeEn": "2021–2025",
       "sdcModeCs": "NR-04-77 + NR-05-01 (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-77",
@@ -376,8 +424,10 @@
       "excelSheetName": "2.7 Výkony podle odborností",
       "titleCs": "ÚZIS NR-04-78: Výkony u hlavní diagnózy E10 podle lékařských odborností (2021–2025)",
       "titleEn": "UZIS NR-04-78: Outpatient & Hospital Procedures for Primary ICD-10 E10 by Medical Specialty (2021–2025)",
+      "descriptionEn": "Annual billed healthcare procedure volumes, contacts, SZV points, distinct procedure codes, and single-code peak unique patients under primary ICD-10 diagnosis E10 across 14 verified medical specialties from UZIS CR NR-04-78 (2021 to 2025). Never sum patient counts across procedure codes; specialty 302 in Czech coding is pediatric neurology, not pediatric diabetology.",
       "rowCount": 70,
       "timeRange": "2021–2025",
+      "timeRangeEn": "2021–2025",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-78"
@@ -389,8 +439,10 @@
       "excelSheetName": "2.8 Hospitalizace v těhotenství",
       "titleCs": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace v těhotenství podle 4znakové diagnózy O24.0–O24.9 (2010–2025)",
       "titleEn": "UZIS NRHZS NR-04-40: Acute Pregnancy Diabetes Hospitalizations by 4-Character Subcode O24.0–O24.9 (2010–2025)",
+      "descriptionEn": "16-year series of acute inpatient hospitalization episodes in pregnancy, delivery, and puerperium by 4-character primary ICD-10 subcode O24.0 to O24.9 from UZIS CR NRHZS (NR-04-40, 2010 to 2025), separating pre-existing type 1 diabetes (O24.0), pre-existing type 2 diabetes (O24.1), and gestational diabetes (O24.4) by maternal age (< 30 vs. 30+) and surgical procedures under < 5 SDC.",
       "rowCount": 96,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-40"
@@ -402,8 +454,10 @@
       "excelSheetName": "2.9 Pacienti podle odborností",
       "titleCs": "ÚZIS NR-04-79: Unikátní pacienti s hlavní diagnózou E10 podle lékařských odborností (2010–2025)",
       "titleEn": "UZIS NR-04-79: Deduplicated Unique Patients with Primary ICD-10 E10 by Medical Specialty (2010–2025)",
+      "descriptionEn": "16-year series of exact deduplicated unique patients billed under primary ICD-10 diagnosis E10 in each of 30 verified Czech contracted medical specialties across 6 care groups from UZIS CR NRHZS NR-04-79 (2010 to 2025) under < 5 SDC. Never sum unique patients across specialties; long-term decline in specialty 103 reflects improved E10 vs. E11 coding specificity rather than falling type 1 diabetes prevalence.",
       "rowCount": 449,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-79",
@@ -417,8 +471,10 @@
       "excelSheetName": "2.10 Hospitalizace JIP a ARO",
       "titleCs": "ÚZIS NRIP NR-23-01: Hospitalizace E10 s intenzivní péčí na JIP a ARO (2010–2025)",
       "titleEn": "UZIS NRIP NR-23-01: E10 Hospitalizations with Intensive Care in ICU and ARO Units (2010–2025)",
+      "descriptionEn": "Annual acute ICD-10 E10 hospitalization episodes requiring at least one day in an ICU or ARO resuscitation unit from the Czech National Register of Intensive Care (UZIS CR NRIP NR-23-01, 2010 to 2025), reporting ICU, ARO, and combined pediatric/neonatal intensive-care bed days and mean intensive-care stay across 4 age bands under < 5 SDC.",
       "rowCount": 16,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-23-01"
@@ -430,8 +486,10 @@
       "excelSheetName": "2.11 Délka hospitalizace",
       "titleCs": "ÚZIS NRHZS NR-04-09: Akutní hospitalizace E10, ošetřovací dny a délka pobytu podle typu zařízení (2010–2025)",
       "titleEn": "UZIS NRHZS NR-04-09: Acute E10 Hospitalizations, Bed Days and Length of Stay by Hospital Type (2010–2025)",
+      "descriptionEn": "Annual acute ICD-10 E10 hospitalization episodes, standard-ward and ICU/ARO bed days, and mean hospital length of stay across all acute hospitals, university hospitals, and other inpatient facilities by 4 age bands from UZIS CR NRHZS (NR-04-09, 2010 to 2025) under < 5 SDC. Counts hospitalization episodes rather than unique patients; ICU days match NR-23-01.",
       "rowCount": 48,
       "timeRange": "2010–2025",
+      "timeRangeEn": "2010–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-09"
@@ -443,8 +501,10 @@
       "excelSheetName": "3.1 VZP katalog skupiny 05",
       "titleCs": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05)",
       "titleEn": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05)",
+      "descriptionEn": "Current VZP CR (General Health Insurance Company) Group 05 medical device reimbursement catalog on voucher, deterministically classified by 4-level statutory reimbursement groups (UHS). Includes pack size, tier-1 and tier-2 reimbursement, maximum statutory copayment (MFC minus UHR1, incl. 12% VAT), insurer medical-reviewer prior authorization (LIM1 = Z), statutory replacement cycle (UDO), and combined annual statutory reimbursement caps (UHS under Act No. 288/2025 Sb.). Non-diabetes infusion items (UHS 05.03.04.* and 05.03.05.08-12) are flagged as non_diabetes_infusion.",
       "rowCount": 465,
       "timeRange": "měsíčně (aktuální)",
+      "timeRangeEn": "monthly (current)",
       "sdcModeCs": "Katalog VZP (bez os. údajů)",
       "sourceIds": [
         "vzp-pzt-poukaz"
@@ -456,8 +516,10 @@
       "excelSheetName": "3.2 VZP historie změn",
       "titleCs": "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05)",
       "titleEn": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05)",
+      "descriptionEn": "Idempotent append-only history of monthly additions, removals, and field-level updates to watched Group 05 diabetes medical devices (CGM sensors, transmitters, insulin pumps, consumables, test strips, meters, pens, needles, and lancets) in the VZP CR PZT catalog, including prescribing limits, insurer medical-reviewer prior authorization (LIM1 = Z), pack sizes, and combined annual statutory reimbursement caps (UHS).",
       "rowCount": 24,
       "timeRange": "kumulativně (měsíčně)",
+      "timeRangeEn": "cumulative (monthly)",
       "sdcModeCs": "Katalog VZP (bez os. údajů)",
       "sourceIds": [
         "vzp-pzt-prev",
@@ -470,8 +532,10 @@
       "excelSheetName": "3.3 Úhrady pojišťoven",
       "titleCs": "ÚZIS NR-04-30: Roční úhrady (Kč) a balení diabetologických pomůcek podle 7 zdravotních pojišťoven (2021–2025)",
       "titleEn": "UZIS NR-04-30: Annual CZK Reimbursements & Packages of Diabetes Devices Across All 7 Czech Health Insurers (2021–2025)",
+      "descriptionEn": "Annual package volumes and total health insurer reimbursements in CZK incl. VAT of the year (uhrada_ZP) for Group 05 diabetes medical devices across all 7 Czech statutory health insurers (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP) from UZIS CR NR-04-30 (2021 to 2025). Covers all diagnoses including type 2 diabetes meters, test strips, and part of CGM; excludes non-diabetes infusion pumps and zero-CZK signal codes. Unlike unique patient counts, CZK totals and packages are additive.",
       "rowCount": 252,
       "timeRange": "2021–2025",
+      "timeRangeEn": "2021–2025",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (balení a Kč)",
       "sourceIds": [
         "uzis-nr-04-30",
@@ -488,8 +552,10 @@
       "excelSheetName": "3.4 Pomůcky podle věku",
       "titleCs": "ÚZIS NR-04-82: Diabetologické prostředky podle věkových skupin (2024–2026)",
       "titleEn": "UZIS NR-04-82: Diabetes Medical Devices by 10-Year Age Group (2024–2026)",
+      "descriptionEn": "Nationwide annual unique patient counts by 7-digit VZP Group 05 diabetes device code and 10-year NZIS age group from UZIS CR NR-04-82 regardless of diagnosis completion (excludes non-diabetes infusion pumps and accessories UHS 05.03.04.* and 05.03.05.08-12). Pediatric age groups (0-9, 10-19) are predominantly type 1 diabetes while adult groups also include type 2 diabetes; never sum unique patients across codes.",
       "rowCount": 7137,
       "timeRange": "2024–2026",
+      "timeRangeEn": "2024–2026",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-82",
@@ -505,8 +571,10 @@
       "excelSheetName": "3.5 Pomůcky čtvrtletně",
       "titleCs": "ÚZIS NR-04-82: Čtvrtletní vývoj CGM senzorů, pump a zásobníků podle věku (2024 Q1–2026 Q2)",
       "titleEn": "UZIS NR-04-82: Quarterly CGM Sensors, Insulin Pumps, and Consumables by Age (2024 Q1–2026 Q2)",
+      "descriptionEn": "Quarterly counts of unique insured patients (rok_ctvrtleti_kod_vek) for modern diabetes technologies (CGM/FGM sensors, transmitters, insulin pumps, and infusion sets/reservoirs) by 10-year NZIS age group from UZIS CR NR-04-82 for clean year-over-year quarter comparisons. Never sum unique patients across quarters or VZP codes.",
       "rowCount": 7605,
       "timeRange": "2024–2026",
+      "timeRangeEn": "2024–2026",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-82",
@@ -522,8 +590,10 @@
       "excelSheetName": "3.6 Pomůcky s dg. E10",
       "titleCs": "ÚZIS NR-04-82: Zdravotnické prostředky s explicitní diagnózou E10 (2024–2026)",
       "titleEn": "UZIS NR-04-82: Medical Devices with Explicit ICD-10 E10 Diagnosis (2024–2026)",
+      "descriptionEn": "Annual counts of unique insured patients with explicit ICD-10 E10 diagnosis billed for medical devices in UZIS CR NR-04-82 by 7-digit VZP code and document type, with historical translations for retired codes. Never sum unique patients across codes or E10 subcodes; years with max_quarter < 4 are provisional partial years.",
       "rowCount": 10935,
       "timeRange": "2024–2026",
+      "timeRangeEn": "2024–2026",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-82",
@@ -539,8 +609,10 @@
       "excelSheetName": "3.7 Pomůcky měsíčně",
       "titleCs": "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
       "titleEn": "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)",
+      "descriptionEn": "Monthly time series of Group 05 diabetes device packages and CZK reimbursements capturing seasonal patterns (January peaks after annual UHS cap resets and late-year declines) and legislative breaks (Act No. 288/2025 Sb.). Combines two separate series that must never be summed together: nationwide all-diagnosis claims across all 7 insurers from UZIS CR NR-04-30 (2021 to 2025) and explicit ICD-10 E10 pump and CGM claims from UZIS CR NR-04-68 (2025 to 2026) with < 5 patients / < 3 prescribing providers SDC.",
       "rowCount": 503,
       "timeRange": "2021–2026",
+      "timeRangeEn": "2021–2026",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-30",
@@ -558,8 +630,10 @@
       "excelSheetName": "4.1 Glukagon a inzuliny",
       "titleCs": "ÚZIS NR-04-80: Záchranný glukagon (nosní vs. injekční) a inzuliny podle přípravku a věku (2024–2026)",
       "titleEn": "UZIS NR-04-80: Rescue Glucagon (Nasal vs. Injectable) & Insulins by Brand and Age Group (2024–2026)",
+      "descriptionEn": "Population-wide annual unique patient counts by exact medicinal product brand and 10-year NZIS age group from UZIS CR NR-04-80 (rok_nazev_vek, avoiding the 84.5% missing-diagnosis bias on eRecept claims). Separates rescue nasal glucagon (Baqsimi) vs. injectable glucagon (GlucaGen), ultra-rapid prandial insulin analogs (Fiasp, Lyumjev), and second-generation basal analogs (Toujeo, Tresiba); never sum across brands and treat years with max_quarter < 4 as provisional partial years.",
       "rowCount": 1111,
       "timeRange": "2024–2026",
+      "timeRangeEn": "2024–2026",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-80",
@@ -572,8 +646,10 @@
       "excelSheetName": "4.2 Inzuliny podle věku",
       "titleCs": "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon podle ATC a věkových skupin (2024–2026)",
       "titleEn": "UZIS NR-04-80: Insulins (A10A) & Glucagon by ATC and Age Group (2024–2026)",
+      "descriptionEn": "Nationwide annual unique patient counts by WHO ATC insulin or glucagon group (A10A*, H04AA01) and 10-year NZIS age group from UZIS CR NR-04-80 regardless of diagnosis completion. Because one patient commonly combines basal (A10AE) and bolus (A10AB) insulin, never sum unique patients across ATC groups.",
       "rowCount": 415,
       "timeRange": "2024–2026",
+      "timeRangeEn": "2024–2026",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-80",
@@ -586,8 +662,10 @@
       "excelSheetName": "4.3 Inzuliny s dg. E10",
       "titleCs": "ÚZIS NR-04-80: Inzuliny (A10A) a glukagon (H04AA01) s diagnózou E10 (2024–2026)",
       "titleEn": "UZIS NR-04-80: Insulins (A10A) & Glucagon (H04AA01) with Explicit E10 (2024–2026)",
+      "descriptionEn": "Annual counts of unique insured patients with explicit ICD-10 E10 diagnosis by medicinal product name, WHO ATC group (A10A* insulins and H04AA01 glucagon), and billing document type from UZIS CR NR-04-80. Diagnoses are frequently blank on prescriptions (document 10); never sum unique patients across products or ATC groups.",
       "rowCount": 944,
       "timeRange": "2024–2026",
+      "timeRangeEn": "2024–2026",
       "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-80",
@@ -600,8 +678,10 @@
       "excelSheetName": "5.1 Pracoviště podle krajů",
       "titleCs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR",
       "titleEn": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region",
+      "descriptionEn": "Counts of unique registered care sites offering adult or pediatric endocrinology and diabetology across all 14 Czech NUTS-3 regions from UZIS CR NRPZS (NR-01-06), excluding pharmacies, standalone labs, spas, long-term care, and physiotherapy. Counts registered care sites rather than full-time equivalent (FTE) capacity or insurer contracts; adult + pediatric minus both equals total_sites.",
       "rowCount": 14,
       "timeRange": "aktuální snímek",
+      "timeRangeEn": "current snapshot",
       "sdcModeCs": "Součty pracovišť NRPZS",
       "sourceIds": [
         "uzis-nr-01-06",
@@ -614,8 +694,10 @@
       "excelSheetName": "5.2 Pracoviště podle okresů",
       "titleCs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště po 77 okresech ČR (LAU-1)",
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Sites Across All 77 Czech Districts (LAU-1)",
+      "descriptionEn": "Counts of unique registered adult and pediatric diabetology care sites across all 77 official Czech LAU-1 districts from UZIS CR NRPZS (NR-01-06), joinable 1:1 to t1d-ndr-by-district via district_code. A zero in paediatric_diabetology_sites does not imply absence of pediatric care because some centers are registered under general pediatrics plus diabetology and families commute to regional centers.",
       "rowCount": 77,
       "timeRange": "aktuální snímek",
+      "timeRangeEn": "current snapshot",
       "sdcModeCs": "Součty pracovišť NRPZS",
       "sourceIds": [
         "uzis-nr-01-06"
@@ -627,8 +709,10 @@
       "excelSheetName": "5.3 Seznam pracovišť",
       "titleCs": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
+      "descriptionEn": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
       "rowCount": 593,
       "timeRange": "aktuální snímek",
+      "timeRangeEn": "current snapshot",
       "sdcModeCs": "Institucionální (GDPR čl. 6/1f)",
       "sourceIds": [
         "uzis-nr-01-06"
@@ -640,8 +724,10 @@
       "excelSheetName": "5.4 Dojíždění, okresy",
       "titleCs": "ÚZIS NR-04-46: Dojíždění pacientů mimo okres bydliště pro předepsání CGM a inzulinových pump (77 okresů, 2021–2025)",
       "titleEn": "UZIS NR-04-46: Cross-District Patient Commuting for CGM Sensor & Insulin Pump Prescriptions (77 Districts, 2021–2025)",
+      "descriptionEn": "Cross-district and inter-regional patient commuting shares for CGM/FGM sensor and insulin pump prescriptions across all 77 Czech LAU-1 districts from UZIS CR NR-04-46 (2021 to 2025), computed from additive dispensed package volumes across all 7 insurers together with top destination districts and out-of-district dispensing shares under < 5 packages primary and complementary SDC.",
       "rowCount": 770,
       "timeRange": "2021–2025",
+      "timeRangeEn": "2021–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-46",
@@ -658,8 +744,10 @@
       "excelSheetName": "5.5 Preskripce podle krajů",
       "titleCs": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle kraje předepisujícího (od 2025)",
       "titleEn": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Region of the Prescriber (2025 onwards)",
+      "descriptionEn": "Insured person-months, package volumes, and CZK reimbursements for insulin pumps, pump consumables, CGM/FGM sensors, and transmitters billed under ICD-10 E10 by Czech NUTS-3 region of the prescribing provider (mapped via NRPZS ICO) and age group (0-19 vs. 20+) from UZIS CR NR-04-68 (2025 onwards). Region reflects prescriber location rather than patient residence; compare mean_monthly_persons for provisional partial years and note < 5 peak-month patients / < 3 prescribing providers ICO SDC.",
       "rowCount": 250,
       "timeRange": "2025–2026",
+      "timeRangeEn": "2025–2026",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-68",
@@ -677,8 +765,10 @@
       "excelSheetName": "5.6 Preskripce podle pracovišť",
       "titleCs": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle typu předepisujícího pracoviště (od 2025)",
       "titleEn": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards)",
+      "descriptionEn": "Nationwide insured person-months, package volumes, and CZK reimbursements for insulin pumps and CGM devices billed under ICD-10 E10 stratified by prescribing care-site category (accredited CDS Diabetes Center providers, other diabetology 103, other pediatrics 301, and other specialties) and age group (0-19 vs. 20+) from UZIS CR NR-04-68 (2025 onwards), protected under < 5 peak-month patients and < 3 prescribing providers ICO SDC.",
       "rowCount": 57,
       "timeRange": "2025–2026",
+      "timeRangeEn": "2025–2026",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-68",
@@ -696,8 +786,10 @@
       "excelSheetName": "5.7 Sítě ČDS podle krajů",
       "titleCs": "ČDS ČLS JEP + ÚZIS NRPZS NR-01-06: Garantované specializované sítě v diabetologii podle krajů ČR",
       "titleEn": "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region",
+      "descriptionEn": "Regional counts across all 14 Czech NUTS-3 regions of the five specialized care networks guaranteed by the Czech Diabetes Society (CDS) matched to UZIS CR NRPZS (NR-01-06): accredited Diabetes Centers (20 adult and 6 tertiary pediatric VSPC), podiatry clinics (45), education sites (46), psychology support sites (29, including 7 pediatric), and extended dietitian clinics (11, joint CDS and VZP CR program).",
       "rowCount": 14,
       "timeRange": "aktuální snímek",
+      "timeRangeEn": "current snapshot",
       "sdcModeCs": "Součty pracovišť NRPZS + ČDS",
       "sourceIds": [
         "uzis-nr-01-06"
@@ -709,8 +801,10 @@
       "excelSheetName": "6.1 SÚKL inzulin, kraje",
       "titleCs": "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
       "titleEn": "SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards)",
+      "descriptionEn": "Monthly community pharmacy eRecept dispensing volumes (packages, not unique patients) of insulins (WHO ATC A10A) across all 14 Czech NUTS-3 regions and Czechia nationwide by WHO ATC insulin group and container type (pen, cartridge, vial, other) from SUKL (State Institute for Drug Control) eRecept and DLP (2018 onwards). Covers all insulin users across diabetes types; partial current years cannot be summed directly against full 12-month years; protected under < 5 packages SDC.",
       "rowCount": 16905,
       "timeRange": "2018–2026",
+      "timeRangeEn": "2018–2026",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "sukl-erecept-vydej",
@@ -723,8 +817,10 @@
       "excelSheetName": "6.2 SÚKL glukagon, kraje",
       "titleCs": "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
       "titleEn": "SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards)",
+      "descriptionEn": "Annual community pharmacy eRecept dispensing volumes (packages, not unique patients or severe hypoglycemia episodes) of rescue glucagon (WHO ATC H04AA) across all 14 Czech NUTS-3 regions and Czechia nationwide split by formulation (injection vs. nasal) from SUKL eRecept and DLP (2018 onwards). Includes months_covered to flag provisional partial years and applies < 5 packages primary and complementary SDC.",
       "rowCount": 240,
       "timeRange": "2018–2026",
+      "timeRangeEn": "2018–2026",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "sukl-erecept-vydej",

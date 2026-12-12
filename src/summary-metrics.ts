@@ -4,6 +4,7 @@
 // never require manual edits across 10 documentation and web files.
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { formatTimeRangeEn } from "./llms-txt.ts";
 import { DATASET_SCHEMAS, type DatasetSpec } from "./schemas.ts";
 import { formatMarkdownTable } from "./text-format.ts";
 import { EXCEL_SUPPORT_SHEET_NAMES, OVERVIEW_EXCEL_DATASETS } from "./xlsx-export.ts";
@@ -53,8 +54,10 @@ export type DatasetCatalogEntry = {
   excelSheetName: string;
   titleCs: string;
   titleEn: string;
+  descriptionEn: string;
   rowCount: number;
   timeRange: string;
+  timeRangeEn: string;
   sdcModeCs: string;
   sourceIds: string[];
 };
@@ -317,8 +320,10 @@ export async function collectSummaryMetrics(rootDir: string): Promise<SummaryMet
       excelSheetName: spec.excelSheetName,
       titleCs: spec.titleCs,
       titleEn: spec.titleEn,
+      descriptionEn: spec.descriptionEn,
       rowCount: rows.length,
       timeRange,
+      timeRangeEn: formatTimeRangeEn(timeRange),
       sdcModeCs: classifySdcModeCs(spec),
       sourceIds: [...spec.sourceIds],
     });

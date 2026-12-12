@@ -347,6 +347,7 @@ async function main() {
         "primary_key",
         "foreign_key",
         "description_cs",
+        "description_en",
         "source_ids",
       ],
       buildCodebookRows(entries.map((e) => e.spec))
@@ -354,7 +355,7 @@ async function main() {
   );
   await writeFile(
     path.join(OUT_DIR, "codelists.csv"),
-    toCsv(["codelist", "code", "label_cs"], buildCodelistRows())
+    toCsv(["codelist", "code", "label_cs", "label_en"], buildCodelistRows())
   );
 
   // Verifiable SHA256SUMS for all published artifacts in data/

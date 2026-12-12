@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NDR NR-18-01: Nasazení senzoru a pumpy v roce prvního záznamu u dívek a chlapců 0–19 let (2013–2025)",
-  "dc:description": "Tabulka t1d-ndr-onset-adoption rozdělená na dívky a chlapce: nově zachycené děti a dospívající 0–19 let čistě na inzulinu a podíl se senzorem, rtCGM, pumpou a pumpou + rtCGM (proxy AID) v roce prvního záznamu (Y0) a v následujícím roce (Y+1). Řádky sex = all se přesně shodují s t1d-ndr-onset-adoption. Pohlaví je pohlaví uvedené v záznamu roku Y0. Ročník nově zachycených dětí má jen několik set osob, takže po rozdělení na pohlaví bývají malé hlavně počty s pumpou nebo pumpou + rtCGM v roce Y0; takové buňky jsou skryté u obou pohlaví. Pro poslední rok (2025) jsou sloupce Y+1 prázdné i v řádku all, protože navazující rok 2026 ještě není uzavřen; nejde o potlačení. Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění; registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Ochrana malých buněk jako v t1d-ndr-trends-by-sex.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NDR NR-18-01: Nasazení senzoru a pumpy v roce prvního záznamu u dívek a chlapců 0–19 let (2013–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NDR NR-18-01: Sensor & Pump Adoption in Year of First NDR Record by Sex (Youth 0–19, 2013–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Tabulka t1d-ndr-onset-adoption rozdělená na dívky a chlapce: nově zachycené děti a dospívající 0–19 let čistě na inzulinu a podíl se senzorem, rtCGM, pumpou a pumpou + rtCGM (proxy AID) v roce prvního záznamu (Y0) a v následujícím roce (Y+1). Řádky sex = all se přesně shodují s t1d-ndr-onset-adoption. Pohlaví je pohlaví uvedené v záznamu roku Y0. Ročník nově zachycených dětí má jen několik set osob, takže po rozdělení na pohlaví bývají malé hlavně počty s pumpou nebo pumpou + rtCGM v roce Y0; takové buňky jsou skryté u obou pohlaví. Pro poslední rok (2025) jsou sloupce Y+1 prázdné i v řádku all, protože navazující rok 2026 ještě není uzavřen; nejde o potlačení. Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění; registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Ochrana malých buněk jako v t1d-ndr-trends-by-sex.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Sex-stratified companion to t1d-ndr-onset-adoption from UZIS CR NR-18-01 (2013 to 2025) comparing newly recorded insulin-only girls and boys aged 0 to 19 years for Y0 and Y+1 sensor, rtCGM, pump, and AID-proxy adoption with paired < 5 SDC (Y+1 columns empty for 2025 as not yet observable).",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
@@ -44,119 +62,272 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok prvního výskytu v NDR (2013–2025)"
+        "dc:description": [
+          {
+            "@value": "Rok prvního výskytu v NDR (2013–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of first NDR record (2013 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "sex",
         "titles": "sex",
         "datatype": "string",
         "required": true,
-        "dc:description": "Pohlaví (all = celkem, male = chlapci, female = dívky)"
+        "dc:description": [
+          {
+            "@value": "Pohlaví (all = celkem, male = chlapci, female = dívky)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Sex stratum: all, male (boys), or female (girls).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytá aspoň jedna metrika, primary = skrytý celý řádek; příznak záměrně nerozlišuje primární a sekundární ochranu"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skrytá aspoň jedna metrika, primary = skrytý celý řádek; příznak záměrně nerozlišuje primární a sekundární ochranu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "new_patients",
         "titles": "new_patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Nově zachycené děti 0–19 let čistě na inzulinu v roce Y0, po 3letém očistném okně 2010–2012 (jmenovatel podílů Y0)"
+        "dc:description": [
+          {
+            "@value": "Nově zachycené děti 0–19 let čistě na inzulinu v roce Y0, po 3letém očistném okně 2010–2012 (jmenovatel podílů Y0)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded children and adolescents aged 0 to 19 years on insulin monotherapy in year Y0 after the 3-year washout window 2010 to 2012 (Y0 share denominator; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_sensor_y0",
         "titles": "with_sensor_y0",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Nově zachycené děti s jakýmkoliv senzorem (rtCGM/FGM) už v roce záchytu Y0"
+        "dc:description": [
+          {
+            "@value": "Nově zachycené děti s jakýmkoliv senzorem (rtCGM/FGM) už v roce záchytu Y0",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded children and adolescents aged 0 to 19 years with any reimbursed CGM or FGM sensor in entry year Y0 (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_cgm_y0",
         "titles": "with_cgm_y0",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Nově zachycené děti s rtCGM už v roce záchytu Y0"
+        "dc:description": [
+          {
+            "@value": "Nově zachycené děti s rtCGM už v roce záchytu Y0",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded children and adolescents aged 0 to 19 years with reimbursed rtCGM in their entry year Y0 (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_fgm_y0",
         "titles": "with_fgm_y0",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Nově zachycené děti s FGM už v roce záchytu Y0"
+        "dc:description": [
+          {
+            "@value": "Nově zachycené děti s FGM už v roce záchytu Y0",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded children and adolescents aged 0 to 19 years with reimbursed FGM in their entry year Y0 (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_pump_y0",
         "titles": "with_pump_y0",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Nově zachycené děti s inzulinovou pumpou už v roce záchytu Y0"
+        "dc:description": [
+          {
+            "@value": "Nově zachycené děti s inzulinovou pumpou už v roce záchytu Y0",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded children and adolescents aged 0 to 19 years with a reimbursed insulin pump in entry year Y0 (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_pump_and_cgm_y0",
         "titles": "with_pump_and_cgm_y0",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Nově zachycené děti s pumpou + rtCGM (proxy AID) už v roce záchytu Y0"
+        "dc:description": [
+          {
+            "@value": "Nově zachycené děti s pumpou + rtCGM (proxy AID) už v roce záchytu Y0",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded children and adolescents aged 0 to 19 years using both an insulin pump and rtCGM (AID proxy) in their entry year Y0 (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_sensor_y0",
         "titles": "pct_sensor_y0",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl se senzorem v roce Y0 (%, jmenovatel new_patients)"
+        "dc:description": [
+          {
+            "@value": "Podíl se senzorem v roce Y0 (%, jmenovatel new_patients)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with any reimbursed CGM or FGM sensor in the year of first NDR record Y0 (%, denominator new_patients).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_cgm_y0",
         "titles": "pct_cgm_y0",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s rtCGM v roce Y0 (%, jmenovatel new_patients)"
+        "dc:description": [
+          {
+            "@value": "Podíl s rtCGM v roce Y0 (%, jmenovatel new_patients)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with a reimbursed rtCGM sensor in the year of first NDR record Y0 (%, denominator new_patients).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump_y0",
         "titles": "pct_pump_y0",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s pumpou v roce Y0 (%, jmenovatel new_patients)"
+        "dc:description": [
+          {
+            "@value": "Podíl s pumpou v roce Y0 (%, jmenovatel new_patients)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with a reimbursed insulin pump in the year of first NDR record Y0 (%, denominator new_patients).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump_and_cgm_y0",
         "titles": "pct_pump_and_cgm_y0",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s pumpou + rtCGM (proxy AID) v roce Y0 (%, jmenovatel new_patients)"
+        "dc:description": [
+          {
+            "@value": "Podíl s pumpou + rtCGM (proxy AID) v roce Y0 (%, jmenovatel new_patients)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with both an insulin pump and rtCGM (AID proxy) in year Y0 (%, denominator new_patients).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "observed_y1",
         "titles": "observed_y1",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Počet dětí z daného ročníku sledovaných v NDR v následujícím roce Y+1"
+        "dc:description": [
+          {
+            "@value": "Počet dětí z daného ročníku sledovaných v NDR v následujícím roce Y+1",
+            "@language": "cs"
+          },
+          {
+            "@value": "Children and adolescents from the entry-year cohort observed in NDR in the following year Y+1 (conditional Y+1 share denominator; empty when suppressed or not yet observable).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_sensor_y1",
         "titles": "pct_sensor_y1",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl se senzorem v roce Y+1 (%, jmenovatel observed_y1)"
+        "dc:description": [
+          {
+            "@value": "Podíl se senzorem v roce Y+1 (%, jmenovatel observed_y1)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with any reimbursed CGM or FGM sensor in the following year Y+1 (%, conditional denominator observed_y1).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump_y1",
         "titles": "pct_pump_y1",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s pumpou v roce Y+1 (%, jmenovatel observed_y1)"
+        "dc:description": [
+          {
+            "@value": "Podíl s pumpou v roce Y+1 (%, jmenovatel observed_y1)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with a reimbursed insulin pump in the following year Y+1 (%, conditional denominator observed_y1).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump_and_cgm_y1",
         "titles": "pct_pump_and_cgm_y1",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s pumpou + rtCGM (proxy AID) v roce Y+1 (%, jmenovatel observed_y1)"
+        "dc:description": [
+          {
+            "@value": "Podíl s pumpou + rtCGM (proxy AID) v roce Y+1 (%, jmenovatel observed_y1)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with both an insulin pump and rtCGM (AID proxy) in the following year Y+1 (%, conditional denominator observed_y1).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

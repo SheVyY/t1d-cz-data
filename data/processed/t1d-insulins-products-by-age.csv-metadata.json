@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NR-04-80: Záchranný glukagon (nosní vs. injekční) a inzuliny podle přípravku a věku (2024–2026)",
-  "dc:description": "Celopopulační roční počty unikátních pojištěnců podle přesného názvu přípravku a 10leté věkové skupiny (sloupec rok_nazev_vek, bez zkreslení 84,5 % chybějících diagnóz na eReceptech): rozlišuje nosní glukagon (Baqsimi) vs. injekční (GlucaGen), ultra-rychlá prandiální analoga (Fiasp, Lyumjev) a 2. generaci bazálů (Toujeo, Tresiba). METODIKA ÚZIS: Jeden pacient může během roku přejít mezi přípravky nebo kombinovat bazální a bolusový inzulin; hodnoty unique_patients_name_year NIKDY nesčítejte napříč přípravky ani řádky. Roky s max_quarter < 4 (2026 Q1–Q2) jsou předběžné a zejména u glukagonu (preskripce po 1–2 letech) nelze půlrok přímo srovnávat s celým rokem.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-80: Záchranný glukagon (nosní vs. injekční) a inzuliny podle přípravku a věku (2024–2026)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-80: Rescue Glucagon (Nasal vs. Injectable) & Insulins by Brand and Age Group (2024–2026)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Celopopulační roční počty unikátních pojištěnců podle přesného názvu přípravku a 10leté věkové skupiny (sloupec rok_nazev_vek, bez zkreslení 84,5 % chybějících diagnóz na eReceptech): rozlišuje nosní glukagon (Baqsimi) vs. injekční (GlucaGen), ultra-rychlá prandiální analoga (Fiasp, Lyumjev) a 2. generaci bazálů (Toujeo, Tresiba). METODIKA ÚZIS: Jeden pacient může během roku přejít mezi přípravky nebo kombinovat bazální a bolusový inzulin; hodnoty unique_patients_name_year NIKDY nesčítejte napříč přípravky ani řádky. Roky s max_quarter < 4 (2026 Q1–Q2) jsou předběžné a zejména u glukagonu (preskripce po 1–2 letech) nelze půlrok přímo srovnávat s celým rokem.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Population-wide annual unique patient counts by exact medicinal product brand and 10-year NZIS age group from UZIS CR NR-04-80 (rok_nazev_vek, avoiding the 84.5% missing-diagnosis bias on eRecept claims). Separates rescue nasal glucagon (Baqsimi) vs. injectable glucagon (GlucaGen), ultra-rapid prandial insulin analogs (Fiasp, Lyumjev), and second-generation basal analogs (Toujeo, Tresiba); never sum across brands and treat years with max_quarter < 4 as provisional partial years.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz"
@@ -49,70 +67,160 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Kalendářní rok"
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "max_quarter",
         "titles": "max_quarter",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Nejvyšší uzavřené čtvrtletí (1–4)"
+        "dc:description": [
+          {
+            "@value": "Nejvyšší uzavřené čtvrtletí (1–4)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Highest closed calendar quarter included in the reference year (1 to 4).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "provisional",
         "titles": "provisional",
         "datatype": "boolean",
         "required": true,
-        "dc:description": "Předběžný neúplný rok"
+        "dc:description": [
+          {
+            "@value": "Předběžný neúplný rok",
+            "@language": "cs"
+          },
+          {
+            "@value": "True when the calendar year is a provisional partial year without all quarters or months closed.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "atc",
         "titles": "atc",
         "datatype": "string",
         "required": true,
-        "dc:description": "ATC kód (A10A* nebo H04AA01)"
+        "dc:description": [
+          {
+            "@value": "ATC kód (A10A* nebo H04AA01)",
+            "@language": "cs"
+          },
+          {
+            "@value": "WHO ATC medication code (A10A* insulins or H04AA01 glucagon).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "substance_name",
         "titles": "substance_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Účinná látka dle WHO ATC / SÚKL"
+        "dc:description": [
+          {
+            "@value": "Účinná látka dle WHO ATC / SÚKL",
+            "@language": "cs"
+          },
+          {
+            "@value": "Active pharmaceutical substance name from WHO ATC / SUKL (for example insulin aspart, glucagon).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "product_class",
         "titles": "product_class",
         "datatype": "string",
         "required": true,
-        "dc:description": "Klinická třída přípravku (glucagon_nasal, glucagon_injectable, ultrarapid_bolus, standard_rapid_bolus, second_gen_basal, first_gen_basal, human_or_premix, basal_glp1_combo)"
+        "dc:description": [
+          {
+            "@value": "Klinická třída přípravku (glucagon_nasal, glucagon_injectable, ultrarapid_bolus, standard_rapid_bolus, second_gen_basal, first_gen_basal, human_or_premix, basal_glp1_combo)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Clinical product class from codelist insulin_product_class (glucagon_nasal, glucagon_injectable, ultrarapid_bolus, standard_rapid_bolus, second_gen_basal, first_gen_basal, human_or_premix, basal_glp1_combo).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "medicine_name",
         "titles": "medicine_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název léčivého přípravku dle SÚKL / ÚZIS (např. BAQSIMI, GLUCAGEN HYPOKIT, FIASP FLEXTOUCH)"
+        "dc:description": [
+          {
+            "@value": "Název léčivého přípravku dle SÚKL / ÚZIS (např. BAQSIMI, GLUCAGEN HYPOKIT, FIASP FLEXTOUCH)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Medicinal product name from SUKL / UZIS CR (for example BAQSIMI, GLUCAGEN HYPOKIT, FIASP FLEXTOUCH).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_group_code",
         "titles": "age_group_code",
         "datatype": "integer",
         "required": true,
-        "dc:description": "8místný kód věkové skupiny NZIS"
+        "dc:description": [
+          {
+            "@value": "8místný kód věkové skupiny NZIS",
+            "@language": "cs"
+          },
+          {
+            "@value": "8-digit NZIS 10-year age group code (for example 66000009 = 0 to 9 years).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_group",
         "titles": "age_group",
         "datatype": "string",
         "required": true,
-        "dc:description": "Čitelný štítek 10leté věkové skupiny"
+        "dc:description": [
+          {
+            "@value": "Čitelný štítek 10leté věkové skupiny",
+            "@language": "cs"
+          },
+          {
+            "@value": "Human-readable 10-year NZIS age group label (for example 0-9, 10-19).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "unique_patients_name_year",
         "titles": "unique_patients_name_year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Unikátní pacienti v roce pro daný název přípravku a věk (rok_nazev_vek; nesčítat!)"
+        "dc:description": [
+          {
+            "@value": "Unikátní pacienti v roce pro daný název přípravku a věk (rok_nazev_vek; nesčítat!)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients in the calendar year for the medicinal product name and 10-year age group (rok_nazev_vek; never sum across products or rows).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

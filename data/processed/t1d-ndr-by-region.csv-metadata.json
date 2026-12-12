@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NDR NR-18-01: Krajské využívání CGM/FGM a pump v ČR (2010–2025)",
-  "dc:description": "Podíly pacientů se senzory CGM/FGM a inzulinovými pumpami napříč 14 kraji ČR pro mládež 0–19 let a čistě inzulinové kohorty. Kraj odpovídá kraji bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno).",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NDR NR-18-01: Krajské využívání CGM/FGM a pump v ČR (2010–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Podíly pacientů se senzory CGM/FGM a inzulinovými pumpami napříč 14 kraji ČR pro mládež 0–19 let a čistě inzulinové kohorty. Kraj odpovídá kraji bydliště pacienta (CZ010–CZ080; CZ099 = neuvedeno).",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual regional prevalence and reimbursed CGM/FGM sensor and insulin pump shares with 95% Wilson confidence intervals across all 14 Czech NUTS-3 regions (plus CZ099 unknown residence) from UZIS CR NR-18-01 (2010 to 2025) for youth aged 0 to 19 and insulin-only proxy cohorts under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
@@ -45,112 +63,256 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Hodnocený rok"
+        "dc:description": [
+          {
+            "@value": "Hodnocený rok",
+            "@language": "cs"
+          },
+          {
+            "@value": "Reference calendar year (2010 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_code",
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje bydliště"
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje bydliště",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code of patient residence (CZ010 to CZ080; CZ099 = unknown or outside Czechia).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_name",
         "titles": "region_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název kraje"
+        "dc:description": [
+          {
+            "@value": "Název kraje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Official Czech NUTS-3 region name.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "cohort",
         "titles": "cohort",
         "datatype": "string",
         "required": true,
-        "dc:description": "Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all)"
+        "dc:description": [
+          {
+            "@value": "Kohorta (youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, insulin_only_all)",
+            "@language": "cs"
+          },
+          {
+            "@value": "NDR register cohort: youth_0_19_insulin_only, youth_0_19, insulin_only_0_39, or insulin_only_all.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu"
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (<5): none, partial (potlačena dílčí metrika), primary (potlačen celý řádek); veřejný příznak záměrně nerozlišuje primární vs. sekundární ochranu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "patients",
         "titles": "patients",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Počet pacientů v kraji a kohortě (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Počet pacientů v kraji a kohortě (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Unique patients in the given year and cohort (share denominator; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_pump",
         "titles": "with_pump",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s pumpou (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s pumpou (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed insulin pump or pump consumables (DM_prostredky_IP; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_cgm",
         "titles": "with_cgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s CGM (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s CGM (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed real-time CGM (rtCGM) sensor (DM_prostredky_CGM; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_fgm",
         "titles": "with_fgm",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s FGM (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s FGM (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with a reimbursed flash glucose monitoring (FGM / isCGM) sensor (DM_prostredky_FGM; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_any_sensor",
         "titles": "with_any_sensor",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Pacienti s CGM nebo FGM (prázdné při <5)"
+        "dc:description": [
+          {
+            "@value": "Pacienti s CGM nebo FGM (prázdné při <5)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients with any reimbursed CGM or FGM glucose sensor in the calendar year (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump",
         "titles": "pct_pump",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl pacientů s pumpou (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl pacientů s pumpou (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients with a reimbursed insulin pump or pump consumables (%, denominator patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_any_sensor",
         "titles": "pct_any_sensor",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl pacientů se senzorem (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl pacientů se senzorem (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of patients with any reimbursed CGM or FGM glucose sensor (%, denominator patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump_ci_low",
         "titles": "pct_pump_ci_low",
         "datatype": "number",
         "required": false,
-        "dc:description": "Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%)"
+        "dc:description": [
+          {
+            "@value": "Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Lower bound of the 95% Wilson confidence interval for the insulin pump share pct_pump (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump_ci_high",
         "titles": "pct_pump_ci_high",
         "datatype": "number",
         "required": false,
-        "dc:description": "Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%)"
+        "dc:description": [
+          {
+            "@value": "Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl pump (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Upper bound of the 95% Wilson confidence interval for the insulin pump share pct_pump (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "cgm_share_ci_low",
         "titles": "cgm_share_ci_low",
         "datatype": "number",
         "required": false,
-        "dc:description": "Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)"
+        "dc:description": [
+          {
+            "@value": "Dolní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Lower bound of the 95% Wilson confidence interval for the combined CGM/FGM sensor share pct_any_sensor (%).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "cgm_share_ci_high",
         "titles": "cgm_share_ci_high",
         "datatype": "number",
         "required": false,
-        "dc:description": "Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)"
+        "dc:description": [
+          {
+            "@value": "Horní mez 95% Wilsonova intervalu spolehlivosti pro podíl libovolného senzoru pct_any_sensor (rtCGM + FGM dohromady, %)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Upper bound of the 95% Wilson confidence interval for the combined CGM/FGM sensor share pct_any_sensor (%).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

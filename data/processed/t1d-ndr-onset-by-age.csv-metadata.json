@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
-  "dc:description": "Sloučené 10leté okno (2015–2024 po 5letém očistném období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes. Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i sourozenecké pohlaví jsou chráněny pod < 5 SDC.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Sloučené 10leté okno (2015–2024 po 5letém očistném období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes. Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i sourozenecké pohlaví jsou chráněny pod < 5 SDC.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Pooled 10-year first-record window (2015 to 2024 after a 5-year washout 2010 to 2014 per NZIP 1768) showing age distribution at first insulin-only NDR record across twelve 5-year bands (0-4 through 55-59) by sex from UZIS CR NR-18-01. Separates initial Y0 entries from persistent Y0+Y+1 insulin-only patients to filter out transient gestational diabetes among women aged 25 to 39 under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
@@ -45,84 +63,192 @@
         "titles": "window",
         "datatype": "string",
         "required": true,
-        "dc:description": "Sloučené okno prvního záznamu (např. 2015-2024)"
+        "dc:description": [
+          {
+            "@value": "Sloučené okno prvního záznamu (např. 2015-2024)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Pooled multi-year first-record window (for example 2015-2024).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_band",
         "titles": "age_band",
         "datatype": "string",
         "required": true,
-        "dc:description": "5leté věkové pásmo při prvním záznamu (0-4 až 55-59)"
+        "dc:description": [
+          {
+            "@value": "5leté věkové pásmo při prvním záznamu (0-4 až 55-59)",
+            "@language": "cs"
+          },
+          {
+            "@value": "5-year age band at first NDR record (0-4 through 55-59).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "sex",
         "titles": "sex",
         "datatype": "string",
         "required": true,
-        "dc:description": "Pohlaví (all = celkem, male = muži, female = ženy)"
+        "dc:description": [
+          {
+            "@value": "Pohlaví (all = celkem, male = muži, female = ženy)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Sex stratum: all, male, or female.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "new_patients_y0",
         "titles": "new_patients_y0",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Nově zachycené osoby čistě na inzulinu v roce Y0 (u žen 20–39 zahrnuje i přechodný GDM); první záznam v registru nejdřív v roce 2015, po 5letém očistném okně 2010–2014 (NZIP 1768). Dětská tabulka t1d-ndr-onset-adoption začíná už rokem 2013, protože dítě na inzulinu z registru na roky nevypadává"
+        "dc:description": [
+          {
+            "@value": "Nově zachycené osoby čistě na inzulinu v roce Y0 (u žen 20–39 zahrnuje i přechodný GDM); první záznam v registru nejdřív v roce 2015, po 5letém očistném okně 2010–2014 (NZIP 1768). Dětská tabulka t1d-ndr-onset-adoption začíná už rokem 2013, protože dítě na inzulinu z registru na roky nevypadává",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded insulin-only patients in year Y0 after the 5-year washout window 2010 to 2014 per NZIP 1768 (includes transient gestational diabetes among women aged 20 to 39; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "persistent_y0_y1",
         "titles": "persistent_y0_y1",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Osoby, které zůstaly čistě na inzulinu i v roce Y+1 (čistší odhad trvalého T1D bez přechodného GDM)"
+        "dc:description": [
+          {
+            "@value": "Osoby, které zůstaly čistě na inzulinu i v roce Y+1 (čistší odhad trvalého T1D bez přechodného GDM)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patients remaining on insulin monotherapy in both year Y0 and year Y+1 (filters out transient gestational diabetes; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "annual_avg_persistent",
         "titles": "annual_avg_persistent",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrný roční počet trvale čistě inzulinových nových záchytů v okně"
+        "dc:description": [
+          {
+            "@value": "Průměrný roční počet trvale čistě inzulinových nových záchytů v okně",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean annual count of persistent insulin-only new entries across the multi-year observation window (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "share_of_0_39_persistent_pct",
         "titles": "share_of_0_39_persistent_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl věkového pásma ze všech trvalých čistě inzulinových záchytů 0–39 let (%; null pro 40+)"
+        "dc:description": [
+          {
+            "@value": "Podíl věkového pásma ze všech trvalých čistě inzulinových záchytů 0–39 let (%; null pro 40+)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the 5-year age band among all persistent insulin-only new entries aged 0 to 39 years (%; null for ages 40+).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_sensor_y0",
         "titles": "with_sensor_y0",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Osoby se senzorem už v roce prvního záznamu Y0"
+        "dc:description": [
+          {
+            "@value": "Osoby se senzorem už v roce prvního záznamu Y0",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded patients with any reimbursed CGM or FGM sensor in their entry year Y0 (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_pump_y0",
         "titles": "with_pump_y0",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Osoby s pumpou už v roce prvního záznamu Y0"
+        "dc:description": [
+          {
+            "@value": "Osoby s pumpou už v roce prvního záznamu Y0",
+            "@language": "cs"
+          },
+          {
+            "@value": "Newly recorded patients with a reimbursed insulin pump in their entry year Y0 (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_sensor_y0",
         "titles": "pct_sensor_y0",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl se senzorem v roce Y0 (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl se senzorem v roce Y0 (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with any reimbursed CGM or FGM sensor in the year of first NDR record Y0 (%, denominator new_patients).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_pump_y0",
         "titles": "pct_pump_y0",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl s pumpou v roce Y0 (%)"
+        "dc:description": [
+          {
+            "@value": "Podíl s pumpou v roce Y0 (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share with a reimbursed insulin pump in the year of first NDR record Y0 (%, denominator new_patients).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

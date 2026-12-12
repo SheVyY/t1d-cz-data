@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRIP NR-23-01: Hospitalizace E10 s intenzivní péčí na JIP a ARO (2010–2025)",
-  "dc:description": "Kolik hospitalizací s hlavní diagnózou E10 vyžadovalo pobyt na JIP nebo ARO, kolik dnů tam pacienti strávili (z toho JIP, ARO a dětská pracoviště) a průměrný počet dnů na hospitalizaci podle 4 věkových pásem. Zdroj je Národní registr intenzivní péče (NRIP) ÚZIS, sestava NR-23-01, licence CC BY 4.0. Počítá jen hospitalizace s alespoň 1 dnem na JIP nebo ARO, ne všechny hospitalizace E10 (ty jsou v t1d-hospitalizations-length-of-stay). Jde o hospitalizační případy, ne unikátní osoby. Dny na JIP a ARO jsou zveřejněné jen za celou republiku; dětská pracoviště (dětská a novorozenecká JIP, dětské ARO) jsou jedno číslo. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny, protože součet dnů 1–4 prozradí malý počet případů. V roce 2010 je malý počet (< 5) případů s neznámým věkem, proto jsou toho roku skrytá všechna věková pásma.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRIP NR-23-01: Hospitalizace E10 s intenzivní péčí na JIP a ARO (2010–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRIP NR-23-01: E10 Hospitalizations with Intensive Care in ICU and ARO Units (2010–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Kolik hospitalizací s hlavní diagnózou E10 vyžadovalo pobyt na JIP nebo ARO, kolik dnů tam pacienti strávili (z toho JIP, ARO a dětská pracoviště) a průměrný počet dnů na hospitalizaci podle 4 věkových pásem. Zdroj je Národní registr intenzivní péče (NRIP) ÚZIS, sestava NR-23-01, licence CC BY 4.0. Počítá jen hospitalizace s alespoň 1 dnem na JIP nebo ARO, ne všechny hospitalizace E10 (ty jsou v t1d-hospitalizations-length-of-stay). Jde o hospitalizační případy, ne unikátní osoby. Dny na JIP a ARO jsou zveřejněné jen za celou republiku; dětská pracoviště (dětská a novorozenecká JIP, dětské ARO) jsou jedno číslo. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny, protože součet dnů 1–4 prozradí malý počet případů. V roce 2010 je malý počet (< 5) případů s neznámým věkem, proto jsou toho roku skrytá všechna věková pásma.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual acute ICD-10 E10 hospitalization episodes requiring at least one day in an ICU or ARO resuscitation unit from the Czech National Register of Intensive Care (UZIS CR NRIP NR-23-01, 2010 to 2025), reporting ICU, ARO, and combined pediatric/neonatal intensive-care bed days and mean intensive-care stay across 4 age bands under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz"
@@ -43,112 +61,256 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok propuštění z hospitalizace (2010–2025)"
+        "dc:description": [
+          {
+            "@value": "Rok propuštění z hospitalizace (2010–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of hospital discharge (2010 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "intensive_cases",
         "titles": "intensive_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Hospitalizace s hlavní diagnózou E10, při nichž pacient strávil alespoň 1 den na JIP nebo ARO"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace s hlavní diagnózou E10, při nichž pacient strávil alespoň 1 den na JIP nebo ARO",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes with primary ICD-10 diagnosis E10 involving at least one day in an ICU or ARO unit (not unique patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "intensive_days",
         "titles": "intensive_days",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Ošetřovací dny na JIP a ARO celkem (OD_ARO_JIP)"
+        "dc:description": [
+          {
+            "@value": "Ošetřovací dny na JIP a ARO celkem (OD_ARO_JIP)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total intensive-care bed days across ICU and ARO units (OD_ARO_JIP; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "icu_days",
         "titles": "icu_days",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Z toho ošetřovací dny na JIP (jednotka intenzivní péče)"
+        "dc:description": [
+          {
+            "@value": "Z toho ošetřovací dny na JIP (jednotka intenzivní péče)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Intensive care unit (ICU) bed days (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "resuscitation_days",
         "titles": "resuscitation_days",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Z toho ošetřovací dny na ARO (anesteziologicko-resuscitační oddělení)"
+        "dc:description": [
+          {
+            "@value": "Z toho ošetřovací dny na ARO (anesteziologicko-resuscitační oddělení)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Intensive-care bed days spent in anesthesiology and resuscitation units (ARO; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pediatric_unit_days",
         "titles": "pediatric_unit_days",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Z toho dny na dětských a novorozeneckých JIP a dětském ARO dohromady"
+        "dc:description": [
+          {
+            "@value": "Z toho dny na dětských a novorozeneckých JIP a dětském ARO dohromady",
+            "@language": "cs"
+          },
+          {
+            "@value": "Intensive-care bed days spent in pediatric ICU, neonatal ICU, and pediatric ARO units combined (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "mean_intensive_days",
         "titles": "mean_intensive_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrný počet dnů intenzivní péče na 1 hospitalizaci"
+        "dc:description": [
+          {
+            "@value": "Průměrný počet dnů intenzivní péče na 1 hospitalizaci",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean ICU and ARO intensive-care days per hospitalization episode (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_cases",
         "titles": "youth_0_19_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Hospitalizace s intenzivní péčí ve věku 0–19 let"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace s intenzivní péčí ve věku 0–19 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes with ICU or ARO intensive care for patients aged 0 to 19 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "youth_0_19_mean_intensive_days",
         "titles": "youth_0_19_mean_intensive_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 0–19 let"
+        "dc:description": [
+          {
+            "@value": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 0–19 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean ICU and ARO intensive-care days per hospitalization episode for patients aged 0 to 19 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "young_adult_20_39_cases",
         "titles": "young_adult_20_39_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Hospitalizace s intenzivní péčí ve věku 20–39 let"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace s intenzivní péčí ve věku 20–39 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes with ICU or ARO intensive care for patients aged 20 to 39 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "young_adult_20_39_mean_intensive_days",
         "titles": "young_adult_20_39_mean_intensive_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 20–39 let"
+        "dc:description": [
+          {
+            "@value": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 20–39 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean ICU and ARO intensive-care days per hospitalization episode for patients aged 20 to 39 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "adult_40_59_cases",
         "titles": "adult_40_59_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Hospitalizace s intenzivní péčí ve věku 40–59 let"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace s intenzivní péčí ve věku 40–59 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes with ICU or ARO intensive care for patients aged 40 to 59 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "adult_40_59_mean_intensive_days",
         "titles": "adult_40_59_mean_intensive_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 40–59 let"
+        "dc:description": [
+          {
+            "@value": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 40–59 let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean ICU and ARO intensive-care days per hospitalization episode for patients aged 40 to 59 years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "senior_60_plus_cases",
         "titles": "senior_60_plus_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Hospitalizace s intenzivní péčí ve věku 60 a více let"
+        "dc:description": [
+          {
+            "@value": "Hospitalizace s intenzivní péčí ve věku 60 a více let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Hospitalization episodes with ICU or ARO intensive care for patients aged 60 years and older (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "senior_60_plus_mean_intensive_days",
         "titles": "senior_60_plus_mean_intensive_days",
         "datatype": "number",
         "required": false,
-        "dc:description": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 60 a více let"
+        "dc:description": [
+          {
+            "@value": "Průměrný počet dnů na JIP a ARO na 1 hospitalizaci ve věku 60 a více let",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mean ICU and ARO intensive-care days per hospitalization episode for patients aged 60 years and older (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

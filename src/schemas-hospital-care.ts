@@ -11,6 +11,8 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NRIP NR-23-01: E10 Hospitalizations with Intensive Care in ICU and ARO Units (2010–2025)",
     descriptionCs:
       "Kolik hospitalizací s hlavní diagnózou E10 vyžadovalo pobyt na JIP nebo ARO, kolik dnů tam pacienti strávili (z toho JIP, ARO a dětská pracoviště) a průměrný počet dnů na hospitalizaci podle 4 věkových pásem.",
+    descriptionEn:
+      "Annual acute ICD-10 E10 hospitalization episodes requiring at least one day in an ICU or ARO resuscitation unit from the Czech National Register of Intensive Care (UZIS CR NRIP NR-23-01, 2010 to 2025), reporting ICU, ARO, and combined pediatric/neonatal intensive-care bed days and mean intensive-care stay across 4 age bands under < 5 SDC.",
     methodologyNoteCs:
       "Zdroj je Národní registr intenzivní péče (NRIP) ÚZIS, sestava NR-23-01, licence CC BY 4.0. Počítá jen hospitalizace s alespoň 1 dnem na JIP nebo ARO, ne všechny hospitalizace E10 (ty jsou v t1d-hospitalizations-length-of-stay). Jde o hospitalizační případy, ne unikátní osoby. Dny na JIP a ARO jsou zveřejněné jen za celou republiku; dětská pracoviště (dětská a novorozenecká JIP, dětské ARO) jsou jedno číslo. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny, protože součet dnů 1–4 prozradí malý počet případů. V roce 2010 je malý počet (< 5) případů s neznámým věkem, proto jsou toho roku skrytá všechna věková pásma.",
     sourceIds: ["uzis-nr-23-01"],
@@ -151,6 +153,8 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NRHZS NR-04-09: Acute E10 Hospitalizations, Bed Days and Length of Stay by Hospital Type (2010–2025)",
     descriptionCs:
       "Akutní hospitalizace s hlavní diagnózou E10, ošetřovací dny na standardním lůžku a na JIP a průměrná délka pobytu, pro všechna zařízení, fakultní nemocnice a ostatní nemocnice, podle 4 věkových pásem.",
+    descriptionEn:
+      "Annual acute ICD-10 E10 hospitalization episodes, standard-ward and ICU/ARO bed days, and mean hospital length of stay across all acute hospitals, university hospitals, and other inpatient facilities by 4 age bands from UZIS CR NRHZS (NR-04-09, 2010 to 2025) under < 5 SDC. Counts hospitalization episodes rather than unique patients; ICU days match NR-23-01.",
     methodologyNoteCs:
       "Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-09, licence CC BY 4.0. Typy zařízení 2 a 3 (nemocnice a ostatní) jsou sloučené do jednoho, aby žádná skupina nebyla malá. Jde o hospitalizační případy, ne unikátní osoby. Počty se liší od t1d-hospitalizations-e10 (NR-05-01), protože registry mají jiné pokrytí; dny na JIP se přesně shodují s NR-23-01. OCHRANA SOUKROMÍ (< 5 SDC): pravidlo < 5 platí pro případy i dny; když je skrytá jedna buňka z trojice všechna = fakultní + ostatní, je skrytá i druhá. V roce 2010 je malý počet (< 5) případů s neznámým věkem ve fakultní nemocnici, proto jsou toho roku skrytá věková pásma u všech a fakultních zařízení.",
     sourceIds: ["uzis-nr-04-09"],
@@ -293,6 +297,8 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
       "UZIS NRHZS NR-04-40: Acute Pregnancy Diabetes Hospitalizations by 4-Character Subcode O24.0–O24.9 (2010–2025)",
     descriptionCs:
       "16letý vývoj akutních hospitalizačních případů v těhotenství, za porodu a v šestinedělí s hlavní 4znakovou diagnózou O24.0–O24.9 z NRHZS: pregestační diabetes 1. typu (O24.0), pregestační diabetes 2. typu (O24.1), gestační diabetes vzniklý v těhotenství (O24.4) a ostatní podkódy, rozdělené podle věku matky (do 29 let vs. 30+ let) a operačních výkonů.",
+    descriptionEn:
+      "16-year series of acute inpatient hospitalization episodes in pregnancy, delivery, and puerperium by 4-character primary ICD-10 subcode O24.0 to O24.9 from UZIS CR NRHZS (NR-04-40, 2010 to 2025), separating pre-existing type 1 diabetes (O24.0), pre-existing type 2 diabetes (O24.1), and gestational diabetes (O24.4) by maternal age (< 30 vs. 30+) and surgical procedures under < 5 SDC.",
     methodologyNoteCs:
       "Otevřený registr rodiček NR-12-16 uvádí pouze binární příznak diabetu bez rozlišení typu; 4znaková sada NR-04-40 odděluje O24.0 od O24.4 na úrovni hospitalizačních případů s hlavní diagnózou O24 (při samotném porodu bývá jako hlavní diagnóza často vykázána porodnická diagnóza O80–O84). Všechny malé buňky (1–4), doplňky, sekundární a holubníkové (pigeonhole) součty i roční podíly v letech se skrytým podkódem jsou chráněny pod < 5 SDC.",
     sourceIds: ["uzis-nr-04-40"],

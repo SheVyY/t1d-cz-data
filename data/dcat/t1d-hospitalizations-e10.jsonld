@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Počty hospitalizačních případů v ČR s hlavní diagnózou E10 od roku 1994, rozdělené podle pohlaví (s ochranou < 5), na neodkladná (akutní) vs. plánovaná přijetí, mládež 0–19 let, operace a úmrtí. Jde o počty hospitalizačních případů (nikoliv unikátních pacientů). Z GDPR důvodů má otevřený NRHOSP diagnózu zkrácenou na 3 znaky (E10). Sloupce male_cases a female_cases jsou potlačeny na null v ročnících, kde počet případů s neuvedeným pohlavím spadá do intervalu 1–4.",
-    "en": "UZIS NRHOSP NR-05-01: Hospitalization Cases for Primary ICD-10 E10 (1994–2024, 31 Years). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+    "en": "31-year national time series of inpatient hospitalization episodes with primary 3-character ICD-10 diagnosis E10 from UZIS CR NRHOSP (NR-05-01, 1994 to 2024), broken down by sex (< 5 SDC), emergency (unscheduled) vs. planned vs. other admissions, youth aged 0 to 19, surgical procedures (note 2020 to 2021 diabetic foot coding break U69.74), and in-hospital deaths. Counts hospitalization episodes rather than unique patients. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

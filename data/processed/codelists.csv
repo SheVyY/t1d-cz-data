@@ -1,278 +1,278 @@
-codelist,code,label_cs
-device_category,cgm_sensor,CGM / FGM senzory glukózy
-device_category,cgm_transmitter_receiver,Vysílače a přijímače CGM
-device_category,cgm_signal_code,Signální kódy schválení CGM / FGM
-device_category,insulin_pump,Inzulinové pumpy (včetně náplasťových)
-device_category,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám"
-device_category,test_strips,Diagnostické proužky (glukóza / ketony)
-device_category,glucometer,Glukometry
-device_category,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety"
-device_category,non_diabetes_infusion,Neinzulinové infuzní pumpy a sety (CADD / imunoglobuliny)
-device_category,non_group05_e10,Prostředky mimo sk. 05 vykázané s E10 (např. ortopedická obuv)
-device_category,other_diabetes,Ostatní diabetologické pomůcky (sk. 05)
-insulin_group,fast_bolus,Rychle působící inzuliny (A10AB)
-insulin_group,intermediate,Střednědobě působící inzuliny (A10AC)
-insulin_group,premix,Kombinované / premixované inzuliny (A10AD)
-insulin_group,long_basal,Dlouhodobě působící / bazální inzuliny (A10AE)
-insulin_group,basal_glp1_combo,"Fixní kombinace bazální inzulin + GLP-1 RA (A10AE5*, primárně T2D)"
-insulin_group,inhaled,Inhalační inzuliny (A10AF)
-insulin_group,glucagon,Glukagon (H04AA01)
-insulin_group,other_insulin,Ostatní inzuliny (A10A)
-insulin_product_class,glucagon_nasal,"Nosní záchranný glukagon (Baqsimi, H04AA01)"
-insulin_product_class,glucagon_injectable,"Injekční záchranný glukagon (GlucaGen HypoKit aj., H04AA01)"
-insulin_product_class,ultrarapid_bolus,"Ultra-rychlá prandiální analoga 2. generace (Fiasp, Lyumjev)"
-insulin_product_class,standard_rapid_bolus,"Standardní rychlá prandiální analoga (NovoRapid, Humalog, Apidra aj.)"
-insulin_product_class,second_gen_basal,"Bazální analoga 2. generace (Toujeo U300, Tresiba, Awiqli)"
-insulin_product_class,first_gen_basal,"Bazální analoga 1. generace (Lantus, Abasaglar, Levemir, Semglee)"
-insulin_product_class,human_or_premix,"Humánní a premixované inzuliny (A10AB01, A10AC, A10AD)"
-insulin_product_class,basal_glp1_combo,"Fixní kombinace bazální inzulin + GLP-1 RA (Xultophy, Suliqua, primárně T2D)"
-insulin_atc7,A10AB01,inzulin humánní (rychle působící)
-insulin_atc7,A10AB04,inzulin lispro
-insulin_atc7,A10AB05,inzulin aspart
-insulin_atc7,A10AB06,inzulin glulisin
-insulin_atc7,A10AC01,inzulin humánní (střednědobý NPH)
-insulin_atc7,A10AD01,inzulin humánní (kombinovaný / premix)
-insulin_atc7,A10AD04,inzulin lispro (kombinovaný / premix)
-insulin_atc7,A10AD05,inzulin aspart (kombinovaný / premix)
-insulin_atc7,A10AD06,inzulin degludek + aspart
-insulin_atc7,A10AE04,inzulin glargin
-insulin_atc7,A10AE05,inzulin detemir
-insulin_atc7,A10AE06,inzulin degludek
-insulin_atc7,A10AE07,inzulin ikodek
-insulin_atc7,A10AE54,inzulin glargin + lixisenatid (T2D kombinace)
-insulin_atc7,A10AE56,inzulin degludek + liraglutid (T2D kombinace)
-insulin_atc7,A10AF01,inzulin humánní (inhalační)
-insulin_atc7,H04AA01,glukagon
-ndr_cohort,youth_0_19_insulin_only,Děti a dospívající 0–19 let čistě na inzulinu (A10A bez A10B)
-ndr_cohort,youth_0_19,Všichni pojištěnci 0–19 let v NDR (včetně neinzulinových)
-ndr_cohort,insulin_only_0_39,Čistě na inzulinu do 39 let (A10A bez A10B)
-ndr_cohort,insulin_only_all,Všichni čistě na inzulinu (A10A bez A10B)
-ndr_cohort,all_dm,Všichni pacienti s diabetes mellitus v ČR (NDR)
-region_nuts3,CZ010,Hlavní město Praha
-region_nuts3,CZ020,Středočeský kraj
-region_nuts3,CZ031,Jihočeský kraj
-region_nuts3,CZ032,Plzeňský kraj
-region_nuts3,CZ041,Karlovarský kraj
-region_nuts3,CZ042,Ústecký kraj
-region_nuts3,CZ051,Liberecký kraj
-region_nuts3,CZ052,Královéhradecký kraj
-region_nuts3,CZ053,Pardubický kraj
-region_nuts3,CZ063,Kraj Vysočina
-region_nuts3,CZ064,Jihomoravský kraj
-region_nuts3,CZ071,Olomoucký kraj
-region_nuts3,CZ072,Zlínský kraj
-region_nuts3,CZ080,Moravskoslezský kraj
-region_nuts3,CZ099,Neuvedeno / mimo ČR
-district_lau1,CZ0100,Hlavní město Praha
-district_lau1,CZ0201,Benešov
-district_lau1,CZ0202,Beroun
-district_lau1,CZ0203,Kladno
-district_lau1,CZ0204,Kolín
-district_lau1,CZ0205,Kutná Hora
-district_lau1,CZ0206,Mělník
-district_lau1,CZ0207,Mladá Boleslav
-district_lau1,CZ0208,Nymburk
-district_lau1,CZ0209,Praha-východ
-district_lau1,CZ020A,Praha-západ
-district_lau1,CZ020B,Příbram
-district_lau1,CZ020C,Rakovník
-district_lau1,CZ0311,České Budějovice
-district_lau1,CZ0312,Český Krumlov
-district_lau1,CZ0313,Jindřichův Hradec
-district_lau1,CZ0314,Písek
-district_lau1,CZ0315,Prachatice
-district_lau1,CZ0316,Strakonice
-district_lau1,CZ0317,Tábor
-district_lau1,CZ0321,Domažlice
-district_lau1,CZ0322,Klatovy
-district_lau1,CZ0323,Plzeň-město
-district_lau1,CZ0324,Plzeň-jih
-district_lau1,CZ0325,Plzeň-sever
-district_lau1,CZ0326,Rokycany
-district_lau1,CZ0327,Tachov
-district_lau1,CZ0411,Cheb
-district_lau1,CZ0412,Karlovy Vary
-district_lau1,CZ0413,Sokolov
-district_lau1,CZ0421,Děčín
-district_lau1,CZ0422,Chomutov
-district_lau1,CZ0423,Litoměřice
-district_lau1,CZ0424,Louny
-district_lau1,CZ0425,Most
-district_lau1,CZ0426,Teplice
-district_lau1,CZ0427,Ústí nad Labem
-district_lau1,CZ0511,Česká Lípa
-district_lau1,CZ0512,Jablonec nad Nisou
-district_lau1,CZ0513,Liberec
-district_lau1,CZ0514,Semily
-district_lau1,CZ0521,Hradec Králové
-district_lau1,CZ0522,Jičín
-district_lau1,CZ0523,Náchod
-district_lau1,CZ0524,Rychnov nad Kněžnou
-district_lau1,CZ0525,Trutnov
-district_lau1,CZ0531,Chrudim
-district_lau1,CZ0532,Pardubice
-district_lau1,CZ0533,Svitavy
-district_lau1,CZ0534,Ústí nad Orlicí
-district_lau1,CZ0631,Havlíčkův Brod
-district_lau1,CZ0632,Jihlava
-district_lau1,CZ0633,Pelhřimov
-district_lau1,CZ0634,Třebíč
-district_lau1,CZ0635,Žďár nad Sázavou
-district_lau1,CZ0641,Blansko
-district_lau1,CZ0642,Brno-město
-district_lau1,CZ0643,Brno-venkov
-district_lau1,CZ0644,Břeclav
-district_lau1,CZ0645,Hodonín
-district_lau1,CZ0646,Vyškov
-district_lau1,CZ0647,Znojmo
-district_lau1,CZ0711,Jeseník
-district_lau1,CZ0712,Olomouc
-district_lau1,CZ0713,Prostějov
-district_lau1,CZ0714,Přerov
-district_lau1,CZ0715,Šumperk
-district_lau1,CZ0721,Kroměříž
-district_lau1,CZ0722,Uherské Hradiště
-district_lau1,CZ0723,Vsetín
-district_lau1,CZ0724,Zlín
-district_lau1,CZ0801,Bruntál
-district_lau1,CZ0802,Frýdek-Místek
-district_lau1,CZ0803,Karviná
-district_lau1,CZ0804,Nový Jičín
-district_lau1,CZ0805,Opava
-district_lau1,CZ0806,Ostrava-město
-district_lau1,CZ0999,Neuvedeno / mimo ČR
-nzis_age_group,66000009,0-9
-nzis_age_group,66010019,10-19
-nzis_age_group,66020029,20-29
-nzis_age_group,66030039,30-39
-nzis_age_group,66040049,40-49
-nzis_age_group,66050059,50-59
-nzis_age_group,66060069,60-69
-nzis_age_group,66070079,70-79
-nzis_age_group,66080089,80-89
-nzis_age_group,66090999,90+
-nzis_age_group,70001000,neuvedeno
-nzis_age_group,70002000,neuvedeno
-key_diabetology_procedure,13021,Komplexní vyšetření diabetologem
-key_diabetology_procedure,13022,Cílené vyšetření diabetologem
-key_diabetology_procedure,13023,Kontrolní vyšetření diabetologem
-key_diabetology_procedure,13024,Vyšetření rizika syndromu diabetické nohy
-key_diabetology_procedure,13025,Transplantace Langerhansových ostrůvků
-key_diabetology_procedure,13026,Vyhodnocení glykemických profilů z glukometru pomocí počítače
-key_diabetology_procedure,13051,Cílená edukace diabetika
-key_diabetology_procedure,13053,Týmová strukturovaná skupinová edukace diabetiků
-key_diabetology_procedure,13055,Ošetření pacienta se syndromem diabetické nohy lékařem
-key_diabetology_procedure,13065,"Měření transkutánního tlaku kyslíku (TcPO2, na jedné končetině)"
-key_diabetology_procedure,13067,Ošetření a převaz rány s aplikací amniové membrány
-key_diabetology_procedure,13073,Zhotovení speciálních kontaktních fixací a dlah u syndromu diabetické nohy
-key_diabetology_procedure,13075,Profesionální kontinuální monitorace pomocí glukózového senzoru
-key_diabetology_procedure,13077,Opakované kontinuální monitorování glykémie pomocí senzoru
-key_diabetology_procedure,13078,Implantace podkožního glukózového senzoru
-key_diabetology_procedure,13079,Explantace podkožního glukózového senzoru
-key_diabetology_procedure,13081,Optimalizace nastavení inzulinové pumpy
-key_diabetology_procedure,13082,Vyšetření pacienta s rizikem poruchy rozpoznávání hypoglykémie
-key_diabetology_procedure,13083,Nastavení bolusového kalkulátoru pro flexibilní dávkování inzulínu
-key_diabetology_procedure,13111,(VZP) Signální výkon pro hodnotu HbA1c nižší než 53 mmol/mol
-key_diabetology_procedure,13112,(VZP) Signální výkon pro hodnotu HbA1c od 53 do 56 mmol/mol
-key_diabetology_procedure,13113,(VZP) Signální výkon pro hodnotu HbA1c od 56 do 60 mmol/mol
-key_diabetology_procedure,13114,(VZP) Signální výkon pro hodnotu HbA1c od 60 mmol/mol
-key_diabetology_procedure,13117,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – pozitivní
-key_diabetology_procedure,13118,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – negativní
-key_diabetology_procedure,13119,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – nehodnotitelný
-key_diabetology_procedure,06130,Ošetření hyperkeratóz a preulcerativních lézí u diabetiků (odb. 911)
-key_diabetology_procedure,06131,Speciální ošetření diabetické ulcerace (odb. 911)
-key_diabetology_procedure,06145,Reedukace pacienta s diabetem mellitem a jemu blízkých osob (odb. 911)
-prescribing_site_type,cds_centre,"Pracoviště poskytovatele, který provozuje centrum ČDS"
-prescribing_site_type,diabetology,Diabetologie (odbornost 103) mimo poskytovatele center ČDS
-prescribing_site_type,paediatrics,Dětské lékařství (odbornost 301) mimo poskytovatele center ČDS
-prescribing_site_type,other,Ostatní odbornosti mimo poskytovatele center ČDS
-e10_specialty_group,core_diabetes,"Diabetologie, endokrinologie, interna a ambulantní pediatrie"
-e10_specialty_group,primary_care,Primární péče (všeobecní praktici a PLDD)
-e10_specialty_group,screening_complications,"Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)"
-e10_specialty_group,multidisciplinary,"Psychologie, nutrice, gynekologie, klinická farmacie a fyzioterapie"
-e10_specialty_group,inpatient_acute,Urgentní příjem a lůžková oddělení nemocnic
-e10_specialty_group,diagnostics_nursing,Laboratorní a zobrazovací diagnostika a ošetřovatelská péče
-prescriber_region_extra,multi,Poskytovatel s pracovišti ve více krajích
-prescriber_region_extra,unknown,Poskytovatel nenalezen v NRPZS
-prescribing_age_group,0-19,0–19 let (NZIS 66000009 a 66010019)
-prescribing_age_group,20+,20 let a více (ostatní pásma NZIS)
-suppression_flag,none,Bez potlačení < 5 (všechny buňky >= 5 nebo 0; u neuzavřeného navazujícího roku jako 2025 Y+1 značí prázdná buňka not_yet_observable)
-suppression_flag,partial,"Částečné potlačení (alespoň jedna dílčí metrika je skryta pod primární, doplňkovou nebo sekundární ochranou < 5; veřejný příznak je záměrně nerozlišuje)"
-suppression_flag,primary,"Celořádkové potlačení (celkový počet pacientů, případů nebo balení je skryt pod ochranou < 5 včetně sekundární ochrany proti dopočtu)"
-vzp_change_type,added,Nově zařazená položka v aktuální verzi číselníku VZP PZT
-vzp_change_type,removed,Položka vyřazená z aktuální verze číselníku VZP PZT
-vzp_change_type,changed,"Úprava ceny, úhrady, názvu, limitu nebo klasifikace existující položky VZP PZT"
-vzp_prescription_limit,DIA,"Diabetologie (odbornost 103; více odborností v jednom sloupci je seřazeno abecedně a odděleno čárkou, např. DIA, INT, PRL)"
-vzp_prescription_limit,INT,Vnitřní lékařství – interna (odbornost 101)
-vzp_prescription_limit,PRL,Všeobecné praktické lékařství (odbornost 001)
-vzp_prescription_limit,J4,Dětská endokrinologie a diabetologie / dětský lékař se zvláštní odborností
-vzp_prescription_limit,ALG,Alergologie a klinická imunologie (u neinzulinových infuzních setů sk. 05)
-vzp_prescription_limit,HEM,Hematologie a transfuzní lékařství (u neinzulinových infuzních setů sk. 05)
-vzp_prescription_limit,ONK,Klinická onkologie (u neinzulinových infuzních setů sk. 05)
-vzp_prescription_limit,KAR,Kardiologie (u infuzních pump CADD pro plicní hypertenzi)
-vzp_approval_flag,Z,Vyžaduje schválení revizním lékařem zdravotní pojišťovny (RL)
-vzp_pack_type,ks,Jednotlivý kus (TBAL)
-vzp_pack_type,bal,"Vícekusové balení (TBAL, počet kusů v pack_size / MJD)"
-vzp_pack_type,set,Sada / infuzní set (TBAL)
-vzp_pack_type,sys,Kompletní systém / souprava (TBAL)
-vzp_unit,ks,Kus (měrná jednotka MJ)
-vzp_unit,set,Sada / set (měrná jednotka MJ)
-document_type,03,Doklad 03 – zvlášť účtovaný léčivý přípravek (ZULP) nebo materiál (ZUM)
-document_type,10,"Doklad 10 – recept na léčivý přípravek (eRecept; diagnóza často nevyplněna; jde o položkovou diagnózu na receptu, nikoli nutně hlavní klinickou diagnózu)"
-document_type,12,Doklad 12 – poukaz na brýle a optické pomůcky
-document_type,13,"Doklad 13 – poukaz na léčebnou a ortopedickou pomůcku (ePoukaz ZP; sk. 05 má 99,999 % diagnóz; jde o položkovou diagnózu na poukazu, nikoli nutně hlavní klinickou diagnózu)"
-document_type,14,Doklad 14 – poukaz na foniatrickou pomůcku
-document_type,99,Doklad 99 – ostatní / jiný typ dokladu v NRHZS
-transition_sex,all,Všichni pojištěnci (muži i ženy)
-transition_sex,male,Muži (bez zkreslení těhotenským diabetem GDM)
-transition_sex,female,Ženy
-sex_stratum,all,"Všichni pojištěnci (t1d-ndr-transition, t1d-ndr-age-sex-tech)"
-sex_stratum,male,Muži (pohlavi = 1)
-sex_stratum,female,Ženy (pohlavi = 2)
-age_band_ndr,0-19,Děti a dospívající 0–19 let (NDR age-sex-tech)
-age_band_ndr,20-29,Mladí dospělí 20–29 let (NDR age-sex-tech)
-age_band_ndr,30-39,Dospělí 30–39 let (NDR age-sex-tech)
-age_band_ndr,40-49,Dospělí 40–49 let (NDR age-sex-tech)
-age_band_ndr,50-59,Dospělí 50–59 let (NDR age-sex-tech)
-age_band_ndr,60+,Dospělí a senioři 60+ let (NDR age-sex-tech)
-age_band_ndr_strict,all,Všechny věky (t1d-ndr-strict-insulin-only)
-age_band_ndr_strict,0-19,Děti a dospívající 0–19 let (t1d-ndr-strict-insulin-only)
-age_band_ndr_strict,20-39,Dospělí 20–39 let (t1d-ndr-strict-insulin-only)
-age_band_ndr_strict,40-59,Dospělí 40–59 let (t1d-ndr-strict-insulin-only)
-age_band_ndr_strict,60+,Dospělí a senioři 60+ let (t1d-ndr-strict-insulin-only)
-age_band_ndr_smr,all,Všechny věky (t1d-ndr-mortality-smr)
-age_band_ndr_smr,0-39,Děti a mladí dospělí 0–39 let (t1d-ndr-mortality-smr)
-age_band_ndr_smr,40-59,Dospělí 40–59 let (t1d-ndr-mortality-smr)
-age_band_ndr_smr,60+,Dospělí a senioři 60+ let (t1d-ndr-mortality-smr)
-hospital_type,all,Všechna zařízení akutní lůžkové péče
-hospital_type,faculty,Fakultní nemocnice
-hospital_type,other,Nemocnice a ostatní zařízení
-age_band_hosp,0-4,5leté věkové pásmo hospitalizací NRHOSP (0-4 let)
-age_band_hosp,5-9,5leté věkové pásmo hospitalizací NRHOSP (5-9 let)
-age_band_hosp,10-14,5leté věkové pásmo hospitalizací NRHOSP (10-14 let)
-age_band_hosp,15-19,5leté věkové pásmo hospitalizací NRHOSP (15-19 let)
-age_band_hosp,20-24,5leté věkové pásmo hospitalizací NRHOSP (20-24 let)
-age_band_hosp,25-29,5leté věkové pásmo hospitalizací NRHOSP (25-29 let)
-age_band_hosp,30-34,5leté věkové pásmo hospitalizací NRHOSP (30-34 let)
-age_band_hosp,35-39,5leté věkové pásmo hospitalizací NRHOSP (35-39 let)
-age_band_hosp,40-44,5leté věkové pásmo hospitalizací NRHOSP (40-44 let)
-age_band_hosp,45-49,5leté věkové pásmo hospitalizací NRHOSP (45-49 let)
-age_band_hosp,50-54,5leté věkové pásmo hospitalizací NRHOSP (50-54 let)
-age_band_hosp,55-59,5leté věkové pásmo hospitalizací NRHOSP (55-59 let)
-age_band_hosp,60-64,5leté věkové pásmo hospitalizací NRHOSP (60-64 let)
-age_band_hosp,65-69,5leté věkové pásmo hospitalizací NRHOSP (65-69 let)
-age_band_hosp,70-74,5leté věkové pásmo hospitalizací NRHOSP (70-74 let)
-age_band_hosp,75-79,5leté věkové pásmo hospitalizací NRHOSP (75-79 let)
-age_band_hosp,80+,5leté věkové pásmo hospitalizací NRHOSP (80+ let)
-icd10_diabetes_type,E10,"Diabetes mellitus 1. typu (T1D; autoimunitní, vč. části LADA)"
-icd10_diabetes_type,E11,Diabetes mellitus 2. typu (T2D; vč. části LADA/MODY)
-icd10_diabetes_type,E12,Diabetes mellitus spojený s podvýživou
-icd10_diabetes_type,E13,"Jiný určený diabetes mellitus (typ 3c / pankreatogenní, CFRD, PTDM, část MODY)"
-icd10_diabetes_type,E14,Neurčený diabetes mellitus
-icd10_diabetes_type,O24,Diabetes mellitus v těhotenství (GDM a pregestační diabetes)
-icd10_diabetes_type,P70,Přechodné poruchy metabolismu sacharidů specifické pro plod a novorozence
-clinic_facility_kind,hospital,"Nemocnice (fakultní, krajská, specializovaná)"
-clinic_facility_kind,polyclinic,Poliklinika / poskytovatel ambulantních služeb / zdravotnické středisko
-clinic_facility_kind,practice,Samostatná ordinace lékaře specialisty (právnická osoba)
-closed_transition_cohort,cohort_2018_age14,"Uzavřená kohorta 14letých čistě na inzulinu v roce 2018 (sledována 2018–2025, věk 14–21 let)"
-closed_transition_cohort,cohort_2018_age16,"Uzavřená kohorta 16letých čistě na inzulinu v roce 2018 (sledována 2018–2025, věk 16–23 let)"
+codelist,code,label_cs,label_en
+device_category,cgm_sensor,CGM / FGM senzory glukózy,CGM / FGM glucose sensors
+device_category,cgm_transmitter_receiver,Vysílače a přijímače CGM,CGM transmitters and receivers
+device_category,cgm_signal_code,Signální kódy schválení CGM / FGM,CGM / FGM prior-authorization signal codes
+device_category,insulin_pump,Inzulinové pumpy (včetně náplasťových),Insulin pumps (including patch pumps)
+device_category,pump_consumables,"Infuzní sety, kanyly a zásobníky k inzulinovým pumpám","Infusion sets, cannulas, and reservoirs for insulin pumps"
+device_category,test_strips,Diagnostické proužky (glukóza / ketony),Diagnostic test strips (blood glucose / ketones)
+device_category,glucometer,Glukometry,Blood glucose meters
+device_category,pens_needles_lancets,"Inzulinová pera, jehly, stříkačky a lancety","Insulin pens, needles, syringes, and lancets"
+device_category,non_diabetes_infusion,Neinzulinové infuzní pumpy a sety (CADD / imunoglobuliny),Non-diabetes infusion pumps and sets (CADD / immunoglobulins)
+device_category,non_group05_e10,Prostředky mimo sk. 05 vykázané s E10 (např. ortopedická obuv),Non-Group-05 devices billed with E10 (for example orthopedic footwear)
+device_category,other_diabetes,Ostatní diabetologické pomůcky (sk. 05),Other diabetes medical devices (Group 05)
+insulin_group,fast_bolus,Rychle působící inzuliny (A10AB),Fast-acting bolus insulins (A10AB)
+insulin_group,intermediate,Střednědobě působící inzuliny (A10AC),Intermediate-acting insulins (A10AC)
+insulin_group,premix,Kombinované / premixované inzuliny (A10AD),Premixed / combined insulins (A10AD)
+insulin_group,long_basal,Dlouhodobě působící / bazální inzuliny (A10AE),Long-acting / basal insulins (A10AE)
+insulin_group,basal_glp1_combo,"Fixní kombinace bazální inzulin + GLP-1 RA (A10AE5*, primárně T2D)","Fixed-ratio basal insulin + GLP-1 RA combinations (A10AE5*, primarily T2D)"
+insulin_group,inhaled,Inhalační inzuliny (A10AF),Inhaled insulins (A10AF)
+insulin_group,glucagon,Glukagon (H04AA01),Glucagon (H04AA01)
+insulin_group,other_insulin,Ostatní inzuliny (A10A),Other insulins (A10A)
+insulin_product_class,glucagon_nasal,"Nosní záchranný glukagon (Baqsimi, H04AA01)","Rescue nasal glucagon (Baqsimi, H04AA01)"
+insulin_product_class,glucagon_injectable,"Injekční záchranný glukagon (GlucaGen HypoKit aj., H04AA01)","Rescue injectable glucagon (GlucaGen HypoKit and others, H04AA01)"
+insulin_product_class,ultrarapid_bolus,"Ultra-rychlá prandiální analoga 2. generace (Fiasp, Lyumjev)","Second-generation ultra-rapid prandial insulin analogs (Fiasp, Lyumjev)"
+insulin_product_class,standard_rapid_bolus,"Standardní rychlá prandiální analoga (NovoRapid, Humalog, Apidra aj.)","Standard rapid-acting prandial insulin analogs (NovoRapid, Humalog, Apidra, and others)"
+insulin_product_class,second_gen_basal,"Bazální analoga 2. generace (Toujeo U300, Tresiba, Awiqli)","Second-generation basal insulin analogs (Toujeo U300, Tresiba, Awiqli)"
+insulin_product_class,first_gen_basal,"Bazální analoga 1. generace (Lantus, Abasaglar, Levemir, Semglee)","First-generation basal insulin analogs (Lantus, Abasaglar, Levemir, Semglee)"
+insulin_product_class,human_or_premix,"Humánní a premixované inzuliny (A10AB01, A10AC, A10AD)","Human and premixed insulins (A10AB01, A10AC, A10AD)"
+insulin_product_class,basal_glp1_combo,"Fixní kombinace bazální inzulin + GLP-1 RA (Xultophy, Suliqua, primárně T2D)","Fixed-ratio basal insulin + GLP-1 RA combinations (Xultophy, Suliqua, primarily T2D)"
+insulin_atc7,A10AB01,inzulin humánní (rychle působící),insulin human (fast-acting)
+insulin_atc7,A10AB04,inzulin lispro,insulin lispro
+insulin_atc7,A10AB05,inzulin aspart,insulin aspart
+insulin_atc7,A10AB06,inzulin glulisin,insulin glulisine
+insulin_atc7,A10AC01,inzulin humánní (střednědobý NPH),insulin human (intermediate-acting NPH)
+insulin_atc7,A10AD01,inzulin humánní (kombinovaný / premix),insulin human (premixed / combined)
+insulin_atc7,A10AD04,inzulin lispro (kombinovaný / premix),insulin lispro (premixed / combined)
+insulin_atc7,A10AD05,inzulin aspart (kombinovaný / premix),insulin aspart (premixed / combined)
+insulin_atc7,A10AD06,inzulin degludek + aspart,insulin degludec + insulin aspart
+insulin_atc7,A10AE04,inzulin glargin,insulin glargine
+insulin_atc7,A10AE05,inzulin detemir,insulin detemir
+insulin_atc7,A10AE06,inzulin degludek,insulin degludec
+insulin_atc7,A10AE07,inzulin ikodek,insulin icodec
+insulin_atc7,A10AE54,inzulin glargin + lixisenatid (T2D kombinace),insulin glargine + lixisenatide (T2D fixed combination)
+insulin_atc7,A10AE56,inzulin degludek + liraglutid (T2D kombinace),insulin degludec + liraglutide (T2D fixed combination)
+insulin_atc7,A10AF01,inzulin humánní (inhalační),insulin human (inhaled)
+insulin_atc7,H04AA01,glukagon,glucagon
+ndr_cohort,youth_0_19_insulin_only,Děti a dospívající 0–19 let čistě na inzulinu (A10A bez A10B),Children and adolescents aged 0-19 on insulin monotherapy (A10A without A10B)
+ndr_cohort,youth_0_19,Všichni pojištěnci 0–19 let v NDR (včetně neinzulinových),All insured patients aged 0-19 in NDR (including non-insulin therapy)
+ndr_cohort,insulin_only_0_39,Čistě na inzulinu do 39 let (A10A bez A10B),Insulin-only cohort aged 0-39 (A10A without A10B)
+ndr_cohort,insulin_only_all,Všichni čistě na inzulinu (A10A bez A10B),All-age insulin-only cohort (A10A without A10B)
+ndr_cohort,all_dm,Všichni pacienti s diabetes mellitus v ČR (NDR),All patients with diabetes mellitus in Czechia (NDR)
+region_nuts3,CZ010,Hlavní město Praha,Prague
+region_nuts3,CZ020,Středočeský kraj,Central Bohemia
+region_nuts3,CZ031,Jihočeský kraj,South Bohemia
+region_nuts3,CZ032,Plzeňský kraj,Plzeň
+region_nuts3,CZ041,Karlovarský kraj,Karlovy Vary
+region_nuts3,CZ042,Ústecký kraj,Ústí nad Labem
+region_nuts3,CZ051,Liberecký kraj,Liberec
+region_nuts3,CZ052,Královéhradecký kraj,Hradec Králové
+region_nuts3,CZ053,Pardubický kraj,Pardubice
+region_nuts3,CZ063,Kraj Vysočina,Vysočina
+region_nuts3,CZ064,Jihomoravský kraj,South Moravia
+region_nuts3,CZ071,Olomoucký kraj,Olomouc
+region_nuts3,CZ072,Zlínský kraj,Zlín
+region_nuts3,CZ080,Moravskoslezský kraj,Moravian-Silesian
+region_nuts3,CZ099,Neuvedeno / mimo ČR,Unknown / outside Czechia
+district_lau1,CZ0100,Hlavní město Praha,Prague
+district_lau1,CZ0201,Benešov,Benešov
+district_lau1,CZ0202,Beroun,Beroun
+district_lau1,CZ0203,Kladno,Kladno
+district_lau1,CZ0204,Kolín,Kolín
+district_lau1,CZ0205,Kutná Hora,Kutná Hora
+district_lau1,CZ0206,Mělník,Mělník
+district_lau1,CZ0207,Mladá Boleslav,Mladá Boleslav
+district_lau1,CZ0208,Nymburk,Nymburk
+district_lau1,CZ0209,Praha-východ,Prague-East
+district_lau1,CZ020A,Praha-západ,Prague-West
+district_lau1,CZ020B,Příbram,Příbram
+district_lau1,CZ020C,Rakovník,Rakovník
+district_lau1,CZ0311,České Budějovice,České Budějovice
+district_lau1,CZ0312,Český Krumlov,Český Krumlov
+district_lau1,CZ0313,Jindřichův Hradec,Jindřichův Hradec
+district_lau1,CZ0314,Písek,Písek
+district_lau1,CZ0315,Prachatice,Prachatice
+district_lau1,CZ0316,Strakonice,Strakonice
+district_lau1,CZ0317,Tábor,Tábor
+district_lau1,CZ0321,Domažlice,Domažlice
+district_lau1,CZ0322,Klatovy,Klatovy
+district_lau1,CZ0323,Plzeň-město,Plzeň-City
+district_lau1,CZ0324,Plzeň-jih,Plzeň-South
+district_lau1,CZ0325,Plzeň-sever,Plzeň-North
+district_lau1,CZ0326,Rokycany,Rokycany
+district_lau1,CZ0327,Tachov,Tachov
+district_lau1,CZ0411,Cheb,Cheb
+district_lau1,CZ0412,Karlovy Vary,Karlovy Vary
+district_lau1,CZ0413,Sokolov,Sokolov
+district_lau1,CZ0421,Děčín,Děčín
+district_lau1,CZ0422,Chomutov,Chomutov
+district_lau1,CZ0423,Litoměřice,Litoměřice
+district_lau1,CZ0424,Louny,Louny
+district_lau1,CZ0425,Most,Most
+district_lau1,CZ0426,Teplice,Teplice
+district_lau1,CZ0427,Ústí nad Labem,Ústí nad Labem
+district_lau1,CZ0511,Česká Lípa,Česká Lípa
+district_lau1,CZ0512,Jablonec nad Nisou,Jablonec nad Nisou
+district_lau1,CZ0513,Liberec,Liberec
+district_lau1,CZ0514,Semily,Semily
+district_lau1,CZ0521,Hradec Králové,Hradec Králové
+district_lau1,CZ0522,Jičín,Jičín
+district_lau1,CZ0523,Náchod,Náchod
+district_lau1,CZ0524,Rychnov nad Kněžnou,Rychnov nad Kněžnou
+district_lau1,CZ0525,Trutnov,Trutnov
+district_lau1,CZ0531,Chrudim,Chrudim
+district_lau1,CZ0532,Pardubice,Pardubice
+district_lau1,CZ0533,Svitavy,Svitavy
+district_lau1,CZ0534,Ústí nad Orlicí,Ústí nad Orlicí
+district_lau1,CZ0631,Havlíčkův Brod,Havlíčkův Brod
+district_lau1,CZ0632,Jihlava,Jihlava
+district_lau1,CZ0633,Pelhřimov,Pelhřimov
+district_lau1,CZ0634,Třebíč,Třebíč
+district_lau1,CZ0635,Žďár nad Sázavou,Žďár nad Sázavou
+district_lau1,CZ0641,Blansko,Blansko
+district_lau1,CZ0642,Brno-město,Brno-City
+district_lau1,CZ0643,Brno-venkov,Brno-Country
+district_lau1,CZ0644,Břeclav,Břeclav
+district_lau1,CZ0645,Hodonín,Hodonín
+district_lau1,CZ0646,Vyškov,Vyškov
+district_lau1,CZ0647,Znojmo,Znojmo
+district_lau1,CZ0711,Jeseník,Jeseník
+district_lau1,CZ0712,Olomouc,Olomouc
+district_lau1,CZ0713,Prostějov,Prostějov
+district_lau1,CZ0714,Přerov,Přerov
+district_lau1,CZ0715,Šumperk,Šumperk
+district_lau1,CZ0721,Kroměříž,Kroměříž
+district_lau1,CZ0722,Uherské Hradiště,Uherské Hradiště
+district_lau1,CZ0723,Vsetín,Vsetín
+district_lau1,CZ0724,Zlín,Zlín
+district_lau1,CZ0801,Bruntál,Bruntál
+district_lau1,CZ0802,Frýdek-Místek,Frýdek-Místek
+district_lau1,CZ0803,Karviná,Karviná
+district_lau1,CZ0804,Nový Jičín,Nový Jičín
+district_lau1,CZ0805,Opava,Opava
+district_lau1,CZ0806,Ostrava-město,Ostrava-City
+district_lau1,CZ0999,Neuvedeno / mimo ČR,Unknown / outside Czechia
+nzis_age_group,66000009,0-9,0-9
+nzis_age_group,66010019,10-19,10-19
+nzis_age_group,66020029,20-29,20-29
+nzis_age_group,66030039,30-39,30-39
+nzis_age_group,66040049,40-49,40-49
+nzis_age_group,66050059,50-59,50-59
+nzis_age_group,66060069,60-69,60-69
+nzis_age_group,66070079,70-79,70-79
+nzis_age_group,66080089,80-89,80-89
+nzis_age_group,66090999,90+,90+
+nzis_age_group,70001000,neuvedeno,unknown
+nzis_age_group,70002000,neuvedeno,unknown
+key_diabetology_procedure,13021,Komplexní vyšetření diabetologem,Full diabetologist examination
+key_diabetology_procedure,13022,Cílené vyšetření diabetologem,Targeted diabetologist examination
+key_diabetology_procedure,13023,Kontrolní vyšetření diabetologem,Follow-up diabetologist examination
+key_diabetology_procedure,13024,Vyšetření rizika syndromu diabetické nohy,Diabetic foot syndrome risk assessment
+key_diabetology_procedure,13025,Transplantace Langerhansových ostrůvků,Islet of Langerhans transplantation
+key_diabetology_procedure,13026,Vyhodnocení glykemických profilů z glukometru pomocí počítače,Computer-assisted evaluation of blood glucose meter profiles
+key_diabetology_procedure,13051,Cílená edukace diabetika,Targeted diabetes self-management education
+key_diabetology_procedure,13053,Týmová strukturovaná skupinová edukace diabetiků,Structured team-based group diabetes education
+key_diabetology_procedure,13055,Ošetření pacienta se syndromem diabetické nohy lékařem,Physician treatment of diabetic foot syndrome
+key_diabetology_procedure,13065,"Měření transkutánního tlaku kyslíku (TcPO2, na jedné končetině)","Transcutaneous oxygen pressure measurement (TcPO2, single limb)"
+key_diabetology_procedure,13067,Ošetření a převaz rány s aplikací amniové membrány,Wound treatment and dressing with amniotic membrane application
+key_diabetology_procedure,13073,Zhotovení speciálních kontaktních fixací a dlah u syndromu diabetické nohy,Fabrication of specialized contact casts and offloading splints for diabetic foot
+key_diabetology_procedure,13075,Profesionální kontinuální monitorace pomocí glukózového senzoru,Professional continuous glucose monitoring using a glucose sensor
+key_diabetology_procedure,13077,Opakované kontinuální monitorování glykémie pomocí senzoru,Repeated continuous glucose monitoring using a glucose sensor
+key_diabetology_procedure,13078,Implantace podkožního glukózového senzoru,Implantation of a subcutaneous glucose sensor
+key_diabetology_procedure,13079,Explantace podkožního glukózového senzoru,Explantation of a subcutaneous glucose sensor
+key_diabetology_procedure,13081,Optimalizace nastavení inzulinové pumpy,Insulin pump settings optimization
+key_diabetology_procedure,13082,Vyšetření pacienta s rizikem poruchy rozpoznávání hypoglykémie,Assessment of a patient at risk of impaired awareness of hypoglycemia
+key_diabetology_procedure,13083,Nastavení bolusového kalkulátoru pro flexibilní dávkování inzulínu,Setup of a bolus calculator for flexible insulin dosing
+key_diabetology_procedure,13111,(VZP) Signální výkon pro hodnotu HbA1c nižší než 53 mmol/mol,(VZP) Signal procedure for HbA1c below 53 mmol/mol
+key_diabetology_procedure,13112,(VZP) Signální výkon pro hodnotu HbA1c od 53 do 56 mmol/mol,(VZP) Signal procedure for HbA1c from 53 to 56 mmol/mol
+key_diabetology_procedure,13113,(VZP) Signální výkon pro hodnotu HbA1c od 56 do 60 mmol/mol,(VZP) Signal procedure for HbA1c from 56 to 60 mmol/mol
+key_diabetology_procedure,13114,(VZP) Signální výkon pro hodnotu HbA1c od 60 mmol/mol,(VZP) Signal procedure for HbA1c at or above 60 mmol/mol
+key_diabetology_procedure,13117,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – pozitivní,(VZP) Diabetic retinopathy screening using AI retinal image analysis: positive
+key_diabetology_procedure,13118,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – negativní,(VZP) Diabetic retinopathy screening using AI retinal image analysis: negative
+key_diabetology_procedure,13119,(VZP) Vyšetření diabetické retinopatie pomocí AI analýzy snímků sítnice – nehodnotitelný,(VZP) Diabetic retinopathy screening using AI retinal image analysis: ungradable
+key_diabetology_procedure,06130,Ošetření hyperkeratóz a preulcerativních lézí u diabetiků (odb. 911),Podiatric nurse care of hyperkeratosis and pre-ulcerative lesions in diabetes (specialty 911)
+key_diabetology_procedure,06131,Speciální ošetření diabetické ulcerace (odb. 911),Specialized nursing care of diabetic foot ulceration (specialty 911)
+key_diabetology_procedure,06145,Reedukace pacienta s diabetem mellitem a jemu blízkých osob (odb. 911),Re-education of a patient with diabetes mellitus and family members (specialty 911)
+prescribing_site_type,cds_centre,"Pracoviště poskytovatele, který provozuje centrum ČDS",Care site of a provider operating an accredited CDS Diabetes Center
+prescribing_site_type,diabetology,Diabetologie (odbornost 103) mimo poskytovatele center ČDS,Diabetology (specialty 103) outside CDS Diabetes Center providers
+prescribing_site_type,paediatrics,Dětské lékařství (odbornost 301) mimo poskytovatele center ČDS,Pediatrics (specialty 301) outside CDS Diabetes Center providers
+prescribing_site_type,other,Ostatní odbornosti mimo poskytovatele center ČDS,Other medical specialties outside CDS Diabetes Center providers
+e10_specialty_group,core_diabetes,"Diabetologie, endokrinologie, interna a ambulantní pediatrie","Diabetology, endocrinology, internal medicine, and outpatient pediatrics"
+e10_specialty_group,primary_care,Primární péče (všeobecní praktici a PLDD),Primary care (general practitioners and pediatric primary care)
+e10_specialty_group,screening_complications,"Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)","Screening and treatment of organ complications (ophthalmology, vascular, nephrology, neurology)"
+e10_specialty_group,multidisciplinary,"Psychologie, nutrice, gynekologie, klinická farmacie a fyzioterapie","Psychology, nutrition therapy, gynecology, clinical pharmacy, and physiotherapy"
+e10_specialty_group,inpatient_acute,Urgentní příjem a lůžková oddělení nemocnic,Emergency departments and acute hospital inpatient wards
+e10_specialty_group,diagnostics_nursing,Laboratorní a zobrazovací diagnostika a ošetřovatelská péče,Laboratory and imaging diagnostics and nursing care
+prescriber_region_extra,multi,Poskytovatel s pracovišti ve více krajích,Provider operating registered care sites across multiple Czech regions
+prescriber_region_extra,unknown,Poskytovatel nenalezen v NRPZS,Provider not found in UZIS NRPZS
+prescribing_age_group,0-19,0–19 let (NZIS 66000009 a 66010019),Ages 0 to 19 years (NZIS 66000009 and 66010019)
+prescribing_age_group,20+,20 let a více (ostatní pásma NZIS),Ages 20 years and older (remaining NZIS age groups)
+suppression_flag,none,Bez potlačení < 5 (všechny buňky >= 5 nebo 0; u neuzavřeného navazujícího roku jako 2025 Y+1 značí prázdná buňka not_yet_observable),"No < 5 suppression (all cells >= 5 or 0; for an unclosed follow-up year such as 2025 Y+1, empty cells denote not_yet_observable)"
+suppression_flag,partial,"Částečné potlačení (alespoň jedna dílčí metrika je skryta pod primární, doplňkovou nebo sekundární ochranou < 5; veřejný příznak je záměrně nerozlišuje)","Partial suppression (at least one metric hidden under primary, complementary, or secondary < 5 SDC; public flag intentionally does not distinguish them)"
+suppression_flag,primary,"Celořádkové potlačení (celkový počet pacientů, případů nebo balení je skryt pod ochranou < 5 včetně sekundární ochrany proti dopočtu)","Full-row suppression (total count of patients, episodes, or packages hidden under < 5 SDC including complementary suppression against back-calculation)"
+vzp_change_type,added,Nově zařazená položka v aktuální verzi číselníku VZP PZT,Newly added item in the current VZP CR PZT catalog edition
+vzp_change_type,removed,Položka vyřazená z aktuální verze číselníku VZP PZT,Removed item no longer listed in the current VZP CR PZT catalog edition
+vzp_change_type,changed,"Úprava ceny, úhrady, názvu, limitu nebo klasifikace existující položky VZP PZT","Updated price, reimbursement, name, limit, or classification of an existing VZP CR PZT item"
+vzp_prescription_limit,DIA,"Diabetologie (odbornost 103; více odborností v jednom sloupci je seřazeno abecedně a odděleno čárkou, např. DIA, INT, PRL)","Diabetology (specialty 103; multiple specialties in one column are sorted alphabetically and comma-separated, for example DIA, INT, PRL)"
+vzp_prescription_limit,INT,Vnitřní lékařství – interna (odbornost 101),Internal medicine (specialty 101)
+vzp_prescription_limit,PRL,Všeobecné praktické lékařství (odbornost 001),General practice (specialty 001)
+vzp_prescription_limit,J4,Dětská endokrinologie a diabetologie / dětský lékař se zvláštní odborností,Pediatric endocrinology and diabetology / pediatrician with specialized qualification
+vzp_prescription_limit,ALG,Alergologie a klinická imunologie (u neinzulinových infuzních setů sk. 05),Allergology and clinical immunology (for Group 05 non-insulin infusion sets)
+vzp_prescription_limit,HEM,Hematologie a transfuzní lékařství (u neinzulinových infuzních setů sk. 05),Hematology and transfusion medicine (for Group 05 non-insulin infusion sets)
+vzp_prescription_limit,ONK,Klinická onkologie (u neinzulinových infuzních setů sk. 05),Clinical oncology (for Group 05 non-insulin infusion sets)
+vzp_prescription_limit,KAR,Kardiologie (u infuzních pump CADD pro plicní hypertenzi),Cardiology (for CADD infusion pumps indicated for pulmonary hypertension)
+vzp_approval_flag,Z,Vyžaduje schválení revizním lékařem zdravotní pojišťovny (RL),Requires insurer medical-reviewer prior authorization (LIM1 = Z)
+vzp_pack_type,ks,Jednotlivý kus (TBAL),Single piece (VZP TBAL)
+vzp_pack_type,bal,"Vícekusové balení (TBAL, počet kusů v pack_size / MJD)",Multi-unit package (VZP TBAL; unit count in pack_size / MJD)
+vzp_pack_type,set,Sada / infuzní set (TBAL),Set / infusion set (VZP TBAL)
+vzp_pack_type,sys,Kompletní systém / souprava (TBAL),Complete system / kit (VZP TBAL)
+vzp_unit,ks,Kus (měrná jednotka MJ),Piece (VZP measurement unit MJ)
+vzp_unit,set,Sada / set (měrná jednotka MJ),Set (VZP measurement unit MJ)
+document_type,03,Doklad 03 – zvlášť účtovaný léčivý přípravek (ZULP) nebo materiál (ZUM),Document 03: separately billed medicinal product (ZULP) or medical material (ZUM)
+document_type,10,"Doklad 10 – recept na léčivý přípravek (eRecept; diagnóza často nevyplněna; jde o položkovou diagnózu na receptu, nikoli nutně hlavní klinickou diagnózu)","Document 10: prescription for a medicinal product (eRecept; diagnosis often blank; reflects item-level prescription diagnosis, not necessarily main clinical diagnosis)"
+document_type,12,Doklad 12 – poukaz na brýle a optické pomůcky,Document 12: voucher for eyeglasses and optical aids
+document_type,13,"Doklad 13 – poukaz na léčebnou a ortopedickou pomůcku (ePoukaz ZP; sk. 05 má 99,999 % diagnóz; jde o položkovou diagnózu na poukazu, nikoli nutně hlavní klinickou diagnózu)","Document 13: voucher for medical and orthopedic devices (ePoukaz; Group 05 has 99.999% diagnosis completion; reflects voucher diagnosis, not necessarily main clinical diagnosis)"
+document_type,14,Doklad 14 – poukaz na foniatrickou pomůcku,Document 14: voucher for phoniatric / hearing devices
+document_type,99,Doklad 99 – ostatní / jiný typ dokladu v NRHZS,Document 99: other billing document type in UZIS NRHZS
+transition_sex,all,Všichni pojištěnci (muži i ženy),All insured patients (men and women)
+transition_sex,male,Muži (bez zkreslení těhotenským diabetem GDM),Men (free of gestational diabetes mellitus bias)
+transition_sex,female,Ženy,Women
+sex_stratum,all,"Všichni pojištěnci (t1d-ndr-transition, t1d-ndr-age-sex-tech)","All insured patients (t1d-ndr-transition, t1d-ndr-age-sex-tech)"
+sex_stratum,male,Muži (pohlavi = 1),Men (pohlavi = 1)
+sex_stratum,female,Ženy (pohlavi = 2),Women (pohlavi = 2)
+age_band_ndr,0-19,Děti a dospívající 0–19 let (NDR age-sex-tech),Children and adolescents aged 0-19 (NDR age-sex-tech)
+age_band_ndr,20-29,Mladí dospělí 20–29 let (NDR age-sex-tech),Young adults aged 20-29 (NDR age-sex-tech)
+age_band_ndr,30-39,Dospělí 30–39 let (NDR age-sex-tech),Adults aged 30-39 (NDR age-sex-tech)
+age_band_ndr,40-49,Dospělí 40–49 let (NDR age-sex-tech),Adults aged 40-49 (NDR age-sex-tech)
+age_band_ndr,50-59,Dospělí 50–59 let (NDR age-sex-tech),Adults aged 50-59 (NDR age-sex-tech)
+age_band_ndr,60+,Dospělí a senioři 60+ let (NDR age-sex-tech),Older adults aged 60+ (NDR age-sex-tech)
+age_band_ndr_strict,all,Všechny věky (t1d-ndr-strict-insulin-only),All ages (t1d-ndr-strict-insulin-only)
+age_band_ndr_strict,0-19,Děti a dospívající 0–19 let (t1d-ndr-strict-insulin-only),Children and adolescents aged 0-19 (t1d-ndr-strict-insulin-only)
+age_band_ndr_strict,20-39,Dospělí 20–39 let (t1d-ndr-strict-insulin-only),Adults aged 20-39 (t1d-ndr-strict-insulin-only)
+age_band_ndr_strict,40-59,Dospělí 40–59 let (t1d-ndr-strict-insulin-only),Adults aged 40-59 (t1d-ndr-strict-insulin-only)
+age_band_ndr_strict,60+,Dospělí a senioři 60+ let (t1d-ndr-strict-insulin-only),Older adults aged 60+ (t1d-ndr-strict-insulin-only)
+age_band_ndr_smr,all,Všechny věky (t1d-ndr-mortality-smr),All ages (t1d-ndr-mortality-smr)
+age_band_ndr_smr,0-39,Děti a mladí dospělí 0–39 let (t1d-ndr-mortality-smr),Children and young adults aged 0-39 (t1d-ndr-mortality-smr)
+age_band_ndr_smr,40-59,Dospělí 40–59 let (t1d-ndr-mortality-smr),Adults aged 40-59 (t1d-ndr-mortality-smr)
+age_band_ndr_smr,60+,Dospělí a senioři 60+ let (t1d-ndr-mortality-smr),Older adults aged 60+ (t1d-ndr-mortality-smr)
+hospital_type,all,Všechna zařízení akutní lůžkové péče,All acute inpatient hospital facilities
+hospital_type,faculty,Fakultní nemocnice,University (teaching) hospitals
+hospital_type,other,Nemocnice a ostatní zařízení,Other hospitals and inpatient facilities
+age_band_hosp,0-4,5leté věkové pásmo hospitalizací NRHOSP (0-4 let),5-year NRHOSP hospitalization age band (0-4 years)
+age_band_hosp,5-9,5leté věkové pásmo hospitalizací NRHOSP (5-9 let),5-year NRHOSP hospitalization age band (5-9 years)
+age_band_hosp,10-14,5leté věkové pásmo hospitalizací NRHOSP (10-14 let),5-year NRHOSP hospitalization age band (10-14 years)
+age_band_hosp,15-19,5leté věkové pásmo hospitalizací NRHOSP (15-19 let),5-year NRHOSP hospitalization age band (15-19 years)
+age_band_hosp,20-24,5leté věkové pásmo hospitalizací NRHOSP (20-24 let),5-year NRHOSP hospitalization age band (20-24 years)
+age_band_hosp,25-29,5leté věkové pásmo hospitalizací NRHOSP (25-29 let),5-year NRHOSP hospitalization age band (25-29 years)
+age_band_hosp,30-34,5leté věkové pásmo hospitalizací NRHOSP (30-34 let),5-year NRHOSP hospitalization age band (30-34 years)
+age_band_hosp,35-39,5leté věkové pásmo hospitalizací NRHOSP (35-39 let),5-year NRHOSP hospitalization age band (35-39 years)
+age_band_hosp,40-44,5leté věkové pásmo hospitalizací NRHOSP (40-44 let),5-year NRHOSP hospitalization age band (40-44 years)
+age_band_hosp,45-49,5leté věkové pásmo hospitalizací NRHOSP (45-49 let),5-year NRHOSP hospitalization age band (45-49 years)
+age_band_hosp,50-54,5leté věkové pásmo hospitalizací NRHOSP (50-54 let),5-year NRHOSP hospitalization age band (50-54 years)
+age_band_hosp,55-59,5leté věkové pásmo hospitalizací NRHOSP (55-59 let),5-year NRHOSP hospitalization age band (55-59 years)
+age_band_hosp,60-64,5leté věkové pásmo hospitalizací NRHOSP (60-64 let),5-year NRHOSP hospitalization age band (60-64 years)
+age_band_hosp,65-69,5leté věkové pásmo hospitalizací NRHOSP (65-69 let),5-year NRHOSP hospitalization age band (65-69 years)
+age_band_hosp,70-74,5leté věkové pásmo hospitalizací NRHOSP (70-74 let),5-year NRHOSP hospitalization age band (70-74 years)
+age_band_hosp,75-79,5leté věkové pásmo hospitalizací NRHOSP (75-79 let),5-year NRHOSP hospitalization age band (75-79 years)
+age_band_hosp,80+,5leté věkové pásmo hospitalizací NRHOSP (80+ let),5-year NRHOSP hospitalization age band (80+ years)
+icd10_diabetes_type,E10,"Diabetes mellitus 1. typu (T1D; autoimunitní, vč. části LADA)","Type 1 diabetes mellitus (T1D; autoimmune, including part of LADA)"
+icd10_diabetes_type,E11,Diabetes mellitus 2. typu (T2D; vč. části LADA/MODY),Type 2 diabetes mellitus (T2D; including part of LADA/MODY)
+icd10_diabetes_type,E12,Diabetes mellitus spojený s podvýživou,Malnutrition-related diabetes mellitus
+icd10_diabetes_type,E13,"Jiný určený diabetes mellitus (typ 3c / pankreatogenní, CFRD, PTDM, část MODY)","Other specified diabetes mellitus (type 3c / pancreatogenic, CFRD, PTDM, part of MODY)"
+icd10_diabetes_type,E14,Neurčený diabetes mellitus,Unspecified diabetes mellitus
+icd10_diabetes_type,O24,Diabetes mellitus v těhotenství (GDM a pregestační diabetes),Diabetes mellitus in pregnancy (gestational and pre-existing diabetes)
+icd10_diabetes_type,P70,Přechodné poruchy metabolismu sacharidů specifické pro plod a novorozence,Transitory disorders of carbohydrate metabolism specific to fetus and newborn
+clinic_facility_kind,hospital,"Nemocnice (fakultní, krajská, specializovaná)","Hospital (university, regional, or specialized)"
+clinic_facility_kind,polyclinic,Poliklinika / poskytovatel ambulantních služeb / zdravotnické středisko,Polyclinic / outpatient care provider / health center
+clinic_facility_kind,practice,Samostatná ordinace lékaře specialisty (právnická osoba),Standalone specialist outpatient practice (legal entity)
+closed_transition_cohort,cohort_2018_age14,"Uzavřená kohorta 14letých čistě na inzulinu v roce 2018 (sledována 2018–2025, věk 14–21 let)","Closed cohort of 14-year-olds on insulin monotherapy in 2018 (followed 2018-2025, ages 14-21)"
+closed_transition_cohort,cohort_2018_age16,"Uzavřená kohorta 16letých čistě na inzulinu v roce 2018 (sledována 2018–2025, věk 16–23 let)","Closed cohort of 16-year-olds on insulin monotherapy in 2018 (followed 2018-2025, ages 16-23)"

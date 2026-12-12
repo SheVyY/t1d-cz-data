@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace v těhotenství podle 4znakové diagnózy O24.0–O24.9 (2010–2025)",
-  "dc:description": "16letý vývoj akutních hospitalizačních případů v těhotenství, za porodu a v šestinedělí s hlavní 4znakovou diagnózou O24.0–O24.9 z NRHZS: pregestační diabetes 1. typu (O24.0), pregestační diabetes 2. typu (O24.1), gestační diabetes vzniklý v těhotenství (O24.4) a ostatní podkódy, rozdělené podle věku matky (do 29 let vs. 30+ let) a operačních výkonů. Otevřený registr rodiček NR-12-16 uvádí pouze binární příznak diabetu bez rozlišení typu; 4znaková sada NR-04-40 odděluje O24.0 od O24.4 na úrovni hospitalizačních případů s hlavní diagnózou O24 (při samotném porodu bývá jako hlavní diagnóza často vykázána porodnická diagnóza O80–O84). Všechny malé buňky (1–4), doplňky, sekundární a holubníkové (pigeonhole) součty i roční podíly v letech se skrytým podkódem jsou chráněny pod < 5 SDC.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace v těhotenství podle 4znakové diagnózy O24.0–O24.9 (2010–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRHZS NR-04-40: Acute Pregnancy Diabetes Hospitalizations by 4-Character Subcode O24.0–O24.9 (2010–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "16letý vývoj akutních hospitalizačních případů v těhotenství, za porodu a v šestinedělí s hlavní 4znakovou diagnózou O24.0–O24.9 z NRHZS: pregestační diabetes 1. typu (O24.0), pregestační diabetes 2. typu (O24.1), gestační diabetes vzniklý v těhotenství (O24.4) a ostatní podkódy, rozdělené podle věku matky (do 29 let vs. 30+ let) a operačních výkonů. Otevřený registr rodiček NR-12-16 uvádí pouze binární příznak diabetu bez rozlišení typu; 4znaková sada NR-04-40 odděluje O24.0 od O24.4 na úrovni hospitalizačních případů s hlavní diagnózou O24 (při samotném porodu bývá jako hlavní diagnóza často vykázána porodnická diagnóza O80–O84). Všechny malé buňky (1–4), doplňky, sekundární a holubníkové (pigeonhole) součty i roční podíly v letech se skrytým podkódem jsou chráněny pod < 5 SDC.",
+      "@language": "cs"
+    },
+    {
+      "@value": "16-year series of acute inpatient hospitalization episodes in pregnancy, delivery, and puerperium by 4-character primary ICD-10 subcode O24.0 to O24.9 from UZIS CR NRHZS (NR-04-40, 2010 to 2025), separating pre-existing type 1 diabetes (O24.0), pre-existing type 2 diabetes (O24.1), and gestational diabetes (O24.4) by maternal age (< 30 vs. 30+) and surgical procedures under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/Otevrena-data-NR-04-40-hospitalizacni-pripady-akutni-pece-dg4znaky.csv.gz"
@@ -44,77 +62,176 @@
         "titles": "year",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Rok propuštění z hospitalizace (2010–2025)"
+        "dc:description": [
+          {
+            "@value": "Rok propuštění z hospitalizace (2010–2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year of hospital discharge (2010 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "icd10_code",
         "titles": "icd10_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "4znakový kód hlavní diagnózy MKN-10 (O24.0–O24.4, O24.9)"
+        "dc:description": [
+          {
+            "@value": "4znakový kód hlavní diagnózy MKN-10 (O24.0–O24.4, O24.9)",
+            "@language": "cs"
+          },
+          {
+            "@value": "4-character primary ICD-10 diagnosis subcode (O24.0 to O24.4, O24.9).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "subcode_label_cs",
         "titles": "subcode_label_cs",
         "datatype": "string",
         "required": true,
-        "dc:description": "Český název podkódu MKN-10"
+        "dc:description": [
+          {
+            "@value": "Český název podkódu MKN-10",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech description of the 4-character ICD-10 diagnosis subcode.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "subcode_label_en",
         "titles": "subcode_label_en",
         "datatype": "string",
         "required": true,
-        "dc:description": "Anglický název podkódu MKN-10"
+        "dc:description": [
+          {
+            "@value": "Anglický název podkódu MKN-10",
+            "@language": "cs"
+          },
+          {
+            "@value": "English description of the 4-character ICD-10 diagnosis subcode.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "suppression_flag",
         "titles": "suppression_flag",
         "datatype": "string",
         "required": true,
-        "dc:description": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary"
+        "dc:description": [
+          {
+            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@language": "cs"
+          },
+          {
+            "@value": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_cases",
         "titles": "total_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Celkem akutních hospitalizačních případů pro daný 4znakový kód O24 (prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Celkem akutních hospitalizačních případů pro daný 4znakový kód O24 (prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total acute hospitalization episodes for the 4-character O24 subcode (not unique patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "share_of_year_pct",
         "titles": "share_of_year_pct",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl podkódu ze všech akutních hospitalizací O24 v daném roce (%); sloupec je zachován pro stabilitu schématu v1.x a je vyplněn pouze v letech, kdy žádný podkód O24 není potlačen pod < 5 SDC (ve všech řádcích 2010–2025 je aktuálně null, protože v každém roce jsou vzácné podkódy O24 skryty)"
+        "dc:description": [
+          {
+            "@value": "Podíl podkódu ze všech akutních hospitalizací O24 v daném roce (%); sloupec je zachován pro stabilitu schématu v1.x a je vyplněn pouze v letech, kdy žádný podkód O24 není potlačen pod < 5 SDC (ve všech řádcích 2010–2025 je aktuálně null, protože v každém roce jsou vzácné podkódy O24 skryty)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the 4-character O24 subcode among all acute O24 hospitalization episodes in the year (%; retained for schema v1.x stability and populated only in years with no < 5 SDC suppression across subcodes, currently null across 2010 to 2025).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "under_30_cases",
         "titles": "under_30_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace u žen do 29 let včetně (prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace u žen do 29 let včetně (prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes among women aged 29 years and younger (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "age_30_plus_cases",
         "titles": "age_30_plus_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace u žen ve věku 30 a více let (prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace u žen ve věku 30 a více let (prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes among women aged 30 years and older (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "with_surgery_cases",
         "titles": "with_surgery_cases",
         "datatype": "integer",
         "required": false,
-        "dc:description": "Akutní hospitalizace s operačním výkonem (operace > 0, např. císařský řez; prázdné při < 5 SDC)"
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace s operačním výkonem (operace > 0, např. císařský řez; prázdné při < 5 SDC)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes involving a surgical procedure such as cesarean section (operace > 0; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "pct_surgery",
         "titles": "pct_surgery",
         "datatype": "number",
         "required": false,
-        "dc:description": "Podíl případů s operačním výkonem (%; null při potlačení nebo nulovém počtu případů)"
+        "dc:description": [
+          {
+            "@value": "Podíl případů s operačním výkonem (%; null při potlačení nebo nulovém počtu případů)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of hospitalization episodes involving a surgical procedure (%; null when suppressed or when total_cases is zero).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }

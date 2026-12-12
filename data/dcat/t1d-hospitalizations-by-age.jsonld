@@ -8,7 +8,7 @@
   },
   "popis": {
     "cs": "Hospitalizační případy s hlavní diagnózou E10 rozdělené do 5letých věkových pásem včetně přímého srovnání 15–19 vs. 20–24 let a ostatních typů přijetí/překladů. Počty hospitalizačních případů (ne unikátních osob); 80+ sdružuje starší 5letá pásma.",
-    "en": "UZIS NRHOSP NR-05-01: E10 Hospitalizations by 5-Year Age Band (2015–2024). Aggregated Czech public health open dataset derived from UZIS CR. No directly identifiable personal data is published."
+    "en": "Annual inpatient hospitalization episodes with primary ICD-10 diagnosis E10 by 5-year age band (0-4 through 80+) from UZIS CR NRHOSP (NR-05-01, 2015 to 2024), enabling direct 15-19 vs. 20-24 transition comparisons across emergency, planned, and other admission types under < 5 SDC. Counts hospitalization episodes rather than unique patients. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
   "kontaktní_bod": {

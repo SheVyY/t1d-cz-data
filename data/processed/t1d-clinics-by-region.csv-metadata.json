@@ -12,8 +12,26 @@
     "header": true,
     "quoteChar": "\""
   },
-  "dc:title": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR",
-  "dc:description": "Počty unikátních míst poskytování zdravotních služeb s přesným oborem endokrinologie a diabetologie nebo dětská endokrinologie a diabetologie po 14 krajích ČR (bez lékáren, samostatných laboratoří, lázní, psychiatrických nemocnic, LDN a samostatných fyzioterapií). Registr NRPZS eviduje registrovaná místa poskytování, nikoliv úvazky (FTE), smlouvy s pojišťovnami ani akreditovaná Diabetologická centra. Platí adult_diabetology_sites + paediatric_diabetology_sites - both_diabetology_sites = total_sites.",
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště v krajích ČR",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Počty unikátních míst poskytování zdravotních služeb s přesným oborem endokrinologie a diabetologie nebo dětská endokrinologie a diabetologie po 14 krajích ČR (bez lékáren, samostatných laboratoří, lázní, psychiatrických nemocnic, LDN a samostatných fyzioterapií). Registr NRPZS eviduje registrovaná místa poskytování, nikoliv úvazky (FTE), smlouvy s pojišťovnami ani akreditovaná Diabetologická centra. Platí adult_diabetology_sites + paediatric_diabetology_sites - both_diabetology_sites = total_sites.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Counts of unique registered care sites offering adult or pediatric endocrinology and diabetology across all 14 Czech NUTS-3 regions from UZIS CR NRPZS (NR-01-06), excluding pharmacies, standalone labs, spas, long-term care, and physiotherapy. Counts registered care sites rather than full-time equivalent (FTE) capacity or insurer contracts; adult + pediatric minus both equals total_sites.",
+      "@language": "en"
+    }
+  ],
   "dc:source": [
     {
       "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
@@ -46,49 +64,112 @@
         "titles": "region_code",
         "datatype": "string",
         "required": true,
-        "dc:description": "NUTS-3 kód kraje (CZ010–CZ080)"
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje (CZ010–CZ080)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code (CZ010 to CZ080; CZ099 = unknown or outside Czechia).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "region_name",
         "titles": "region_name",
         "datatype": "string",
         "required": true,
-        "dc:description": "Název kraje"
+        "dc:description": [
+          {
+            "@value": "Název kraje",
+            "@language": "cs"
+          },
+          {
+            "@value": "Official Czech NUTS-3 region name.",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "total_sites",
         "titles": "total_sites",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Celkem unikátních míst poskytování s oborem diabetologie (počet pracovišť)"
+        "dc:description": [
+          {
+            "@value": "Celkem unikátních míst poskytování s oborem diabetologie (počet pracovišť)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total unique registered care sites offering adult or pediatric diabetology in NRPZS (site count, not FTE capacity).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "adult_diabetology_sites",
         "titles": "adult_diabetology_sites",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Místa poskytování s oborem endokrinologie a diabetologie (počet pracovišť)"
+        "dc:description": [
+          {
+            "@value": "Místa poskytování s oborem endokrinologie a diabetologie (počet pracovišť)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Registered care sites offering adult endocrinology and diabetology in NRPZS (site count, not FTE capacity).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "paediatric_diabetology_sites",
         "titles": "paediatric_diabetology_sites",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Místa poskytování s oborem dětská endokrinologie a diabetologie (počet pracovišť)"
+        "dc:description": [
+          {
+            "@value": "Místa poskytování s oborem dětská endokrinologie a diabetologie (počet pracovišť)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Registered care sites with standalone pediatric endocrinology and diabetology in NRPZS (site count, not FTE capacity).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "both_diabetology_sites",
         "titles": "both_diabetology_sites",
         "datatype": "integer",
         "required": true,
-        "dc:description": "Smíšená místa poskytování s oběma obory současně (např. fakultní a krajské nemocnice)"
+        "dc:description": [
+          {
+            "@value": "Smíšená místa poskytování s oběma obory současně (např. fakultní a krajské nemocnice)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Registered care sites offering both adult and pediatric endocrinology and diabetology (for example university and regional hospitals).",
+            "@language": "en"
+          }
+        ]
       },
       {
         "name": "clinics_per_1000_ndr",
         "titles": "clinics_per_1000_ndr",
         "datatype": "number",
         "required": false,
-        "dc:description": "Hrubý přepočet registrovaných diabetologických pracovišť na 1 000 pacientů čistě na inzulinu v NDR (insulin_only_all, poslední uzavřený rok; nejde o úvazky FTE ani populační míru ČSÚ)"
+        "dc:description": [
+          {
+            "@value": "Hrubý přepočet registrovaných diabetologických pracovišť na 1 000 pacientů čistě na inzulinu v NDR (insulin_only_all, poslední uzavřený rok; nejde o úvazky FTE ani populační míru ČSÚ)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Crude count of registered diabetology care sites per 1,000 insulin-only NDR patients (insulin_only_all, latest closed year; not FTE capacity or CZSO population rate).",
+            "@language": "en"
+          }
+        ]
       }
     ]
   }
