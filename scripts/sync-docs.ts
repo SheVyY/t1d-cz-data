@@ -22,6 +22,7 @@ import { listDocsHtml, pageLang, syncMetaDate } from "../src/meta-date-sync.ts";
 import { readFallbackSizes, syncChartFallbacks } from "../src/chart-fallback-sync.ts";
 import { syncChartViews } from "../src/chart-views-sync.ts";
 import { syncCopayAnswer } from "../src/copay-answer-sync.ts";
+import { syncDataCatalogJsonLd } from "../src/datacatalog-ld.ts";
 import type { VzpDeviceRow } from "../docs/explorer-logic.mjs";
 
 const ROOT = process.cwd();
@@ -163,8 +164,12 @@ async function main() {
         const lang = pageLang(rel);
         const dated = generatedAt ? syncMetaDate(prev, generatedAt, lang) : prev;
         const answered = syncCopayAnswer(dated, vzpRows, lang);
-        const sizes = await readFallbackSizes(answered, path.join(ROOT, rel));
-        const sized = syncChartFallbacks(answered, sizes);
+        const cataloged =
+          (rel === "docs/metodika.html" || rel === "docs/en/methodology.html") && generatedAt
+            ? syncDataCatalogJsonLd(answered, lang, generatedAt)
+            : answered;
+        const sizes = await readFallbackSizes(cataloged, path.join(ROOT, rel));
+        const sized = syncChartFallbacks(cataloged, sizes);
         const switched = syncChartViews(sized, lang);
         return switched === prev ? prev : formatForRepo(switched, rel);
       },

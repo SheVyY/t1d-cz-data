@@ -35,6 +35,120 @@
       "path": "https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat"
     }
   ],
+  "sources": [
+    {
+      "title": "ÚZIS NRHZS NR-04-82: Zdravotnické prostředky dle věku a diagnózy (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-82 (Archiv 2024): Zdravotnické prostředky dle věku a diagnózy (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-82/Archiv/Otevrena-data-NR-04-82-zdravotnicke-prostredky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-80: Léčivé přípravky dle věku a diagnózy (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-80 (Archiv 2024): Léčivé přípravky dle věku a diagnózy (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Archiv/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+    },
+    {
+      "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHOSP NR-05-01: Hospitalizační případy v ČR v dlouhodobé časové řadě (1994–2024) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
+      "path": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-40: Hospitalizační případy akutní péče pro čtyřznakové diagnózy (2010–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/Otevrena-data-NR-04-40-hospitalizacni-pripady-akutni-pece-dg4znaky.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRIP NR-23-01: Hospitalizační případy akutní a intenzivní péče a jejich charakteristiky (2010–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-09: Hospitalizační případy akutní lůžkové péče dle typu zařízení (2010–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-30: Zdravotnické prostředky podle kódu, měsíce a zdravotní pojišťovny (2021–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-77: Výkony zdravotní péče dle hlavní diagnózy (2021–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Otevrena-data-NR-04-77-vykony-diagnoza.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-78: Výkony zdravotní péče dle hlavní diagnózy a odbornosti (2021–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-79: Přehled vykázaných hlavních diagnóz dle odbornosti (2021–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Otevrena-data-NR-04-79-diagnozy-odbornost.csv"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-79 (archiv 2020): Přehled vykázaných hlavních diagnóz dle odbornosti (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Archiv/Otevrena-data-NR-04-79-diagnozy-odbornost-2020.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-79 (archiv 2010–2019): Přehled vykázaných hlavních diagnóz dle odbornosti (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Archiv/Otevrena-data-NR-04-79-diagnozy-odbornost-2010-2019.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-46: Poukazy zdravotnických prostředků podle okresu předepsání, výdeje a bydliště (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/Otevrena-data-NR-04-46-poukazy-zdravotnicke-prostredky-okres-predepsani-vydej-bydliste.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-68: Zdravotnické prostředky podle kódu, měsíce, předepisujícího a vydávajícího pracoviště (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRPZS NR-01-06: Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    },
+    {
+      "title": "ČSÚ DataStat OBY02D: Počet obyvatel podle pohlaví a pětiletých věkových skupin (2000–2025) (Český statistický úřad (ČSÚ), Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138))",
+      "path": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+    },
+    {
+      "title": "ČSÚ DataStat OBY04BCR: Úmrtnostní tabulky za ČR podle věku a pohlaví (1920–2025) (Český statistický úřad (ČSÚ), Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138))",
+      "path": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv"
+    },
+    {
+      "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    },
+    {
+      "title": "VZP ČR: Předchozí měsíční verze Úhradového katalogu ZP (skupina 05, pro měsíční diff) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1151p.xlsx"
+    },
+    {
+      "title": "VZP ČR: Historický Úhradový katalog ZP (1. 1. 2025, v1116) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1116p.xlsx"
+    },
+    {
+      "title": "VZP ČR: Historický Úhradový katalog ZP (1. 1. 2024, v1100) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+    },
+    {
+      "title": "VZP ČR: Historický Úhradový katalog ZP (1. 2. 2023, v1086) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1086p.xlsx"
+    },
+    {
+      "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2021, v1065) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
+    },
+    {
+      "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+      "path": "https://opendata.sukl.gov.cz/katalog-otevrenych-dat"
+    },
+    {
+      "title": "SÚKL: Databáze léčivých přípravků (DLP), číselník kódů SÚKL a ATC (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+      "path": "https://opendata.sukl.gov.cz/katalog-otevrenych-dat/databaze-lecivych-pripravku-dlp"
+    }
+  ],
   "keywords": [
     "diabetes 1. typu",
     "type 1 diabetes",
@@ -76,6 +190,24 @@
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/vzp-diabetes-devices.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/vzp-diabetes-devices.parquet",
+          "bytes": 31681,
+          "hash": "sha256:bd47d2edee5fd3d9f9885cd69876d88b450fb257670850114178e54cfac8339f"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/vzp-diabetes-devices.json",
+          "url": "https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.json",
+          "bytes": 434694,
+          "hash": "sha256:c3bae68a2f80c9aa3516072d942867f760628382341e7af40ffd19305342120d"
         }
       ],
       "schema": {
@@ -258,6 +390,24 @@
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/vzp-reimbursement-changelog.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/vzp-reimbursement-changelog.parquet",
+          "bytes": 6085,
+          "hash": "sha256:eef9a3dcb3517fabea6e3998e4597ec98d232d7279a29b1b902733b51dcb8dcd"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/vzp-reimbursement-changelog.json",
+          "url": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.json",
+          "bytes": 19841,
+          "hash": "sha256:21cd74f0d75bbe4b0f662308eeb94a49194609e9ee58c073175bd877f7206e6c"
         }
       ],
       "schema": {
@@ -447,6 +597,24 @@
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-devices-e10.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-e10.parquet",
+          "bytes": 107181,
+          "hash": "sha256:7e62ef4052be250f4060d83cd7720131e90760815c1df3bed0e2c26ddefcfc22"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-devices-e10.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-devices-e10.json",
+          "bytes": 4049494,
+          "hash": "sha256:7763bda5adf9fbca4bb929313d48a91283316ebd23a2ebdecc39c5f61ecd6d6d"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -587,6 +755,24 @@
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-devices-quarterly.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-quarterly.parquet",
+          "bytes": 33500,
+          "hash": "sha256:ffe9d6b035df56f55f81a7e123638f8a82aff0efcc77c390cc9382169481738b"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-devices-quarterly.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-devices-quarterly.json",
+          "bytes": 2852713,
+          "hash": "sha256:63b9a5782c5cd8f46fbdfee1bedf1f34df998d6957c28cd5adeb8a4321fcbeb7"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -725,6 +911,24 @@
         {
           "title": "VZP ČR: Historický Úhradový katalog ZP (1. 1. 2024, v1100) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1100p.xlsx"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-devices-by-age.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-age.parquet",
+          "bytes": 43304,
+          "hash": "sha256:07c6dd8541b5be480cadf533e937b8da6980c0e3a99e2391104c428189d19a7a"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-devices-by-age.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-devices-by-age.json",
+          "bytes": 2710822,
+          "hash": "sha256:5cade911c119458b05e84608df346dd14ab60db3c0a2eabf6b8cb4f64c848835"
         }
       ],
       "schema": {
@@ -870,6 +1074,24 @@
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-devices-by-insurer.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-insurer.parquet",
+          "bytes": 8183,
+          "hash": "sha256:5fa26342bd54c0819f747fb192f3f20ee6d6cfaaa0c09a11b8e93d5e668b00f4"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-devices-by-insurer.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-devices-by-insurer.json",
+          "bytes": 91503,
+          "hash": "sha256:52b904ad2987fd7e3a9b15afd08099e7b9e5ed49d066695e1c86c4fa8613b259"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -1012,6 +1234,24 @@
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-devices-monthly.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-monthly.parquet",
+          "bytes": 11200,
+          "hash": "sha256:6ee3b68ac40761bdba88922d6db8fc708a64866c3d808cababa332b619578586"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-devices-monthly.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-devices-monthly.json",
+          "bytes": 180789,
+          "hash": "sha256:d2b7f571d9ca53beacb537196c8d8f0d02834d024511d2fd56455ec10f1b3150"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -1124,6 +1364,24 @@
         {
           "title": "ÚZIS NRHZS NR-04-80 (Archiv 2024): Léčivé přípravky dle věku a diagnózy (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Archiv/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-insulins-e10.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-e10.parquet",
+          "bytes": 9064,
+          "hash": "sha256:8bcd9c9c7e3261bf6dd7a3918d0f81a747c1a6c2e4387eca77d04865574c7205"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-insulins-e10.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-e10.json",
+          "bytes": 344471,
+          "hash": "sha256:a12481d53df0e5cb92b61a773080d990434bcaf4e7d122ff2d9cd8f589639463"
         }
       ],
       "schema": {
@@ -1258,6 +1516,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Archiv/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-insulins-by-age.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-by-age.parquet",
+          "bytes": 4621,
+          "hash": "sha256:bb698345203be3ec7f6433f71faa3d07c5584a6d1df39d4144da7f86d66714f7"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-insulins-by-age.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-age.json",
+          "bytes": 125011,
+          "hash": "sha256:d28e41a0b5f35637883ca834e0ae3ddb9615c50bb3ee41a188af6d0a0c804f73"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -1370,6 +1646,24 @@
         {
           "title": "ÚZIS NRHZS NR-04-80 (Archiv 2024): Léčivé přípravky dle věku a diagnózy (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Archiv/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza-2024.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-insulins-products-by-age.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-products-by-age.parquet",
+          "bytes": 9858,
+          "hash": "sha256:197b758d06dcf4e39773c9d46ed6e009bfff9de624c75c01b03d67a7570eb250"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-insulins-products-by-age.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-products-by-age.json",
+          "bytes": 384429,
+          "hash": "sha256:3af8ce3fb5a36ce2faade38fff23c686bdbf2f9a05eec572042ed9eecec2bf39"
         }
       ],
       "schema": {
@@ -1495,6 +1789,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-clinics-by-region.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet",
+          "bytes": 2475,
+          "hash": "sha256:83f18e603ee866cf2aacba3e41d7a33056a2f7ac21c1314bcc42ccff4a582adb"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-clinics-by-region.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json",
+          "bytes": 3912,
+          "hash": "sha256:1d937bfc79ead66792f2e29b7a9afd573084c7e1a8a36ff2395efad6d2e97128"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -1582,6 +1894,24 @@
         {
           "title": "ÚZIS NRPZS NR-01-06: Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
           "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-clinics-by-district.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-district.parquet",
+          "bytes": 4248,
+          "hash": "sha256:bdad510ebb83cbe1d821402dd91c2403e19682e533d59810734097e449bc76b2"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-clinics-by-district.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-district.json",
+          "bytes": 26932,
+          "hash": "sha256:a3a02a1ff1d3aa72837624730794d3c9f0e3e6ee5568f96a8f3bcdd025cac419"
         }
       ],
       "schema": {
@@ -1703,6 +2033,24 @@
         {
           "title": "ÚZIS NRPZS NR-01-06: Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
           "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-clinics-sites.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-sites.parquet",
+          "bytes": 43777,
+          "hash": "sha256:fdc303b705134494e3a6e1280ffc58ba86938881296cd2b133b00a89371a26ac"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-clinics-sites.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-sites.json",
+          "bytes": 296662,
+          "hash": "sha256:c6b8d4c3d7341131db2e294c1ffdcabf18cf882edcef84b11026354bab1902dc"
         }
       ],
       "schema": {
@@ -1867,6 +2215,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-trends.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-trends.parquet",
+          "bytes": 4971,
+          "hash": "sha256:5e61a54d4e8b92dd31cc9b0479afd935dc92b095fe16bccea9996b2843646b6f"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-trends.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-trends.json",
+          "bytes": 24869,
+          "hash": "sha256:016ecb06f8eef6be0bf8dd3b2f94df69886293db46dfdae1e8d17cdb467505d8"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -1969,6 +2335,24 @@
         {
           "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Benešová K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-by-region.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region.parquet",
+          "bytes": 35181,
+          "hash": "sha256:dd491e0c9295a74931f432bc15c7ef16e2ec8bef9ded564b6e841d4b188b65b8"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-by-region.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.json",
+          "bytes": 461427,
+          "hash": "sha256:77e1be02cd9c605f296cdc833e4248b4ba8650da3aadcd60b46fac07781bf445"
         }
       ],
       "schema": {
@@ -2119,6 +2503,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-transition.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition.parquet",
+          "bytes": 3891,
+          "hash": "sha256:4004b58dab3fa475a5cac5c4a5c5ca97c7e91f68c2bf539a92c7d1276b520f13"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-transition.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition.json",
+          "bytes": 14366,
+          "hash": "sha256:ff2615f672c8fa1ebd68760d4a16692b019f2910b2f06691c97fbbc37774deff"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -2243,6 +2645,24 @@
         {
           "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Benešová K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-transition-cohort.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition-cohort.parquet",
+          "bytes": 4882,
+          "hash": "sha256:3cda34843266c2afa206066f6687269133174e04088a5158bd786a65d4ad16d8"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-transition-cohort.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.json",
+          "bytes": 22552,
+          "hash": "sha256:4908deea544692b99bd356a85bb3184ce75749ac6fc215c5b81369f002dc6727"
         }
       ],
       "schema": {
@@ -2382,6 +2802,24 @@
         {
           "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Benešová K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-by-district.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-district.parquet",
+          "bytes": 10503,
+          "hash": "sha256:1e04019653642b53256a266c0d3663a43792ecb2388695116dd1ee9ab7aa8059"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-by-district.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.json",
+          "bytes": 78819,
+          "hash": "sha256:8786f754f18b7953094e0e512445c9810bd510e00d55a0473ce2d4943f93c17e"
         }
       ],
       "schema": {
@@ -2540,6 +2978,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-age-sex-tech.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-age-sex-tech.parquet",
+          "bytes": 10936,
+          "hash": "sha256:c51fb9d49dd3c1e53d9d34a658e14ad61c4c7f6aa9989cf34adf853501fbc69b"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-age-sex-tech.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.json",
+          "bytes": 64111,
+          "hash": "sha256:c61b1171565a5a8672eed0a891c43f8ea3cd13e2732b6436201279c548029b29"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -2670,6 +3126,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-pediatric-age-bands.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-pediatric-age-bands.parquet",
+          "bytes": 8122,
+          "hash": "sha256:589eae9fff9f56ea8d6a33b2b08475ade90b18cded2179ee01daedbc9188877e"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-pediatric-age-bands.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-pediatric-age-bands.json",
+          "bytes": 53782,
+          "hash": "sha256:bc78fac5f181fb2733014adb3cd3a1275073d450acf792adf37594f0b9cea3b7"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -2795,6 +3269,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-onset-by-age.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-by-age.parquet",
+          "bytes": 3927,
+          "hash": "sha256:adafc6715a251a45a503a627280617210d1d6ebae2f024bddac6b633bbb11839"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-onset-by-age.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-by-age.json",
+          "bytes": 14054,
+          "hash": "sha256:65405baf3565e7532b417a195ecfcc4a0f30bbfc49435bd9f8787162fd0191ea"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -2903,6 +3395,24 @@
         {
           "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Benešová K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-onset-adoption.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption.parquet",
+          "bytes": 3943,
+          "hash": "sha256:3639965d8a232cb814a42cb5461b71c2d4b77bd11d978cca7eb01e1978aa20f2"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-onset-adoption.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-adoption.json",
+          "bytes": 6525,
+          "hash": "sha256:aa517f6ae0d379266a64392ad63b95a15e39981474005271f8260fda851c9b16"
         }
       ],
       "schema": {
@@ -3031,6 +3541,24 @@
           "path": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-onset-rates-by-age-sex.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-rates-by-age-sex.parquet",
+          "bytes": 16120,
+          "hash": "sha256:73e6db14190d778c6ce0dc9922136f4c23fde5cc2bfc99d3b5e2f54cb902299a"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-onset-rates-by-age-sex.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-rates-by-age-sex.json",
+          "bytes": 152421,
+          "hash": "sha256:1122bb94004158c73b95d61b432d5c669a662b400d30e6a97ef192083c58241f"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -3149,6 +3677,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-adjunct-therapy.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-adjunct-therapy.parquet",
+          "bytes": 5971,
+          "hash": "sha256:857c428c7177ae4449e050c0e06d824093f7ee6474f59cb731607d333455541e"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-adjunct-therapy.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.json",
+          "bytes": 22362,
+          "hash": "sha256:5b90dcc40ebb86a7186a8fbefac687131150dc92092c092c919f5891653dc054"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -3264,6 +3810,24 @@
           "path": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-mortality-smr.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-mortality-smr.parquet",
+          "bytes": 7157,
+          "hash": "sha256:52735cfddf7eec130d69a4b1cb66bfa3054a93d68114887562dad33562aa7894"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-mortality-smr.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.json",
+          "bytes": 40846,
+          "hash": "sha256:41f9a3cd7a33c62a95c16c481cf8c24a0033e3d5ce2b098ee53ac839f5d91dfa"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -3372,6 +3936,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-strict-insulin-only.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-strict-insulin-only.parquet",
+          "bytes": 7906,
+          "hash": "sha256:ca11de5742bd6ede701c9fd40538c24967401885fe5ae8bed54f0d16d1f10b0d"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-strict-insulin-only.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-strict-insulin-only.json",
+          "bytes": 66589,
+          "hash": "sha256:88d94c0d30c8766ac7055e3d4c4e51d5185e831557ad945d5f46a8909e4bda78"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -3468,6 +4050,24 @@
         {
           "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Benešová K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-trends-by-sex.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-trends-by-sex.parquet",
+          "bytes": 10536,
+          "hash": "sha256:ad0d4e9410f5a96660427006237de715cff00f88c3db284a252cf24bbc24ab01"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-trends-by-sex.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-trends-by-sex.json",
+          "bytes": 86965,
+          "hash": "sha256:63902d7b14c42cae54ab68a5624cddc04675ad11ed6014e4774173fb8fb0e6b9"
         }
       ],
       "schema": {
@@ -3598,6 +4198,24 @@
         {
           "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Benešová K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-by-region-sex.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region-sex.parquet",
+          "bytes": 90696,
+          "hash": "sha256:25b4004f953f3465e8a6bed4ef0529ea5098128a0084e3be3061514dc7feaf35"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-by-region-sex.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-region-sex.json",
+          "bytes": 1444853,
+          "hash": "sha256:ce1c569fe82bdcf54fef29bcfd0ecf1f7fcde6061b622ef4a0f44f5aaa72a37a"
         }
       ],
       "schema": {
@@ -3759,6 +4377,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-onset-adoption-by-sex.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption-by-sex.parquet",
+          "bytes": 5362,
+          "hash": "sha256:84868bed4f6885499c4392d21dc8f4feea34f09730214251fbc873cc8b205628"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-onset-adoption-by-sex.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-adoption-by-sex.json",
+          "bytes": 19629,
+          "hash": "sha256:bdd3c5292bdd71bc35de784f37ce9121c1bb9b34d89fd01e697c9466d494a2be"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -3903,6 +4539,24 @@
           "path": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-hospitalizations-e10.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10.parquet",
+          "bytes": 3777,
+          "hash": "sha256:f4f4401c8d187cc546f92a72a4ff6012e06cd5097e9954bcbf0035769abf808f"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-hospitalizations-e10.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10.json",
+          "bytes": 12381,
+          "hash": "sha256:653cd41035e39c749f0736ebbe7f8df8cd6ec05d1dc85648dfe4cfd226bd117c"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -4029,6 +4683,24 @@
           "path": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-hospitalizations-by-region.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-region.parquet",
+          "bytes": 6724,
+          "hash": "sha256:e50c4d800bc9007c0c4d043b31f29eba6d8d94e12abd70c6b2853ec9d8f29fbe"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-hospitalizations-by-region.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-region.json",
+          "bytes": 64083,
+          "hash": "sha256:21a42fc2b7c9cdc3896be54f5e99fb2c570391b669239adf57f7f3da9c905e63"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -4136,6 +4808,24 @@
           "path": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-hospitalizations-by-age.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-age.parquet",
+          "bytes": 5201,
+          "hash": "sha256:0f179f3365b152bf27fd0af8826c1493097dd07f542871924f6ac4e46c09936a"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-hospitalizations-by-age.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-age.json",
+          "bytes": 39171,
+          "hash": "sha256:733b6cdf93715a6f573c67da1f5362d5d7a0f512d3e09c3167d9f4e7d04e1d71"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -4233,6 +4923,24 @@
         {
           "title": "ÚZIS NRHZS NR-04-40: Hospitalizační případy akutní péče pro čtyřznakové diagnózy (2010–2025) (Kyseľová A., Menšíková K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/Otevrena-data-NR-04-40-hospitalizacni-pripady-akutni-pece-dg4znaky.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-hospitalizations-e10-subcodes.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10-subcodes.parquet",
+          "bytes": 8511,
+          "hash": "sha256:73be96fee667e62d68e43b01660dd2bcbd555cd022fd4d1dc59c6e8db53ad601"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-hospitalizations-e10-subcodes.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10-subcodes.json",
+          "bytes": 76818,
+          "hash": "sha256:04bfb0f4b87f7aaa884b97aece51c28dcb622832d444ac4f4c06d726d2f9c352"
         }
       ],
       "schema": {
@@ -4357,6 +5065,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-hospitalizations-intensive-care.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-intensive-care.parquet",
+          "bytes": 4505,
+          "hash": "sha256:6e8373cfdabbc4e6e5976927599745ef89eb66939dcb6da9ca016d309be0cac1"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-hospitalizations-intensive-care.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-intensive-care.json",
+          "bytes": 9972,
+          "hash": "sha256:1fc6fada4035ee692d56a74e7beec03a86f0834b0c9e7c11c0eacba3cc801b00"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -4477,6 +5203,24 @@
         {
           "title": "ÚZIS NRHZS NR-04-09: Hospitalizační případy akutní lůžkové péče dle typu zařízení (2010–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-hospitalizations-length-of-stay.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-length-of-stay.parquet",
+          "bytes": 6453,
+          "hash": "sha256:3e01a78fb80fbcb0044324d30ac2e592052d34c7af8275fcb721862e2f62bafc"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-hospitalizations-length-of-stay.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-length-of-stay.json",
+          "bytes": 30771,
+          "hash": "sha256:c7e20a6b3c4f804675e92d75885828843083f13dc798cf47dca2f50ad846288f"
         }
       ],
       "schema": {
@@ -4613,6 +5357,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/Otevrena-data-NR-04-40-hospitalizacni-pripady-akutni-pece-dg4znaky.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-pregnancy-hospitalizations-o24.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-pregnancy-hospitalizations-o24.parquet",
+          "bytes": 4140,
+          "hash": "sha256:b1d550fbd85fa0d663a82ccba4271b17138611bf99292c753b6226691e4a5c00"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-pregnancy-hospitalizations-o24.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-pregnancy-hospitalizations-o24.json",
+          "bytes": 42371,
+          "hash": "sha256:d741c26469c1f96aee762abcae316f871f8cccb3241ed57dd54b17f0c316f3ed"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -4720,6 +5482,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Otevrena-data-NR-04-77-vykony-diagnoza.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-procedures-e10.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-procedures-e10.parquet",
+          "bytes": 8897,
+          "hash": "sha256:159ee7db4c2aa6c9d35de7833cf21b56525ef624bb984a515d9370f5ab1ff2f4"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-procedures-e10.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-procedures-e10.json",
+          "bytes": 79484,
+          "hash": "sha256:4590a1cc1869ba9a340b357871ee30bc752ed9aefbfe2a3efe46ea183cb5e837"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -4824,6 +5604,24 @@
         {
           "title": "ÚZIS NRHOSP NR-05-01: Hospitalizační případy v ČR v dlouhodobé časové řadě (1994–2024) (Davidová H. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
           "path": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-diabetes-types-overview.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-diabetes-types-overview.parquet",
+          "bytes": 4083,
+          "hash": "sha256:4640f4b58d98fd9cbc1d11fbbce3447fa6079bf8e11c53cf0cc563e65e0bd233"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-diabetes-types-overview.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-diabetes-types-overview.json",
+          "bytes": 17029,
+          "hash": "sha256:4904e6b2d4f3da1a783c00dc31d2fe68622cfa772417025599f9ff5a06fff364"
         }
       ],
       "schema": {
@@ -4940,6 +5738,24 @@
         {
           "title": "ÚZIS NRPZS NR-01-06: Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
           "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-regional-rates-esp2013.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-regional-rates-esp2013.parquet",
+          "bytes": 20716,
+          "hash": "sha256:63d163d80b7e6945d39666dd61548a5db2b58daefc65ee0d2aa06117a0271675"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-regional-rates-esp2013.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-regional-rates-esp2013.json",
+          "bytes": 176321,
+          "hash": "sha256:b372d8b6af5835295942c55c21325cade8eaef8358170f0304dee39b2a83205a"
         }
       ],
       "schema": {
@@ -5113,6 +5929,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-district-rates.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet",
+          "bytes": 8345,
+          "hash": "sha256:f4005a3b4d30b493e9b2d0583378a977ef8e573649fd0a4eb776a89f3d353f1d"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-district-rates.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-district-rates.json",
+          "bytes": 41858,
+          "hash": "sha256:d0d4ac18477d7c98692a8eebda894e47732c4ab450e7c0461a216c610e6056d9"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -5249,6 +6083,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-procedures-by-specialty.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-procedures-by-specialty.parquet",
+          "bytes": 5369,
+          "hash": "sha256:180de5d37994b4505f63dc660b91d71f17b42fd6f7e8941a3d6456de2962f81a"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-procedures-by-specialty.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-procedures-by-specialty.json",
+          "bytes": 27073,
+          "hash": "sha256:7afe417e124168cf878440a0598adb0a315b27b63257fd76d11531f300653521"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -5374,6 +6226,24 @@
           "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Archiv/Otevrena-data-NR-04-79-diagnozy-odbornost-2010-2019.csv.gz"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-patients-by-specialty.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-patients-by-specialty.parquet",
+          "bytes": 8349,
+          "hash": "sha256:c15b65bd0184778e3e01ad921f8dfe87766fbd408ecf7a4e970e50d02731b324"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-patients-by-specialty.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.json",
+          "bytes": 127831,
+          "hash": "sha256:6427c27e6cc457714deb6713a099c714c464034206beb334ac93cd0676cade1d"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -5482,6 +6352,24 @@
         {
           "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2021, v1065) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-device-commuting-by-district.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-device-commuting-by-district.parquet",
+          "bytes": 24516,
+          "hash": "sha256:2ec4d5b3c2625ee4db6722b26f19b0ab1f1e81862ce5aa9f799296df3bc1f2f5"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-device-commuting-by-district.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-device-commuting-by-district.json",
+          "bytes": 528867,
+          "hash": "sha256:df08efef353b1305a0a3a6d7b3fc9e71da1c3a508fbf939cdf39e0aaae1db007"
         }
       ],
       "schema": {
@@ -5668,6 +6556,24 @@
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-device-prescribing-by-region.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-region.parquet",
+          "bytes": 8607,
+          "hash": "sha256:08f35f95632fef8dc33abd25e07b1845f4a99460367ee77bfd2beb99d5a9b1d3"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-device-prescribing-by-region.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.json",
+          "bytes": 106271,
+          "hash": "sha256:7f2ce4ce4626460feeaa313c0755c7994a60f39218eeb8e498b247d267a8b1bb"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -5820,6 +6726,24 @@
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-device-prescribing-by-site-type.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-site-type.parquet",
+          "bytes": 5225,
+          "hash": "sha256:c7fd084a284843ba755317967317dd496c61dd08b4c322ac9082cd2cebe80adc"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-device-prescribing-by-site-type.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-site-type.json",
+          "bytes": 22538,
+          "hash": "sha256:404a93d6350d05bd9df2df5b6406d58da7a562aff30909948647e22d2c5b0261"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -5960,6 +6884,24 @@
           "path": "https://www.diab.cz/nutricni-pece-v-diabetologii/"
         }
       ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-cds-networks-by-region.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet",
+          "bytes": 3603,
+          "hash": "sha256:b8d5bc63a87499efe91104049f215105ddca9eb8ad4a65645aeb69e51cf47135"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-cds-networks-by-region.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.json",
+          "bytes": 27301,
+          "hash": "sha256:5e5518d2644e8b3970def2baa5d28894f67b0fcc651995ef42679cfe816eeda0"
+        }
+      ],
       "schema": {
         "missingValues": [
           ""
@@ -6093,8 +7035,62 @@
       ],
       "sources": [
         {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2018.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2019.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2020.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2021.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2022.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2023.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2024.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2025.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip"
+        },
+        {
           "title": "SÚKL: Databáze léčivých přípravků (DLP), číselník kódů SÚKL a ATC (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
           "path": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/sukl-insulin-dispensing-by-region.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/sukl-insulin-dispensing-by-region.parquet",
+          "bytes": 57662,
+          "hash": "sha256:91be3b03f3c627629997e8e63a3b0715b74a6c167d4c9a5f50451660ccaa0f2c"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/sukl-insulin-dispensing-by-region.json",
+          "url": "https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.json",
+          "bytes": 4146673,
+          "hash": "sha256:a76dd73dd68ebaa75ffd72234fe7905211b85960dd083f8b47c0a94b424c1505"
         }
       ],
       "schema": {
@@ -6194,8 +7190,62 @@
       ],
       "sources": [
         {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2018.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2019.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2020.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2021.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2022.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2023.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2024.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2025.zip"
+        },
+        {
+          "title": "SÚKL: eRecept, výdej léčivých přípravků podle okresů (roční soubory od 2018) (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
+          "path": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip"
+        },
+        {
           "title": "SÚKL: Databáze léčivých přípravků (DLP), číselník kódů SÚKL a ATC (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
           "path": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/sukl-glucagon-dispensing-by-region.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/sukl-glucagon-dispensing-by-region.parquet",
+          "bytes": 4102,
+          "hash": "sha256:1bcf9261e08231b51660cca048666f13b0066d312b90ebc78889f9792c64470e"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/sukl-glucagon-dispensing-by-region.json",
+          "url": "https://data.sjednickou.cz/data/processed/sukl-glucagon-dispensing-by-region.json",
+          "bytes": 52610,
+          "hash": "sha256:52ebadf7fd5024b84b2126469f42c9bd63a3ffb3877ccd750452152b847144f3"
         }
       ],
       "schema": {

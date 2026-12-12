@@ -1,16 +1,16 @@
 // Thin CLI orchestrator exporting standardized open-data artifacts from data/processed/:
-// W3C CSVW, Frictionless v2, Czech NKOD DCAT-AP-CZ, Apache Parquet, multi-sheet Excel workbooks,
-// codebook/codelists, and SHA256SUMS.
+// W3C CSVW, Frictionless v2, Czech NKOD DCAT-AP-CZ, EU HealthDCAT-AP, Apache Parquet, multi-sheet
+// Excel workbooks, codebook/codelists, and SHA256SUMS.
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
-import { pathExists } from "../src/path-exists.ts";
 import path from "node:path";
 import { parquetWriteFile, type BasicType, type ColumnSource } from "hyparquet-writer";
 import type { Sheet } from "write-excel-file/node";
-import { buildCodebookRows, buildCodelistRows } from "../src/codelists.ts";
-import { ProvenanceSchema } from "../src/contracts.ts";
-import { toCsv } from "../src/csv.ts";
-import { listPreventionFundFiles } from "../src/prevention-funds.ts";
 import { renderChecksums } from "../src/checksums.ts";
+import { buildCodebookRows, buildCodelistRows } from "../src/codelists.ts";
+import { ProvenanceSchema, SourcesCatalogSchema } from "../src/contracts.ts";
+import { toCsv } from "../src/csv.ts";
+import { pathExists } from "../src/path-exists.ts";
+import { listPreventionFundFiles } from "../src/prevention-funds.ts";
 import { sha256File } from "../src/safe-fetch.ts";
 import {
   buildCsvwMetadata,
@@ -22,11 +22,15 @@ import {
   DATA_LICENSE_SCOPE_URL,
   DATASET_SCHEMAS,
   datasetLicenseUri,
+  mapCatalogSources,
   REPO_URL,
+  resolveProvenanceSources,
   type DatasetSpec,
   type FieldSpec,
+  type PackageSourceRef,
   type SourceAttribution,
 } from "../src/standards.ts";
+import { buildExcelCoverageSheet } from "../src/xlsx-coverage-sheet.ts";
 import {
   buildExcelCoverSheet,
   buildExcelGlossarySheet,
@@ -34,7 +38,6 @@ import {
   OVERVIEW_EXCEL_DATASETS,
   writeDeterministicWorkbook,
 } from "../src/xlsx-export.ts";
-import { buildExcelCoverageSheet } from "../src/xlsx-coverage-sheet.ts";
 import { buildExcelSheet } from "../src/xlsx-sheet.ts";
 
 const ROOT = process.cwd();
@@ -69,9 +72,7 @@ function writeParquetDataset(
           `[standards] Nepovolená hodnota null/undefined v povinném sloupci ${spec.name}.${f.name} (řádek ${rowIdx + 1}).`
         );
       }
-      if (f.nullable && f.type === "string" && v === "") {
-        return null;
-      }
+      if (f.nullable && f.type === "string" && v === "") return null;
       if (f.type === "boolean") return Boolean(v);
       if (f.type === "integer") return Math.trunc(Number(v));
       if (f.type === "number") return Number(v);
@@ -129,12 +130,21 @@ async function main() {
   const prov = ProvenanceSchema.parse(
     JSON.parse(await readFile(path.join(OUT_DIR, "provenance.json"), "utf8"))
   );
+  const sourcesPath = path.join(ROOT, "sources.json");
+  const packageSources: PackageSourceRef[] | undefined = (await pathExists(sourcesPath))
+    ? mapCatalogSources(
+        SourcesCatalogSchema.parse(JSON.parse(await readFile(sourcesPath, "utf8"))).sources
+      )
+    : undefined;
 
   const entries: {
     spec: DatasetSpec;
     csvBytes: number;
     csvSha256: string;
     parquetBytes: number;
+    parquetSha256: string;
+    jsonBytes: number;
+    jsonSha256: string;
     rowCount: number;
     sourceUrls: string[];
     sources: SourceAttribution[];
@@ -142,6 +152,10 @@ async function main() {
     maxYear?: number;
     minEffectiveDate?: string;
     maxEffectiveDate?: string;
+    minAge?: number;
+    maxAge?: number;
+    temporalStart?: string;
+    temporalEnd?: string;
   }[] = [];
 
   const excelItems: { spec: DatasetSpec; rowCount: number; sheet: Sheet<never> }[] = [];
@@ -164,9 +178,8 @@ async function main() {
       rows: Record<string, unknown>[];
     };
     const rows = parsed.rows ?? [];
-    const sourceUrls = spec.sourceIds
-      .map((id) => prov.sources[id]?.finalUrl)
-      .filter((u): u is string => Boolean(u));
+    const sources = resolveProvenanceSources(spec.sourceIds, prov.sources);
+    const sourceUrls = sources.map((s) => s.finalUrl);
 
     const csvw = buildCsvwMetadata(spec, { generatedAt: prov.generatedAt, sourceUrls });
     await writeFile(
@@ -176,24 +189,24 @@ async function main() {
 
     const parquetPath = path.join(PARQUET_DIR, `${spec.name}.parquet`);
     writeParquetDataset(spec, rows, parquetPath, { generatedAt: prov.generatedAt, sourceUrls });
-    const parquetStat = await stat(parquetPath);
+    const [parquetStat, parquetSha256, csvStat, csvSha256, jsonStat, jsonSha256] =
+      await Promise.all([
+        stat(parquetPath),
+        sha256File(parquetPath),
+        stat(csvPath),
+        sha256File(csvPath),
+        stat(jsonPath),
+        sha256File(jsonPath),
+      ]);
     excelItems.push({ spec, rowCount: rows.length, sheet: buildExcelSheet(spec, rows) });
     if (spec.name === "vzp-diabetes-devices") coverageSheets.push(buildExcelCoverageSheet(rows));
-
-    const csvStat = await stat(csvPath);
-    const csvSha256 = await sha256File(csvPath);
-    const sources: SourceAttribution[] = spec.sourceIds
-      .map((id) => {
-        const s = prov.sources[id];
-        return s
-          ? { id, name: s.name, publisher: s.publisher, license: s.license, finalUrl: s.finalUrl }
-          : null;
-      })
-      .filter((x): x is SourceAttribution => x !== null);
 
     const rowYears = rows
       .map((r) => Number(r.year))
       .filter((y) => Number.isInteger(y) && y >= 1990 && y <= 2100);
+    const rowAges = rows
+      .map((r) => (typeof r.age === "number" ? r.age : Number.NaN))
+      .filter((a) => Number.isInteger(a) && a >= 0 && a <= 120);
     const effectiveDates = rows
       .map((r) => (typeof r.effective_date === "string" ? r.effective_date : ""))
       .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
@@ -204,6 +217,9 @@ async function main() {
       csvBytes: csvStat.size,
       csvSha256,
       parquetBytes: parquetStat.size,
+      parquetSha256,
+      jsonBytes: jsonStat.size,
+      jsonSha256,
       rowCount: rows.length,
       sourceUrls,
       sources,
@@ -211,17 +227,19 @@ async function main() {
       maxYear: rowYears.length > 0 ? Math.max(...rowYears) : undefined,
       minEffectiveDate: effectiveDates[0],
       maxEffectiveDate: effectiveDates[effectiveDates.length - 1],
+      minAge: rowAges.length > 0 ? Math.min(...rowAges) : undefined,
+      maxAge: rowAges.length > 0 ? Math.max(...rowAges) : undefined,
     });
   }
 
-  // Frictionless Data Package
-  const datapackage = buildFrictionlessPackage(entries, prov.generatedAt);
+  // Frictionless Data Package v2 (canonical CSV tables + verified Parquet/JSON distributions + sources)
+  const datapackage = buildFrictionlessPackage(entries, prov.generatedAt, packageSources);
   await writeFile(
     path.join(DATA_DIR, "datapackage.json"),
     `${JSON.stringify(datapackage, null, 2)}\n`
   );
 
-  // NKOD DCAT-AP-CZ 2024-05-28 Catalog + per-dataset JSON-LD files
+  // NKOD DCAT-AP-CZ 2024-05-28 + EU HealthDCAT-AP (EHDS) Catalogs
   const coverage = prov.coverage as {
     uzisDevicesMaxQuarterByYear?: Record<string, number>;
     uzisInsulinsMaxQuarterByYear?: Record<string, number>;
@@ -247,12 +265,12 @@ async function main() {
         : entry.spec.name.startsWith("t1d-clinics-")
           ? isoDateFromSource("uzis-nr-01-06")
           : undefined;
-    const temporalStart = entry.minYear
+    entry.temporalStart = entry.minYear
       ? `${entry.minYear}-01-01`
       : entry.spec.name === "vzp-reimbursement-changelog"
         ? (entry.minEffectiveDate ?? snapshotDate)
         : snapshotDate;
-    const temporalEnd =
+    entry.temporalEnd =
       entry.spec.name.startsWith("t1d-devices-") && entry.spec.name !== "t1d-devices-by-insurer"
         ? devicesTemporalEnd
         : entry.spec.name.startsWith("t1d-insulins-")
@@ -264,7 +282,7 @@ async function main() {
               : entry.maxYear
                 ? `${entry.maxYear}-12-31`
                 : snapshotDate;
-    const dsDoc = buildDcatApCzDataset({ ...entry, temporalStart, temporalEnd }, prov.generatedAt);
+    const dsDoc = buildDcatApCzDataset(entry, prov.generatedAt);
     await writeFile(
       path.join(DCAT_DIR, `${entry.spec.name}.jsonld`),
       `${JSON.stringify(dsDoc, null, 2)}\n`
@@ -378,6 +396,7 @@ async function main() {
     `[standards] Vygenerováno pro ${entries.length} datových sad:\n` +
       `  - data/datapackage.json (Frictionless v2)\n` +
       `  - data/catalog.dcat.jsonld (NKOD DCAT-AP-CZ)\n` +
+      `  - data/catalog.healthdcat-ap.jsonld (EU HealthDCAT-AP / EHDS)\n` +
       `  - data/processed/*.csv-metadata.json (W3C CSVW) + codebook.csv + codelists.csv\n` +
       `  - data/parquet/*.parquet (${entries.length} souborů)\n` +
       `  - data/excel/t1d-cz-prehled.xlsx (${(overviewXlsxBytes / 1024).toFixed(1)} KB, ${overviewExcelSheets.length} listů, přehled)\n` +

@@ -337,3 +337,31 @@ export function dcatEnglishDescription(spec: DatasetSpec, pubEn: string): string
   }
   return `${spec.titleEn}. Aggregated Czech public health open dataset derived from ${pubEn}. No directly identifiable personal data is published.`;
 }
+
+function joinNatural(items: string[], conj: string): string {
+  if (items.length <= 1) return items[0] ?? "";
+  if (items.length === 2) return `${items[0]} ${conj} ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")} ${conj} ${items[items.length - 1]}`;
+}
+
+export function publisherSummary(sourceIds: readonly string[]): { cs: string; en: string } {
+  const pairs: Array<[string, string, string]> = [
+    ["uzis-", "ÚZIS ČR", "UZIS CR"],
+    ["csu-", "ČSÚ", "CZSO"],
+    ["vzp-", "VZP ČR", "VZP CR"],
+    ["sukl-", "SÚKL", "SUKL"],
+  ];
+  const matched = pairs.filter(([prefix]) => sourceIds.some((id) => id.startsWith(prefix)));
+  return {
+    cs:
+      joinNatural(
+        matched.map(([, cs]) => cs),
+        "a"
+      ) || "ÚZIS ČR",
+    en:
+      joinNatural(
+        matched.map(([, , en]) => en),
+        "and"
+      ) || "UZIS CR",
+  };
+}
