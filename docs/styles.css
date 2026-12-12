@@ -1584,8 +1584,54 @@ table {
   color: var(--on-accent);
 }
 
+/* Opens the chart in the full-screen view; it sits on the chart's own row of controls. */
+.chart-zoom-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.chart-zoom-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.chart-zoom-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms ease-out;
+}
+
+/* The corners open outwards a little: the button says what it does before the click. */
+.chart-zoom-btn:hover .chart-zoom-icon,
+.chart-zoom-btn:focus-visible .chart-zoom-icon {
+  transform: scale(1.12);
+}
+
 .chart-stage[data-view="table"] .chart-mount,
 .chart-stage[data-view="table"] .chart-readout,
+.chart-stage[data-view="table"] .chart-zoom-btn,
 .chart-table[hidden] {
   display: none;
 }
@@ -1648,7 +1694,7 @@ table {
 
 .chart-table-label {
   display: inline-block;
-  max-width: 16ch;
+  max-width: 10.6em;
   white-space: normal;
 }
 
@@ -1676,7 +1722,7 @@ table {
 /* Row names get more room than column names, but never most of a phone screen. */
 .chart-table thead th:first-child .chart-table-label,
 .chart-table tbody th .chart-table-label {
-  max-width: min(28ch, 40vw);
+  max-width: min(18.55em, 40vw);
 }
 
 .chart-table thead th:first-child {
@@ -1760,6 +1806,10 @@ table {
   .chart-view-btn {
     min-height: 44px;
     padding: 9px 16px;
+  }
+  .chart-zoom-btn {
+    min-height: 44px;
+    padding: 9px 14px;
   }
 }
 
@@ -4039,6 +4089,106 @@ dialog.mobile-sheet::backdrop {
   }
 }
 
+/* Enlarged chart (<dialog class="mobile-sheet chart-zoom-modal">): the whole screen on phones,
+   held either way, and a framed window with a margin on tablets and computers.
+   chart-zoom.mjs scales the chart to fit. */
+dialog.chart-zoom-modal .sheet-surface {
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  border-top: 0;
+  border-radius: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+dialog.chart-zoom-modal .sheet-header {
+  padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 4px
+    max(16px, env(safe-area-inset-left));
+}
+
+.chart-zoom-fig {
+  margin-right: 4px;
+  font-family: var(--sans);
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+dialog.chart-zoom-modal .chart-zoom-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: auto;
+  padding: 8px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: hidden;
+}
+
+/* The gutter stays reserved, so a vertical scrollbar appearing never changes the width the
+   chart was scaled to. */
+.chart-zoom-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chart-zoom-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.chart-zoom-canvas {
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.chart-zoom-mount,
+.chart-zoom-mount.vega-embed {
+  display: block;
+  transform-origin: 0 0;
+}
+
+.chart-zoom-mount svg,
+.chart-zoom-fallback {
+  display: block;
+  max-width: none;
+}
+
+.chart-zoom-hint,
+.chart-zoom-status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* A phone on its side is wide but short: it keeps the whole screen. */
+@media (min-width: 768px) and (min-height: 600px) {
+  dialog.chart-zoom-modal[open] {
+    align-items: center;
+    padding: 24px;
+  }
+  dialog.chart-zoom-modal .sheet-surface {
+    width: min(1600px, 100%);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-md);
+    padding-bottom: 0;
+  }
+  dialog.chart-zoom-modal .sheet-header {
+    padding: 10px 12px 8px 20px;
+  }
+  dialog.chart-zoom-modal .chart-zoom-stage {
+    padding: 12px 20px 16px;
+  }
+}
+
 /* Academic Citation Modal (<dialog class="mobile-sheet cite-modal">) */
 @media (min-width: 768px) {
   dialog.cite-modal[open] {
@@ -5986,6 +6136,7 @@ dialog.mobile-sheet::backdrop {
   .top-bar,
   .bottom-nav,
   .chart-stage,
+  .chart-zoom-btn,
   .calc-panel,
   .rex-main-card,
   .rex-picker,

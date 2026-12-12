@@ -19,6 +19,7 @@ import {
 import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
 import { initChartTables } from "./chart-table.mjs";
+import { initChartZoom } from "./chart-zoom.mjs";
 import { renderCgmCopayAnswer, renderCoverageSummary } from "./coverage-view.mjs";
 import {
   enrichDistrictRows,
@@ -163,6 +164,10 @@ const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
 initChartTables(document.getElementById("charts-panel") || document, {
   isEn: IS_EN,
   onChartShown: () => scheduleChartReembed(),
+});
+const chartZoom = initChartZoom(document.getElementById("charts-panel") || document, {
+  isEn: IS_EN,
+  render: renderZoomedChart,
 });
 
 // Progressive OWID/Lancet figure numbering (Obr. 1..25 / Fig. 1..25) and GitHub spec/methodology links.
@@ -325,35 +330,54 @@ function labelChartSvg(mount, spec) {
   svg.setAttribute("aria-label", name);
 }
 
-function embedChartSpec(el, resolvedSpec) {
-  const mount = document.querySelector(el);
-  const mountWidth = mount ? Math.round(mount.clientWidth) : 0;
+// Draws one chart into `mount` at `mountWidth`. The page and the enlarged view share it; only the
+// page keeps the view in chartViews.
+async function renderChartInto(mount, resolvedSpec, mountWidth, { readoutAnchor = mount } = {}) {
   const dark = isDarkTheme();
   const webSpec = adaptChartSpecForViewport(resolvedSpec, mountWidth, {
     isDark: dark,
     locale: LOCALE,
   });
   const embedOpts = getEmbedOpts(dark);
-  return window.vegaEmbed(el, webSpec, embedOpts).then(async (first) => {
-    let res = first;
-    const excess = concatOverflowPx(res?.view, webSpec, mountWidth);
-    if (excess > 0) {
-      res.view.finalize();
-      res = await window.vegaEmbed(el, narrowConcatPanels(webSpec, excess), embedOpts);
-    }
-    const id = el.slice(1);
+  let res = await window.vegaEmbed(mount, webSpec, embedOpts);
+  const excess = concatOverflowPx(res?.view, webSpec, mountWidth);
+  if (excess > 0) {
+    res.view.finalize();
+    res = await window.vegaEmbed(mount, narrowConcatPanels(webSpec, excess), embedOpts);
+  }
+  if (res && res.view) {
+    await growRowsAfterRender(res.view, webSpec);
+    attachChartTapReadout(readoutAnchor, res.view, { isEn: IS_EN });
+    fitSvgTextsToViewport(mount);
+    labelChartSvg(mount, resolvedSpec);
+  }
+  return res;
+}
+
+function embedChartSpec(el, resolvedSpec) {
+  const mount = document.querySelector(el);
+  if (!mount) return Promise.resolve(null);
+  const mountWidth = Math.round(mount.clientWidth);
+  const dark = isDarkTheme();
+  const id = el.slice(1);
+  return renderChartInto(mount, resolvedSpec, mountWidth).then((res) => {
     const prev = chartViews.get(id);
     if (prev && prev !== res?.view && typeof prev.finalize === "function") prev.finalize();
-    if (res && res.view) {
-      await growRowsAfterRender(res.view, webSpec);
-      chartViews.set(id, res.view);
-      attachChartTapReadout(mount, res.view, { isEn: IS_EN });
-      fitSvgTextsToViewport(mount);
-      labelChartSvg(mount, resolvedSpec);
-    }
+    if (res?.view) chartViews.set(id, res.view);
     if (mountWidth > 0) chartMountedMeta.set(id, { width: mountWidth, dark });
     return res;
   });
+}
+
+// The enlarged view draws its own copy, so the page chart keeps its size and its tap readout.
+async function renderZoomedChart(mount, id, readoutAnchor, layoutWidth) {
+  if (typeof window.vegaEmbed !== "function") return null;
+  if (!chartFullSpecs.has(id)) {
+    const entry = charts.find(([el]) => el === `#${id}`);
+    if (entry) await ensureChartMounted(entry[0], entry[1]);
+  }
+  const spec = chartFullSpecs.get(id);
+  return spec ? renderChartInto(mount, spec, layoutWidth, { readoutAnchor }) : null;
 }
 
 function ensureChartMounted(el, specUrl) {
@@ -609,7 +633,10 @@ if (typeof ResizeObserver === "function") {
     ro.observe(chartDeck);
   }
 }
-onThemeChange(() => reembedVisibleCharts(true));
+onThemeChange(() => {
+  reembedVisibleCharts(true);
+  chartZoom.refresh();
+});
 
 // 1b. Wire 1-click 2x PNG download buttons preserving full title, subtitle, source & CC BY 4.0 license.
 for (const btn of document.querySelectorAll(".png-btn")) {

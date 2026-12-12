@@ -29,6 +29,9 @@ test("every chart stage has its switch, its hidden table slot and a table file",
       const before = stage.slice(0, stage.indexOf('<div class="chart-mount"'));
       const tableBtn = /<button\b[^>]*data-chart-view="table"[^>]*>/.exec(before)?.[0] ?? "";
       assert.equal(attr(tableBtn, "aria-controls"), `${id}-table`, `${rel} ${id}: aria-controls`);
+      const zoomBtn = /<button\b[^>]*class="chart-zoom-btn"[^>]*>/.exec(before)?.[0] ?? "";
+      assert.equal(attr(zoomBtn, "data-chart-zoom"), id, `${rel} ${id}: Enlarge button`);
+      assert.equal(attr(zoomBtn, "aria-haspopup"), "dialog", `${rel} ${id}: opens a dialog`);
       assert.match(before, new RegExp(`<div class="chart-table" id="${id}-table" hidden></div>`));
       const csv = attr(/<a\b[^>]*class="chart-data-link"[^>]*>/.exec(stage)?.[0] ?? "", "href");
       assert.ok(csv, `${rel} ${id}: no CSV link`);
@@ -66,6 +69,8 @@ test("syncChartViews speaks the page language and refuses a chart without its CS
   assert.match(en, /aria-label="View: Transition"/);
   assert.match(en, />Chart<\/button>/);
   assert.match(en, />Table<\/button>/);
+  assert.match(en, /aria-label="Enlarge chart: Transition"/);
+  assert.match(en, /<span>Enlarge<\/span><\/button>/);
   assert.throws(
     () => syncChartViews(section("", "Data k tomuto grafu (CSV)"), "cs"),
     /No CSV link name for chart vis-6/
