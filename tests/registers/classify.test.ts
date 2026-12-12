@@ -26,7 +26,7 @@ import {
   sanitizeInstitutionalWeb,
 } from "../../src/clinics.ts";
 import { CZ_DISTRICTS, districtName } from "../../src/districts.ts";
-import { pct } from "../../src/regions.ts";
+import { pct, regionName } from "../../src/regions.ts";
 import {
   extractLatestVzpXlsxUrl,
   loadVzpCatalogueWithHistory,
@@ -236,7 +236,10 @@ test("CZ_DISTRICTS covers all 77 Czech LAU-1 districts plus CZ0999", () => {
   assert.equal(districtName("CZ0100"), "Hlavní město Praha");
   assert.equal(districtName("CZ020A"), "Praha-západ");
   assert.equal(districtName("CZ0642"), "Brno-město");
-  assert.equal(districtName("CZ0999"), "Neuvedeno / mimo ČR");
+  assert.equal(districtName("CZ0999"), "Neuvedeno");
+  assert.equal(districtName(""), "Neuvedeno");
+  assert.equal(regionName("CZ099"), "Neuvedeno");
+  assert.equal(regionName(" "), "Neuvedeno");
 });
 
 test("extractLatestVzpXlsxUrl and resolveVzpLatestUrl handle relative URLs, reject foreign hosts, and block version downgrade (#140)", () => {

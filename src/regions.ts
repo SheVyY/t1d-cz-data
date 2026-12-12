@@ -1,6 +1,10 @@
 // Shared Czech geographic codes (NUTS-3), NZIS age-code parser, ATC list classifier,
 // CSV row cell readers, and small-cell statistical disclosure control (SDC) helpers.
 
+// ÚZIS ships CZ099 / CZ0999 with no label, and our readers use them for an empty residence too, so
+// the label says only "not stated"; nothing in the sources says such a patient lives abroad (F-05).
+export const RESIDENCE_NOT_STATED = "Neuvedeno";
+
 export const CZ_REGIONS: Record<string, string> = {
   CZ010: "Hlavní město Praha",
   CZ020: "Středočeský kraj",
@@ -16,7 +20,7 @@ export const CZ_REGIONS: Record<string, string> = {
   CZ071: "Olomoucký kraj",
   CZ072: "Zlínský kraj",
   CZ080: "Moravskoslezský kraj",
-  CZ099: "Neuvedeno / mimo ČR",
+  CZ099: RESIDENCE_NOT_STATED,
 };
 
 export type SuppressionFlag = "none" | "partial" | "primary" | "secondary";
@@ -50,7 +54,7 @@ export const pct = (part: number, total: number): number =>
 
 export function regionName(code: string): string {
   const clean = code.trim().toUpperCase();
-  return CZ_REGIONS[clean] ?? (clean || "Neuvedeno / mimo ČR");
+  return CZ_REGIONS[clean] ?? (clean || RESIDENCE_NOT_STATED);
 }
 
 // Parses official 8-digit NZIS age codes (`66<from3><to3>`), e.g. 66014014 -> {14, 14},
