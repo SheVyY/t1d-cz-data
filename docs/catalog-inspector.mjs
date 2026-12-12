@@ -1,8 +1,17 @@
-// Shared metadata, download links, and Schema + DuckDB SQL + Citation inspector builder
-// for the interactive dataset catalog on metodika.html / en/methodology.html.
-
-const PORTAL_BASE = "https://data.sjednickou.cz";
-const SAFE_DATASET_ID = /^[a-z0-9-]+$/;
+// Shared metadata, download links, lazy preview, browser tools, 4-language snippets,
+// APA 7 / BibTeX citations, and schema inspector for metodika.html / en/methodology.html.
+import {
+  buildDatasetteLiteUrl,
+  buildDuckDbQuery,
+  buildPreviewJsonUrl,
+  buildStarterSnippets,
+  buildTableCitations,
+  DUCKDB_SHELL_URL,
+  PREVIEW_ROW_LIMIT,
+  renderPreviewContent,
+  renderPreviewError,
+  SAFE_DATASET_ID,
+} from "./catalog-preview.mjs";
 
 export const CATALOG_SECTION_META = [
   {
@@ -84,7 +93,8 @@ export function sdcLabelFor(entry, isEn) {
 }
 
 function copyText(text, btn, isEn, announceStatus, statusMsg) {
-  const orig = btn.textContent;
+  const orig = btn.getAttribute("data-orig-label") || btn.textContent;
+  btn.setAttribute("data-orig-label", orig || "");
   const done = () => {
     btn.textContent = isEn ? "Copied" : "Zkopírováno";
     if (typeof announceStatus === "function") announceStatus(statusMsg);
@@ -99,6 +109,12 @@ function copyText(text, btn, isEn, announceStatus, statusMsg) {
   } else {
     window.prompt(isEn ? "Copy text:" : "Zkopírujte text:", text);
   }
+}
+
+async function defaultFetchJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
 }
 
 export function buildDownloadLinks(entry, rootPrefix, isEn) {
@@ -134,6 +150,370 @@ export function buildDownloadLinks(entry, rootPrefix, isEn) {
   return wrap;
 }
 
+function buildBrowserToolsRow({ entry, isEn, announceStatus }) {
+  const datasetteUrl = buildDatasetteLiteUrl(entry.name);
+  const sqlQuery = buildDuckDbQuery(entry.name);
+  if (!datasetteUrl || !sqlQuery) return null;
+
+  const row = document.createElement("div");
+  row.className = "catalog-tools-row";
+
+  const label = document.createElement("span");
+  label.className = "catalog-tools-label";
+  label.textContent = isEn ? "Open in browser:" : "Otevřít v prohlížeči:";
+
+  const linksGroup = document.createElement("div");
+  linksGroup.className = "catalog-tools-links";
+
+  const dsLink = document.createElement("a");
+  dsLink.className = "catalog-tool-link";
+  dsLink.href = datasetteUrl;
+  dsLink.target = "_blank";
+  dsLink.rel = "noopener noreferrer";
+  dsLink.setAttribute("data-catalog-datasette", entry.name);
+  dsLink.textContent = "Datasette Lite ↗";
+
+  const dot = document.createElement("span");
+  dot.className = "catalog-dot";
+  dot.setAttribute("aria-hidden", "true");
+  dot.textContent = "·";
+
+  const duckLink = document.createElement("a");
+  duckLink.className = "catalog-tool-link";
+  duckLink.href = DUCKDB_SHELL_URL;
+  duckLink.target = "_blank";
+  duckLink.rel = "noopener noreferrer";
+  duckLink.setAttribute("data-catalog-duckdb-shell", entry.name);
+  duckLink.textContent = "DuckDB Wasm Shell ↗";
+
+  const copySqlBtn = document.createElement("button");
+  copySqlBtn.type = "button";
+  copySqlBtn.className = "catalog-tool-btn";
+  copySqlBtn.setAttribute("data-catalog-copy-duckdb-shell", entry.name);
+  copySqlBtn.textContent = isEn ? "Copy SQL for DuckDB Shell" : "Zkopírovat SQL pro DuckDB Shell";
+  copySqlBtn.addEventListener("click", () =>
+    copyText(
+      sqlQuery,
+      copySqlBtn,
+      isEn,
+      announceStatus,
+      isEn
+        ? "DuckDB SQL copied; paste into DuckDB Wasm Shell."
+        : "Dotaz DuckDB SQL zkopírován; vložte jej do DuckDB Wasm Shell."
+    )
+  );
+
+  linksGroup.append(dsLink, dot, duckLink, copySqlBtn);
+  row.append(label, linksGroup);
+  return row;
+}
+
+function buildPreviewSection({
+  entry,
+  resource,
+  rootPrefix,
+  isEn,
+  announceStatus,
+  hideTitle,
+  previewCache,
+  previewPending,
+  viewState,
+  onViewStateChange,
+  fetchJson,
+}) {
+  const jsonUrl = buildPreviewJsonUrl(entry.name, rootPrefix);
+  if (!jsonUrl) return null;
+
+  const sec = document.createElement("div");
+  sec.className = "catalog-insp-block catalog-preview-block";
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "sql-toolbar";
+  const lbl = document.createElement("strong");
+  lbl.textContent = isEn ? "Table preview" : "Náhled tabulky";
+
+  const rowCap =
+    Number.isFinite(Number(entry.rowCount)) && Number(entry.rowCount) > 0
+      ? Math.min(PREVIEW_ROW_LIMIT, Number(entry.rowCount))
+      : PREVIEW_ROW_LIMIT;
+  const openLabel = isEn
+    ? `Preview first ${rowCap} rows`
+    : `Zobrazit náhled (prvních ${rowCap} řádků)`;
+  const closeLabel = isEn ? "Hide preview" : "Skrýt náhled";
+
+  const panelId = `catalog-preview-${hideTitle ? "sheet" : "desk"}-${entry.name}`;
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "district-action-btn catalog-preview-btn";
+  toggleBtn.setAttribute("data-catalog-preview-toggle", entry.name);
+  toggleBtn.setAttribute("aria-controls", panelId);
+
+  const panel = document.createElement("div");
+  panel.id = panelId;
+  panel.className = "catalog-preview-panel";
+
+  let isOpen = Boolean(viewState?.previewOpen);
+  let activeReq = 0;
+  const cache = previewCache || new Map();
+  const pending = previewPending || new Map();
+  const loadJson = typeof fetchJson === "function" ? fetchJson : defaultFetchJson;
+
+  const syncToggleUi = () => {
+    toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    toggleBtn.textContent = isOpen ? closeLabel : openLabel;
+    panel.hidden = !isOpen;
+  };
+
+  const showPreview = (announce = false) => {
+    if (cache.has(entry.name)) {
+      const payload = cache.get(entry.name);
+      panel.replaceChildren(
+        renderPreviewContent({ entry, payload, resource, isEn, limit: PREVIEW_ROW_LIMIT })
+      );
+      if (announce && typeof announceStatus === "function") {
+        announceStatus(
+          isEn ? `Loaded preview for ${entry.name}.` : `Náhled tabulky ${entry.name} načten.`
+        );
+      }
+      return;
+    }
+
+    const loadingP = document.createElement("p");
+    loadingP.className = "catalog-preview-status";
+    loadingP.textContent = isEn ? "Loading preview…" : "Načítám náhled…";
+    panel.replaceChildren(loadingP);
+
+    const reqId = ++activeReq;
+    let promise = pending.get(entry.name);
+    if (!promise) {
+      promise = Promise.resolve()
+        .then(() => loadJson(jsonUrl))
+        .then((payload) => {
+          cache.set(entry.name, payload);
+          pending.delete(entry.name);
+          return payload;
+        })
+        .catch((err) => {
+          pending.delete(entry.name);
+          throw err;
+        });
+      pending.set(entry.name, promise);
+    }
+
+    promise
+      .then((payload) => {
+        if (!isOpen || reqId !== activeReq) return;
+        panel.replaceChildren(
+          renderPreviewContent({ entry, payload, resource, isEn, limit: PREVIEW_ROW_LIMIT })
+        );
+        if (announce && typeof announceStatus === "function") {
+          announceStatus(
+            isEn ? `Loaded preview for ${entry.name}.` : `Náhled tabulky ${entry.name} načten.`
+          );
+        }
+      })
+      .catch(() => {
+        if (!isOpen || reqId !== activeReq) return;
+        panel.replaceChildren(renderPreviewError(isEn));
+      });
+  };
+
+  toggleBtn.addEventListener("click", () => {
+    isOpen = !isOpen;
+    if (typeof onViewStateChange === "function") onViewStateChange({ previewOpen: isOpen });
+    syncToggleUi();
+    if (isOpen) showPreview(true);
+  });
+
+  syncToggleUi();
+  if (isOpen) showPreview(false);
+
+  toolbar.append(lbl, toggleBtn);
+  sec.append(toolbar, panel);
+  return sec;
+}
+
+function buildSnippetsSection({ entry, isEn, announceStatus, viewState, onViewStateChange }) {
+  const snippets = buildStarterSnippets(entry.name);
+  if (snippets.length === 0) return null;
+
+  const sec = document.createElement("div");
+  sec.className = "catalog-insp-block catalog-snippets-block";
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "sql-toolbar";
+  const lbl = document.createElement("strong");
+  lbl.textContent = isEn
+    ? "Starter code (Parquet / CSV over HTTPS)"
+    : "Ukázkový kód (Parquet / CSV přes HTTPS)";
+
+  let activeLang = snippets.some((s) => s.id === viewState?.snippetLang)
+    ? viewState.snippetLang
+    : "duckdb";
+
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "export-csv-btn";
+  copyBtn.setAttribute("data-catalog-copy-snippet", entry.name);
+  copyBtn.textContent = isEn ? "Copy" : "Kopírovat";
+
+  const tabList = document.createElement("div");
+  tabList.className = "catalog-snippet-tabs";
+  tabList.setAttribute("role", "tablist");
+  tabList.setAttribute("aria-label", isEn ? "Code language" : "Jazyk ukázkového kódu");
+
+  const pre = document.createElement("pre");
+  pre.className = "catalog-code-pre";
+  pre.tabIndex = 0;
+  const code = document.createElement("code");
+  pre.appendChild(code);
+
+  const tabButtons = [];
+  const syncSnippet = () => {
+    const current = snippets.find((s) => s.id === activeLang) || snippets[0];
+    for (const btn of tabButtons) {
+      const sel = btn.getAttribute("data-snippet-lang") === current.id;
+      btn.setAttribute("aria-selected", sel ? "true" : "false");
+      btn.setAttribute("tabindex", sel ? "0" : "-1");
+    }
+    code.textContent = current.code;
+  };
+
+  snippets.forEach((item, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "catalog-snippet-tab";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("data-snippet-lang", item.id);
+    btn.textContent = item.label;
+    btn.addEventListener("click", () => {
+      activeLang = item.id;
+      if (typeof onViewStateChange === "function") onViewStateChange({ snippetLang: activeLang });
+      syncSnippet();
+    });
+    btn.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % snippets.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + snippets.length) % snippets.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = snippets.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      activeLang = snippets[next].id;
+      if (typeof onViewStateChange === "function") onViewStateChange({ snippetLang: activeLang });
+      syncSnippet();
+      tabButtons[next].focus();
+    });
+    tabList.appendChild(btn);
+    tabButtons.push(btn);
+  });
+
+  copyBtn.addEventListener("click", () => {
+    const current = snippets.find((s) => s.id === activeLang) || snippets[0];
+    copyText(
+      current.code,
+      copyBtn,
+      isEn,
+      announceStatus,
+      isEn
+        ? `${current.label} snippet copied to clipboard.`
+        : `Kód (${current.label}) zkopírován do schránky.`
+    );
+  });
+
+  syncSnippet();
+  toolbar.append(lbl, copyBtn);
+  sec.append(toolbar, tabList, pre);
+  return sec;
+}
+
+function buildCitationSection({
+  entry,
+  isEn,
+  announceStatus,
+  citationMeta,
+  viewState,
+  onViewStateChange,
+}) {
+  const citations = buildTableCitations(entry, {
+    isEn,
+    snapshotDate: citationMeta?.snapshotDate || null,
+    version: citationMeta?.version || null,
+  });
+  if (!citations.apa) return null;
+
+  const sec = document.createElement("div");
+  sec.className = "catalog-insp-block catalog-cite-block";
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "sql-toolbar";
+  const lbl = document.createElement("strong");
+  lbl.textContent = isEn ? "Table citation (CC BY 4.0)" : "Citace tabulky (CC BY 4.0)";
+
+  let activeFmt = viewState?.citeFormat === "bibtex" ? "bibtex" : "apa";
+
+  const btnGroup = document.createElement("div");
+  btnGroup.className = "catalog-cite-actions";
+
+  const apaBtn = document.createElement("button");
+  apaBtn.type = "button";
+  apaBtn.className = "export-csv-btn";
+  apaBtn.setAttribute("data-catalog-copy-cite", "apa");
+  apaBtn.textContent = isEn ? "Copy APA 7" : "Kopírovat APA 7";
+
+  const bibBtn = document.createElement("button");
+  bibBtn.type = "button";
+  bibBtn.className = "export-csv-btn";
+  bibBtn.setAttribute("data-catalog-copy-cite", "bibtex");
+  bibBtn.textContent = isEn ? "Copy BibTeX" : "Kopírovat BibTeX";
+
+  const citePre = document.createElement("pre");
+  citePre.className = "catalog-cite-pre";
+  citePre.tabIndex = 0;
+  const citeCode = document.createElement("code");
+  citePre.appendChild(citeCode);
+
+  const syncCite = () => {
+    const isBib = activeFmt === "bibtex";
+    citeCode.textContent = isBib ? citations.bibtex : citations.apa;
+    citePre.classList.toggle("is-prose", !isBib);
+    apaBtn.setAttribute("aria-pressed", isBib ? "false" : "true");
+    bibBtn.setAttribute("aria-pressed", isBib ? "true" : "false");
+  };
+
+  apaBtn.addEventListener("click", () => {
+    activeFmt = "apa";
+    if (typeof onViewStateChange === "function") onViewStateChange({ citeFormat: activeFmt });
+    syncCite();
+    copyText(
+      citations.apa,
+      apaBtn,
+      isEn,
+      announceStatus,
+      isEn ? "APA 7 citation copied to clipboard." : "Citace APA 7 zkopírována do schránky."
+    );
+  });
+
+  bibBtn.addEventListener("click", () => {
+    activeFmt = "bibtex";
+    if (typeof onViewStateChange === "function") onViewStateChange({ citeFormat: activeFmt });
+    syncCite();
+    copyText(
+      citations.bibtex,
+      bibBtn,
+      isEn,
+      announceStatus,
+      isEn ? "BibTeX citation copied to clipboard." : "Citace BibTeX zkopírována do schránky."
+    );
+  });
+
+  syncCite();
+  btnGroup.append(apaBtn, bibBtn);
+  toolbar.append(lbl, btnGroup);
+  sec.append(toolbar, citePre);
+  return sec;
+}
+
 export function buildCatalogInspector({
   entry,
   resource,
@@ -142,14 +522,20 @@ export function buildCatalogInspector({
   isEn,
   announceStatus,
   hideTitle = false,
+  citationMeta = null,
+  previewCache = null,
+  previewPending = null,
+  viewState = null,
+  onViewStateChange = null,
+  fetchJson = null,
 }) {
   const frag = document.createDocumentFragment();
   if (!entry) {
     const empty = document.createElement("p");
     empty.className = "mobile-empty-row";
     empty.textContent = isEn
-      ? "Select a table from the list to inspect its schema, DuckDB SQL, and citation."
-      : "Vyberte tabulku ze seznamu pro zobrazení schématu, DuckDB SQL a citace.";
+      ? "Select a table from the list to inspect its preview, starter code, schema, and citation."
+      : "Vyberte tabulku ze seznamu pro zobrazení náhledu, kódu, schématu a citace.";
     frag.appendChild(empty);
     return frag;
   }
@@ -210,6 +596,9 @@ export function buildCatalogInspector({
   });
   actionBar.appendChild(linkBtn);
   head.appendChild(actionBar);
+
+  const toolsRow = buildBrowserToolsRow({ entry, isEn, announceStatus });
+  if (toolsRow) head.appendChild(toolsRow);
   frag.appendChild(head);
 
   if (resource && resource.description) {
@@ -219,69 +608,39 @@ export function buildCatalogInspector({
     frag.appendChild(desc);
   }
 
-  // 1-tap DuckDB SQL over published Parquet
-  const sqlSec = document.createElement("div");
-  sqlSec.className = "catalog-insp-block";
-  const sqlToolbar = document.createElement("div");
-  sqlToolbar.className = "sql-toolbar";
-  const sqlLbl = document.createElement("strong");
-  sqlLbl.textContent = isEn ? "DuckDB SQL (Parquet over HTTPS)" : "DuckDB SQL (Parquet přes HTTPS)";
-  const sqlText = `SELECT * FROM '${PORTAL_BASE}/data/parquet/${entry.name}.parquet' LIMIT 20;`;
-  const sqlCopy = document.createElement("button");
-  sqlCopy.type = "button";
-  sqlCopy.className = "export-csv-btn";
-  sqlCopy.setAttribute("data-catalog-copy-sql", entry.name);
-  sqlCopy.textContent = isEn ? "Copy SQL" : "Kopírovat SQL";
-  sqlCopy.addEventListener("click", () =>
-    copyText(
-      sqlText,
-      sqlCopy,
-      isEn,
-      announceStatus,
-      isEn ? "DuckDB SQL copied to clipboard." : "Dotaz DuckDB SQL zkopírován do schránky."
-    )
-  );
-  sqlToolbar.append(sqlLbl, sqlCopy);
-  const pre = document.createElement("pre");
-  pre.className = "catalog-code-pre";
-  pre.tabIndex = 0;
-  const code = document.createElement("code");
-  code.textContent = sqlText;
-  pre.appendChild(code);
-  sqlSec.append(sqlToolbar, pre);
-  frag.appendChild(sqlSec);
+  const previewSec = buildPreviewSection({
+    entry,
+    resource,
+    rootPrefix,
+    isEn,
+    announceStatus,
+    hideTitle,
+    previewCache,
+    previewPending,
+    viewState,
+    onViewStateChange,
+    fetchJson,
+  });
+  if (previewSec) frag.appendChild(previewSec);
 
-  // 1-tap CC BY 4.0 citation
-  const citeSec = document.createElement("div");
-  citeSec.className = "catalog-insp-block";
-  const citeToolbar = document.createElement("div");
-  citeToolbar.className = "sql-toolbar";
-  const citeLbl = document.createElement("strong");
-  citeLbl.textContent = isEn ? "Citation (CC BY 4.0)" : "Citace tabulky (CC BY 4.0)";
-  const srcList = (entry.sourceIds || []).join(", ");
-  const citeText = isEn
-    ? `Hozák, S. (2026). t1d-cz-data: ${titleText} [${entry.name}, ${entry.timeRange}]. ${PORTAL_BASE}/data/processed/${entry.name}.csv (CC BY 4.0; sources: ${srcList}).`
-    : `Hozák, S. (2026). t1d-cz-data: ${titleText} [${entry.name}, ${entry.timeRange}]. ${PORTAL_BASE}/data/processed/${entry.name}.csv (CC BY 4.0; zdroje: ${srcList}).`;
-  const citeCopy = document.createElement("button");
-  citeCopy.type = "button";
-  citeCopy.className = "export-csv-btn";
-  citeCopy.setAttribute("data-catalog-copy-cite", entry.name);
-  citeCopy.textContent = isEn ? "Copy citation" : "Kopírovat citaci";
-  citeCopy.addEventListener("click", () =>
-    copyText(
-      citeText,
-      citeCopy,
-      isEn,
-      announceStatus,
-      isEn ? "Table citation copied to clipboard." : "Citace tabulky zkopírována do schránky."
-    )
-  );
-  citeToolbar.append(citeLbl, citeCopy);
-  const citeP = document.createElement("p");
-  citeP.className = "catalog-cite-text";
-  citeP.textContent = citeText;
-  citeSec.append(citeToolbar, citeP);
-  frag.appendChild(citeSec);
+  const snippetsSec = buildSnippetsSection({
+    entry,
+    isEn,
+    announceStatus,
+    viewState,
+    onViewStateChange,
+  });
+  if (snippetsSec) frag.appendChild(snippetsSec);
+
+  const citeSec = buildCitationSection({
+    entry,
+    isEn,
+    announceStatus,
+    citationMeta,
+    viewState,
+    onViewStateChange,
+  });
+  if (citeSec) frag.appendChild(citeSec);
 
   // Column schema from lazy-loaded datapackage.json
   const schemaSec = document.createElement("div");

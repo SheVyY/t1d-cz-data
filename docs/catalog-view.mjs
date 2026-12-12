@@ -9,16 +9,12 @@ import {
   sdcLabelFor,
 } from "./catalog-inspector.mjs";
 import { makeCloseSvg } from "./sheet-close-icon.mjs";
+import { matchesCatalogQuery } from "./catalog-preview.mjs";
 import { replacePageUrl } from "./page-url.mjs";
 
-export function initCatalogExplorer({
-  rootPrefix = "..",
-  isEn = false,
-  normQuery,
-  announceStatus,
-}) {
+export function initCatalogExplorer({ rootPrefix = "..", isEn = false, announceStatus }) {
   const sectionEl = document.getElementById("katalog-dat");
-  if (!sectionEl) return;
+  if (!sectionEl) return { setMeta() {} };
 
   const searchInput = document.getElementById("catalog-search");
   const resetBtn = document.getElementById("catalog-reset-filters");
@@ -35,6 +31,16 @@ export function initCatalogExplorer({
   let dpMap = null;
   let sheetDialog = null;
   let sheetOpener = null;
+  let activeSheetEntry = null;
+  let citationMeta = { snapshotDate: null, version: null };
+  const previewCache = new Map();
+  const previewPending = new Map();
+  const viewStates = new Map();
+  const getViewState = (name) => viewStates.get(name) || null;
+  const patchViewState = (name, patch) => {
+    const prev = viewStates.get(name) || {};
+    viewStates.set(name, { ...prev, ...patch });
+  };
   // Each table is a tall card on a phone: show the first rows, the rest behind one button.
   const LIST_PREVIEW = 10;
   let listExpanded = false;
@@ -91,15 +97,10 @@ export function initCatalogExplorer({
   };
 
   const getFiltered = () => {
-    const q = normQuery(searchInput ? searchInput.value : "");
+    const rawQ = searchInput ? searchInput.value : "";
     return datasets.filter((d) => {
       if (activeSection !== "all" && String(d.section) !== activeSection) return false;
-      if (!q) return true;
-      const resDesc = dpMap?.get(d.name)?.description || "";
-      const hay = normQuery(
-        `${d.titleCs} ${d.titleEn} ${d.name} ${d.excelSheetName || ""} ${(d.sourceIds || []).join(" ")} ${resDesc}`
-      );
-      return hay.includes(q);
+      return matchesCatalogQuery(d, dpMap?.get(d.name) || null, rawQ);
     });
   };
 
@@ -119,28 +120,27 @@ export function initCatalogExplorer({
       return;
     }
     const needLoad = !dpMap;
+    const inspectorOpts = (res, loading) => ({
+      entry,
+      resource: res,
+      loadingSchema: loading,
+      rootPrefix,
+      isEn,
+      announceStatus,
+      citationMeta,
+      previewCache,
+      previewPending,
+      viewState: getViewState(entry.name),
+      onViewStateChange: (patch) => patchViewState(entry.name, patch),
+    });
     inspectorEl.replaceChildren(
-      buildCatalogInspector({
-        entry,
-        resource: dpMap?.get(entry.name) || null,
-        loadingSchema: needLoad,
-        rootPrefix,
-        isEn,
-        announceStatus,
-      })
+      buildCatalogInspector(inspectorOpts(dpMap?.get(entry.name) || null, needLoad))
     );
     if (needLoad) {
       loadDatapackage().then((map) => {
         if (selectedId !== entry.name) return;
         inspectorEl.replaceChildren(
-          buildCatalogInspector({
-            entry,
-            resource: map?.get(entry.name) || null,
-            loadingSchema: false,
-            rootPrefix,
-            isEn,
-            announceStatus,
-          })
+          buildCatalogInspector(inspectorOpts(map?.get(entry.name) || null, false))
         );
       });
     }
@@ -148,6 +148,7 @@ export function initCatalogExplorer({
 
   const openMobileInspector = (entry, triggerEl) => {
     if (!entry) return;
+    activeSheetEntry = entry;
     sheetOpener = triggerEl || null;
     if (!sheetDialog) {
       const dlg = document.createElement("dialog");
@@ -158,6 +159,7 @@ export function initCatalogExplorer({
         if (e.target === dlg) dlg.close();
       });
       dlg.addEventListener("close", () => {
+        activeSheetEntry = null;
         if (sheetOpener && typeof sheetOpener.focus === "function") sheetOpener.focus();
         sheetOpener = null;
       });
@@ -196,6 +198,11 @@ export function initCatalogExplorer({
           isEn,
           announceStatus,
           hideTitle: true,
+          citationMeta,
+          previewCache,
+          previewPending,
+          viewState: getViewState(entry.name),
+          onViewStateChange: (patch) => patchViewState(entry.name, patch),
         })
       );
       surface.append(handle, header, body);
@@ -268,7 +275,7 @@ export function initCatalogExplorer({
           schemaBtn.type = "button";
           schemaBtn.className = "catalog-schema-btn";
           schemaBtn.setAttribute("data-catalog-open", d.name);
-          schemaBtn.textContent = isEn ? "Schema & SQL" : "Schéma & SQL";
+          schemaBtn.textContent = isEn ? "Preview & code" : "Náhled a kód";
           schemaBtn.addEventListener("click", () => {
             selectedId = d.name;
             syncUrl({ tableChanged: true });
@@ -460,6 +467,9 @@ export function initCatalogExplorer({
     })
     .then((summary) => {
       datasets = Array.isArray(summary?.datasets) ? summary.datasets : [];
+      if (!citationMeta.snapshotDate && typeof summary?.generatedAt === "string") {
+        citationMeta = { ...citationMeta, snapshotDate: summary.generatedAt.slice(0, 10) };
+      }
       const params = new URLSearchParams(window.location.search);
       const reqSec =
         (isEn
@@ -497,4 +507,19 @@ export function initCatalogExplorer({
           : "Pro interaktivní katalog všech tabulek otevřete stránku přes HTTP.";
       }
     });
+
+  const setMeta = (nextMeta) => {
+    citationMeta = {
+      snapshotDate: nextMeta?.snapshotDate || citationMeta.snapshotDate,
+      version: nextMeta?.version || citationMeta.version,
+    };
+    if (sheetDialog && sheetDialog.open && activeSheetEntry) {
+      openMobileInspector(activeSheetEntry, sheetOpener);
+    } else if (!isPhone() && selectedId) {
+      const current = datasets.find((d) => d.name === selectedId) || null;
+      if (current) renderDesktopInspector(current);
+    }
+  };
+
+  return { setMeta };
 }

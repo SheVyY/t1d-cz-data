@@ -169,6 +169,7 @@ let activeChartGroup = "featured";
 initMobileShell({ isEn: IS_EN, rootPrefix: ROOT_PREFIX, announceStatus });
 initMobileText({ isEn: IS_EN });
 const citationModal = initCitationModal({ isEn: IS_EN, announceStatus });
+let catalogExplorer = null;
 const devicesPane = initDevicesPaneSwitcher({ isEn: IS_EN, announceStatus });
 // The table view needs no Vega: it is also the way to the numbers when a chart fails to draw.
 // A chart embedded while hidden got no width, so showing it again re-embeds it at its real width.
@@ -2327,10 +2328,12 @@ if (
       }
       fillSourceDates(prov.sources);
       if (prov.generatedAt || prov.pipelineVersion) {
-        citationModal.setMeta({
+        const citeMeta = {
           snapshotDate: prov.generatedAt ? prov.generatedAt.slice(0, 10) : null,
           version: prov.pipelineVersion || null,
-        });
+        };
+        citationModal.setMeta(citeMeta);
+        if (catalogExplorer) catalogExplorer.setMeta(citeMeta);
       }
       const tbody = document.getElementById("provenance-body");
       if (!tbody || !prov.sources) return;
@@ -2915,9 +2918,8 @@ initRegionExplorer({
   announceStatus,
 });
 
-initCatalogExplorer({
+catalogExplorer = initCatalogExplorer({
   rootPrefix: ROOT_PREFIX,
   isEn: IS_EN,
-  normQuery,
   announceStatus,
 });
