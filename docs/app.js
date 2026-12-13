@@ -45,7 +45,6 @@ import {
   DEFAULT_DISTRICT_SORT,
   defaultDistrictSortDir,
   districtHiddenLabel,
-  districtPatientsHeading,
   filterAndSortDistrictRows,
   filterAndSortVzpRows,
   fmtCzk,

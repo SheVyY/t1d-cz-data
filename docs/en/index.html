@@ -523,7 +523,7 @@
             <span class="finding-num">971 episodes</span>
             <span class="finding-text"
               >Acute inpatient episodes with primary diagnosis E10.1 in 2025 (395 in youth 0–19; not
-              unique people); mean E10 stay fell from 9.9 to 4.7 days since 2011 and coma (E10.0)
+              unique people). Mean E10 stay fell from 9.9 to 4.7 days since 2011 and coma (E10.0)
               dropped 7.3× (partly recoding).</span
             >
             <a class="finding-jump" href="#sekce-dka">View chart ↓</a>
@@ -622,9 +622,12 @@
               <p>
                 Billing code <code>E10</code> also captures insulin-treated type 2 diabetes: per an
                 official ÚZIS summary, 53.7% of diabetology patients billed under E10 also carry an
-                E11 (type 2) diagnosis. Counting only people treated with insulin alone and given no
-                other diabetes medicine since 2010 yields a strict estimate of
-                <strong>34,294</strong> people (including 5,100 youth aged 0–19); cited point
+                E11 (type 2) diagnosis.
+              </p>
+              <p>
+                Counting only people treated with insulin alone and given no other diabetes medicine
+                since 2010 yields a strict estimate of
+                <strong>34,294</strong> people (including 5,100 youth aged 0–19). Cited point
                 estimates span 33.2k–38.6k (orientational range 32k–42k with reserve for adults
                 outside the strict definition, not a statistical interval).
               </p>
@@ -1103,12 +1106,16 @@
                 <p>
                   <strong>Limits of the strict cohort (34,294):</strong> requires insulin
                   monotherapy since 2010 with zero <code>A10B</code> or fixed-ratio
-                  <code>A10AE5*</code> fills (E10/E11 overlap source: ÚZIS <code>OIS-14-41</code>).
-                  It omits people with T1D/LADA on add-on metformin or GLP-1 RA (17.2% of pump users
-                  fall outside it; see <code>t1d-ndr-adjunct-therapy</code>), while slightly
-                  overcounting ages 60+ and single-year 2025 GDM. The orientational 32,000 to 42,000
-                  range spans cited point estimates (33,205 to 38,612) with reserve for adults
-                  outside the strict definition; it is not a statistical confidence interval.
+                  <code>A10AE5*</code> fills (E10/E11 overlap source: ÚZIS
+                  <a href="./methodology.html#ois-14-41"><code>OIS-14-41</code></a
+                  >). It omits people with T1D/LADA on add-on metformin or GLP-1 RA (17.2% of pump
+                  users fall outside it; see <code>t1d-ndr-adjunct-therapy</code>), while slightly
+                  overcounting ages 60+ and single-year 2025 GDM.
+                </p>
+                <p>
+                  The orientational 32,000 to 42,000 range spans cited point estimates (33,205 to
+                  38,612) with reserve for adults outside the strict definition; it is not a
+                  statistical confidence interval.
                 </p>
               </div>
             </details>
@@ -2570,18 +2577,23 @@
               14-region Czech map: youth 0–19 prevalence is similar across regions; eastern gradient
               is mainly in older adults (ESP 2013)
             </h2>
-            <p class="chart-deck">
-              Normalized to CZSO mid-year population denominators (July 1, 2025), insulin-only
-              prevalence in youth aged 0–19 is similar across all 14 Czech regions at
-              <strong>204 to 251 per 100,000 inhabitants</strong> (roughly 1 in 440 children and
-              adolescents). By contrast, all-age insulin-only prevalence retains a pronounced
-              west-to-east gradient (Prague 441 vs. Olomouc 755 per 100,000) even after removing
-              age-structure differences via direct
-              <strong>European Standard Population 2013</strong>
-              standardization; because this gradient disappears in youth aged 0–19, the all-age
-              pattern likely reflects primarily older adults on insulin monotherapy (including
-              insulin-treated type 2 diabetes).
-            </p>
+            <div class="chart-deck">
+              <p>
+                Normalized to CZSO mid-year population denominators (July 1, 2025), insulin-only
+                prevalence in youth aged 0–19 is similar across all 14 Czech regions at
+                <strong>204 to 251 per 100,000 inhabitants</strong>. That is roughly 1 in 440
+                children and adolescents.
+              </p>
+              <p>
+                By contrast, all-age insulin-only prevalence retains a pronounced west-to-east
+                gradient (Prague 441 vs. Olomouc 755 per 100,000) even after removing age-structure
+                differences via direct
+                <strong>European Standard Population 2013</strong> standardization. Because this
+                gradient disappears in youth aged 0–19, the all-age pattern likely reflects
+                primarily older adults on insulin monotherapy (including insulin-treated type 2
+                diabetes).
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Youth 0–19 (insulin-only)</span>
@@ -3520,13 +3532,18 @@
         >
           <article class="chart-article">
             <h2>E10 hospitalizations by region per 1,000 patients (2024)</h2>
-            <p class="chart-deck">
-              In 2024, hospitalizations per 1,000 insulin-only patients ranged from 32.0 in Zlín to
-              64.8 in Prague, with 51.8 for Czechia overall. Counts follow the patient's region of
-              residence; Prague's higher ratio partly reflects fewer older T2D patients diluting its
-              denominator and a higher youth share (51% in Prague vs. 41% in Zlín). It is a crude
-              ratio of two registers, not age-standardized individual risk.
-            </p>
+            <div class="chart-deck">
+              <p>
+                In 2024, hospitalizations per 1,000 insulin-only patients ranged from 32.0 in Zlín
+                to 64.8 in Prague, with 51.8 for Czechia overall.
+              </p>
+              <p>
+                Counts follow the patient's region of residence; Prague's higher ratio partly
+                reflects fewer older T2D patients diluting its denominator and a higher youth share
+                (51% in Prague vs. 41% in Zlín). It is a crude ratio of two registers, not
+                age-standardized individual risk.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Czechia overall (2024)</span>
@@ -4487,13 +4504,17 @@
             <details class="method-note">
               <summary>Non-additive unique patients &amp; VZP bonus code scope</summary>
               <div class="method-note-body">
-                Each line reports unique patients billed for that single procedure code with primary
-                diagnosis <code>E10</code> in the calendar year (never sum patients across codes).
-                Codes <code>13117–13119</code> (AI fundus camera analysis, including 605 positive
-                findings under <code>13117</code> in 2025) covered VZP ČR enrollees at contracted
-                clinics in 2023–2025. Individual education (<code>13051</code>) was billed for
-                43,733 patients and contracted team education (<code>13053</code>) for 146 patients
-                in 2025.
+                <p>
+                  Each line reports unique patients billed for that single procedure code with
+                  primary diagnosis <code>E10</code> in the calendar year (never sum patients across
+                  codes). Codes <code>13117–13119</code> (AI fundus camera analysis, including 605
+                  positive findings under <code>13117</code> in 2025) covered VZP ČR enrollees at
+                  contracted clinics in 2023–2025.
+                </p>
+                <p>
+                  Individual education (<code>13051</code>) was billed for 43,733 patients and
+                  contracted team education (<code>13053</code>) for 146 patients in 2025.
+                </p>
               </div>
             </details>
           </article>
@@ -4821,15 +4842,19 @@
         >
           <article class="chart-article">
             <h2>16 years of multidisciplinary E10 care by specialty (2010–2025)</h2>
-            <p class="chart-deck">
-              Unlike the previous chart, this series counts each patient once per specialty and
-              calendar year directly from ÚZIS ČR records. Across 2010–2025 it shows steady
-              outpatient pediatric care (1,229 → 1,234 patients), rapid expansion of clinical
-              pharmacy (220 in 2025) and dietitians (6 in 2011 → 91 in 2025), and very few patients
-              billed in clinical psychology under primary <code>E10</code> (26 patients nationwide;
-              psychologists typically bill under ICD-10 chapter F diagnoses, so this does not
-              measure total access to psychological care).
-            </p>
+            <div class="chart-deck">
+              <p>
+                Unlike the previous chart, this series counts each patient once per specialty and
+                calendar year directly from ÚZIS ČR records. Across 2010–2025 it shows steady
+                outpatient pediatric care (1,229 → 1,234 patients), rapid expansion of clinical
+                pharmacy (220 in 2025) and dietitians (6 in 2011 → 91 in 2025).
+              </p>
+              <p>
+                Very few patients were billed in clinical psychology under primary
+                <code>E10</code> (26 patients nationwide). Psychologists typically bill under ICD-10
+                chapter F diagnoses, so this does not measure total access to psychological care.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Diabetology / Ophthalmology (2025)</span>
@@ -4992,17 +5017,21 @@
               Prescribed outside home district: CGM &amp; pumps (packages, all diagnoses, 77
               districts)
             </h2>
-            <p class="chart-deck">
-              In 2025, <strong>40.3% of reimbursed CGM/FGM sensor packages</strong> and
-              <strong>54.9% of insulin pumps</strong> nationwide were prescribed in a different
-              Czech district than the patient's district of residence (all diagnoses, counted in
-              packages rather than unique people). In commuter belts surrounding major tertiary
-              centers, out-of-district prescribing of CGM/FGM sensor packages nears 100% (CGM
-              sensors: Prague-West 95.7%, Rokycany 93.1%, Plzeň-North 92.7%, Prague-East 91.7%,
-              Brno-venkov 88.1%), while out-of-district prescribing of insulin pumps reaches up to
-              100% of reimbursed pump packages in commuter belts and smaller districts without an
-              accredited pump center.
-            </p>
+            <div class="chart-deck">
+              <p>
+                In 2025, <strong>40.3% of reimbursed CGM/FGM sensor packages</strong> and
+                <strong>54.9% of insulin pumps</strong> nationwide were prescribed in a different
+                Czech district than the patient's district of residence (all diagnoses, counted in
+                packages rather than unique people).
+              </p>
+              <p>
+                In commuter belts surrounding major tertiary centers, out-of-district prescribing of
+                CGM/FGM sensor packages nears 100% (CGM sensors: Prague-West 95.7%, Rokycany 93.1%,
+                Plzeň-North 92.7%, Prague-East 91.7%, Brno-venkov 88.1%). Out-of-district
+                prescribing of insulin pumps reaches up to 100% of reimbursed pump packages in
+                commuter belts and smaller districts without an accredited pump center.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">CGM sensors outside district (CZ avg)</span>
@@ -5162,14 +5191,19 @@
         <section id="section-prescribers" class="chart-section" data-chart-group="pracoviste">
           <article class="chart-article">
             <h2>Who prescribes sensors and pumps (2025)</h2>
-            <p class="chart-deck">
-              In 2025, <strong>80% of person-months with a CGM sensor in children 0–19</strong> came
-              from sites of a provider running a ČDS center, and <strong>91%</strong> for children's
-              insulin pumps. For adults 20+, <strong>42%</strong> of sensors came from such sites
-              and another <strong>58%</strong> from other diabetology. For adult pumps and some
-              small groups, individual cells are hidden for privacy (counts under 5) and omitted
-              from the chart.
-            </p>
+            <div class="chart-deck">
+              <p>
+                In 2025,
+                <strong>80% of person-months with a CGM sensor in children 0–19</strong> came from
+                sites of a provider running a ČDS center, and <strong>91%</strong> for children's
+                insulin pumps. For adults 20+, <strong>42%</strong> of sensors came from such sites
+                and another <strong>58%</strong> from other diabetology.
+              </p>
+              <p>
+                For adult pumps and some small groups, individual cells are hidden for privacy
+                (counts under 5) and omitted from the chart.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">CGM sensors, children 0–19</span>

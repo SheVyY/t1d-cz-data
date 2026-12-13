@@ -2211,6 +2211,14 @@ details.method-note .method-note-body li {
   font-weight: 600;
 }
 
+.coverage-answer p {
+  margin: 0;
+}
+
+.coverage-answer p + p {
+  margin-top: 8px;
+}
+
 .coverage-print {
   margin: 12px 0 0;
   font-size: 13.5px;

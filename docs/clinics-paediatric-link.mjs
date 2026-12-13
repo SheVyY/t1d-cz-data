@@ -10,6 +10,7 @@ export function clinicsPaediatricNode(paediatric, locale = "cs", doc = document)
   const text = formatClinicsPaediatric(paediatric, locale);
   if (Number(paediatric ?? 0) !== 0) return doc.createTextNode(text);
   const link = doc.createElement("a");
+  link.className = "district-clinic-note-link";
   link.href = `#${PAEDIATRIC_NOTE_ID}`;
   link.textContent = text;
   return link;

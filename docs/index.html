@@ -524,7 +524,7 @@
             <span class="finding-num">971 případů</span>
             <span class="finding-text"
               >Hospitalizačních případů s hlavní diagnózou E10.1 v roce 2025 (395 u dětí 0–19 let;
-              ne unikátních osob); průměrný pobyt E10 klesl od roku 2011 z 9,9 na 4,7 dne, kóma
+              ne unikátních osob). Průměrný pobyt E10 klesl od roku 2011 z 9,9 na 4,7 dne, kóma
               (E10.0) 7,3× (část je změna kódování).</span
             >
             <a class="finding-jump" href="#sekce-dka">Zobrazit graf ↓</a>
@@ -623,10 +623,13 @@
               <p>
                 Pod kódem <code>E10</code> se vykazuje i část pacientů s diabetem 2. typu na
                 inzulinu (podle souhrnu ÚZIS má 53,7 % osob pod E10 u diabetologů i diagnózu E11,
-                tedy diabetes 2. typu). Když se započítají jen lidé, kteří se léčí výhradně
-                inzulinem a od roku 2010 nedostali žádný jiný lék na cukrovku, vychází přísný odhad
+                tedy diabetes 2. typu).
+              </p>
+              <p>
+                Když se započítají jen lidé, kteří se léčí výhradně inzulinem a od roku 2010
+                nedostali žádný jiný lék na cukrovku, vychází přísný odhad
                 <strong>34 294</strong>
-                osob (z toho 5 100 dětí a mládeže 0–19 let); citované odhady leží mezi 33,2 a 38,6
+                osob (z toho 5 100 dětí a mládeže 0–19 let). Citované odhady leží mezi 33,2 a 38,6
                 tisíci (orientační pásmo 32–42 tisíc s rezervou pro dospělé mimo přísnou definici,
                 nejde o statistický interval).
               </p>
@@ -1013,7 +1016,7 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/25-t1d-prevalence-definitions-2025.svg"
-                  width="789"
+                  width="754"
                   height="432"
                   loading="lazy"
                   decoding="async"
@@ -1101,13 +1104,17 @@
                 <p>
                   <strong>Omezení přísné kohorty (34 294):</strong> vyžaduje čistě inzulinovou léčbu
                   od roku 2010 bez <code>A10B</code> a bez fixních kombinací
-                  <code>A10AE5*</code> (zdroj souběhu E10/E11: ÚZIS <code>OIS-14-41</code>).
-                  Nezachytí proto lidi s DM1/LADA s přidaným metforminem či GLP-1 RA (mimo ni
+                  <code>A10AE5*</code> (zdroj souběhu E10/E11: ÚZIS
+                  <a href="./metodika.html#ois-14-41"><code>OIS-14-41</code></a
+                  >). Nezachytí proto lidi s DM1/LADA s přidaným metforminem či GLP-1 RA (mimo ni
                   zůstává 17,2 % uživatelů inzulinových pump; podrobnosti v
                   <code>t1d-ndr-adjunct-therapy</code>), naopak v 60+ a u jednorázového GDM 2025
-                  mírně nadhodnocuje. Orientační pásmo 32 až 42 tisíc osob pokrývá rozsah citovaných
-                  bodových odhadů (33 205 až 38 612) s rezervou pro dospělé mimo přísnou lékovou
-                  definici; nejde o statistický interval.
+                  mírně nadhodnocuje.
+                </p>
+                <p>
+                  Orientační pásmo 32 až 42 tisíc osob pokrývá rozsah citovaných bodových odhadů (33
+                  205 až 38 612) s rezervou pro dospělé mimo přísnou lékovou definici; nejde o
+                  statistický interval.
                 </p>
               </div>
             </details>
@@ -1269,7 +1276,7 @@
                 <p>
                   <strong>Kohorta 0–39 let (15 980 osob):</strong> Obsahuje čistě inzulinovou léčbu
                   (<code>ATC A10A</code> bez <code>A10B</code> a fixních kombinací
-                  <code>A10AE5*</code>); zahrnuje i děti 0–19 let, část těhotenského diabetu a
+                  <code>A10AE5*</code>). Zahrnuje i děti 0–19 let, část těhotenského diabetu a
                   mladého DM2 na samotném inzulinu, naopak nezahrnuje DM1 s přidaným metforminem (u
                   samotných dospělých 20–39 let je senzor 81,7 % a pumpa 35,0 %).
                 </p>
@@ -2577,17 +2584,21 @@
               Mapa 14 krajů: prevalence u mladých 0–19 let je podobná, východní gradient se
               projevuje hlavně u starších dospělých (ESP 2013)
             </h2>
-            <p class="chart-deck">
-              Po přepočtu na střední stav obyvatel ČSÚ (k 1. 7. 2025) je prevalence mládeže 0–19 let
-              čistě na inzulinu napříč všemi 14 kraji ČR podobná v rozmezí
-              <strong>204 až 251 osob na 100 000 obyvatel</strong> (přibližně 1 ze 440 dětí a
-              dospívajících). Naproti tomu u všech pacientů čistě na inzulinu přetrvává výrazný
-              západovýchodní gradient (Praha 441 vs. Olomoucký kraj 755 na 100 000) i po odstranění
-              vlivu věkové struktury přímou standardizací
-              <strong>European Standard Population 2013</strong>; u mladých do 19 let tento gradient
-              mizí, takže u všech věků se v něm pravděpodobně promítají především starší dospělí na
-              samotném inzulinu (včetně DM2).
-            </p>
+            <div class="chart-deck">
+              <p>
+                Po přepočtu na střední stav obyvatel ČSÚ (k 1. 7. 2025) je prevalence mládeže 0–19
+                let čistě na inzulinu napříč všemi 14 kraji ČR podobná v rozmezí
+                <strong>204 až 251 osob na 100 000 obyvatel</strong>. To je přibližně 1 ze 440 dětí
+                a dospívajících.
+              </p>
+              <p>
+                Naproti tomu u všech pacientů čistě na inzulinu přetrvává výrazný západovýchodní
+                gradient (Praha 441 vs. Olomoucký kraj 755 na 100 000) i po odstranění vlivu věkové
+                struktury přímou standardizací <strong>European Standard Population 2013</strong>. U
+                mladých do 19 let tento gradient mizí, takže u všech věků se v něm pravděpodobně
+                promítají především starší dospělí na samotném inzulinu (včetně DM2).
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Mládež 0–19 let (čistě na inzulinu)</span>
@@ -3552,13 +3563,18 @@
         >
           <article class="chart-article">
             <h2>Hospitalizace E10 podle krajů na 1 000 pacientů (2024)</h2>
-            <p class="chart-deck">
-              V roce 2024 připadalo na 1 000 pacientů čistě na inzulinu od 32,0 hospitalizací ve
-              Zlínském kraji po 64,8 v Praze, za celou ČR 51,8. Údaje jsou podle kraje bydliště
-              pacienta; vyšší poměr v Praze odráží i menší podíl starších pacientů s DM2 ve
-              jmenovateli a vyšší podíl dětských případů (51 % v Praze vs. 41 % ve Zlínském kraji).
-              Jde o hrubý poměr dvou registrů, ne o věkově standardizované riziko jednotlivce.
-            </p>
+            <div class="chart-deck">
+              <p>
+                V roce 2024 připadalo na 1 000 pacientů čistě na inzulinu od 32,0 hospitalizací ve
+                Zlínském kraji po 64,8 v Praze, za celou ČR 51,8.
+              </p>
+              <p>
+                Údaje jsou podle kraje bydliště pacienta; vyšší poměr v Praze odráží i menší podíl
+                starších pacientů s DM2 ve jmenovateli a vyšší podíl dětských případů (51 % v Praze
+                vs. 41 % ve Zlínském kraji). Jde o hrubý poměr dvou registrů, ne o věkově
+                standardizované riziko jednotlivce.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Celá ČR (2024)</span>
@@ -4516,13 +4532,17 @@
             <details class="method-note">
               <summary>Zákaz sčítání řádků a rozsah bonifikačních kódů VZP</summary>
               <div class="method-note-body">
-                Každá křivka představuje počet unikátních pacientů s vykázaným výkonem a hlavní
-                diagnózou <code>E10</code> v daném roce (nikdy nesčítejte pacienty napříč kódy).
-                Kódy <code>13117–13119</code> (AI analýza snímků sítnice, v roce 2025 navíc 605
-                pozitivních nálezů pod <code>13117</code>) se v období 2023–2025 týkaly pojištěnců
-                VZP ČR v ambulancích se smluvním dodatkem. Cílenou individuální edukaci
-                (<code>13051</code>) mělo v roce 2025 vykázáno 43 733 pacientů, smluvní týmovou
-                edukaci (<code>13053</code>) 146 pacientů.
+                <p>
+                  Každá křivka představuje počet unikátních pacientů s vykázaným výkonem a hlavní
+                  diagnózou <code>E10</code> v daném roce (nikdy nesčítejte pacienty napříč kódy).
+                  Kódy <code>13117–13119</code> (AI analýza snímků sítnice, v roce 2025 navíc 605
+                  pozitivních nálezů pod <code>13117</code>) se v období 2023–2025 týkaly pojištěnců
+                  VZP ČR v ambulancích se smluvním dodatkem.
+                </p>
+                <p>
+                  Cílenou individuální edukaci (<code>13051</code>) mělo v roce 2025 vykázáno 43 733
+                  pacientů, smluvní týmovou edukaci (<code>13053</code>) 146 pacientů.
+                </p>
               </div>
             </details>
           </article>
@@ -4849,15 +4869,20 @@
         <section id="sekce-pacienti-odbornosti" class="chart-section" data-chart-group="pracoviste">
           <article class="chart-article">
             <h2>16 let mezioborové péče o hlavní diagnózu E10 (2010–2025)</h2>
-            <p class="chart-deck">
-              Na rozdíl od předchozího grafu počítá tento přehled každého pacienta v dané odbornosti
-              za kalendářní rok jen jednou (přímo ze zdrojových dat ÚZIS ČR). Od roku 2010 ukazuje
-              stabilní dětskou ambulanci (1 229 → 1 234 pacientů), rychlý nástup klinické farmacie
-              (220 v roce 2025) a nutričních terapeutů (6 v roce 2011 → 91 v roce 2025), a velmi
-              nízký počet pacientů vykázaných u klinické psychologie pod hlavní diagnózou
-              <code>E10</code> (26 pacientů v celém Česku; psychologové obvykle vykazují péči pod
-              diagnózami kapitoly F, nejde tedy o celkovou dostupnost psychologické péče).
-            </p>
+            <div class="chart-deck">
+              <p>
+                Na rozdíl od předchozího grafu počítá tento přehled každého pacienta v dané
+                odbornosti za kalendářní rok jen jednou (přímo ze zdrojových dat ÚZIS ČR). Od roku
+                2010 ukazuje stabilní dětskou ambulanci (1 229 → 1 234 pacientů), rychlý nástup
+                klinické farmacie (220 v roce 2025) a nutričních terapeutů (6 v roce 2011 → 91 v
+                roce 2025).
+              </p>
+              <p>
+                Velmi nízký je počet pacientů vykázaných u klinické psychologie pod hlavní diagnózou
+                <code>E10</code> (26 pacientů v celém Česku). Psychologové obvykle vykazují péči pod
+                diagnózami kapitoly F, nejde tedy o celkovou dostupnost psychologické péče.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Diabetologie / Oftalmologie (2025)</span>
@@ -5020,16 +5045,21 @@
             <h2>
               Předepsáno mimo okres bydliště: CGM a pumpy (balení, všechny diagnózy, 77 okresů)
             </h2>
-            <p class="chart-deck">
-              V roce 2025 bylo celostátně předepsáno
-              <strong>40,3 % balení CGM/FGM senzorů</strong> a
-              <strong>54,9 % inzulinových pump</strong> v jiném okrese, než kde pacient bydlí
-              (všechny diagnózy, počítáno v baleních, ne v osobách). U zázemních okresů velkých
-              center dosahuje podíl balení CGM/FGM senzorů předepsaných mimo okres téměř 100 % (CGM
-              senzory: Praha-západ 95,7 %, Rokycany 93,1 %, Plzeň-sever 92,7 %, Praha-východ 91,7 %,
-              Brno-venkov 88,1 %) a u inzulinových pump dosahuje v zázemních i menších okresech bez
-              vlastního diabetologického centra až 100 % vydaných balení pump.
-            </p>
+            <div class="chart-deck">
+              <p>
+                V roce 2025 bylo celostátně předepsáno
+                <strong>40,3 % balení CGM/FGM senzorů</strong> a
+                <strong>54,9 % inzulinových pump</strong> v jiném okrese, než kde pacient bydlí
+                (všechny diagnózy, počítáno v baleních, ne v osobách).
+              </p>
+              <p>
+                U zázemních okresů velkých center dosahuje podíl balení CGM/FGM senzorů předepsaných
+                mimo okres téměř 100 % (CGM senzory: Praha-západ 95,7 %, Rokycany 93,1 %,
+                Plzeň-sever 92,7 %, Praha-východ 91,7 %, Brno-venkov 88,1 %). U inzulinových pump
+                dosahuje tento podíl v zázemních i menších okresech bez vlastního diabetologického
+                centra až 100 % vydaných balení pump.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">CGM senzory mimo okres (průměr ČR)</span>
@@ -5187,14 +5217,19 @@
         <section id="sekce-predepisujici" class="chart-section" data-chart-group="pracoviste">
           <article class="chart-article">
             <h2>Kdo předepisuje senzory a pumpy (2025)</h2>
-            <p class="chart-deck">
-              V roce 2025 připadlo
-              <strong>80 % pojištěnec-měsíců senzorů CGM u dětí 0–19 let</strong> na pracoviště
-              poskytovatele s centrem ČDS, u pump dětí <strong>91 %</strong>. U dospělých 20+ šlo o
-              <strong>42 %</strong> senzorů, dalších <strong>58 %</strong> předepsaly ostatní
-              diabetologie. U pump dospělých a části malých skupin jsou jednotlivé buňky skryté
-              kvůli ochraně soukromí (počty pod 5), proto v grafu chybějí.
-            </p>
+            <div class="chart-deck">
+              <p>
+                V roce 2025 připadlo
+                <strong>80 % pojištěnec-měsíců senzorů CGM u dětí 0–19 let</strong> na pracoviště
+                poskytovatele s centrem ČDS, u pump dětí <strong>91 %</strong>. U dospělých 20+ šlo
+                o <strong>42 %</strong> senzorů, dalších <strong>58 %</strong> předepsaly ostatní
+                diabetologie.
+              </p>
+              <p>
+                U pump dospělých a části malých skupin jsou jednotlivé buňky skryté kvůli ochraně
+                soukromí (počty pod 5), proto v grafu chybějí.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Senzory, děti 0–19</span>

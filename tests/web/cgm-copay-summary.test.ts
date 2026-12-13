@@ -116,18 +116,21 @@ function el(tag: string) {
     replaceChildren: (...n: unknown[]) => {
       node.children = n;
     },
+    append: (...n: unknown[]) => {
+      node.children.push(...n);
+    },
   };
   return node;
 }
 
-test("renders a bold lead, the figures and a calculator link without parsing HTML", async (t) => {
+test("renders a bold lead paragraph, then the figures and a calculator link, without parsing HTML", async (t) => {
   const g = globalThis as { document?: unknown };
   g.document = { createElement: el };
   t.after(() => {
     delete g.document;
   });
   const rows = await loadRows();
-  const target = el("p");
+  const target = el("div");
   assert.equal(
     renderCgmCopayAnswer(
       target as unknown as Parameters<typeof renderCgmCopayAnswer>[0],
@@ -137,16 +140,20 @@ test("renders a bold lead, the figures and a calculator link without parsing HTM
     true,
     "the real catalog yields an answer"
   );
-  const [lead, text, link, after] = target.children as [FakeNode, string, FakeNode, string];
+  const [leadP, figures] = target.children as [FakeNode, FakeNode];
+  assert.equal(leadP.tag, "p");
+  assert.equal(figures.tag, "p");
+  const [lead] = leadP.children as [FakeNode];
+  const [text, link, after] = figures.children as [string, FakeNode, string];
   const expected = cgmCopayAnswer(summarizeCgmAnnualCopay(rows), "cs");
   assert.equal(lead.tag, "strong");
   assert.equal(lead.textContent, expected?.lead);
-  assert.equal(text, ` ${expected?.body} ${expected?.before}`);
+  assert.equal(text, `${expected?.body} ${expected?.before}`);
   assert.equal(link.tag, "a");
   assert.equal(link.href, "#cgm-kalkulacka");
   assert.equal(after, expected?.after);
 
-  const untouched = el("p");
+  const untouched = el("div");
   assert.equal(
     renderCgmCopayAnswer(
       untouched as unknown as Parameters<typeof renderCgmCopayAnswer>[0],

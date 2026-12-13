@@ -5,7 +5,6 @@ import {
   calculateAnnualCgmBudget,
   getCompatibleTransmittersForSensor,
   inferSensorWearDays,
-  UHS_ANNUAL_LIMITS_2026,
 } from "./explorer-logic.mjs";
 
 const isCovered = (row, category) =>
@@ -40,11 +39,12 @@ export function summarizeCgmAnnualCopay(rows) {
   };
 }
 
+// No-break spaces keep every amount and its currency on one line.
 const T = {
   cs: {
-    lead: "Senzor CGM hradí pojišťovna dětem i dospělým s diabetem 1. typu do jednoho ze dvou ročních limitů podle indikovaného typu senzoru (53 144 Kč pro plnohodnotný rtCGM nebo 36 433,84 Kč pro základní CGM/isCGM; oba limity nelze kombinovat).",
-    czk: (v) => `${v} Kč`,
-    range: (a, b) => `${a} až ${b} Kč`,
+    lead: "Senzor CGM hradí pojišťovna dětem i dospělým s diabetem 1. typu do jednoho ze dvou ročních limitů podle indikovaného typu senzoru: 53\u00a0144\u00a0Kč pro plnohodnotný rtCGM nebo 36\u00a0433,84\u00a0Kč pro základní CGM/isCGM. Oba limity nelze kombinovat.",
+    czk: (v) => `${v}\u00a0Kč`,
+    range: (a, b) => `${a} až ${b}\u00a0Kč`,
     sensors: (n) => (n === 1 ? "senzoru" : "senzorů"),
     allZero: (total, s) =>
       `S běžnou výdrží senzoru vychází doplatek 0\u00a0Kč za rok u všech ${total} ${s}.`,
@@ -57,9 +57,9 @@ const T = {
     after: ".",
   },
   en: {
-    lead: "Insurers cover CGM sensors for children and adults with type 1 diabetes up to one of two annual statutory caps set by clinical indication (CZK 53,144 for full rtCGM or CZK 36,433.84 for basic CGM/isCGM; the two caps cannot be combined).",
-    czk: (v) => `CZK ${v}`,
-    range: (a, b) => `CZK ${a} to ${b}`,
+    lead: "Insurers cover CGM sensors for children and adults with type 1 diabetes up to one of two annual statutory caps set by clinical indication: CZK\u00a053,144 for full rtCGM or CZK\u00a036,433.84 for basic CGM/isCGM. The two caps cannot be combined.",
+    czk: (v) => `CZK\u00a0${v}`,
+    range: (a, b) => `CZK\u00a0${a} to ${b}`,
     sensors: (n) => (n === 1 ? "sensor" : "sensors"),
     allZero: (total, s) =>
       `With typical sensor wear, the copay is CZK\u00a00 a year for all ${total} ${s}.`,
@@ -93,11 +93,7 @@ export function cgmCopayAnswer(summary, lang = "cs") {
         : t.range(n(summary.minPositive), n(summary.max));
     body = summary.zero > 0 ? t.mixed(summary.zero, summary.total, s, span) : t.noneZero(span);
   }
-  const lead = t.lead(
-    n(UHS_ANNUAL_LIMITS_2026["05.02.05.01"]),
-    n(UHS_ANNUAL_LIMITS_2026["05.02.04.02"])
-  );
-  return { lead, body, before: t.before, link: t.link, after: t.after };
+  return { lead: t.lead, body, before: t.before, link: t.link, after: t.after };
 }
 
 /** Lead and figures as one plain line, without the on-page calculator pointer (Excel sheet). */

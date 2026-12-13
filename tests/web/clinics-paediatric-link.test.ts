@@ -11,7 +11,7 @@ const fakeDoc = {
   createTextNode: (text: string) => ({ tag: "#text", textContent: text }),
 };
 
-type Built = { tag: string; href?: string; textContent: string };
+type Built = { tag: string; href?: string; textContent: string; className?: string };
 const build = (n: number | null, locale: "cs" | "en") =>
   clinicsPaediatricNode(n, locale, fakeDoc) as Built;
 
@@ -21,12 +21,14 @@ test("a zero links to the note, any other count stays plain text", () => {
       tag: "a",
       href: `#${PAEDIATRIC_NOTE_ID}`,
       textContent: "z toho 0 s dětskou diabetologií",
+      className: "district-clinic-note-link",
     });
   }
   assert.deepEqual(build(0, "en"), {
     tag: "a",
     href: `#${PAEDIATRIC_NOTE_ID}`,
     textContent: "0 with pediatric diabetology",
+    className: "district-clinic-note-link",
   });
   assert.deepEqual(build(3, "cs"), {
     tag: "#text",
@@ -40,7 +42,9 @@ test("both district pages hold the note the link points to, inside the method no
     const at = html.indexOf(`id="${PAEDIATRIC_NOTE_ID}"`);
     assert.ok(at > 0, `${page} lacks id="${PAEDIATRIC_NOTE_ID}"`);
     assert.equal(html.indexOf(`id="${PAEDIATRIC_NOTE_ID}"`, at + 1), -1, `${page}: id twice`);
-    const opened = html.lastIndexOf('<details class="method-note"', at);
-    assert.ok(opened > 0 && html.lastIndexOf("</details>", at) < opened, `${page}: not in note`);
+    const opened = html.lastIndexOf("<details", at);
+    const tag = html.slice(opened, html.indexOf(">", opened));
+    assert.ok(tag.includes('class="method-note"'), `${page}: not in note`);
+    assert.ok(html.lastIndexOf("</details>", at) < opened, `${page}: not in note`);
   }
 });

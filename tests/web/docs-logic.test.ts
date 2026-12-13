@@ -8,7 +8,6 @@ import {
   DEFAULT_DISTRICT_SORT,
   defaultDistrictSortDir,
   formatClinicsSummary,
-  districtPatientsHeading,
   parseDistrictSort,
   serializeDistrictSort,
   enrichDistrictRows,
@@ -425,13 +424,6 @@ test("VZP catalog annual UHS limits match UHS_ANNUAL_LIMITS_2026 and src/vzp.ts 
     checkedCgm >= 30,
     `expected >= 30 CGM sensor/transmitter rows checked, got ${checkedCgm}`
   );
-});
-
-test("the patients column header names the cohort the switch shows", () => {
-  assert.equal(districtPatientsHeading("youth_0_19_insulin_only"), "Pacienti 0–19 let");
-  assert.equal(districtPatientsHeading("insulin_only_all"), "Pacienti všech věků");
-  assert.equal(districtPatientsHeading("youth_0_19_insulin_only", "en"), "Patients aged 0–19");
-  assert.equal(districtPatientsHeading("insulin_only_all", "en"), "Patients, all ages");
 });
 
 test("district clinics read as a subset of the total, with Czech plurals (#67)", () => {
