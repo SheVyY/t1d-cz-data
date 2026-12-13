@@ -285,14 +285,14 @@ You can contribute right now, without money: a correction, a comment, a checked 
 
 Original documentation, reports, charts, and added classifications in `data/*` are licensed under **[CC BY 4.0](./data/LICENSE.md)**; code (`src/`, `scripts/`, `tests/`, `examples/`, `docs/`) under **[MIT](./LICENSE)**. Raw public statistics from ÚZIS ČR and VZP ČR / State Institute for Drug Control (`SÚKL`) remain public facts (details in [`LEGAL.en.md`](./LEGAL.en.md)). Machine-readable citation files: [`CITATION.cff`](./CITATION.cff) and [`.zenodo.json`](./.zenodo.json).
 
-- **Short media credit:** `Source: ÚZIS ČR, processed by t1d-cz-data (CC BY 4.0)`
+- **Short media credit:** `Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (data.sjednickou.cz), CC BY 4.0.`
 
 <details>
 <summary>Academic citations (APA 7, Vancouver, ČSN ISO 690, BibTeX)</summary>
 
-- **APA 7:** Hozák, S. (2026). _t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia_ (Version 1.0.0) [Dataset]. GitHub. https://github.com/SheVyY/t1d-cz-data
-- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://github.com/SheVyY/t1d-cz-data
-- **Czech ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://github.com/SheVyY/t1d-cz-data
+- **APA 7:** Hozák, S. (2026). _t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia_ (Version 1.0.0) [Data set]. https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
+- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
+- **Czech ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/. Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
 
 _For academic publications, also cite the primary ÚZIS ČR, CZSO, VZP ČR, or SÚKL source dataset(s) and their `lastModified` / `sha256` recorded in `data/processed/provenance.json`._
 

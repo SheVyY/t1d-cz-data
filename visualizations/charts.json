@@ -14,7 +14,7 @@
     {
       "file": "25-t1d-prevalence-definitions-2025",
       "topic": "ndr",
-      "name": "66 tisíc nebo 34 tisíc? Srovnání 5 definic počtu lidí s T1D / E10 v ČR (2025)",
+      "name": "66 tisíc nebo 34 tisíc? Srovnání 5 definic počtu lidí s DM1 / E10 v ČR (2025)",
       "form": "Vodorovné pruhy s vyznačeným rozpětím",
       "why": "Pět definic na jedné stupnici, podbarvení ukazuje pravděpodobný počet.",
       "featured": true,
@@ -154,7 +154,7 @@
     {
       "file": "11-insulins-and-glucagon-by-age",
       "topic": "pomucky",
-      "name": "Moderní inzuliny a hrazený záchranný glukagon podle věku (2025)",
+      "name": "Inzulinová analoga a hrazený záchranný glukagon podle věku (2025)",
       "form": "Seskupené pruhy ve dvou panelech",
       "why": "Přípravky seřazené podle počtu lidí, věkové skupiny vedle sebe.",
       "featured": false,
@@ -214,7 +214,7 @@
     {
       "file": "21-pregnancy-hospitalizations-o24",
       "topic": "hospitalizace",
-      "name": "Akutní hospitalizace v těhotenství: pregestační T1D (O24.0) vs. GDM (O24.4)",
+      "name": "Akutní hospitalizace v těhotenství: pregestační diabetes léčený inzulinem (O24.0) vs. GDM (O24.4)",
       "form": "Čáry ve dvou panelech",
       "why": "Dvě diagnózy různé velikosti, každá s vlastní osou.",
       "featured": false,
@@ -264,7 +264,7 @@
     {
       "file": "15-device-commuting-by-district",
       "topic": "pracoviste",
-      "name": "Dojíždění mimo okres bydliště za předepsáním CGM a pump (top 15 okresů, 2025)",
+      "name": "Předepsáno mimo okres bydliště: CGM a pumpy (balení, top 15 okresů, 2025)",
       "form": "Činkový graf (dva body spojené úsečkou)",
       "why": "Dva podíly u každého okresu, délka úsečky je rozdíl.",
       "featured": false,

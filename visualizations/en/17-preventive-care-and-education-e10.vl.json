@@ -8,7 +8,7 @@
     ],
     "anchor": "start"
   },
-  "description": "Five-year trend of unique patients with primary ICD-10 diagnosis E10 across key preventive and educational procedures in Czechia (2021–2025, ÚZIS NR-04-77): top panel shows targeted visit 13022 (50,666 in 2025), individual education 13051 (43,733), and renal UACR screening 81675 (27,490 to 32,408); bottom panel shows diabetic foot screening 13024 (5,535 to 7,527), impaired hypoglycemia awareness exam 13082 (808 to 6,820), VZP AI retinopathy screening 13118 (1,117 in 2023 to 4,148 in 2025), and diabetic foot ulcer treatment 13055 (down from 1,107 to 732).",
+  "description": "Five-year trend of unique patients with primary ICD-10 diagnosis E10 across key preventive and educational procedures in Czechia (2021–2025, ÚZIS NR-04-77): top panel shows targeted visit 13022 (50,666 in 2025), individual education 13051 (43,733), and albuminuria testing (UACR) 81675 (27,490 to 32,408); bottom panel shows diabetic foot screening 13024 (5,535 to 7,527), hypoglycemia risk exam 13082 (808 to 6,820), VZP AI retinopathy screening 13118 (1,117 in 2023 to 4,148 in 2025), and diabetic foot ulcer treatment 13055 (down from 1,107 to 732).",
   "data": {
     "url": "../../data/processed/t1d-procedures-e10.csv",
     "format": {
@@ -41,7 +41,7 @@
           "filter": "datum.procedure_code === '13022' || datum.procedure_code === '13051' || datum.procedure_code === '81675'"
         },
         {
-          "calculate": "datum.procedure_code === '13022' ? '13022 Targeted visit' : datum.procedure_code === '13051' ? '13051 Individual education' : '81675 Renal screening (UACR)'",
+          "calculate": "datum.procedure_code === '13022' ? '13022 Targeted visit' : datum.procedure_code === '13051' ? '13051 Individual education' : '81675 Albuminuria (UACR)'",
           "as": "vykon_serie"
         }
       ],
@@ -87,7 +87,7 @@
             "domain": [
               "13022 Targeted visit",
               "13051 Individual education",
-              "81675 Renal screening (UACR)"
+              "81675 Albuminuria (UACR)"
             ],
             "range": ["#0072b2", "#b45309", "#009e73"]
           },
@@ -107,7 +107,7 @@
             "domain": [
               "13022 Targeted visit",
               "13051 Individual education",
-              "81675 Renal screening (UACR)"
+              "81675 Albuminuria (UACR)"
             ],
             "range": [
               [1, 0],

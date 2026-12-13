@@ -191,8 +191,8 @@ function formatClinicSplit(totalSites, adultSites, paediatricSites, institutiona
       : institutionalCount + " právnické osoby, " + privateCount + " soukromé praxe (souhrn)"
     : "";
   const paedPart = isEn
-    ? paediatricSites + " with pediatric specialty"
-    : paediatricSites + " s dětským oborem";
+    ? paediatricSites + " with pediatric diabetology"
+    : paediatricSites + " s dětskou diabetologií";
   const detailParts = [splitPart, paedPart].filter(Boolean);
   if (adultSites !== null && adultSites !== undefined) {
     detailParts.push(isEn ? adultSites + " adult specialty" : adultSites + " dospělý obor");

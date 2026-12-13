@@ -116,11 +116,11 @@ export function formatClinicsCount(total, locale = "cs") {
 export function formatClinicsPaediatric(paediatric, locale = "cs") {
   const n = Number(paediatric ?? 0);
   return locale === "en"
-    ? `${n.toLocaleString("en-US")} with a pediatric specialty`
-    : `z toho ${n.toLocaleString("cs-CZ")} s dětským oborem`;
+    ? `${n.toLocaleString("en-US")} with pediatric diabetology`
+    : `z toho ${n.toLocaleString("cs-CZ")} s dětskou diabetologií`;
 }
 
-/** One-line summary for district cards: "31 ambulancí, z toho 1 s dětským oborem". */
+/** One-line summary for district cards: "31 ambulancí, z toho 1 s dětskou diabetologií". */
 export function formatClinicsSummary(total, paediatric, locale = "cs") {
   if (total === null || total === undefined) {
     return locale === "en" ? "Clinics: not listed" : "Ambulance: neuvedeno";

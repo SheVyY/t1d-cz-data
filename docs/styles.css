@@ -1097,6 +1097,58 @@ header.observatory-header > .wrap > .audience-router {
   color: var(--ink-muted);
 }
 
+/* Compact clinician/reader reading key below the hero router (#116). */
+.reading-key {
+  margin-top: 14px;
+  padding: 12px 0 0 14px;
+  border-top: 1px solid var(--rule);
+  border-left: 2px solid var(--accent);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.reading-key-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reading-key-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0 0 6px;
+  padding: 0 0 0 18px;
+}
+
+.reading-key-list li {
+  margin: 0;
+}
+
+.reading-key-links {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.reading-key-links a,
+.cell-note-link,
+.district-clinic-note-link,
+.chart-stat-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.reading-key-links a:hover,
+.cell-note-link:hover,
+.district-clinic-note-link:hover,
+.chart-stat-link:hover {
+  color: var(--accent);
+}
+
 @media (max-width: 559px) {
   .audience-router {
     margin-top: 16px;
@@ -6757,7 +6809,8 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   /* Router links wrap onto several lines, so a negative margin would let one link cover
      the line above. Real padding keeps every 44 px box in its own place. */
   .audience-router a,
-  .router-who {
+  .router-who,
+  .reading-key-links a {
     display: inline-block;
     padding-block: 11.5px;
   }

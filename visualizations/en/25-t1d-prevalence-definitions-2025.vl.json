@@ -8,7 +8,7 @@
     ],
     "anchor": "start"
   },
-  "description": "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict 15-year NDR therapy-history T1D estimate at 34,294 (with nested youth 0–19 subset of 5,100; orientational estimate span 32k–42k covers cited point estimates 33.2k–38.6k with reserve for adults outside the strict definition, not a statistical interval).",
+  "description": "Comparison of four major definitions of type 1 diabetes and primary E10 patient counts in Czech public registers in the same reference year 2025 (ÚZIS NDR NR-18-01 and NRHZS NR-04-77): broad 1-year insulin-only cohort 68,109 (incl. 60+ T2D), adult 18+ E10 visit signal 09543 at 66,418, targeted E10 diabetologist visit 13022 at 50,666, and strict NDR therapy-history T1D estimate since 2010 at 34,294 (with nested youth 0–19 subset of 5,100; orientational estimate span 32k–42k covers cited point estimates 33.2k–38.6k with reserve for adults outside the strict definition, not a statistical interval).",
   "width": "container",
   "height": 255,
   "data": {
@@ -108,7 +108,7 @@
               "NDR: 1-yr insulin-only (incl. T2D)",
               "NRHZS 09543: E10 adults 18+",
               "NRHZS 13022: E10 diabetologist",
-              "NDR: strict T1D estimate (15 yrs)"
+              "NDR: strict T1D (since 2010)"
             ]
           },
           "axis": {
@@ -292,7 +292,7 @@
           "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === 'all'"
         },
         {
-          "calculate": "'NDR: strict T1D estimate (15 yrs)'",
+          "calculate": "'NDR: strict T1D (since 2010)'",
           "as": "definice"
         },
         {
@@ -358,7 +358,7 @@
           "filter": "datum.year == datum.latest_year && datum.sex === 'all' && datum.age_band === '0-19'"
         },
         {
-          "calculate": "'NDR: strict T1D estimate (15 yrs)'",
+          "calculate": "'NDR: strict T1D (since 2010)'",
           "as": "definice"
         },
         {
@@ -551,7 +551,7 @@
           "filter": "datum.age_band === 'all'"
         },
         {
-          "calculate": "'NDR: strict T1D estimate (15 yrs)'",
+          "calculate": "'NDR: strict T1D (since 2010)'",
           "as": "definice"
         },
         {

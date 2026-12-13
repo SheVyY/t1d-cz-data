@@ -1940,6 +1940,17 @@ function renderDistrictRows() {
   if (warnEl) {
     warnEl.hidden = cohort !== "insulin_only_all";
   }
+  const patientsHeading = document.getElementById("district-patients-heading");
+  if (patientsHeading) {
+    patientsHeading.textContent =
+      cohort === "insulin_only_all"
+        ? IS_EN
+          ? "Patients (all ages, insulin-only)"
+          : "Pacienti (všechny věky, jen inzulin)"
+        : IS_EN
+          ? "Patients 0–19 (insulin-only)"
+          : "Pacienti 0–19 let (jen inzulin)";
+  }
 
   const { cohortCount, rows: filtered } = filterAndSortDistrictRows(allDistrictRows, {
     cohort,
@@ -2052,6 +2063,7 @@ function renderDistrictRows() {
       {
         text: hasClinics ? String(r.clinics_total) : "-",
         sub: clinicsSub,
+        subHref: clinicsSub && Number(r.clinics_paediatric ?? 0) === 0 ? "#okresy-metodika" : "",
         num: true,
       },
     ];
@@ -2074,7 +2086,15 @@ function renderDistrictRows() {
         primary.textContent = c.text;
         const sub = document.createElement("span");
         sub.className = "cell-sub";
-        sub.textContent = c.sub;
+        if (c.subHref) {
+          const noteLink = document.createElement("a");
+          noteLink.className = "cell-note-link";
+          noteLink.href = c.subHref;
+          noteLink.textContent = c.sub;
+          sub.appendChild(noteLink);
+        } else {
+          sub.textContent = c.sub;
+        }
         td.append(primary, sub);
       } else {
         td.textContent = c.text;
