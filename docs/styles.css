@@ -348,7 +348,9 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-width: 44px;
   min-height: 56px;
   padding: 0;
   color: var(--ink-secondary);
@@ -3329,20 +3331,20 @@ tr.is-focused-device td {
 }
 
 .gaps-list li {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   line-height: 1.58;
 }
 
 .gaps-list + .section-intro {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .cite-box {
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-  padding: 16px 18px;
-  margin-top: 18px;
+  padding: 14px 16px;
+  margin-top: 14px;
   font-size: 14px;
   color: var(--ink);
   overflow-wrap: anywhere;
