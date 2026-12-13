@@ -1332,12 +1332,12 @@
               ><span class="label-short">Přehled</span></a
             >
             <a href="./pomucky.html"
-              ><span class="label-full">Pomůcky a kalkulačka</span
+              ><span class="label-full">Pomůcky a doplatky</span
               ><span class="label-short">Pomůcky</span></a
             >
             <a href="./okresy.html"
-              ><span class="label-full">77 okresů</span
-              ><span class="label-short">77 okresů</span></a
+              ><span class="label-full">Srovnání okresů</span
+              ><span class="label-short">Okresy</span></a
             >
             <a href="./metodika.html" aria-current="page"
               ><span class="label-full">Metodika a data</span
@@ -1669,10 +1669,10 @@
               </li>
               <li>
                 <strong>Kohorta čistě na inzulinu v NDR není laboratorní registr DM1:</strong>
-                Národní diabetologický registr (<code>NR-18-01</code>) neodděluje typ 1 od typu 2,
-                proto pracujeme s lidmi léčenými čistě inzulinem bez neinzulinových antidiabetik
-                (<code>ATC A10A</code> bez <code>A10B</code> a fixních kombinací
-                <code>A10AE5*</code>).
+                Národní diabetologický registr (<a href="#ndr"><code>NR-18-01</code></a
+                >) neodděluje typ 1 od typu 2, proto pracujeme s lidmi léčenými čistě inzulinem bez
+                neinzulinových antidiabetik (<code>ATC A10A</code> bez <code>A10B</code> a fixních
+                kombinací <code>A10AE5*</code>).
               </li>
               <li>
                 <strong>Pokles hospitalizací po roce 2010 neznamená o 72 % zdravější lidi:</strong>
@@ -1720,9 +1720,8 @@
                 <p>
                   <strong>Plná citace (APA 7, v1.0.0):</strong> Hozák, S. (2026).
                   <em>t1d-cz-data: Otevřená data o diabetu 1. typu v Česku</em> (verze 1.0.0)
-                  [datová sada]. https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS
-                  ČR, ČSÚ, VZP ČR a SÚKL; v odborných pracích uveďte i konkrétní primární sadu a
-                  datum snímku z <code>provenance.json</code>).
+                  [datová sada]. https://data.sjednickou.cz/ (ÚZIS ČR, ČSÚ, VZP ČR, SÚKL). V
+                  odborných pracích uveďte i primární sadu a datum z <code>provenance.json</code>.
                 </p>
               </div>
             </div>
@@ -1743,10 +1742,10 @@
                 <strong
                   >Ketoacidóza při prvním záchytu (<code>E10.1</code> při manifestaci):</strong
                 >
-                sada <code>NR-04-40</code> zachycuje počty hospitalizací s hlavní diagnózou
-                <code>E10.1</code> (971 případů v roce 2025, z toho 395 u dětí 0–19 let; nejde o
-                unikátní osoby ani o všechny ketoacidózy) a bez identifikátoru pacienta neoddělí
-                první záchyt od opakované DKA.
+                sada <a href="#nrhzs"><code>NR-04-40</code></a> zachycuje počty hospitalizací s
+                hlavní diagnózou <code>E10.1</code> (971 případů v roce 2025, z toho 395 u dětí 0–19
+                let; nejde o unikátní osoby ani o všechny ketoacidózy). Bez identifikátoru pacienta
+                neoddělí první záchyt od opakované DKA.
               </li>
               <li>
                 <strong>Skutečné čekací doby a volné kapacity ambulancí:</strong> registr
@@ -1902,7 +1901,7 @@
       <section id="slovnicek" class="glossary-section" aria-labelledby="slovnicek-heading">
         <h2 id="slovnicek-heading">Slovníček pojmů a zkratek</h2>
         <p class="section-intro">
-          Stručné vysvětlení 16 lékařských, úhradových a statistických pojmů používaných v grafech,
+          Stručné vysvětlení 18 lékařských, úhradových a statistických pojmů používaných v grafech,
           kalkulačce doplatků a přehledu 77 okresů. Úplný seznam výkonů SZV je v
           <a
             href="https://github.com/SheVyY/t1d-cz-data/blob/main/GLOSSARY.md"
@@ -1913,7 +1912,7 @@
         </p>
 
         <details class="tech-details" id="slovnicek-details">
-          <summary>Zobrazit 16 pojmů (diabetes, technologie, úhrady a české registry)</summary>
+          <summary>Zobrazit 18 pojmů (diabetes, technologie, úhrady a české registry)</summary>
           <div>
             <h3 class="glossary-group-heading">Diabetes, technologie a úhrady pojišťoven</h3>
             <dl class="glossary-grid">
@@ -1929,12 +1928,17 @@
               <div class="glossary-item" id="slovnicek-cgm">
                 <dt>CGM / rtCGM vs. FGM (isCGM)</dt>
                 <dd>
-                  <strong>rtCGM</strong> (<code>05.02.05.01</code>) průběžně posílá hodnoty glykemie
-                  do telefonu, přijímače či pumpy včetně výstražných alarmů. <strong>FGM</strong>
-                  (<code>05.02.04.02</code>, dříve „skenovací“ senzory, mezinárodně isCGM) tvoří
-                  samostatnou úhradovou skupinu s nižším ročním limitem; novější generace jako
-                  FreeStyle Libre 2 Plus a 3 Plus měří průběžně v reálném čase, ale v zákonném
-                  úhradovém stromu zůstávají vedeny pod FGM.
+                  <p>
+                    <strong>rtCGM</strong> (<code>05.02.05.01</code>) průběžně posílá hodnoty
+                    glykemie do telefonu, přijímače či pumpy včetně výstražných alarmů.
+                  </p>
+                  <p>
+                    <strong>FGM</strong>
+                    (<code>05.02.04.02</code>, dříve „skenovací“ senzory, mezinárodně isCGM) tvoří
+                    samostatnou úhradovou skupinu s nižším ročním limitem. Novější generace jako
+                    FreeStyle Libre 2 Plus a 3 Plus měří průběžně v reálném čase, ale v zákonném
+                    úhradovém stromu zůstávají vedeny pod FGM.
+                  </p>
                 </dd>
               </div>
               <div class="glossary-item">
@@ -1981,12 +1985,16 @@
               <div class="glossary-item">
                 <dt>RL (revizní lékař, <code>LIM1 = Z</code>)</dt>
                 <dd>
-                  Předchozí schválení pojišťovnou. Povinné u všech inzulinových pump (indikují je
-                  smluvní dospělá a dětská diabetologická centra; u náplasťových pump i při ročních
-                  obnovách), při první preskripci dospělého s DM1 na <code>05.02.05.01</code> a po
-                  8. měsíci u pacientů mimo DM1 (včetně DM2). Děti a těhotné s DM1, pacienti po
-                  transplantaci či pankreatektomii a celá skupina <code>05.02.04.02</code> pro DM1
-                  souhlas RL u CGM nepotřebují.
+                  <p>
+                    Předchozí schválení pojišťovnou. Povinné u všech inzulinových pump (indikují je
+                    smluvní dospělá a dětská diabetologická centra; u náplasťových pump i při
+                    ročních obnovách), při první preskripci dospělého s DM1 na
+                    <code>05.02.05.01</code> a po 8. měsíci u pacientů mimo DM1 (včetně DM2).
+                  </p>
+                  <p>
+                    Děti a těhotné s DM1, pacienti po transplantaci či pankreatektomii a celá
+                    skupina <code>05.02.04.02</code> pro DM1 souhlas RL u CGM nepotřebují.
+                  </p>
                 </dd>
               </div>
               <div class="glossary-item">
@@ -2002,7 +2010,7 @@
 
             <h3 class="glossary-group-heading">České zdravotní registry a statistika</h3>
             <dl class="glossary-grid">
-              <div class="glossary-item">
+              <div class="glossary-item" id="ndr">
                 <dt>NDR (<code>NR-18-01</code>) a paciento-rok</dt>
                 <dd>
                   Národní diabetologický registr (2010–2025). Jeden <strong>paciento-rok</strong> je
@@ -2010,16 +2018,24 @@
                   paciento-roků). Příznak senzoru či pumpy znamená alespoň 1 vykázaný poukaz za rok.
                 </dd>
               </div>
-              <div class="glossary-item">
-                <dt>NRHZS (<code>NR-04-82 / 80 / 77 / 40 / 30</code>)</dt>
+              <div class="glossary-item" id="nrhzs">
+                <dt>NRHZS (<code>NR-04-…</code>)</dt>
                 <dd>
-                  Národní registr hrazených zdravotních služeb: souhrny vydaných pomůcek
-                  (<code>82</code>), léčiv (<code>80</code>), ambulantních výkonů (<code>77</code>),
-                  4znakových akutních hospitalizací (<code>40</code>) a úhrad 7 pojišťoven v Kč
-                  (<code>30</code>).
+                  <p>
+                    Národní registr hrazených zdravotních služeb: souhrny vydaných pomůcek
+                    (<code>82</code>), léčiv (<code>80</code>), ambulantních výkonů
+                    (<code>77</code>), 4znakových akutních hospitalizací (<code>40</code>) a úhrad 7
+                    pojišťoven v Kč (<code>30</code>).
+                  </p>
+                  <p>
+                    Další sady: výkony a unikátní pacienti podle odbornosti (<code>78</code>,
+                    <code>79</code>), předepsání CGM a pump mimo okres bydliště (<code>46</code>),
+                    pumpy a CGM po měsících a pracovištích (<code>68</code>) a ošetřovací dny a
+                    délka pobytu v nemocnici (<code>09</code>).
+                  </p>
                 </dd>
               </div>
-              <div class="glossary-item">
+              <div class="glossary-item" id="nrhosp">
                 <dt>NRHOSP (<code>NR-05-01</code>) a CZ-DRG</dt>
                 <dd>
                   Národní registr hospitalizovaných (1994–2024): počítá ukončené hospitalizační
@@ -2028,12 +2044,39 @@
                   2020–2021.
                 </dd>
               </div>
-              <div class="glossary-item">
+              <div class="glossary-item" id="nrip">
+                <dt>NRIP (<code>NR-23-01</code>)</dt>
+                <dd>
+                  Národní registr intenzivní péče (2010–2025). Počítá jen hospitalizace s alespoň 1
+                  dnem na JIP nebo ARO a dny, které tam pacienti strávili.
+                </dd>
+              </div>
+              <div class="glossary-item" id="nrpzs">
                 <dt>NRPZS (<code>NR-01-06</code>) a FTE</dt>
                 <dd>
                   Registr poskytovatelů zdravotních služeb: seznam registrovaných ordinací a
                   pracovišť. Neobsahuje přepočtené plné úvazky lékařů (<strong>FTE</strong>),
                   smlouvy s pojišťovnami ani volnou kapacitu pro nové pacienty.
+                </dd>
+              </div>
+              <div class="glossary-item" id="ois-14-41">
+                <dt>Souhrn ÚZIS <code>OIS-14-41</code></dt>
+                <dd>
+                  <p>
+                    Oficiální datový souhrn ÚZIS o vykazování diabetu na 759 diabetologických
+                    pracovištích (2023–2025,
+                    <a
+                      href="https://www.nzip.cz/data/2902-diabetes-mellitus-vykazovani-datovy-souhrn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >NZIP 2902 ↗</a
+                    >). Není to registr ani tabulka této sady.
+                  </p>
+                  <p>
+                    Ukazuje, že 53,7&nbsp;% pacientů s <code>E10</code> u diabetologů má vykázanou i
+                    <code>E11</code>. Jen s <code>E10</code> bylo 38&nbsp;612 unikátních pacientů,
+                    každý započten jednou.
+                  </p>
                 </dd>
               </div>
               <div class="glossary-item">
@@ -2477,10 +2520,10 @@ ORDER BY age;</code></pre>
                   </li>
                   <li>
                     <strong>Hosting a knihovny pro grafy:</strong> statické soubory provozují GitHub
-                    Pages (GitHub, Inc., USA, standardní smluvní doložky dle čl. 46 GDPR); hlavní
+                    Pages (GitHub, Inc., USA, standardní smluvní doložky dle čl. 46 GDPR). Hlavní
                     stránka s interaktivními grafy načítá knihovny Vega / Vega-Lite s ověřením
-                    <code>SHA-384</code> SRI z <code>cdn.jsdelivr.net</code> (při načtení grafů se
-                    přenáší běžná síťová IP adresa). Podstránky bez grafů nenačítají žádnou externí
+                    <code>SHA-384</code> SRI z <code>cdn.jsdelivr.net</code>; při načtení grafů se
+                    přenáší běžná síťová IP adresa. Podstránky bez grafů nenačítají žádnou externí
                     doménu.
                   </li>
                   <li>
@@ -2507,10 +2550,10 @@ ORDER BY age;</code></pre>
                 <ul class="gaps-list">
                   <li>
                     <strong>Stav souladu:</strong> portál je navržen s cílem splnit WCAG 2.2 na
-                    úrovni AA a požadavky normy EN 301 549 (včetně kontrastních palet pro
-                    barvoslepé, podpory <code>forced-colors</code> a <code>prefers-contrast</code>,
-                    klávesnicové navigace, sémantických tabulek, <code>aria-live</code> hlášení a
-                    statických SVG záloh pod každým grafem).
+                    úrovni AA a požadavky normy EN 301 549. Návrh zahrnuje kontrastní palety pro
+                    barvoslepé, podporu <code>forced-colors</code> a <code>prefers-contrast</code>,
+                    klávesnicovou navigaci, sémantické tabulky, <code>aria-live</code> hlášení a
+                    statické SVG zálohy pod každým grafem.
                   </li>
                   <li>
                     <strong>Ověření a omezení:</strong> všech 8 stránek prochází automatickým
@@ -2562,8 +2605,8 @@ ORDER BY age;</code></pre>
             <h3 class="footer-col-title">Portál</h3>
             <ul class="footer-col-list" aria-label="Stránky portálu">
               <li><a href="./">Přehled a grafy</a></li>
-              <li><a href="./pomucky.html">Pomůcky a kalkulačka</a></li>
-              <li><a href="./okresy.html">77 okresů</a></li>
+              <li><a href="./pomucky.html">Pomůcky a doplatky</a></li>
+              <li><a href="./okresy.html">Srovnání okresů</a></li>
               <li><a href="./metodika.html">Metodika a data</a></li>
             </ul>
           </div>

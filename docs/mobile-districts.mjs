@@ -1,9 +1,9 @@
 // Mobile-native (< 768px) vertical list view for all 77 Czech LAU-1 districts.
 // Hidden cells (null) read "skryto, není nula" / "hidden, not zero", never as a zero value.
+import { clinicsPaediatricNode } from "./clinics-paediatric-link.mjs";
 import {
   districtHiddenLabel,
   formatClinicsCount,
-  formatClinicsPaediatric,
   formatClinicsSummary,
 } from "./explorer-logic.mjs";
 
@@ -255,13 +255,10 @@ export function renderDistrictMobileCards({
       Number(r.clinics_total) > 0 &&
       Number(r.clinics_paediatric ?? 0) === 0
     ) {
-      const noteLink = document.createElement("a");
-      noteLink.className = "district-clinic-note-link";
-      noteLink.href = "#okresy-metodika";
-      noteLink.textContent = formatClinicsPaediatric(0, locale);
+      // Same target as the table: the note itself, not the top of the method box.
       clinicsEl.append(
         document.createTextNode(`${formatClinicsCount(r.clinics_total, locale)}, `),
-        noteLink
+        clinicsPaediatricNode(0, locale)
       );
     } else {
       clinicsEl.textContent = formatClinicsSummary(r.clinics_total, r.clinics_paediatric, locale);

@@ -193,12 +193,12 @@
               ><span class="label-short">Overview</span></a
             >
             <a href="./devices.html"
-              ><span class="label-full">Devices &amp; Cap</span
+              ><span class="label-full">Devices &amp; Copays</span
               ><span class="label-short">Devices</span></a
             >
             <a href="./districts.html"
-              ><span class="label-full">77 Districts</span
-              ><span class="label-short">77 Districts</span></a
+              ><span class="label-full">District Comparison</span
+              ><span class="label-short">Districts</span></a
             >
             <a href="./methodology.html"
               ><span class="label-full">Methodology &amp; Data</span
@@ -523,7 +523,7 @@
             <span class="finding-num">971 episodes</span>
             <span class="finding-text"
               >Acute inpatient episodes with primary diagnosis E10.1 in 2025 (395 in youth 0–19; not
-              unique people); mean E10 stay fell from 9.9 to 4.7 days since 2011 and coma (E10.0)
+              unique people). Mean E10 stay fell from 9.9 to 4.7 days since 2011 and coma (E10.0)
               dropped 7.3× (partly recoding).</span
             >
             <a class="finding-jump" href="#sekce-dka">View chart ↓</a>
@@ -622,9 +622,12 @@
               <p>
                 Billing code <code>E10</code> also captures insulin-treated type 2 diabetes: per an
                 official ÚZIS summary, 53.7% of diabetology patients billed under E10 also carry an
-                E11 (type 2) diagnosis. Counting only people treated with insulin alone and given no
-                other diabetes medicine since 2010 yields a strict estimate of
-                <strong>34,294</strong> people (including 5,100 youth aged 0–19); cited point
+                E11 (type 2) diagnosis.
+              </p>
+              <p>
+                Counting only people treated with insulin alone and given no other diabetes medicine
+                since 2010 yields a strict estimate of
+                <strong>34,294</strong> people (including 5,100 youth aged 0–19). Cited point
                 estimates span 33.2k–38.6k (orientational range 32k–42k with reserve for adults
                 outside the strict definition, not a statistical interval).
               </p>
@@ -1103,12 +1106,16 @@
                 <p>
                   <strong>Limits of the strict cohort (34,294):</strong> requires insulin
                   monotherapy since 2010 with zero <code>A10B</code> or fixed-ratio
-                  <code>A10AE5*</code> fills (E10/E11 overlap source: ÚZIS <code>OIS-14-41</code>).
-                  It omits people with T1D/LADA on add-on metformin or GLP-1 RA (17.2% of pump users
-                  fall outside it; see <code>t1d-ndr-adjunct-therapy</code>), while slightly
-                  overcounting ages 60+ and single-year 2025 GDM. The orientational 32,000 to 42,000
-                  range spans cited point estimates (33,205 to 38,612) with reserve for adults
-                  outside the strict definition; it is not a statistical confidence interval.
+                  <code>A10AE5*</code> fills (E10/E11 overlap source: ÚZIS
+                  <a href="./methodology.html#ois-14-41"><code>OIS-14-41</code></a
+                  >). It omits people with T1D/LADA on add-on metformin or GLP-1 RA (17.2% of pump
+                  users fall outside it; see <code>t1d-ndr-adjunct-therapy</code>), while slightly
+                  overcounting ages 60+ and single-year 2025 GDM.
+                </p>
+                <p>
+                  The orientational 32,000 to 42,000 range spans cited point estimates (33,205 to
+                  38,612) with reserve for adults outside the strict definition; it is not a
+                  statistical confidence interval.
                 </p>
               </div>
             </details>
@@ -1261,12 +1268,18 @@
             <details class="method-note">
               <summary>Methodology &amp; caveats</summary>
               <div class="method-note-body">
-                A sensor or pump flag in <code>NR-18-01</code> means at least
-                <strong>one reimbursed voucher</strong> in the calendar year (not confirmation of
-                365-day continuous wear). The 0–39 cohort (15,980 people;
-                <code>ATC A10A</code> without <code>A10B</code> or fixed combinations
-                <code>A10AE5*</code>) includes youth 0–19, insulin-only GDM, and early T2D while
-                excluding T1D with add-on metformin (adults 20–39 alone: 81.7% sensor, 35.0% pump).
+                <p>
+                  A sensor or pump flag in
+                  <a href="./methodology.html#ndr"><code>NR-18-01</code></a> means at least
+                  <strong>one reimbursed voucher</strong> in the calendar year (not confirmation of
+                  365-day continuous wear).
+                </p>
+                <p>
+                  The 0–39 cohort (15,980 people; <code>ATC A10A</code> without <code>A10B</code> or
+                  fixed combinations <code>A10AE5*</code>) includes youth 0–19, insulin-only GDM,
+                  and early T2D. It excludes T1D with add-on metformin (adults 20–39 alone: 81.7%
+                  sensor, 35.0% pump).
+                </p>
               </div>
             </details>
           </article>
@@ -1276,8 +1289,8 @@
           <article class="chart-article">
             <h2>Pediatric-to-adult transition (ages 14–25, women &amp; men)</h2>
             <p class="chart-deck">
-              Transfer to adult diabetology around ages 18–19 coincides with higher next-year sensor
-              discontinuation in young men, even though public sensor coverage continues
+              Transfer to adult diabetology around ages 18–19 coincides with a rising share of young
+              men with no reimbursed sensor the next year. Yet public sensor coverage continues
               uninterrupted past age 18 (the drop from 95% to 72% compares different birth cohorts
               across 2020–2024; following the same 14-year-olds to age 21, 89.8% retain a sensor).
             </p>
@@ -1424,22 +1437,29 @@
               <div class="method-note-body">
                 <p>
                   <strong>Sex differences:</strong> Women aged 14–25 show higher pump shares
-                  (<strong>34.2–40.2%</strong> vs. 26.4–32.2% in men), higher sensor shares (96.0%
-                  at age 14, 76.9% at age 25), and a lower share spending the next year without a
-                  reimbursed sensor (<strong>1.86–3.17%</strong> at ages 19–25; this tracks a
-                  missing reimbursed voucher in the next year among patients remaining in the
-                  register, self-paid sensors are not captured, and causality is not shown by the
-                  data); higher overall NDR exit around ages 23–25 likely reflects post-delivery GDM
-                  resolution.
+                  (<strong>34.2–40.2%</strong> vs. 26.4–32.2% in men) and higher sensor shares
+                  (96.0% at age 14, 76.9% at age 25).
+                </p>
+                <p>
+                  They also show a lower share spending the next year without a reimbursed sensor
+                  (<strong>1.86–3.17%</strong> at ages 19–25). This tracks a missing reimbursed
+                  voucher in the next year among patients remaining in the register; self-paid
+                  sensors are not captured, and causality is not shown by the data.
+                </p>
+                <p>
+                  Post-delivery GDM resolution likely contributes to the higher overall NDR exit
+                  around ages 23–25.
                 </p>
                 <p>
                   <strong>Cross-section vs. longitudinal cohort:</strong> Pooled 2020–2024
                   patient-years compare different birth cohorts during rapid CGM rollout (male
                   minimum 71.7% at age 24; 0.58% at age 14 represents ~6 boys). Next-year retention
                   is checked across the entire NDR (excluding deaths; add-on metformin is not
-                  counted as exit). Fixed 2018 cohorts tracked by <code>id_pacient</code> through
-                  2025 live in <code>t1d-ndr-transition-cohort.csv</code> (age 14→21 ITT sensor
-                  share: 89.8%).
+                  counted as exit).
+                </p>
+                <p>
+                  Fixed 2018 cohorts tracked by <code>id_pacient</code> through 2025 live in
+                  <code>t1d-ndr-transition-cohort.csv</code> (age 14→21 ITT sensor share: 89.8%).
                 </p>
               </div>
             </details>
@@ -1741,9 +1761,11 @@
                   <strong>Strict cohort:</strong> insulin only in 2025 (<code>A10A</code> without
                   <code>A10B</code> or <code>A10AE5*</code>), no other diabetes drug in any year
                   since 2010, and first insulin no more than one year after the first NDR record. It
-                  is an estimate from therapy history, not a diagnosis. Chart 07 uses the wider
-                  insulin-only cohort (n = 68,109), which also holds many people with type 2
-                  diabetes.
+                  is an estimate from therapy history, not a diagnosis.
+                </p>
+                <p>
+                  Chart 07 uses the wider insulin-only cohort (n = 68,109), which also holds many
+                  people with type 2 diabetes.
                 </p>
                 <p>
                   <strong>Limits:</strong> The band of women aged 20–39 includes some gestational
@@ -1910,11 +1932,16 @@
               <div class="method-note-body">
                 <p>
                   <strong>2025 details (insulin-only, n = 68,109):</strong> In youth 0–19, 97.7% of
-                  pump users also have rtCGM; rtCGM leads FGM in ages 0–19 (68.2% vs. 37.5%;
-                  mid-year switches push their sum above 100%) and ages 20–29 (50.1% vs. 41.1%). AID
-                  proxy share in women vs. men: 58.0% vs. 51.4% (ages 0–19), 45.2% vs. 33.4% (ages
-                  20–29), 34.7% vs. 25.3% (ages 30–39), and 30.4% vs. 17.0% (ages 40–49).
+                  pump users also have rtCGM. Real-time CGM leads FGM in ages 0–19 (68.2% vs. 37.5%;
+                  mid-year switches push their sum above 100%) and ages 20–29 (50.1% vs. 41.1%).
                 </p>
+                <p>AID proxy share in women vs. men:</p>
+                <ul>
+                  <li>ages 0–19: 58.0% vs. 51.4%</li>
+                  <li>ages 20–29: 45.2% vs. 33.4%</li>
+                  <li>ages 30–39: 34.7% vs. 25.3%</li>
+                  <li>ages 40–49: 30.4% vs. 17.0%</li>
+                </ul>
                 <p>
                   <strong>AID proxy caveats:</strong> Pairing a pump and rtCGM in the same calendar
                   year includes non-integrated combinations while omitting
@@ -2069,12 +2096,18 @@
             <details class="method-note">
               <summary>Methodology &amp; 2022 cohort note</summary>
               <div class="method-note-body">
-                Count of new cases (therapy-based proxy from first-ever <code>NR-18-01</code> record
-                in insulin-only youth aged 0–19 after a 3-year 2010–2012 washout; not a clinical T1D
-                incidence register). Year 2022 (<code>n = 754</code> vs. 606 in 2021 and 540 in
-                2023) likely includes children newly entering Czech public health insurance that
-                year; the register records neither reason nor nationality, so this cannot be
-                verified from the data. Details in <code>t1d-ndr-onset-adoption.csv</code>.
+                <p>
+                  Count of new cases (therapy-based proxy from first-ever
+                  <a href="./methodology.html#ndr"><code>NR-18-01</code></a> record in insulin-only
+                  youth aged 0–19 after a 3-year 2010–2012 washout; not a clinical T1D incidence
+                  register).
+                </p>
+                <p>
+                  Year 2022 (<code>n = 754</code> vs. 606 in 2021 and 540 in 2023) likely includes
+                  children newly entering Czech public health insurance that year; the register
+                  records neither reason nor nationality, so this cannot be verified from the data.
+                  Details in <code>t1d-ndr-onset-adoption.csv</code>.
+                </p>
               </div>
             </details>
           </article>
@@ -2218,14 +2251,18 @@
             <details class="method-note">
               <summary>Methodology &amp; ages 40+ caveat</summary>
               <div class="method-note-body">
-                Pooled 10-year window 2015–2024 after a 5-year washout (2010–2014). Requiring
-                insulin-only therapy in both <code>Y0</code> and <code>Y+1</code> removes ~80% of
-                new female records in ages 20–39 (chiefly transient gestational diabetes). Shares
-                are crude counts of new cases without age standardization; annual proxy rates per
-                100,000 inhabitants by age band and sex (CZSO <code>OBY02D</code>) live in
-                <code>t1d-ndr-onset-rates-by-age-sex.csv</code>. Five-year pediatric pump bands
-                (73.7% in 0–4 down to 50.5% in 15–19) live in
-                <code>t1d-ndr-pediatric-age-bands.csv</code>.
+                <p>
+                  Pooled 10-year window 2015–2024 after a 5-year washout (2010–2014). Requiring
+                  insulin-only therapy in both <code>Y0</code> and <code>Y+1</code> removes ~80% of
+                  new female records in ages 20–39 (chiefly transient gestational diabetes).
+                </p>
+                <p>
+                  Shares are crude counts of new cases without age standardization; annual proxy
+                  rates per 100,000 inhabitants by age band and sex (CZSO <code>OBY02D</code>) live
+                  in <code>t1d-ndr-onset-rates-by-age-sex.csv</code>. Five-year pediatric pump bands
+                  (73.7% in 0–4 down to 50.5% in 15–19) live in
+                  <code>t1d-ndr-pediatric-age-bands.csv</code>.
+                </p>
               </div>
             </details>
           </article>
@@ -2523,7 +2560,7 @@
                 Error bars show 95% Wilson CIs. Regions reflect patient residence (not center
                 location). Karlovy Vary and records with unspecified region (CZ099) are suppressed
                 under &lt; 5 statistical disclosure control (primary or secondary). Explore all 77
-                LAU-1 districts in the <a href="./districts.html">77 Districts tool</a>.
+                LAU-1 districts on the <a href="./districts.html">District Comparison</a> page.
               </div>
             </details>
           </article>
@@ -2540,18 +2577,23 @@
               14-region Czech map: youth 0–19 prevalence is similar across regions; eastern gradient
               is mainly in older adults (ESP 2013)
             </h2>
-            <p class="chart-deck">
-              Normalized to CZSO mid-year population denominators (July 1, 2025), insulin-only
-              prevalence in youth aged 0–19 is similar across all 14 Czech regions at
-              <strong>204 to 251 per 100,000 inhabitants</strong> (roughly 1 in 440 children and
-              adolescents). By contrast, all-age insulin-only prevalence retains a pronounced
-              west-to-east gradient (Prague 441 vs. Olomouc 755 per 100,000) even after removing
-              age-structure differences via direct
-              <strong>European Standard Population 2013</strong>
-              standardization; because this gradient disappears in youth aged 0–19, the all-age
-              pattern likely reflects primarily older adults on insulin monotherapy (including
-              insulin-treated type 2 diabetes).
-            </p>
+            <div class="chart-deck">
+              <p>
+                Normalized to CZSO mid-year population denominators (July 1, 2025), insulin-only
+                prevalence in youth aged 0–19 is similar across all 14 Czech regions at
+                <strong>204 to 251 per 100,000 inhabitants</strong>. That is roughly 1 in 440
+                children and adolescents.
+              </p>
+              <p>
+                By contrast, all-age insulin-only prevalence retains a pronounced west-to-east
+                gradient (Prague 441 vs. Olomouc 755 per 100,000) even after removing age-structure
+                differences via direct
+                <strong>European Standard Population 2013</strong> standardization. Because this
+                gradient disappears in youth aged 0–19, the all-age pattern likely reflects
+                primarily older adults on insulin monotherapy (including insulin-treated type 2
+                diabetes).
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Youth 0–19 (insulin-only)</span>
@@ -2695,13 +2737,18 @@
             <details class="method-note">
               <summary>ESP 2013 direct standardization and confidence intervals</summary>
               <div class="method-note-body">
-                Denominators come from CZSO DataStat OBY02D mid-year (July 1) population counts
-                across 18 five-year age bands (0–4 through 85+). Crude rates report 95% Byar Poisson
-                confidence intervals; direct European Standard Population 2013 rates report 95%
-                Fay-Feuer gamma confidence intervals. The persistent west-to-east gradient in
-                all-age insulin-only prevalence (441–755 per 100k) is driven by ages 40+ (including
-                insulin-treated T2D without concurrent OADs). Regional polygons: Eurostat GISCO 2024
-                (NUTS-3, 1:3M).
+                <p>
+                  Denominators come from CZSO DataStat OBY02D mid-year (July 1) population counts
+                  across 18 five-year age bands (0–4 through 85+). Crude rates report 95% Byar
+                  Poisson confidence intervals; direct European Standard Population 2013 rates
+                  report 95% Fay-Feuer gamma confidence intervals.
+                </p>
+                <p>
+                  The persistent west-to-east gradient in all-age insulin-only prevalence (441–755
+                  per 100k) is driven by ages 40+ (including insulin-treated T2D without concurrent
+                  OADs).
+                </p>
+                <p>Regional polygons: Eurostat GISCO 2024 (NUTS-3, 1:3M).</p>
               </div>
             </details>
           </article>
@@ -2857,17 +2904,21 @@
                 <p>
                   <strong>2025 shares across all 7 insurers:</strong> VZP ČR (111) 62.7%, ZPMV ČR
                   (211) 11.3%, ČPZP (205) 9.8%, OZP (207) 6.1%, VoZP (201) 5.7%, RBP (213) 3.1%, and
-                  ZPŠ (209) 1.4%. VZP accounts for a larger share of 2025 spending (62.7%) than of
-                  2024 average insured members (56.7% per the Ministry of Health evaluation); the
-                  data do not show the cause, because Group 05 also covers people with type 2
-                  diabetes (strips, meters, part of CGM) and member demographics differ across
-                  insurers. Blood glucose strips declined from 488.5M to 428.2M CZK.
+                  ZPŠ (209) 1.4%.
                 </p>
                 <p>
-                  <strong>Methodology:</strong> <code>NR-04-30</code> (2.63M rows) covers all Group
-                  05 claims across diagnoses (including T2D for strips, meters, and part of CGM;
-                  non-insulin pumps and 0-CZK signal codes excluded). Unlike unique patients, CZK
-                  totals and packages are additive.
+                  VZP accounts for a larger share of 2025 spending (62.7%) than of 2024 average
+                  insured members (56.7% per the Ministry of Health evaluation). The data do not
+                  show the cause, because Group 05 also covers people with type 2 diabetes (strips,
+                  meters, part of CGM) and member demographics differ across insurers.
+                </p>
+                <p>Blood glucose strips declined from 488.5M to 428.2M CZK.</p>
+                <p>
+                  <strong>Methodology:</strong>
+                  <a href="./methodology.html#nrhzs"><code>NR-04-30</code></a> (2.63M rows) covers
+                  all Group 05 claims across diagnoses (including T2D for strips, meters, and part
+                  of CGM; non-insulin pumps and 0-CZK signal codes excluded). Unlike unique
+                  patients, CZK totals and packages are additive.
                 </p>
               </div>
             </details>
@@ -2880,8 +2931,9 @@
             <p class="chart-deck">
               Among adolescents (ages 10–19), issuances of earlier sensor generations (FreeStyle
               Libre 2, Dexcom G6) are declining while FreeStyle Libre 2 Plus, Libre 3 Plus, Dexcom
-              G7, and Medtrum A8 Nano grow rapidly, coinciding with generational transitions and
-              broader hybrid closed-loop use (2026 covers Q1–Q2 only).
+              G7, and Medtrum A8 Nano grow rapidly. The shift coincides with generational
+              transitions and broader hybrid closed-loop use. 2026 covers only the first half
+              (Q1–Q2).
             </p>
             <div class="chart-stage">
               <div class="chart-views">
@@ -3146,9 +3198,9 @@
               <summary>Billing cycle caveat (tubed vs. patch pumps)</summary>
               <div class="method-note-body">
                 Tubed pumps are billed once every 48 months (annual counts reflect new and renewed
-                devices only), whereas the patch pump Medtrum A8 Nano (<code>05.03.03.04</code>)
-                bills annually under a single code (new + continuing users) and cannot be compared
-                1:1 with tubed pump bodies. 2026 covers Q1–Q2 only.
+                devices only). The patch pump Medtrum A8 Nano (<code>05.03.03.04</code>) bills
+                annually under a single code (new + continuing users), so it cannot be compared 1:1
+                with tubed pump bodies. 2026 covers Q1–Q2 only.
               </div>
             </details>
           </article>
@@ -3292,16 +3344,27 @@
             <details class="method-note">
               <summary>Reimbursement scope &amp; out-of-pocket Baqsimi note</summary>
               <div class="method-note-body">
-                Each bar shows one selected registered SÚKL product name from
-                <code>rok_nazev_vek</code> (chosen as the most prescribed forms: for Lantus, Fiasp,
-                Lyumjev, and NovoRapid, other forms or pens carry separate SÚKL names, e.g.
-                <code>LYUMJEV</code> covers only the 1×10 ml vial without
-                <code>LYUMJEV KWIKPEN</code>; Tresiba and Toujeo group 2 strengths/packs under one
-                SÚKL name). This avoids 84.5% missing diagnoses on reimbursed pharmacy claims
-                (voucher type 10) and covers public-insurance claims only. In Czechia, public SÚKL
-                reimbursement for nasal Baqsimi is limited to ages <strong>4–18</strong> (SmPC label
-                4+), so adults 18+ pay out of pocket except rare <code>§ 16</code> approvals and do
-                not appear in ÚZIS claims. Never sum across products.
+                <p>
+                  Each bar shows one selected registered SÚKL product name from
+                  <code>rok_nazev_vek</code>, chosen as the most prescribed forms:
+                </p>
+                <ul>
+                  <li>
+                    For Lantus, Fiasp, Lyumjev, and NovoRapid, other forms or pens carry separate
+                    SÚKL names, e.g. <code>LYUMJEV</code> covers only the 1×10 ml vial without
+                    <code>LYUMJEV KWIKPEN</code>.
+                  </li>
+                  <li>Tresiba and Toujeo group 2 strengths/packs under one SÚKL name.</li>
+                </ul>
+                <p>
+                  The chart avoids 84.5% missing diagnoses on reimbursed pharmacy claims (voucher
+                  type 10) and covers public-insurance claims only. Never sum across products.
+                </p>
+                <p>
+                  In Czechia, public SÚKL reimbursement for nasal Baqsimi is limited to ages
+                  <strong>4–18</strong> (SmPC label 4+), so adults 18+ pay out of pocket except rare
+                  <code>§ 16</code> approvals and do not appear in ÚZIS claims.
+                </p>
               </div>
             </details>
           </article>
@@ -3446,12 +3509,17 @@
             <details class="method-note">
               <summary>Methodology &amp; coding-shift caveats</summary>
               <div class="method-note-body">
-                The post-2010 decline is concentrated in seniors 60+ and likely reflects recoding of
-                insulin-treated T2D from E10 to E11. The 2020–2021 break coincides with COVID-19 and
-                the CZ-DRG transition; the open data do not show its cause.
-                <code>NR-05-01</code> counts discharged episodes with primary <code>E10</code> (not
-                unique individuals or secondary diagnoses; inter-hospital transfers count as 2
-                episodes), truncated to 3 ICD-10 characters for privacy protection (GDPR).
+                <p>
+                  The post-2010 decline is concentrated in seniors 60+ and likely reflects recoding
+                  of insulin-treated T2D from E10 to E11. The 2020–2021 break coincides with
+                  COVID-19 and the CZ-DRG transition; the open data do not show its cause.
+                </p>
+                <p>
+                  <a href="./methodology.html#nrhosp"><code>NR-05-01</code></a> counts discharged
+                  episodes with primary <code>E10</code> (not unique individuals or secondary
+                  diagnoses; inter-hospital transfers count as 2 episodes), truncated to 3 ICD-10
+                  characters for privacy protection (GDPR).
+                </p>
               </div>
             </details>
           </article>
@@ -3464,13 +3532,18 @@
         >
           <article class="chart-article">
             <h2>E10 hospitalizations by region per 1,000 patients (2024)</h2>
-            <p class="chart-deck">
-              In 2024, hospitalizations per 1,000 insulin-only patients ranged from 32.0 in Zlín to
-              64.8 in Prague, with 51.8 for Czechia overall. Counts follow the patient's region of
-              residence; Prague's higher ratio partly reflects fewer older T2D patients diluting its
-              denominator and a higher youth share (51% in Prague vs. 41% in Zlín). It is a crude
-              ratio of two registers, not age-standardized individual risk.
-            </p>
+            <div class="chart-deck">
+              <p>
+                In 2024, hospitalizations per 1,000 insulin-only patients ranged from 32.0 in Zlín
+                to 64.8 in Prague, with 51.8 for Czechia overall.
+              </p>
+              <p>
+                Counts follow the patient's region of residence. Prague's higher ratio partly
+                reflects fewer older T2D patients diluting its denominator and a higher youth share
+                (51% in Prague vs. 41% in Zlín). It is a crude ratio of two registers, not
+                age-standardized individual risk.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Czechia overall (2024)</span>
@@ -3607,13 +3680,20 @@
             <details class="method-note">
               <summary>Methodology: numerator, denominator &amp; limits</summary>
               <div class="method-note-body">
-                The numerator is hospital episodes with primary <code>E10</code> by region of
-                residence (<code>NR-05-01</code>); the denominator is insulin-only patients in the
-                <code>NDR</code> (<code>NR-18-01</code>) in the same year and region, including some
-                people with type 2 diabetes. One person can have several admissions. The ratio is
-                not age-standardized and shifts between years with coding changes. The Czechia value
-                also includes episodes with no region recorded, so it differs from the regional
-                average.
+                <p>
+                  The numerator is hospital episodes with primary <code>E10</code> by region of
+                  residence (<a href="./methodology.html#nrhosp"><code>NR-05-01</code></a
+                  >); the denominator is insulin-only patients in the <code>NDR</code> (<a
+                    href="./methodology.html#ndr"
+                    ><code>NR-18-01</code></a
+                  >) in the same year and region, including some people with type 2 diabetes. One
+                  person can have several admissions.
+                </p>
+                <p>
+                  The ratio is not age-standardized and shifts between years with coding changes.
+                  The Czechia value also includes episodes with no region recorded, so it differs
+                  from the regional average.
+                </p>
               </div>
             </details>
           </article>
@@ -3771,11 +3851,13 @@
             <details class="method-note">
               <summary>Methodology, 60+ recoding shift &amp; missing patient ID</summary>
               <div class="method-note-body">
-                Compiled from ÚZIS <code>NR-04-40</code> (6.90M acute inpatient episodes, not unique
-                patients; inter-hospital transfers count as 2 episodes). In 2010, adults 60+
-                represented 46.5% of <code>E10.0</code> and 63.2% of <code>E10.7</code>, so part of
-                the decline likely reflects T2D recoding to <code>E11</code>. Without a patient
-                identifier, open claims cannot separate DKA at initial onset from recurrent DKA.
+                Compiled from ÚZIS
+                <a href="./methodology.html#nrhzs"><code>NR-04-40</code></a> (6.90M acute inpatient
+                episodes, not unique patients; inter-hospital transfers count as 2 episodes). In
+                2010, adults 60+ represented 46.5% of <code>E10.0</code> and 63.2% of
+                <code>E10.7</code>, so part of the decline likely reflects T2D recoding to
+                <code>E11</code>. Without a patient identifier, open claims cannot separate DKA at
+                initial onset from recurrent DKA.
               </div>
             </details>
           </article>
@@ -3924,16 +4006,26 @@
             <details class="method-note">
               <summary>Methodology, age bands &amp; limits</summary>
               <div class="method-note-body">
-                Derived from the <code>NR-23-01</code> set of the National Intensive Care Register.
-                It counts only hospitalizations with principal diagnosis <code>E10</code> and at
-                least 1 day in an ICU or ARO, not all E10 hospitalizations. These are episodes, not
-                people. Seniors 60+ stay longer in ICU and ARO (4.1 to 5.3 days) than youth aged
-                0–19 (2.2 to 2.6 days), so the overall mean also falls simply because there are
-                fewer seniors. That is why the chart shows age bands instead of one total. Some
-                people recorded under <code>E10</code> also have an <code>E11</code> diagnosis (type
-                2 diabetes), so the drop among seniors does not necessarily mean fewer severe cases.
-                In 2010 the bands are hidden to protect small counts. The shaded years 2020–2021 are
-                the COVID-19 pandemic and the start of CZ-DRG.
+                <p>
+                  Derived from the <a href="./methodology.html#nrip"><code>NR-23-01</code></a> set
+                  of the National Intensive Care Register. It counts only hospitalizations with
+                  principal diagnosis <code>E10</code> and at least 1 day in an ICU or ARO, not all
+                  E10 hospitalizations. These are episodes, not people.
+                </p>
+                <p>
+                  Seniors 60+ stay longer in ICU and ARO (4.1 to 5.3 days) than youth aged 0–19 (2.2
+                  to 2.6 days), so the overall mean also falls simply because there are fewer
+                  seniors. That is why the chart shows age bands instead of one total.
+                </p>
+                <p>
+                  Some people recorded under <code>E10</code> also have an
+                  <code>E11</code> diagnosis (type 2 diabetes), so the drop among seniors does not
+                  necessarily mean fewer severe cases.
+                </p>
+                <p>
+                  In 2010 the bands are hidden to protect small counts. The shaded years 2020–2021
+                  are the COVID-19 pandemic and the start of CZ-DRG.
+                </p>
               </div>
             </details>
           </article>
@@ -4081,19 +4173,32 @@
             <details class="method-note">
               <summary>Methodology, the mean &amp; limits</summary>
               <div class="method-note-body">
-                Derived from the <code>NR-04-09</code> set of the National Register of Reimbursed
-                Health Services. The mean is total days of care (including days in ICU and ARO)
-                divided by the number of acute hospitalizations with principal diagnosis
-                <code>E10</code>. These are episodes, not people, from a different register than the
-                long hospitalization series (NRHOSP) and the ICU and ARO chart (NRIP), so the counts
-                differ between charts. Seniors 60+ stay in hospital longer and their episodes fell
-                from 5,985 to 425, so the overall mean also falls simply because there are fewer
-                seniors. That is why the chart shows age bands instead of one total. Some people
-                recorded under <code>E10</code> also have an <code>E11</code> diagnosis (type 2
-                diabetes), so the older bands describe a group that changes over time. In university
-                hospitals the mean fell from 8.8 to 4.7 days, in other hospitals from 10.4 to 4.6
-                days. In 2010 the bands are hidden to protect small counts. The shaded years
-                2020–2021 are the COVID-19 pandemic and the start of CZ-DRG.
+                <p>
+                  Derived from the <a href="./methodology.html#nrhzs"><code>NR-04-09</code></a> set
+                  of the National Register of Reimbursed Health Services. The mean is total days of
+                  care (including days in ICU and ARO) divided by the number of acute
+                  hospitalizations with principal diagnosis <code>E10</code>.
+                </p>
+                <p>
+                  These are episodes, not people, from a different register than the long
+                  hospitalization series (NRHOSP) and the ICU and ARO chart (NRIP), so the counts
+                  differ between charts.
+                </p>
+                <p>
+                  Seniors 60+ stay in hospital longer and their episodes fell from 5,985 to 425, so
+                  the overall mean also falls simply because there are fewer seniors. That is why
+                  the chart shows age bands instead of one total.
+                </p>
+                <p>
+                  Some people recorded under <code>E10</code> also have an
+                  <code>E11</code> diagnosis (type 2 diabetes), so the older bands describe a group
+                  that changes over time. In university hospitals the mean fell from 8.8 to 4.7
+                  days, in other hospitals from 10.4 to 4.6 days.
+                </p>
+                <p>
+                  In 2010 the bands are hidden to protect small counts. The shaded years 2020–2021
+                  are the COVID-19 pandemic and the start of CZ-DRG.
+                </p>
               </div>
             </details>
           </article>
@@ -4243,9 +4348,10 @@
             <details class="method-note">
               <summary>Why primary diagnosis O24.0 does not equal total T1D births</summary>
               <div class="method-note-body">
-                <code>NR-04-40</code> records discharged inpatient episodes by primary diagnosis
-                (<code>zdg</code>). At delivery itself, maternity wards frequently code an obstetric
-                delivery code (<code>O80–O84</code>) as primary and diabetes as secondary. Thus
+                <a href="./methodology.html#nrhzs"><code>NR-04-40</code></a> records discharged
+                inpatient episodes by primary diagnosis (<code>zdg</code>). At delivery itself,
+                maternity wards frequently code an obstetric delivery code (<code>O80–O84</code>) as
+                primary and diabetes as secondary. Thus
                 <code>t1d-pregnancy-hospitalizations-o24.csv</code> captures admissions billed
                 primarily for diabetes in pregnancy, protected under &lt; 5 SDC.
               </div>
@@ -4259,8 +4365,8 @@
             <p class="chart-deck">
               Between 2021 and 2025, renal albuminuria (UACR) screening, diabetic foot risk exams,
               point-of-care AI retinopathy screening, and hypoglycemia-risk evaluations all expanded
-              under primary E10, while physician treatment of active diabetic foot ulcers billed
-              under E10 declined by a third (these data do not establish causality; since 2021,
+              under primary E10. Physician treatment of active diabetic foot ulcers billed under E10
+              meanwhile declined by a third (these data do not establish causality; since 2021,
               diabetic foot syndrome may also be billed as principal diagnosis
               <code>U69.74</code> outside E10).
             </p>
@@ -4398,13 +4504,17 @@
             <details class="method-note">
               <summary>Non-additive unique patients &amp; VZP bonus code scope</summary>
               <div class="method-note-body">
-                Each line reports unique patients billed for that single procedure code with primary
-                diagnosis <code>E10</code> in the calendar year (never sum patients across codes).
-                Codes <code>13117–13119</code> (AI fundus camera analysis, including 605 positive
-                findings under <code>13117</code> in 2025) covered VZP ČR enrollees at contracted
-                clinics in 2023–2025. Individual education (<code>13051</code>) was billed for
-                43,733 patients and contracted team education (<code>13053</code>) for 146 patients
-                in 2025.
+                <p>
+                  Each line reports unique patients billed for that single procedure code with
+                  primary diagnosis <code>E10</code> in the calendar year (never sum patients across
+                  codes). Codes <code>13117–13119</code> (AI fundus camera analysis, including 605
+                  positive findings under <code>13117</code> in 2025) covered VZP ČR enrollees at
+                  contracted clinics in 2023–2025.
+                </p>
+                <p>
+                  Individual education (<code>13051</code>) was billed for 43,733 patients and
+                  contracted team education (<code>13053</code>) for 146 patients in 2025.
+                </p>
               </div>
             </details>
           </article>
@@ -4550,23 +4660,28 @@
             <details class="method-note">
               <summary>Capacity caveat &amp; accredited pump centers</summary>
               <div class="method-note-body">
-                A count of zero pediatric-specialty sites does not imply absent care, as many
-                clinics register under general pediatrics. Site counts exclude FTE staffing and wait
-                times. Insulin pumps in Czechia are initiated by insurer-contracted adult and
-                pediatric Diabetes Centers (the reference
-                <a
-                  href="https://www.diab.cz/diabetologicka-centra/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Czech Diabetes Society</a
-                >
-                list covers 20 adult centers and 6 tertiary pediatric centers; regional pediatric
-                centers among the 48 clinics in
-                <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
-                  >ČENDA</a
-                >
-                also initiate pumps). District counts are in
-                <a href="./districts.html">77 Districts</a>.
+                <p>
+                  A count of zero pediatric-specialty sites does not imply absent care, as many
+                  clinics register under general pediatrics. Site counts exclude FTE staffing and
+                  wait times.
+                </p>
+                <p>
+                  Insulin pumps in Czechia are initiated by insurer-contracted adult and pediatric
+                  Diabetes Centers (the reference
+                  <a
+                    href="https://www.diab.cz/diabetologicka-centra/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Czech Diabetes Society</a
+                  >
+                  list covers 20 adult centers and 6 tertiary pediatric centers; regional pediatric
+                  centers among the 48 clinics in
+                  <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
+                    >ČENDA</a
+                  >
+                  also initiate pumps). District counts are on the
+                  <a href="./districts.html">District Comparison</a> page.
+                </p>
               </div>
             </details>
           </article>
@@ -4709,11 +4824,11 @@
             <details class="method-note">
               <summary>Single-code lower bound &amp; laboratory specialties</summary>
               <div class="method-note-body">
-                Because <code>NR-04-78</code> reports unique patients per individual procedure code,
-                bars display the highest single-code patient count in each specialty (a strict lower
-                bound; never sum across specialties). Pure laboratory specialties
-                <code>801</code> (clinical biochemistry: 52,687) and <code>818</code> (hematology:
-                12,730) are omitted for visual scale and remain in
+                Because <a href="./methodology.html#nrhzs"><code>NR-04-78</code></a> reports unique
+                patients per individual procedure code, bars display the highest single-code patient
+                count in each specialty (a strict lower bound; never sum across specialties). Pure
+                laboratory specialties <code>801</code> (clinical biochemistry: 52,687) and
+                <code>818</code> (hematology: 12,730) are omitted for visual scale and remain in
                 <code>t1d-procedures-by-specialty.csv</code>.
               </div>
             </details>
@@ -4727,15 +4842,19 @@
         >
           <article class="chart-article">
             <h2>16 years of multidisciplinary E10 care by specialty (2010–2025)</h2>
-            <p class="chart-deck">
-              Unlike the previous chart, this series counts each patient once per specialty and
-              calendar year directly from ÚZIS ČR records. Across 2010–2025 it shows steady
-              outpatient pediatric care (1,229 → 1,234 patients), rapid expansion of clinical
-              pharmacy (220 in 2025) and dietitians (6 in 2011 → 91 in 2025), and very few patients
-              billed in clinical psychology under primary <code>E10</code> (26 patients nationwide;
-              psychologists typically bill under ICD-10 chapter F diagnoses, so this does not
-              measure total access to psychological care).
-            </p>
+            <div class="chart-deck">
+              <p>
+                Unlike the previous chart, this series counts each patient once per specialty and
+                calendar year directly from ÚZIS ČR records. Across 2010–2025 it shows steady
+                outpatient pediatric care (1,229 → 1,234 patients), rapid expansion of clinical
+                pharmacy (220 in 2025) and dietitians (6 in 2011 → 91 in 2025).
+              </p>
+              <p>
+                Very few patients were billed in clinical psychology under primary
+                <code>E10</code> (26 patients nationwide). Psychologists typically bill under ICD-10
+                chapter F diagnoses, so this does not measure total access to psychological care.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Diabetology / Ophthalmology (2025)</span>
@@ -4872,14 +4991,21 @@
                 Non-additivity across specialties, E10/E11 recoding &amp; billing scope
               </summary>
               <div class="method-note-body">
-                Counts in <code>t1d-patients-by-specialty.csv</code> are deduplicated per specialty
-                and calendar year and must never be summed across specialties (one patient sees both
-                a diabetologist and an ophthalmologist in the same year). Post-2010 declines in
-                surgery (501), neurology (209), and nephrology (108) reflect both fewer severe
-                complications and progressive recoding of insulin-treated T2D in seniors from
-                <code>E10</code> to <code>E11</code> (diabetology 103 fell from 86,033 to 53,353).
-                Clinical psychologists often bill under <code>F43/F54</code>, while extended clinic
-                nutrition care is billed under specialty <code>103</code>.
+                <p>
+                  Counts in <code>t1d-patients-by-specialty.csv</code> are deduplicated per
+                  specialty and calendar year and must never be summed across specialties (one
+                  patient sees both a diabetologist and an ophthalmologist in the same year).
+                </p>
+                <p>
+                  Post-2010 declines in surgery (501), neurology (209), and nephrology (108) reflect
+                  both fewer severe complications and progressive recoding of insulin-treated T2D in
+                  seniors from <code>E10</code> to <code>E11</code> (diabetology 103 fell from
+                  86,033 to 53,353).
+                </p>
+                <p>
+                  Clinical psychologists often bill under <code>F43/F54</code>, while extended
+                  clinic nutrition care is billed under specialty <code>103</code>.
+                </p>
               </div>
             </details>
           </article>
@@ -4891,17 +5017,21 @@
               Prescribed outside home district: CGM &amp; pumps (packages, all diagnoses, 77
               districts)
             </h2>
-            <p class="chart-deck">
-              In 2025, <strong>40.3% of reimbursed CGM/FGM sensor packages</strong> and
-              <strong>54.9% of insulin pumps</strong> nationwide were prescribed in a different
-              Czech district than the patient's district of residence (all diagnoses, counted in
-              packages rather than unique people). In commuter belts surrounding major tertiary
-              centers, out-of-district prescribing of CGM/FGM sensor packages nears 100% (CGM
-              sensors: Prague-West 95.7%, Rokycany 93.1%, Plzeň-North 92.7%, Prague-East 91.7%,
-              Brno-venkov 88.1%), while out-of-district prescribing of insulin pumps reaches up to
-              100% of reimbursed pump packages in commuter belts and smaller districts without an
-              accredited pump center.
-            </p>
+            <div class="chart-deck">
+              <p>
+                In 2025, <strong>40.3% of reimbursed CGM/FGM sensor packages</strong> and
+                <strong>54.9% of insulin pumps</strong> nationwide were prescribed in a different
+                Czech district than the patient's district of residence (all diagnoses, counted in
+                packages rather than unique people).
+              </p>
+              <p>
+                In commuter belts surrounding major tertiary centers, out-of-district prescribing of
+                CGM/FGM sensor packages nears 100% (CGM sensors: Prague-West 95.7%, Rokycany 93.1%,
+                Plzeň-North 92.7%, Prague-East 91.7%, Brno-venkov 88.1%). Out-of-district
+                prescribing of insulin pumps reaches up to 100% of reimbursed pump packages in
+                commuter belts and smaller districts without their own diabetes center.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">CGM sensors outside district (CZ avg)</span>
@@ -4930,7 +5060,7 @@
                 <div
                   class="chart-view-switch"
                   role="group"
-                  aria-label="View: Cross-district commuting for CGM and pumps"
+                  aria-label="View: Prescribed outside district: CGM and pumps"
                 >
                   <button
                     type="button"
@@ -4955,7 +5085,7 @@
                   class="chart-zoom-btn"
                   data-chart-zoom="vis-15"
                   aria-haspopup="dialog"
-                  aria-label="Enlarge chart: Cross-district commuting for CGM and pumps"
+                  aria-label="Enlarge chart: Prescribed outside district: CGM and pumps"
                 >
                   <svg
                     class="chart-zoom-icon"
@@ -4976,7 +5106,7 @@
                   height="608"
                   loading="lazy"
                   decoding="async"
-                  alt="Cross-district commuting for CGM sensor and insulin pump prescriptions (top 15 Czech districts, 2025)"
+                  alt="CGM sensor and insulin pump packages prescribed outside the district of residence (top 15 Czech districts, 2025)"
                 />
               </div>
             </div>
@@ -4996,7 +5126,7 @@
                   class="chart-data-link"
                   href="../../visualizations/data/en/15-device-commuting-by-district.csv"
                   download
-                  aria-label="Data for this chart (CSV): Cross-district commuting for CGM and pumps"
+                  aria-label="Data for this chart (CSV): Prescribed outside district: CGM and pumps"
                   >Data for this chart (CSV)</a
                 >
                 <button
@@ -5004,19 +5134,19 @@
                   class="png-btn"
                   data-png-target="vis-15"
                   data-png-name="15-device-commuting-by-district.png"
-                  aria-label="Download PNG: Cross-district commuting for CGM and pumps"
+                  aria-label="Download PNG: Prescribed outside district: CGM and pumps"
                 >
                   PNG
                 </button>
                 <a
                   href="../../visualizations/svg/en/15-device-commuting-by-district.svg"
                   download
-                  aria-label="Download SVG: Cross-district commuting for CGM and pumps"
+                  aria-label="Download SVG: Prescribed outside district: CGM and pumps"
                   >SVG</a
                 >
                 <a
                   href="../../visualizations/en/15-device-commuting-by-district.vl.json"
-                  aria-label="Vega-Lite spec: Cross-district commuting for CGM and pumps"
+                  aria-label="Vega-Lite spec: Prescribed outside district: CGM and pumps"
                   >Vega-Lite</a
                 >
                 <a
@@ -5032,8 +5162,8 @@
                 <button
                   type="button"
                   class="cite-btn"
-                  aria-label="Cite chart: Cross-district commuting for CGM and pumps"
-                  data-cite="Chart: Cross-district commuting for CGM & pump prescriptions (2025), t1d-cz-data (UZIS CR NR-04-46 + VZP PZT), CC BY 4.0. https://data.sjednickou.cz/"
+                  aria-label="Cite chart: Prescribed outside district: CGM and pumps"
+                  data-cite="Chart: Prescribed outside the district of residence: CGM & pumps (2025), t1d-cz-data (UZIS CR NR-04-46 + VZP PZT), CC BY 4.0. https://data.sjednickou.cz/"
                 >
                   Cite
                 </button>
@@ -5042,12 +5172,17 @@
             <details class="method-note">
               <summary>Prescribing district vs. centralized mail-order dispensing</summary>
               <div class="method-note-body">
-                All shares use strictly additive reimbursed package counts (<code>mnozstvi</code> in
-                <code>NR-04-46</code>) comparing the patient's residence district against the
-                prescribing clinic's district (not the dispensing pharmacy district, which is
-                heavily centralized in Prague/Brno distributors). Covers all 77 Czech LAU-1
-                districts across 2021–2025. Shares that rest on 1 to 4 packages are suppressed and
-                not drawn.
+                <p>
+                  All shares use strictly additive reimbursed package counts (<code>mnozstvi</code>
+                  in <a href="./methodology.html#nrhzs"><code>NR-04-46</code></a
+                  >) comparing the patient's residence district against the prescribing clinic's
+                  district (not the dispensing pharmacy district, which is heavily centralized in
+                  Prague/Brno distributors).
+                </p>
+                <p>
+                  The table covers all 77 Czech LAU-1 districts across 2021–2025. Shares that rest
+                  on 1 to 4 packages are suppressed and not drawn.
+                </p>
               </div>
             </details>
           </article>
@@ -5056,14 +5191,19 @@
         <section id="section-prescribers" class="chart-section" data-chart-group="pracoviste">
           <article class="chart-article">
             <h2>Who prescribes sensors and pumps (2025)</h2>
-            <p class="chart-deck">
-              In 2025, <strong>80% of person-months with a CGM sensor in children 0–19</strong> came
-              from sites of a provider running a ČDS center, and <strong>91%</strong> for children's
-              insulin pumps. For adults 20+, <strong>42%</strong> of sensors came from such sites
-              and another <strong>58%</strong> from other diabetology. For adult pumps and some
-              small groups, individual cells are hidden for privacy (counts under 5) and omitted
-              from the chart.
-            </p>
+            <div class="chart-deck">
+              <p>
+                In 2025,
+                <strong>80% of person-months with a CGM sensor in children 0–19</strong> came from
+                sites of a provider running a ČDS center, and <strong>91%</strong> for children's
+                insulin pumps. For adults 20+, <strong>42%</strong> of sensors came from such sites
+                and another <strong>58%</strong> from other diabetology.
+              </p>
+              <p>
+                For adult pumps and some small groups, individual cells are hidden for privacy
+                (counts under 5) and omitted from the chart.
+              </p>
+            </div>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">CGM sensors, children 0–19</span>
@@ -5202,13 +5342,20 @@
             <details class="method-note">
               <summary>Method: person-months and site type</summary>
               <div class="method-note-body">
-                The unit is the person-month: an insured person counts in every month with a
-                prescription, and more than once when they get several codes (such as pump
-                consumables). Totals are therefore not counts of people. “Provider running a ČDS
-                center” means a site of a provider that runs a ČDS center; it is the prescriber's
-                site, not where the patient lives. Suppressed cells (&lt; 5) are neither imputed nor
-                shown. Adult pumps are left out entirely and for adult sensors pediatrics and other
-                are missing, so shares are of the sites shown.
+                <p>
+                  The unit is the person-month: an insured person counts in every month with a
+                  prescription, and more than once when they get several codes (such as pump
+                  consumables). Totals are therefore not counts of people.
+                </p>
+                <p>
+                  “Provider running a ČDS center” means a site of a provider that runs a ČDS center;
+                  it is the prescriber's site, not where the patient lives.
+                </p>
+                <p>
+                  Suppressed cells (&lt; 5) are neither imputed nor shown. Adult pumps are left out
+                  entirely and for adult sensors pediatrics and other are missing, so shares are of
+                  the sites shown.
+                </p>
               </div>
             </details>
           </article>
@@ -5218,11 +5365,11 @@
           <article class="chart-article">
             <h2>ČDS-accredited specialist care networks across 14 regions: coverage &amp; gaps</h2>
             <p class="chart-deck">
-              While accredited podiatry clinics (45) and diabetes education clinics (46) operate in
-              all 14 Czech regions, accredited ČDS psychology sites (29) are not yet listed in 3
-              regions and expanded clinics with an embedded nutrition therapist (11) in 8 of 14
-              regions (counts cover the ČDS accredited network only, not all psychologists or
-              dietitians in a region).
+              Accredited podiatry clinics (45) and diabetes education clinics (46) operate in all 14
+              Czech regions. Accredited ČDS psychology sites (29) are not yet listed in 3 regions
+              and expanded clinics with an embedded nutrition therapist (11) in 8 of 14 regions.
+              Counts cover the ČDS accredited network only, not all psychologists or dietitians in a
+              region.
             </p>
             <ul class="chart-stats">
               <li>
@@ -5367,13 +5514,18 @@
             <details class="method-note">
               <summary>NRPZS matching methodology &amp; privacy safeguards</summary>
               <div class="method-note-body">
-                All five public ČDS directories on <code>diab.cz</code> (verified Dec 9, 2026 and
-                guarded via <code>pnpm verify:sources</code>) are matched to
-                <code>NR-01-06</code> without build-time scraping and without natural-person names
-                or emails. Two literal duplicate cards on <code>diab.cz</code> (Jihlava in education
-                and Ústí nad Labem in psychology) are deduplicated. Alongside the 6 pediatric VSPC
-                centers, pediatric T1D care is also provided across 48 regional pediatric clinics in
-                the ČENDA network.
+                <p>
+                  All five public ČDS directories on <code>diab.cz</code> (verified Dec 9, 2026 and
+                  guarded via <code>pnpm verify:sources</code>) are matched to
+                  <a href="./methodology.html#nrpzs"><code>NR-01-06</code></a> without build-time
+                  scraping and without natural-person names or emails. Two literal duplicate cards
+                  on <code>diab.cz</code> (Jihlava in education and Ústí nad Labem in psychology)
+                  are deduplicated.
+                </p>
+                <p>
+                  Alongside the 6 pediatric VSPC centers, pediatric T1D care is also provided across
+                  48 regional pediatric clinics in the ČENDA network.
+                </p>
               </div>
             </details>
           </article>
@@ -5406,8 +5558,8 @@
             <h3 class="footer-col-title">Portal</h3>
             <ul class="footer-col-list" aria-label="Portal pages">
               <li><a href="./">Overview &amp; Charts</a></li>
-              <li><a href="./devices.html">Devices &amp; Cap</a></li>
-              <li><a href="./districts.html">77 Districts</a></li>
+              <li><a href="./devices.html">Devices &amp; Copays</a></li>
+              <li><a href="./districts.html">District Comparison</a></li>
               <li><a href="./methodology.html">Methodology &amp; Data</a></li>
             </ul>
           </div>

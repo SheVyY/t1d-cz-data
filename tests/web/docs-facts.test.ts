@@ -1,7 +1,7 @@
 // Sentences in the docs that quote a figure from a published table are checked here against the
 // table, so a rebuild that moves the number fails until the sentence is updated.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 
@@ -218,6 +218,50 @@ test("press, independence policy, and corrections log are linked in CS and EN po
     indexEn.includes("./methodology.html#press"),
     "docs/en/index.html missing press footer link"
   );
+});
+
+test("glossary term counts match the terms, and every local #link lands on an existing id", async () => {
+  // Source codes in the page text link into the glossary, so a renamed id would strand them silently.
+  const html = async (rel: string) => readFile(path.join(ROOT, rel), "utf8");
+  for (const [rel, phrases] of [
+    ["docs/metodika.html", [/Stručné vysvětlení (\d+) lékařských/, /Zobrazit (\d+) pojmů/]],
+    ["docs/en/methodology.html", [/definitions of (\d+) clinical/, /Show all (\d+) terms/]],
+  ] as const) {
+    const page = (await html(rel)).replace(/\s+/g, " ");
+    const terms = (page.match(/class="glossary-item"/g) ?? []).length;
+    assert.ok(terms >= 10, `${rel}: expected >= 10 glossary terms, found ${terms}`);
+    for (const phrase of phrases) {
+      const shown = Number(phrase.exec(page)?.[1]);
+      assert.equal(shown, terms, `${rel}: "${phrase.source}" says ${shown}, glossary has ${terms}`);
+    }
+  }
+
+  const pages = (
+    await Promise.all(
+      ["docs", "docs/en"].map(async (dir) =>
+        (await readdir(path.join(ROOT, dir)))
+          .filter((f) => f.endsWith(".html"))
+          .map((f) => `${dir}/${f}`)
+      )
+    )
+  ).flat();
+  assert.ok(pages.length >= 8, `expected >= 8 docs pages, found ${pages.length}`);
+  const ids = new Map<string, Set<string>>();
+  const idsOf = async (rel: string) => {
+    if (!ids.has(rel))
+      ids.set(rel, new Set([...(await html(rel)).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]!)));
+    return ids.get(rel)!;
+  };
+  const dead: string[] = [];
+  for (const rel of pages) {
+    for (const [, target, frag] of (await html(rel)).matchAll(/href="([^"#:?]*)#([^"]+)"/g)) {
+      const file = target ? path.posix.join(path.posix.dirname(rel), target) : rel;
+      if (!file.endsWith(".html")) continue;
+      if (!(await idsOf(file)).has(frag!))
+        dead.push(`${rel} -> ${target || "(same page)"}#${frag}`);
+    }
+  }
+  assert.deepEqual(dead, [], `local links to missing ids:\n${dead.join("\n")}`);
 });
 
 test("chart tab counts, JSON-LD table count, and SUKL provenance allowlist match live markup", async () => {

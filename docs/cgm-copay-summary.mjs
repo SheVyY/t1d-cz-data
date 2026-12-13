@@ -39,36 +39,37 @@ export function summarizeCgmAnnualCopay(rows) {
   };
 }
 
+// No-break spaces keep every amount and its currency on one line.
 const T = {
   cs: {
-    lead: "Senzor CGM hradí pojišťovna dětem i dospělým s diabetem 1. typu do jednoho ze dvou ročních limitů podle indikovaného typu senzoru (53 144 Kč pro plnohodnotný rtCGM nebo 36 433,84 Kč pro základní CGM/isCGM; oba limity nelze kombinovat).",
-    czk: (v) => `${v} Kč`,
-    range: (a, b) => `${a} až ${b} Kč`,
+    lead: "Senzor CGM hradí pojišťovna dětem i dospělým s diabetem 1. typu do jednoho ze dvou ročních limitů podle indikovaného typu senzoru: 53\u00a0144\u00a0Kč pro plnohodnotný rtCGM nebo 36\u00a0433,84\u00a0Kč pro základní CGM/isCGM. Oba limity nelze kombinovat.",
+    czk: (v) => `${v}\u00a0Kč`,
+    range: (a, b) => `${a} až ${b}\u00a0Kč`,
     sensors: (n) => (n === 1 ? "senzoru" : "senzorů"),
     allZero: (total, s) =>
-      `S běžnou výdrží senzoru vychází doplatek 0 Kč za rok u všech ${total} ${s}.`,
+      `S běžnou výdrží senzoru vychází doplatek 0\u00a0Kč za rok u všech ${total} ${s}.`,
     noneZero: (span) => `S běžnou výdrží senzoru vychází doplatek ${span} za rok (horní odhad).`,
     mixed: (zero, total, s, span) =>
-      `S běžnou výdrží senzoru vychází doplatek 0 Kč za rok u ${zero} z ${total} ${s}, ` +
+      `S běžnou výdrží senzoru vychází doplatek 0\u00a0Kč za rok u ${zero} z ${total} ${s}, ` +
       `u ostatních ${span} za rok (horní odhad).`,
     before: "Částku pro konkrétní senzor spočítá ",
     link: "kalkulačka níže",
     after: ".",
   },
   en: {
-    lead: "Insurers cover CGM sensors for children and adults with type 1 diabetes up to one of two annual statutory caps set by clinical indication (CZK 53,144 for full rtCGM or CZK 36,433.84 for basic CGM/isCGM; the two caps cannot be combined).",
-    czk: (v) => `CZK ${v}`,
-    range: (a, b) => `CZK ${a} to ${b}`,
+    lead: "Insurers cover CGM sensors for children and adults with type 1 diabetes up to one of two annual statutory caps set by clinical indication: CZK\u00a053,144 for full rtCGM or CZK\u00a036,433.84 for basic CGM/isCGM. The two caps cannot be combined.",
+    czk: (v) => `CZK\u00a0${v}`,
+    range: (a, b) => `CZK\u00a0${a} to ${b}`,
     sensors: (n) => (n === 1 ? "sensor" : "sensors"),
     allZero: (total, s) =>
-      `With typical sensor wear, the copay is CZK 0 a year for all ${total} ${s}.`,
+      `With typical sensor wear, the copay is CZK\u00a00 a year for all ${total} ${s}.`,
     noneZero: (span) => `With typical sensor wear, the copay is ${span} a year (upper estimate).`,
     mixed: (zero, total, s, span) =>
-      `With typical sensor wear, the copay is CZK 0 a year for ${zero} of ${total} ${s} ` +
-      `and ${span} a year for the rest (upper estimate).`,
+      `With typical sensor wear, the copay is CZK\u00a00 a year for ${zero} of ${total} ${s} ` +
+      `and ${span} for the rest (upper estimate).`,
     before: "The ",
     link: "calculator below",
-    after: " shows the amount for a specific sensor.",
+    after: " shows the amount for each sensor.",
   },
 };
 

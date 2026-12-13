@@ -5,7 +5,8 @@ import { cgmCopayAnswer, summarizeCgmAnnualCopay } from "../docs/cgm-copay-summa
 import type { VzpDeviceRow } from "../docs/explorer-logic.mjs";
 import type { PageLang } from "./meta-date-sync.ts";
 
-const ANSWER_RE = /(<p\b[^>]*\bdata-cgm-copay-answer\b[^>]*>)([\s\S]*?)(<\/p\s*>)/;
+// The slot is a <div> holding two paragraphs, so the answer and the figures each stay short (#116).
+const ANSWER_RE = /(<div\b[^>]*\bdata-cgm-copay-answer\b[^>]*>)([\s\S]*?)(<\/div\s*>)/;
 
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -18,11 +19,16 @@ const canonical = (html: string): string =>
   html
     .replace(/[ \t\r\n]+/g, " ")
     .replace(/ >/g, ">")
+    .replace(/> </g, "><")
+    // Space at the start or end of a paragraph does not render.
+    .replace(/<p> /g, "<p>")
+    .replace(/ <\/p>/g, "</p>")
     .trim();
 
 /**
- * The same markup `renderCgmCopayAnswer` (docs/coverage-view.mjs) builds in the browser: bold lead,
- * figures, calculator link. Null when the catalog has no covered sensor.
+ * The same markup `renderCgmCopayAnswer` (docs/coverage-view.mjs) builds in the browser: the bold
+ * lead in one paragraph, the figures and the calculator link in the next. Null when the catalog
+ * has no covered sensor.
  */
 export function copayAnswerHtml(rows: readonly VzpDeviceRow[], lang: PageLang): string | null {
   const a = cgmCopayAnswer(summarizeCgmAnnualCopay(rows), lang);
@@ -30,10 +36,10 @@ export function copayAnswerHtml(rows: readonly VzpDeviceRow[], lang: PageLang): 
   const [lead, body, before, link, after] = [a.lead, a.body, a.before, a.link, a.after].map(
     escapeHtml
   );
-  return `<strong>${lead}</strong> ${body} ${before}<a href="#cgm-kalkulacka">${link}</a>${after}`;
+  return `<p><strong>${lead}</strong></p><p>${body} ${before}<a href="#cgm-kalkulacka">${link}</a>${after}</p>`;
 }
 
-/** The copay answer inside `p[data-cgm-copay-answer]`, if the page has one; else the page as is. */
+/** The copay answer inside `div[data-cgm-copay-answer]`, if the page has one; else the page as is. */
 export function readCopayAnswer(html: string): string | null {
   const m = ANSWER_RE.exec(html);
   return m ? canonical(m[2] ?? "") : null;

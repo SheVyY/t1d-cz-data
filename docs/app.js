@@ -21,6 +21,7 @@ import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
 import { initChartTables } from "./chart-table.mjs";
 import { initChartZoom } from "./chart-zoom.mjs";
+import { clinicsPaediatricNode } from "./clinics-paediatric-link.mjs";
 import { renderCgmCopayAnswer, renderCoverageSummary } from "./coverage-view.mjs";
 import {
   buildDeviceShareUrl,
@@ -49,7 +50,6 @@ import {
   fmtCzk,
   formatCgmDeviceOption,
   formatDaysCount,
-  formatClinicsPaediatric,
   formatExactDistrictPct,
   formatVzpChangelogEntry,
   formatVzpLimitOrTerm,
@@ -600,9 +600,30 @@ if (chartTabButtons.length > 0) {
     settleOnTarget(m.target);
   });
 } else {
-  for (const [el, specUrl] of charts) {
-    ensureChartMounted(el, specUrl);
-  }
+  chartGroupReady = Promise.allSettled(
+    charts.map(([el, specUrl]) => ensureChartMounted(el, specUrl))
+  );
+
+  // Source codes in the texts link to glossary terms inside a closed <details>. Open every
+  // closed ancestor and land on the term once the charts above it have grown.
+  const landOnHash = () => {
+    const target = hashTarget(window.location.hash);
+    if (!target) return;
+    for (let d = target.closest("details:not([open])"); d; d = d.closest("details:not([open])")) {
+      d.open = true;
+    }
+    settleOnTarget(target);
+  };
+  landOnHash();
+  window.addEventListener("hashchange", landOnHash);
+  // A link to the hash already in the URL fires no hashchange, e.g. after closing the glossary.
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (link && link.getAttribute("href") === window.location.hash) landOnHash();
+  });
 }
 
 // Re-embed ALL visible charts on container resize / orientation change or theme switch.
@@ -2038,7 +2059,7 @@ function renderDistrictRows() {
     const hasClinics = r.clinics_total !== null && r.clinics_total !== undefined;
     const clinicsSub =
       hasClinics && Number(r.clinics_total) > 0
-        ? formatClinicsPaediatric(r.clinics_paediatric, LOCALE)
+        ? clinicsPaediatricNode(r.clinics_paediatric, LOCALE)
         : "";
     const cells = [
       { text: r.district_name || r.district_code, districtCode: r.district_code },
@@ -2063,7 +2084,6 @@ function renderDistrictRows() {
       {
         text: hasClinics ? String(r.clinics_total) : "-",
         sub: clinicsSub,
-        subHref: clinicsSub && Number(r.clinics_paediatric ?? 0) === 0 ? "#okresy-metodika" : "",
         num: true,
       },
     ];
@@ -2086,15 +2106,8 @@ function renderDistrictRows() {
         primary.textContent = c.text;
         const sub = document.createElement("span");
         sub.className = "cell-sub";
-        if (c.subHref) {
-          const noteLink = document.createElement("a");
-          noteLink.className = "cell-note-link";
-          noteLink.href = c.subHref;
-          noteLink.textContent = c.sub;
-          sub.appendChild(noteLink);
-        } else {
-          sub.textContent = c.sub;
-        }
+        // A sub is text or, for the clinics column, a node that links a 0 to the note.
+        sub.append(c.sub);
         td.append(primary, sub);
       } else {
         td.textContent = c.text;

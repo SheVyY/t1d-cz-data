@@ -348,7 +348,9 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-width: 44px;
   min-height: 56px;
   padding: 0;
   color: var(--ink-secondary);
@@ -1546,6 +1548,15 @@ section.chart-section[hidden] {
   text-wrap: pretty;
 }
 
+/* A long lede is split into short paragraphs; the phone clamp still counts 3 lines across them. */
+.chart-deck > p {
+  margin: 0;
+}
+
+.chart-deck > p + p {
+  margin-top: 8px;
+}
+
 .chart-stats {
   display: flex;
   flex-wrap: wrap;
@@ -2094,6 +2105,16 @@ details.method-note .method-note-body p:last-child {
   margin-bottom: 0;
 }
 
+/* Caps, quotas and approval groups read as short lists instead of one long paragraph (#116). */
+details.method-note .method-note-body ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+details.method-note .method-note-body li {
+  margin-bottom: 4px;
+}
+
 /* Quiet editorial note (replaces thick left-stripe callout boxes) */
 .editorial-note {
   margin: 0 0 18px;
@@ -2190,6 +2211,14 @@ details.method-note .method-note-body p:last-child {
 .coverage-answer strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+.coverage-answer p {
+  margin: 0;
+}
+
+.coverage-answer p + p {
+  margin-top: 8px;
 }
 
 .coverage-print {
@@ -2611,10 +2640,6 @@ details.method-note .method-note-body p:last-child {
 }
 
 /* 2026 Shared Annual CGM Cap Calculator & Devices Workspace */
-.wrap-devices {
-  max-width: 1240px;
-}
-
 .devices-pane-switch {
   display: none;
 }
@@ -2766,7 +2791,9 @@ details.method-note .method-note-body p:last-child {
 @media (min-width: 960px) {
   .devices-workspace {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 390px;
+    /* The page keeps the header's 1140 px width, so one left edge runs from the menu to the
+       footer. A 340 px calculator leaves the catalog tables room to fit without side scrolling. */
+    grid-template-columns: minmax(0, 1fr) 340px;
     gap: 28px;
     align-items: start;
     padding: 36px 0 52px;
@@ -2798,12 +2825,25 @@ details.method-note .method-note-body p:last-child {
     padding: 12px 0;
     gap: 10px 14px;
   }
+  /* At 340 px two fields per row and a title with its price on one line cut the device names short. */
+  .devices-calc-pane .calc-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .devices-calc-pane .cselect-trigger-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .devices-calc-pane .cselect-trigger-title {
+    max-width: 100%;
+    white-space: normal;
+  }
   .devices-catalog-pane table {
     font-size: 13.5px;
   }
   .devices-catalog-pane th,
   .devices-catalog-pane td {
-    padding: 10px 10px;
+    padding: 10px 8px;
   }
 }
 
@@ -2865,6 +2905,10 @@ details.method-note .method-note-body p:last-child {
   font-size: 13px;
   color: var(--ink-muted);
   max-width: 49.03em;
+}
+
+.calc-note + .calc-note {
+  margin-top: 6px;
 }
 
 /* Tables */
@@ -2958,13 +3002,12 @@ tbody tr:hover {
   white-space: nowrap;
 }
 
+/* The limit column wraps between items (non-breaking spaces inside each), so only the codes stay on one line. */
 @media (min-width: 900px) {
   #senzory-vzp > .table-wrap td:nth-child(2) code,
   #senzory-vzp > .table-wrap td:nth-child(4) code,
-  #senzory-vzp > .table-wrap td:nth-child(7),
   #vzp-catalog-panel > .table-wrap td:nth-child(2) code,
-  #vzp-catalog-panel > .table-wrap td:nth-child(4) code,
-  #vzp-catalog-panel > .table-wrap td:nth-child(7) {
+  #vzp-catalog-panel > .table-wrap td:nth-child(4) code {
     white-space: nowrap;
   }
 }
@@ -3288,20 +3331,20 @@ tr.is-focused-device td {
 }
 
 .gaps-list li {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   line-height: 1.58;
 }
 
 .gaps-list + .section-intro {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .cite-box {
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-  padding: 16px 18px;
-  margin-top: 18px;
+  padding: 14px 16px;
+  margin-top: 14px;
   font-size: 14px;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -3361,6 +3404,13 @@ code {
   /* Floor keeps table codes legible inside 12 px meta lines. */
   font-size: max(11px, 0.92em);
   overflow-wrap: anywhere;
+}
+
+/* Source codes linked to the glossary are at most 9 characters: keep "OIS-14-41" on one line. */
+a[href^="#"] > code,
+a[href*=".html#"] > code {
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .arch-wrap {
@@ -3425,6 +3475,14 @@ code {
   font-size: 14px;
   line-height: 1.58;
   color: var(--ink-secondary);
+}
+
+.glossary-item dd p {
+  margin: 0 0 6px;
+}
+
+.glossary-item dd p:last-child {
+  margin-bottom: 0;
 }
 
 .glossary-more {

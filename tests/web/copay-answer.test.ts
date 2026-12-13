@@ -33,20 +33,23 @@ test("the devices pages show the copay answer from the VZP catalog before script
 
 test("syncCopayAnswer writes the same parts the browser renders, once", async () => {
   const rows = await loadRows();
-  const page = `<main><p class="coverage-answer" data-cgm-copay-answer>
-        <strong>Fallback.</strong> Old text.</p><p>Other</p></main>`;
+  const page = `<main><div class="coverage-answer" data-cgm-copay-answer>
+        <p><strong>Fallback.</strong> Old text.</p></div><p>Other</p></main>`;
   const synced = syncCopayAnswer(page, rows, "cs");
   const parts = cgmCopayAnswer(summarizeCgmAnnualCopay(rows), "cs");
   assert.ok(parts, "the real catalog yields an answer");
-  assert.ok(synced.includes(`<strong>${parts.lead}</strong> ${parts.body} ${parts.before}<a`));
-  assert.ok(synced.includes(`<a href="#cgm-kalkulacka">${parts.link}</a>${parts.after}</p>`));
-  assert.ok(synced.endsWith("<p>Other</p></main>"), "only the answer paragraph changes");
+  // Two paragraphs: the answer, then the figures with the calculator link.
+  assert.ok(
+    synced.includes(`<p><strong>${parts.lead}</strong></p><p>${parts.body} ${parts.before}<a`)
+  );
+  assert.ok(synced.includes(`<a href="#cgm-kalkulacka">${parts.link}</a>${parts.after}</p></div>`));
+  assert.ok(synced.endsWith("</div><p>Other</p></main>"), "only the answer slot changes");
   assert.equal(syncCopayAnswer(synced, rows, "cs"), synced, "idempotent");
 
-  // The formatter wraps the paragraph and moves whitespace into the tags; that is not a change.
+  // The formatter wraps the paragraphs and moves whitespace into the tags; that is not a change.
   const wrapped = synced
-    .replace("<strong>", "<strong\n          >")
-    .replace("</strong>", "</strong\n        >\n       ")
+    .replace("<p><strong>", "\n        <p>\n          <strong\n            >")
+    .replace("</strong></p><p>", "</strong\n          >\n        </p>\n        <p>\n          ")
     .replace(` ${parts.before}`, `\n        ${parts.before}`);
   assert.equal(syncCopayAnswer(wrapped, rows, "cs"), wrapped);
 });
@@ -55,7 +58,7 @@ test("syncCopayAnswer leaves pages without the slot and keeps the fallback for a
   const rows = await loadRows();
   const other = "<main><p>No answer here.</p></main>";
   assert.equal(syncCopayAnswer(other, rows, "en"), other);
-  const fallback = "<p data-cgm-copay-answer><strong>Static.</strong></p>";
+  const fallback = "<div data-cgm-copay-answer><p><strong>Static.</strong></p></div>";
   assert.equal(syncCopayAnswer(fallback, [], "cs"), fallback);
   assert.equal(copayAnswerHtml([], "en"), null);
   // A plain space where the catalog gives a no-break space ("1 012") is a real difference.

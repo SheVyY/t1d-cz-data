@@ -84,12 +84,12 @@
               ><span class="label-short">Overview</span></a
             >
             <a href="./devices.html" aria-current="page"
-              ><span class="label-full">Devices &amp; Cap</span
+              ><span class="label-full">Devices &amp; Copays</span
               ><span class="label-short">Devices</span></a
             >
             <a href="./districts.html"
-              ><span class="label-full">77 Districts</span
-              ><span class="label-short">77 Districts</span></a
+              ><span class="label-full">District Comparison</span
+              ><span class="label-short">Districts</span></a
             >
             <a href="./methodology.html"
               ><span class="label-full">Methodology &amp; Data</span
@@ -218,17 +218,21 @@
       </div>
     </header>
 
-    <main id="main" class="wrap wrap-devices">
-      <p class="coverage-answer" data-cgm-copay-answer>
-        <strong
-          >Insurers cover CGM sensors for children and adults with type 1 diabetes up to one of two
-          annual statutory caps set by clinical indication (CZK 53,144 for full rtCGM or CZK
-          36,433.84 for basic CGM/isCGM; the two caps cannot be combined).</strong
-        >
-        With typical sensor wear, the copay is CZK 0 a year for 8 of 29 sensors and CZK 1,012 to
-        24,722 a year for the rest (upper estimate). The
-        <a href="#cgm-kalkulacka">calculator below</a> shows the amount for a specific sensor.
-      </p>
+    <main id="main" class="wrap">
+      <div class="coverage-answer" data-cgm-copay-answer>
+        <p>
+          <strong
+            >Insurers cover CGM sensors for children and adults with type 1 diabetes up to one of
+            two annual statutory caps set by clinical indication: CZK 53,144 for full rtCGM or
+            CZK 36,433.84 for basic CGM/isCGM. The two caps cannot be combined.</strong
+          >
+        </p>
+        <p>
+          With typical sensor wear, the copay is CZK 0 a year for 8 of 29 sensors and CZK 1,012 to
+          24,722 for the rest (upper estimate). The
+          <a href="#cgm-kalkulacka">calculator below</a> shows the amount for each sensor.
+        </p>
+      </div>
       <details class="tech-details coverage-summary" id="coverage" data-coverage-summary>
         <summary>What insurance covers: overview by device type</summary>
         <div>
@@ -384,7 +388,7 @@
                     </th>
                     <th scope="col" class="num" aria-sort="none">
                       <button type="button" class="sort-btn" data-sort="reimbursement_czk">
-                        Reimbursement / pack
+                        VZP pays / pack
                       </button>
                     </th>
                     <th scope="col" class="num" aria-sort="none">
@@ -412,49 +416,100 @@
             <summary>How 2026 shared caps, prior authorization, and insulin pumps work</summary>
             <div class="method-note-body">
               <p>
-                <strong>Shared annual CGM caps (incl. 12% VAT):</strong> for people with T1D
-                (adults, children, and pregnant patients) and patients after pancreas, islet, or
-                kidney transplant or pancreatectomy, the statutory cap is
-                <strong>53,144 CZK</strong> for real-time CGM (<code>05.02.05.01</code>) and
-                <strong>36,433.84 CZK</strong> for basic CGM/isCGM (<code>05.02.04.02</code>). A
-                lower <strong>38,959.84 CZK</strong> tier applies to selected non-T1D indications
-                (including non-T1D youth/pregnancy and escalations). The two CGM groups cannot be
-                combined. For T1D, the reduced annual test-strip quota applies
-                <strong>only to <code>05.02.04.02</code></strong> (FGM / limited CGM: 100
-                strips/year for adults 19+, 300/year for children up to age 18); full rtCGM
-                (<code>05.02.05.01</code>, rows 7–10 for T1D and transplant patients)
-                <strong>does not reduce</strong> test strips (1,500/year for adults and 2,500/year
-                for children remain), while the 400 strips/year limit in <code>05.02.05.01</code>
-                applies only to adult non-T1D (T2D, rows 13–14). Note: VZP caps for 14-day sensors
-                are calibrated to 52 weeks (26 sensors = 364 days), while the calculator models a
-                full 365-day year.
+                <strong>Shared annual CGM caps (incl. 12% VAT)</strong> for people with T1D (adults,
+                children, and pregnant patients) and patients after pancreas, islet, or kidney
+                transplant or pancreatectomy:
               </p>
+              <ul>
+                <li>
+                  Real-time CGM (<code>05.02.05.01</code>): <strong>53,144&nbsp;CZK</strong> a year.
+                </li>
+                <li>
+                  Basic CGM/isCGM (<code>05.02.04.02</code>): <strong>36,433.84&nbsp;CZK</strong> a
+                  year.
+                </li>
+              </ul>
+              <p>
+                The two CGM groups cannot be combined. A lower
+                <strong>38,959.84&nbsp;CZK</strong> tier applies to selected non-T1D indications
+                (including non-T1D youth/pregnancy and escalations).
+              </p>
+              <p>
+                <strong>Example:</strong> for a 15-day sensor at 1,808&nbsp;CZK in
+                <code>05.02.04.02</code>, the cap covers 20&nbsp;sensors (300&nbsp;days), so without
+                other contributions the patient pays for the remaining
+                <strong>5&nbsp;sensors</strong> up to 365&nbsp;days. VZP caps for 14-day sensors are
+                calibrated to 52&nbsp;weeks (26&nbsp;sensors = 364&nbsp;days), while the calculator
+                models a full 365-day year.
+              </p>
+              <p>
+                <strong>Test strips:</strong> the annual quota with CGM depends on the group and
+                indication.
+              </p>
+              <ul>
+                <li>
+                  For T1D, it is reduced <strong>only in <code>05.02.04.02</code></strong> (FGM /
+                  limited CGM): 100 strips/year for adults 19+, 300/year for children up to age 18.
+                </li>
+                <li>
+                  Full rtCGM (<code>05.02.05.01</code>, rows 7–10 for T1D and transplant patients)
+                  <strong>does not reduce</strong> test strips: 1,500/year for adults and 2,500/year
+                  for children remain.
+                </li>
+                <li>
+                  The 400 strips/year limit in <code>05.02.05.01</code> applies only to adult
+                  non-T1D (T2D, rows 13–14).
+                </li>
+              </ul>
               <p>
                 <strong
                   >Insurer medical-reviewer prior authorization (Czech RL) &amp;
                   prescribing:</strong
                 >
-                CGM is prescribed by a diabetologist. Children and pregnant patients with T1D,
-                patients after pancreas, islet, or kidney transplant or pancreatectomy, and all
-                <code>05.02.04.02</code> T1D users need no prior authorization; adult T1D rtCGM
-                (<code>05.02.05.01</code>) requires initial prior authorization only (continuation
-                needs none); non-T1D/T2D patients need prior authorization to continue past month 8.
-                Insulin pumps are initiated by insurer-contracted adult and pediatric
+                CGM is prescribed by a diabetologist.
+              </p>
+              <ul>
+                <li>
+                  <strong>No prior authorization:</strong> children and pregnant patients with T1D,
+                  patients after pancreas, islet, or kidney transplant or pancreatectomy, and all
+                  <code>05.02.04.02</code> T1D users.
+                </li>
+                <li>
+                  <strong>Initial prior authorization only:</strong> adult T1D rtCGM
+                  (<code>05.02.05.01</code>); continuation needs none.
+                </li>
+                <li>
+                  <strong>Prior authorization to continue past month 8:</strong> non-T1D patients
+                  (including adults with T2D).
+                </li>
+              </ul>
+              <p>
+                <strong>Tubed vs. patch pumps:</strong> insulin pumps are initiated by
+                insurer-contracted adult and pediatric
                 <a
                   href="https://www.diab.cz/diabetologicka-centra/"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Diabetes Centers</a
                 >
-                (reference ČDS list: 20 adult + 6 tertiary pediatric centers, plus contracted
-                regional pediatric centers in ČENDA) with prior authorization (including annual
-                patch-pump renewals, <code>LIM2 = Z</code>). Tubed pump
-                (<code>05.03.03.01–.03</code>) prices cover the 4-year pump body (consumables billed
-                separately; actual copays may be below the statutory ceiling); patch pumps
-                (<code>05.03.03.04</code>) are billed as an all-inclusive annual lump sum (year 1
-                and separately for years 2–4). See the
-                <a href="./methodology.html#glossary">glossary</a> for plain-language definitions of
-                UHS, RL, rtCGM, and FGM.
+                with prior authorization (reference ČDS list: 20 adult + 6 tertiary pediatric
+                centers, plus contracted regional pediatric centers in ČENDA).
+              </p>
+              <ul>
+                <li>
+                  <strong>Tubed pumps</strong> (<code>05.03.03.01–.03</code>): prices cover the
+                  4-year pump body. Consumables are billed separately, and actual copays may be
+                  below the statutory ceiling.
+                </li>
+                <li>
+                  <strong>Patch pumps</strong> (<code>05.03.03.04</code>): an all-inclusive annual
+                  lump sum (year 1 and separately for years 2–4). Prior authorization also covers
+                  annual renewals (<code>LIM2 = Z</code>).
+                </li>
+              </ul>
+              <p>
+                See the <a href="./methodology.html#glossary">glossary</a> for plain-language
+                definitions of UHS, RL, rtCGM, and FGM.
               </p>
             </div>
           </details>
@@ -494,7 +549,7 @@
                       <th scope="col">Category</th>
                       <th scope="col">Device &amp; brand</th>
                       <th scope="col">Detail</th>
-                      <th scope="col" class="num">Reimbursement</th>
+                      <th scope="col" class="num">VZP pays</th>
                       <th scope="col" class="num">Max copay</th>
                     </tr>
                   </thead>
@@ -555,8 +610,8 @@
               <label class="calc-field" id="calc-tier-wrap">
                 <span>Indication tier (rtCGM 05.02.05.01)</span>
                 <select id="calc-tier" class="filter-select">
-                  <option value="standard">T1D &amp; post-transplant (53,144 CZK)</option>
-                  <option value="lower_11_14">Non-T1D / escalation (38,959.84 CZK)</option>
+                  <option value="standard">T1D &amp; post-transplant (53,144&nbsp;CZK)</option>
+                  <option value="lower_11_14">Non-T1D / escalation (38,959.84&nbsp;CZK)</option>
                 </select>
               </label>
             </div>
@@ -585,17 +640,19 @@
             </div>
             <p class="calc-note">
               Indicative estimate based on statutory maximum prices in VZP Group 05 (whole packs).
-              The lower annual UHS tier for <code>05.02.05.01</code> (38,959.84 CZK incl. VAT for
-              non-T1D or escalation indications) comes directly from statute (<a
+              Actual pharmacy prices may be lower and insurers offer prevention-fund grants.
+              <strong>In the first calendar year of starting reimbursed CGM</strong>, the annual cap
+              is prorated by start month. Always confirm eligibility with your diabetologist and
+              insurer.
+            </p>
+            <p class="calc-note">
+              The lower annual UHS tier for <code>05.02.05.01</code> (38,959.84&nbsp;CZK incl. VAT
+              for non-T1D or escalation indications) comes directly from statute (<a
                 href="https://e-sbirka.gov.cz/sb/2025/288"
                 target="_blank"
                 rel="noopener noreferrer"
                 >Czech Act No. 288/2025 Sb.</a
-              >, Annex Table 1, rows 11–14), not from a separate column in the VZP catalog. Actual
-              pharmacy prices may be lower and insurers offer prevention-fund grants.
-              <strong>In the first calendar year of starting reimbursed CGM</strong>, the annual cap
-              is prorated by start month. Always confirm eligibility with your diabetologist and
-              insurer.
+              >, Annex Table 1, rows 11–14), not from a separate column in the VZP catalog.
             </p>
           </div>
         </section>
@@ -627,8 +684,8 @@
             <h3 class="footer-col-title">Portal</h3>
             <ul class="footer-col-list" aria-label="Portal pages">
               <li><a href="./">Overview &amp; Charts</a></li>
-              <li><a href="./devices.html">Devices &amp; Cap</a></li>
-              <li><a href="./districts.html">77 Districts</a></li>
+              <li><a href="./devices.html">Devices &amp; Copays</a></li>
+              <li><a href="./districts.html">District Comparison</a></li>
               <li><a href="./methodology.html">Methodology &amp; Data</a></li>
             </ul>
           </div>

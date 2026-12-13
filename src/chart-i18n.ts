@@ -163,7 +163,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       "Dashed: national share (all 77 districts) · suppressed shares (< 5) are not drawn",
     ],
     description:
-      "Top 15 Czech LAU-1 districts by share of reimbursed CGM/FGM sensor packages prescribed outside the patient's district of residence in 2025 (ÚZIS NR-04-46), paired with insulin pump cross-district commuting shares and national shares from all 77 districts. Suppressed shares (package counts of 1 to 4) are not drawn.",
+      "Top 15 Czech LAU-1 districts by share of reimbursed CGM/FGM sensor packages prescribed outside the patient's district of residence in 2025 (ÚZIS NR-04-46), paired with the out-of-district share for insulin pumps and national shares from all 77 districts. Suppressed shares (package counts of 1 to 4) are not drawn.",
   },
   "16-device-prescribers-by-site-type.vl.json": {
     text: "Who prescribes sensors and pumps (2025)",

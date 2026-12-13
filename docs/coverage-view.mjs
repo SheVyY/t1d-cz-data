@@ -60,17 +60,21 @@ export function renderCoverageSummary(root, rows, lang = "cs") {
 }
 
 /**
- * Fills the one-sentence CGM copay answer above the coverage block: bold lead, the figures, then a
- * link to the calculator. Returns false and keeps the static fallback when no sensor is covered.
+ * Fills the CGM copay answer above the coverage block: the bold lead in one paragraph, then the
+ * figures and a link to the calculator. Returns false and keeps the static fallback when no sensor is covered.
  */
 export function renderCgmCopayAnswer(target, rows, lang = "cs") {
   const answer = cgmCopayAnswer(summarizeCgmAnnualCopay(rows), lang === "en" ? "en" : "cs");
   if (!target || !answer) return false;
-  const lead = document.createElement("strong");
-  lead.textContent = answer.lead;
+  const strong = document.createElement("strong");
+  strong.textContent = answer.lead;
+  const lead = document.createElement("p");
+  lead.append(strong);
   const link = document.createElement("a");
   link.href = "#cgm-kalkulacka";
   link.textContent = answer.link;
-  target.replaceChildren(lead, ` ${answer.body} ${answer.before}`, link, answer.after);
+  const figures = document.createElement("p");
+  figures.append(`${answer.body} ${answer.before}`, link, answer.after);
+  target.replaceChildren(lead, figures);
   return true;
 }

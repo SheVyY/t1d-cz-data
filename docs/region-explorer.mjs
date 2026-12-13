@@ -42,7 +42,7 @@ const GLOSSARY_COPY = {
   cs: {
     strict: {
       term: "Přísná kohorta (čistě na inzulinu)",
-      body: "Pacienti v registru ÚZIS NDR s vykázanou léčbou inzulinem (ATC A10A) bez neinzulinových antidiabetik (A10B včetně GLP-1 RA A10BJ) a bez fixních kombinací A10AE5*. U mládeže 0–19 let jde o spolehlivou proxy DM1; u všech věků dává 15 let předchozí historie (2010–2025) 34 294 osob.",
+      body: "Pacienti v registru ÚZIS NDR s vykázanou léčbou inzulinem (ATC A10A) bez neinzulinových antidiabetik (A10B včetně GLP-1 RA A10BJ) a bez fixních kombinací A10AE5*. U mládeže 0–19 let jde o spolehlivou proxy DM1; u všech věků dává přísná kohorta bez jiného léku na cukrovku od roku 2010 celkem 34 294 osob.",
     },
     esp2013: {
       term: "ESP 2013 (věková standardizace)",
@@ -56,7 +56,7 @@ const GLOSSARY_COPY = {
   en: {
     strict: {
       term: "Strict insulin-only cohort",
-      body: "Patients in the ÚZIS NDR register receiving insulin (ATC A10A) without non-insulin antidiabetics (A10B, including GLP-1 RAs A10BJ) and without fixed combinations (A10AE5*). In youth aged 0–19 this closely tracks T1D; across all ages, 15 years of prior therapy history (2010–2025) yields 34,294 people.",
+      body: "Patients in the ÚZIS NDR register receiving insulin (ATC A10A) without non-insulin antidiabetics (A10B, including GLP-1 RAs A10BJ) and without fixed combinations (A10AE5*). In youth aged 0–19 this closely tracks T1D; across all ages, the strict cohort with no other diabetes medicine since 2010 yields 34,294 people.",
     },
     esp2013: {
       term: "ESP 2013 (age standardization)",
