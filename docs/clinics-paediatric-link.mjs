@@ -1,4 +1,4 @@
-// "z toho 0 s dětským oborem" reads as "no care for children" long before the reader reaches the
+// "z toho 0 s dětskou diabetologií" reads as "no care for children" long before the reader reaches the
 // note that explains it at the end of the districts page, so a zero links straight to that note.
 import { formatClinicsPaediatric } from "./explorer-logic.mjs";
 

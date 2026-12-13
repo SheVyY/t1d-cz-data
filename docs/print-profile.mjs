@@ -195,7 +195,9 @@ function formatClinicSplit(totalSites, adultSites, paediatricSites, institutiona
     : paediatricSites + " s dětskou diabetologií";
   const detailParts = [splitPart, paedPart].filter(Boolean);
   if (adultSites !== null && adultSites !== undefined) {
-    detailParts.push(isEn ? adultSites + " adult specialty" : adultSites + " dospělý obor");
+    detailParts.push(
+      isEn ? adultSites + " with adult diabetology" : adultSites + " s diabetologií pro dospělé"
+    );
   }
   return {
     main: String(totalSites),

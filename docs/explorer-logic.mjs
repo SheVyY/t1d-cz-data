@@ -118,7 +118,7 @@ export function formatClinicsCount(total, locale = "cs") {
   return `${n.toLocaleString("cs-CZ")} ${form === "one" || form === "few" ? "ambulance" : "ambulancí"}`;
 }
 
-// clinics_paediatric counts sites with a pediatric specialty and overlaps clinics_adult, so the
+// clinics_paediatric counts sites registered under pediatric diabetology and overlaps clinics_adult, so the
 // old "31 dosp. · 1 dět." summed past the total. Phrase it as a subset of the total instead.
 export function formatClinicsPaediatric(paediatric, locale = "cs") {
   const n = Number(paediatric ?? 0);

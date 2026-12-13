@@ -235,7 +235,7 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
   // Registered diabetology care sites (NRPZS KPI).
   {
     id: "clinics-total-cs",
-    re: /(^|[^\d,.])(\d+)(\s+(?:(?:registrovaných\s+)?diabetologických\s+pracovišť|pracovišť\s+diabetologie|registrovaných\s+pracovišť(?=\s*\()|celkem\s*\/\s*\d+\s+s\s+dětským\s+oborem|míst,\s+\d+\s+dětských))/gmu,
+    re: /(^|[^\d,.])(\d+)(\s+(?:(?:registrovaných\s+)?diabetologických\s+pracovišť|pracovišť\s+diabetologie|registrovaných\s+pracovišť(?=\s*\()|celkem\s*\/\s*\d+\s+s\s+(?:dětským\s+oborem|dětskou\s+diabetologií)|míst,\s+\d+\s+dětských))/gmu,
     expected: clinicsTotal,
   },
   {
@@ -245,7 +245,7 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
   },
   {
     id: "clinics-pediatric-cs",
-    re: /((?:dospělých,\s+|celkem\s*\/\s*|\d+\s+míst,\s+|diabetologie\s*\())(\d+)(\s+(?:s\s+(?:přesným\s+)?(?:dětským\s+)?oborem(?:\s+dětské)?|dětských)(?![\p{L}\p{N}]))/gu,
+    re: /((?:dospělých,\s+|celkem\s*\/\s*|\d+\s+míst,\s+|diabetologie\s*\())(\d+)(\s+(?:s\s+(?:přesným\s+)?(?:dětským\s+)?oborem(?:\s+dětské)?|s\s+dětskou\s+diabetologií|dětských)(?![\p{L}\p{N}]))/gu,
     expected: clinicsPediatric,
   },
   {

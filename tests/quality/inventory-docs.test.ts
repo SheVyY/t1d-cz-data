@@ -264,6 +264,11 @@ test("rules catch every stale wording that was found in the docs, and sync repai
       "(814 celkem / 28 s dětským oborem)",
     ],
     [
+      "registrovaných pracovišť (811 celkem / 27 s dětskou diabetologií)",
+      "(814 celkem / 28 s dětskou diabetologií)",
+    ],
+    ["(803 dospělých, 27 s dětskou diabetologií, 20", "28 s dětskou diabetologií, 20"],
+    [
       "811 diabetology sites (803 adult, 27 with dedicated pediatric",
       "814 diabetology sites (803 adult, 28 with dedicated pediatric",
     ],

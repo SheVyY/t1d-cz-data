@@ -1,4 +1,4 @@
-// A zero in "z toho 0 s dětským oborem" links to the note that explains it. The link is built in
+// A zero in "z toho 0 s dětskou diabetologií" links to the note that explains it. The link is built in
 // JS, so the page anchor test never sees it: these checks keep the target id on both pages.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -20,15 +20,18 @@ test("a zero links to the note, any other count stays plain text", () => {
     assert.deepEqual(build(zero, "cs"), {
       tag: "a",
       href: `#${PAEDIATRIC_NOTE_ID}`,
-      textContent: "z toho 0 s dětským oborem",
+      textContent: "z toho 0 s dětskou diabetologií",
     });
   }
   assert.deepEqual(build(0, "en"), {
     tag: "a",
     href: `#${PAEDIATRIC_NOTE_ID}`,
-    textContent: "0 with a pediatric specialty",
+    textContent: "0 with pediatric diabetology",
   });
-  assert.deepEqual(build(3, "cs"), { tag: "#text", textContent: "z toho 3 s dětským oborem" });
+  assert.deepEqual(build(3, "cs"), {
+    tag: "#text",
+    textContent: "z toho 3 s dětskou diabetologií",
+  });
 });
 
 test("both district pages hold the note the link points to, inside the method note", async () => {
