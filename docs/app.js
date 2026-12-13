@@ -2084,7 +2084,6 @@ function renderDistrictRows() {
       {
         text: hasClinics ? String(r.clinics_total) : "-",
         sub: clinicsSub,
-        subHref: clinicsSub && Number(r.clinics_paediatric ?? 0) === 0 ? "#okresy-metodika" : "",
         num: true,
       },
     ];
@@ -2107,15 +2106,8 @@ function renderDistrictRows() {
         primary.textContent = c.text;
         const sub = document.createElement("span");
         sub.className = "cell-sub";
-        if (c.subHref) {
-          const noteLink = document.createElement("a");
-          noteLink.className = "cell-note-link";
-          noteLink.href = c.subHref;
-          noteLink.textContent = c.sub;
-          sub.appendChild(noteLink);
-        } else {
-          sub.textContent = c.sub;
-        }
+        // A sub is text or, for the clinics column, a node that links a 0 to the note.
+        sub.append(c.sub);
         td.append(primary, sub);
       } else {
         td.textContent = c.text;
