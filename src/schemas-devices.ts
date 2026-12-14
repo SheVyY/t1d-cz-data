@@ -192,7 +192,7 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
     descriptionEn:
       "Annual package volumes and total health insurer reimbursements in CZK incl. VAT of the year (uhrada_ZP) for Group 05 diabetes medical devices across all 7 Czech statutory health insurers (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP) from UZIS CR NR-04-30 (2021 to 2025). Covers all diagnoses including type 2 diabetes meters, test strips, and part of CGM; excludes non-diabetes infusion pumps and zero-CZK signal codes. Unlike unique patient counts, CZK totals and packages are additive.",
     methodologyNoteCs:
-      "METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a 0-Kč signální kódy jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami.",
+      "METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a signální kódy s nulovou úhradou jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami.",
     sourceIds: [
       "uzis-nr-04-30",
       "vzp-pzt-poukaz",
@@ -266,7 +266,7 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)",
     descriptionCs:
-      "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po resetu ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně pojištěnec-měsíců s < 5 SDC).",
+      "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po obnovení ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně osoboměsíců s < 5 SDC).",
     descriptionEn:
       "Monthly time series of Group 05 diabetes device packages and CZK reimbursements capturing seasonal patterns (January peaks after annual UHS cap resets and late-year declines) and legislative breaks (Act No. 288/2025 Sb.). Combines two separate series that must never be summed together: nationwide all-diagnosis claims across all 7 insurers from UZIS CR NR-04-30 (2021 to 2025) and explicit ICD-10 E10 pump and CGM claims from UZIS CR NR-04-68 (2025 to 2026) with < 5 patients / < 3 prescribing providers SDC.",
     methodologyNoteCs:
@@ -341,7 +341,7 @@ export const DEVICE_SCHEMAS: readonly DatasetSpec[] = [
         unit: "person_months",
         missingSemantics: "sdc_under_5_or_not_applicable",
         descriptionCs:
-          "Součet vykázaných pojištěnec-měsíců v daném měsíci pro e10_nr0468 (u all_diagnoses_nr0430 vždy null)",
+          "Součet vykázaných osoboměsíců v daném měsíci pro e10_nr0468 (u all_diagnoses_nr0430 vždy null)",
       },
     ],
   },

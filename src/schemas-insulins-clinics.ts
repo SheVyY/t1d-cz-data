@@ -101,7 +101,7 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NR-04-80: Rescue Glucagon (Nasal vs. Injectable) & Insulins by Brand and Age Group (2024–2026)",
     descriptionCs:
-      "Celopopulační roční počty unikátních pojištěnců podle přesného názvu přípravku a 10leté věkové skupiny (sloupec rok_nazev_vek, bez zkreslení 84,5 % chybějících diagnóz na eReceptech): rozlišuje nosní glukagon (Baqsimi) vs. injekční (GlucaGen), ultra-rychlá prandiální analoga (Fiasp, Lyumjev) a 2. generaci bazálů (Toujeo, Tresiba).",
+      "Celopopulační roční počty unikátních pojištěnců podle přesného názvu přípravku a 10leté věkové skupiny (sloupec rok_nazev_vek, bez zkreslení 84,5 % chybějících diagnóz na eReceptech): rozlišuje nosní glukagon (Baqsimi) vs. injekční (GlucaGen), ultrarychlá prandiální analoga (Fiasp, Lyumjev) a bazální inzuliny 2. generace (Toujeo, Tresiba).",
     descriptionEn:
       "Population-wide annual unique patient counts by exact medicinal product brand and 10-year NZIS age group from UZIS CR NR-04-80 (rok_nazev_vek, avoiding the 84.5% missing-diagnosis bias on eRecept claims). Separates rescue nasal glucagon (Baqsimi) vs. injectable glucagon (GlucaGen), ultra-rapid prandial insulin analogs (Fiasp, Lyumjev), and second-generation basal analogs (Toujeo, Tresiba); never sum across brands and treat years with max_quarter < 4 as provisional partial years.",
     methodologyNoteCs:

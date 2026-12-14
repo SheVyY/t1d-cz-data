@@ -152,11 +152,11 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Region of the Prescriber (2025 onwards)",
     descriptionCs:
-      "Pojištěnec-měsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+.",
+      "Osoboměsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+.",
     descriptionEn:
       "Insured person-months, package volumes, and CZK reimbursements for insulin pumps, pump consumables, CGM/FGM sensors, and transmitters billed under ICD-10 E10 by Czech NUTS-3 region of the prescribing provider (mapped via NRPZS ICO) and age group (0-19 vs. 20+) from UZIS CR NR-04-68 (2025 onwards). Region reflects prescriber location rather than patient residence; compare mean_monthly_persons for provisional partial years and note < 5 peak-month patients / < 3 prescribing providers ICO SDC.",
     methodologyNoteCs:
-      "Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+      "Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
     sourceIds: [
       "uzis-nr-04-68",
       "uzis-nr-01-06",
@@ -224,7 +224,7 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
         unit: "person_months",
         missingSemantics: "sdc_under_5",
         descriptionCs:
-          "Pojištěnec-měsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",
+          "Osoboměsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",
       },
       {
         name: "mean_monthly_persons",
@@ -260,11 +260,11 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards)",
     descriptionCs:
-      "Celostátní pojištěnec-měsíce, množství a úhrada pump a CGM u diagnózy E10 podle typu pracoviště: poskytovatelé center ČDS, ostatní diabetologie, ostatní dětské lékařství a ostatní odbornosti.",
+      "Celostátní osoboměsíce, množství a úhrada pump a CGM u diagnózy E10 podle typu pracoviště: poskytovatelé center ČDS, ostatní diabetologie, ostatní dětské lékařství a ostatní odbornosti.",
     descriptionEn:
       "Nationwide insured person-months, package volumes, and CZK reimbursements for insulin pumps and CGM devices billed under ICD-10 E10 stratified by prescribing care-site category (accredited CDS Diabetes Center providers, other diabetology 103, other pediatrics 301, and other specialties) and age group (0-19 vs. 20+) from UZIS CR NR-04-68 (2025 onwards), protected under < 5 peak-month patients and < 3 prescribing providers ICO SDC.",
     methodologyNoteCs:
-      "cds_centre znamená pracoviště poskytovatele, který provozuje některé z 26 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-09, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+      "cds_centre znamená pracoviště poskytovatele, který provozuje některé z 26 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-09, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
     sourceIds: [
       "uzis-nr-04-68",
       "uzis-nr-01-06",
@@ -331,7 +331,7 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
         unit: "person_months",
         missingSemantics: "sdc_under_5",
         descriptionCs:
-          "Pojištěnec-měsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",
+          "Osoboměsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",
       },
       {
         name: "mean_monthly_persons",

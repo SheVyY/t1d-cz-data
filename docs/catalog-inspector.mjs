@@ -68,11 +68,11 @@ export const CATALOG_SECTION_META = [
 
 const SDC_EN_MAP = new Map([
   ["Vlastní agregace (< 5 SDC)", "Custom aggregation (< 5 SDC)"],
-  ["Předagregováno ÚZIS NR-04 (< 5 SDC)", "Pre-aggregated ÚZIS NR-04 (< 5 SDC)"],
+  ["Agregováno v ÚZIS NR-04 (< 5 SDC)", "Pre-aggregated ÚZIS NR-04 (< 5 SDC)"],
   ["NR-04-77 + NR-05-01 (< 5 SDC)", "NR-04-77 + NR-05-01 (< 5 SDC)"],
   ["Katalog VZP (bez os. údajů)", "VZP catalog (no personal data)"],
-  ["Předagregováno ÚZIS NR-04 (balení a Kč)", "Pre-aggregated ÚZIS NR-04 (packs & CZK)"],
-  ["Předagregováno ÚZIS NR-04 (včetně buněk 1–4)", "Pre-aggregated ÚZIS NR-04 (incl. 1–4 cells)"],
+  ["Agregováno v ÚZIS NR-04 (balení a Kč)", "Pre-aggregated ÚZIS NR-04 (packs & CZK)"],
+  ["Agregováno v ÚZIS NR-04 (včetně buněk 1–4)", "Pre-aggregated ÚZIS NR-04 (incl. 1–4 cells)"],
   ["Součty pracovišť NRPZS", "NRPZS care-site totals"],
   ["Institucionální (GDPR čl. 6/1f)", "Institutional sites (GDPR Art. 6(1)(f))"],
   ["Součty pracovišť NRPZS + ČDS", "NRPZS + ČDS care-site totals"],

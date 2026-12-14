@@ -216,7 +216,7 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NDR NR-18-01: Sensor & Pump Adoption in Year of First NDR Record by Sex (Youth 0–19, 2013–2025)",
     descriptionCs:
-      "Tabulka t1d-ndr-onset-adoption rozdělená na dívky a chlapce: nově zachycené děti a dospívající 0–19 let čistě na inzulinu a podíl se senzorem, rtCGM, pumpou a pumpou + rtCGM (proxy AID) v roce prvního záznamu (Y0) a v následujícím roce (Y+1). Řádky sex = all se přesně shodují s t1d-ndr-onset-adoption.",
+      "Tabulka t1d-ndr-onset-adoption rozdělená na dívky a chlapce: nově zachycené děti a dospívající 0–19 let čistě na inzulinu a podíl se senzorem, rtCGM, pumpou a pumpou + rtCGM (orientační odhad AID) v roce prvního záznamu (Y0) a v následujícím roce (Y+1). Řádky sex = all se přesně shodují s t1d-ndr-onset-adoption.",
     descriptionEn:
       "Sex-stratified companion to t1d-ndr-onset-adoption from UZIS CR NR-18-01 (2013 to 2025) comparing newly recorded insulin-only girls and boys aged 0 to 19 years for Y0 and Y+1 sensor, rtCGM, pump, and AID-proxy adoption with paired < 5 SDC (Y+1 columns empty for 2025 as not yet observable).",
     methodologyNoteCs:
@@ -247,7 +247,7 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
         type: "integer",
         nullable: true,
         descriptionCs:
-          "Nově zachycené děti 0–19 let čistě na inzulinu v roce Y0, po 3letém očistném okně 2010–2012 (jmenovatel podílů Y0)",
+          "Nově zachycené děti 0–19 let čistě na inzulinu v roce Y0, po 3letém vstupním filtračním období 2010–2012 (jmenovatel podílů Y0)",
       },
       {
         name: "with_sensor_y0",
@@ -277,7 +277,8 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
         name: "with_pump_and_cgm_y0",
         type: "integer",
         nullable: true,
-        descriptionCs: "Nově zachycené děti s pumpou + rtCGM (proxy AID) už v roce záchytu Y0",
+        descriptionCs:
+          "Nově zachycené děti s pumpou + rtCGM (orientační odhad AID) už v roce záchytu Y0",
       },
       {
         name: "pct_sensor_y0",
@@ -305,7 +306,8 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
         type: "number",
         nullable: true,
         unit: "%",
-        descriptionCs: "Podíl s pumpou + rtCGM (proxy AID) v roce Y0 (%, jmenovatel new_patients)",
+        descriptionCs:
+          "Podíl s pumpou + rtCGM (orientační odhad AID) v roce Y0 (%, jmenovatel new_patients)",
       },
       {
         name: "observed_y1",
@@ -336,7 +338,8 @@ export const NDR_BY_SEX_SCHEMAS: readonly DatasetSpec[] = [
         nullable: true,
         unit: "%",
         missingSemantics: "sdc_under_5_or_not_yet_observable",
-        descriptionCs: "Podíl s pumpou + rtCGM (proxy AID) v roce Y+1 (%, jmenovatel observed_y1)",
+        descriptionCs:
+          "Podíl s pumpou + rtCGM (orientační odhad AID) v roce Y+1 (%, jmenovatel observed_y1)",
       },
     ],
   },

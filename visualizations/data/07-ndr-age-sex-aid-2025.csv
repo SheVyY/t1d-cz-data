@@ -1,22 +1,22 @@
 ﻿Část grafu,Věkové pásmo (roky),Technologie,Podíl (%),rtCGM mezi uživateli pumpy (%),Pacienti (n),Skupina,Pumpa + rtCGM (%),Pumpa celkem (%),rtCGM celkem (%)
 Podíl pacientů (%),0-19,rtCGM (v reálném čase),68.21,97.68,5193,,,,
 Podíl pacientů (%),0-19,FGM / isCGM,37.45,97.68,5193,,,,
-Podíl pacientů (%),0-19,Pumpa + rtCGM (proxy AID),54.42,97.68,5193,,,,
+Podíl pacientů (%),0-19,Pumpa + rtCGM (odhad AID),54.42,97.68,5193,,,,
 Podíl pacientů (%),20-29,rtCGM (v reálném čase),50.05,96.67,4645,,,,
 Podíl pacientů (%),20-29,FGM / isCGM,41.12,96.67,4645,,,,
-Podíl pacientů (%),20-29,Pumpa + rtCGM (proxy AID),38.71,96.67,4645,,,,
+Podíl pacientů (%),20-29,Pumpa + rtCGM (odhad AID),38.71,96.67,4645,,,,
 Podíl pacientů (%),30-39,rtCGM (v reálném čase),38.75,94.62,6142,,,,
 Podíl pacientů (%),30-39,FGM / isCGM,40.92,94.62,6142,,,,
-Podíl pacientů (%),30-39,Pumpa + rtCGM (proxy AID),29.47,94.62,6142,,,,
+Podíl pacientů (%),30-39,Pumpa + rtCGM (odhad AID),29.47,94.62,6142,,,,
 Podíl pacientů (%),40-49,rtCGM (v reálném čase),29.95,93.07,7302,,,,
 Podíl pacientů (%),40-49,FGM / isCGM,43.85,93.07,7302,,,,
-Podíl pacientů (%),40-49,Pumpa + rtCGM (proxy AID),22.27,93.07,7302,,,,
+Podíl pacientů (%),40-49,Pumpa + rtCGM (odhad AID),22.27,93.07,7302,,,,
 Podíl pacientů (%),50-59,rtCGM (v reálném čase),17.19,88.21,8359,,,,
 Podíl pacientů (%),50-59,FGM / isCGM,40.03,88.21,8359,,,,
-Podíl pacientů (%),50-59,Pumpa + rtCGM (proxy AID),12.53,88.21,8359,,,,
+Podíl pacientů (%),50-59,Pumpa + rtCGM (odhad AID),12.53,88.21,8359,,,,
 Podíl pacientů (%),60+,rtCGM (v reálném čase),3.37,76.35,36468,,,,
 Podíl pacientů (%),60+,FGM / isCGM,15.87,76.35,36468,,,,
-Podíl pacientů (%),60+,Pumpa + rtCGM (proxy AID),2.32,76.35,36468,,,,
+Podíl pacientů (%),60+,Pumpa + rtCGM (odhad AID),2.32,76.35,36468,,,,
 Pumpa + rtCGM (%),0-19,,,,2828,Muži (Pumpa + rtCGM),51.41,52.83,65.52
 Pumpa + rtCGM (%),0-19,,,,2365,Ženy (Pumpa + rtCGM),58.01,59.15,71.42
 Pumpa + rtCGM (%),20-29,,,,2556,Muži (Pumpa + rtCGM),33.41,35.09,44.68

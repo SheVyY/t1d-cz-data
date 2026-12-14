@@ -14,7 +14,7 @@
   },
   "dc:title": [
     {
-      "@value": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
+      "@value": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, 1. rok vs. na inzulinu i další rok)",
       "@language": "cs"
     },
     {
@@ -24,7 +24,7 @@
   ],
   "dc:description": [
     {
-      "@value": "Sloučené 10leté okno (2015–2024 po 5letém očistném období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes. Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i sourozenecké pohlaví jsou chráněny pod < 5 SDC.",
+      "@value": "Sloučené 10leté okno (2015–2024 po 5letém vstupním filtračním období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes. Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i druhé pohlaví ve dvojici jsou chráněny pod < 5 SDC.",
       "@language": "cs"
     },
     {
@@ -113,7 +113,7 @@
         "required": true,
         "dc:description": [
           {
-            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@value": "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
             "@language": "cs"
           },
           {
@@ -129,7 +129,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Nově zachycené osoby čistě na inzulinu v roce Y0 (u žen 20–39 zahrnuje i přechodný GDM); první záznam v registru nejdřív v roce 2015, po 5letém očistném okně 2010–2014 (NZIP 1768). Dětská tabulka t1d-ndr-onset-adoption začíná už rokem 2013, protože dítě na inzulinu z registru na roky nevypadává",
+            "@value": "Nově zachycené osoby čistě na inzulinu v roce Y0 (u žen 20–39 zahrnuje i přechodný GDM); první záznam v registru nejdřív v roce 2015, po 5letém vstupním filtračním období 2010–2014 (NZIP 1768). Dětská tabulka t1d-ndr-onset-adoption začíná už rokem 2013, protože dítě na inzulinu z registru na roky nevypadává",
             "@language": "cs"
           },
           {

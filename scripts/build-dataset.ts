@@ -162,7 +162,7 @@ async function main() {
       `  rozdělení podle pohlaví: ${a.targets} hlídaných součtů, ${a.hiddenCells} skrytých buněk, ${a.pinnedCells} skrytých jde dopočítat (žádná malá), ${a.pairsUnderMin} dvojic pod 10 osob`
     );
   }
-  console.log(`  ok (${ndr.rowsScanned.toLocaleString("cs-CZ")} paciento-roků)`);
+  console.log(`  ok (${ndr.rowsScanned.toLocaleString("cs-CZ")} osoboroků)`);
 
   console.log("[6/13] Streamuji ÚZIS NRHOSP NR-05-01 (1994–2024)…");
   const emptyTypes = { diabetesTypesMap: new Map(), diabetesTypesYears: [] as number[] };

@@ -188,7 +188,14 @@ function formatClinicSplit(totalSites, adultSites, paediatricSites, institutiona
   const splitPart = hasSplit
     ? isEn
       ? institutionalCount + " institutional, " + privateCount + " private (aggregate)"
-      : institutionalCount + " právnické osoby, " + privateCount + " soukromé praxe (souhrn)"
+      : institutionalCount +
+        " " +
+        csPlural(institutionalCount, "právnická osoba", "právnické osoby", "právnických osob") +
+        ", " +
+        privateCount +
+        " " +
+        csPlural(privateCount, "soukromá praxe", "soukromé praxe", "soukromých praxí") +
+        " (souhrn)"
     : "";
   const paedPart = isEn
     ? paediatricSites + " with pediatric diabetology"
@@ -718,7 +725,7 @@ export function buildRegionPrintModel({
     {
       heading: isEn
         ? "Technology adoption & multi-year change (" + deltaSpanLabel + ", NR-18-01)"
-        : "Přijetí technologií a víceletá změna (" + deltaSpanLabel + ", NR-18-01)",
+        : "Využívání technologií a víceletá změna (" + deltaSpanLabel + ", NR-18-01)",
       columns: isEn
         ? [
             "Cohort",

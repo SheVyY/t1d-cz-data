@@ -165,7 +165,7 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
       {
         generatedAt,
         source: srcUrl("uzis-nr-04-30"),
-        note: "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro skupinu 05 (bez neinzulinových infuzních pump a 0-Kč signálních kódů) napříč všemi 7 českými pojišťovnami. Úhrady i balení lze sčítat.",
+        note: "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro skupinu 05 (bez neinzulinových infuzních pump a nulových signálních kódů) napříč všemi 7 českými pojišťovnami. Úhrady i balení lze sčítat.",
         years: devicesByInsurer.years,
         maxMonthByYear: devicesByInsurer.maxMonthByYear,
       },
@@ -200,7 +200,7 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
       generatedAt,
       source: srcUrl("uzis-nr-04-80"),
       sources: nr80Sources,
-      note: "Celopopulační unikátní pacienti podle názvu přípravku a 10letého věku (rok_nazev_vek, bez zkreslení chybějících diagnóz): nosní glukagon Baqsimi vs. injekční GlucaGen, ultra-rychlé inzuliny Fiasp/Lyumjev a 2. generace bazálů. Nesčítejte napříč přípravky.",
+      note: "Celopopulační unikátní pacienti podle názvu přípravku a 10letého věku (rok_nazev_vek, bez zkreslení chybějících diagnóz): nosní glukagon Baqsimi vs. injekční GlucaGen, ultrarychlé inzuliny Fiasp/Lyumjev a 2. generace bazálních inzulinů. Nesčítejte napříč přípravky.",
       maxQuarterByYear: insulins.maxQuarterByYear,
     },
     insulins.byProductAge
@@ -290,22 +290,22 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
       ],
       [
         "t1d-ndr-age-sex-tech",
-        "Rozpad čistě inzulinové kohorty NDR (2018–2025) podle 6 věkových pásem a pohlaví: rtCGM, FGM, pumpa a souběh pumpa + rtCGM (proxy AID) s ochranou malých buněk (< 5).",
+        "Členění čistě inzulinové kohorty NDR (2018–2025) podle 6 věkových pásem a pohlaví: rtCGM, FGM, pumpa a souběh pumpa + rtCGM (orientační odhad AID) s ochranou malých buněk (< 5).",
         ndr.byAgeSexTech,
       ],
       [
         "t1d-ndr-pediatric-age-bands",
-        "Jemný dětský rozpad čistě inzulinové kohorty NDR (2015–2025) na 5letá věková pásma 0–4, 5–9, 10–14 a 15–19 let podle pohlaví s plnou < 5 SDC ochranou včetně křížové ochrany vůči součtu 0–19.",
+        "Členění dětské čistě inzulinové kohorty NDR (2015–2025) na 5letá věková pásma 0–4, 5–9, 10–14 a 15–19 let podle pohlaví s plnou < 5 SDC ochranou včetně křížové ochrany vůči součtu 0–19.",
         ndr.byPediatricAgeBand,
       ],
       [
         "t1d-ndr-onset-by-age",
-        "Věkové rozdělení prvního záznamu v NDR (5letá pásma 0–59 let, okno 2015–2024 po 5letém washout okně 2010–2014) s oddělením trvale čistě inzulinových pacientů (Y0 + Y+1) pro odfiltrování přechodného GDM, s ochranou < 5 SDC.",
+        "Věkové rozdělení prvního záznamu v NDR (5letá pásma 0–59 let, okno 2015–2024 po 5letém vstupním filtračním období 2010–2014) s oddělením trvale čistě inzulinových pacientů (Y0 + Y+1) pro odfiltrování přechodného GDM, s ochranou < 5 SDC.",
         ndr.onsetByAge,
       ],
       [
         "t1d-ndr-onset-adoption",
-        "Rychlost nasazení senzoru, pumpy a kombinace pumpa + rtCGM (proxy AID) v roce záchytu Y0 a v roce Y+1 u nově zachycených dětí 0–19 let čistě na inzulinu (washout 2010–2012, ochrana < 5 SDC).",
+        "Rychlost nasazení senzoru, pumpy a kombinace pumpa + rtCGM (orientační odhad AID) v roce záchytu Y0 a v roce Y+1 u nově zachycených dětí 0–19 let čistě na inzulinu (vstupní filtrační období 2010–2012, ochrana < 5 SDC).",
         ndr.youthOnsetByYear,
       ],
       [
@@ -315,7 +315,7 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
       ],
       [
         "t1d-ndr-adjunct-therapy",
-        "Longitudinální přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA, ostatní A10B) u pacientů na inzulinu, kteří v NR-18-01 zahájili čistě inzulinovou léčbou (2015–2025, 5 věkových pásem, vč. před-2017 ATC kódů A10BX* a fixních kombinací A10BD*/A10AE5*, ochrana < 5 SDC).",
+        "Longitudinální přídatná neinzulinová léčba (metformin, SGLT2i, GLP-1 RA, ostatní A10B) u pacientů na inzulinu, kteří v NR-18-01 zahájili čistě inzulinovou léčbou (2015–2025, 5 věkových pásem, vč. kódů ATC před rokem 2017 A10BX* a fixních kombinací A10BD*/A10AE5*, ochrana < 5 SDC).",
         ndr.adjunctTherapy,
       ],
       [

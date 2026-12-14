@@ -128,7 +128,7 @@ export function buildTableCitations(
 
   const apa = isEn
     ? `Hozák, S. (${year}). t1d-cz-data: ${title} (${id}${timePart}; Version ${effectiveVersion}, snapshot ${effectiveSnapshot}) [Data set]. Retrieved ${todayText}, from ${csvUrl} (CC BY 4.0${srcEn}).`
-    : `Hozák, S. (${year}). t1d-cz-data: ${title} (${id}${timePart}; verze ${effectiveVersion}, snímek ${effectiveSnapshot}) [datová sada]. Získáno ${todayText} z ${csvUrl} (CC BY 4.0${srcCs}).`;
+    : `Hozák, S. (${year}). t1d-cz-data: ${title} (${id}${timePart}; verze ${effectiveVersion}, stav dat ${effectiveSnapshot}) [datová sada]. Získáno ${todayText} z ${csvUrl} (CC BY 4.0${srcCs}).`;
 
   const timeParen = entry.timeRange ? ` (${entry.timeRange})` : "";
   const bibNote = isEn
@@ -504,7 +504,7 @@ const TABLE_KEYWORDS = new Map([
   ],
   [
     "t1d-cds-networks-by-region",
-    "cds centra center centers clinic clinics podiatrie podiatry edukace education psychologie psychology nutrice nutrition site networks kraj region",
+    "cds centra center centers clinic clinics podiatrie podiatry edukace education psychologie psychology vyziva nutricni nutrition site networks kraj region",
   ],
   [
     "t1d-device-commuting-by-district",

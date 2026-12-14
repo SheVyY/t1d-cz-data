@@ -99,7 +99,7 @@ Všechny příspěvky procházejí automatickou kontrolou v CI a ručním schvá
 
 1. **Vždy přes vlastní větev a Pull Request:** přímé pushe do `main` blokuje lokální hook `.githooks/pre-push` i pravidla větve na GitHubu. Používejte názvy větví `feat/...`, `fix/...`, `docs/...` nebo `data/...`.
 2. **Bezpečný běh pro forky:** automatizované testy pro externí PR běží pouze s oprávněním `read`, bez přístupu k tajemstvím a s povinným zamčením GitHub Actions na 40znakové SHA.
-3. **Pouze oficiální české veřejné zdroje:** do `sources.json` a HTTPS allowlistu v `src/safe-fetch.ts` patří výhradně oficiální domény českých orgánů a pojišťoven (`datanzis.uzis.gov.cz`, `data.mzcr.cz`, `data.csu.gov.cz`, `www.vzp.cz`, `media.vzpstatic.cz`, `opendata.sukl.gov.cz`).
+3. **Pouze oficiální české veřejné zdroje:** do `sources.json` a seznamu povolených HTTPS domén v `src/safe-fetch.ts` patří výhradně oficiální domény českých orgánů a pojišťoven (`datanzis.uzis.gov.cz`, `data.mzcr.cz`, `data.csu.gov.cz`, `www.vzp.cz`, `media.vzpstatic.cz`, `opendata.sukl.gov.cz`).
 4. **Šetrné stahování:** každý nový zdroj musí mít definovanou `fetchPolicy` (`immutable`, `yearly`, `quarterly`, nebo `monthly`), podporovat podmíněné hlavičky (`ETag` / `If-Modified-Since`) a držet prodlevu mezi požadavky.
 5. **Žádná surová data ani osobní údaje v Gitu:** stažené `.csv.gz`, `.xlsx` a lokální SQLite patří výhradně do `.local/` (v `.gitignore`). CI při každém PR spouští `gitleaks`, `actionlint`, `zizmor`, `frictionless`, CodeQL SAST i `tests/quality/data-quality.test.ts` (kontrola ochrany soukromí a `< 5` SDC). Přehled rozdělení sady najdete v [`tests/README.md`](./tests/README.md).
 6. **Metodická a ediční pravidla:**

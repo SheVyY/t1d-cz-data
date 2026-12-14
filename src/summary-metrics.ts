@@ -145,13 +145,13 @@ function classifySdcModeCs(spec: DatasetSpec): string {
   if (spec.name === "t1d-clinics-sites") return "Institucionální (GDPR čl. 6/1f)";
   if (spec.name === "t1d-diabetes-types-overview") return "NR-04-77 + NR-05-01 (< 5 SDC)";
   if (spec.name.startsWith("t1d-procedures-") || spec.name === "t1d-patients-by-specialty") {
-    return "Předagregováno ÚZIS NR-04 (< 5 SDC)";
+    return "Agregováno v ÚZIS NR-04 (< 5 SDC)";
   }
-  if (spec.name === "t1d-devices-by-insurer") return "Předagregováno ÚZIS NR-04 (balení a Kč)";
+  if (spec.name === "t1d-devices-by-insurer") return "Agregováno v ÚZIS NR-04 (balení a Kč)";
   if (spec.name.startsWith("vzp-")) return "Katalog VZP (bez os. údajů)";
   // The six pass-through tables are the only ones that republish ÚZIS cells of 1–4.
   if (spec.name.startsWith("t1d-devices-") || spec.name.startsWith("t1d-insulins-")) {
-    return "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)";
+    return "Agregováno v ÚZIS NR-04 (včetně buněk 1–4)";
   }
   if (spec.name === "t1d-cds-networks-by-region") return "Součty pracovišť NRPZS + ČDS";
   if (spec.name.startsWith("t1d-clinics-")) return "Součty pracovišť NRPZS";
@@ -297,7 +297,7 @@ export async function collectSummaryMetrics(rootDir: string): Promise<SummaryMet
     const rows = await readProcessedRows(outDir, spec.name);
     rowsByDataset.set(spec.name, rows);
     const [yMin, yMax] = minMaxYears(rows);
-    let timeRange = "aktuální snímek";
+    let timeRange = "aktuální stav";
     if (yMin !== null && yMax !== null) {
       timeRange = yMin === yMax ? `${yMax}` : `${yMin}–${yMax}`;
     } else if (spec.name === "vzp-reimbursement-changelog") {

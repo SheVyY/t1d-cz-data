@@ -14,7 +14,7 @@
   },
   "dc:title": [
     {
-      "@value": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)",
+      "@value": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez a meziroční návaznost)",
       "@language": "cs"
     },
     {
@@ -24,7 +24,7 @@
   ],
   "dc:description": [
     {
-      "@value": "Sledování unikátních pojištěnců čistě na inzulinu (A10A bez A10B) ve věku 14–25 let napříč roky rozdělené podle pohlaví (all / male / female): podíl senzorů a pump, skutečný výpadek z NDR a ztráta senzoru v následujícím roce. Přítomnost v následujícím roce se ověřuje vůči celému NDR (přidání metforminu není započteno jako výpadek) a nezahrnuje zemřelé (rok_umrti). Pohlaví male odděluje zkreslení těhotenským diabetem (GDM).",
+      "@value": "Sledování unikátních pojištěnců čistě na inzulinu (A10A bez A10B) ve věku 14–25 let napříč roky rozdělené podle pohlaví (all / male / female): podíl senzorů a pump, skutečný výpadek z NDR a rok bez hrazeného senzoru v následujícím roce. Přítomnost v následujícím roce se ověřuje vůči celému NDR (přidání metforminu není započteno jako výpadek) a nezahrnuje zemřelé (rok_umrti). Pohlaví male odděluje zkreslení těhotenským diabetem (GDM).",
       "@language": "cs"
     },
     {
@@ -112,7 +112,7 @@
         "required": true,
         "dc:description": [
           {
-            "@value": "Počet paciento-roků čistě na inzulinu v daném věku",
+            "@value": "Počet osoboroků čistě na inzulinu v daném věku",
             "@language": "cs"
           },
           {
@@ -128,7 +128,7 @@
         "required": true,
         "dc:description": [
           {
-            "@value": "Paciento-roky s inzulinovou pumpou",
+            "@value": "Osoboroky s inzulinovou pumpou",
             "@language": "cs"
           },
           {
@@ -144,7 +144,7 @@
         "required": true,
         "dc:description": [
           {
-            "@value": "Paciento-roky se senzorem CGM/FGM",
+            "@value": "Osoboroky se senzorem CGM/FGM",
             "@language": "cs"
           },
           {

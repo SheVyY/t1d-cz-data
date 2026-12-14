@@ -216,7 +216,7 @@ export const HOSPITALIZATION_SCHEMAS: readonly DatasetSpec[] = [
     descriptionEn:
       "16-year series of acute inpatient hospitalization episodes by 4-character primary ICD-10 subcode E10.0 to E10.9 from UZIS CR NRHZS (NR-04-40, CZ-DRG methodology, 2010 to 2025), separating diabetic ketoacidosis (E10.1 DKA), coma (E10.0), organ complications (E10.2 to E10.5), and uncomplicated stays (E10.9) by 4 age bands, sex, and surgery under < 5 SDC. Counts acute episodes rather than unique patients and cannot separate onset DKA from recurrent DKA.",
     methodologyNoteCs:
-      "Jde o počty akutních hospitalizačních případů (nikoliv unikátních osob; neobsahuje následnou/dlouhodobou péči ani samoplátce). Bez vazby na id_pacient neoddělí DKA při prvním záchytu (manifestaci) od opakované DKA u již známého T1D. Všechny malé buňky (1–4), doplňky, sourozenecké pohlaví i sekundární buňky napříč věkovými pásmy a podkódy jsou chráněny pod < 5 SDC.",
+      "Jde o počty akutních hospitalizačních případů (nikoliv unikátních osob; neobsahuje následnou/dlouhodobou péči ani samoplátce). Bez vazby na id_pacient neoddělí DKA při prvním záchytu (manifestaci) od opakované DKA u již známého T1D. Všechny malé buňky (1–4), doplňky, druhé pohlaví ve dvojici i sekundární buňky napříč věkovými pásmy a podkódy jsou chráněny pod < 5 SDC.",
     sourceIds: ["uzis-nr-04-40"],
     primaryKey: ["year", "icd10_code"],
     fields: [
@@ -235,7 +235,7 @@ export const HOSPITALIZATION_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "suppression_flag",
         type: "string",
-        descriptionCs: "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+        descriptionCs: "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
       },
       {
         name: "total_cases",

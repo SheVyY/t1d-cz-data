@@ -1,5 +1,5 @@
 {
-  "columns": ["Skupina", "Předepisující pracoviště", "Podíl (%)", "Pojištěnec-měsíce"],
+  "columns": ["Skupina", "Předepisující pracoviště", "Podíl (%)", "Osoboměsíce"],
   "numeric": [false, false, true, true],
   "rows": [
     ["Pumpy, děti 0–19", "Poskytovatel s centrem ČDS", "90,5", "939"],

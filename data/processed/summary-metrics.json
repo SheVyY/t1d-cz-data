@@ -84,7 +84,7 @@
       "name": "t1d-ndr-by-district",
       "section": "1",
       "excelSheetName": "1.3 NDR 77 okresů",
-      "titleCs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1)",
+      "titleCs": "ÚZIS NDR NR-18-01: Okresní přehled využívání CGM a pump (77 okresů LAU-1)",
       "titleEn": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression",
       "descriptionEn": "District-level reimbursed CGM/FGM sensor and insulin pump adoption with 95% Wilson confidence intervals across all 77 Czech LAU-1 districts for the latest closed NDR year from UZIS CR NR-18-01 (youth_0_19_insulin_only and insulin_only_all). Excludes unknown residence CZ0999 and applies primary, complementary, and secondary small-cell statistical disclosure control (< 5 SDC).",
       "rowCount": 154,
@@ -99,7 +99,7 @@
       "name": "t1d-ndr-transition",
       "section": "1",
       "excelSheetName": "1.4 Přechod 14-25 let",
-      "titleCs": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)",
+      "titleCs": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez a meziroční návaznost)",
       "titleEn": "UZIS NDR NR-18-01: Pediatric-to-Adult Transition (Ages 14–25, Cross-Sectional & 1-Year Follow-Up)",
       "descriptionEn": "Cross-sectional and 1-year follow-up pediatric-to-adult transition analysis for insulin-only patients aged 14 to 25 years from UZIS CR NR-18-01 stratified by sex (all, male, female). Tracks reimbursed sensor and pump shares in patient-years, year-over-year care gaps in NDR (checked against the full register, excluding deaths), and next-year loss of reimbursed sensors under < 5 SDC.",
       "rowCount": 36,
@@ -129,7 +129,7 @@
       "name": "t1d-ndr-age-sex-tech",
       "section": "1",
       "excelSheetName": "1.6 Věk, pohlaví, AID",
-      "titleCs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)",
+      "titleCs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM jako odhad AID) podle věkových pásem a pohlaví (2018–2025)",
       "titleEn": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025)",
       "descriptionEn": "Insulin-only NDR cohort (WHO ATC A10A without A10B or GLP-1 RA) stratified into 6 age bands (0-19 through 60+) and 3 sex strata (all, male, female) from UZIS CR NR-18-01 (2018 to 2025). Tracks the migration from FGM to rtCGM and concurrent pump plus rtCGM use (automated insulin delivery / AID proxy) under < 5 SDC; use sex = male for ages 20 to 39 comparisons free of gestational diabetes bias.",
       "rowCount": 144,
@@ -144,7 +144,7 @@
       "name": "t1d-ndr-pediatric-age-bands",
       "section": "1",
       "excelSheetName": "1.7 Děti, 5letá pásma",
-      "titleCs": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
+      "titleCs": "ÚZIS NDR NR-18-01: Děti 0–19 let v 5letých pásmech (0–4, 5–9, 10–14 a 15–19 let) podle pohlaví (2015–2025)",
       "titleEn": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025)",
       "descriptionEn": "Breakdown of the primary pediatric insulin-only NDR cohort (youth_0_19_insulin_only) into four 5-year age bands (0-4 preschool, 5-9 primary, 10-14 lower secondary, 15-19 upper secondary) by sex from UZIS CR NR-18-01 (2015 to 2025), tracking sensors, rtCGM, FGM, insulin pumps, and pump + rtCGM (AID proxy) under < 5 SDC.",
       "rowCount": 132,
@@ -159,7 +159,7 @@
       "name": "t1d-ndr-onset-by-age",
       "section": "1",
       "excelSheetName": "1.8 Záchyt podle věku",
-      "titleCs": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
+      "titleCs": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, 1. rok vs. na inzulinu i další rok)",
       "titleEn": "UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1)",
       "descriptionEn": "Pooled 10-year first-record window (2015 to 2024 after a 5-year washout 2010 to 2014 per NZIP 1768) showing age distribution at first insulin-only NDR record across twelve 5-year bands (0-4 through 55-59) by sex from UZIS CR NR-18-01. Separates initial Y0 entries from persistent Y0+Y+1 insulin-only patients to filter out transient gestational diabetes among women aged 25 to 39 under < 5 SDC.",
       "rowCount": 36,
@@ -174,7 +174,7 @@
       "name": "t1d-ndr-onset-adoption",
       "section": "1",
       "excelSheetName": "1.9 První rok záchytu",
-      "titleCs": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a proxy AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
+      "titleCs": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a orientačního odhadu AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
       "titleEn": "UZIS NDR NR-18-01: Sensor, Pump & AID-Proxy Adoption in Calendar Year of First NDR Record (Youth 0–19, 2013–2025)",
       "descriptionEn": "First-year (Y0) and next-year (Y+1) sensor, rtCGM, insulin pump, and pump + rtCGM (AID proxy) adoption among newly recorded insulin-only children and adolescents aged 0 to 19 years from UZIS CR NR-18-01 (2013 to 2025 after a 3-year washout 2010 to 2012). Y+1 columns are empty for 2025 (not yet observable), 2022 likely includes newly insured children entering Czech statutory coverage, and small cells are protected under < 5 SDC.",
       "rowCount": 13,
@@ -315,7 +315,7 @@
       "name": "t1d-ndr-mortality-smr",
       "section": "1",
       "excelSheetName": "1.18 Nadúmrtnost SMR",
-      "titleCs": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025)",
+      "titleCs": "ÚZIS NDR + ČSÚ OBY04BCR: Poměr úmrtnosti (SMR) standardizovaný podle věku a pohlaví u přísné kohorty jen na inzulinu (2015–2025)",
       "titleEn": "UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025)",
       "descriptionEn": "Annual all-cause mortality of the strict insulin-only NDR cohort compared against expected deaths from official CZSO OBY04BCR Czech life tables (indirect age- and sex-standardized mortality ratio SMR = O/E with 95% Byar Poisson CIs across all, 0-39, 40-59, and 60+ by sex, 2015 to 2025). Subject to two opposing biases (NR-18-01 death-year under-capture vs. immortal-time exclusion of later non-insulin users), so do not read years as a direct trend; protected under < 5 SDC.",
       "rowCount": 132,
@@ -397,7 +397,7 @@
       "rowCount": 228,
       "timeRange": "2021–2025",
       "timeRangeEn": "2021–2025",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (< 5 SDC)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-77"
       ]
@@ -428,7 +428,7 @@
       "rowCount": 70,
       "timeRange": "2021–2025",
       "timeRangeEn": "2021–2025",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (< 5 SDC)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-78"
       ]
@@ -458,7 +458,7 @@
       "rowCount": 449,
       "timeRange": "2010–2025",
       "timeRangeEn": "2010–2025",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (< 5 SDC)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-79",
         "uzis-nr-04-79-2020",
@@ -536,7 +536,7 @@
       "rowCount": 252,
       "timeRange": "2021–2025",
       "timeRangeEn": "2021–2025",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (balení a Kč)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (balení a Kč)",
       "sourceIds": [
         "uzis-nr-04-30",
         "vzp-pzt-poukaz",
@@ -556,7 +556,7 @@
       "rowCount": 7137,
       "timeRange": "2024–2026",
       "timeRangeEn": "2024–2026",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-82",
         "uzis-nr-04-82-2024",
@@ -575,7 +575,7 @@
       "rowCount": 7605,
       "timeRange": "2024–2026",
       "timeRangeEn": "2024–2026",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-82",
         "uzis-nr-04-82-2024",
@@ -594,7 +594,7 @@
       "rowCount": 10935,
       "timeRange": "2024–2026",
       "timeRangeEn": "2024–2026",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-82",
         "uzis-nr-04-82-2024",
@@ -613,7 +613,7 @@
       "rowCount": 503,
       "timeRange": "2021–2026",
       "timeRangeEn": "2021–2026",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-30",
         "uzis-nr-04-68",
@@ -634,7 +634,7 @@
       "rowCount": 1111,
       "timeRange": "2024–2026",
       "timeRangeEn": "2024–2026",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-80",
         "uzis-nr-04-80-2024"
@@ -650,7 +650,7 @@
       "rowCount": 415,
       "timeRange": "2024–2026",
       "timeRangeEn": "2024–2026",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-80",
         "uzis-nr-04-80-2024"
@@ -666,7 +666,7 @@
       "rowCount": 944,
       "timeRange": "2024–2026",
       "timeRangeEn": "2024–2026",
-      "sdcModeCs": "Předagregováno ÚZIS NR-04 (včetně buněk 1–4)",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (včetně buněk 1–4)",
       "sourceIds": [
         "uzis-nr-04-80",
         "uzis-nr-04-80-2024"
@@ -680,7 +680,7 @@
       "titleEn": "UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region",
       "descriptionEn": "Counts of unique registered care sites offering adult or pediatric endocrinology and diabetology across all 14 Czech NUTS-3 regions from UZIS CR NRPZS (NR-01-06), excluding pharmacies, standalone labs, spas, long-term care, and physiotherapy. Counts registered care sites rather than full-time equivalent (FTE) capacity or insurer contracts; adult + pediatric minus both equals total_sites.",
       "rowCount": 14,
-      "timeRange": "aktuální snímek",
+      "timeRange": "aktuální stav",
       "timeRangeEn": "current snapshot",
       "sdcModeCs": "Součty pracovišť NRPZS",
       "sourceIds": [
@@ -696,7 +696,7 @@
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Sites Across All 77 Czech Districts (LAU-1)",
       "descriptionEn": "Counts of unique registered adult and pediatric diabetology care sites across all 77 official Czech LAU-1 districts from UZIS CR NRPZS (NR-01-06), joinable 1:1 to t1d-ndr-by-district via district_code. A zero in paediatric_diabetology_sites does not imply absence of pediatric care because some centers are registered under general pediatrics plus diabetology and families commute to regional centers.",
       "rowCount": 77,
-      "timeRange": "aktuální snímek",
+      "timeRange": "aktuální stav",
       "timeRangeEn": "current snapshot",
       "sdcModeCs": "Součty pracovišť NRPZS",
       "sourceIds": [
@@ -711,7 +711,7 @@
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
       "descriptionEn": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
       "rowCount": 593,
-      "timeRange": "aktuální snímek",
+      "timeRange": "aktuální stav",
       "timeRangeEn": "current snapshot",
       "sdcModeCs": "Institucionální (GDPR čl. 6/1f)",
       "sourceIds": [
@@ -788,7 +788,7 @@
       "titleEn": "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region",
       "descriptionEn": "Regional counts across all 14 Czech NUTS-3 regions of the five specialized care networks guaranteed by the Czech Diabetes Society (CDS) matched to UZIS CR NRPZS (NR-01-06): accredited Diabetes Centers (20 adult and 6 tertiary pediatric VSPC), podiatry clinics (45), education sites (46), psychology support sites (29, including 7 pediatric), and extended dietitian clinics (11, joint CDS and VZP CR program).",
       "rowCount": 14,
-      "timeRange": "aktuální snímek",
+      "timeRange": "aktuální stav",
       "timeRangeEn": "current snapshot",
       "sdcModeCs": "Součty pracovišť NRPZS + ČDS",
       "sourceIds": [

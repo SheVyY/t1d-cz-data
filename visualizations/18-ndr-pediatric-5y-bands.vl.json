@@ -8,7 +8,7 @@
     ],
     "anchor": "start"
   },
-  "description": "Jedenáctiletý vývoj adopce inzulinových pump a průběžných senzorů rtCGM v jemných 5letých dětských pásmech (0–4, 5–9, 10–14 a 15–19 let, čistě na inzulinu, ÚZIS NDR NR-18-01): u předškolních dětí 0–4 let vzrostl podíl pump z 15,4 % v roce 2015 na 73,7 % v roce 2025, čímž výrazně předstihly dospívající 15–19 let (50,5 %). U rtCGM jsou roky 2018–2019 u mladších pásem částečně skryty pod SDC < 5.",
+  "description": "Jedenáctiletý vývoj využívání inzulinových pump a průběžných senzorů rtCGM v 5letých dětských pásmech (0–4, 5–9, 10–14 a 15–19 let, čistě na inzulinu, ÚZIS NDR NR-18-01): u předškolních dětí 0–4 let vzrostl podíl pump z 15,4 % v roce 2015 na 73,7 % v roce 2025, čímž výrazně předstihly dospívající 15–19 let (50,5 %). U rtCGM jsou roky 2018–2019 u mladších pásem částečně skryty pod SDC < 5.",
   "data": {
     "url": "../data/processed/t1d-ndr-pediatric-age-bands.csv",
     "format": {

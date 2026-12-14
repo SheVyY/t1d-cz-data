@@ -83,7 +83,7 @@ export const PROCEDURES_OVERVIEW_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NRHZS + NRHOSP: Cross-Register Comparison of All ICD-10 Diabetes Types (E10–E14, O24, P70; 2021–2025)",
     descriptionCs:
-      "Roční přehled všech 7 diabetických kategorií MKN-10 (E10 T1D, E11 T2D, E12 podvýživový, E13 jiný určený včetně typu 3c/CFRD/PTDM/části MODY, E14 neurčený, O24 těhotenský a P70 novorozenecký) v ambulantních výkonech (NR-04-77) a hospitalizacích (NR-05-01).",
+      "Roční přehled všech 7 diabetických kategorií MKN-10 (E10 T1D, E11 T2D, E12 spojený s podvýživou, E13 jiný určený včetně typu 3c/CFRD/PTDM/části MODY, E14 neurčený, O24 těhotenský a P70 novorozenecký) v ambulantních výkonech (NR-04-77) a hospitalizacích (NR-05-01).",
     descriptionEn:
       "Cross-register annual comparison of all 7 three-character ICD-10 diabetes categories (E10 type 1, E11 type 2, E12 malnutrition-related, E13 other specified including type 3c/CFRD/PTDM/part of MODY, E14 unspecified, O24 pregnancy, and P70 neonatal) combining UZIS CR outpatient procedures (NR-04-77) and inpatient hospitalizations (NR-05-01, 2021 to 2025) under < 5 SDC. Never sum outpatient procedure columns across codes.",
     methodologyNoteCs:

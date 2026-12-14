@@ -62,7 +62,7 @@ export type InsulinProductClass =
 export const INSULIN_PRODUCT_CLASS_LABELS_CS: Record<InsulinProductClass, string> = {
   glucagon_nasal: "Nosní záchranný glukagon (Baqsimi, H04AA01)",
   glucagon_injectable: "Injekční záchranný glukagon (GlucaGen HypoKit aj., H04AA01)",
-  ultrarapid_bolus: "Ultra-rychlá prandiální analoga 2. generace (Fiasp, Lyumjev)",
+  ultrarapid_bolus: "Ultrarychlá prandiální analoga 2. generace (Fiasp, Lyumjev)",
   standard_rapid_bolus: "Standardní rychlá prandiální analoga (NovoRapid, Humalog, Apidra aj.)",
   second_gen_basal: "Bazální analoga 2. generace (Toujeo U300, Tresiba, Awiqli)",
   first_gen_basal: "Bazální analoga 1. generace (Lantus, Abasaglar, Levemir, Semglee)",

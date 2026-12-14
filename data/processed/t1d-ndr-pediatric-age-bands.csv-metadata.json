@@ -14,7 +14,7 @@
   },
   "dc:title": [
     {
-      "@value": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
+      "@value": "ÚZIS NDR NR-18-01: Děti 0–19 let v 5letých pásmech (0–4, 5–9, 10–14 a 15–19 let) podle pohlaví (2015–2025)",
       "@language": "cs"
     },
     {
@@ -24,7 +24,7 @@
   ],
   "dc:description": [
     {
-      "@value": "Rozpad primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, sourozenecké pohlaví i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s neprůhledným příznakem suppression_flag.",
+      "@value": "Členění primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, druhé pohlaví ve dvojici i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s jednotným příznakem suppression_flag.",
       "@language": "cs"
     },
     {
@@ -113,7 +113,7 @@
         "required": true,
         "dc:description": [
           {
-            "@value": "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+            "@value": "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
             "@language": "cs"
           },
           {
@@ -209,7 +209,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Děti s pumpou a rtCGM (proxy AID)",
+            "@value": "Děti s pumpou a rtCGM (orientační odhad AID)",
             "@language": "cs"
           },
           {
@@ -289,7 +289,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Podíl s pumpou + rtCGM (proxy AID, %)",
+            "@value": "Podíl s pumpou + rtCGM (orientační odhad AID, %)",
             "@language": "cs"
           },
           {

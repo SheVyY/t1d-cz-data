@@ -57,7 +57,7 @@ export function renderPrescribingSection(
   return [
     `### Kde se předepisují pumpy a CGM u diagnózy E10 (${year}, ÚZIS NR-04-68)`,
     "",
-    `Tabulky \`t1d-device-prescribing-by-region\` a \`t1d-device-prescribing-by-site-type\` sčítají poukazy s diagnózou E10 podle kraje předepisujícího poskytovatele a podle typu pracoviště. Hodnoty níže jsou **průměrný počet pojištěnců za měsíc** v roce ${year} (pojištěnec-měsíce / 12); jeden člověk se počítá v každém měsíci, kdy dostal prostředek, a s více kódy v jednom měsíci i víckrát, takže nejde o počet lidí za rok. Kraj je kraj předepisujícího, ne bydliště pacienta. Řádky pod 5 pojištěnci u jednoho kódu v nejsilnějším měsíci nebo pod 3 předepisujícími poskytovateli jsou skryty spolu s doplňkovou ochranou. Kraje jsou seřazeny podle kódu NUTS-3.`,
+    `Tabulky \`t1d-device-prescribing-by-region\` a \`t1d-device-prescribing-by-site-type\` sčítají poukazy s diagnózou E10 podle kraje předepisujícího poskytovatele a podle typu pracoviště. Hodnoty níže jsou **průměrný počet pojištěnců za měsíc** v roce ${year} (osoboměsíce / 12); jeden člověk se počítá v každém měsíci, kdy dostal prostředek, a s více kódy v jednom měsíci i víckrát, takže nejde o počet lidí za rok. Kraj je kraj předepisujícího, ne bydliště pacienta. Řádky pod 5 pojištěnci u jednoho kódu v nejsilnějším měsíci nebo pod 3 předepisujícími poskytovateli jsou skryty spolu s doplňkovou ochranou. Kraje jsou seřazeny podle kódu NUTS-3.`,
     "",
     `| Kraj předepisujícího ${header}`,
     `| --- ${align}`,
@@ -66,7 +66,7 @@ export function renderPrescribingSection(
         `| ${name.get(code)} | ${regionMaps.map((m) => cell(m.get(code), meanOf, 1)).join(" | ")} |`
     ),
     "",
-    `Celostátně podle typu pracoviště (\`cds_centre\` = pracoviště poskytovatele, který provozuje centrum ČDS; jedno IČO může mít i další ambulance). Poslední dva sloupce jsou pojištěnec-měsíce u samotných inzulinových pump, tedy přibližně počet vydaných pump za rok:`,
+    `Celostátně podle typu pracoviště (\`cds_centre\` = pracoviště poskytovatele, který provozuje centrum ČDS; jedno IČO může mít i další ambulance). Poslední dva sloupce jsou osoboměsíce u samotných inzulinových pump, tedy přibližně počet vydaných pump za rok:`,
     "",
     `| Typ pracoviště ${header} Pumpy 0–19 | Pumpy 20+ |`,
     `| --- ${align} ---: | ---: |`,

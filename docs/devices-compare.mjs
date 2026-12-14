@@ -258,7 +258,7 @@ function describeReimbursement(row, isEn) {
           : "2.–4. rok: " + fmtCzk(row.reimbursement_tier2_czk, locale) + "/rok"
         : isEn
           ? "tier 2: " + fmtCzk(row.reimbursement_tier2_czk, locale)
-          : "2. stupeň úhrady: " + fmtCzk(row.reimbursement_tier2_czk, locale);
+          : "2. pásmo úhrady: " + fmtCzk(row.reimbursement_tier2_czk, locale);
     parts.push(tierLabel);
   }
   return parts.join(" · ");

@@ -27,7 +27,7 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "suppression_flag",
         type: "string",
-        descriptionCs: "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+        descriptionCs: "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
       },
       {
         name: "intensive_cases",
@@ -180,7 +180,7 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "suppression_flag",
         type: "string",
-        descriptionCs: "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+        descriptionCs: "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
       },
       {
         name: "acute_cases",
@@ -300,7 +300,7 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
     descriptionEn:
       "16-year series of acute inpatient hospitalization episodes in pregnancy, delivery, and puerperium by 4-character primary ICD-10 subcode O24.0 to O24.9 from UZIS CR NRHZS (NR-04-40, 2010 to 2025), separating pre-existing type 1 diabetes (O24.0), pre-existing type 2 diabetes (O24.1), and gestational diabetes (O24.4) by maternal age (< 30 vs. 30+) and surgical procedures under < 5 SDC.",
     methodologyNoteCs:
-      "Otevřený registr rodiček NR-12-16 uvádí pouze binární příznak diabetu bez rozlišení typu; 4znaková sada NR-04-40 odděluje O24.0 od O24.4 na úrovni hospitalizačních případů s hlavní diagnózou O24 (při samotném porodu bývá jako hlavní diagnóza často vykázána porodnická diagnóza O80–O84). Všechny malé buňky (1–4), doplňky, sekundární a holubníkové (pigeonhole) součty i roční podíly v letech se skrytým podkódem jsou chráněny pod < 5 SDC.",
+      "Otevřený registr rodiček NR-12-16 uvádí pouze binární příznak diabetu bez rozlišení typu; 4znaková sada NR-04-40 odděluje O24.0 od O24.4 na úrovni hospitalizačních případů s hlavní diagnózou O24 (při samotném porodu bývá jako hlavní diagnóza často vykázána porodnická diagnóza O80–O84). Všechny malé buňky (1–4), doplňky, sekundární potlačení i ochrana proti dopočtu ze součtu skrytých podkódů a roční podíly v letech se skrytým podkódem jsou chráněny pod < 5 SDC.",
     sourceIds: ["uzis-nr-04-40"],
     primaryKey: ["year", "icd10_code"],
     fields: [
@@ -319,7 +319,7 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "suppression_flag",
         type: "string",
-        descriptionCs: "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+        descriptionCs: "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
       },
       {
         name: "total_cases",

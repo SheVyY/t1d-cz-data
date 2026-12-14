@@ -20,7 +20,7 @@ insulin_group,glucagon,Glukagon (H04AA01),Glucagon (H04AA01)
 insulin_group,other_insulin,Ostatní inzuliny (A10A),Other insulins (A10A)
 insulin_product_class,glucagon_nasal,"Nosní záchranný glukagon (Baqsimi, H04AA01)","Rescue nasal glucagon (Baqsimi, H04AA01)"
 insulin_product_class,glucagon_injectable,"Injekční záchranný glukagon (GlucaGen HypoKit aj., H04AA01)","Rescue injectable glucagon (GlucaGen HypoKit and others, H04AA01)"
-insulin_product_class,ultrarapid_bolus,"Ultra-rychlá prandiální analoga 2. generace (Fiasp, Lyumjev)","Second-generation ultra-rapid prandial insulin analogs (Fiasp, Lyumjev)"
+insulin_product_class,ultrarapid_bolus,"Ultrarychlá prandiální analoga 2. generace (Fiasp, Lyumjev)","Second-generation ultra-rapid prandial insulin analogs (Fiasp, Lyumjev)"
 insulin_product_class,standard_rapid_bolus,"Standardní rychlá prandiální analoga (NovoRapid, Humalog, Apidra aj.)","Standard rapid-acting prandial insulin analogs (NovoRapid, Humalog, Apidra, and others)"
 insulin_product_class,second_gen_basal,"Bazální analoga 2. generace (Toujeo U300, Tresiba, Awiqli)","Second-generation basal insulin analogs (Toujeo U300, Tresiba, Awiqli)"
 insulin_product_class,first_gen_basal,"Bazální analoga 1. generace (Lantus, Abasaglar, Levemir, Semglee)","First-generation basal insulin analogs (Lantus, Abasaglar, Levemir, Semglee)"
@@ -189,16 +189,16 @@ prescribing_site_type,other,Ostatní odbornosti mimo poskytovatele center ČDS,O
 e10_specialty_group,core_diabetes,"Diabetologie, endokrinologie, interna a ambulantní pediatrie","Diabetology, endocrinology, internal medicine, and outpatient pediatrics"
 e10_specialty_group,primary_care,Primární péče (všeobecní praktici a PLDD),Primary care (general practitioners and pediatric primary care)
 e10_specialty_group,screening_complications,"Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)","Screening and treatment of organ complications (ophthalmology, vascular, nephrology, neurology)"
-e10_specialty_group,multidisciplinary,"Psychologie, nutrice, gynekologie, klinická farmacie a fyzioterapie","Psychology, nutrition therapy, gynecology, clinical pharmacy, and physiotherapy"
+e10_specialty_group,multidisciplinary,"Psychologie, nutriční péče, gynekologie, klinická farmacie a fyzioterapie","Psychology, nutrition therapy, gynecology, clinical pharmacy, and physiotherapy"
 e10_specialty_group,inpatient_acute,Urgentní příjem a lůžková oddělení nemocnic,Emergency departments and acute hospital inpatient wards
 e10_specialty_group,diagnostics_nursing,Laboratorní a zobrazovací diagnostika a ošetřovatelská péče,Laboratory and imaging diagnostics and nursing care
 prescriber_region_extra,multi,Poskytovatel s pracovišti ve více krajích,Provider operating registered care sites across multiple Czech regions
 prescriber_region_extra,unknown,Poskytovatel nenalezen v NRPZS,Provider not found in UZIS NRPZS
 prescribing_age_group,0-19,0–19 let (NZIS 66000009 a 66010019),Ages 0 to 19 years (NZIS 66000009 and 66010019)
 prescribing_age_group,20+,20 let a více (ostatní pásma NZIS),Ages 20 years and older (remaining NZIS age groups)
-suppression_flag,none,Bez potlačení < 5 (všechny buňky >= 5 nebo 0; u neuzavřeného navazujícího roku jako 2025 Y+1 značí prázdná buňka not_yet_observable),"No < 5 suppression (all cells >= 5 or 0; for an unclosed follow-up year such as 2025 Y+1, empty cells denote not_yet_observable)"
+suppression_flag,none,Bez potlačení < 5 (všechny buňky >= 5 nebo 0; u ještě neuzavřeného navazujícího roku jako 2025 Y+1 značí prázdná buňka neuzavřený rok),"No < 5 suppression (all cells >= 5 or 0; for an unclosed follow-up year such as 2025 Y+1, empty cells denote not_yet_observable)"
 suppression_flag,partial,"Částečné potlačení (alespoň jedna dílčí metrika je skryta pod primární, doplňkovou nebo sekundární ochranou < 5; veřejný příznak je záměrně nerozlišuje)","Partial suppression (at least one metric hidden under primary, complementary, or secondary < 5 SDC; public flag intentionally does not distinguish them)"
-suppression_flag,primary,"Celořádkové potlačení (celkový počet pacientů, případů nebo balení je skryt pod ochranou < 5 včetně sekundární ochrany proti dopočtu)","Full-row suppression (total count of patients, episodes, or packages hidden under < 5 SDC including complementary suppression against back-calculation)"
+suppression_flag,primary,"Skrytí celého řádku (celkový počet pacientů, případů nebo balení je skryt pod ochranou < 5 včetně sekundární ochrany proti dopočtu)","Full-row suppression (total count of patients, episodes, or packages hidden under < 5 SDC including complementary suppression against back-calculation)"
 vzp_change_type,added,Nově zařazená položka v aktuální verzi číselníku VZP PZT,Newly added item in the current VZP CR PZT catalog edition
 vzp_change_type,removed,Položka vyřazená z aktuální verze číselníku VZP PZT,Removed item no longer listed in the current VZP CR PZT catalog edition
 vzp_change_type,changed,"Úprava ceny, úhrady, názvu, limitu nebo klasifikace existující položky VZP PZT","Updated price, reimbursement, name, limit, or classification of an existing VZP CR PZT item"
@@ -229,12 +229,12 @@ transition_sex,female,Ženy,Women
 sex_stratum,all,"Všichni pojištěnci (t1d-ndr-transition, t1d-ndr-age-sex-tech)","All insured patients (t1d-ndr-transition, t1d-ndr-age-sex-tech)"
 sex_stratum,male,Muži (pohlavi = 1),Men (pohlavi = 1)
 sex_stratum,female,Ženy (pohlavi = 2),Women (pohlavi = 2)
-age_band_ndr,0-19,Děti a dospívající 0–19 let (NDR age-sex-tech),Children and adolescents aged 0-19 (NDR age-sex-tech)
-age_band_ndr,20-29,Mladí dospělí 20–29 let (NDR age-sex-tech),Young adults aged 20-29 (NDR age-sex-tech)
-age_band_ndr,30-39,Dospělí 30–39 let (NDR age-sex-tech),Adults aged 30-39 (NDR age-sex-tech)
-age_band_ndr,40-49,Dospělí 40–49 let (NDR age-sex-tech),Adults aged 40-49 (NDR age-sex-tech)
-age_band_ndr,50-59,Dospělí 50–59 let (NDR age-sex-tech),Adults aged 50-59 (NDR age-sex-tech)
-age_band_ndr,60+,Dospělí a senioři 60+ let (NDR age-sex-tech),Older adults aged 60+ (NDR age-sex-tech)
+age_band_ndr,0-19,Děti a dospívající 0–19 let (NDR podle věku a pohlaví),Children and adolescents aged 0-19 (NDR age-sex-tech)
+age_band_ndr,20-29,Mladí dospělí 20–29 let (NDR podle věku a pohlaví),Young adults aged 20-29 (NDR age-sex-tech)
+age_band_ndr,30-39,Dospělí 30–39 let (NDR podle věku a pohlaví),Adults aged 30-39 (NDR age-sex-tech)
+age_band_ndr,40-49,Dospělí 40–49 let (NDR podle věku a pohlaví),Adults aged 40-49 (NDR age-sex-tech)
+age_band_ndr,50-59,Dospělí 50–59 let (NDR podle věku a pohlaví),Adults aged 50-59 (NDR age-sex-tech)
+age_band_ndr,60+,Dospělí a senioři 60+ let (NDR podle věku a pohlaví),Older adults aged 60+ (NDR age-sex-tech)
 age_band_ndr_strict,all,Všechny věky (t1d-ndr-strict-insulin-only),All ages (t1d-ndr-strict-insulin-only)
 age_band_ndr_strict,0-19,Děti a dospívající 0–19 let (t1d-ndr-strict-insulin-only),Children and adolescents aged 0-19 (t1d-ndr-strict-insulin-only)
 age_band_ndr_strict,20-39,Dospělí 20–39 let (t1d-ndr-strict-insulin-only),Adults aged 20-39 (t1d-ndr-strict-insulin-only)

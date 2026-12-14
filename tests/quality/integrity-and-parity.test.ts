@@ -513,9 +513,9 @@ test("rendered SVGs, Excel/SHA256SUMS inventory counts, overview report sections
     "reports/cz-t1d-overview.md must include insulin pump models & annual reservoir sections (#46, #159)"
   );
   assert.ok(
-    overviewMd.includes("Pediatrický rozpad po 5letých věkových pásmech") &&
+    overviewMd.includes("Dětská kohorta podle 5letých věkových pásem") &&
       overviewMd.includes("t1d-ndr-pediatric-age-bands") &&
-      overviewMd.includes("Věk při prvním záchytu čistě inzulinového diabetu") &&
+      overviewMd.includes("Věk při prvním záchytu diabetu léčeného čistě inzulinem") &&
       overviewMd.includes("t1d-ndr-onset-by-age") &&
       overviewMd.includes("4letý vývoj preventivní a edukační péče u diagnózy E10") &&
       overviewMd.includes("Meziroční srovnání stejných čtvrtletí u CGM senzorů") &&

@@ -3,11 +3,11 @@
   "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-age-sex-tech.jsonld",
   "typ": "Datová sada",
   "název": {
-    "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)",
+    "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM jako odhad AID) podle věkových pásem a pohlaví (2018–2025)",
     "en": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025)"
   },
   "popis": {
-    "cs": "Rozpad čistě inzulinové kohorty (ATC A10A bez A10B a GLP-1 RA) do 6 věkových pásem (0–19 až 60+) a 3 pohlavních vrstev (all, male, female). Měří přechod z FGM na rtCGM a souběh pumpy s rtCGM (proxy pro hybridní uzavřenou smyčku / AID). U mladých žen (20–39 let) může kohorta zahrnovat podíl těhotenského diabetu (GDM) na inzulinu; pro čistě ne-GDM srovnání použijte vrstvu sex = male. Všechny malé buňky (1–4), doplňky, duální překryvy i sourozenecké pohlaví jsou chráněny potlačením (< 5 SDC).",
+    "cs": "Členění čistě inzulinové kohorty (ATC A10A bez A10B a GLP-1 RA) do 6 věkových pásem (0–19 až 60+) a 3 skupin podle pohlaví (all, male, female). Měří přechod z FGM na rtCGM a souběh pumpy s rtCGM (orientační odhad hybridní uzavřené smyčky / AID). U mladých žen (20–39 let) může kohorta zahrnovat podíl těhotenského diabetu (GDM) na inzulinu; pro srovnání bez vlivu těhotenského diabetu použijte skupinu sex = male. Všechny malé buňky (1–4), doplňky, duální překryvy i druhé pohlaví ve dvojici jsou chráněny potlačením (< 5 SDC).",
     "en": "Insulin-only NDR cohort (WHO ATC A10A without A10B or GLP-1 RA) stratified into 6 age bands (0-19 through 60+) and 3 sex strata (all, male, female) from UZIS CR NR-18-01 (2018 to 2025). Tracks the migration from FGM to rtCGM and concurrent pump plus rtCGM use (automated insulin delivery / AID proxy) under < 5 SDC; use sex = male for ages 20 to 39 comparisons free of gestational diabetes bias. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
@@ -62,7 +62,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025) (CSV UTF-8)",
+        "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM jako odhad AID) podle věkových pásem a pohlaví (2018–2025) (CSV UTF-8)",
         "en": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025) (CSV UTF-8)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.csv",
@@ -89,7 +89,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025) (Apache Parquet)",
+        "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM jako odhad AID) podle věkových pásem a pohlaví (2018–2025) (Apache Parquet)",
         "en": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025) (Apache Parquet)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-age-sex-tech.parquet",
@@ -115,7 +115,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-age-sex-tech.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025) (JSON)",
+        "cs": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM jako odhad AID) podle věkových pásem a pohlaví (2018–2025) (JSON)",
         "en": "UZIS NDR NR-18-01: Technology Adoption (rtCGM, FGM, Pump + rtCGM AID Proxy) by Age Band & Sex (2018–2025) (JSON)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.json",

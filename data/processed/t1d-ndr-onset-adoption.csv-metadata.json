@@ -14,7 +14,7 @@
   },
   "dc:title": [
     {
-      "@value": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a proxy AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
+      "@value": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a orientačního odhadu AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
       "@language": "cs"
     },
     {
@@ -24,7 +24,7 @@
   ],
   "dc:description": [
     {
-      "@value": "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém washout okně (2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (proxy AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1). Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění. Registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Pro poslední uzavřený rok (2025) jsou sloupce Y+1 prázdné (rok 2026 ještě není uzavřen). Veškeré malé buňky (1–4), doplňky, duální překryvy i úbytek new_patients - observed_y1 v intervalu 1–4 jsou potlačeny (< 5 SDC).",
+      "@value": "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém vstupním filtračním období (washout, 2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (orientační odhad AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1). Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění. Registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Pro poslední uzavřený rok (2025) jsou sloupce Y+1 prázdné (rok 2026 ještě není uzavřen). Veškeré malé buňky (1–4), doplňky, duální překryvy i úbytek new_patients - observed_y1 v intervalu 1–4 jsou potlačeny (< 5 SDC).",
       "@language": "cs"
     },
     {
@@ -95,7 +95,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Počet nově zachycených dětí 0–19 let čistě na inzulinu v roce Y0; první záznam v registru nejdřív v roce 2013, po 3letém očistném okně 2010–2012, protože dítě na inzulinu z registru na roky nevypadává. Tabulka t1d-ndr-onset-by-age pro všechny věky začíná rokem 2015 (5leté okno, NZIP 1768)",
+            "@value": "Počet nově zachycených dětí 0–19 let čistě na inzulinu v roce Y0; první záznam v registru nejdřív v roce 2013, po 3letém vstupním filtračním období 2010–2012, protože dítě na inzulinu z registru na roky nevypadává. Tabulka t1d-ndr-onset-by-age pro všechny věky začíná rokem 2015 (5leté filtrační období, NZIP 1768)",
             "@language": "cs"
           },
           {
@@ -175,7 +175,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Nově zachycené děti s pumpou + rtCGM (proxy AID) už v roce záchytu Y0",
+            "@value": "Nově zachycené děti s pumpou + rtCGM (orientační odhad AID) už v roce záchytu Y0",
             "@language": "cs"
           },
           {
@@ -239,7 +239,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Podíl s pumpou + rtCGM (proxy AID) v roce Y0 (%, jmenovatel new_patients)",
+            "@value": "Podíl s pumpou + rtCGM (orientační odhad AID) v roce Y0 (%, jmenovatel new_patients)",
             "@language": "cs"
           },
           {
@@ -303,7 +303,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Podíl s pumpou + rtCGM (proxy AID) v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)",
+            "@value": "Podíl s pumpou + rtCGM (orientační odhad AID) v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)",
             "@language": "cs"
           },
           {

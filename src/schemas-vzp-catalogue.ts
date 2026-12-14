@@ -180,7 +180,7 @@ export const VZP_CATALOGUE_SCHEMAS: readonly DatasetSpec[] = [
     titleCs: "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05)",
     titleEn: "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05)",
     descriptionCs:
-      "Idempotentní append-only historie nově zařazených, vyřazených a upravených diabetologických pomůcek skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety, proužky, pera, jehly, lancety i glukometry) v Úhradovém katalogu VZP ČR, včetně preskripčního omezení, souhlasu revizního lékaře a velikosti balení.",
+      "Průběžně doplňovaná historie (bez mazání starších záznamů) nově zařazených, vyřazených a upravených diabetologických pomůcek skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety, proužky, pera, jehly, lancety i glukometry) v Úhradovém katalogu VZP ČR, včetně preskripčního omezení, souhlasu revizního lékaře a velikosti balení.",
     descriptionEn:
       "Idempotent append-only history of monthly additions, removals, and field-level updates to watched Group 05 diabetes medical devices (CGM sensors, transmitters, insulin pumps, consumables, test strips, meters, pens, needles, and lancets) in the VZP CR PZT catalog, including prescribing limits, insurer medical-reviewer prior authorization (LIM1 = Z), pack sizes, and combined annual statutory reimbursement caps (UHS).",
     methodologyNoteCs:

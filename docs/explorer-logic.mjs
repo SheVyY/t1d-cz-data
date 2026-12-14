@@ -643,7 +643,7 @@ const KNOWN_CGM_TITLES = {
     en: "Guardian 4 (for MiniMed pump)",
   },
   5014173: {
-    cs: "Guardian 4 (samostatný / personální)",
+    cs: "Guardian 4 (samostatný / osobní)",
     en: "Guardian 4 (standalone)",
   },
   5014448: { cs: "POCTech CT-202", en: "POCTech CT-202" },
@@ -698,7 +698,7 @@ const KNOWN_CGM_TITLES = {
     en: "Guardian 4 Transmitter (for MiniMed 780G)",
   },
   5014174: {
-    cs: "Vysílač Guardian 4 (samostatný / personální)",
+    cs: "Vysílač Guardian 4 (samostatný / osobní)",
     en: "Guardian 4 Transmitter (standalone)",
   },
   5014466: {

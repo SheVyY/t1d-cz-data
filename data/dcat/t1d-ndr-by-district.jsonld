@@ -3,11 +3,11 @@
   "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-by-district.jsonld",
   "typ": "Datová sada",
   "název": {
-    "cs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1)",
+    "cs": "ÚZIS NDR NR-18-01: Okresní přehled využívání CGM a pump (77 okresů LAU-1)",
     "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression"
   },
   "popis": {
-    "cs": "Podíly senzorů a inzulinových pump v 77 okresech ČR (LAU-1 kódy CZ0100–CZ0806) za poslední uzavřený rok NDR se statistickou ochranou malých buněk (< 5). Pacienti s neznámým nebo neuvedeným okresem bydliště (CZ0999) nejsou zahrnuti v řádcích 77 okresů, takže součet okresních počtů se nemusí rovnat celostátní kohortě NDR (t1d-ndr-trends). OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i komplementární/sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny neprůhledným příznakem suppression_flag (none / partial / primary).",
+    "cs": "Podíly senzorů a inzulinových pump v 77 okresech ČR (LAU-1 kódy CZ0100–CZ0806) za poslední uzavřený rok NDR se statistickou ochranou malých buněk (< 5). Pacienti s neznámým nebo neuvedeným okresem bydliště (CZ0999) nejsou zahrnuti v řádcích 77 okresů, takže součet okresních počtů se nemusí rovnat celostátní kohortě NDR (t1d-ndr-trends). OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i doplňkové a sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny jednotným příznakem suppression_flag (none / partial / primary).",
     "en": "District-level reimbursed CGM/FGM sensor and insulin pump adoption with 95% Wilson confidence intervals across all 77 Czech LAU-1 districts for the latest closed NDR year from UZIS CR NR-18-01 (youth_0_19_insulin_only and insulin_only_all). Excludes unknown residence CZ0999 and applies primary, complementary, and secondary small-cell statistical disclosure control (< 5 SDC). (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
@@ -62,7 +62,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-by-district.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1) (CSV UTF-8)",
+        "cs": "ÚZIS NDR NR-18-01: Okresní přehled využívání CGM a pump (77 okresů LAU-1) (CSV UTF-8)",
         "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression (CSV UTF-8)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.csv",
@@ -89,7 +89,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-by-district.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1) (Apache Parquet)",
+        "cs": "ÚZIS NDR NR-18-01: Okresní přehled využívání CGM a pump (77 okresů LAU-1) (Apache Parquet)",
         "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression (Apache Parquet)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-district.parquet",
@@ -115,7 +115,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-by-district.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1) (JSON)",
+        "cs": "ÚZIS NDR NR-18-01: Okresní přehled využívání CGM a pump (77 okresů LAU-1) (JSON)",
         "en": "UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression (JSON)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.json",

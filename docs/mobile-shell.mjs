@@ -227,7 +227,7 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
     {
       href: `${docsBase}/vzp-feed.xml`,
       label: isEn ? "VZP changes RSS" : "RSS změn VZP",
-      meta: "Atom feed",
+      meta: isEn ? "Atom feed" : "Kanál Atom",
     },
     {
       href: `${docsBase}/llms.txt`,

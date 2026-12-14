@@ -151,7 +151,7 @@ test("buildTableCitations hydrates APA 7 and BibTeX dynamically from provenance 
     accessDate,
   });
   assert.ok(cs.apa.includes("Hozák, S. (2027)."));
-  assert.ok(cs.apa.includes("verze 1.2.0, snímek 2027-04-15"));
+  assert.ok(cs.apa.includes("verze 1.2.0, stav dat 2027-04-15"));
   assert.ok(cs.apa.includes("uzis-nr-18-01"));
   assert.equal(extractHttpsUrl(cs.apa).pathname, "/data/processed/t1d-ndr-by-district.csv");
   assert.ok(cs.bibtex.startsWith("@dataset{hozak_t1d_ndr_by_district_2027,"));

@@ -65,7 +65,7 @@
     <link
       rel="alternate"
       type="application/atom+xml"
-      title="t1d-cz-data: Měsíční změny úhrad VZP (Atom feed)"
+      title="t1d-cz-data: Měsíční změny úhrad VZP (kanál Atom)"
       href="./vzp-feed.xml"
     />
     <script type="module" src="./app.js"></script>
@@ -213,7 +213,7 @@
         <p class="meta-strip">
           <span id="meta-date">Data k: 2026-12-01</span> ·
           <a href="../data/processed/vzp-diabetes-devices.csv">CSV katalogu</a> ·
-          <a href="./vzp-feed.xml">Atom/RSS feed měsíčních změn</a>
+          <a href="./vzp-feed.xml">Kanál Atom/RSS měsíčních změn</a>
         </p>
       </div>
     </header>
@@ -435,7 +435,7 @@
               <p>
                 Obě skupiny nelze kombinovat. Nižší strop
                 <strong>38&nbsp;959,84&nbsp;Kč</strong> platí pro vybrané další indikace mimo DM1
-                (např. děti/těhotné mimo DM1 či eskalace).
+                (např. děti/těhotné mimo DM1 či přechod ze základního CGM).
               </p>
               <p>
                 <strong>Příklad:</strong> u 15denního senzoru za 1&nbsp;808&nbsp;Kč v
@@ -527,7 +527,7 @@
                   ><code>Parquet</code></a
                 >
                 (automaticky rozšiřovaný každý měsíc; novinky lze odebírat přes
-                <a href="./vzp-feed.xml">Atom feed</a>).
+                <a href="./vzp-feed.xml">kanál Atom</a>).
               </p>
               <ul
                 id="vzp-changelog-cards"
@@ -611,7 +611,9 @@
                 <span>Skupina nároku (rtCGM 05.02.05.01)</span>
                 <select id="calc-tier" class="filter-select">
                   <option value="standard">DM1 a po transplantaci (53 144 Kč)</option>
-                  <option value="lower_11_14">Indikace mimo DM1 / eskalace (38 959,84 Kč)</option>
+                  <option value="lower_11_14">
+                    Indikace mimo DM1 / přechod ze zákl. CGM (38 959,84 Kč)
+                  </option>
                 </select>
               </label>
             </div>
@@ -640,8 +642,8 @@
             </div>
             <p class="calc-note">
               Orientační výpočet vychází z maximálních cen v katalogu VZP (celá balení zvoleného
-              kódu). Nižší roční stupeň pro skupinu <code>05.02.05.01</code> (38 959,84 Kč s DPH pro
-              indikace mimo DM1 či eskalaci) vychází přímo ze
+              kódu). Nižší roční limit pro skupinu <code>05.02.05.01</code> (38 959,84 Kč s DPH pro
+              indikace mimo DM1 či přechod ze základního CGM) vychází přímo ze
               <a
                 href="https://e-sbirka.gov.cz/sb/2025/288"
                 target="_blank"

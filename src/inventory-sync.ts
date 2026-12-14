@@ -224,7 +224,7 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
   // Snapshot month and year in README headers.
   {
     id: "snapshot-month-cs",
-    re: /(_Snímek:\s+)([\p{L}]+\s+\d{4})(\s*·)/gu,
+    re: /(_(?:Snímek|Stav dat):\s+)([\p{L}]+\s+\d{4})(\s*·)/gu,
     expected: (m) => snapshotMonth(m.generatedAt, "cs"),
   },
   {

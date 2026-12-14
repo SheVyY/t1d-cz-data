@@ -263,7 +263,7 @@ export function renderRegistersAndProvenanceSections(input: RegistersReportInput
       ? [
           `## 6. Dlouhodobé využívání CGM/FGM a inzulinových pump (NDR NR-18-01, 2015–${latestNdrYear})`,
           "",
-          "Národní diabetologický registr (`NR-18-01`, 16 mil. paciento-roků, 16 ročníků 2010–2025) neodděluje `E10`/`E11`. Příznak senzoru či pumpy znamená **alespoň jeden hrazený poukaz za kalendářní rok** (nejde o potvrzení nepřetržitého 365denního nošení). Níže uvádíme nejprve **primární dětskou inzulinovou kohortu `youth_0_19_insulin_only`** (`0–19 let`, `ATC A10A` bez `A10B` a `A10AE5*`) a hned poté širší kohortu **`insulin_only_0_39`** (děti i mladší dospělí s T1D do 39 let); všechny kohorty od roku 2010 jsou v `data/processed/t1d-ndr-trends.csv`.",
+          "Národní diabetologický registr (`NR-18-01`, 16 mil. osoboroků, 16 ročníků 2010–2025) neodděluje `E10`/`E11`. Příznak senzoru či pumpy znamená **alespoň jeden hrazený poukaz za kalendářní rok** (nejde o potvrzení nepřetržitého 365denního nošení). Níže uvádíme nejprve **primární dětskou inzulinovou kohortu `youth_0_19_insulin_only`** (`0–19 let`, `ATC A10A` bez `A10B` a `A10AE5*`) a hned poté širší kohortu **`insulin_only_0_39`** (děti i mladší dospělí s T1D do 39 let); všechny kohorty od roku 2010 jsou v `data/processed/t1d-ndr-trends.csv`.",
           "",
           "### Děti a dospívající 0–19 let čistě na inzulinu (`youth_0_19_insulin_only`)",
           "",
@@ -276,9 +276,9 @@ export function renderRegistersAndProvenanceSections(input: RegistersReportInput
           "",
           ...(latestPedYear > 0
             ? [
-                `### Pediatrický rozpad po 5letých věkových pásmech (${latestPedYear}, \`t1d-ndr-pediatric-age-bands\`)`,
+                `### Dětská kohorta podle 5letých věkových pásem (${latestPedYear}, \`t1d-ndr-pediatric-age-bands\`)`,
                 "",
-                `Podrobný rozpad dětské čistě inzulinové kohorty \`0–19 let\` v \`t1d-ndr-pediatric-age-bands.csv\` (celá řada 2015–${latestPedYear} včetně chlapců a dívek). Podíl inzulinových pump klesá s věkem z předškolních dětí (\`0–4\` let) směrem k dospívajícím (\`15–19\` let); v pásmech \`0–4\` a \`5–9\` let je souběh \`Pumpa + rtCGM\` v roce ${latestPedYear} skrytý z důvodu ochrany soukromí (\`< 5\` SDC včetně sekundární ochrany):`,
+                `Podrobné členění dětské čistě inzulinové kohorty \`0–19 let\` v \`t1d-ndr-pediatric-age-bands.csv\` (celá řada 2015–${latestPedYear} včetně chlapců a dívek). Podíl inzulinových pump klesá s věkem z předškolních dětí (\`0–4\` let) směrem k dospívajícím (\`15–19\` let); v pásmech \`0–4\` a \`5–9\` let je souběh \`Pumpa + rtCGM\` v roce ${latestPedYear} skrytý z důvodu ochrany soukromí (\`< 5\` SDC včetně sekundární ochrany):`,
                 "",
                 "| Věkové pásmo | Děti celkem | Senzory celkem (%) | Pumpa celkem (%) | Pumpa + rtCGM (%) | Pumpa dívky (%) | Pumpa chlapci (%) |",
                 "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -332,17 +332,17 @@ export function renderRegistersAndProvenanceSections(input: RegistersReportInput
             return `| \`${r.region_code}\` | ${r.region_name} | ${hiddenOr(r.patients)} | ${sensorLabel} | ${pumpLabel} | ${pumpCiLabel} |`;
           }),
           "",
-          "_Poznámka k ochraně soukromí (SDC): Skryté buňky v krajích (včetně sekundárního potlačení proti zpětnému dopočtu) chrání počty 1–4 osob i komplementy 1–4 osob bez senzoru; veřejné tabulky záměrně nerozlišují primární a sekundární potlačení._",
+          "_Poznámka k ochraně soukromí (SDC): Skryté buňky v krajích (včetně sekundárního potlačení proti zpětnému dopočtu) chrání počty 1–4 osob i doplňky 1–4 osob bez senzoru; veřejné tabulky záměrně nerozlišují primární a sekundární potlačení._",
           "",
         ]
       : []),
     ...(transAges.length > 0
       ? [
-          `### Přechod z dětské do dospělé péče (tranzice 14–25 let, ženy i muži čistě na inzulinu, ${transAllByAge.get(transAges[0]!)!.window.replace("-", "–")})`,
+          `### Přechod z dětské do dospělé péče (14–25 let, ženy i muži čistě na inzulinu, ${transAllByAge.get(transAges[0]!)!.window.replace("-", "–")})`,
           "",
-          "Průřezové podíly senzorů a pump podle věku (odrážejí jak přechod, tak efekt ročníku narození) vedle 1ročních longitudinálních ukazatelů sledovaných po `id_pacient` (`výpadek z NDR` a `ztráta senzoru`, podmíněná setrváním v NDR; výpadek z NDR zahrnuje i odchod do zahraničí). Setrvání v roce `y+1` ověřujeme vůči **celému NDR** (přidání metforminu není započteno jako výpadek). Zobrazujeme **obě pohlaví vedle sebe**: u žen ve věku 14–25 let se podíl pump pohybuje mezi 34,2 % a 40,2 % (u mužů 26,4–32,2 %), v dospělosti (19–25 let) mají ženy nižší roční ztrátu senzoru (1,86–3,17 % vs. 3,73–4,48 % u mužů); u vybraných věků je `výpadek z NDR` nebo `ztráta senzoru` skryta pod ochranou `< 5` (včetně ochrany proti zpětnému dopočtu 1–4 úmrtí):",
+          "Průřezové podíly senzorů a pump podle věku (odrážejí jak přechod, tak efekt ročníku narození) vedle ročních longitudinálních ukazatelů sledovaných po `id_pacient` (`výpadek z NDR` a `rok bez hrazeného senzoru`, podmíněný setrváním v NDR; výpadek z NDR zahrnuje i odchod do zahraničí). Setrvání v roce `y+1` ověřujeme vůči **celému NDR** (přidání metforminu není započteno jako výpadek). Zobrazujeme **obě pohlaví vedle sebe**: u žen ve věku 14–25 let se podíl pump pohybuje mezi 34,2 % a 40,2 % (u mužů 26,4–32,2 %), v dospělosti (19–25 let) mají ženy nižší podíl roku bez hrazeného senzoru (1,86–3,17 % vs. 3,73–4,48 % u mužů); u vybraných věků je `výpadek z NDR` nebo `rok bez hrazeného senzoru` skryt pod ochranou `< 5` (včetně ochrany proti zpětnému dopočtu 1–4 úmrtí):",
           "",
-          "| Věk | Paciento-roky (celkem) | Senzory muži | Senzory ženy | Pumpy muži | Pumpy ženy | Výpadek NDR muži | Výpadek NDR ženy | Ztráta senzoru muži | Ztráta senzoru ženy |",
+          "| Věk | Osoboroky (celkem) | Senzory muži | Senzory ženy | Pumpy muži | Pumpy ženy | Výpadek NDR muži | Výpadek NDR ženy | Rok bez hrazeného senzoru muži | Rok bez hrazeného senzoru ženy |",
           "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
           ...transAges.map((age) => {
             const a = transAllByAge.get(age)!;
@@ -359,7 +359,7 @@ export function renderRegistersAndProvenanceSections(input: RegistersReportInput
       ? [
           "### Uzavřená longitudinální kohorta přechodu 14→21 let (`cohort_2018_age14`, 2018–2025, `t1d-ndr-transition-cohort`)",
           "",
-          "Sleduje tutéž uzavřenou skupinu 14letých pojištěnců čistě na inzulinu z roku 2018 po anonymním `id_pacient` napříč 8 lety bez vlivu nově zachycených dospělých. Podíly senzorů a pump používají pevný **intention-to-treat (ITT)** jmenovatel `baseline_patients` a 95% Wilsonův interval spolehlivosti (`cgm_share_ci_*` platí pro všechny senzory rtCGM+FGM; úbytky 1–4 osob v `observed_in_ndr` jsou chráněny pod `< 5` SDC). **Pozor na Age-Period-Cohort (APC) efekt:** kohorta 2018 stárne současně s celostátním rozmachem úhrad CGM/pump 2018–2025, takže růst v tabulce odráží i kalendářní trend a je nutné ji číst vedle průřezově-longitudinální tabulky výše (druhá kohorta `cohort_2018_age16` 16→23 let a rozpad podle pohlaví jsou v `t1d-ndr-transition-cohort.csv`):",
+          "Sleduje tutéž uzavřenou skupinu 14letých pojištěnců čistě na inzulinu z roku 2018 po anonymním `id_pacient` napříč 8 lety bez vlivu nově zachycených dospělých. Podíly senzorů a pump používají pevný **intention-to-treat (ITT)** jmenovatel `baseline_patients` a 95% Wilsonův interval spolehlivosti (`cgm_share_ci_*` platí pro všechny senzory rtCGM+FGM; úbytky 1–4 osob v `observed_in_ndr` jsou chráněny pod `< 5` SDC). **Pozor na Age-Period-Cohort (APC) efekt:** kohorta 2018 stárne současně s celostátním rozmachem úhrad CGM/pump 2018–2025, takže růst v tabulce odráží i kalendářní trend a je nutné ji číst vedle průřezově-longitudinální tabulky výše (druhá kohorta `cohort_2018_age16` 16→23 let a členění podle pohlaví jsou v `t1d-ndr-transition-cohort.csv`):",
           "",
           "| Rok | Věk | Výchozí kohorta (ITT) | Zachyceno v NDR | Podíl senzorů (ITT) | 95% Wilsonův CI (senzor) | Podíl pump (ITT) |",
           "| --- | ---: | ---: | ---: | ---: | --- | ---: |",
@@ -377,11 +377,11 @@ export function renderRegistersAndProvenanceSections(input: RegistersReportInput
       : []),
     ...(ageSexLatestRows.length > 0
       ? [
-          `### Technologie, FGM vs. rtCGM a proxy uzavřených smyček (AID) podle věku a pohlaví (${latestAgeSexYear})`,
+          `### Technologie, FGM vs. rtCGM a zástupný odhad uzavřených smyček (AID) podle věku a pohlaví (${latestAgeSexYear})`,
           "",
-          `Rozpad čistě inzulinové kohorty NDR (\`A10A\` bez \`A10B\` a fixních kombinací \`A10AE5*\`) v \`t1d-ndr-age-sex-tech.csv\` (řada 2018–${latestAgeSexYear}). Souběh pumpy a rtCGM v témže roce (\`pct_pump_and_cgm\`) slouží jako orientační proxy hybridních uzavřených smyček (AID, s obousměrným zkreslením: zahrnuje i nepropojené kombinace, naopak vynechává smyčky s \`FreeStyle Libre 2Plus\` vedené pod \`FGM\`); u dětí a mladých dospělých do 29 let už rtCGM překonalo FGM, zatímco od 30 let výše převažuje FGM (30–39 let: 40,9 % vs. 38,7 %; u žen v tomto pásmu ještě vede rtCGM):`,
+          `Členění čistě inzulinové kohorty NDR (\`A10A\` bez \`A10B\` a fixních kombinací \`A10AE5*\`) v \`t1d-ndr-age-sex-tech.csv\` (řada 2018–${latestAgeSexYear}). Souběh pumpy a rtCGM v témže roce (\`pct_pump_and_cgm\`) slouží jako orientační zástupný odhad hybridních uzavřených smyček (AID, se zkreslením oběma směry: zahrnuje i nepropojené kombinace, naopak vynechává smyčky s \`FreeStyle Libre 2 Plus\` vedené pod \`FGM\`); u dětí a mladých dospělých do 29 let už rtCGM překonalo FGM, zatímco od 30 let výše převažuje FGM (30–39 let: 40,9 % vs. 38,7 %; u žen v tomto pásmu ještě vede rtCGM):`,
           "",
-          "| Věkové pásmo | Pacienti celkem | rtCGM (%) | FGM (%) | Pumpa + rtCGM (%) | rtCGM mezi pumpaři (%) | Pumpa + rtCGM ženy (%) | Pumpa + rtCGM muži (%) |",
+          "| Věkové pásmo | Pacienti celkem | rtCGM (%) | FGM (%) | Pumpa + rtCGM (%) | rtCGM mezi uživateli pump (%) | Pumpa + rtCGM ženy (%) | Pumpa + rtCGM muži (%) |",
           "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
           ...ageSexBands
             .filter((b) => ageSexLookup.has(`${b}|all`))
@@ -419,7 +419,7 @@ export function renderRegistersAndProvenanceSections(input: RegistersReportInput
       ? [
           `### Rychlost nasazení senzoru a pumpy v 1. roce záchytu mládeže 0–19 let (${ndrOnset.rows[0]!.year}–${ndrOnset.rows[ndrOnset.rows.length - 1]!.year})`,
           "",
-          "První výskyt `id_pacient` v NDR (čistě inzulinová kohorta `0–19 let` po 3letém očistném období `2010–2012`, soubor `t1d-ndr-onset-adoption.csv`). Rychlý nárůst podílu senzorů po roce 2019 odráží rozšíření jejich úhrad ze zdravotního pojištění; v roce `2022` (`n = 754`) se v registru poprvé objevilo o 148 dětí více než v roce 2021 a o 214 více než v roce 2023 (registr neuvádí důvod ani státní příslušnost, rok 2022 proto nečtěte jako skok v počtu nových onemocnění); rok `2025` nemá uzavřené `Y+1`:",
+          "První výskyt `id_pacient` v NDR (čistě inzulinová kohorta `0–19 let` po 3letém vstupním filtračním období `2010–2012`, soubor `t1d-ndr-onset-adoption.csv`). Rychlý nárůst podílu senzorů po roce 2019 odráží rozšíření jejich úhrad ze zdravotního pojištění; v roce `2022` (`n = 754`) se v registru poprvé objevilo o 148 dětí více než v roce 2021 a o 214 více než v roce 2023 (registr neuvádí důvod ani státní příslušnost, rok 2022 proto nečtěte jako skok v počtu nových onemocnění); rok `2025` nemá uzavřené `Y+1`:",
           "",
           "| Rok záchytu | Nově zachycené děti | Senzor v Y0 | Pumpa v Y0 | Pumpa + rtCGM v Y0 | Senzor v Y+1 | Pumpa v Y+1 |",
           "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -439,9 +439,9 @@ export function renderRegistersAndProvenanceSections(input: RegistersReportInput
       : []),
     ...(ndrOnsetByAge && ndrOnsetByAge.rows.length > 0
       ? [
-          `### Věk při prvním záchytu čistě inzulinového diabetu (${onsetWindow}, 0–59 let, \`t1d-ndr-onset-by-age\`)`,
+          `### Věk při prvním záchytu diabetu léčeného čistě inzulinem (${onsetWindow}, 0–59 let, \`t1d-ndr-onset-by-age\`)`,
           "",
-          `Rozdělení nově zachycených pojištěnců čistě na inzulinu (\`A10A\` bez \`A10B\` a fixních kombinací \`A10AE5*\`) podle věku při 1. výskytu v NDR po 5letém očistném období \`2010–2014\` (doporučení NZIP 1768 proti falešné incidenci). Sloupec \`trvale na inzulinu (Y0 + Y+1)\` vyžaduje čistě inzulinovou léčbu i v následujícím roce, čímž odfiltruje zhruba 80 % nových ženských záznamů ve věku 20–39 let (převážně přechodného těhotenského diabetu GDM). V pásmu 0–39 let připadá zhruba **${onsetShare019.toFixed(1).replace(".", ",")} %** trvalých nových záchytů na dětství a dospívání (\`0–19\` let) a **${onsetShare2039.toFixed(1).replace(".", ",")} %** na mladou dospělost (\`20–39\` let; od 40 let výše roste v datech příměs diabetu 2. typu nasazeného přímo na inzulin a pozdního autoimunitního diabetu LADA; v roce 2022 se v registru objevilo skokově více nových záznamů, registr ale důvod ani státní příslušnost neeviduje):`,
+          `Rozdělení nově zachycených pojištěnců čistě na inzulinu (\`A10A\` bez \`A10B\` a fixních kombinací \`A10AE5*\`) podle věku při 1. výskytu v NDR po 5letém vstupním filtračním období \`2010–2014\` (doporučení NZIP 1768 proti falešné incidenci). Sloupec \`trvale na inzulinu (Y0 + Y+1)\` vyžaduje čistě inzulinovou léčbu i v následujícím roce, čímž odfiltruje zhruba 80 % nových ženských záznamů ve věku 20–39 let (převážně přechodného těhotenského diabetu GDM). V pásmu 0–39 let připadá zhruba **${onsetShare019.toFixed(1).replace(".", ",")} %** trvalých nových záchytů na dětství a dospívání (\`0–19\` let) a **${onsetShare2039.toFixed(1).replace(".", ",")} %** na mladou dospělost (\`20–39\` let; od 40 let výše roste v datech příměs diabetu 2. typu nasazeného přímo na inzulin a pozdního autoimunitního diabetu LADA; v roce 2022 se v registru objevilo skokově více nových záznamů, registr ale důvod ani státní příslušnost neeviduje):`,
           "",
           "| Věk při záchytu | Nově zachyceno (Y0, 10 let) | Trvale na inzulinu (Y0 + Y+1) | Roční průměr (Y0 + Y+1) | Podíl na 0–39 let | Muži (Y0 + Y+1) | Ženy (Y0 + Y+1) |",
           "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -537,7 +537,7 @@ export function renderRegistersAndProvenanceSections(input: RegistersReportInput
       ? [
           `### Srovnání všech typů diabetu v MKN-10 (E10–E14, O24, P70; výkony ${latestTypesProcYear} a hospitalizace ${latestTypesHospYear})`,
           "",
-          "Celá víceletá řada `2021–2025` je v `data/processed/t1d-diabetes-types-overview.csv`. Sloupce z `NR-04-77` jsou unikátní pacienti u jednoho výkonu (nikdy je nesčítejte mezi sebou); `13081` podhodnocuje reálný počet pumpařů (část péče se vykazuje pod jiným výkonem či pediatrií), `E11` nezahrnuje pacienty léčené jen u praktika (`odb. 001`), `O24` zahrnuje kromě GDM i pregestační T1D/T2D (`O24.0`/`O24.1`), `E12` je v ČR reziduální kódovací artefakt a `P70` tvoří novorozenecké hypoglykémie (`P70.0`–`P70.1`, `P70.3`–`P70.4`) vedle raritního neonatálního diabetu (`P70.2`). `LADA` a `MODY` nemají vlastní 3znakový kód MKN-10:",
+          "Celá víceletá řada `2021–2025` je v `data/processed/t1d-diabetes-types-overview.csv`. Sloupce z `NR-04-77` jsou unikátní pacienti u jednoho výkonu (nikdy je nesčítejte mezi sebou); `13081` podhodnocuje reálný počet uživatelů pump (část péče se vykazuje pod jiným výkonem či pediatrií), `E11` nezahrnuje pacienty léčené jen u praktika (`odb. 001`), `O24` zahrnuje kromě GDM i pregestační T1D/T2D (`O24.0`/`O24.1`), `E12` je v ČR reziduální kódovací artefakt a `P70` tvoří novorozenecké hypoglykémie (`P70.0`–`P70.1`, `P70.3`–`P70.4`) vedle raritního neonatálního diabetu (`P70.2`). `LADA` a `MODY` nemají vlastní 3znakový kód MKN-10:",
           "",
           `| MKN-10 | Typ diabetu | Kontrola 13022 (${latestTypesProcYear}) | Pumpa 13081 (${latestTypesProcYear}) | HbA1c 81449 (${latestTypesProcYear}) | Hospitalizace (${latestTypesHospYear}) | Z toho akutní (%) |`,
           "| --- | --- | ---: | ---: | ---: | ---: | ---: |",

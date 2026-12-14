@@ -4,7 +4,7 @@ Vygenerováno automaticky: **2026-12-01** · Licence zpracování: **CC BY 4.0**
 
 Nezávislé komunitní zpracování z 118,30 mil. vstupních řádků veřejných dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL (48 tabulek, 1994–2026) bez záruky úplnosti a bezchybnosti; interpretace zatím neprošly formální odbornou recenzí klinického diabetologa ani epidemiologa a neslouží jako lékařská ani právní rada. Připomínky a opravy vítány v [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues).
 
-> **Metodická zásada ÚZIS (NRHZS):** Počty unikátních pacientů se nikdy nesčítají napříč různými kódy, podkódy `E100`–`E109`, léky, odbornostmi ani doklady. Na eReceptech (`doklad 10`, `NR-04-80`) diagnóza chybí zhruba u 84,5 % pacientů, zatímco na poukazech sk. 05 (`doklad 13`, `NR-04-82`) je vyplněna v 99,999 % záznamů; proto uvádíme odděleně celostátní věkové pohledy a explicitní řezy `E10`. Pouze šest předagregovaných tabulek z `NR-04-82` a `NR-04-80` zachovává původní granularitu ÚZIS včetně malých buněk `1–4`; tabulky výkonů a odborností (`NR-04-77`, `NR-04-78`, `NR-04-79`), všechny vlastní agregace (`NR-18-01`, `NR-05-01`, `NR-04-40`, `NR-04-46`, `NR-04-68`, SÚKL) a přehled typů diabetu buňky `1–4` skrývají (`< 5` SDC), zatímco `NR-04-30` uvádí koruny a balení. Viz `METHODOLOGY.md`.
+> **Metodická zásada ÚZIS (NRHZS):** Počty unikátních pacientů se nikdy nesčítají napříč různými kódy, podkódy `E100`–`E109`, léky, odbornostmi ani doklady. Na eReceptech (`doklad 10`, `NR-04-80`) diagnóza chybí zhruba u 84,5 % pacientů, zatímco na poukazech sk. 05 (`doklad 13`, `NR-04-82`) je vyplněna v 99,999 % záznamů; proto uvádíme odděleně celostátní věkové pohledy a explicitní řezy `E10`. Pouze šest tabulek agregovaných přímo v ÚZIS z `NR-04-82` a `NR-04-80` zachovává původní detail ÚZIS včetně malých buněk `1–4`; tabulky výkonů a odborností (`NR-04-77`, `NR-04-78`, `NR-04-79`), všechny vlastní agregace (`NR-18-01`, `NR-05-01`, `NR-04-40`, `NR-04-46`, `NR-04-68`, SÚKL) a přehled typů diabetu buňky `1–4` skrývají (`< 5` SDC), zatímco `NR-04-30` uvádí koruny a balení. Viz `METHODOLOGY.md`.
 
 ## Obsah
 
@@ -25,14 +25,14 @@ Nezávislé komunitní zpracování z 118,30 mil. vstupních řádků veřejnýc
   - [Garantované specializované sítě ČDS ČLS JEP podle krajů ČR (`t1d-cds-networks-by-region`)](#garantované-specializované-sítě-čds-čls-jep-podle-krajů-čr-t1d-cds-networks-by-region)
 - [6. Dlouhodobé využívání CGM/FGM a inzulinových pump (NDR NR-18-01, 2015–2025)](#6-dlouhodobé-využívání-cgmfgm-a-inzulinových-pump-ndr-nr-18-01-20152025)
   - [Děti a dospívající 0–19 let čistě na inzulinu (`youth_0_19_insulin_only`)](#děti-a-dospívající-019-let-čistě-na-inzulinu-youth_0_19_insulin_only)
-  - [Pediatrický rozpad po 5letých věkových pásmech (2025, `t1d-ndr-pediatric-age-bands`)](#pediatrický-rozpad-po-5letých-věkových-pásmech-2025-t1d-ndr-pediatric-age-bands)
+  - [Dětská kohorta podle 5letých věkových pásem (2025, `t1d-ndr-pediatric-age-bands`)](#dětská-kohorta-podle-5letých-věkových-pásem-2025-t1d-ndr-pediatric-age-bands)
   - [Děti i mladší dospělí 0–39 let čistě na inzulinu (`insulin_only_0_39`)](#děti-i-mladší-dospělí-039-let-čistě-na-inzulinu-insulin_only_0_39)
   - [Krajské rozdíly u dětí a dospívajících 0–19 let čistě na inzulinu (2025, všech 14 krajů podle kódu NUTS-3)](#krajské-rozdíly-u-dětí-a-dospívajících-019-let-čistě-na-inzulinu-2025-všech-14-krajů-podle-kódu-nuts-3)
-  - [Přechod z dětské do dospělé péče (tranzice 14–25 let, ženy i muži čistě na inzulinu, 2020–2024)](#přechod-z-dětské-do-dospělé-péče-tranzice-1425-let-ženy-i-muži-čistě-na-inzulinu-20202024)
+  - [Přechod z dětské do dospělé péče (14–25 let, ženy i muži čistě na inzulinu, 2020–2024)](#přechod-z-dětské-do-dospělé-péče-1425-let-ženy-i-muži-čistě-na-inzulinu-20202024)
   - [Uzavřená longitudinální kohorta přechodu 14→21 let (`cohort_2018_age14`, 2018–2025, `t1d-ndr-transition-cohort`)](#uzavřená-longitudinální-kohorta-přechodu-1421-let-cohort_2018_age14-20182025-t1d-ndr-transition-cohort)
-  - [Technologie, FGM vs. rtCGM a proxy uzavřených smyček (AID) podle věku a pohlaví (2025)](#technologie-fgm-vs-rtcgm-a-proxy-uzavřených-smyček-aid-podle-věku-a-pohlaví-2025)
+  - [Technologie, FGM vs. rtCGM a zástupný odhad uzavřených smyček (AID) podle věku a pohlaví (2025)](#technologie-fgm-vs-rtcgm-a-zástupný-odhad-uzavřených-smyček-aid-podle-věku-a-pohlaví-2025)
   - [Rychlost nasazení senzoru a pumpy v 1. roce záchytu mládeže 0–19 let (2013–2025)](#rychlost-nasazení-senzoru-a-pumpy-v-1-roce-záchytu-mládeže-019-let-20132025)
-  - [Věk při prvním záchytu čistě inzulinového diabetu (2015–2024, 0–59 let, `t1d-ndr-onset-by-age`)](#věk-při-prvním-záchytu-čistě-inzulinového-diabetu-20152024-059-let-t1d-ndr-onset-by-age)
+  - [Věk při prvním záchytu diabetu léčeného čistě inzulinem (2015–2024, 0–59 let, `t1d-ndr-onset-by-age`)](#věk-při-prvním-záchytu-diabetu-léčeného-čistě-inzulinem-20152024-059-let-t1d-ndr-onset-by-age)
 - [7. Hospitalizace s hlavní diagnózou E10 (NRHOSP NR-05-01, 2010–2024)](#7-hospitalizace-s-hlavní-diagnózou-e10-nrhosp-nr-05-01-20102024)
   - [4znakové akutní hospitalizace podle podkódu MKN-10 E10.0–E10.9 (2025, NRHZS NR-04-40, pokrytí 2010–2025)](#4znakové-akutní-hospitalizace-podle-podkódu-mkn-10-e100e109-2025-nrhzs-nr-04-40-pokrytí-20102025)
   - [Těhotenství s diabetem podle 4znakové diagnózy O24.0–O24.9 (2025, NRHZS NR-04-40, pokrytí 2010–2025)](#těhotenství-s-diabetem-podle-4znakové-diagnózy-o240o249-2025-nrhzs-nr-04-40-pokrytí-20102025)
@@ -195,7 +195,7 @@ _Metodika ÚZIS: stejný prostředek se může vyskytovat na více řádcích po
 
 ### Roční úhrady zdravotních pojišťoven za pomůcky sk. 05 (ÚZIS NR-04-30, 2021–2025)
 
-_Celkové úhrady veřejného zdravotního pojištění za diabetologické prostředky skupiny 05 (bez neinzulinových infuzních pump a 0-Kč signálních kódů) vzrostly z **1 809,6 mil. Kč** (2021) na **2 683,4 mil. Kč** (2025), z toho samotné CGM/FGM senzory činily v roce 2025 **1 475,5 mil. Kč** (55,0 %). Zahrnuje všechny diagnózy (i T2D); finanční objemy i balení lze sčítat._
+_Celkové úhrady veřejného zdravotního pojištění za diabetologické prostředky skupiny 05 (bez neinzulinových infuzních pump a signálních kódů s nulovou úhradou) vzrostly z **1 809,6 mil. Kč** (2021) na **2 683,4 mil. Kč** (2025), z toho samotné CGM/FGM senzory činily v roce 2025 **1 475,5 mil. Kč** (55,0 %). Zahrnuje všechny diagnózy (i T2D); finanční objemy i balení lze sčítat._
 
 | Kód   | Pojišťovna |   Celkem sk. 05 |  Podíl |   CGM senzory |         Inzulinové pumpy |
 | ----- | ---------- | --------------: | -----: | ------------: | -----------------------: |
@@ -311,7 +311,7 @@ Celkem **814** registrovaných diabetologických pracovišť (z toho **806** s o
 
 ### Kde se předepisují pumpy a CGM u diagnózy E10 (2025, ÚZIS NR-04-68)
 
-Tabulky `t1d-device-prescribing-by-region` a `t1d-device-prescribing-by-site-type` sčítají poukazy s diagnózou E10 podle kraje předepisujícího poskytovatele a podle typu pracoviště. Hodnoty níže jsou **průměrný počet pojištěnců za měsíc** v roce 2025 (pojištěnec-měsíce / 12); jeden člověk se počítá v každém měsíci, kdy dostal prostředek, a s více kódy v jednom měsíci i víckrát, takže nejde o počet lidí za rok. Kraj je kraj předepisujícího, ne bydliště pacienta. Řádky pod 5 pojištěnci u jednoho kódu v nejsilnějším měsíci nebo pod 3 předepisujícími poskytovateli jsou skryty spolu s doplňkovou ochranou. Kraje jsou seřazeny podle kódu NUTS-3.
+Tabulky `t1d-device-prescribing-by-region` a `t1d-device-prescribing-by-site-type` sčítají poukazy s diagnózou E10 podle kraje předepisujícího poskytovatele a podle typu pracoviště. Hodnoty níže jsou **průměrný počet pojištěnců za měsíc** v roce 2025 (osoboměsíce / 12); jeden člověk se počítá v každém měsíci, kdy dostal prostředek, a s více kódy v jednom měsíci i víckrát, takže nejde o počet lidí za rok. Kraj je kraj předepisujícího, ne bydliště pacienta. Řádky pod 5 pojištěnci u jednoho kódu v nejsilnějším měsíci nebo pod 3 předepisujícími poskytovateli jsou skryty spolu s doplňkovou ochranou. Kraje jsou seřazeny podle kódu NUTS-3.
 
 | Kraj předepisujícího                      | CGM/FGM senzory 0–19 | CGM/FGM senzory 20+ | Sety a zásobníky 0–19 | Sety a zásobníky 20+ |
 | ----------------------------------------- | -------------------: | ------------------: | --------------------: | -------------------: |
@@ -332,7 +332,7 @@ Tabulky `t1d-device-prescribing-by-region` a `t1d-device-prescribing-by-site-typ
 | Poskytovatel s pracovišti ve více krajích |               skryto |               217,0 |                skryto |                 63,4 |
 | Poskytovatel nenalezen v NRPZS            |               skryto |                15,7 |                skryto |               skryto |
 
-Celostátně podle typu pracoviště (`cds_centre` = pracoviště poskytovatele, který provozuje centrum ČDS; jedno IČO může mít i další ambulance). Poslední dva sloupce jsou pojištěnec-měsíce u samotných inzulinových pump, tedy přibližně počet vydaných pump za rok:
+Celostátně podle typu pracoviště (`cds_centre` = pracoviště poskytovatele, který provozuje centrum ČDS; jedno IČO může mít i další ambulance). Poslední dva sloupce jsou osoboměsíce u samotných inzulinových pump, tedy přibližně počet vydaných pump za rok:
 
 | Typ pracoviště                                                 | CGM/FGM senzory 0–19 | CGM/FGM senzory 20+ | Sety a zásobníky 0–19 | Sety a zásobníky 20+ | Pumpy 0–19 | Pumpy 20+ |
 | -------------------------------------------------------------- | -------------------: | ------------------: | --------------------: | -------------------: | ---------: | --------: |
@@ -343,32 +343,32 @@ Celostátně podle typu pracoviště (`cds_centre` = pracoviště poskytovatele,
 
 ### Garantované specializované sítě ČDS ČLS JEP podle krajů ČR (`t1d-cds-networks-by-region`)
 
-Párování pěti veřejných seznamů České diabetologické společnosti ČLS JEP na `diab.cz` s registrem `NR-01-06` (NRPZS) ukazuje rozložení multidisciplinární týmové péče (dospělá centra **20**, dětská VSPC centra **6**, podiatrie **45**, edukace **46**, psychologické pevné body **29**, rozšířené ambulance s nutričním terapeutem **11**):
+Párování pěti veřejných seznamů České diabetologické společnosti ČLS JEP na `diab.cz` s registrem `NR-01-06` (NRPZS) ukazuje rozložení multidisciplinární týmové péče (dospělá centra **20**, dětská VSPC centra **6**, podiatrie **45**, edukace **46**, psychologové v síti ČDS, tzv. „pevné body“, **29**, diabetologické ambulance s nutričním terapeutem **11**):
 
-- **Psychologické pevné body ČDS:** chybí ve **3 ze 14 krajů** (Jihočeský kraj, Karlovarský kraj, Pardubický kraj).
-- **Rozšířené diabetologické ambulance s nutričním terapeutem (ČDS a VZP ČR):** zatím působí jen v **6 ze 14 krajů** (8 krajů má `0` pracovišť).
+- **Psychologové v síti ČDS (tzv. „pevné body“):** chybí ve **3 ze 14 krajů** (Jihočeský kraj, Karlovarský kraj, Pardubický kraj).
+- **Diabetologické ambulance s nutričním terapeutem (ČDS a VZP ČR):** zatím působí jen v **6 ze 14 krajů** (8 krajů má `0` pracovišť).
 - **Dětská centra VSPC ČDS:** sídlí v **6 ze 14 krajů** (rodiny z ostatních 8 krajů využívají regionální dětské ambulance v síti ČENDA nebo dojíždějí do sousedního kraje).
 
-| Kód     | Kraj                 | Centra dospělá | Centra dětská | Podiatrie | Edukace | Psychologie (z toho děti) | Nutrice | Institucionální místa NRPZS |
-| :------ | :------------------- | -------------: | ------------: | --------: | ------: | ------------------------: | ------: | --------------------------: |
-| `CZ010` | Hlavní město Praha   |              5 |             1 |         9 |      11 |                     6 (2) |       5 |                          17 |
-| `CZ020` | Středočeský kraj     |              1 |             0 |         4 |       1 |                     2 (0) |       1 |                           5 |
-| `CZ031` | Jihočeský kraj       |              1 |             0 |         4 |       3 |                     0 (0) |       1 |                           4 |
-| `CZ032` | Plzeňský kraj        |              1 |             1 |         3 |       2 |                     3 (2) |       0 |                           4 |
-| `CZ041` | Karlovarský kraj     |              1 |             0 |         1 |       1 |                     0 (0) |       0 |                           1 |
-| `CZ042` | Ústecký kraj         |              1 |             1 |         1 |       1 |                     1 (1) |       0 |                           1 |
-| `CZ051` | Liberecký kraj       |              1 |             0 |         2 |       1 |                     1 (0) |       0 |                           3 |
-| `CZ052` | Královéhradecký kraj |              1 |             1 |         2 |       3 |                     4 (0) |       2 |                           6 |
-| `CZ053` | Pardubický kraj      |              1 |             0 |         2 |       3 |                     0 (0) |       1 |                           4 |
-| `CZ063` | Kraj Vysočina        |              1 |             0 |         3 |       4 |                     2 (0) |       1 |                           5 |
-| `CZ064` | Jihomoravský kraj    |              2 |             1 |         4 |       5 |                     3 (0) |       0 |                           7 |
-| `CZ071` | Olomoucký kraj       |              1 |             1 |         1 |       4 |                     3 (1) |       0 |                           4 |
-| `CZ072` | Zlínský kraj         |              1 |             0 |         2 |       1 |                     1 (0) |       0 |                           1 |
-| `CZ080` | Moravskoslezský kraj |              2 |             0 |         7 |       6 |                     3 (1) |       0 |                           7 |
+| Kód     | Kraj                 | Centra dospělá | Centra dětská | Podiatrie | Edukace | Psychologie (z toho děti) | Nutriční terapie | Institucionální místa NRPZS |
+| :------ | :------------------- | -------------: | ------------: | --------: | ------: | ------------------------: | ---------------: | --------------------------: |
+| `CZ010` | Hlavní město Praha   |              5 |             1 |         9 |      11 |                     6 (2) |                5 |                          17 |
+| `CZ020` | Středočeský kraj     |              1 |             0 |         4 |       1 |                     2 (0) |                1 |                           5 |
+| `CZ031` | Jihočeský kraj       |              1 |             0 |         4 |       3 |                     0 (0) |                1 |                           4 |
+| `CZ032` | Plzeňský kraj        |              1 |             1 |         3 |       2 |                     3 (2) |                0 |                           4 |
+| `CZ041` | Karlovarský kraj     |              1 |             0 |         1 |       1 |                     0 (0) |                0 |                           1 |
+| `CZ042` | Ústecký kraj         |              1 |             1 |         1 |       1 |                     1 (1) |                0 |                           1 |
+| `CZ051` | Liberecký kraj       |              1 |             0 |         2 |       1 |                     1 (0) |                0 |                           3 |
+| `CZ052` | Královéhradecký kraj |              1 |             1 |         2 |       3 |                     4 (0) |                2 |                           6 |
+| `CZ053` | Pardubický kraj      |              1 |             0 |         2 |       3 |                     0 (0) |                1 |                           4 |
+| `CZ063` | Kraj Vysočina        |              1 |             0 |         3 |       4 |                     2 (0) |                1 |                           5 |
+| `CZ064` | Jihomoravský kraj    |              2 |             1 |         4 |       5 |                     3 (0) |                0 |                           7 |
+| `CZ071` | Olomoucký kraj       |              1 |             1 |         1 |       4 |                     3 (1) |                0 |                           4 |
+| `CZ072` | Zlínský kraj         |              1 |             0 |         2 |       1 |                     1 (0) |                0 |                           1 |
+| `CZ080` | Moravskoslezský kraj |              2 |             0 |         7 |       6 |                     3 (1) |                0 |                           7 |
 
 ## 6. Dlouhodobé využívání CGM/FGM a inzulinových pump (NDR NR-18-01, 2015–2025)
 
-Národní diabetologický registr (`NR-18-01`, 16 mil. paciento-roků, 16 ročníků 2010–2025) neodděluje `E10`/`E11`. Příznak senzoru či pumpy znamená **alespoň jeden hrazený poukaz za kalendářní rok** (nejde o potvrzení nepřetržitého 365denního nošení). Níže uvádíme nejprve **primární dětskou inzulinovou kohortu `youth_0_19_insulin_only`** (`0–19 let`, `ATC A10A` bez `A10B` a `A10AE5*`) a hned poté širší kohortu **`insulin_only_0_39`** (děti i mladší dospělí s T1D do 39 let); všechny kohorty od roku 2010 jsou v `data/processed/t1d-ndr-trends.csv`.
+Národní diabetologický registr (`NR-18-01`, 16 mil. osoboroků, 16 ročníků 2010–2025) neodděluje `E10`/`E11`. Příznak senzoru či pumpy znamená **alespoň jeden hrazený poukaz za kalendářní rok** (nejde o potvrzení nepřetržitého 365denního nošení). Níže uvádíme nejprve **primární dětskou inzulinovou kohortu `youth_0_19_insulin_only`** (`0–19 let`, `ATC A10A` bez `A10B` a `A10AE5*`) a hned poté širší kohortu **`insulin_only_0_39`** (děti i mladší dospělí s T1D do 39 let); všechny kohorty od roku 2010 jsou v `data/processed/t1d-ndr-trends.csv`.
 
 ### Děti a dospívající 0–19 let čistě na inzulinu (`youth_0_19_insulin_only`)
 
@@ -386,9 +386,9 @@ Národní diabetologický registr (`NR-18-01`, 16 mil. paciento-roků, 16 ročn�
 | 2024 |                           5 146 |                2 439 |     47,4 % |                 5 051 |       98,15 % |
 | 2025 |                           5 193 |                2 893 |    55,71 % |                 5 122 |       98,63 % |
 
-### Pediatrický rozpad po 5letých věkových pásmech (2025, `t1d-ndr-pediatric-age-bands`)
+### Dětská kohorta podle 5letých věkových pásem (2025, `t1d-ndr-pediatric-age-bands`)
 
-Podrobný rozpad dětské čistě inzulinové kohorty `0–19 let` v `t1d-ndr-pediatric-age-bands.csv` (celá řada 2015–2025 včetně chlapců a dívek). Podíl inzulinových pump klesá s věkem z předškolních dětí (`0–4` let) směrem k dospívajícím (`15–19` let); v pásmech `0–4` a `5–9` let je souběh `Pumpa + rtCGM` v roce 2025 skrytý z důvodu ochrany soukromí (`< 5` SDC včetně sekundární ochrany):
+Podrobné členění dětské čistě inzulinové kohorty `0–19 let` v `t1d-ndr-pediatric-age-bands.csv` (celá řada 2015–2025 včetně chlapců a dívek). Podíl inzulinových pump klesá s věkem z předškolních dětí (`0–4` let) směrem k dospívajícím (`15–19` let); v pásmech `0–4` a `5–9` let je souběh `Pumpa + rtCGM` v roce 2025 skrytý z důvodu ochrany soukromí (`< 5` SDC včetně sekundární ochrany):
 
 | Věkové pásmo | Děti celkem | Senzory celkem (%) | Pumpa celkem (%) |         Pumpa + rtCGM (%) | Pumpa dívky (%) | Pumpa chlapci (%) |
 | ------------ | ----------: | -----------------: | ---------------: | ------------------------: | --------------: | ----------------: |
@@ -434,30 +434,30 @@ _Zahrnuje většinu mladších dospělých s T1D (ve věku 20–39 let s přím�
 | `CZ072` | Zlínský kraj         |                             275 |                   97,45 % |                   45,82 % | 40,03–51,72 %             |
 | `CZ080` | Moravskoslezský kraj |                             544 |                   97,43 % |                   54,41 % | 50,21–58,55 %             |
 
-_Poznámka k ochraně soukromí (SDC): Skryté buňky v krajích (včetně sekundárního potlačení proti zpětnému dopočtu) chrání počty 1–4 osob i komplementy 1–4 osob bez senzoru; veřejné tabulky záměrně nerozlišují primární a sekundární potlačení._
+_Poznámka k ochraně soukromí (SDC): Skryté buňky v krajích (včetně sekundárního potlačení proti zpětnému dopočtu) chrání počty 1–4 osob i doplňky 1–4 osob bez senzoru; veřejné tabulky záměrně nerozlišují primární a sekundární potlačení._
 
-### Přechod z dětské do dospělé péče (tranzice 14–25 let, ženy i muži čistě na inzulinu, 2020–2024)
+### Přechod z dětské do dospělé péče (14–25 let, ženy i muži čistě na inzulinu, 2020–2024)
 
-Průřezové podíly senzorů a pump podle věku (odrážejí jak přechod, tak efekt ročníku narození) vedle 1ročních longitudinálních ukazatelů sledovaných po `id_pacient` (`výpadek z NDR` a `ztráta senzoru`, podmíněná setrváním v NDR; výpadek z NDR zahrnuje i odchod do zahraničí). Setrvání v roce `y+1` ověřujeme vůči **celému NDR** (přidání metforminu není započteno jako výpadek). Zobrazujeme **obě pohlaví vedle sebe**: u žen ve věku 14–25 let se podíl pump pohybuje mezi 34,2 % a 40,2 % (u mužů 26,4–32,2 %), v dospělosti (19–25 let) mají ženy nižší roční ztrátu senzoru (1,86–3,17 % vs. 3,73–4,48 % u mužů); u vybraných věků je `výpadek z NDR` nebo `ztráta senzoru` skryta pod ochranou `< 5` (včetně ochrany proti zpětnému dopočtu 1–4 úmrtí):
+Průřezové podíly senzorů a pump podle věku (odrážejí jak přechod, tak efekt ročníku narození) vedle ročních longitudinálních ukazatelů sledovaných po `id_pacient` (`výpadek z NDR` a `rok bez hrazeného senzoru`, podmíněný setrváním v NDR; výpadek z NDR zahrnuje i odchod do zahraničí). Setrvání v roce `y+1` ověřujeme vůči **celému NDR** (přidání metforminu není započteno jako výpadek). Zobrazujeme **obě pohlaví vedle sebe**: u žen ve věku 14–25 let se podíl pump pohybuje mezi 34,2 % a 40,2 % (u mužů 26,4–32,2 %), v dospělosti (19–25 let) mají ženy nižší podíl roku bez hrazeného senzoru (1,86–3,17 % vs. 3,73–4,48 % u mužů); u vybraných věků je `výpadek z NDR` nebo `rok bez hrazeného senzoru` skryt pod ochranou `< 5` (včetně ochrany proti zpětnému dopočtu 1–4 úmrtí):
 
-|    Věk | Paciento-roky (celkem) | Senzory muži | Senzory ženy | Pumpy muži | Pumpy ženy |          Výpadek NDR muži |          Výpadek NDR ženy |       Ztráta senzoru muži |       Ztráta senzoru ženy |
-| -----: | ---------------------: | -----------: | -----------: | ---------: | ---------: | ------------------------: | ------------------------: | ------------------------: | ------------------------: |
-| 14 let |                  2 050 |      95,09 % |         96 % |    30,64 % |    38,11 % |                    1,18 % |                    0,84 % |                    0,58 % |                    0,88 % |
-| 15 let |                  2 122 |      94,43 % |      95,07 % |     32,2 % |    39,77 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                    0,65 % |                    0,98 % |
-| 16 let |                  2 116 |      94,87 % |      94,19 % |    31,91 % |    40,23 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) | skryto (ochrana soukromí) | skryto (ochrana soukromí) |
-| 17 let |                  2 066 |       91,6 % |      93,52 % |    30,48 % |    39,08 % |                    0,69 % |                    0,66 % |                    1,42 % |                     1,3 % |
-| 18 let |                  2 029 |      88,68 % |      90,92 % |    31,01 % |    38,82 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                    2,57 % |                    2,63 % |
-| 19 let |                  1 976 |      84,32 % |      88,23 % |    29,52 % |     37,1 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                       4 % |                    2,04 % |
-| 20 let |                  1 960 |      79,04 % |      86,59 % |    27,81 % |    35,49 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                    4,36 % |                    1,98 % |
-| 21 let |                  1 988 |      77,66 % |       82,3 % |    26,96 % |    35,04 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                    4,28 % |                    2,17 % |
-| 22 let |                  2 066 |      76,78 % |      80,95 % |    27,77 % |    34,22 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                    4,48 % |                    3,17 % |
-| 23 let |                  2 050 |      72,67 % |      81,02 % |    27,15 % |    37,29 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                    3,73 % |                    2,22 % |
-| 24 let |                  2 112 |      71,74 % |      77,42 % |     26,4 % |    36,72 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                    4,22 % |                    1,86 % |
-| 25 let |                  2 137 |      71,88 % |      76,89 % |    26,88 % |    37,36 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                    4,38 % |                    2,19 % |
+|    Věk | Osoboroky (celkem) | Senzory muži | Senzory ženy | Pumpy muži | Pumpy ženy |          Výpadek NDR muži |          Výpadek NDR ženy | Rok bez hrazeného senzoru muži | Rok bez hrazeného senzoru ženy |
+| -----: | -----------------: | -----------: | -----------: | ---------: | ---------: | ------------------------: | ------------------------: | -----------------------------: | -----------------------------: |
+| 14 let |              2 050 |      95,09 % |         96 % |    30,64 % |    38,11 % |                    1,18 % |                    0,84 % |                         0,58 % |                         0,88 % |
+| 15 let |              2 122 |      94,43 % |      95,07 % |     32,2 % |    39,77 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                         0,65 % |                         0,98 % |
+| 16 let |              2 116 |      94,87 % |      94,19 % |    31,91 % |    40,23 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |      skryto (ochrana soukromí) |      skryto (ochrana soukromí) |
+| 17 let |              2 066 |       91,6 % |      93,52 % |    30,48 % |    39,08 % |                    0,69 % |                    0,66 % |                         1,42 % |                          1,3 % |
+| 18 let |              2 029 |      88,68 % |      90,92 % |    31,01 % |    38,82 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                         2,57 % |                         2,63 % |
+| 19 let |              1 976 |      84,32 % |      88,23 % |    29,52 % |     37,1 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                            4 % |                         2,04 % |
+| 20 let |              1 960 |      79,04 % |      86,59 % |    27,81 % |    35,49 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                         4,36 % |                         1,98 % |
+| 21 let |              1 988 |      77,66 % |       82,3 % |    26,96 % |    35,04 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                         4,28 % |                         2,17 % |
+| 22 let |              2 066 |      76,78 % |      80,95 % |    27,77 % |    34,22 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                         4,48 % |                         3,17 % |
+| 23 let |              2 050 |      72,67 % |      81,02 % |    27,15 % |    37,29 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                         3,73 % |                         2,22 % |
+| 24 let |              2 112 |      71,74 % |      77,42 % |     26,4 % |    36,72 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                         4,22 % |                         1,86 % |
+| 25 let |              2 137 |      71,88 % |      76,89 % |    26,88 % |    37,36 % | skryto (ochrana soukromí) | skryto (ochrana soukromí) |                         4,38 % |                         2,19 % |
 
 ### Uzavřená longitudinální kohorta přechodu 14→21 let (`cohort_2018_age14`, 2018–2025, `t1d-ndr-transition-cohort`)
 
-Sleduje tutéž uzavřenou skupinu 14letých pojištěnců čistě na inzulinu z roku 2018 po anonymním `id_pacient` napříč 8 lety bez vlivu nově zachycených dospělých. Podíly senzorů a pump používají pevný **intention-to-treat (ITT)** jmenovatel `baseline_patients` a 95% Wilsonův interval spolehlivosti (`cgm_share_ci_*` platí pro všechny senzory rtCGM+FGM; úbytky 1–4 osob v `observed_in_ndr` jsou chráněny pod `< 5` SDC). **Pozor na Age-Period-Cohort (APC) efekt:** kohorta 2018 stárne současně s celostátním rozmachem úhrad CGM/pump 2018–2025, takže růst v tabulce odráží i kalendářní trend a je nutné ji číst vedle průřezově-longitudinální tabulky výše (druhá kohorta `cohort_2018_age16` 16→23 let a rozpad podle pohlaví jsou v `t1d-ndr-transition-cohort.csv`):
+Sleduje tutéž uzavřenou skupinu 14letých pojištěnců čistě na inzulinu z roku 2018 po anonymním `id_pacient` napříč 8 lety bez vlivu nově zachycených dospělých. Podíly senzorů a pump používají pevný **intention-to-treat (ITT)** jmenovatel `baseline_patients` a 95% Wilsonův interval spolehlivosti (`cgm_share_ci_*` platí pro všechny senzory rtCGM+FGM; úbytky 1–4 osob v `observed_in_ndr` jsou chráněny pod `< 5` SDC). **Pozor na Age-Period-Cohort (APC) efekt:** kohorta 2018 stárne současně s celostátním rozmachem úhrad CGM/pump 2018–2025, takže růst v tabulce odráží i kalendářní trend a je nutné ji číst vedle průřezově-longitudinální tabulky výše (druhá kohorta `cohort_2018_age16` 16→23 let a členění podle pohlaví jsou v `t1d-ndr-transition-cohort.csv`):
 
 | Rok  |    Věk | Výchozí kohorta (ITT) |           Zachyceno v NDR | Podíl senzorů (ITT) | 95% Wilsonův CI (senzor) | Podíl pump (ITT) |
 | ---- | -----: | --------------------: | ------------------------: | ------------------: | ------------------------ | ---------------: |
@@ -470,18 +470,18 @@ Sleduje tutéž uzavřenou skupinu 14letých pojištěnců čistě na inzulinu z
 | 2024 | 20 let |                   325 | skryto (ochrana soukromí) |             93,23 % | 89,96–95,49 %            |          41,85 % |
 | 2025 | 21 let |                   325 | skryto (ochrana soukromí) |             89,85 % | 86,08–92,68 %            |          47,38 % |
 
-### Technologie, FGM vs. rtCGM a proxy uzavřených smyček (AID) podle věku a pohlaví (2025)
+### Technologie, FGM vs. rtCGM a zástupný odhad uzavřených smyček (AID) podle věku a pohlaví (2025)
 
-Rozpad čistě inzulinové kohorty NDR (`A10A` bez `A10B` a fixních kombinací `A10AE5*`) v `t1d-ndr-age-sex-tech.csv` (řada 2018–2025). Souběh pumpy a rtCGM v témže roce (`pct_pump_and_cgm`) slouží jako orientační proxy hybridních uzavřených smyček (AID, s obousměrným zkreslením: zahrnuje i nepropojené kombinace, naopak vynechává smyčky s `FreeStyle Libre 2Plus` vedené pod `FGM`); u dětí a mladých dospělých do 29 let už rtCGM překonalo FGM, zatímco od 30 let výše převažuje FGM (30–39 let: 40,9 % vs. 38,7 %; u žen v tomto pásmu ještě vede rtCGM):
+Členění čistě inzulinové kohorty NDR (`A10A` bez `A10B` a fixních kombinací `A10AE5*`) v `t1d-ndr-age-sex-tech.csv` (řada 2018–2025). Souběh pumpy a rtCGM v témže roce (`pct_pump_and_cgm`) slouží jako orientační zástupný odhad hybridních uzavřených smyček (AID, se zkreslením oběma směry: zahrnuje i nepropojené kombinace, naopak vynechává smyčky s `FreeStyle Libre 2 Plus` vedené pod `FGM`); u dětí a mladých dospělých do 29 let už rtCGM překonalo FGM, zatímco od 30 let výše převažuje FGM (30–39 let: 40,9 % vs. 38,7 %; u žen v tomto pásmu ještě vede rtCGM):
 
-| Věkové pásmo | Pacienti celkem | rtCGM (%) | FGM (%) | Pumpa + rtCGM (%) | rtCGM mezi pumpaři (%) | Pumpa + rtCGM ženy (%) | Pumpa + rtCGM muži (%) |
-| ------------ | --------------: | --------: | ------: | ----------------: | ---------------------: | ---------------------: | ---------------------: |
-| 0-19 let     |           5 193 |   68,21 % | 37,45 % |           54,42 % |                97,68 % |                58,01 % |                51,41 % |
-| 20-29 let    |           4 645 |   50,05 % | 41,12 % |           38,71 % |                96,67 % |                45,19 % |                33,41 % |
-| 30-39 let    |           6 142 |   38,75 % | 40,92 % |           29,47 % |                94,62 % |                34,72 % |                25,26 % |
-| 40-49 let    |           7 302 |   29,95 % | 43,85 % |           22,27 % |                93,07 % |                30,43 % |                17,03 % |
-| 50-59 let    |           8 359 |   17,19 % | 40,03 % |           12,53 % |                88,21 % |                16,05 % |                10,38 % |
-| 60+ let      |          36 468 |    3,37 % | 15,87 % |            2,32 % |                76,35 % |                 2,13 % |                 2,54 % |
+| Věkové pásmo | Pacienti celkem | rtCGM (%) | FGM (%) | Pumpa + rtCGM (%) | rtCGM mezi uživateli pump (%) | Pumpa + rtCGM ženy (%) | Pumpa + rtCGM muži (%) |
+| ------------ | --------------: | --------: | ------: | ----------------: | ----------------------------: | ---------------------: | ---------------------: |
+| 0-19 let     |           5 193 |   68,21 % | 37,45 % |           54,42 % |                       97,68 % |                58,01 % |                51,41 % |
+| 20-29 let    |           4 645 |   50,05 % | 41,12 % |           38,71 % |                       96,67 % |                45,19 % |                33,41 % |
+| 30-39 let    |           6 142 |   38,75 % | 40,92 % |           29,47 % |                       94,62 % |                34,72 % |                25,26 % |
+| 40-49 let    |           7 302 |   29,95 % | 43,85 % |           22,27 % |                       93,07 % |                30,43 % |                17,03 % |
+| 50-59 let    |           8 359 |   17,19 % | 40,03 % |           12,53 % |                       88,21 % |                16,05 % |                10,38 % |
+| 60+ let      |          36 468 |    3,37 % | 15,87 % |            2,32 % |                       76,35 % |                 2,13 % |                 2,54 % |
 
 #### Poměr mužů a žen podle věkových pásem (2025, čistě inzulinová kohorta `NR-18-01`)
 
@@ -498,7 +498,7 @@ _Výkony `NR-04-77` sloupec pohlaví neuvádějí; pro poměr mužů a žen je p
 
 ### Rychlost nasazení senzoru a pumpy v 1. roce záchytu mládeže 0–19 let (2013–2025)
 
-První výskyt `id_pacient` v NDR (čistě inzulinová kohorta `0–19 let` po 3letém očistném období `2010–2012`, soubor `t1d-ndr-onset-adoption.csv`). Rychlý nárůst podílu senzorů po roce 2019 odráží rozšíření jejich úhrad ze zdravotního pojištění; v roce `2022` (`n = 754`) se v registru poprvé objevilo o 148 dětí více než v roce 2021 a o 214 více než v roce 2023 (registr neuvádí důvod ani státní příslušnost, rok 2022 proto nečtěte jako skok v počtu nových onemocnění); rok `2025` nemá uzavřené `Y+1`:
+První výskyt `id_pacient` v NDR (čistě inzulinová kohorta `0–19 let` po 3letém vstupním filtračním období `2010–2012`, soubor `t1d-ndr-onset-adoption.csv`). Rychlý nárůst podílu senzorů po roce 2019 odráží rozšíření jejich úhrad ze zdravotního pojištění; v roce `2022` (`n = 754`) se v registru poprvé objevilo o 148 dětí více než v roce 2021 a o 214 více než v roce 2023 (registr neuvádí důvod ani státní příslušnost, rok 2022 proto nečtěte jako skok v počtu nových onemocnění); rok `2025` nemá uzavřené `Y+1`:
 
 | Rok záchytu | Nově zachycené děti |               Senzor v Y0 | Pumpa v Y0 |        Pumpa + rtCGM v Y0 |              Senzor v Y+1 | Pumpa v Y+1 |
 | ----------- | ------------------: | ------------------------: | ---------: | ------------------------: | ------------------------: | ----------: |
@@ -516,9 +516,9 @@ První výskyt `id_pacient` v NDR (čistě inzulinová kohorta `0–19 let` po 3
 | 2024        |                 532 |                   93,61 % |    16,73 % |                   15,79 % |                   98,47 % |     41,57 % |
 | 2025        |                 525 |                   95,05 % |     25,9 % |                   24,38 % |                neuzavřeno |  neuzavřeno |
 
-### Věk při prvním záchytu čistě inzulinového diabetu (2015–2024, 0–59 let, `t1d-ndr-onset-by-age`)
+### Věk při prvním záchytu diabetu léčeného čistě inzulinem (2015–2024, 0–59 let, `t1d-ndr-onset-by-age`)
 
-Rozdělení nově zachycených pojištěnců čistě na inzulinu (`A10A` bez `A10B` a fixních kombinací `A10AE5*`) podle věku při 1. výskytu v NDR po 5letém očistném období `2010–2014` (doporučení NZIP 1768 proti falešné incidenci). Sloupec `trvale na inzulinu (Y0 + Y+1)` vyžaduje čistě inzulinovou léčbu i v následujícím roce, čímž odfiltruje zhruba 80 % nových ženských záznamů ve věku 20–39 let (převážně přechodného těhotenského diabetu GDM). V pásmu 0–39 let připadá zhruba **60,0 %** trvalých nových záchytů na dětství a dospívání (`0–19` let) a **40,0 %** na mladou dospělost (`20–39` let; od 40 let výše roste v datech příměs diabetu 2. typu nasazeného přímo na inzulin a pozdního autoimunitního diabetu LADA; v roce 2022 se v registru objevilo skokově více nových záznamů, registr ale důvod ani státní příslušnost neeviduje):
+Rozdělení nově zachycených pojištěnců čistě na inzulinu (`A10A` bez `A10B` a fixních kombinací `A10AE5*`) podle věku při 1. výskytu v NDR po 5letém vstupním filtračním období `2010–2014` (doporučení NZIP 1768 proti falešné incidenci). Sloupec `trvale na inzulinu (Y0 + Y+1)` vyžaduje čistě inzulinovou léčbu i v následujícím roce, čímž odfiltruje zhruba 80 % nových ženských záznamů ve věku 20–39 let (převážně přechodného těhotenského diabetu GDM). V pásmu 0–39 let připadá zhruba **60,0 %** trvalých nových záchytů na dětství a dospívání (`0–19` let) a **40,0 %** na mladou dospělost (`20–39` let; od 40 let výše roste v datech příměs diabetu 2. typu nasazeného přímo na inzulin a pozdního autoimunitního diabetu LADA; v roce 2022 se v registru objevilo skokově více nových záznamů, registr ale důvod ani státní příslušnost neeviduje):
 
 | Věk při záchytu | Nově zachyceno (Y0, 10 let) | Trvale na inzulinu (Y0 + Y+1) | Roční průměr (Y0 + Y+1) | Podíl na 0–39 let | Muži (Y0 + Y+1) | Ženy (Y0 + Y+1) |
 | --------------- | --------------------------: | ----------------------------: | ----------------------: | ----------------: | --------------: | --------------: |
@@ -576,7 +576,7 @@ _Akutní hospitalizační případy z NRHZS (metodika CZ-DRG; nezahrnuje násled
 
 ### Těhotenství s diabetem podle 4znakové diagnózy O24.0–O24.9 (2025, NRHZS NR-04-40, pokrytí 2010–2025)
 
-_Otevřený Národní registr rodiček (`NR-12-16`) uvádí pouze binární příznak diabetu bez rozlišení typu. Ze 4znakových akutních hospitalizací `NR-04-40` (`t1d-pregnancy-hospitalizations-o24.csv`) lze oddělit pregestační diabetes 1. typu (`O24.0`) od gestačního diabetu (`O24.4`). Jde o hospitalizační případy s hlavní diagnózou `O24` (nikoliv o všechny porody žen s T1D, protože při samotném porodu bývá na pozici hlavní diagnózy často vykázána porodnická diagnóza `O80–O84`). Výrazný pokles akutních hospitalizací pro `O24.4` od roku 2010 může souviset s přesunem diagnostiky a titrace gestačního diabetu do ambulantní péče; registr to neměří:_
+_Otevřený Národní registr rodiček (`NR-12-16`) uvádí pouze binární příznak diabetu bez rozlišení typu. Ze 4znakových akutních hospitalizací `NR-04-40` (`t1d-pregnancy-hospitalizations-o24.csv`) lze oddělit pregestační diabetes 1. typu (`O24.0`) od gestačního diabetu (`O24.4`). Jde o hospitalizační případy s hlavní diagnózou `O24` (nikoliv o všechny porody žen s T1D, protože při samotném porodu bývá na pozici hlavní diagnózy často vykázána porodnická diagnóza `O80–O84`). Výrazný pokles akutních hospitalizací pro `O24.4` od roku 2010 může souviset s přesunem diagnostiky a nastavení léčby gestačního diabetu do ambulantní péče; registr to neměří:_
 
 | MKN-10  | Podkód                                                  |                    Celkem |                 Do 29 let |                   30+ let |                 S operací |           Podíl s operací |
 | ------- | ------------------------------------------------------- | ------------------------: | ------------------------: | ------------------------: | ------------------------: | ------------------------: |
@@ -643,7 +643,7 @@ _Každý řádek uvádí unikátní pacienty s vykázaným výkonem a hlavní di
 
 ### Srovnání všech typů diabetu v MKN-10 (E10–E14, O24, P70; výkony 2025 a hospitalizace 2024)
 
-Celá víceletá řada `2021–2025` je v `data/processed/t1d-diabetes-types-overview.csv`. Sloupce z `NR-04-77` jsou unikátní pacienti u jednoho výkonu (nikdy je nesčítejte mezi sebou); `13081` podhodnocuje reálný počet pumpařů (část péče se vykazuje pod jiným výkonem či pediatrií), `E11` nezahrnuje pacienty léčené jen u praktika (`odb. 001`), `O24` zahrnuje kromě GDM i pregestační T1D/T2D (`O24.0`/`O24.1`), `E12` je v ČR reziduální kódovací artefakt a `P70` tvoří novorozenecké hypoglykémie (`P70.0`–`P70.1`, `P70.3`–`P70.4`) vedle raritního neonatálního diabetu (`P70.2`). `LADA` a `MODY` nemají vlastní 3znakový kód MKN-10:
+Celá víceletá řada `2021–2025` je v `data/processed/t1d-diabetes-types-overview.csv`. Sloupce z `NR-04-77` jsou unikátní pacienti u jednoho výkonu (nikdy je nesčítejte mezi sebou); `13081` podhodnocuje reálný počet uživatelů pump (část péče se vykazuje pod jiným výkonem či pediatrií), `E11` nezahrnuje pacienty léčené jen u praktika (`odb. 001`), `O24` zahrnuje kromě GDM i pregestační T1D/T2D (`O24.0`/`O24.1`), `E12` je v ČR reziduální kódovací artefakt a `P70` tvoří novorozenecké hypoglykémie (`P70.0`–`P70.1`, `P70.3`–`P70.4`) vedle raritního neonatálního diabetu (`P70.2`). `LADA` a `MODY` nemají vlastní 3znakový kód MKN-10:
 
 | MKN-10 | Typ diabetu                                                             |     Kontrola 13022 (2025) |        Pumpa 13081 (2025) | HbA1c 81449 (2025) | Hospitalizace (2024) | Z toho akutní (%) |
 | ------ | ----------------------------------------------------------------------- | ------------------------: | ------------------------: | -----------------: | -------------------: | ----------------: |
@@ -657,28 +657,28 @@ Celá víceletá řada `2021–2025` je v `data/processed/t1d-diabetes-types-ove
 
 ### Unikátní pacienti s hlavní diagnózou E10 podle klinických odborností (ÚZIS NR-04-79, 2010–2025)
 
-Na rozdíl od výkonové sady `NR-04-78` je tabulka `t1d-patients-by-specialty` (`NR-04-79`) na straně ÚZIS ČR přímo deduplikována na jednoho unikátního pacienta v kombinaci `(rok, odbornost, hlavní diagnóza E10)`. Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi (tentýž pacient v jednom roce navštíví diabetologa i očního lékaře) a u dospělých odrážejí také známý historický překryv kódování `E10` u části inzulinem léčeného diabetu 2. typu.
+Na rozdíl od výkonové sady `NR-04-78` je tabulka `t1d-patients-by-specialty` (`NR-04-79`) na straně ÚZIS ČR přímo očištěna o duplicity na jednoho unikátního pacienta v kombinaci `(rok, odbornost, hlavní diagnóza E10)`. Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi (tentýž pacient v jednom roce navštíví diabetologa i očního lékaře) a u dospělých odrážejí také známý historický překryv kódování `E10` u části inzulinem léčeného diabetu 2. typu.
 
-| Kód   | Klinická odbornost                          | Skupina péče                                                          |   2010 |       2025 |
-| ----- | ------------------------------------------- | --------------------------------------------------------------------- | -----: | ---------: |
-| `103` | Diabetologie                                | Diabetologie, endokrinologie, interna a ambulantní pediatrie          | 86 033 | **53 353** |
-| `705` | Oftalmologie (oční)                         | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy) | 27 974 | **15 484** |
-| `101` | Vnitřní lékařství                           | Diabetologie, endokrinologie, interna a ambulantní pediatrie          | 19 876 | **10 539** |
-| `001` | Všeobecné praktické lékařství               | Primární péče (všeobecní praktici a PLDD)                             | 12 861 |  **6 997** |
-| `501` | Chirurgie                                   | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy) |  4 961 |  **1 900** |
-| `209` | Neurologie                                  | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy) |  4 480 |  **1 572** |
-| `301` | Dětské lékařství (ambulantní)               | Diabetologie, endokrinologie, interna a ambulantní pediatrie          |  1 229 |  **1 234** |
-| `104` | Endokrinologie                              | Diabetologie, endokrinologie, interna a ambulantní pediatrie          |    784 |    **749** |
-| `102` | Angiologie                                  | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy) |    614 |    **611** |
-| `002` | Praktické lékařství pro děti a dorost       | Primární péče (všeobecní praktici a PLDD)                             |    362 |    **563** |
-| `1H1` | Vnitřní lékařství (lůžková péče H typu)     | Urgentní příjem a lůžková oddělení nemocnic                           |  3 259 |    **487** |
-| `108` | Nefrologie                                  | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy) |  1 192 |    **418** |
-| `719` | Urgentní příjem                             | Urgentní příjem a lůžková oddělení nemocnic                           |      - |    **374** |
-| `107` | Kardiologie                                 | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy) |    507 |    **273** |
-| `1F1` | Vnitřní lékařství (standardní lůžka F typu) | Urgentní příjem a lůžková oddělení nemocnic                           |  1 086 |    **259** |
-| `006` | Klinická farmacie                           | Psychologie, nutrice, gynekologie, klinická farmacie a fyzioterapie   |      - |    **220** |
-| `3F1` | Dětské lékařství (lůžková péče)             | Urgentní příjem a lůžková oddělení nemocnic                           |    202 |    **174** |
-| `3H1` | Dětské lékařství (lůžková péče H typu)      | Urgentní příjem a lůžková oddělení nemocnic                           |    169 |    **141** |
+| Kód   | Klinická odbornost                          | Skupina péče                                                              |   2010 |       2025 |
+| ----- | ------------------------------------------- | ------------------------------------------------------------------------- | -----: | ---------: |
+| `103` | Diabetologie                                | Diabetologie, endokrinologie, interna a ambulantní pediatrie              | 86 033 | **53 353** |
+| `705` | Oftalmologie (oční)                         | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)     | 27 974 | **15 484** |
+| `101` | Vnitřní lékařství                           | Diabetologie, endokrinologie, interna a ambulantní pediatrie              | 19 876 | **10 539** |
+| `001` | Všeobecné praktické lékařství               | Primární péče (všeobecní praktici a PLDD)                                 | 12 861 |  **6 997** |
+| `501` | Chirurgie                                   | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)     |  4 961 |  **1 900** |
+| `209` | Neurologie                                  | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)     |  4 480 |  **1 572** |
+| `301` | Dětské lékařství (ambulantní)               | Diabetologie, endokrinologie, interna a ambulantní pediatrie              |  1 229 |  **1 234** |
+| `104` | Endokrinologie                              | Diabetologie, endokrinologie, interna a ambulantní pediatrie              |    784 |    **749** |
+| `102` | Angiologie                                  | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)     |    614 |    **611** |
+| `002` | Praktické lékařství pro děti a dorost       | Primární péče (všeobecní praktici a PLDD)                                 |    362 |    **563** |
+| `1H1` | Vnitřní lékařství (lůžková péče H typu)     | Urgentní příjem a lůžková oddělení nemocnic                               |  3 259 |    **487** |
+| `108` | Nefrologie                                  | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)     |  1 192 |    **418** |
+| `719` | Urgentní příjem                             | Urgentní příjem a lůžková oddělení nemocnic                               |      - |    **374** |
+| `107` | Kardiologie                                 | Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)     |    507 |    **273** |
+| `1F1` | Vnitřní lékařství (standardní lůžka F typu) | Urgentní příjem a lůžková oddělení nemocnic                               |  1 086 |    **259** |
+| `006` | Klinická farmacie                           | Psychologie, nutriční péče, gynekologie, klinická farmacie a fyzioterapie |      - |    **220** |
+| `3F1` | Dětské lékařství (lůžková péče)             | Urgentní příjem a lůžková oddělení nemocnic                               |    202 |    **174** |
+| `3H1` | Dětské lékařství (lůžková péče H typu)      | Urgentní příjem a lůžková oddělení nemocnic                               |    169 |    **141** |
 
 ## 9. Ověření původu dat (SHA-256)
 

@@ -33,7 +33,7 @@ export function renderSpecialtyPatientsReportLines(
   const out: string[] = [
     `### Unikátní pacienti s hlavní diagnózou E10 podle klinických odborností (ÚZIS NR-04-79, ${firstYear}–${latestYear})`,
     "",
-    `Na rozdíl od výkonové sady \`NR-04-78\` je tabulka \`t1d-patients-by-specialty\` (\`NR-04-79\`) na straně ÚZIS ČR přímo deduplikována na jednoho unikátního pacienta v kombinaci \`(rok, odbornost, hlavní diagnóza E10)\`. Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi (tentýž pacient v jednom roce navštíví diabetologa i očního lékaře) a u dospělých odrážejí také známý historický překryv kódování \`E10\` u části inzulinem léčeného diabetu 2. typu.`,
+    `Na rozdíl od výkonové sady \`NR-04-78\` je tabulka \`t1d-patients-by-specialty\` (\`NR-04-79\`) na straně ÚZIS ČR přímo očištěna o duplicity na jednoho unikátního pacienta v kombinaci \`(rok, odbornost, hlavní diagnóza E10)\`. Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi (tentýž pacient v jednom roce navštíví diabetologa i očního lékaře) a u dospělých odrážejí také známý historický překryv kódování \`E10\` u části inzulinem léčeného diabetu 2. typu.`,
     "",
     `| Kód | Klinická odbornost | Skupina péče | ${firstYear} | ${latestYear} |`,
     "| --- | --- | --- | ---: | ---: |",
