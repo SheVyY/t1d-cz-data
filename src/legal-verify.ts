@@ -43,6 +43,226 @@ export interface VerificationResult {
   effectiveFrom?: string;
 }
 
+export interface VerifyWarning {
+  id: string;
+  label: string;
+  url: string;
+  message: string;
+}
+
+export interface VerifierFetchOptions {
+  userAgent: string;
+  allowedHosts?: ReadonlySet<string>;
+  maxBytes?: number;
+  timeoutMs?: number;
+  maxRetries?: number;
+  baseDelayMs?: number;
+  fetchImpl?: typeof fetch;
+  sleepImpl?: (ms: number) => Promise<void>;
+  onRetry?: (info: { url: string; attempt: number; reason: string; delayMs: number }) => void;
+}
+
+/** Default HTTPS hosts allowed for live statute, GDPR, and fact verification (`pnpm verify:sources`). */
+export const ALLOWED_VERIFIER_HOSTS: ReadonlySet<string> = new Set([
+  "e-sbirka.gov.cz",
+  "www.e-sbirka.cz",
+  "eur-lex.europa.eu",
+  "www.nzip.cz",
+  "www.vzp.cz",
+  "www.ikem.cz",
+  "www.detskydiabetes.cz",
+  "www.diab.cz",
+  "sukl.gov.cz",
+  "opendata.sukl.gov.cz",
+  // Insurer prevention fund pages (data/prevention-funds/), re-read monthly because offers change.
+  "www.vozp.cz",
+  "www.cpzp.cz",
+  "www.ozp.cz",
+  "www.zpskoda.cz",
+  "www.zpmvcr.cz",
+  "www.rbp213.cz",
+]);
+
+/** 5 MiB response cap against OOM / unexpectedly large upstream payloads. */
+export const MAX_VERIFIER_RESPONSE_BYTES = 5 * 1024 * 1024;
+
+/** Relative path for the generated warnings issue body consumed by `verify-sources.yml`. */
+export const VERIFY_WARNINGS_PATH = ".local/verify-warnings.md";
+
+class PermanentVerifierError extends Error {}
+
+/** Enforces HTTPS, no embedded credentials or non-default port, and the verifier host allowlist. */
+export function assertVerifierUrl(
+  rawUrl: string,
+  allowedHosts: ReadonlySet<string> = ALLOWED_VERIFIER_HOSTS
+): URL {
+  const u = new URL(rawUrl);
+  if (u.protocol !== "https:") {
+    throw new PermanentVerifierError(`Only HTTPS allowed: ${rawUrl}`);
+  }
+  if (u.username || u.password || u.port) {
+    throw new PermanentVerifierError(`Disallowed credentials/port: ${rawUrl}`);
+  }
+  if (!allowedHosts.has(u.hostname.toLowerCase())) {
+    throw new PermanentVerifierError(`Host not in verifier allowlist: ${u.hostname}`);
+  }
+  return u;
+}
+
+/** True for transient HTTP status codes worth retrying (408, 429, 5xx); 400/404 are never retried. */
+export function isRetryableHttpStatus(status: number): boolean {
+  return status === 408 || status === 429 || (status >= 500 && status <= 599);
+}
+
+async function cancelQuietly(
+  stream: { cancel: () => Promise<unknown> } | null | undefined
+): Promise<void> {
+  try {
+    await stream?.cancel();
+  } catch {
+    // Cleanup failure on an aborted or already-closed stream is non-actionable.
+  }
+}
+
+const defaultSleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+
+async function readBoundedOnce(
+  initialUrl: string,
+  accept: string,
+  cfg: {
+    userAgent: string;
+    allowedHosts: ReadonlySet<string>;
+    maxBytes: number;
+    timeoutMs: number;
+    fetchImpl: typeof fetch;
+    skipBodyOnRetryable: boolean;
+  }
+): Promise<{ status: number; body: string }> {
+  let currentUrl = initialUrl;
+  for (let hop = 0; hop <= 5; hop++) {
+    assertVerifierUrl(currentUrl, cfg.allowedHosts);
+    const res = await cfg.fetchImpl(currentUrl, {
+      headers: { accept, "user-agent": cfg.userAgent },
+      redirect: "manual",
+      signal: AbortSignal.timeout(cfg.timeoutMs),
+    });
+    if (res.status >= 300 && res.status < 400 && res.status !== 304) {
+      const loc = res.headers.get("location");
+      await cancelQuietly(res.body);
+      if (!loc) {
+        throw new PermanentVerifierError(`Redirect without Location header for ${currentUrl}`);
+      }
+      currentUrl = new URL(loc, currentUrl).toString();
+      continue;
+    }
+    if (cfg.skipBodyOnRetryable && isRetryableHttpStatus(res.status)) {
+      await cancelQuietly(res.body);
+      return { status: res.status, body: "" };
+    }
+    const reader = res.body?.getReader();
+    if (!reader) return { status: res.status, body: "" };
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > cfg.maxBytes) {
+        await cancelQuietly(reader);
+        throw new PermanentVerifierError(
+          `Response exceeded ${cfg.maxBytes} bytes for ${currentUrl}`
+        );
+      }
+      chunks.push(value);
+    }
+    return { status: res.status, body: Buffer.concat(chunks).toString("utf8") };
+  }
+  throw new PermanentVerifierError(`Too many redirects for ${initialUrl}`);
+}
+
+/**
+ * Fetches a bounded UTF-8 text response across up to 5 allowlisted HTTPS redirects, retrying
+ * transient network, timeout, and 408/429/5xx errors with exponential backoff (never 400/404).
+ */
+export async function safeReadBoundedText(
+  initialUrl: string,
+  accept: string,
+  options: VerifierFetchOptions
+): Promise<{ status: number; body: string }> {
+  const maxRetries = options.maxRetries ?? 2;
+  const baseDelayMs = options.baseDelayMs ?? 500;
+  const sleepImpl = options.sleepImpl ?? defaultSleep;
+  const baseCfg = {
+    userAgent: options.userAgent,
+    allowedHosts: options.allowedHosts ?? ALLOWED_VERIFIER_HOSTS,
+    maxBytes: options.maxBytes ?? MAX_VERIFIER_RESPONSE_BYTES,
+    timeoutMs: options.timeoutMs ?? 20_000,
+    fetchImpl: options.fetchImpl ?? fetch,
+  };
+
+  for (let attempt = 0; ; attempt++) {
+    const canRetry = attempt < maxRetries;
+    try {
+      const result = await readBoundedOnce(initialUrl, accept, {
+        ...baseCfg,
+        skipBodyOnRetryable: canRetry,
+      });
+      if (canRetry && isRetryableHttpStatus(result.status)) {
+        const delayMs = baseDelayMs * 2 ** attempt;
+        options.onRetry?.({
+          url: initialUrl,
+          attempt: attempt + 1,
+          reason: `HTTP ${result.status}`,
+          delayMs,
+        });
+        await sleepImpl(delayMs);
+        continue;
+      }
+      return result;
+    } catch (err) {
+      if (err instanceof PermanentVerifierError || !canRetry) throw err;
+      const delayMs = baseDelayMs * 2 ** attempt;
+      const reason = err instanceof Error ? err.message : String(err);
+      options.onRetry?.({ url: initialUrl, attempt: attempt + 1, reason, delayMs });
+      await sleepImpl(delayMs);
+    }
+  }
+}
+
+const cleanInline = (text: string): string =>
+  text
+    .replace(/[`\r\n]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/**
+ * Deterministic Czech issue body listing statute amendment or unverified-source warnings from
+ * `pnpm verify:sources`, or `null` when there are no warnings.
+ */
+export function renderVerifyWarningsIssue(warnings: readonly VerifyWarning[]): string | null {
+  if (warnings.length === 0) return null;
+  const lines = warnings.map(
+    (w) =>
+      `- \`${cleanInline(w.id)}\` (${cleanInline(w.label)}, ${cleanInline(w.url)}): ${cleanInline(w.message)}`
+  );
+  return [
+    "Týdenní kontrola zákonů a externích zdrojů (`pnpm verify:sources`) prošla bez selhání, ale hlásí upozornění vyžadující kontrolu člověkem.",
+    "",
+    "## Nalezená upozornění",
+    "",
+    ...lines,
+    "",
+    "## Co zkontrolovat",
+    "",
+    "- [ ] U novelizovaného předpisu ověřit na e-Sbírce, zda se nezměnily citované paragrafy nebo zákonné limity (např. roční limity CGM/FGM v zákoně č. 288/2025 Sb.).",
+    "- [ ] Aktualizovat případné změny v dokumentaci (`LEGAL.md`, `LEGAL.en.md`, `METHODOLOGY.md`, `SOURCES.md`) a zapsat nové datum `lastVerifiedEffectiveFrom` v `legal-and-facts.json`.",
+    "- [ ] U upozornění na dočasný blok (HTTP 202 WAF) ověřit stránku ručně v prohlížeči.",
+    "",
+    "Issue se zavře samo, až příští kontrola proběhne bez upozornění.",
+    "",
+  ].join("\n");
+}
+
 /** Strips HTML tags (including script/style blocks) linearly without regex tag filters. */
 export function stripHtml(html: string): string {
   const lower = html.toLowerCase();

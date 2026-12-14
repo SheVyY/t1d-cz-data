@@ -50,7 +50,7 @@ test("the refresh step times out before its job, so the cache save and the issue
   assert.ok(Number(step[2]) < Number(job[2]), "regular refresh: step limit below job limit");
 });
 
-test("downloaded sources are cached even when the build fails", async () => {
+test("downloaded sources keep complete and partial caches separate and prune old entries", async () => {
   const text = await read("refresh-data.yml");
   assert.doesNotMatch(
     text,
@@ -58,13 +58,59 @@ test("downloaded sources are cached even when the build fails", async () => {
     "the combined action saves only after success"
   );
   assert.match(text, /uses: actions\/cache\/restore@[a-f0-9]{40}/);
-  const save = /- name: [^\n]*\n\s+if: ([^\n]+)\n\s+uses: actions\/cache\/save@[a-f0-9]{40}/.exec(
-    text
+  const completeSave =
+    /- name: [^\n]*\n\s+id: raw_cache_save\n\s+if: ([^\n]+)\n\s+uses: actions\/cache\/save@[a-f0-9]{40}[^\n]*\n\s+with:\n\s+path: \.local\/raw\n\s+key: ([^\n]+)/.exec(
+      text
+    );
+  assert.ok(completeSave, "a pinned complete cache save step exists");
+  const completeCond = completeSave[1] ?? "";
+  assert.match(
+    completeCond,
+    /always\(\)/,
+    "complete save still runs after a post-fetch build failure"
   );
-  assert.ok(save, "a pinned cache save step exists");
-  const cond = save[1] ?? "";
-  assert.match(cond, /always\(\)/, "the save runs after a failure");
-  assert.match(cond, /manifest\.json/, "the save needs a finished manifest");
+  assert.match(completeCond, /manifest\.json/, "complete save needs a finished manifest");
+  assert.match(
+    completeCond,
+    /hashFiles\('\.local\/fetch-complete'\) != ''/,
+    "primary raw-registers-v3-* save requires a complete fetch"
+  );
+  assert.match(
+    completeSave[2] ?? "",
+    /steps\.raw_cache\.outputs\.cache-primary-key/,
+    "complete save writes under the primary raw-registers-v3-* key"
+  );
+
+  const partialSave =
+    /- name: [^\n]*\n\s+id: raw_cache_partial_save\n\s+if: ([^\n]+)\n\s+uses: actions\/cache\/save@[a-f0-9]{40}[^\n]*\n\s+with:\n\s+path: \.local\/raw\n\s+key: ([^\n]+)/.exec(
+      text
+    );
+  assert.ok(partialSave, "a pinned partial cache save step exists");
+  const partialCond = partialSave[1] ?? "";
+  assert.match(partialCond, /always\(\)/, "partial save runs after a failed fetch");
+  assert.match(partialCond, /manifest\.json/, "partial save needs a written manifest");
+  assert.match(
+    partialCond,
+    /hashFiles\('\.local\/fetch-complete'\) == ''/,
+    "partial save never runs when fetch completed"
+  );
+  assert.match(
+    partialCond,
+    /hashFiles\('\.local\/fetch-partial'\) != ''/,
+    "partial save requires a partial fetch marker"
+  );
+  assert.match(
+    partialSave[2] ?? "",
+    /^raw-registers-partial-v3-/,
+    "partial save uses a separate prefix so it never shadows raw-registers-v3-*"
+  );
+
+  const prune = jobBlock(text, "prune-raw-cache");
+  assert.match(prune, /permissions:\n\s+actions: write/, "prune job has minimal actions: write");
+  assert.doesNotMatch(prune, /actions\/checkout/, "prune job runs no repository code");
+  assert.match(prune, /gh api -X DELETE "repos\/\$GITHUB_REPOSITORY\/actions\/caches\/\$\{id\}"/);
+  assert.match(prune, /raw-registers-v3-/);
+  assert.match(prune, /raw-registers-partial-v3-/);
 });
 
 test("a successful run closes the failure issue it would otherwise leave open", async () => {
@@ -80,13 +126,18 @@ test("a successful run closes the failure issue it would otherwise leave open", 
   }
 });
 
-test("the watchdog checks that both scheduled checks are enabled and recently ran", async () => {
+test("the watchdog checks that refresh, cache keep-alive and legal checks are enabled and recently ran", async () => {
   const text = await read("watchdog.yml");
   assert.match(text, /^permissions:\s*\{\}/m);
   assert.match(text, /- cron: "/);
-  for (const wf of ["refresh-data.yml", "verify-sources.yml"]) {
+  for (const wf of ["refresh-data.yml", "raw-cache-keepalive.yml", "verify-sources.yml"]) {
     assert.match(text, new RegExp(`${wf.replace(".", "\\.")}:\\d+`), `watchdog watches ${wf}`);
   }
+  const keepaliveHours = Number(/raw-cache-keepalive\.yml:(\d+)/.exec(text)?.[1] ?? "0");
+  assert.ok(
+    keepaliveHours > 72 && keepaliveHours < 168,
+    `raw-cache-keepalive max-age (${keepaliveHours}h) must exceed 3-day weekend gap and stay below 7-day eviction`
+  );
   assert.match(text, /--jq '\.state'/, "a workflow turned off by GitHub is reported");
   assert.match(text, /gh issue close/, "the watchdog issue closes itself when healthy");
 });
@@ -134,6 +185,14 @@ test("a down server is replaced only by files checked offline, otherwise the run
     text.indexOf("id: raw_cache") < text.indexOf("id: reuse"),
     "the cache is restored before its files are checked"
   );
+  assert.ok(
+    text.indexOf("id: reuse") < text.indexOf("name: source-watch"),
+    "source-watch artifact is uploaded after reuse check so stale fallback waiting alerts reach the issue"
+  );
+  assert.match(
+    text,
+    /watch: \$\{\{ steps\.probe\.outputs\.watch == 'true' \|\| steps\.reuse\.outputs\.watch == 'true' \}\}/
+  );
   assert.match(text, /id: raw_cache\n\s+if: [^\n]*refresh_mode == 'stale'/, "stale mode restores");
   // The probe's down list reaches the fetch and the PR text only after the check said ready.
   const handOff =
@@ -178,4 +237,25 @@ test("a repeated failure rewrites its issue instead of adding a comment every ru
       `${name}: counts repeats`
     );
   }
+});
+
+test("verify-sources.yml reports amendment warnings in an isolated idempotent issue and closes it when clean", async () => {
+  const text = await read("verify-sources.yml");
+  const verifyJob = jobBlock(text, "verify");
+  assert.match(verifyJob, /has_warnings: \$\{\{ steps\.run_verify\.outputs\.has_warnings \}\}/);
+  assert.match(verifyJob, /name: verify-warnings/);
+  assert.match(verifyJob, /path: \.local\/verify-warnings\.md/);
+
+  const reportJob = jobBlock(text, "report-warnings");
+  assert.match(
+    reportJob,
+    /permissions:\n\s+issues: write/,
+    "isolated warnings job writes issues only"
+  );
+  assert.doesNotMatch(reportJob, /actions\/checkout/, "report-warnings runs no repository code");
+  assert.match(reportJob, /uses: actions\/download-artifact@[a-f0-9]{40}/);
+  assert.match(reportJob, /--label "data-refresh"/);
+  assert.match(reportJob, /--label "methodology"/);
+  assert.match(reportJob, /gh issue edit "\$EXISTING"[^\n]*--body-file/);
+  assert.match(reportJob, /gh issue close "\$EXISTING"/);
 });

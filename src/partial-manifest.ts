@@ -2,8 +2,40 @@
 // at the first dead server wrote no manifest, so the CI cache saved nothing and the next attempt
 // downloaded everything again (11. 12. 2026). A failed key keeps its previous entry: downloads are
 // atomic, so the old file is still on disk, and every consumer checks its sha256 again.
+import { mkdir, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
 import type { z } from "zod";
 import type { RawManifestEntrySchema } from "./contracts.ts";
+
+/**
+ * Marker files outside `.local/raw/` so CI cache save steps can distinguish a complete fetch from a
+ * partial one without the marker ever leaking into the restored `.local/raw` cache directory.
+ */
+export const FETCH_MARKER_PATHS = {
+  complete: path.join(".local", "fetch-complete"),
+  partial: path.join(".local", "fetch-partial"),
+} as const;
+
+/** Removes both fetch status markers at the start of a full download run. */
+export async function clearFetchMarkers(root: string): Promise<void> {
+  await Promise.all([
+    rm(path.join(root, FETCH_MARKER_PATHS.complete), { force: true }),
+    rm(path.join(root, FETCH_MARKER_PATHS.partial), { force: true }),
+  ]);
+}
+
+/** Records whether the download run completed all sources or finished with partial failures. */
+export async function writeFetchMarker(
+  root: string,
+  complete: boolean,
+  updatedAt: string
+): Promise<void> {
+  const keep = path.join(root, complete ? FETCH_MARKER_PATHS.complete : FETCH_MARKER_PATHS.partial);
+  const drop = path.join(root, complete ? FETCH_MARKER_PATHS.partial : FETCH_MARKER_PATHS.complete);
+  await mkdir(path.dirname(keep), { recursive: true });
+  await rm(drop, { force: true });
+  await writeFile(keep, `${updatedAt}\n`);
+}
 
 type ManifestEntry = z.infer<typeof RawManifestEntrySchema>;
 

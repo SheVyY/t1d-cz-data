@@ -2,7 +2,7 @@ name: Cache prohlížečů Playwright
 
 # Seeds the Playwright browser cache on main, so pull requests only restore it (web-qa.yml) and
 # never save their own 381 MB copy under refs/pull/N/merge (#74). Runs when the version or the
-# browser set changes, or by hand.
+# browser set changes, weekly to prevent 7-day cache eviction during quiet periods, or by hand.
 on:
   push:
     branches: [main]
@@ -10,6 +10,10 @@ on:
       - ".github/playwright.env"
       - ".github/actions/playwright-config/**"
       - ".github/workflows/playwright-cache.yml"
+  schedule:
+    # Weekly keep-alive (Sunday 03:23 UTC, off :00/:30): a lookup refreshes GitHub's 7-day eviction
+    # timer, and re-seeds the browsers automatically if the cache already expired.
+    - cron: "23 3 * * 0"
   workflow_dispatch:
 
 permissions: {}
@@ -21,6 +25,7 @@ concurrency:
 jobs:
   seed:
     name: Uložit prohlížeče do cache z main
+    if: github.event_name != 'schedule' || github.repository == 'SheVyY/t1d-cz-data'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

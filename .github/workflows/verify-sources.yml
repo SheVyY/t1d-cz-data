@@ -21,6 +21,11 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      issues: read
+    outputs:
+      has_warnings: ${{ steps.run_verify.outputs.has_warnings }}
+      warnings: ${{ steps.run_verify.outputs.warnings }}
+      warnings_issue: ${{ steps.warnings_issue.outputs.number }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,6 +34,7 @@ jobs:
       - uses: ./.github/actions/setup-node-pnpm
 
       - name: Živé obsahové ověření zákonů a faktických zdrojů (pnpm verify:sources)
+        id: run_verify
         run: |
           set +e
           pnpm verify:sources > verify-sources.log 2>&1
@@ -44,6 +50,75 @@ jobs:
             echo '~~~~'
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$STATUS"
+
+      - name: Nahrát nález upozornění pro úlohu s issue
+        if: always() && steps.run_verify.outputs.has_warnings == 'true' && hashFiles('.local/verify-warnings.md') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verify-warnings
+          retention-days: 1
+          include-hidden-files: true
+          path: .local/verify-warnings.md
+
+      # Only the lookup: the issue itself is written by report-warnings, which runs no repo code.
+      - name: Najít otevřené issue s upozorněním na novelu
+        id: warnings_issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WARNINGS_TITLE: "[verify]: Upozornění na novelu zákona nebo neověřený zdroj"
+        run: |
+          NUMBER=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 30 \
+            --json number,title --jq '[.[] | select(.title == env.WARNINGS_TITLE)] | .[0].number // ""')
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+
+  report-warnings:
+    name: Hlásit upozornění na novelu zákona nebo neověřený zdroj (jedno otevřené issue)
+    needs: verify
+    if: always() && github.repository == 'SheVyY/t1d-cz-data' && (needs.verify.outputs.has_warnings == 'true' || (needs.verify.result == 'success' && needs.verify.outputs.warnings_issue != ''))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Stáhnout přehled upozornění (bez spouštění kódu z repozitáře)
+        if: needs.verify.outputs.has_warnings == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verify-warnings
+          path: /tmp/verify-warnings
+
+      - name: Otevřít, aktualizovat nebo zavřít issue s upozorněním
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HAS_WARNINGS: ${{ needs.verify.outputs.has_warnings }}
+          EXISTING: ${{ needs.verify.outputs.warnings_issue }}
+          TITLE: "[verify]: Upozornění na novelu zákona nebo neověřený zdroj"
+        run: |
+          set -euo pipefail
+          if [ "$HAS_WARNINGS" != "true" ]; then
+            gh issue close "$EXISTING" --repo "$GITHUB_REPOSITORY" --comment "Poslední kontrola už nehlásí žádná upozornění: ${RUN_URL}"
+            exit 0
+          fi
+          BODY=/tmp/verify-warnings/verify-warnings.md
+          if [ -n "$EXISTING" ]; then
+            # Ticked boxes are the maintainer's progress: rewrite the body only when findings changed.
+            OLD=$(gh issue view "$EXISTING" --repo "$GITHUB_REPOSITORY" --json body --jq .body | tr -d '\r' | sed 's/^- \[[xX]\] /- [ ] /')
+            if [ "$OLD" != "$(cat "$BODY")" ]; then
+              gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --body-file "$BODY"
+              gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "Kontrola zákonů a zdrojů hlásí změnu upozornění, popis je aktualizovaný: ${RUN_URL}"
+            fi
+            exit 0
+          fi
+          gh label create "data-refresh" --repo "$GITHUB_REPOSITORY" --color "0075ca" --description "Automatická aktualizace dat" 2>/dev/null || true
+          gh label create "methodology" --repo "$GITHUB_REPOSITORY" --color "5319e7" --description "Metodika a legislativní rámec" 2>/dev/null || true
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "$TITLE" \
+            --label "data-refresh" \
+            --label "methodology" \
+            --assignee "SheVyY" \
+            --body-file "$BODY"
 
   notify-failure:
     name: Upozornit na selhání kontroly (jedno otevřené issue)

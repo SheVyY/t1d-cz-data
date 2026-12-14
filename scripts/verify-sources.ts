@@ -1,97 +1,46 @@
 // Live content truth verifier for all cited Czech laws (via official e-sbirka.gov.cz JSON API),
 // EU GDPR (EUR-Lex), and external clinical/institutional fact sources in legal-and-facts.json.
 // Usage: `pnpm verify:sources` (on-demand or scheduled; polite 300ms spacing per request).
-import { readFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { CDS_NETWORK_PAGES, countCdsPageCards } from "../src/cds-networks.ts";
 import {
+  renderVerifyWarningsIssue,
+  safeReadBoundedText,
   stripHtml,
   validateEsbirkaResponse,
   validateHtmlContentClaim,
+  VERIFY_WARNINGS_PATH,
   type EsbirkaDetail,
   type LegalAndFactsManifest,
   type StatuteSpec,
+  type VerifyWarning,
 } from "../src/legal-verify.ts";
 import { USER_AGENT } from "../src/safe-fetch.ts";
 
 const ROOT = process.cwd();
 const MANIFEST_PATH = path.join(ROOT, "legal-and-facts.json");
+const WARNINGS_PATH = path.join(ROOT, VERIFY_WARNINGS_PATH);
 const ESBIRKA_API_BASE = "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/";
-const MAX_RESPONSE_BYTES = 5 * 1024 * 1024; // 5 MiB cap against OOM / giant upstream payloads
-const ALLOWED_VERIFIER_HOSTS = new Set([
-  "e-sbirka.gov.cz",
-  "www.e-sbirka.cz",
-  "eur-lex.europa.eu",
-  "www.nzip.cz",
-  "www.vzp.cz",
-  "www.ikem.cz",
-  "www.detskydiabetes.cz",
-  "www.diab.cz",
-  "sukl.gov.cz",
-  "opendata.sukl.gov.cz",
-  // Insurer prevention fund pages (data/prevention-funds/), re-read monthly because offers change.
-  "www.vozp.cz",
-  "www.cpzp.cz",
-  "www.ozp.cz",
-  "www.zpskoda.cz",
-  "www.zpmvcr.cz",
-  "www.rbp213.cz",
-]);
 
 async function sleep(ms: number) {
   await new Promise((r) => setTimeout(r, ms));
 }
 
-function assertVerifierUrl(rawUrl: string): URL {
-  const u = new URL(rawUrl);
-  if (u.protocol !== "https:") throw new Error(`Only HTTPS allowed: ${rawUrl}`);
-  if (u.username || u.password || u.port) throw new Error(`Disallowed credentials/port: ${rawUrl}`);
-  if (!ALLOWED_VERIFIER_HOSTS.has(u.hostname.toLowerCase())) {
-    throw new Error(`Host not in verifier allowlist: ${u.hostname}`);
-  }
-  return u;
-}
-
-async function safeReadBoundedText(
+async function fetchBoundedText(
   initialUrl: string,
   accept: string
 ): Promise<{ status: number; body: string }> {
-  let currentUrl = initialUrl;
-  for (let hop = 0; hop <= 5; hop++) {
-    assertVerifierUrl(currentUrl);
-    const res = await fetch(currentUrl, {
-      headers: { accept, "user-agent": USER_AGENT },
-      redirect: "manual",
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (res.status >= 300 && res.status < 400 && res.status !== 304) {
-      const loc = res.headers.get("location");
-      await res.body?.cancel().catch(() => {});
-      if (!loc) throw new Error(`Redirect without Location header for ${currentUrl}`);
-      currentUrl = new URL(loc, currentUrl).toString();
-      continue;
-    }
-    const reader = res.body?.getReader();
-    if (!reader) return { status: res.status, body: "" };
-    const chunks: Uint8Array[] = [];
-    let total = 0;
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      total += value.byteLength;
-      if (total > MAX_RESPONSE_BYTES) {
-        await reader.cancel().catch(() => {});
-        throw new Error(`Response exceeded ${MAX_RESPONSE_BYTES} bytes for ${currentUrl}`);
-      }
-      chunks.push(value);
-    }
-    return { status: res.status, body: Buffer.concat(chunks).toString("utf8") };
-  }
-  throw new Error(`Too many redirects for ${initialUrl}`);
+  return safeReadBoundedText(initialUrl, accept, {
+    userAgent: USER_AGENT,
+    onRetry: ({ url, attempt, reason, delayMs }) => {
+      console.warn(`  RETRY #${attempt} (${reason}, čekám ${delayMs} ms): ${url}`);
+    },
+  });
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const { status, body } = await safeReadBoundedText(url, "application/json");
+  const { status, body } = await fetchBoundedText(url, "application/json");
   if (status < 200 || status >= 300) {
     throw new Error(`HTTP ${status} for ${url}`);
   }
@@ -130,7 +79,7 @@ async function verifyHtmlSource(spec: {
   url: string;
   requiredContentPatterns: string[];
 }) {
-  const { status, body } = await safeReadBoundedText(spec.url, "*/*");
+  const { status, body } = await fetchBoundedText(spec.url, "*/*");
   return validateHtmlContentClaim(spec, status, body);
 }
 
@@ -141,7 +90,7 @@ async function main() {
   );
 
   let failures = 0;
-  let warnings = 0;
+  const warningItems: VerifyWarning[] = [];
 
   console.log("=== 1. Právní předpisy (e-sbirka.cz JSON API & EUR-Lex) ===");
   for (const statute of manifest.statutes) {
@@ -157,7 +106,12 @@ async function main() {
         console.error(`  FAIL ${statute.id}: ${statute.citation} (${result.errors.join("; ")})`);
       }
       for (const w of result.warnings) {
-        warnings += 1;
+        warningItems.push({
+          id: statute.id,
+          label: statute.citation,
+          url: statute.url,
+          message: w,
+        });
         console.warn(`  WARN ${statute.id}: ${w}`);
       }
     } catch (err) {
@@ -179,6 +133,10 @@ async function main() {
         failures += 1;
         console.error(`  FAIL ${fact.id} (${fact.url}): ${result.errors.join("; ")}`);
       }
+      for (const w of result.warnings) {
+        warningItems.push({ id: fact.id, label: fact.id, url: fact.url, message: w });
+        console.warn(`  WARN ${fact.id}: ${w}`);
+      }
     } catch (err) {
       failures += 1;
       console.error(
@@ -191,7 +149,7 @@ async function main() {
   console.log("\n=== 3. Počty pracovišť v 5 specializovaných sítích ČDS (diab.cz) ===");
   for (const page of CDS_NETWORK_PAGES) {
     try {
-      const { status, body } = await safeReadBoundedText(page.url, "*/*");
+      const { status, body } = await fetchBoundedText(page.url, "*/*");
       if (status < 200 || status >= 300) {
         failures += 1;
         console.error(`  FAIL cds:${page.id} (${page.url}): HTTP ${status}`);
@@ -217,8 +175,22 @@ async function main() {
     await sleep(300);
   }
 
+  const warningsBody = renderVerifyWarningsIssue(warningItems);
+  if (warningsBody) {
+    await mkdir(path.dirname(WARNINGS_PATH), { recursive: true });
+    await writeFile(WARNINGS_PATH, warningsBody);
+  } else {
+    await rm(WARNINGS_PATH, { force: true });
+  }
+  if (process.env.GITHUB_OUTPUT) {
+    await appendFile(
+      process.env.GITHUB_OUTPUT,
+      `warnings=${warningItems.length}\nhas_warnings=${warningItems.length > 0}\n`
+    );
+  }
+
   console.log(
-    `\n[verify:sources] Hotovo: ${failures} selhání, ${warnings} upozornění na novější novelu.`
+    `\n[verify:sources] Hotovo: ${failures} selhání, ${warningItems.length} upozornění na novější novelu či neověřený zdroj.`
   );
   if (failures > 0) {
     process.exitCode = 1;

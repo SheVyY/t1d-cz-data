@@ -54,10 +54,12 @@ jobs:
       needs_review: ${{ steps.diff.outputs.needs_review }}
       stale_sources: ${{ steps.diff.outputs.stale_sources }}
       needs_narrative_update: ${{ steps.parity.outputs.needs_narrative_update }}
-      watch: ${{ steps.probe.outputs.watch }}
+      watch: ${{ steps.probe.outputs.watch == 'true' || steps.reuse.outputs.watch == 'true' }}
       watch_issue: ${{ steps.watch_issue.outputs.number }}
       reasons: ${{ steps.probe.outputs.reasons }}
       refreshed: ${{ steps.refresh.outcome == 'success' }}
+      raw_cache_saved: ${{ steps.raw_cache_save.outcome == 'success' }}
+      partial_cache_saved: ${{ steps.raw_cache_partial_save.outcome == 'success' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,15 +73,6 @@ jobs:
         timeout-minutes: 15
         run: pnpm probe:sources
 
-      - name: Nahrát nález kontroly pro úlohu s issue
-        if: steps.probe.outputs.watch == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: source-watch
-          retention-days: 1
-          include-hidden-files: true
-          path: .local/source-watch.md
-
       # Only the lookup: the issue itself is written by the source-watch job, which runs no repo code.
       - name: Najít otevřené issue z kontroly zdrojů
         id: watch_issue
@@ -92,7 +85,9 @@ jobs:
           echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
 
       # Restore and save are split: the combined action saves only after a fully green job, so one
-      # failed or timed-out run left the next one with a cold cache again.
+      # failed or timed-out run left the next one with a cold cache again. Complete caches
+      # (raw-registers-v3-*) always take priority over partial ones (raw-registers-partial-v3-*)
+      # so an incomplete fetch never shadows an older complete cache.
       - name: Obnovit stažené zdroje z cache
         id: raw_cache
         if: steps.probe.outputs.refresh_mode == 'run' || steps.probe.outputs.refresh_mode == 'stale'
@@ -103,10 +98,13 @@ jobs:
           restore-keys: |
             raw-registers-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-
             raw-registers-v3-
+            raw-registers-partial-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-
+            raw-registers-partial-v3-
 
       # Stale mode: a server is down while another source changed. Its last files may stand in only
       # if they match the cache manifest, main and the open data PR; otherwise ready=false and every
-      # later step is skipped, so the run ends like a deferred one (no failure, no alert issue).
+      # later step is skipped, so the run ends like a deferred one (no failure, no alert issue) and
+      # check-reuse.ts updates .local/source-watch.md with any >7-day pending updates.
       - name: Ověřit uložené soubory nedostupného serveru
         id: reuse
         if: steps.probe.outputs.refresh_mode == 'stale'
@@ -115,23 +113,32 @@ jobs:
           UNREACHABLE_HOSTS: ${{ steps.probe.outputs.down_hosts }}
         run: |
           # The open data PR may already hold newer files than main; reusing main's would roll them back.
+          PRECHECK_OK=true
           if ! BRANCH=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --label "data-refresh" --limit 20 \
             --json headRefName,isCrossRepository,author \
             --jq '[.[] | select(.isCrossRepository == false and (.author.login | startswith("app/")) and (.headRefName | startswith("data/refresh-")))] | .[0].headRefName // ""'); then
             echo "[reuse] Otevřený datový PR nejde zjistit, obnova počká na server."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ -n "$BRANCH" ]; then
+            PRECHECK_OK=false
+          elif [ -n "$BRANCH" ]; then
             mkdir -p .local
             if ! git fetch --depth=1 origin "refs/heads/$BRANCH" \
               || ! git show FETCH_HEAD:data/processed/provenance.json > .local/open-pr-provenance.json; then
               echo "[reuse] Provenance z otevřeného PR $BRANCH nejde načíst, obnova počká na server."
-              echo "ready=false" >> "$GITHUB_OUTPUT"
-              exit 0
+              PRECHECK_OK=false
             fi
           fi
-          node scripts/check-reuse.ts
+          REUSE_PRECHECK_OK="$PRECHECK_OK" node scripts/check-reuse.ts
+
+      # Uploaded after reuse check so stale fallback (ready=false) can append >7-day waiting alerts,
+      # and before refresh so a later build failure or timeout still publishes the watch artifact.
+      - name: Nahrát nález kontroly pro úlohu s issue
+        if: always() && (steps.probe.outputs.watch == 'true' || steps.reuse.outputs.watch == 'true') && hashFiles('.local/source-watch.md') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-watch
+          retention-days: 1
+          include-hidden-files: true
+          path: .local/source-watch.md
 
       - name: Verze Playwright a klíč cache prohlížečů
         id: pw_config
@@ -167,14 +174,25 @@ jobs:
           FETCH_UNREACHABLE_HOSTS: ${{ steps.reuse.outputs.ready == 'true' && steps.probe.outputs.down_hosts || '' }}
         run: pnpm refresh
 
-      # Files are trusted on the next run only when their SHA-256 matches the manifest, so a cache
-      # saved after a failed build is safe; without a manifest the fetch did not finish and nothing is saved.
-      - name: Uložit stažené zdroje do cache (i po selhání)
-        if: always() && steps.refresh.outcome != 'skipped' && hashFiles('.local/raw/manifest.json') != ''
+      # Files are trusted on the next run only when their SHA-256 matches the manifest, so saving
+      # under raw-registers-v3-* after a post-fetch build failure is safe whenever fetch-sources.ts
+      # finished completely (.local/fetch-complete). Partial fetch runs (.local/fetch-partial) save
+      # under a separate raw-registers-partial-v3-* prefix so they never shadow a complete cache.
+      - name: Uložit kompletní stažené zdroje do cache (i po selhání buildu)
+        id: raw_cache_save
+        if: always() && steps.refresh.outcome != 'skipped' && hashFiles('.local/raw/manifest.json') != '' && hashFiles('.local/fetch-complete') != ''
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .local/raw
           key: ${{ steps.raw_cache.outputs.cache-primary-key }}
+
+      - name: Uložit neúplné stažené zdroje do oddělené cache (bez přepsání kompletní)
+        id: raw_cache_partial_save
+        if: always() && steps.refresh.outcome != 'skipped' && hashFiles('.local/raw/manifest.json') != '' && hashFiles('.local/fetch-complete') == '' && hashFiles('.local/fetch-partial') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .local/raw
+          key: raw-registers-partial-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-${{ github.run_id }}
 
       - name: Zformátovat výstupy
         if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
@@ -416,6 +434,49 @@ jobs:
             sleep $((attempt * 10))
           done
           exit 1
+
+  prune-raw-cache:
+    name: Uvolnit staré záznamy raw cache (kvóta 10 GB)
+    needs: build
+    if: always() && github.repository == 'SheVyY/t1d-cz-data' && (needs.build.outputs.raw_cache_saved == 'true' || needs.build.outputs.partial_cache_saved == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Smazat starší záznamy raw-registers-v3-* a raw-registers-partial-v3-*
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RAW_CACHE_SAVED: ${{ needs.build.outputs.raw_cache_saved }}
+          PARTIAL_CACHE_SAVED: ${{ needs.build.outputs.partial_cache_saved }}
+          KEEP_COMPLETE: "2"
+          KEEP_PARTIAL: "1"
+        run: |
+          set -euo pipefail
+          # Keep at most KEEP_COMPLETE complete caches (~1.5 GB each) so the 10 GB repository quota
+          # is never exceeded. Once a complete cache is saved, clear all partial caches; on partial
+          # saves keep only the newest KEEP_PARTIAL entry and never touch complete caches.
+          prune_prefix() {
+            local prefix="$1"
+            local keep="$2"
+            local ids
+            ids=$(PREFIX="$prefix" gh api --paginate "repos/$GITHUB_REPOSITORY/actions/caches?key=${prefix}&per_page=100" \
+              --jq '.actions_caches[] | select(.key | startswith(env.PREFIX)) | "\(.created_at)\t\(.id)"' \
+              | LC_ALL=C sort -r | tail -n +"$((keep + 1))" | cut -f2)
+            local id
+            while IFS= read -r id; do
+              [ -n "$id" ] || continue
+              echo "Mažu starou cache (${prefix}) id=${id}"
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/caches/${id}" \
+                || echo "::warning::Cache id=${id} se nepodařilo smazat."
+            done <<< "$ids"
+          }
+          if [ "$RAW_CACHE_SAVED" = "true" ]; then
+            prune_prefix "raw-registers-v3-" "$KEEP_COMPLETE"
+            prune_prefix "raw-registers-partial-v3-" 0
+          elif [ "$PARTIAL_CACHE_SAVED" = "true" ]; then
+            prune_prefix "raw-registers-partial-v3-" "$KEEP_PARTIAL"
+          fi
 
   source-watch:
     name: Hlásit nové soubory a nedostupné zdroje (jedno otevřené issue)

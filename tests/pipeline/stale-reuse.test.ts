@@ -7,7 +7,13 @@ import test from "node:test";
 import type { z } from "zod";
 import { SourcesCatalogSchema, type RawManifestEntrySchema } from "../../src/contracts.ts";
 import { hostnameOf } from "../../src/host-queue.ts";
-import { mergeFetchResults } from "../../src/partial-manifest.ts";
+import {
+  clearFetchMarkers,
+  FETCH_MARKER_PATHS,
+  mergeFetchResults,
+  writeFetchMarker,
+} from "../../src/partial-manifest.ts";
+import { pathExists } from "../../src/path-exists.ts";
 import {
   isFixedSource,
   parseHosts,
@@ -220,4 +226,26 @@ test("mergeFetchResults keeps the previous entry of a failed file and adds new d
     failed: ["a", "d"],
   });
   assert.deepEqual(files, { c: reused, a: old, b: fresh });
+});
+
+test("fetch markers strictly separate complete and partial runs and clear cleanly", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "t1d-markers-"));
+  const completePath = path.join(root, FETCH_MARKER_PATHS.complete);
+  const partialPath = path.join(root, FETCH_MARKER_PATHS.partial);
+  try {
+    await writeFetchMarker(root, false, "2026-12-14T06:00:00.000Z");
+    assert.equal(await pathExists(completePath), false);
+    assert.equal(await pathExists(partialPath), true);
+
+    await writeFetchMarker(root, true, "2026-12-14T07:00:00.000Z");
+    assert.equal(await pathExists(completePath), true);
+    assert.equal(await pathExists(partialPath), false);
+    assert.equal((await readFile(completePath, "utf8")).trim(), "2026-12-14T07:00:00.000Z");
+
+    await clearFetchMarkers(root);
+    assert.equal(await pathExists(completePath), false);
+    assert.equal(await pathExists(partialPath), false);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });

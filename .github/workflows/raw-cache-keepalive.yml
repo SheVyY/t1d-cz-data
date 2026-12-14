@@ -47,6 +47,8 @@ jobs:
           restore-keys: |
             raw-registers-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-
             raw-registers-v3-
+            raw-registers-partial-v3-${{ hashFiles('sources.json', 'data/processed/provenance.json') }}-
+            raw-registers-partial-v3-
           lookup-only: true
 
       # The key carries run_id, so cache-hit is never true: only the matched key tells a miss.

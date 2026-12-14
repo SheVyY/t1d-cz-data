@@ -1,9 +1,17 @@
 // Finds upstream files the catalogue does not know yet: a new yearly archive, a split live file,
 // a new `Archiv/` folder. Why: every January ÚZIS moves a year into a new file and nothing else
 // announces it. Years are never listed here, so 2027, 2028 and later are found the same way.
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { z } from "zod";
-import { LAG_DAYS } from "./refresh-lag.ts";
+import { LAG_DAYS, waitingRefreshes } from "./refresh-lag.ts";
 import { archiveIds } from "./source-family.ts";
+
+/** Paths for the watch issue body and stale-mode handoff state, relative to repository root. */
+export const WATCH_PATHS = {
+  markdown: path.join(".local", "source-watch.md"),
+  state: path.join(".local", "source-watch-state.json"),
+} as const;
 
 const LISTING_HOST = "datanzis.uzis.gov.cz";
 const ARCHIVE_FOLDER = "Archiv/";
@@ -134,4 +142,65 @@ export function renderWatchIssue(f: WatchFindings): string | null {
   }
   if (parts.length === 0) return null;
   return `Denní kontrola zdrojů našla něco, co potřebuje člověka.\n\n${parts.join("\n\n")}\n`;
+}
+
+/** Saved watch inputs written by `probe-sources.ts` in `stale` mode so `check-reuse.ts` can add `waiting` on fallback. */
+export const StaleWatchStateSchema = z.object({
+  findings: z.object({
+    problems: z.array(z.string()),
+    overdue: z.array(z.string()),
+    revised: z.array(z.string()),
+    unknown: z.array(z.string()),
+    vzpYear: z.number().int().nullable(),
+  }),
+  pending: z.array(
+    z.object({
+      key: z.string().min(1),
+      upstream: z.string().nullable(),
+      have: z.string().nullable(),
+    })
+  ),
+});
+
+export type StaleWatchState = z.infer<typeof StaleWatchStateSchema>;
+
+/** Saves validated watch findings and pending changes so `check-reuse.ts` can finalize `source-watch.md` when `ready=false`. */
+export async function writeStaleWatchState(root: string, state: StaleWatchState): Promise<void> {
+  const file = path.join(root, WATCH_PATHS.state);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, `${JSON.stringify(StaleWatchStateSchema.parse(state), null, 2)}\n`);
+}
+
+/**
+ * Updates `.local/source-watch.md` with overdue `waiting` lines when `stale` mode falls back to
+ * waiting (`ready=false`). Missing or invalid state is ignored so `check-reuse.ts` never fails.
+ */
+export async function applyStaleFallbackWatch(o: {
+  root: string;
+  now?: Date;
+}): Promise<{ updated: boolean; hasWatch: boolean }> {
+  const statePath = path.join(o.root, WATCH_PATHS.state);
+  let raw: unknown;
+  try {
+    raw = JSON.parse(await readFile(statePath, "utf8")) as unknown;
+  } catch {
+    return { updated: false, hasWatch: false };
+  }
+  const parsed = StaleWatchStateSchema.safeParse(raw);
+  if (!parsed.success) return { updated: false, hasWatch: false };
+  const { findings, pending } = parsed.data;
+  const waiting = waitingRefreshes({
+    mode: "stale",
+    reuseReady: false,
+    pending,
+    now: o.now ?? new Date(),
+  });
+  if (waiting.length === 0) {
+    return { updated: false, hasWatch: renderWatchIssue({ ...findings, waiting: [] }) !== null };
+  }
+  const issue = renderWatchIssue({ ...findings, waiting })!;
+  const mdPath = path.join(o.root, WATCH_PATHS.markdown);
+  await mkdir(path.dirname(mdPath), { recursive: true });
+  await writeFile(mdPath, issue);
+  return { updated: true, hasWatch: true };
 }
