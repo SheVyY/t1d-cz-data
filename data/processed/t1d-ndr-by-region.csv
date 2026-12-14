@@ -13,7 +13,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2025,CZ071,Olomoucký kraj,insulin_only_0_39,none,983,449,550,362,864,45.68,87.89,42.59,48.8,85.71,89.79
 2025,CZ072,Zlínský kraj,insulin_only_0_39,none,839,277,338,399,706,33.02,84.15,29.92,36.27,81.52,86.46
 2025,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1703,692,840,686,1469,40.63,86.26,38.33,42.99,84.54,87.81
-2025,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,partial,96,27,39,,65,28.13,67.71,20.11,37.83,57.83,76.22
+2025,CZ099,Neuvedeno,insulin_only_0_39,partial,96,27,39,,65,28.13,67.71,20.11,37.83,57.83,76.22
 2025,CZ010,Hlavní město Praha,insulin_only_all,none,6124,1602,2102,1980,3961,26.16,64.68,25.07,27.27,63.47,65.87
 2025,CZ020,Středočeský kraj,insulin_only_all,none,7643,1664,2085,2075,3996,21.77,52.28,20.86,22.71,51.16,53.4
 2025,CZ031,Jihočeský kraj,insulin_only_all,none,4402,571,814,1002,1784,12.97,40.53,12.01,14,39.09,41.98
@@ -28,7 +28,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2025,CZ071,Olomoucký kraj,insulin_only_all,none,4959,794,850,1168,1948,16.01,39.28,15.02,17.06,37.93,40.65
 2025,CZ072,Zlínský kraj,insulin_only_all,none,4452,417,510,1130,1602,9.37,35.98,8.55,10.26,34.59,37.41
 2025,CZ080,Moravskoslezský kraj,insulin_only_all,none,8902,1087,1284,2066,3264,12.21,36.67,11.55,12.91,35.67,37.67
-2025,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,286,33,,66,112,11.54,39.16,8.33,15.76,33.68,44.93
+2025,CZ099,Neuvedeno,insulin_only_all,partial,286,33,,66,112,11.54,39.16,8.33,15.76,33.68,44.93
 2025,CZ010,Hlavní město Praha,youth_0_19,none,942,402,458,201,612,42.68,64.97,39.55,45.86,61.87,67.95
 2025,CZ020,Středočeský kraj,youth_0_19,none,1137,492,585,266,791,43.27,69.57,40.42,46.17,66.83,72.17
 2025,CZ031,Jihočeský kraj,youth_0_19,partial,485,,203,,,,,,,,
@@ -43,7 +43,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2025,CZ071,Olomoucký kraj,youth_0_19,partial,383,,,103,,,,,,,
 2025,CZ072,Zlínský kraj,youth_0_19,partial,357,,,,273,,76.47,,,71.8,80.57
 2025,CZ080,Moravskoslezský kraj,youth_0_19,none,948,301,388,201,559,31.75,58.97,28.87,34.78,55.8,62.06
-2025,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,36,,,,,,,,,,
+2025,CZ099,Neuvedeno,youth_0_19,partial,36,,,,,,,,,,
 2025,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,593,396,447,186,588,66.78,99.16,62.89,70.45,98.04,99.64
 2025,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,781,487,575,256,772,62.36,98.85,58.91,65.69,97.82,99.39
 2025,CZ031,Jihočeský kraj,youth_0_19_insulin_only,partial,305,122,196,120,,40,,34.66,45.59,,
@@ -58,7 +58,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2025,CZ071,Olomoucký kraj,youth_0_19_insulin_only,partial,292,139,209,97,,47.6,,41.94,53.32,,
 2025,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,275,126,158,129,268,45.82,97.45,40.03,51.72,94.84,98.76
 2025,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,544,296,375,185,530,54.41,97.43,50.21,58.55,95.73,98.46
-2025,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,10,,,,,,,,,,
+2025,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,10,,,,,,,,,,
 2024,CZ010,Hlavní město Praha,insulin_only_0_39,none,1970,872,1154,676,1742,44.26,88.43,42.08,46.47,86.94,89.76
 2024,CZ020,Středočeský kraj,insulin_only_0_39,none,1992,906,1165,717,1782,45.48,89.46,43.31,47.68,88.03,90.73
 2024,CZ031,Jihočeský kraj,insulin_only_0_39,none,909,284,464,344,771,31.24,84.82,28.31,34.33,82.34,87
@@ -73,7 +73,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2024,CZ071,Olomoucký kraj,insulin_only_0_39,none,991,395,484,374,830,39.86,83.75,36.86,42.94,81.33,85.92
 2024,CZ072,Zlínský kraj,insulin_only_0_39,none,850,250,316,395,693,29.41,81.53,26.45,32.56,78.78,83.99
 2024,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1688,608,788,675,1399,36.02,82.88,33.76,38.34,81.01,84.6
-2024,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,none,118,37,56,44,92,31.36,77.97,23.68,40.2,69.67,84.5
+2024,CZ099,Neuvedeno,insulin_only_0_39,none,118,37,56,44,92,31.36,77.97,23.68,40.2,69.67,84.5
 2024,CZ010,Hlavní město Praha,insulin_only_all,none,6247,1410,1955,1899,3722,22.57,59.58,21.55,23.62,58.36,60.79
 2024,CZ020,Středočeský kraj,insulin_only_all,none,7941,1470,1895,1998,3735,18.51,47.03,17.67,19.38,45.94,48.13
 2024,CZ031,Jihočeský kraj,insulin_only_all,none,4574,515,761,962,1676,11.26,36.64,10.38,12.21,35.26,38.05
@@ -88,7 +88,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2024,CZ071,Olomoucký kraj,insulin_only_all,none,5182,726,741,1117,1809,14.01,34.91,13.09,14.98,33.62,36.22
 2024,CZ072,Zlínský kraj,insulin_only_all,none,4622,381,476,1041,1488,8.24,32.19,7.48,9.07,30.86,33.56
 2024,CZ080,Moravskoslezský kraj,insulin_only_all,none,9391,986,1180,1929,3006,10.5,32.01,9.9,11.14,31.07,32.96
-2024,CZ099,Neuvedeno / mimo ČR,insulin_only_all,none,366,46,70,86,147,12.57,40.16,9.56,16.36,35.27,45.26
+2024,CZ099,Neuvedeno,insulin_only_all,none,366,46,70,86,147,12.57,40.16,9.56,16.36,35.27,45.26
 2024,CZ010,Hlavní město Praha,youth_0_19,none,862,334,403,212,576,38.75,66.82,35.55,42.04,63.61,69.88
 2024,CZ020,Středočeský kraj,youth_0_19,none,1121,425,542,274,772,37.91,68.87,35.12,40.79,66.1,71.51
 2024,CZ031,Jihočeský kraj,youth_0_19,partial,429,,192,123,293,,68.3,,,63.75,72.52
@@ -103,7 +103,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2024,CZ071,Olomoucký kraj,youth_0_19,partial,401,115,,100,294,28.68,73.32,24.47,33.29,68.78,77.41
 2024,CZ072,Zlínský kraj,youth_0_19,partial,372,114,155,,,30.65,,26.18,35.51,,
 2024,CZ080,Moravskoslezský kraj,youth_0_19,none,921,261,375,199,546,28.34,59.28,25.52,31.33,56.08,62.41
-2024,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,36,6,9,,,16.67,,7.87,31.89,,
+2024,CZ099,Neuvedeno,youth_0_19,partial,36,6,9,,,16.67,,7.87,31.89,,
 2024,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,562,329,395,198,554,58.54,98.58,54.42,62.54,97.22,99.28
 2024,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,758,419,528,266,750,55.28,98.94,51.72,58.78,97.93,99.46
 2024,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,291,100,187,118,284,34.36,97.59,29.14,39.99,95.12,98.83
@@ -118,7 +118,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2024,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,292,115,199,95,287,39.38,98.29,33.95,45.09,96.05,99.27
 2024,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,281,114,155,125,272,40.57,96.8,34.99,46.4,94.03,98.31
 2024,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,535,253,364,187,523,47.29,97.76,43.09,51.52,96.12,98.71
-2024,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,14,6,9,5,,42.86,,21.38,67.41,,
+2024,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,14,6,9,5,,42.86,,21.38,67.41,,
 2023,CZ010,Hlavní město Praha,insulin_only_0_39,none,1900,762,1070,648,1630,40.11,85.79,37.92,42.33,84.15,87.29
 2023,CZ020,Středočeský kraj,insulin_only_0_39,none,1928,805,1078,696,1666,41.75,86.41,39.57,43.97,84.81,87.87
 2023,CZ031,Jihočeský kraj,insulin_only_0_39,none,884,237,439,328,727,26.81,82.24,23.99,29.83,79.58,84.62
@@ -133,7 +133,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2023,CZ071,Olomoucký kraj,insulin_only_0_39,none,946,364,446,345,770,38.48,81.4,35.43,41.62,78.79,83.75
 2023,CZ072,Zlínský kraj,insulin_only_0_39,none,849,227,312,389,675,26.74,79.51,23.87,29.81,76.66,82.08
 2023,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1686,549,714,698,1338,32.56,79.36,30.37,34.84,77.36,81.22
-2023,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,none,167,51,67,69,125,30.54,74.85,24.06,37.9,67.76,80.82
+2023,CZ099,Neuvedeno,insulin_only_0_39,none,167,51,67,69,125,30.54,74.85,24.06,37.9,67.76,80.82
 2023,CZ010,Hlavní město Praha,insulin_only_all,none,6411,1259,1794,1765,3414,19.64,53.25,18.68,20.63,52.03,54.47
 2023,CZ020,Středočeský kraj,insulin_only_all,none,8289,1331,1726,1841,3390,16.06,40.9,15.28,16.86,39.84,41.96
 2023,CZ031,Jihočeský kraj,insulin_only_all,none,4894,462,727,888,1560,9.44,31.88,8.65,10.29,30.58,33.2
@@ -148,7 +148,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2023,CZ071,Olomoucký kraj,insulin_only_all,none,5395,681,663,1011,1639,12.62,30.38,11.76,13.54,29.17,31.62
 2023,CZ072,Zlínský kraj,insulin_only_all,none,4873,351,455,941,1354,7.2,27.79,6.51,7.96,26.55,29.06
 2023,CZ080,Moravskoslezský kraj,insulin_only_all,none,10092,918,1053,1809,2751,9.1,27.26,8.55,9.67,26.4,28.14
-2023,CZ099,Neuvedeno / mimo ČR,insulin_only_all,none,482,59,78,99,165,12.24,34.23,9.61,15.47,30.14,38.58
+2023,CZ099,Neuvedeno,insulin_only_all,none,482,59,78,99,165,12.24,34.23,9.61,15.47,30.14,38.58
 2023,CZ010,Hlavní město Praha,youth_0_19,partial,777,,361,203,520,,66.92,,,63.54,70.14
 2023,CZ020,Středočeský kraj,youth_0_19,none,1080,382,516,290,745,35.37,68.98,32.58,38.27,66.16,71.67
 2023,CZ031,Jihočeský kraj,youth_0_19,partial,440,,,,284,,64.55,,,59.97,68.87
@@ -163,7 +163,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2023,CZ071,Olomoucký kraj,youth_0_19,partial,380,104,,98,288,27.37,75.79,23.13,32.06,71.24,79.82
 2023,CZ072,Zlínský kraj,youth_0_19,partial,392,100,152,,,25.51,,21.45,30.05,,
 2023,CZ080,Moravskoslezský kraj,youth_0_19,none,1088,225,357,228,544,20.68,50,18.38,23.19,47.03,52.97
-2023,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,61,15,,16,,24.59,,15.51,36.68,,
+2023,CZ099,Neuvedeno,youth_0_19,partial,61,15,,16,,24.59,,15.51,36.68,,
 2023,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,526,271,355,194,505,51.52,96.01,47.25,55.77,93.97,97.37
 2023,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,734,376,505,281,725,51.23,98.77,47.61,54.83,97.69,99.35
 2023,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,287,81,181,121,277,28.22,96.52,23.33,33.69,93.71,98.1
@@ -178,7 +178,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2023,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,282,104,197,88,277,36.88,98.23,31.46,42.65,95.92,99.24
 2023,CZ072,Zlínský kraj,youth_0_19_insulin_only,partial,272,100,152,135,,36.76,,31.26,42.64,,
 2023,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,549,217,348,220,528,39.53,96.17,35.52,43.68,94.22,97.48
-2023,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,31,15,19,16,,48.39,,31.97,65.16,,
+2023,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,31,15,19,16,,48.39,,31.97,65.16,,
 2022,CZ010,Hlavní město Praha,insulin_only_0_39,none,1925,675,948,703,1533,35.06,79.64,32.96,37.22,77.78,81.38
 2022,CZ020,Středočeský kraj,insulin_only_0_39,none,1932,682,942,755,1561,35.3,80.8,33.2,37.46,78.98,82.49
 2022,CZ031,Jihočeský kraj,insulin_only_0_39,none,838,199,366,339,654,23.75,78.04,20.99,26.74,75.12,80.71
@@ -193,7 +193,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2022,CZ071,Olomoucký kraj,insulin_only_0_39,none,962,335,399,363,726,34.82,75.47,31.88,37.89,72.65,78.08
 2022,CZ072,Zlínský kraj,insulin_only_0_39,none,837,196,262,407,617,23.42,73.72,20.67,26.4,70.63,76.58
 2022,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1687,472,610,788,1262,27.98,74.81,25.89,30.17,72.68,76.82
-2022,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,none,138,28,37,59,87,20.29,63.04,14.43,27.76,54.74,70.64
+2022,CZ099,Neuvedeno,insulin_only_0_39,none,138,28,37,59,87,20.29,63.04,14.43,27.76,54.74,70.64
 2022,CZ010,Hlavní město Praha,insulin_only_all,none,6843,1120,1512,1730,3066,16.37,44.8,15.51,17.26,43.63,45.99
 2022,CZ020,Středočeský kraj,insulin_only_all,none,8749,1147,1427,1774,3007,13.11,34.37,12.42,13.83,33.38,35.37
 2022,CZ031,Jihočeský kraj,insulin_only_all,none,5157,404,608,843,1375,7.83,26.66,7.13,8.6,25.47,27.89
@@ -208,7 +208,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2022,CZ071,Olomoucký kraj,insulin_only_all,none,5588,633,571,934,1454,11.33,26.02,10.52,12.19,24.89,27.19
 2022,CZ072,Zlínský kraj,insulin_only_all,none,5155,306,365,897,1193,5.94,23.14,5.32,6.61,22.01,24.31
 2022,CZ080,Moravskoslezský kraj,insulin_only_all,none,10773,815,879,1767,2455,7.57,22.79,7.08,8.08,22.01,23.59
-2022,CZ099,Neuvedeno / mimo ČR,insulin_only_all,none,450,36,46,90,126,8,28,5.83,10.88,24.05,32.32
+2022,CZ099,Neuvedeno,insulin_only_all,none,450,36,46,90,126,8,28,5.83,10.88,24.05,32.32
 2022,CZ010,Hlavní město Praha,youth_0_19,partial,784,,319,217,498,,63.52,,,60.09,66.82
 2022,CZ020,Středočeský kraj,youth_0_19,none,1110,297,450,316,711,26.76,64.05,24.24,29.44,61.19,66.82
 2022,CZ031,Jihočeský kraj,youth_0_19,partial,429,62,,,253,14.45,58.97,11.44,18.1,54.26,63.53
@@ -223,7 +223,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2022,CZ071,Olomoucký kraj,youth_0_19,partial,400,75,,,277,18.75,69.25,15.23,22.87,64.56,73.57
 2022,CZ072,Zlínský kraj,youth_0_19,partial,371,,,,,,,,,,
 2022,CZ080,Moravskoslezský kraj,youth_0_19,none,1138,177,323,294,543,15.55,47.72,13.56,17.77,44.83,50.62
-2022,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,49,5,,12,,10.2,,4.44,21.76,,
+2022,CZ099,Neuvedeno,youth_0_19,partial,49,5,,12,,10.2,,4.44,21.76,,
 2022,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,512,211,312,208,482,41.21,94.14,37.03,45.52,91.76,95.87
 2022,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,717,289,436,310,691,40.31,96.37,36.78,43.94,94.74,97.51
 2022,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,271,62,138,138,248,22.88,91.51,18.28,28.24,87.59,94.28
@@ -238,7 +238,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2022,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,281,75,180,106,272,26.69,96.8,21.86,32.15,94.03,98.31
 2022,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,259,77,123,147,250,29.73,96.53,24.49,35.56,93.53,98.16
 2022,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,565,171,312,287,526,30.27,93.1,26.62,34.18,90.7,94.91
-2022,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,22,5,9,12,,22.73,,10.12,43.44,,
+2022,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,22,5,9,12,,22.73,,10.12,43.44,,
 2021,CZ010,Hlavní město Praha,insulin_only_0_39,none,1776,556,734,697,1351,31.31,76.07,29.19,33.5,74.03,78
 2021,CZ020,Středočeský kraj,insulin_only_0_39,none,1873,579,694,810,1410,30.91,75.28,28.86,33.04,73.28,77.18
 2021,CZ031,Jihočeský kraj,insulin_only_0_39,none,808,166,259,352,584,20.54,72.28,17.9,23.47,69.09,75.25
@@ -253,7 +253,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2021,CZ071,Olomoucký kraj,insulin_only_0_39,none,942,310,317,352,653,32.91,69.32,29.98,35.97,66.3,72.18
 2021,CZ072,Zlínský kraj,insulin_only_0_39,none,800,172,184,410,573,21.5,71.63,18.79,24.48,68.4,74.64
 2021,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1655,434,397,830,1153,26.22,69.67,24.16,28.4,67.41,71.83
-2021,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,partial,117,24,,49,70,20.51,59.83,14.19,28.71,50.77,68.26
+2021,CZ099,Neuvedeno,insulin_only_0_39,partial,117,24,,49,70,20.51,59.83,14.19,28.71,50.77,68.26
 2021,CZ010,Hlavní město Praha,insulin_only_all,none,6731,967,1154,1647,2684,14.37,39.88,13.55,15.22,38.71,41.05
 2021,CZ020,Středočeský kraj,insulin_only_all,none,8969,1027,1042,1681,2595,11.45,28.93,10.81,12.13,28,29.88
 2021,CZ031,Jihočeský kraj,insulin_only_all,none,5485,358,442,770,1178,6.53,21.48,5.9,7.21,20.41,22.58
@@ -268,7 +268,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2021,CZ071,Olomoucký kraj,insulin_only_all,none,5762,612,454,829,1257,10.62,21.82,9.85,11.44,20.77,22.9
 2021,CZ072,Zlínský kraj,insulin_only_all,none,5413,273,245,839,1058,5.04,19.55,4.49,5.66,18.51,20.62
 2021,CZ080,Moravskoslezský kraj,insulin_only_all,none,11343,752,555,1706,2156,6.63,19.01,6.19,7.1,18.3,19.74
-2021,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,439,31,,73,99,7.06,22.55,5.02,9.85,18.89,26.69
+2021,CZ099,Neuvedeno,insulin_only_all,partial,439,31,,73,99,7.06,22.55,5.02,9.85,18.89,26.69
 2021,CZ010,Hlavní město Praha,youth_0_19,none,752,165,273,197,440,21.94,58.51,19.13,25.04,54.95,61.98
 2021,CZ020,Středočeský kraj,youth_0_19,none,1028,240,375,311,636,23.35,61.87,20.86,26.03,58.86,64.79
 2021,CZ031,Jihočeský kraj,youth_0_19,partial,394,42,,,,10.66,,7.98,14.1,,
@@ -283,7 +283,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2021,CZ071,Olomoucký kraj,youth_0_19,partial,373,67,151,,,17.96,,14.4,22.18,,
 2021,CZ072,Zlínský kraj,youth_0_19,partial,345,63,100,,,18.26,,14.54,22.68,,
 2021,CZ080,Moravskoslezský kraj,youth_0_19,partial,1167,,,313,500,,42.84,,,40.03,45.7
-2021,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,30,,5,7,,,,,,,
+2021,CZ099,Neuvedeno,youth_0_19,partial,30,,5,7,,,,,,,
 2021,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,448,159,263,190,423,35.49,94.42,31.2,40.03,91.89,96.19
 2021,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,639,230,356,303,609,35.99,95.31,32.37,39.79,93.38,96.69
 2021,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,253,42,78,159,223,16.6,88.14,12.52,21.68,83.58,91.57
@@ -298,7 +298,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2021,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,271,67,151,114,259,24.72,95.57,19.96,30.19,92.42,97.45
 2021,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,259,63,100,157,246,24.32,94.98,19.5,29.9,91.6,97.04
 2021,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,544,145,214,308,493,26.65,90.63,23.11,30.52,87.88,92.8
-2021,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,13,,5,7,,,,,,,
+2021,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,13,,5,7,,,,,,,
 2020,CZ010,Hlavní město Praha,insulin_only_0_39,none,1727,516,569,645,1187,29.88,68.73,27.77,32.08,66.51,70.87
 2020,CZ020,Středočeský kraj,insulin_only_0_39,none,1798,502,539,681,1191,27.92,66.24,25.9,30.04,64.02,68.39
 2020,CZ031,Jihočeský kraj,insulin_only_0_39,none,779,159,198,291,476,20.41,61.1,17.73,23.38,57.63,64.46
@@ -313,7 +313,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2020,CZ071,Olomoucký kraj,insulin_only_0_39,none,928,318,272,261,525,34.27,56.57,31.28,37.38,53.36,59.73
 2020,CZ072,Zlínský kraj,insulin_only_0_39,none,794,166,151,347,493,20.91,62.09,18.22,23.87,58.67,65.4
 2020,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1630,418,263,745,986,25.64,60.49,23.58,27.82,58.1,62.84
-2020,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,partial,130,25,,44,63,19.23,48.46,13.38,26.85,40.04,56.97
+2020,CZ099,Neuvedeno,insulin_only_0_39,partial,130,25,,44,63,19.23,48.46,13.38,26.85,40.04,56.97
 2020,CZ010,Hlavní město Praha,insulin_only_all,none,6815,919,879,1330,2174,13.48,31.9,12.69,14.32,30.8,33.02
 2020,CZ020,Středočeský kraj,insulin_only_all,none,9130,938,797,1277,2036,10.27,22.3,9.67,10.91,21.46,23.17
 2020,CZ031,Jihočeský kraj,insulin_only_all,none,5571,343,344,542,869,6.16,15.6,5.56,6.82,14.67,16.58
@@ -328,7 +328,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2020,CZ071,Olomoucký kraj,insulin_only_all,none,5882,608,378,533,902,10.34,15.33,9.58,11.14,14.44,16.28
 2020,CZ072,Zlínský kraj,insulin_only_all,none,5603,264,198,649,840,4.71,14.99,4.19,5.3,14.08,15.95
 2020,CZ080,Moravskoslezský kraj,insulin_only_all,none,11689,724,350,1372,1696,6.19,14.51,5.77,6.65,13.88,15.16
-2020,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,589,36,,64,90,6.11,15.28,4.45,8.35,12.6,18.41
+2020,CZ099,Neuvedeno,insulin_only_all,partial,589,36,,64,90,6.11,15.28,4.45,8.35,12.6,18.41
 2020,CZ010,Hlavní město Praha,youth_0_19,none,677,140,230,161,380,20.68,56.13,17.8,23.89,52.37,59.82
 2020,CZ020,Středočeský kraj,youth_0_19,partial,952,186,306,,558,19.54,58.61,17.14,22.18,55.46,61.7
 2020,CZ031,Jihočeský kraj,youth_0_19,partial,371,,,,,,,,,,
@@ -343,7 +343,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2020,CZ071,Olomoucký kraj,youth_0_19,partial,371,74,143,,,19.95,,16.2,24.31,,
 2020,CZ072,Zlínský kraj,youth_0_19,partial,337,57,,133,219,16.91,64.99,13.29,21.28,59.75,69.88
 2020,CZ080,Moravskoslezský kraj,youth_0_19,partial,1026,,,,425,,41.42,,,38.45,44.46
-2020,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,26,,6,7,,,,,,,
+2020,CZ099,Neuvedeno,youth_0_19,partial,26,,6,7,,,,,,,
 2020,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,415,135,224,153,367,32.53,88.43,28.2,37.18,85,91.16
 2020,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,594,177,291,265,539,29.8,90.74,26.26,33.6,88.14,92.82
 2020,CZ031,Jihočeský kraj,youth_0_19_insulin_only,partial,241,32,,127,179,13.28,74.27,9.56,18.14,68.4,79.38
@@ -358,7 +358,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2020,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,264,74,143,96,232,28.03,87.88,22.96,33.73,83.39,91.28
 2020,CZ072,Zlínský kraj,youth_0_19_insulin_only,partial,255,57,,133,219,22.35,85.88,17.67,27.86,81.07,89.63
 2020,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,501,133,150,285,420,26.55,83.83,22.87,30.58,80.35,86.8
-2020,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,14,,6,7,,,,,,,
+2020,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,14,,6,7,,,,,,,
 2019,CZ010,Hlavní město Praha,insulin_only_0_39,none,1641,504,448,431,865,30.71,52.71,28.53,32.99,50.29,55.12
 2019,CZ020,Středočeský kraj,insulin_only_0_39,none,1735,504,408,436,824,29.05,47.49,26.96,31.23,45.15,49.85
 2019,CZ031,Jihočeský kraj,insulin_only_0_39,none,777,164,148,173,314,21.11,40.41,18.38,24.11,37.02,43.9
@@ -373,7 +373,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2019,CZ071,Olomoucký kraj,insulin_only_0_39,none,935,325,195,141,329,34.76,35.19,31.77,37.87,32.19,38.3
 2019,CZ072,Zlínský kraj,insulin_only_0_39,partial,777,175,,256,382,22.52,49.16,19.72,25.59,45.66,52.67
 2019,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1567,414,182,512,680,26.42,43.4,24.3,28.66,40.96,45.86
-2019,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,partial,129,29,,41,56,22.48,43.41,16.13,30.42,35.17,52.03
+2019,CZ099,Neuvedeno,insulin_only_0_39,partial,129,29,,41,56,22.48,43.41,16.13,30.42,35.17,52.03
 2019,CZ010,Hlavní město Praha,insulin_only_all,none,6817,919,645,791,1420,13.48,20.83,12.69,14.31,19.88,21.81
 2019,CZ020,Středočeský kraj,insulin_only_all,none,9188,941,563,721,1262,10.24,13.74,9.64,10.88,13.05,14.45
 2019,CZ031,Jihočeský kraj,insulin_only_all,none,5679,337,232,280,503,5.93,8.86,5.35,6.58,8.15,9.62
@@ -388,7 +388,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2019,CZ071,Olomoucký kraj,insulin_only_all,none,5885,602,242,248,482,10.23,8.19,9.48,11.03,7.52,8.92
 2019,CZ072,Zlínský kraj,insulin_only_all,partial,5572,271,,407,557,4.86,10,4.33,5.46,9.24,10.81
 2019,CZ080,Moravskoslezský kraj,insulin_only_all,none,11696,711,213,824,1021,6.08,8.73,5.66,6.53,8.23,9.25
-2019,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,959,38,,51,69,3.96,7.19,2.9,5.39,5.72,9.01
+2019,CZ099,Neuvedeno,insulin_only_all,partial,959,38,,51,69,3.96,7.19,2.9,5.39,5.72,9.01
 2019,CZ010,Hlavní město Praha,youth_0_19,partial,592,132,,,323,22.3,54.56,19.13,25.82,50.53,58.53
 2019,CZ020,Středočeský kraj,youth_0_19,partial,866,182,274,,439,21.02,50.69,18.43,23.85,47.37,54.01
 2019,CZ031,Jihočeský kraj,youth_0_19,partial,327,30,54,,,9.17,,6.5,12.79,,
@@ -403,7 +403,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2019,CZ071,Olomoucký kraj,youth_0_19,none,329,61,134,61,188,18.54,57.14,14.71,23.09,51.74,62.38
 2019,CZ072,Zlínský kraj,youth_0_19,partial,328,,,,,,,,,,
 2019,CZ080,Moravskoslezský kraj,youth_0_19,partial,1014,,,,,,,,,,
-2019,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,40,,6,7,13,,32.5,,,20.08,47.98
+2019,CZ099,Neuvedeno,youth_0_19,partial,40,,6,7,13,,32.5,,,20.08,47.98
 2019,CZ010,Hlavní město Praha,youth_0_19_insulin_only,partial,385,126,197,,316,32.73,82.08,28.23,37.56,77.94,85.59
 2019,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,554,174,261,177,424,31.41,76.53,27.68,35.39,72.83,79.87
 2019,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,217,30,54,75,124,13.82,57.14,9.86,19.05,50.49,63.55
@@ -418,7 +418,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2019,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,240,61,134,61,188,25.42,78.33,20.33,31.28,72.7,83.08
 2019,CZ072,Zlínský kraj,youth_0_19_insulin_only,partial,246,55,,109,193,22.36,78.46,17.6,27.97,72.9,83.13
 2019,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,470,130,135,231,354,27.66,75.32,23.81,31.87,71.23,79
-2019,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,20,,6,7,13,,65,,,43.29,81.88
+2019,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,20,,6,7,13,,65,,,43.29,81.88
 2018,CZ010,Hlavní město Praha,insulin_only_0_39,none,1642,511,350,101,445,31.12,27.1,28.93,33.4,25.01,29.3
 2018,CZ020,Středočeský kraj,insulin_only_0_39,none,1707,474,283,113,388,27.77,22.73,25.7,29.94,20.8,24.78
 2018,CZ031,Jihočeský kraj,insulin_only_0_39,partial,759,174,100,,142,22.92,18.71,20.08,26.05,16.09,21.64
@@ -433,7 +433,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2018,CZ071,Olomoucký kraj,insulin_only_0_39,none,926,334,131,13,144,36.07,15.55,33.04,39.21,13.36,18.03
 2018,CZ072,Zlínský kraj,insulin_only_0_39,none,777,163,98,71,164,20.98,21.11,18.26,23.98,18.38,24.11
 2018,CZ080,Moravskoslezský kraj,insulin_only_0_39,partial,1573,413,,141,248,26.26,15.77,24.14,28.49,14.05,17.65
-2018,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,none,136,27,15,10,25,19.85,18.38,14.02,27.34,12.77,25.73
+2018,CZ099,Neuvedeno,insulin_only_0_39,none,136,27,15,10,25,19.85,18.38,14.02,27.34,12.77,25.73
 2018,CZ010,Hlavní město Praha,insulin_only_all,none,6923,909,469,171,632,13.13,9.13,12.35,13.95,8.47,9.83
 2018,CZ020,Středočeský kraj,insulin_only_all,none,9273,884,353,167,512,9.53,5.52,8.95,10.15,5.07,6
 2018,CZ031,Jihočeský kraj,insulin_only_all,partial,5852,340,144,,201,5.81,3.43,5.24,6.44,3,3.93
@@ -448,7 +448,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2018,CZ071,Olomoucký kraj,insulin_only_all,none,5918,603,147,18,165,10.19,2.79,9.44,10.99,2.4,3.24
 2018,CZ072,Zlínský kraj,insulin_only_all,none,5623,255,107,112,213,4.53,3.79,4.02,5.11,3.32,4.32
 2018,CZ080,Moravskoslezský kraj,insulin_only_all,partial,11801,684,,210,326,5.8,2.76,5.39,6.23,2.48,3.07
-2018,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,1212,41,,10,,3.38,,2.5,4.56,,
+2018,CZ099,Neuvedeno,insulin_only_all,partial,1212,41,,10,,3.38,,2.5,4.56,,
 2018,CZ010,Hlavní město Praha,youth_0_19,partial,607,,,,210,,34.6,,,30.92,38.47
 2018,CZ020,Středočeský kraj,youth_0_19,none,811,158,214,42,250,19.48,30.83,16.9,22.35,27.74,34.09
 2018,CZ031,Jihočeský kraj,youth_0_19,partial,316,33,58,,79,10.44,25,7.53,14.3,20.55,30.06
@@ -463,7 +463,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2018,CZ071,Olomoucký kraj,youth_0_19,none,355,65,104,6,110,18.31,30.99,14.63,22.66,26.4,35.98
 2018,CZ072,Zlínský kraj,youth_0_19,partial,338,,83,,,,,,,,
 2018,CZ080,Moravskoslezský kraj,youth_0_19,partial,1005,122,94,,152,12.14,15.12,10.26,14.3,13.04,17.47
-2018,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,41,5,,,9,12.2,21.95,5.32,25.54,12,36.71
+2018,CZ099,Neuvedeno,youth_0_19,partial,41,5,,,9,12.2,21.95,5.32,25.54,12,36.71
 2018,CZ010,Hlavní město Praha,youth_0_19_insulin_only,partial,391,126,182,,205,32.23,52.43,27.79,37.01,47.48,57.33
 2018,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,514,152,206,42,242,29.57,47.08,25.79,33.66,42.8,51.4
 2018,CZ031,Jihočeský kraj,youth_0_19_insulin_only,partial,213,33,58,,79,15.49,37.09,11.25,20.96,30.88,43.75
@@ -478,7 +478,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2018,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,245,65,104,6,110,26.53,44.9,21.4,32.39,38.8,51.16
 2018,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,243,52,83,39,117,21.4,48.15,16.71,26.98,41.94,54.41
 2018,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,partial,452,122,94,,152,26.99,33.63,23.11,31.26,29.43,38.11
-2018,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,22,5,,,9,22.73,40.91,10.12,43.44,23.26,61.27
+2018,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,22,5,,,9,22.73,40.91,10.12,43.44,23.26,61.27
 2017,CZ010,Hlavní město Praha,insulin_only_0_39,none,1599,501,240,0,240,31.33,15.01,29.11,33.65,13.34,16.84
 2017,CZ020,Středočeský kraj,insulin_only_0_39,none,1701,479,192,0,192,28.16,11.29,26.07,30.34,9.87,12.88
 2017,CZ031,Jihočeský kraj,insulin_only_0_39,none,764,175,81,0,81,22.91,10.6,20.07,26.02,8.61,12.99
@@ -493,7 +493,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2017,CZ071,Olomoucký kraj,insulin_only_0_39,none,911,326,84,0,84,35.78,9.22,32.74,38.95,7.51,11.27
 2017,CZ072,Zlínský kraj,insulin_only_0_39,none,778,160,69,0,69,20.57,8.87,17.87,23.55,7.07,11.07
 2017,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1555,413,86,0,86,26.56,5.53,24.42,28.81,4.5,6.78
-2017,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,partial,149,30,,0,,20.13,,14.48,27.29,,
+2017,CZ099,Neuvedeno,insulin_only_0_39,partial,149,30,,0,,20.13,,14.48,27.29,,
 2017,CZ010,Hlavní město Praha,insulin_only_all,none,6909,888,311,0,311,12.85,4.5,12.08,13.66,4.04,5.02
 2017,CZ020,Středočeský kraj,insulin_only_all,none,9372,873,237,0,237,9.31,2.53,8.74,9.92,2.23,2.87
 2017,CZ031,Jihočeský kraj,insulin_only_all,none,5896,333,104,0,104,5.65,1.76,5.09,6.27,1.46,2.13
@@ -508,7 +508,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2017,CZ071,Olomoucký kraj,insulin_only_all,none,5962,592,98,0,98,9.93,1.64,9.2,10.71,1.35,2
 2017,CZ072,Zlínský kraj,insulin_only_all,partial,5700,245,,0,,4.3,,3.8,4.86,,
 2017,CZ080,Moravskoslezský kraj,insulin_only_all,none,11820,664,94,0,94,5.62,0.8,5.22,6.05,0.65,0.97
-2017,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,1724,47,,0,,2.73,,2.06,3.61,,
+2017,CZ099,Neuvedeno,insulin_only_all,partial,1724,47,,0,,2.73,,2.06,3.61,,
 2017,CZ010,Hlavní město Praha,youth_0_19,partial,618,,,0,,,,,,,
 2017,CZ020,Středočeský kraj,youth_0_19,partial,832,162,,0,,19.47,,16.92,22.3,,
 2017,CZ031,Jihočeský kraj,youth_0_19,none,329,33,44,0,44,10.03,13.37,7.23,13.75,10.12,17.48
@@ -523,7 +523,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2017,CZ071,Olomoucký kraj,youth_0_19,partial,341,,,0,,,,,,,
 2017,CZ072,Zlínský kraj,youth_0_19,partial,355,,56,0,56,,15.77,,,12.35,19.93
 2017,CZ080,Moravskoslezský kraj,youth_0_19,none,944,124,71,0,71,13.14,7.52,11.13,15.44,6.01,9.38
-2017,CZ099,Neuvedeno / mimo ČR,youth_0_19,none,38,6,9,0,9,15.79,23.68,7.44,30.42,12.99,39.21
+2017,CZ099,Neuvedeno,youth_0_19,none,38,6,9,0,9,15.79,23.68,7.44,30.42,12.99,39.21
 2017,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,401,123,150,0,150,30.67,37.41,26.36,35.35,32.81,42.24
 2017,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,517,152,141,0,141,29.4,27.27,25.64,33.47,23.61,31.27
 2017,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,213,33,44,0,44,15.49,20.66,11.25,20.96,15.76,26.59
@@ -538,7 +538,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2017,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,235,58,63,0,63,24.68,26.81,19.6,30.57,21.55,32.81
 2017,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,246,54,56,0,56,21.95,22.76,17.23,27.53,17.97,28.4
 2017,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,442,124,71,0,71,28.05,16.06,24.07,32.42,12.93,19.78
-2017,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,none,21,6,9,0,9,28.57,42.86,13.81,49.96,24.47,63.45
+2017,CZ099,Neuvedeno,youth_0_19_insulin_only,none,21,6,9,0,9,28.57,42.86,13.81,49.96,24.47,63.45
 2016,CZ010,Hlavní město Praha,insulin_only_0_39,none,1548,482,133,0,133,31.14,8.59,28.88,33.49,7.3,10.09
 2016,CZ020,Středočeský kraj,insulin_only_0_39,none,1665,487,118,0,118,29.25,7.09,27.11,31.48,5.95,8.42
 2016,CZ031,Jihočeský kraj,insulin_only_0_39,none,739,175,37,0,37,23.68,5.01,20.76,26.88,3.65,6.82
@@ -553,7 +553,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2016,CZ071,Olomoucký kraj,insulin_only_0_39,none,890,322,53,0,53,36.18,5.96,33.09,39.39,4.58,7.71
 2016,CZ072,Zlínský kraj,insulin_only_0_39,none,761,159,41,0,41,20.89,5.39,18.15,23.92,4,7.23
 2016,CZ080,Moravskoslezský kraj,insulin_only_0_39,partial,1539,412,,0,,26.77,,24.62,29.04,,
-2016,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,partial,127,28,,0,,22.05,,15.72,30.02,,
+2016,CZ099,Neuvedeno,insulin_only_0_39,partial,127,28,,0,,22.05,,15.72,30.02,,
 2016,CZ010,Hlavní město Praha,insulin_only_all,none,6963,857,160,0,160,12.31,2.3,11.56,13.1,1.97,2.68
 2016,CZ020,Středočeský kraj,insulin_only_all,none,9504,850,132,0,132,8.94,1.39,8.39,9.53,1.17,1.64
 2016,CZ031,Jihočeský kraj,insulin_only_all,none,5848,320,43,0,43,5.47,0.74,4.92,6.08,0.55,0.99
@@ -568,7 +568,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2016,CZ071,Olomoucký kraj,insulin_only_all,none,5955,584,60,0,60,9.81,1.01,9.08,10.59,0.78,1.29
 2016,CZ072,Zlínský kraj,insulin_only_all,partial,5809,239,,0,,4.11,,3.63,4.66,,
 2016,CZ080,Moravskoslezský kraj,insulin_only_all,none,11846,658,63,0,63,5.55,0.53,5.16,5.98,0.42,0.68
-2016,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,2035,45,,0,,2.21,,1.66,2.95,,
+2016,CZ099,Neuvedeno,insulin_only_all,partial,2035,45,,0,,2.21,,1.66,2.95,,
 2016,CZ010,Hlavní město Praha,youth_0_19,partial,614,,,0,,,,,,,
 2016,CZ020,Středočeský kraj,youth_0_19,none,819,156,106,0,106,19.05,12.94,16.51,21.88,10.82,15.42
 2016,CZ031,Jihočeský kraj,youth_0_19,partial,335,,,0,,,,,,,
@@ -583,7 +583,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2016,CZ071,Olomoucký kraj,youth_0_19,partial,337,,47,0,47,,13.95,,,10.65,18.05
 2016,CZ072,Zlínský kraj,youth_0_19,partial,343,,,0,,,,,,,
 2016,CZ080,Moravskoslezský kraj,youth_0_19,partial,857,,57,0,57,,6.65,,,5.17,8.52
-2016,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,29,5,,0,,17.24,,7.6,34.55,,
+2016,CZ099,Neuvedeno,youth_0_19,partial,29,5,,0,,17.24,,7.6,34.55,,
 2016,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,382,112,91,0,91,29.32,23.82,24.98,34.07,19.82,28.34
 2016,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,494,150,100,0,100,30.36,20.24,26.47,34.56,16.94,24.01
 2016,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,201,35,25,0,25,17.41,12.44,12.8,23.25,8.57,17.72
@@ -598,7 +598,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2016,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,235,64,47,0,47,27.23,20,21.94,33.26,15.39,25.58
 2016,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,233,49,36,0,36,21.03,15.45,16.29,26.71,11.37,20.65
 2016,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,414,120,57,0,57,28.99,13.77,24.82,33.53,10.78,17.42
-2016,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,15,5,,0,,33.33,,15.18,58.29,,
+2016,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,15,5,,0,,33.33,,15.18,58.29,,
 2015,CZ010,Hlavní město Praha,insulin_only_0_39,none,1514,469,70,0,70,30.98,4.62,28.7,33.35,3.68,5.8
 2015,CZ020,Středočeský kraj,insulin_only_0_39,partial,1617,479,,0,,29.62,,27.45,31.89,,
 2015,CZ031,Jihočeský kraj,insulin_only_0_39,partial,721,168,,0,,23.3,,20.36,26.52,,
@@ -613,7 +613,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2015,CZ071,Olomoucký kraj,insulin_only_0_39,partial,903,339,,0,,37.54,,34.44,40.75,,
 2015,CZ072,Zlínský kraj,insulin_only_0_39,none,748,162,23,0,23,21.66,3.07,18.85,24.75,2.06,4.57
 2015,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1525,392,46,0,46,25.7,3.02,23.57,27.96,2.27,4
-2015,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,partial,128,26,,0,,20.31,,14.26,28.1,,
+2015,CZ099,Neuvedeno,insulin_only_0_39,partial,128,26,,0,,20.31,,14.26,28.1,,
 2015,CZ010,Hlavní město Praha,insulin_only_all,none,7007,825,77,0,77,11.77,1.1,11.04,12.55,0.88,1.37
 2015,CZ020,Středočeský kraj,insulin_only_all,none,9434,820,79,0,79,8.69,0.84,8.14,9.28,0.67,1.04
 2015,CZ031,Jihočeský kraj,insulin_only_all,partial,5717,301,,0,,5.26,,4.72,5.87,,
@@ -628,7 +628,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2015,CZ071,Olomoucký kraj,insulin_only_all,partial,6084,569,,0,,9.35,,8.65,10.11,,
 2015,CZ072,Zlínský kraj,insulin_only_all,none,5677,236,23,0,23,4.16,0.41,3.67,4.71,0.27,0.61
 2015,CZ080,Moravskoslezský kraj,insulin_only_all,partial,11771,615,,0,,5.22,,4.84,5.64,,
-2015,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,2364,45,,0,,1.9,,1.43,2.54,,
+2015,CZ099,Neuvedeno,insulin_only_all,partial,2364,45,,0,,1.9,,1.43,2.54,,
 2015,CZ010,Hlavní město Praha,youth_0_19,partial,643,,,0,,,,,,,
 2015,CZ020,Středočeský kraj,youth_0_19,partial,803,,,0,,,,,,,
 2015,CZ031,Jihočeský kraj,youth_0_19,partial,347,,,0,,,,,,,
@@ -643,7 +643,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2015,CZ071,Olomoucký kraj,youth_0_19,none,328,65,30,0,30,19.82,9.15,15.86,24.47,6.48,12.76
 2015,CZ072,Zlínský kraj,youth_0_19,partial,347,,,0,,,,,,,
 2015,CZ080,Moravskoslezský kraj,youth_0_19,partial,660,,46,0,46,,6.97,,,5.27,9.17
-2015,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,47,6,,0,,12.77,,5.98,25.17,,
+2015,CZ099,Neuvedeno,youth_0_19,partial,47,6,,0,,12.77,,5.98,25.17,,
 2015,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,366,104,61,0,61,28.42,16.67,24.04,33.24,13.2,20.83
 2015,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,484,136,72,0,72,28.1,14.88,24.28,32.26,11.98,18.32
 2015,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,198,31,19,0,19,15.66,9.6,11.25,21.37,6.23,14.5
@@ -658,7 +658,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2015,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,237,65,30,0,30,27.43,12.66,22.14,33.43,9.01,17.5
 2015,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,226,48,23,0,23,21.24,10.18,16.41,27.03,6.88,14.81
 2015,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,398,122,46,0,46,30.65,11.56,26.33,35.35,8.78,15.07
-2015,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,17,6,,0,,35.29,,17.31,58.7,,
+2015,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,17,6,,0,,35.29,,17.31,58.7,,
 2014,CZ010,Hlavní město Praha,insulin_only_0_39,partial,1523,474,,0,,31.12,,28.85,33.49,,
 2014,CZ020,Středočeský kraj,insulin_only_0_39,none,1607,462,24,0,24,28.75,1.49,26.59,31.01,1.01,2.21
 2014,CZ031,Jihočeský kraj,insulin_only_0_39,partial,719,156,,0,,21.7,,18.84,24.86,,
@@ -673,7 +673,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2014,CZ071,Olomoucký kraj,insulin_only_0_39,none,902,341,5,0,5,37.8,0.55,34.7,41.01,0.24,1.29
 2014,CZ072,Zlínský kraj,insulin_only_0_39,none,757,156,6,0,6,20.61,0.79,17.88,23.63,0.36,1.72
 2014,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1501,393,16,0,16,26.18,1.07,24.02,28.47,0.66,1.72
-2014,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,partial,136,29,,0,,21.32,,15.28,28.95,,
+2014,CZ099,Neuvedeno,insulin_only_0_39,partial,136,29,,0,,21.32,,15.28,28.95,,
 2014,CZ010,Hlavní město Praha,insulin_only_all,partial,7289,817,,0,,11.21,,10.5,11.95,,
 2014,CZ020,Středočeský kraj,insulin_only_all,none,9565,791,24,0,24,8.27,0.25,7.73,8.84,0.17,0.37
 2014,CZ031,Jihočeský kraj,insulin_only_all,partial,5791,287,,0,,4.96,,4.43,5.55,,
@@ -688,7 +688,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2014,CZ071,Olomoucký kraj,insulin_only_all,none,6178,557,5,0,5,9.02,0.08,8.33,9.76,0.03,0.19
 2014,CZ072,Zlínský kraj,insulin_only_all,none,5676,217,6,0,6,3.82,0.11,3.35,4.35,0.05,0.23
 2014,CZ080,Moravskoslezský kraj,insulin_only_all,none,11934,600,16,0,16,5.03,0.13,4.65,5.43,0.08,0.22
-2014,CZ099,Neuvedeno / mimo ČR,insulin_only_all,partial,2506,48,,0,,1.92,,1.45,2.53,,
+2014,CZ099,Neuvedeno,insulin_only_all,partial,2506,48,,0,,1.92,,1.45,2.53,,
 2014,CZ010,Hlavní město Praha,youth_0_19,partial,618,,,0,,,,,,,
 2014,CZ020,Středočeský kraj,youth_0_19,partial,879,,24,0,24,,2.73,,,1.84,4.03
 2014,CZ031,Jihočeský kraj,youth_0_19,partial,300,,,0,,,,,,,
@@ -703,7 +703,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2014,CZ071,Olomoucký kraj,youth_0_19,none,347,73,5,0,5,21.04,1.44,17.08,25.63,0.62,3.33
 2014,CZ072,Zlínský kraj,youth_0_19,none,327,44,6,0,6,13.46,1.83,10.18,17.58,0.84,3.94
 2014,CZ080,Moravskoslezský kraj,youth_0_19,partial,627,,16,0,16,,2.55,,,1.58,4.1
-2014,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,40,,,0,,,,,,,
+2014,CZ099,Neuvedeno,youth_0_19,partial,40,,,0,,,,,,,
 2014,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,351,94,21,0,21,26.78,5.98,22.42,31.65,3.95,8.97
 2014,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,474,114,24,0,24,24.05,5.06,20.42,28.1,3.43,7.42
 2014,CZ031,Jihočeský kraj,youth_0_19_insulin_only,partial,186,29,,0,,15.59,,11.08,21.49,,
@@ -718,7 +718,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2014,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,227,73,5,0,5,32.16,2.2,26.42,38.49,0.94,5.05
 2014,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,212,44,6,0,6,20.75,2.83,15.84,26.71,1.3,6.04
 2014,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,383,116,16,0,16,30.29,4.18,25.9,35.07,2.59,6.68
-2014,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,17,,,0,,,,,,,
+2014,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,17,,,0,,,,,,,
 2013,CZ010,Hlavní město Praha,insulin_only_0_39,none,1505,475,0,0,0,31.56,0,29.26,33.95,0,0.25
 2013,CZ020,Středočeský kraj,insulin_only_0_39,none,1584,444,0,0,0,28.03,0,25.87,30.29,0,0.24
 2013,CZ031,Jihočeský kraj,insulin_only_0_39,none,720,157,0,0,0,21.81,0,18.94,24.97,0,0.53
@@ -733,7 +733,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2013,CZ071,Olomoucký kraj,insulin_only_0_39,none,910,333,0,0,0,36.59,0,33.53,39.77,0,0.42
 2013,CZ072,Zlínský kraj,insulin_only_0_39,none,733,152,0,0,0,20.74,0,17.96,23.82,0,0.52
 2013,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1487,389,0,0,0,26.16,0,23.99,28.45,0,0.26
-2013,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,none,147,30,0,0,0,20.41,0,14.69,27.64,0,2.55
+2013,CZ099,Neuvedeno,insulin_only_0_39,none,147,30,0,0,0,20.41,0,14.69,27.64,0,2.55
 2013,CZ010,Hlavní město Praha,insulin_only_all,none,7251,800,0,0,0,11.03,0,10.33,11.77,0,0.05
 2013,CZ020,Středočeský kraj,insulin_only_all,none,9557,745,0,0,0,7.8,0,7.27,8.35,0,0.04
 2013,CZ031,Jihočeský kraj,insulin_only_all,none,5873,282,0,0,0,4.8,0,4.28,5.38,0,0.07
@@ -748,7 +748,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2013,CZ071,Olomoucký kraj,insulin_only_all,none,6174,531,0,0,0,8.6,0,7.93,9.33,0,0.06
 2013,CZ072,Zlínský kraj,insulin_only_all,none,5538,204,0,0,0,3.68,0,3.22,4.21,0,0.07
 2013,CZ080,Moravskoslezský kraj,insulin_only_all,none,11810,581,0,0,0,4.92,0,4.54,5.32,0,0.03
-2013,CZ099,Neuvedeno / mimo ČR,insulin_only_all,none,2744,50,0,0,0,1.82,0,1.38,2.39,0,0.14
+2013,CZ099,Neuvedeno,insulin_only_all,none,2744,50,0,0,0,1.82,0,1.38,2.39,0,0.14
 2013,CZ010,Hlavní město Praha,youth_0_19,partial,573,,0,0,0,,0,,,0,0.67
 2013,CZ020,Středočeský kraj,youth_0_19,partial,949,,0,0,0,,0,,,0,0.4
 2013,CZ031,Jihočeský kraj,youth_0_19,partial,322,,0,0,0,,0,,,0,1.18
@@ -763,7 +763,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2013,CZ071,Olomoucký kraj,youth_0_19,none,347,73,0,0,0,21.04,0,17.08,25.63,0,1.09
 2013,CZ072,Zlínský kraj,youth_0_19,none,297,46,0,0,0,15.49,0,11.82,20.04,0,1.28
 2013,CZ080,Moravskoslezský kraj,youth_0_19,partial,715,,0,0,0,,0,,,0,0.53
-2013,CZ099,Neuvedeno / mimo ČR,youth_0_19,partial,39,,0,0,0,,0,,,0,8.97
+2013,CZ099,Neuvedeno,youth_0_19,partial,39,,0,0,0,,0,,,0,8.97
 2013,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,340,98,0,0,0,28.82,0,24.27,33.85,0,1.12
 2013,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,452,106,0,0,0,23.45,0,19.78,27.57,0,0.84
 2013,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,192,27,0,0,0,14.06,0,9.85,19.69,0,1.96
@@ -778,7 +778,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2013,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,233,73,0,0,0,31.33,0,25.72,37.55,0,1.62
 2013,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,206,46,0,0,0,22.33,0,17.18,28.49,0,1.83
 2013,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,400,114,0,0,0,28.5,0,24.3,33.11,0,0.95
-2013,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,partial,20,,0,0,0,,0,,,0,16.11
+2013,CZ099,Neuvedeno,youth_0_19_insulin_only,partial,20,,0,0,0,,0,,,0,16.11
 2012,CZ010,Hlavní město Praha,insulin_only_0_39,none,1486,465,0,0,0,31.29,0,28.99,33.7,0,0.26
 2012,CZ020,Středočeský kraj,insulin_only_0_39,none,1545,433,0,0,0,28.03,0,25.84,30.32,0,0.25
 2012,CZ031,Jihočeský kraj,insulin_only_0_39,none,711,156,0,0,0,21.94,0,19.05,25.13,0,0.54
@@ -793,7 +793,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2012,CZ071,Olomoucký kraj,insulin_only_0_39,none,902,309,0,0,0,34.26,0,31.23,37.42,0,0.42
 2012,CZ072,Zlínský kraj,insulin_only_0_39,none,735,143,0,0,0,19.46,0,16.76,22.47,0,0.52
 2012,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1478,379,0,0,0,25.64,0,23.48,27.93,0,0.26
-2012,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,none,152,33,0,0,0,21.71,0,15.9,28.92,0,2.46
+2012,CZ099,Neuvedeno,insulin_only_0_39,none,152,33,0,0,0,21.71,0,15.9,28.92,0,2.46
 2012,CZ010,Hlavní město Praha,insulin_only_all,none,7206,776,0,0,0,10.77,0,10.07,11.51,0,0.05
 2012,CZ020,Středočeský kraj,insulin_only_all,none,9320,706,0,0,0,7.58,0,7.06,8.13,0,0.04
 2012,CZ031,Jihočeský kraj,insulin_only_all,none,5778,278,0,0,0,4.81,0,4.29,5.39,0,0.07
@@ -808,7 +808,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2012,CZ071,Olomoucký kraj,insulin_only_all,none,6205,498,0,0,0,8.03,0,7.38,8.73,0,0.06
 2012,CZ072,Zlínský kraj,insulin_only_all,none,5584,188,0,0,0,3.37,0,2.92,3.87,0,0.07
 2012,CZ080,Moravskoslezský kraj,insulin_only_all,none,11428,560,0,0,0,4.9,0,4.52,5.31,0,0.03
-2012,CZ099,Neuvedeno / mimo ČR,insulin_only_all,none,3128,56,0,0,0,1.79,0,1.38,2.32,0,0.12
+2012,CZ099,Neuvedeno,insulin_only_all,none,3128,56,0,0,0,1.79,0,1.38,2.32,0,0.12
 2012,CZ010,Hlavní město Praha,youth_0_19,partial,572,,0,0,0,,0,,,0,0.67
 2012,CZ020,Středočeský kraj,youth_0_19,partial,888,,0,0,0,,0,,,0,0.43
 2012,CZ031,Jihočeský kraj,youth_0_19,partial,350,,0,0,0,,0,,,0,1.09
@@ -823,7 +823,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2012,CZ071,Olomoucký kraj,youth_0_19,none,381,75,0,0,0,19.69,0,16,23.97,0,1
 2012,CZ072,Zlínský kraj,youth_0_19,partial,317,,0,0,0,,0,,,0,1.2
 2012,CZ080,Moravskoslezský kraj,youth_0_19,partial,724,,0,0,0,,0,,,0,0.53
-2012,CZ099,Neuvedeno / mimo ČR,youth_0_19,none,64,5,0,0,0,7.81,0,3.38,17.02,0,5.66
+2012,CZ099,Neuvedeno,youth_0_19,none,64,5,0,0,0,7.81,0,3.38,17.02,0,5.66
 2012,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,329,97,0,0,0,29.48,0,24.82,34.62,0,1.15
 2012,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,435,98,0,0,0,22.53,0,18.85,26.69,0,0.88
 2012,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,198,30,0,0,0,15.15,0,10.82,20.81,0,1.9
@@ -838,7 +838,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2012,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,250,75,0,0,0,30,0,24.66,35.95,0,1.51
 2012,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,201,44,0,0,0,21.89,0,16.73,28.1,0,1.88
 2012,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,412,124,0,0,0,30.1,0,25.87,34.69,0,0.92
-2012,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,none,25,5,0,0,0,20,0,8.86,39.13,0,13.32
+2012,CZ099,Neuvedeno,youth_0_19_insulin_only,none,25,5,0,0,0,20,0,8.86,39.13,0,13.32
 2011,CZ010,Hlavní město Praha,insulin_only_0_39,none,1461,465,0,0,0,31.83,0,29.49,34.26,0,0.26
 2011,CZ020,Středočeský kraj,insulin_only_0_39,none,1517,406,0,0,0,26.76,0,24.6,29.05,0,0.25
 2011,CZ031,Jihočeský kraj,insulin_only_0_39,none,691,158,0,0,0,22.87,0,19.89,26.14,0,0.55
@@ -853,7 +853,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2011,CZ071,Olomoucký kraj,insulin_only_0_39,none,879,296,0,0,0,33.67,0,30.63,36.86,0,0.44
 2011,CZ072,Zlínský kraj,insulin_only_0_39,none,726,124,0,0,0,17.08,0,14.52,19.99,0,0.53
 2011,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1457,355,0,0,0,24.37,0,22.23,26.63,0,0.26
-2011,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,none,163,34,0,0,0,20.86,0,15.33,27.73,0,2.3
+2011,CZ099,Neuvedeno,insulin_only_0_39,none,163,34,0,0,0,20.86,0,15.33,27.73,0,2.3
 2011,CZ010,Hlavní město Praha,insulin_only_all,none,7173,760,0,0,0,10.6,0,9.9,11.33,0,0.05
 2011,CZ020,Středočeský kraj,insulin_only_all,none,9181,667,0,0,0,7.27,0,6.75,7.81,0,0.04
 2011,CZ031,Jihočeský kraj,insulin_only_all,none,5757,274,0,0,0,4.76,0,4.24,5.34,0,0.07
@@ -868,7 +868,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2011,CZ071,Olomoucký kraj,insulin_only_all,none,6110,458,0,0,0,7.5,0,6.86,8.18,0,0.06
 2011,CZ072,Zlínský kraj,insulin_only_all,none,5541,162,0,0,0,2.92,0,2.51,3.4,0,0.07
 2011,CZ080,Moravskoslezský kraj,insulin_only_all,none,11099,514,0,0,0,4.63,0,4.26,5.04,0,0.03
-2011,CZ099,Neuvedeno / mimo ČR,insulin_only_all,none,3396,64,0,0,0,1.88,0,1.48,2.4,0,0.11
+2011,CZ099,Neuvedeno,insulin_only_all,none,3396,64,0,0,0,1.88,0,1.48,2.4,0,0.11
 2011,CZ010,Hlavní město Praha,youth_0_19,none,573,110,0,0,0,19.2,0,16.18,22.62,0,0.67
 2011,CZ020,Středočeský kraj,youth_0_19,partial,913,,0,0,0,,0,,,0,0.42
 2011,CZ031,Jihočeský kraj,youth_0_19,partial,313,,0,0,0,,0,,,0,1.21
@@ -883,7 +883,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2011,CZ071,Olomoucký kraj,youth_0_19,none,414,80,0,0,0,19.32,0,15.81,23.4,0,0.92
 2011,CZ072,Zlínský kraj,youth_0_19,none,287,38,0,0,0,13.24,0,9.8,17.65,0,1.32
 2011,CZ080,Moravskoslezský kraj,youth_0_19,partial,732,,0,0,0,,0,,,0,0.52
-2011,CZ099,Neuvedeno / mimo ČR,youth_0_19,none,64,7,0,0,0,10.94,0,5.4,20.9,0,5.66
+2011,CZ099,Neuvedeno,youth_0_19,none,64,7,0,0,0,10.94,0,5.4,20.9,0,5.66
 2011,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,327,110,0,0,0,33.64,0,28.73,38.92,0,1.16
 2011,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,427,102,0,0,0,23.89,0,20.09,28.15,0,0.89
 2011,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,198,40,0,0,0,20.2,0,15.2,26.34,0,1.9
@@ -898,7 +898,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2011,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,253,80,0,0,0,31.62,0,26.2,37.59,0,1.5
 2011,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,184,38,0,0,0,20.65,0,15.43,27.07,0,2.05
 2011,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,405,127,0,0,0,31.36,0,27.03,36.03,0,0.94
-2011,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,none,31,7,0,0,0,22.58,0,11.4,39.81,0,11.03
+2011,CZ099,Neuvedeno,youth_0_19_insulin_only,none,31,7,0,0,0,22.58,0,11.4,39.81,0,11.03
 2010,CZ010,Hlavní město Praha,insulin_only_0_39,none,1369,414,0,0,0,30.24,0,27.87,32.73,0,0.28
 2010,CZ020,Středočeský kraj,insulin_only_0_39,none,1461,390,0,0,0,26.69,0,24.49,29.02,0,0.26
 2010,CZ031,Jihočeský kraj,insulin_only_0_39,none,682,145,0,0,0,21.26,0,18.36,24.49,0,0.56
@@ -913,7 +913,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2010,CZ071,Olomoucký kraj,insulin_only_0_39,none,858,272,0,0,0,31.7,0,28.68,34.89,0,0.45
 2010,CZ072,Zlínský kraj,insulin_only_0_39,none,697,115,0,0,0,16.5,0,13.93,19.44,0,0.55
 2010,CZ080,Moravskoslezský kraj,insulin_only_0_39,none,1467,330,0,0,0,22.49,0,20.43,24.7,0,0.26
-2010,CZ099,Neuvedeno / mimo ČR,insulin_only_0_39,none,158,33,0,0,0,20.89,0,15.28,27.88,0,2.37
+2010,CZ099,Neuvedeno,insulin_only_0_39,none,158,33,0,0,0,20.89,0,15.28,27.88,0,2.37
 2010,CZ010,Hlavní město Praha,insulin_only_all,none,7096,693,0,0,0,9.77,0,9.1,10.48,0,0.05
 2010,CZ020,Středočeský kraj,insulin_only_all,none,8973,633,0,0,0,7.05,0,6.54,7.6,0,0.04
 2010,CZ031,Jihočeský kraj,insulin_only_all,none,5567,253,0,0,0,4.54,0,4.03,5.12,0,0.07
@@ -928,7 +928,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2010,CZ071,Olomoucký kraj,insulin_only_all,none,6041,413,0,0,0,6.84,0,6.23,7.5,0,0.06
 2010,CZ072,Zlínský kraj,insulin_only_all,none,5461,147,0,0,0,2.69,0,2.29,3.16,0,0.07
 2010,CZ080,Moravskoslezský kraj,insulin_only_all,none,10894,480,0,0,0,4.41,0,4.04,4.81,0,0.04
-2010,CZ099,Neuvedeno / mimo ČR,insulin_only_all,none,3611,65,0,0,0,1.8,0,1.41,2.29,0,0.11
+2010,CZ099,Neuvedeno,insulin_only_all,none,3611,65,0,0,0,1.8,0,1.41,2.29,0,0.11
 2010,CZ010,Hlavní město Praha,youth_0_19,partial,569,,0,0,0,,0,,,0,0.67
 2010,CZ020,Středočeský kraj,youth_0_19,partial,925,,0,0,0,,0,,,0,0.41
 2010,CZ031,Jihočeský kraj,youth_0_19,none,329,37,0,0,0,11.25,0,8.27,15.12,0,1.15
@@ -943,7 +943,7 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2010,CZ071,Olomoucký kraj,youth_0_19,none,378,73,0,0,0,19.31,0,15.65,23.59,0,1.01
 2010,CZ072,Zlínský kraj,youth_0_19,none,281,40,0,0,0,14.23,0,10.63,18.8,0,1.35
 2010,CZ080,Moravskoslezský kraj,youth_0_19,partial,705,,0,0,0,,0,,,0,0.54
-2010,CZ099,Neuvedeno / mimo ČR,youth_0_19,none,62,6,0,0,0,9.68,0,4.51,19.55,0,5.83
+2010,CZ099,Neuvedeno,youth_0_19,none,62,6,0,0,0,9.68,0,4.51,19.55,0,5.83
 2010,CZ010,Hlavní město Praha,youth_0_19_insulin_only,none,303,97,0,0,0,32.01,0,27.01,37.46,0,1.25
 2010,CZ020,Středočeský kraj,youth_0_19_insulin_only,none,394,101,0,0,0,25.63,0,21.57,30.17,0,0.97
 2010,CZ031,Jihočeský kraj,youth_0_19_insulin_only,none,185,37,0,0,0,20,0,14.87,26.35,0,2.03
@@ -958,4 +958,4 @@ year,region_code,region_name,cohort,suppression_flag,patients,with_pump,with_cgm
 2010,CZ071,Olomoucký kraj,youth_0_19_insulin_only,none,249,73,0,0,0,29.32,0,24.01,35.25,0,1.52
 2010,CZ072,Zlínský kraj,youth_0_19_insulin_only,none,175,40,0,0,0,22.86,0,17.26,29.62,0,2.15
 2010,CZ080,Moravskoslezský kraj,youth_0_19_insulin_only,none,403,112,0,0,0,27.79,0,23.64,32.36,0,0.94
-2010,CZ099,Neuvedeno / mimo ČR,youth_0_19_insulin_only,none,32,6,0,0,0,18.75,0,8.89,35.31,0,10.72
+2010,CZ099,Neuvedeno,youth_0_19_insulin_only,none,32,6,0,0,0,18.75,0,8.89,35.31,0,10.72

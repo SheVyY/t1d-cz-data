@@ -102,16 +102,25 @@ test("t1d_get_sukl_dispensing rejects ambiguous regions, allows valid 0-hit filt
   assert.equal(zeroGlucagon.isError, undefined);
   assert.equal(zeroGlucagon.structuredContent?.["total_matched"], 0);
 
-  // Month exceeding monthsByYear[2026] (10) must return accurate error explicitly citing months 1..10.
-  const futureMonth = await executeMcpTool(
-    "t1d_get_sukl_dispensing",
-    { kind: "insulin", region: "CZ", year: 2026, month: 11 },
-    diskLoader
+  // Month exceeding the latest published 2026 month must return an accurate error citing 1..M.
+  const suklInsulinDoc = (await diskLoader("sukl-insulin-dispensing-by-region.json")) as {
+    rows: Array<{ year: number; month: number }>;
+  };
+  const maxMonth2026 = Math.max(
+    ...suklInsulinDoc.rows.filter((r) => r.year === 2026).map((r) => r.month)
   );
-  assert.equal(futureMonth.isError, true);
-  assert.match(futureMonth.content[0]!.text, /Month 11 of 2026/);
-  assert.match(futureMonth.content[0]!.text, /1\.\.10/);
-  assert.match(futureMonth.content[0]!.text, /Do NOT extrapolate/);
+  if (maxMonth2026 < 12) {
+    const nextUnpublished = maxMonth2026 + 1;
+    const futureMonth = await executeMcpTool(
+      "t1d_get_sukl_dispensing",
+      { kind: "insulin", region: "CZ", year: 2026, month: nextUnpublished },
+      diskLoader
+    );
+    assert.equal(futureMonth.isError, true);
+    assert.match(futureMonth.content[0]!.text, new RegExp(`Month ${nextUnpublished} of 2026`));
+    assert.match(futureMonth.content[0]!.text, new RegExp(`1\\.\\.${maxMonth2026}`));
+    assert.match(futureMonth.content[0]!.text, /Do NOT extrapolate/);
+  }
 });
 
 test("t1d_get_vzp_changelog returns total_matched=0 for valid compared editions and errors on unknown/uncompared editions", async () => {
@@ -202,9 +211,17 @@ test("t1d_query_dataset emits SUKL 2026 provisional and package caveats and norm
     diskLoader
   );
   assert.equal(sukl2026.isError, undefined);
+  const sukl2026Doc = (await diskLoader("sukl-insulin-dispensing-by-region.json")) as {
+    rows: Array<{ year: number; month: number }>;
+  };
+  const maxMonth2026 = Math.max(
+    ...sukl2026Doc.rows.filter((r) => r.year === 2026).map((r) => r.month)
+  );
   const caveats2026 = (sukl2026.structuredContent?.["caveats"] as string[]).join(" | ");
-  assert.match(caveats2026, /PROVISIONAL DATA PRESENT/);
-  assert.match(caveats2026, /1\.\.10/);
+  if (maxMonth2026 < 12) {
+    assert.match(caveats2026, /PROVISIONAL DATA PRESENT/);
+    assert.match(caveats2026, new RegExp(`1\\.\\.${maxMonth2026}`));
+  }
   assert.match(caveats2026, /packages/i);
   assert.match(caveats2026, /< 5/);
   assert.match(caveats2026, /t1d-cz-data/);

@@ -487,7 +487,20 @@ test("every published CSV matches its canonical schema 1:1 and has CSVW + Parque
       "data/SHA256SUMS must cover every single file under data/ 1:1 (including LICENSE.md)"
     );
 
-    // Verify published DCAT/CSVW metadata for SUKL partial 2026 coverage and multi-source CC BY credits.
+    // Verify published DCAT/CSVW metadata for SUKL latest published coverage and multi-source CC BY credits.
+    const suklInsulinJson = JSON.parse(
+      await readFile(
+        path.join(process.cwd(), "data", "processed", "sukl-insulin-dispensing-by-region.json"),
+        "utf8"
+      )
+    ) as { rows: Array<{ year: number; month: number }> };
+    const latestYear = Math.max(...suklInsulinJson.rows.map((r) => r.year));
+    const latestMonth = Math.max(
+      ...suklInsulinJson.rows.filter((r) => r.year === latestYear).map((r) => r.month)
+    );
+    const expectedSuklEnd = new Date(Date.UTC(latestYear, latestMonth, 0))
+      .toISOString()
+      .slice(0, 10);
     for (const suklName of [
       "sukl-insulin-dispensing-by-region",
       "sukl-glucagon-dispensing-by-region",
@@ -499,7 +512,11 @@ test("every published CSV matches its canonical schema 1:1 and has CSVW + Parque
         periodicita_aktualizace: string;
         popis: { en: string };
       };
-      assert.equal(suklDcat["časové_pokrytí"].konec, "2026-10-31", `${suklName}: partial 2026 end`);
+      assert.equal(
+        suklDcat["časové_pokrytí"].konec,
+        expectedSuklEnd,
+        `${suklName}: latest SUKL end date`
+      );
       assert.match(suklDcat.periodicita_aktualizace, /MONTHLY$/, `${suklName}: MONTHLY cadence`);
       assert.match(suklDcat.popis.en, /derived from SUKL/, `${suklName}: SUKL publisher in EN`);
     }

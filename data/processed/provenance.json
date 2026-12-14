@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "pipelineVersion": "1.0.0",
   "nodeVersion": "v26.14.0",
   "license": "CC BY 4.0 (kód MIT, primární zdroje ÚZIS ČR a VZP ČR)",
@@ -175,8 +175,8 @@
       2024,
       2025
     ],
-    "suklEreceptRowsScanned": 34006938,
-    "suklEreceptRelevantRows": 372852,
+    "suklEreceptRowsScanned": 34333823,
+    "suklEreceptRelevantRows": 375627,
     "suklEreceptYears": [
       2018,
       2019,
@@ -197,14 +197,14 @@
       "2023": 12,
       "2024": 12,
       "2025": 12,
-      "2026": 10
+      "2026": 11
     },
     "suklEreceptNegativeRows": 0,
     "suklEreceptEmptyDistrictRows": 0,
     "suklUnmatchedLookalikeCodes": 0,
     "suklHiddenCells": {
-      "insulinPrimary": 255,
-      "insulinSecondary": 489,
+      "insulinPrimary": 258,
+      "insulinSecondary": 490,
       "glucagonPrimary": 16,
       "glucagonSecondary": 3
     },
@@ -252,7 +252,7 @@
       "sha256": "27c90d74417c5221306e6c1add71b431bd2b6ddca6ecfd52e70268b3c936670d",
       "lastModified": "Thu, 22 Oct 2026 06:28:48 GMT",
       "etag": "\"1d5542b-65e67f9f8b1ea\"",
-      "fetchedAt": "2026-12-02T13:03:10.886Z"
+      "fetchedAt": "2026-12-14T16:37:26.749Z"
     },
     "uzis-nr-04-82-2024": {
       "sourceId": "uzis-nr-04-82-2024",
@@ -280,7 +280,7 @@
       "sha256": "a52809b819eaa03c2a0eae0b94fde2ddd05cbf71e2eeb044294d15cedf7a8062",
       "lastModified": "Tue, 24 Nov 2026 14:15:08 GMT",
       "etag": "\"4b48473-66106566dd300\"",
-      "fetchedAt": "2026-12-02T13:03:12.365Z"
+      "fetchedAt": "2026-12-14T16:37:28.226Z"
     },
     "uzis-nr-04-80-2024": {
       "sourceId": "uzis-nr-04-80-2024",
@@ -338,6 +338,34 @@
       "etag": "\"1822abd-65f6f9bf817c0\"",
       "fetchedAt": "2026-11-30T14:45:09.196Z"
     },
+    "uzis-nr-23-01": {
+      "sourceId": "uzis-nr-23-01",
+      "name": "ÚZIS NRIP NR-23-01: Hospitalizační případy akutní a intenzivní péče a jejich charakteristiky (2010–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "CC BY 4.0",
+      "filename": "uzis-nr-23-01.csv.gz",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz",
+      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz",
+      "bytes": 11937090,
+      "sha256": "258e455c4f9b101b9a7375ba20f7a0185f06c5ca5fc205fa678281225dd7f017",
+      "lastModified": "Wed, 04 Nov 2026 10:01:37 GMT",
+      "etag": "\"b62542-65f7076f4e240\"",
+      "fetchedAt": "2026-12-10T10:31:03.748Z"
+    },
+    "uzis-nr-04-09": {
+      "sourceId": "uzis-nr-04-09",
+      "name": "ÚZIS NRHZS NR-04-09: Hospitalizační případy akutní lůžkové péče dle typu zařízení (2010–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "CC BY 4.0",
+      "filename": "uzis-nr-04-09.csv.gz",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
+      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
+      "bytes": 31042810,
+      "sha256": "ac43f8b242d915082ba4b9c253e8658bbd11995f635d32e97b041ace3dc5815f",
+      "lastModified": "Mon, 09 Nov 2026 12:37:52 GMT",
+      "etag": "\"1d9acfa-65fd73af4e800\"",
+      "fetchedAt": "2026-12-10T10:31:06.484Z"
+    },
     "uzis-nr-04-30": {
       "sourceId": "uzis-nr-04-30",
       "name": "ÚZIS NRHZS NR-04-30: Zdravotnické prostředky podle kódu, měsíce a zdravotní pojišťovny (2021–2025)",
@@ -364,7 +392,7 @@
       "sha256": "1595dcc656abab837a7d3c8f3a983585934b6e2c887e2c678d52b254b8d26bdd",
       "lastModified": "Wed, 18 Nov 2026 07:06:16 GMT",
       "etag": "\"2915102-66087a5a4118d\"",
-      "fetchedAt": "2026-12-02T13:03:13.871Z"
+      "fetchedAt": "2026-12-14T16:37:29.692Z"
     },
     "uzis-nr-04-78": {
       "sourceId": "uzis-nr-04-78",
@@ -392,7 +420,7 @@
       "sha256": "52fcabde23cb06fbb2383f7568d7b85a0e9d8623bef290962433ede16e71d80f",
       "lastModified": "Wed, 18 Nov 2026 07:07:03 GMT",
       "etag": "\"929e33-66087a877795e\"",
-      "fetchedAt": "2026-12-05T11:40:59.000Z"
+      "fetchedAt": "2026-12-14T16:37:31.711Z"
     },
     "uzis-nr-04-79-2020": {
       "sourceId": "uzis-nr-04-79-2020",
@@ -406,7 +434,7 @@
       "sha256": "7abea3e97525111a228dd058d573e158588cd0505aaed24a275bd9c17a08b092",
       "lastModified": "Mon, 16 Nov 2026 18:19:12 GMT",
       "etag": "\"5469e-66068d0921591\"",
-      "fetchedAt": "2026-12-05T12:25:04.128Z"
+      "fetchedAt": "2026-12-14T16:37:32.669Z"
     },
     "uzis-nr-04-79-2010-2019": {
       "sourceId": "uzis-nr-04-79-2010-2019",
@@ -420,7 +448,7 @@
       "sha256": "c438c844fb5f7e02c62c6e332d7311c6e801c9a67fb96c416bd80ee55e9e7b30",
       "lastModified": "Tue, 11 Aug 2026 07:16:33 GMT",
       "etag": "\"28dbca-658c0401ef640\"",
-      "fetchedAt": "2026-12-05T12:25:06.132Z"
+      "fetchedAt": "2026-12-14T16:37:34.310Z"
     },
     "uzis-nr-04-46": {
       "sourceId": "uzis-nr-04-46",
@@ -448,7 +476,7 @@
       "sha256": "4cf63cb9f72896b3c044de5a3cdfbdf3c4e7c156f87e8454e0a105ce6d577762",
       "lastModified": "Thu, 22 Oct 2026 06:24:09 GMT",
       "etag": "\"825658b-65e67e94db076\"",
-      "fetchedAt": "2026-12-02T13:03:24.162Z"
+      "fetchedAt": "2026-12-14T16:37:35.757Z"
     },
     "uzis-nr-01-06": {
       "sourceId": "uzis-nr-01-06",
@@ -462,7 +490,7 @@
       "sha256": "e13480083557c99add4ec5289dcefd372e5267a343cf466eddcf1143527600c0",
       "lastModified": "Tue, 01 Dec 2026 06:05:59 GMT",
       "etag": "\"1b364eb-6618c5203aa4d\"",
-      "fetchedAt": "2026-12-05T11:40:59.159Z"
+      "fetchedAt": "2026-12-14T16:37:37.168Z"
     },
     "csu-oby02d": {
       "sourceId": "csu-oby02d",
@@ -490,7 +518,7 @@
       "sha256": "b9534272718a1b0292b9ac1ce2d2c6e53913624a78bfc5b5e82fd2424ab20dbf",
       "lastModified": "Tue, 27 Oct 2026 05:01:03 GMT",
       "etag": "\"6ae0300f-1b10b4c\"",
-      "fetchedAt": "2026-12-10T09:03:41.203Z"
+      "fetchedAt": "2026-12-14T16:37:27.254Z"
     },
     "vzp-pzt-poukaz": {
       "sourceId": "vzp-pzt-poukaz",
@@ -504,7 +532,7 @@
       "sha256": "f77958f2a41f40764d8b3457934a51a4f47e9d438517fd07fda5bf5b59de6ecd",
       "lastModified": "Mon, 30 Nov 2026 11:12:09 GMT",
       "etag": "0x8DF4ED2C6CA4425",
-      "fetchedAt": "2026-12-05T11:40:59.489Z"
+      "fetchedAt": "2026-12-14T16:37:26.857Z"
     },
     "vzp-pzt-prev": {
       "sourceId": "vzp-pzt-prev",
@@ -518,7 +546,7 @@
       "sha256": "b2d9137eb655204043b4dc550293f1146eeada7d9158a59f6d3f80653d8afa8b",
       "lastModified": "Fri, 30 Oct 2026 11:02:12 GMT",
       "etag": "0x8DF367540618E40",
-      "fetchedAt": "2026-12-05T11:41:01.061Z"
+      "fetchedAt": "2026-12-14T16:37:28.320Z"
     },
     "vzp-pzt-2025": {
       "sourceId": "vzp-pzt-2025",
@@ -588,7 +616,7 @@
       "sha256": "0f0661fa5acab2f3706223a700d8bed757f72d2302468d1b5b71cfb3b5eef2a4",
       "lastModified": "Tue, 25 Aug 2026 10:56:30 GMT",
       "etag": "\"35f51c2-659dcf48a9ab1\"",
-      "fetchedAt": "2026-12-05T00:34:21.461Z"
+      "fetchedAt": "2026-12-14T16:37:33.164Z"
     },
     "sukl-erecept-vydej-2019": {
       "sourceId": "sukl-erecept-vydej-2019",
@@ -602,7 +630,7 @@
       "sha256": "5bc01978639145faf13c7003b7b76ad286f7a19f5e15b459c5299693f5c037f3",
       "lastModified": "Tue, 25 Aug 2026 10:56:29 GMT",
       "etag": "\"3a55140-659dcf4747e6e\"",
-      "fetchedAt": "2026-12-05T00:34:37.230Z"
+      "fetchedAt": "2026-12-14T16:37:39.059Z"
     },
     "sukl-erecept-vydej-2020": {
       "sourceId": "sukl-erecept-vydej-2020",
@@ -616,7 +644,7 @@
       "sha256": "06aaa3be912bc5ab1a3e9fa10fce6eaf2a13c899b8f3477509b7cc428e033222",
       "lastModified": "Tue, 25 Aug 2026 10:56:29 GMT",
       "etag": "\"3b83ea2-659dcf4799b0c\"",
-      "fetchedAt": "2026-12-05T00:34:53.671Z"
+      "fetchedAt": "2026-12-14T16:37:44.300Z"
     },
     "sukl-erecept-vydej-2021": {
       "sourceId": "sukl-erecept-vydej-2021",
@@ -630,7 +658,7 @@
       "sha256": "37e04467e4c97c24f4ce2f343807a046e6870f7d5e126bff544f9d334cb7ad70",
       "lastModified": "Tue, 25 Aug 2026 10:56:29 GMT",
       "etag": "\"3be7a62-659dcf47f34ab\"",
-      "fetchedAt": "2026-12-05T00:35:10.343Z"
+      "fetchedAt": "2026-12-14T16:37:49.864Z"
     },
     "sukl-erecept-vydej-2022": {
       "sourceId": "sukl-erecept-vydej-2022",
@@ -644,7 +672,7 @@
       "sha256": "7d1233adedda1391e63a2297357e1f1b575c596d407d553ae6d37ecf9725c8ab",
       "lastModified": "Tue, 25 Aug 2026 10:56:32 GMT",
       "etag": "\"3c729cd-659dcf4a34736\"",
-      "fetchedAt": "2026-12-05T00:35:27.375Z"
+      "fetchedAt": "2026-12-14T16:37:55.602Z"
     },
     "sukl-erecept-vydej-2023": {
       "sourceId": "sukl-erecept-vydej-2023",
@@ -658,7 +686,7 @@
       "sha256": "3f890b92907e864b5d90450db868407b1d446208dd778b8ed10827afba6ab131",
       "lastModified": "Tue, 25 Aug 2026 10:56:33 GMT",
       "etag": "\"3c42c62-659dcf4b33951\"",
-      "fetchedAt": "2026-12-05T00:35:44.070Z"
+      "fetchedAt": "2026-12-14T16:38:01.226Z"
     },
     "sukl-erecept-vydej-2024": {
       "sourceId": "sukl-erecept-vydej-2024",
@@ -672,7 +700,7 @@
       "sha256": "83368e86783ebf15691a0b44b6b0a2c7a8ee4ac2b7afe53974c8e0bddca61597",
       "lastModified": "Tue, 25 Aug 2026 10:56:34 GMT",
       "etag": "\"3cd7af3-659dcf4c4bdc6\"",
-      "fetchedAt": "2026-12-05T00:36:00.479Z"
+      "fetchedAt": "2026-12-14T16:38:07.198Z"
     },
     "sukl-erecept-vydej-2025": {
       "sourceId": "sukl-erecept-vydej-2025",
@@ -686,7 +714,7 @@
       "sha256": "67e520b122373b8bd737dc210fc9b224e82ce4db1b0259a2a3756272f1412a45",
       "lastModified": "Tue, 25 Aug 2026 10:56:34 GMT",
       "etag": "\"3cbabb7-659dcf4cae405\"",
-      "fetchedAt": "2026-12-05T00:36:17.451Z"
+      "fetchedAt": "2026-12-14T16:38:13.018Z"
     },
     "sukl-erecept-vydej-2026": {
       "sourceId": "sukl-erecept-vydej-2026",
@@ -696,11 +724,11 @@
       "filename": "sukl-erecept-vydej-2026.zip",
       "url": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
       "finalUrl": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
-      "bytes": 54826746,
-      "sha256": "639345e277964ffa0b439e09d1b60c7588e34c90c84d7c6d1c901164c6ed8bb1",
-      "lastModified": "Mon, 09 Nov 2026 17:56:14 GMT",
-      "etag": "\"34496fa-65fdbad864b80\"",
-      "fetchedAt": "2026-12-05T00:36:31.723Z"
+      "bytes": 60341905,
+      "sha256": "3ee7891021460e06b905cdcb96678297f62af61073fe0afc15677de55197344b",
+      "lastModified": "Wed, 09 Dec 2026 18:32:34 GMT",
+      "etag": "\"398be91-66237aeb62911\"",
+      "fetchedAt": "2026-12-14T16:38:17.887Z"
     },
     "sukl-dlp": {
       "sourceId": "sukl-dlp",
@@ -714,35 +742,7 @@
       "sha256": "ade9a254c1e37c57db4e9cd6c4adf47eac32e84f9d70d18c2b5add62e1c03b2d",
       "lastModified": "Fri, 27 Nov 2026 18:45:45 GMT",
       "etag": "\"94cd08-6614677cfed44\"",
-      "fetchedAt": "2026-12-05T00:36:35.802Z"
-    },
-    "uzis-nr-23-01": {
-      "sourceId": "uzis-nr-23-01",
-      "name": "ÚZIS NRIP NR-23-01: Hospitalizační případy akutní a intenzivní péče a jejich charakteristiky (2010–2025)",
-      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
-      "license": "CC BY 4.0",
-      "filename": "uzis-nr-23-01.csv.gz",
-      "url": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz",
-      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-23-NRIP/NR-23-01/Otevrena-data-NR-23-01-hospitalizacni-pripady-akutni-intezivni-pece.csv.gz",
-      "bytes": 11937090,
-      "sha256": "258e455c4f9b101b9a7375ba20f7a0185f06c5ca5fc205fa678281225dd7f017",
-      "lastModified": "Wed, 04 Nov 2026 10:01:37 GMT",
-      "etag": "\"b62542-65f7076f4e240\"",
-      "fetchedAt": "2026-12-10T10:31:03.748Z"
-    },
-    "uzis-nr-04-09": {
-      "sourceId": "uzis-nr-04-09",
-      "name": "ÚZIS NRHZS NR-04-09: Hospitalizační případy akutní lůžkové péče dle typu zařízení (2010–2025)",
-      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
-      "license": "CC BY 4.0",
-      "filename": "uzis-nr-04-09.csv.gz",
-      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
-      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz",
-      "bytes": 31042810,
-      "sha256": "ac43f8b242d915082ba4b9c253e8658bbd11995f635d32e97b041ace3dc5815f",
-      "lastModified": "Mon, 09 Nov 2026 12:37:52 GMT",
-      "etag": "\"1d9acfa-65fd73af4e800\"",
-      "fetchedAt": "2026-12-10T10:31:06.484Z"
+      "fetchedAt": "2026-12-14T16:38:18.716Z"
     }
   }
 }

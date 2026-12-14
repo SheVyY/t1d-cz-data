@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
   "sources": [
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2018.zip",
@@ -23,7 +23,7 @@
     "2023": 12,
     "2024": 12,
     "2025": 12,
-    "2026": 10
+    "2026": 11
   },
   "rows": [
     {
@@ -1919,169 +1919,169 @@
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ",
       "region_name": "Česko",
-      "packages": 5936,
+      "packages": 6400,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
-      "packages": 1560,
+      "packages": 1693,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
-      "packages": 353,
+      "packages": 395,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
-      "packages": 303,
+      "packages": 333,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
-      "packages": 218,
+      "packages": 236,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
-      "packages": 65,
+      "packages": 68,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
-      "packages": 311,
+      "packages": 335,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
-      "packages": 152,
+      "packages": 161,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
-      "packages": 424,
+      "packages": 448,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
-      "packages": 257,
+      "packages": 278,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
-      "packages": 211,
+      "packages": 230,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
-      "packages": 876,
+      "packages": 937,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
-      "packages": 373,
+      "packages": 395,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
-      "packages": 368,
+      "packages": 395,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "injection",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
-      "packages": 465,
+      "packages": 496,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ",
       "region_name": "Česko",
-      "packages": 342,
+      "packages": 377,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
-      "packages": 122,
+      "packages": 135,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
-      "packages": 27,
+      "packages": 29,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 15,
@@ -2090,7 +2090,7 @@
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": null,
@@ -2099,7 +2099,7 @@
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": null,
@@ -2108,7 +2108,7 @@
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 22,
@@ -2117,73 +2117,73 @@
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
-      "packages": 12,
+      "packages": 15,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
-      "packages": 22,
+      "packages": 23,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
+      "packages": 15,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "form": "nasal",
+      "months_covered": 11,
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 9,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "form": "nasal",
+      "months_covered": 11,
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 49,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "form": "nasal",
+      "months_covered": 11,
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 20,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "form": "nasal",
+      "months_covered": 11,
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
       "packages": 12,
       "suppression_flag": "none"
     },
     {
       "year": 2026,
       "form": "nasal",
-      "months_covered": 10,
-      "region_code": "CZ063",
-      "region_name": "Kraj Vysočina",
-      "packages": 8,
-      "suppression_flag": "none"
-    },
-    {
-      "year": 2026,
-      "form": "nasal",
-      "months_covered": 10,
-      "region_code": "CZ064",
-      "region_name": "Jihomoravský kraj",
-      "packages": 47,
-      "suppression_flag": "none"
-    },
-    {
-      "year": 2026,
-      "form": "nasal",
-      "months_covered": 10,
-      "region_code": "CZ071",
-      "region_name": "Olomoucký kraj",
-      "packages": 18,
-      "suppression_flag": "none"
-    },
-    {
-      "year": 2026,
-      "form": "nasal",
-      "months_covered": 10,
-      "region_code": "CZ072",
-      "region_name": "Zlínský kraj",
-      "packages": 10,
-      "suppression_flag": "none"
-    },
-    {
-      "year": 2026,
-      "form": "nasal",
-      "months_covered": 10,
+      "months_covered": 11,
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
-      "packages": 20,
+      "packages": 24,
       "suppression_flag": "none"
     }
   ]

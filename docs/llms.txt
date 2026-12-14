@@ -5,8 +5,8 @@
 - Portal: https://data.sjednickou.cz
 - GitHub: https://github.com/SheVyY/t1d-cz-data
 - Press & data contact: data@sjednickou.cz
-- Latest snapshot date: 2026-12-01
-- Inventory: 48 datasets, 118.30M scanned source rows, 28 charts (56 SVGs), 255 SHA-256 verified files.
+- Latest snapshot date: 2026-12-09
+- Inventory: 48 datasets, 118.63M scanned source rows, 28 charts (56 SVGs), 255 SHA-256 verified files.
 
 ## Verified headline figures (do not mix denominators)
 - Estimated all-age T1D population in Czechia (2025, strict NDR therapy-history cohort without prior oral antidiabetics): 34,294 people (orientational range ~32,000 to 42,000 spanning cited point estimates 33,205 to 38,612 with reserve for adults outside the strict definition, not a statistical interval). Older headline figures around 65,000+ come from broad administrative E10 billing codes that still include older adults with insulin-treated type 2 diabetes.
@@ -46,7 +46,7 @@
   author  = {Hozák, Sebastian},
   title   = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},
   year    = {2026},
-  date    = {2026-12-01},
+  date    = {2026-12-09},
   version = {1.0.0},
   url     = {https://data.sjednickou.cz/},
   note    = {Derived from official UZIS CR, CZSO, VZP CR, and SUKL open registers; CC BY 4.0}
@@ -107,5 +107,5 @@
 - t1d-device-prescribing-by-region (2025–2026, 250 rows): UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Region of the Prescriber (2025 onwards) | CSV: https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.json
 - t1d-device-prescribing-by-site-type (2025–2026, 57 rows): UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Type of Prescribing Site (2025 onwards) | CSV: https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-site-type.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-site-type.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-site-type.json
 - t1d-cds-networks-by-region (current snapshot, 14 rows): Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region | CSV: https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.json
-- sukl-insulin-dispensing-by-region (2018–2026, 16905 rows): SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards) | CSV: https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/sukl-insulin-dispensing-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.json
+- sukl-insulin-dispensing-by-region (2018–2026, 17055 rows): SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards) | CSV: https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/sukl-insulin-dispensing-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.json
 - sukl-glucagon-dispensing-by-region (2018–2026, 240 rows): SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards) | CSV: https://data.sjednickou.cz/data/processed/sukl-glucagon-dispensing-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/sukl-glucagon-dispensing-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/sukl-glucagon-dispensing-by-region.json

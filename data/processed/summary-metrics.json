@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
     "datasetsCount": 48,
     "excelOverviewSheets": 20,
-    "excelOverviewKb": 284,
+    "excelOverviewKb": 283,
     "excelFullSheets": 51,
     "chartsCount": 28,
     "svgCount": 56,
@@ -13,7 +13,7 @@
     "uzisRegisters": 5,
     "sourceRowsByCounter": {
       "csuPopulationRowsScanned": 1286897,
-      "suklEreceptRowsScanned": 34006938,
+      "suklEreceptRowsScanned": 34333823,
       "uzisClinicsRowsScanned": 41199,
       "uzisCommutingRowsScanned": 3134027,
       "uzisDevicesInsurerRowsScanned": 2631627,
@@ -27,9 +27,9 @@
       "uzisSpecialtyPatientsRowsScanned": 1457101,
       "uzisSpecialtyProcRowsScanned": 9376447
     },
-    "totalSourceRows": 118298419,
-    "totalSourceRowsMillionsCs": "118,30 mil.",
-    "totalSourceRowsMillionsEn": "118.30M"
+    "totalSourceRows": 118625304,
+    "totalSourceRowsMillionsCs": "118,63 mil.",
+    "totalSourceRowsMillionsEn": "118.63M"
   },
   "latestYears": {
     "ndrFirstYear": 2010,
@@ -802,7 +802,7 @@
       "titleCs": "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
       "titleEn": "SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards)",
       "descriptionEn": "Monthly community pharmacy eRecept dispensing volumes (packages, not unique patients) of insulins (WHO ATC A10A) across all 14 Czech NUTS-3 regions and Czechia nationwide by WHO ATC insulin group and container type (pen, cartridge, vial, other) from SUKL (State Institute for Drug Control) eRecept and DLP (2018 onwards). Covers all insulin users across diabetes types; partial current years cannot be summed directly against full 12-month years; protected under < 5 packages SDC.",
-      "rowCount": 16905,
+      "rowCount": 17055,
       "timeRange": "2018–2026",
       "timeRangeEn": "2018–2026",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",

@@ -1,6 +1,6 @@
 # Měsíční hlídač změn VZP ČR (skupina 05: pomůcky pro diabetiky)
 
-Vygenerováno automaticky: **2026-12-01** · Porovnání: **v1151 → v1152** (všechny ceny a úhrady vč. 12 % DPH)
+Vygenerováno automaticky: **2026-12-09** · Porovnání: **v1151 → v1152** (všechny ceny a úhrady vč. 12 % DPH)
 
 > **Nezávislý komunitní přehled (neoficiální výstup VZP ČR):** orientační srovnání bez záruky bezchybnosti; nenahrazuje stanovisko zdravotní pojišťovny ani lékařskou radu.
 

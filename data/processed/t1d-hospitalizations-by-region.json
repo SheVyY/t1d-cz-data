@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://data.mzcr.cz/data/distribuce/469/Otevrena-data-NR-05-01-hospitalizacni-pripady-dlouhodoba-casova-rada.csv.gz",
   "note": "Hospitalizační případy E10 po krajích ČR od roku 2010 s ochranou malých buněk (< 5).",
   "rows": [
@@ -160,7 +160,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "none",
       "total_cases": 82,
       "urgent_cases": 41,
@@ -325,7 +325,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "none",
       "total_cases": 55,
       "urgent_cases": 33,
@@ -490,7 +490,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "none",
       "total_cases": 62,
       "urgent_cases": 35,
@@ -655,7 +655,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "none",
       "total_cases": 35,
       "urgent_cases": 20,
@@ -820,7 +820,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 36,
       "urgent_cases": 24,
@@ -985,7 +985,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 34,
       "urgent_cases": 28,
@@ -1150,7 +1150,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 35,
       "urgent_cases": 22,
@@ -1315,7 +1315,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 38,
       "urgent_cases": 20,
@@ -1480,7 +1480,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 37,
       "urgent_cases": 24,
@@ -1645,7 +1645,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "none",
       "total_cases": 39,
       "urgent_cases": 23,
@@ -1810,7 +1810,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 45,
       "urgent_cases": 27,
@@ -1975,7 +1975,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "none",
       "total_cases": 53,
       "urgent_cases": 40,
@@ -2140,7 +2140,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 34,
       "urgent_cases": 18,
@@ -2305,7 +2305,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 19,
       "urgent_cases": 14,
@@ -2470,7 +2470,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "suppression_flag": "partial",
       "total_cases": 29,
       "urgent_cases": 16,
