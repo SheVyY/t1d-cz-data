@@ -12,6 +12,7 @@ import {
   DCAT_DATASET_CONTEXT,
   OPEN_DATA_LEGISLATION_ELI,
 } from "../../src/standards.ts";
+import { CC_BY_UZIS_META } from "../../src/standards-dcat-parts.ts";
 import {
   EXCEL_GLOSSARY_SHEET_NAME,
   EXCEL_SUPPORT_SHEET_NAMES,
@@ -108,6 +109,22 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2026-09-23 JS
     "catalog description must state the real number of aggregated tables"
   );
 
+  const sourcesCatalog = JSON.parse(await readFile(path.join(ROOT, "sources.json"), "utf8")) as {
+    sources: Array<{ id: string; license: string }>;
+  };
+  const ccByUzisIds = new Set(
+    sourcesCatalog.sources
+      .filter((s) => s.id.startsWith("uzis-") && s.license.includes("CC BY"))
+      .map((s) => s.id)
+  );
+  assert.ok(ccByUzisIds.size >= 6, `expected >= 6 CC BY UZIS sources, got ${ccByUzisIds.size}`);
+  for (const id of ccByUzisIds) {
+    assert.ok(
+      id in CC_BY_UZIS_META,
+      `sources.json CC BY 4.0 source ${id} must be registered in CC_BY_UZIS_META`
+    );
+  }
+
   for (const spec of DATASET_SCHEMAS) {
     const ds = JSON.parse(
       await readFile(path.join(DATA_DIR, "dcat", `${spec.name}.jsonld`), "utf8")
@@ -189,12 +206,7 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2026-09-23 JS
         expectedPersonal,
         `${spec.name}.jsonld osobní_údaje mismatch`
       );
-      if (
-        spec.sourceIds.includes("uzis-nr-05-01") ||
-        spec.sourceIds.includes("uzis-nr-18-01") ||
-        spec.sourceIds.includes("uzis-nr-04-40") ||
-        spec.sourceIds.includes("uzis-nr-04-30")
-      ) {
+      if (spec.sourceIds.some((id) => ccByUzisIds.has(id))) {
         assert.equal(
           dist.podmínky_užití.databáze_jako_autorské_dílo,
           "https://creativecommons.org/licenses/by/4.0/",

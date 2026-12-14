@@ -49,7 +49,7 @@
       "ICD-10 E10"
     ]
   },
-  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/QUARTERLY",
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
   "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
   "vstupní_stránka": "https://data.sjednickou.cz/docs/metodika.html?tabulka=t1d-hospitalizations-intensive-care",
   "právní_předpis": [
@@ -74,7 +74,11 @@
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
-        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Kyseľová A., Opatřilová K. a kol. (ÚZIS ČR, NR-23-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Kyseľová A., Opatřilová K. et al. (UZIS CR, NR-23-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
         "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
         "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
       }
@@ -96,7 +100,11 @@
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
-        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Kyseľová A., Opatřilová K. a kol. (ÚZIS ČR, NR-23-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Kyseľová A., Opatřilová K. et al. (UZIS CR, NR-23-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
         "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
         "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
       }
@@ -118,7 +126,11 @@
       "podmínky_užití": {
         "typ": "Specifikace podmínek užití",
         "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
-        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_jako_autorské_dílo": "https://creativecommons.org/licenses/by/4.0/",
+        "autor_databáze": {
+          "cs": "Kyseľová A., Opatřilová K. a kol. (ÚZIS ČR, NR-23-01, ISSN 2695-0340); zpracování Sebastian Hozák (t1d-cz-data)",
+          "en": "Kyseľová A., Opatřilová K. et al. (UZIS CR, NR-23-01, ISSN 2695-0340); processing Sebastian Hozák (t1d-cz-data)"
+        },
         "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
         "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
       }

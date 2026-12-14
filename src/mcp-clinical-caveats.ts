@@ -251,7 +251,7 @@ export function buildClinicalCaveats(
 
   if (columns.includes("with_pump_and_cgm") || columns.includes("with_pump_and_cgm_y0")) {
     caveats.push(
-      "AID PROXY BIDIRECTIONAL BIAS: with_pump_and_cgm captures same-year pump + rtCGM vouchers only; it overcounts unconnected pairs and undercounts AID loops using FGM-classified sensors (such as FreeStyle Libre 2Plus)."
+      "AID PROXY BIDIRECTIONAL BIAS: with_pump_and_cgm captures same-year pump + rtCGM vouchers only; it overcounts unconnected pairs and excludes any pump pairings with FGM-classified sensors (group 05.02.04.02, e.g., community open-source loops like AAPS; Act No. 288/2025 Sb. defines 05.02.04.02 without commercial pump integration, whereas approved commercial closed-loop systems in Czechia use 05.02.05.01 sensors such as FreeStyle Libre 3 Plus or Dexcom)."
     );
   }
 
@@ -380,7 +380,7 @@ export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
     what_is_missing:
       "Czech public registers do NOT track which AID algorithm or DIY loop software a patient runs, nor whether a pump and CGM are actively paired.",
     what_is_available_instead:
-      "with_pump_and_cgm in NDR tables as an approximate proxy with bidirectional bias (overcounts unconnected pump+rtCGM pairs and undercounts AID loops using FGM-classified sensors such as FreeStyle Libre 2Plus).",
+      "with_pump_and_cgm in NDR tables as an approximate proxy with bidirectional bias (overcounts unconnected pump+rtCGM pairs and excludes any pump pairings with FGM-classified 05.02.04.02 sensors such as community open-source loops like AAPS; approved commercial loops in Czechia use 05.02.05.01 sensors such as FreeStyle Libre 3 Plus or Dexcom).",
   },
   {
     id: "dka_at_onset",

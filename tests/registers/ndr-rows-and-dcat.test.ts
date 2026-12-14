@@ -130,3 +130,59 @@ test("deaths_in_year vs. NR-18-02 difference and non-reproducibility are documen
   assert.match(dataCardEn, /deaths_in_year.*4\.3–7\.0%.*NR-18-02/s);
   assert.match(dataCardEn, /series identical to `NR-18-02` cannot be built/i);
 });
+
+test("NR-23-01 and NR-04-09 carry CC BY 4.0 and ANNUAL cadence across DCAT-AP-CZ, CSVW, and DataCatalog JSON-LD", async () => {
+  const root = process.cwd();
+  const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
+  for (const [dsName, sourceId, regCode] of [
+    ["t1d-hospitalizations-intensive-care", "uzis-nr-23-01", "NR-23-01"],
+    ["t1d-hospitalizations-length-of-stay", "uzis-nr-04-09", "NR-04-09"],
+  ] as const) {
+    assert.equal(datasetLicenseUri([sourceId]), CC_BY);
+    assert.match(dcatFrequency(dsName, [sourceId]), /frequency\/ANNUAL$/);
+    assert.equal(findCcByUzisSource([sourceId])?.label, regCode);
+
+    const dsDcat = JSON.parse(
+      await readFile(path.join(root, "data", "dcat", `${dsName}.jsonld`), "utf8")
+    ) as {
+      periodicita_aktualizace: string;
+      distribuce: Array<{
+        podmínky_užití: {
+          databáze_jako_autorské_dílo: string;
+          autor_databáze?: { cs: string; en: string };
+        };
+      }>;
+    };
+    assert.match(dsDcat.periodicita_aktualizace, /ANNUAL$/, `${dsName}: ANNUAL cadence`);
+    for (const dist of dsDcat.distribuce) {
+      assert.equal(dist.podmínky_užití.databáze_jako_autorské_dílo, CC_BY);
+      assert.ok(
+        dist.podmínky_užití.autor_databáze?.cs.includes("Kyseľová A., Opatřilová K.") &&
+          dist.podmínky_užití.autor_databáze?.cs.includes(regCode),
+        `${dsName}: DCAT autor_databáze must credit ${regCode} authors`
+      );
+    }
+
+    const dsCsvw = JSON.parse(
+      await readFile(path.join(root, "data", "processed", `${dsName}.csv-metadata.json`), "utf8")
+    ) as { "dc:license": { "@id": string }; "dc:rights": string };
+    assert.equal(dsCsvw["dc:license"]["@id"], CC_BY);
+    assert.ok(dsCsvw["dc:rights"].includes(regCode));
+  }
+
+  for (const rel of ["docs/metodika.html", "docs/en/methodology.html"]) {
+    const html = await readFile(path.join(root, rel), "utf8");
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(match, `${rel}: missing DataCatalog JSON-LD`);
+    const ld = JSON.parse(match[1]!) as {
+      dataset: Array<{ identifier: string; license: string }>;
+    };
+    for (const dsName of [
+      "t1d-hospitalizations-intensive-care",
+      "t1d-hospitalizations-length-of-stay",
+    ]) {
+      const entry = ld.dataset.find((d) => d.identifier === dsName);
+      assert.equal(entry?.license, CC_BY, `${rel}: JSON-LD license mismatch for ${dsName}`);
+    }
+  }
+});
