@@ -327,6 +327,27 @@ export async function runDesktopAndTabletChecks(
       counts.activePumpCount,
       { timeout: 5000 }
     );
+    if (vpWidth < 960) {
+      await page.click('.devices-pane-switch [data-devices-pane="calculator"]');
+      await page.waitForFunction(
+        () => {
+          const doc = (globalThis as unknown as BrowserEnv).document;
+          const el = doc.querySelector(".calc-controls");
+          if (!el) return false;
+          const cols = (globalThis as unknown as BrowserEnv)
+            .getComputedStyle(el)
+            .gridTemplateColumns?.trim()
+            .split(/\s+/).length;
+          return (
+            doc.querySelector(".devices-workspace")?.getAttribute("data-mobile-pane") ===
+              "calculator" && cols === 2
+          );
+        },
+        undefined,
+        { timeout: 5000 }
+      );
+      await page.click('.devices-pane-switch [data-devices-pane="catalog"]');
+    }
   }
   await runWave2TabletDesktopChecks(page, target, vpName, vpWidth, counts);
 }

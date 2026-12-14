@@ -214,12 +214,7 @@
           <span id="meta-date">Data snapshot: 2026-12-01</span> ·
           <a href="../../data/processed/vzp-diabetes-devices.csv">Catalog CSV</a> ·
           <a href="../vzp-feed.xml">Monthly changes Atom/RSS feed</a> ·
-          <a
-            href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            >For clinicians&nbsp;↗</a
-          >
+          <a href="./methodology.html#for-clinicians">For clinicians</a>
         </p>
       </div>
     </header>
@@ -254,7 +249,7 @@
         </div>
       </details>
 
-      <div class="devices-pane-switch" role="tablist" aria-label="Mobile view">
+      <div class="devices-pane-switch" role="tablist" aria-label="Switch catalog and calculator">
         <button
           type="button"
           class="devices-pane-btn"
@@ -587,7 +582,13 @@
                 <span>CGM / FGM sensor (VZP 2026)</span>
                 <select id="calc-sensor" class="filter-select" data-searchable="true"></select>
               </label>
-              <label class="calc-field">
+              <label class="calc-field calc-field-wide">
+                <span>Transmitter / receiver from shared cap</span>
+                <select id="calc-transmitter" class="filter-select">
+                  <option value="">None (phone only / already owned)</option>
+                </select>
+              </label>
+              <label class="calc-field calc-field-compact">
                 <span>Wear per sensor (days)</span>
                 <input
                   id="calc-wear-days"
@@ -599,14 +600,8 @@
                   value="14"
                 />
               </label>
-              <label class="calc-field calc-field-wide">
-                <span>Transmitter / receiver from shared cap</span>
-                <select id="calc-transmitter" class="filter-select">
-                  <option value="">None (phone only / already owned)</option>
-                </select>
-              </label>
-              <label class="calc-field calc-field-narrow">
-                <span>Units / yr</span>
+              <label class="calc-field calc-field-compact calc-field-narrow">
+                <span>Transmitter / yr</span>
                 <select id="calc-tx-count" class="filter-select">
                   <option value="0" selected>0</option>
                   <option value="1">1 (annual)</option>
@@ -631,27 +626,16 @@
               </label>
             </div>
             <div id="calc-verdict" class="calc-verdict" aria-live="polite"></div>
-            <div class="calc-results" id="calc-results" aria-live="polite" aria-atomic="true">
-              <div class="calc-metric">
-                <span class="calc-label">Annual public cap (incl. VAT)</span>
-                <strong class="calc-value" id="calc-out-limit">–</strong>
-                <span class="calc-sub" id="calc-out-uhs"></span>
-              </div>
-              <div class="calc-metric">
-                <span class="calc-label">Covered by public cap</span>
-                <strong class="calc-value" id="calc-out-days">–</strong>
-                <span class="calc-sub" id="calc-out-packs"></span>
-              </div>
-              <div class="calc-metric">
-                <span class="calc-label">Cap used</span>
-                <strong class="calc-value" id="calc-out-used">–</strong>
-                <span class="calc-sub" id="calc-out-unused"></span>
-              </div>
-              <div class="calc-metric">
-                <span class="calc-label">Est. max annual out-of-pocket</span>
-                <strong class="calc-value" id="calc-out-cost">–</strong>
-                <span class="calc-sub" id="calc-out-cost-detail"></span>
-              </div>
+            <div id="calc-share-row" class="calc-share-row" hidden>
+              <span class="calc-share-hint">Share this calculation:</span>
+              <button
+                type="button"
+                class="calc-signal-copy calc-copy-link-btn"
+                id="calc-copy-link"
+                aria-label="Copy shareable link to this calculator selection"
+              >
+                Copy link
+              </button>
             </div>
             <div
               id="calc-signal"
@@ -686,6 +670,28 @@
                 >
                 and VZP/SZP guidelines are binding.
               </p>
+            </div>
+            <div class="calc-results" id="calc-results" aria-live="polite" aria-atomic="true">
+              <div class="calc-metric">
+                <span class="calc-label">Annual public cap (incl. VAT)</span>
+                <strong class="calc-value" id="calc-out-limit">–</strong>
+                <span class="calc-sub" id="calc-out-uhs"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Covered by public cap</span>
+                <strong class="calc-value" id="calc-out-days">–</strong>
+                <span class="calc-sub" id="calc-out-packs"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Cap used</span>
+                <strong class="calc-value" id="calc-out-used">–</strong>
+                <span class="calc-sub" id="calc-out-unused"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Est. max annual out-of-pocket</span>
+                <strong class="calc-value" id="calc-out-cost">–</strong>
+                <span class="calc-sub" id="calc-out-cost-detail"></span>
+              </div>
             </div>
             <p class="calc-note">
               Indicative estimate based on statutory maximum prices in VZP Group 05 (whole packs).

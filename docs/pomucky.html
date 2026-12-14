@@ -214,12 +214,7 @@
           <span id="meta-date">Data k: 2026-12-01</span> ·
           <a href="../data/processed/vzp-diabetes-devices.csv">CSV katalogu</a> ·
           <a href="./vzp-feed.xml">Kanál Atom/RSS měsíčních změn</a> ·
-          <a
-            href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Pro lékaře&nbsp;↗</a
-          >
+          <a href="./metodika.html#pro-lekare">Pro lékaře</a>
         </p>
       </div>
     </header>
@@ -254,7 +249,11 @@
         </div>
       </details>
 
-      <div class="devices-pane-switch" role="tablist" aria-label="Zobrazení na mobilu">
+      <div
+        class="devices-pane-switch"
+        role="tablist"
+        aria-label="Přepínač katalogu VZP a kalkulačky"
+      >
         <button
           type="button"
           class="devices-pane-btn"
@@ -587,7 +586,13 @@
                 <span>Senzor CGM / FGM (katalog VZP 2026)</span>
                 <select id="calc-sensor" class="filter-select" data-searchable="true"></select>
               </label>
-              <label class="calc-field">
+              <label class="calc-field calc-field-wide">
+                <span>Vysílač / přijímač ze sdruženého limitu</span>
+                <select id="calc-transmitter" class="filter-select">
+                  <option value="">Žádný (pouze telefon / již mám)</option>
+                </select>
+              </label>
+              <label class="calc-field calc-field-compact">
                 <span>Výdrž 1 senzoru (dny)</span>
                 <input
                   id="calc-wear-days"
@@ -599,14 +604,8 @@
                   value="14"
                 />
               </label>
-              <label class="calc-field calc-field-wide">
-                <span>Vysílač / přijímač ze sdruženého limitu</span>
-                <select id="calc-transmitter" class="filter-select">
-                  <option value="">Žádný (pouze telefon / již mám)</option>
-                </select>
-              </label>
-              <label class="calc-field calc-field-narrow">
-                <span>Ks / rok</span>
+              <label class="calc-field calc-field-compact calc-field-narrow">
+                <span>Ks vysílače / rok</span>
                 <select id="calc-tx-count" class="filter-select">
                   <option value="0" selected>0 ks</option>
                   <option value="1">1 ks (roční)</option>
@@ -625,27 +624,16 @@
               </label>
             </div>
             <div id="calc-verdict" class="calc-verdict" aria-live="polite"></div>
-            <div class="calc-results" id="calc-results" aria-live="polite" aria-atomic="true">
-              <div class="calc-metric">
-                <span class="calc-label">Roční limit pojišťovny (s DPH)</span>
-                <strong class="calc-value" id="calc-out-limit">–</strong>
-                <span class="calc-sub" id="calc-out-uhs"></span>
-              </div>
-              <div class="calc-metric">
-                <span class="calc-label">Pokryto z limitu pojišťovny</span>
-                <strong class="calc-value" id="calc-out-days">–</strong>
-                <span class="calc-sub" id="calc-out-packs"></span>
-              </div>
-              <div class="calc-metric">
-                <span class="calc-label">Vyčerpáno z limitu</span>
-                <strong class="calc-value" id="calc-out-used">–</strong>
-                <span class="calc-sub" id="calc-out-unused"></span>
-              </div>
-              <div class="calc-metric">
-                <span class="calc-label">Odhad max. ročního doplatku</span>
-                <strong class="calc-value" id="calc-out-cost">–</strong>
-                <span class="calc-sub" id="calc-out-cost-detail"></span>
-              </div>
+            <div id="calc-share-row" class="calc-share-row" hidden>
+              <span class="calc-share-hint">Sdílet tento výpočet:</span>
+              <button
+                type="button"
+                class="calc-signal-copy calc-copy-link-btn"
+                id="calc-copy-link"
+                aria-label="Zkopírovat odkaz na tento výpočet v kalkulačce"
+              >
+                Zkopírovat odkaz
+              </button>
             </div>
             <div
               id="calc-signal"
@@ -680,6 +668,28 @@
                 >
                 a Metodika VZP/SZP.
               </p>
+            </div>
+            <div class="calc-results" id="calc-results" aria-live="polite" aria-atomic="true">
+              <div class="calc-metric">
+                <span class="calc-label">Roční limit pojišťovny (s DPH)</span>
+                <strong class="calc-value" id="calc-out-limit">–</strong>
+                <span class="calc-sub" id="calc-out-uhs"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Pokryto z limitu pojišťovny</span>
+                <strong class="calc-value" id="calc-out-days">–</strong>
+                <span class="calc-sub" id="calc-out-packs"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Vyčerpáno z limitu</span>
+                <strong class="calc-value" id="calc-out-used">–</strong>
+                <span class="calc-sub" id="calc-out-unused"></span>
+              </div>
+              <div class="calc-metric">
+                <span class="calc-label">Odhad max. ročního doplatku</span>
+                <strong class="calc-value" id="calc-out-cost">–</strong>
+                <span class="calc-sub" id="calc-out-cost-detail"></span>
+              </div>
             </div>
             <p class="calc-note">
               Orientační výpočet vychází z maximálních cen v katalogu VZP (celá balení zvoleného

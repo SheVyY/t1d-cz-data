@@ -418,6 +418,7 @@
               <span class="router-links">
                 <a href="#rychlost-zachyt">Sensor and pump after diagnosis</a>
                 <a href="#sekce-kraje">Child pumps by region</a>
+                <a href="./districts.html">Compare all 77 districts</a>
                 <a href="./devices.html#cgm-kalkulacka">What you pay for a sensor</a>
               </span>
             </li>
@@ -432,6 +433,7 @@
             <li>
               <span class="router-who">For clinicians</span>
               <span class="router-links">
+                <a href="./methodology.html#for-clinicians">Clinician guide &amp; caveats</a>
                 <a href="#prechod">Transition to adult care</a>
                 <a href="#sekce-dka">Hospital stays for ketoacidosis</a>
                 <a href="#sekce-prevence">Preventive checks</a>
@@ -449,6 +451,7 @@
                   ><a href="../../data/excel/t1d-cz-data.xlsx" download>Full Excel (51 sheets)</a>,
                   <span class="router-note">every table, for your own analysis</span></span
                 >
+                <a href="./methodology.html#data-catalog">Catalog of 48 tables (CSV, Parquet)</a>
               </span>
             </li>
           </ul>
@@ -466,80 +469,13 @@
           <p class="reading-key-links">
             <a href="./methodology.html">Methodology &amp; limits</a>
             ·
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Guide for clinicians&nbsp;↗</a
-            >
+            <a href="./methodology.html#for-clinicians">Guide for clinicians</a>
           </p>
         </div>
       </div>
     </header>
 
     <main id="main" class="wrap">
-      <section class="findings-section" aria-labelledby="findings-heading">
-        <h2 id="findings-heading" class="findings-heading">Key findings at a glance</h2>
-        <ul class="findings-list">
-          <li>
-            <span class="finding-kicker">Youth &amp; under-40 sensors</span>
-            <span class="finding-num">98.6% / 87.2%</span>
-            <span class="finding-text"
-              >Insulin-only youth 0–19 (up from 11.6% in 2015) and the broader 0–39 group with a
-              reimbursed sensor in 2025.</span
-            >
-            <a class="finding-jump" href="#sekce-trendy">View chart ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Preschoolers lead in pumps</span>
-            <span class="finding-num">73.7% vs. 50.5%</span>
-            <span class="finding-text"
-              >Children aged 0–4 vs. adolescents aged 15–19 in 2025 (preschoolers rose from 15.4% in
-              2015, coinciding with hybrid closed-loop rollout).</span
-            >
-            <a class="finding-jump" href="#detska-pasma">View chart ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Pediatric pumps by region</span>
-            <span class="finding-num">40–70%</span>
-            <span class="finding-text"
-              >Range across 13 published Czech regions (Karlovy Vary hidden for privacy). These data
-              do not measure quality of care; differences may reflect center locations as well as
-              family choices.</span
-            >
-            <a class="finding-jump" href="#sekce-kraje">View chart ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Prescribed outside home district</span>
-            <span class="finding-num">54.9% / 40.3%</span>
-            <span class="finding-text"
-              >Share of reimbursed insulin pump and CGM/FGM sensor packages prescribed outside the
-              patient's district of residence (2025, all diagnoses).</span
-            >
-            <a class="finding-jump" href="#section-commuting">View chart ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Ketoacidosis hospitalizations (E10.1)</span>
-            <span class="finding-num">971 episodes</span>
-            <span class="finding-text"
-              >Acute inpatient episodes with primary diagnosis E10.1 in 2025 (395 in youth 0–19; not
-              unique people). Mean E10 stay fell from 9.9 to 4.7 days since 2011 and coma (E10.0)
-              dropped 7.3× (partly recoding).</span
-            >
-            <a class="finding-jump" href="#sekce-dka">View chart ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Annual 7-insurer device spend</span>
-            <span class="finding-num">2.68B CZK</span>
-            <span class="finding-text"
-              >Spend on Group 05 diabetes devices in 2025 (+48% nominal since 2021, but only +11%
-              real after CZSO CPI inflation; incl. T2D, sensors 55%).</span
-            >
-            <a class="finding-jump" href="#sekce-pomucky">View chart ↓</a>
-          </li>
-        </ul>
-      </section>
-
       <section id="uvod-pribeh" class="story-section" aria-labelledby="story-heading">
         <div class="story-head">
           <div>
@@ -935,6 +871,11 @@
           Clinics &amp; Prescribing (6)
         </button>
       </div>
+
+      <details id="chart-jump-index" class="chart-jump-index" hidden>
+        <summary id="chart-jump-summary">Charts in this view</summary>
+        <ol id="chart-jump-list" class="chart-jump-list"></ol>
+      </details>
 
       <div id="charts-panel" role="tabpanel" aria-label="Interactive charts">
         <section
@@ -2965,7 +2906,7 @@
           </article>
         </section>
 
-        <section class="chart-section" data-chart-group="pomucky">
+        <section id="sekce-generace-cgm" class="chart-section" data-chart-group="pomucky">
           <article class="chart-article">
             <h2>CGM sensor generation migration in adolescents (2024–2026; 2026 H1 only)</h2>
             <p class="chart-deck">
@@ -3108,7 +3049,7 @@
           </article>
         </section>
 
-        <section class="chart-section" data-chart-group="pomucky">
+        <section id="sekce-modely-pump" class="chart-section" data-chart-group="pomucky">
           <article class="chart-article">
             <h2>Annual insulin pump issuances by age group (2024–2026; 2026 H1 only)</h2>
             <p class="chart-deck">
@@ -3254,7 +3195,7 @@
           </article>
         </section>
 
-        <section class="chart-section" data-chart-group="pomucky">
+        <section id="sekce-inzuliny-glukagon" class="chart-section" data-chart-group="pomucky">
           <article class="chart-article">
             <h2>Insulin analogs and reimbursed rescue glucagon by age (2025)</h2>
             <p class="chart-deck">

@@ -5,6 +5,12 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { afterEach, test } from "node:test";
 import {
+  buildCalculatorShareUrl,
+  buildDistrictShareUrl,
+  decodeDeviceFilterUrlParams,
+  decodeDistrictUrlParams,
+  encodeDeviceFilterUrlParams,
+  encodeDistrictUrlParams,
   localizeLangSwitchHref,
   relinkSvgPaintRefs,
   replacePageUrl,
@@ -96,7 +102,261 @@ test("translateSearchParamsForLang maps CS <-> EN paired parameters and preserve
   );
   assert.equal(translateSearchParamsForLang("?senzor=5020261", "en"), "sensor=5020261");
   assert.equal(translateSearchParamsForLang("?sensor=5020261", "cs"), "senzor=5020261");
+  assert.equal(
+    translateSearchParamsForLang("?okres=CZ0643&skupina=vse", "en"),
+    "district=CZ0643&cohort=all"
+  );
+  assert.equal(
+    translateSearchParamsForLang("?district=CZ0643&cohort=all&region=CZ064", "cs"),
+    "okres=CZ0643&skupina=vse&kraj=CZ064"
+  );
+  assert.equal(translateSearchParamsForLang("?region=CZ010", "en"), "region=CZ010");
+  assert.equal(
+    translateSearchParamsForLang(
+      "?senzor=5020261&indikace=lower_11_14&kategorie=insulin_pump",
+      "en"
+    ),
+    "sensor=5020261&indication=lower_11_14&category=insulin_pump"
+  );
+  assert.equal(
+    translateSearchParamsForLang(
+      "?sensor=5020261&indication=standard&category=cgm_transmitter_receiver",
+      "cs"
+    ),
+    "senzor=5020261&indikace=standard&kategorie=cgm_transmitter_receiver"
+  );
   assert.equal(translateSearchParamsForLang("", "en"), "");
+});
+
+test("decodeDistrictUrlParams & encodeDistrictUrlParams whitelist LAU-1/NUTS-3/cohorts and reject malicious input (#126)", () => {
+  const validDistricts = new Set(["CZ0643", "CZ020A", "CZ0100"]);
+  const validRegions = new Set(["CZ064", "CZ020", "CZ010"]);
+
+  // Valid CS params including alphanumeric LAU-1 (CZ020A) and short cohort aliases
+  assert.deepEqual(
+    decodeDistrictUrlParams("?okres=cz020a&skupina=vse&kraj=cz020", {
+      validDistricts,
+      validRegions,
+    }),
+    { district: "CZ020A", cohort: "insulin_only_all", region: "CZ020" }
+  );
+  assert.deepEqual(
+    decodeDistrictUrlParams(new URLSearchParams("district=CZ0643&cohort=0-19&region=CZ064"), {
+      validDistricts,
+      validRegions,
+    }),
+    { district: "CZ0643", cohort: "youth_0_19_insulin_only", region: "CZ064" }
+  );
+  assert.deepEqual(
+    decodeDistrictUrlParams("?okres=CZ0643&skupina=youth_0_19_insulin_only", { validDistricts }),
+    { district: "CZ0643", cohort: "youth_0_19_insulin_only", region: "" }
+  );
+  assert.deepEqual(decodeDistrictUrlParams("?cohort=all"), {
+    district: "",
+    cohort: "insulin_only_all",
+    region: "",
+  });
+
+  // Malicious, XSS, prototype-pollution, and out-of-whitelist values are safely ignored
+  assert.deepEqual(
+    decodeDistrictUrlParams("?okres=<script>alert(1)</script>&skupina=__proto__&kraj=constructor", {
+      validDistricts,
+      validRegions,
+    }),
+    { district: "", cohort: "youth_0_19_insulin_only", region: "" }
+  );
+  assert.deepEqual(
+    decodeDistrictUrlParams("?okres=CZ0999&skupina=admin&kraj=CZ999", {
+      validDistricts,
+      validRegions,
+    }),
+    { district: "", cohort: "youth_0_19_insulin_only", region: "" }
+  );
+  // Valid regex format but missing from loaded validDistricts whitelist -> rejected
+  assert.deepEqual(decodeDistrictUrlParams("?okres=CZ0311&district=CZ0643", { validDistricts }), {
+    district: "CZ0643",
+    cohort: "youth_0_19_insulin_only",
+    region: "",
+  });
+  assert.deepEqual(decodeDistrictUrlParams("", { validRegions: null }), {
+    district: "",
+    cohort: "youth_0_19_insulin_only",
+    region: "",
+  });
+
+  // Round-trip encode -> decode in CS and EN
+  const csParams = new URLSearchParams("district=OLD&cohort=all&region=CZ010&hledat=Brno");
+  encodeDistrictUrlParams(csParams, {
+    district: "CZ0643",
+    cohort: "insulin_only_all",
+    region: "CZ064",
+    locale: "cs",
+    validDistricts,
+    validRegions,
+  });
+  assert.equal(csParams.get("okres"), "CZ0643");
+  assert.equal(csParams.get("skupina"), "vse");
+  assert.equal(csParams.get("kraj"), "CZ064");
+  assert.equal(csParams.get("district"), null);
+  assert.equal(csParams.get("cohort"), null);
+  assert.equal(csParams.get("region"), null);
+  assert.equal(csParams.get("hledat"), "Brno");
+  assert.deepEqual(decodeDistrictUrlParams(csParams, { validDistricts, validRegions }), {
+    district: "CZ0643",
+    cohort: "insulin_only_all",
+    region: "CZ064",
+  });
+
+  // Default cohort omitted unless includeDefaultCohort is true; invalid values clear keys
+  const enParams = new URLSearchParams("okres=CZ0643&skupina=vse&kraj=CZ064");
+  encodeDistrictUrlParams(enParams, {
+    district: "CZ0643",
+    cohort: "youth_0_19_insulin_only",
+    region: "",
+    locale: "en",
+  });
+  assert.equal(enParams.toString(), "district=CZ0643");
+
+  const withDefault = new URLSearchParams();
+  encodeDistrictUrlParams(withDefault, {
+    district: "bad",
+    cohort: "0-19",
+    region: "CZ010",
+    locale: "en",
+    validRegions: null,
+    includeDefaultCohort: true,
+  });
+  assert.equal(withDefault.toString(), "cohort=0-19&region=CZ010");
+
+  // buildDistrictShareUrl strips fragment and produces clean absolute URLs
+  assert.equal(
+    buildDistrictShareUrl("https://data.sjednickou.cz/docs/okresy.html?hledat=Brno#okresy", {
+      district: "CZ0643",
+      cohort: "insulin_only_all",
+      region: "CZ064",
+      locale: "cs",
+    }),
+    "https://data.sjednickou.cz/docs/okresy.html?hledat=Brno&okres=CZ0643&skupina=vse&kraj=CZ064"
+  );
+  assert.equal(
+    buildDistrictShareUrl("https://data.sjednickou.cz/docs/en/districts.html#top", {
+      district: "CZ0643",
+      cohort: "youth_0_19_insulin_only",
+      locale: "en",
+    }),
+    "https://data.sjednickou.cz/docs/en/districts.html?district=CZ0643"
+  );
+  // Empty state default call works cleanly
+  const noopParams = new URLSearchParams("okres=CZ0643");
+  encodeDistrictUrlParams(noopParams);
+  assert.equal(noopParams.toString(), "okres=CZ0643");
+});
+
+test("decodeDeviceFilterUrlParams & encodeDeviceFilterUrlParams whitelist VZP codes, indications & categories (#126)", () => {
+  const validSensors = new Set(["5020261", "5016549", "5018758"]);
+
+  // Valid CS and EN query strings + legacy kat/cat aliases
+  assert.deepEqual(
+    decodeDeviceFilterUrlParams("?senzor=5020261&indikace=lower_11_14&kategorie=insulin_pump", {
+      validSensors,
+    }),
+    { sensor: "5020261", indication: "lower_11_14", category: "insulin_pump" }
+  );
+  assert.deepEqual(
+    decodeDeviceFilterUrlParams(
+      new URLSearchParams("sensor=5016549&indication=STANDARD&category=cgm_transmitter_receiver"),
+      { validSensors }
+    ),
+    { sensor: "5016549", indication: "standard", category: "cgm_transmitter_receiver" }
+  );
+  assert.deepEqual(decodeDeviceFilterUrlParams("?kat=insulin_pump"), {
+    sensor: "",
+    indication: "",
+    category: "insulin_pump",
+  });
+
+  // Malicious, XSS, prototype-pollution, and non-whitelisted values are ignored
+  assert.deepEqual(
+    decodeDeviceFilterUrlParams(
+      "?senzor=5020261<script>&indikace=toString&kategorie=javascript:alert(1)",
+      { validSensors }
+    ),
+    { sensor: "", indication: "", category: "" }
+  );
+  assert.deepEqual(
+    decodeDeviceFilterUrlParams(
+      "?senzor=9999999&indikace=invalid&kategorie=non_diabetes_infusion",
+      {
+        validSensors,
+      }
+    ),
+    { sensor: "", indication: "", category: "" }
+  );
+
+  // Encode CS & EN round-trips; default indication omitted unless requested, default category omitted
+  const csDev = new URLSearchParams("sensor=5016549&indication=transplant&cat=insulin_pump");
+  encodeDeviceFilterUrlParams(csDev, {
+    sensor: "5020261",
+    indication: "lower_11_14",
+    category: "insulin_pump",
+    locale: "cs",
+    validSensors,
+  });
+  assert.equal(csDev.get("senzor"), "5020261");
+  assert.equal(csDev.get("indikace"), "lower_11_14");
+  assert.equal(csDev.get("kategorie"), "insulin_pump");
+  assert.equal(csDev.get("sensor"), null);
+  assert.equal(csDev.get("indication"), null);
+  assert.equal(csDev.get("cat"), null);
+  assert.deepEqual(decodeDeviceFilterUrlParams(csDev, { validSensors }), {
+    sensor: "5020261",
+    indication: "lower_11_14",
+    category: "insulin_pump",
+  });
+
+  // Category-only update preserves existing valid sensor and clears default cgm_sensor category
+  const catOnly = new URLSearchParams("senzor=5020261&kategorie=insulin_pump");
+  encodeDeviceFilterUrlParams(catOnly, { category: "cgm_sensor", locale: "cs", validSensors });
+  assert.equal(catOnly.toString(), "senzor=5020261");
+
+  // Clearing sensor also removes stale indication
+  const clearSensor = new URLSearchParams("senzor=5020261&indikace=lower_11_14");
+  encodeDeviceFilterUrlParams(clearSensor, { sensor: "", locale: "cs" });
+  assert.equal(clearSensor.toString(), "");
+
+  // Standard indication omitted on live replaceState but included in buildCalculatorShareUrl
+  const enDev = new URLSearchParams();
+  encodeDeviceFilterUrlParams(enDev, {
+    sensor: "5016549",
+    indication: "standard",
+    locale: "en",
+  });
+  assert.equal(enDev.toString(), "sensor=5016549");
+
+  assert.equal(
+    buildCalculatorShareUrl("https://data.sjednickou.cz/docs/pomucky.html#cgm-kalkulacka", {
+      sensor: "5020261",
+      indication: "standard",
+      category: "cgm_sensor",
+      locale: "cs",
+      validSensors,
+    }),
+    "https://data.sjednickou.cz/docs/pomucky.html?senzor=5020261&indikace=standard"
+  );
+  assert.equal(
+    buildCalculatorShareUrl("https://data.sjednickou.cz/docs/en/devices.html", {
+      sensor: "5016549",
+      indication: "dm1_child_pregnant",
+      category: "insulin_pump",
+      locale: "en",
+      validSensors,
+    }),
+    "https://data.sjednickou.cz/docs/en/devices.html?sensor=5016549&indication=dm1_child_pregnant&category=insulin_pump"
+  );
+  // Default call with no state leaves params unchanged
+  const noopDev = new URLSearchParams("senzor=5020261");
+  encodeDeviceFilterUrlParams(noopDev);
+  assert.equal(noopDev.toString(), "senzor=5020261");
 });
 
 test("localizeLangSwitchHref allowlists target paths and syncLangSwitchLinks clears stale queries", () => {

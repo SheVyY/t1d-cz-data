@@ -165,14 +165,29 @@ export function assertSnapContract(
     }
     if (vp.width < 768) {
       assert.equal(snap.vzpCards, counts.activeCgmCount, `${name}: mobile VZP card count mismatch`);
+      assert.equal(
+        snap.devicesPaneSwitchVisible,
+        true,
+        `${name}: mobile .devices-pane-switch must be visible`
+      );
     } else if (vp.width < 960) {
-      assert.equal(snap.calcCols, 2, `${name}: tablet portrait .calc-controls should be 2 columns`);
+      assert.equal(
+        snap.devicesPaneSwitchVisible,
+        true,
+        `${name}: tablet portrait (768-959px) .devices-pane-switch must stay visible`
+      );
     } else {
       assert.equal(
         snap.devicesWorkspaceCols,
         2,
         `${name}: >= 960px devices workspace should be 2 columns`
       );
+      assert.equal(
+        snap.devicesPaneSwitchVisible,
+        false,
+        `${name}: >= 960px .devices-pane-switch must hide`
+      );
+      assert.equal(snap.calcCols, 2, `${name}: >= 960px .calc-controls should be 2 columns`);
     }
   } else if (target.kind === "districts") {
     assert.equal(

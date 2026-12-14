@@ -420,6 +420,7 @@
               <span class="router-links">
                 <a href="#rychlost-zachyt">Senzor a pumpa po diagnóze</a>
                 <a href="#sekce-kraje">Pumpy u dětí podle krajů</a>
+                <a href="./okresy.html">Srovnání všech 77 okresů</a>
                 <a href="./pomucky.html#cgm-kalkulacka">Kolik doplatíte za senzor</a>
               </span>
             </li>
@@ -434,6 +435,7 @@
             <li>
               <span class="router-who">Pro lékaře</span>
               <span class="router-links">
+                <a href="./metodika.html#pro-lekare">Přehled pro lékaře a omezení</a>
                 <a href="#prechod">Přechod do dospělé péče</a>
                 <a href="#sekce-dka">Hospitalizace pro ketoacidózu</a>
                 <a href="#sekce-prevence">Preventivní vyšetření</a>
@@ -450,6 +452,7 @@
                   ><a href="../data/excel/t1d-cz-data.xlsx" download>Kompletní Excel (51 listů)</a>,
                   <span class="router-note">všechny tabulky pro vlastní výpočty</span></span
                 >
+                <a href="./metodika.html#katalog-dat">Katalog 48 tabulek (CSV, Parquet)</a>
               </span>
             </li>
           </ul>
@@ -467,80 +470,13 @@
           <p class="reading-key-links">
             <a href="./metodika.html">Metodika a omezení</a>
             ·
-            <a
-              href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Přehled pro lékaře&nbsp;↗</a
-            >
+            <a href="./metodika.html#pro-lekare">Přehled pro lékaře</a>
           </p>
         </div>
       </div>
     </header>
 
     <main id="main" class="wrap">
-      <section class="findings-section" aria-labelledby="findings-heading">
-        <h2 id="findings-heading" class="findings-heading">Hlavní zjištění v kostce</h2>
-        <ul class="findings-list">
-          <li>
-            <span class="finding-kicker">Senzory u dětí a do 39 let</span>
-            <span class="finding-num">98,6 % / 87,2 %</span>
-            <span class="finding-text"
-              >Děti 0–19 let (v roce 2015 jen 11,6 %) a celá skupina 0–39 let čistě na inzulinu s
-              hrazeným senzorem v roce 2025.</span
-            >
-            <a class="finding-jump" href="#sekce-trendy">Zobrazit graf ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Předškoláci vedou v pumpách</span>
-            <span class="finding-num">73,7 % vs. 50,5 %</span>
-            <span class="finding-text"
-              >Děti 0–4 let oproti dospívajícím 15–19 let v roce 2025 (u předškoláků nárůst z 15,4 %
-              v roce 2015; časově souvisí s nástupem hybridních smyček).</span
-            >
-            <a class="finding-jump" href="#detska-pasma">Zobrazit graf ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Dětské pumpy podle kraje</span>
-            <span class="finding-num">40–70 %</span>
-            <span class="finding-text"
-              >Rozpětí u dětí 0–19 let (13 zveřejněných krajů; Karlovarský skrytý kvůli ochraně
-              soukromí). Tato data kvalitu péče neměří; rozdíl může odrážet rozložení center i volbu
-              rodin.</span
-            >
-            <a class="finding-jump" href="#sekce-kraje">Zobrazit graf ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Předpis mimo okres bydliště</span>
-            <span class="finding-num">54,9 % / 40,3 %</span>
-            <span class="finding-text"
-              >Podíl balení inzulinových pump a CGM/FGM senzorů předepsaných v jiném okrese, než kde
-              pacient bydlí (2025, všechny diagnózy).</span
-            >
-            <a class="finding-jump" href="#sekce-dojizdeni">Zobrazit graf ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Hospitalizace pro ketoacidózu (E10.1)</span>
-            <span class="finding-num">971 případů</span>
-            <span class="finding-text"
-              >Hospitalizačních případů s hlavní diagnózou E10.1 v roce 2025 (395 u dětí 0–19 let;
-              ne unikátních osob). Průměrný pobyt E10 klesl od roku 2011 z 9,9 na 4,7 dne, kóma
-              (E10.0) 7,3× (část je změna kódování).</span
-            >
-            <a class="finding-jump" href="#sekce-dka">Zobrazit graf ↓</a>
-          </li>
-          <li>
-            <span class="finding-kicker">Roční výdaje 7 pojišťoven</span>
-            <span class="finding-num">2,68 mld. Kč</span>
-            <span class="finding-text"
-              >Úhrady za diabetologické pomůcky sk. 05 v roce 2025 (+48 % nominálně od 2021, ale jen
-              +11 % reálně po očištění o inflaci; vč. DM2, senzory 55 %).</span
-            >
-            <a class="finding-jump" href="#sekce-pomucky">Zobrazit graf ↓</a>
-          </li>
-        </ul>
-      </section>
-
       <section id="uvod-pribeh" class="story-section" aria-labelledby="story-heading">
         <div class="story-head">
           <div>
@@ -930,6 +866,11 @@
           Pracoviště a předepisování (6)
         </button>
       </div>
+
+      <details id="chart-jump-index" class="chart-jump-index" hidden>
+        <summary id="chart-jump-summary">Seznam grafů v této sekci</summary>
+        <ol id="chart-jump-list" class="chart-jump-list"></ol>
+      </details>
 
       <div id="charts-panel" role="tabpanel" aria-label="Interaktivní grafy">
         <section
@@ -2974,7 +2915,7 @@
           </article>
         </section>
 
-        <section class="chart-section" data-chart-group="pomucky">
+        <section id="sekce-generace-cgm" class="chart-section" data-chart-group="pomucky">
           <article class="chart-article">
             <h2>Přechod mezi generacemi CGM senzorů (2024–2026, 2026 jen 1. pololetí)</h2>
             <p class="chart-deck">
@@ -3123,7 +3064,7 @@
           </article>
         </section>
 
-        <section class="chart-section" data-chart-group="pomucky">
+        <section id="sekce-modely-pump" class="chart-section" data-chart-group="pomucky">
           <article class="chart-article">
             <h2>Ročně vydané modely inzulinových pump podle věku (2024–2026)</h2>
             <p class="chart-deck">
@@ -3278,7 +3219,7 @@
           </article>
         </section>
 
-        <section class="chart-section" data-chart-group="pomucky">
+        <section id="sekce-inzuliny-glukagon" class="chart-section" data-chart-group="pomucky">
           <article class="chart-article">
             <h2>Inzulinová analoga a hrazený glukagon podle věku (2025)</h2>
             <p class="chart-deck">

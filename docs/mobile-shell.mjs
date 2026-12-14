@@ -151,7 +151,6 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
 
   const safeRoot = rootPrefix === "../.." ? "../.." : "..";
   const docsBase = isEn ? ".." : ".";
-  const methodHref = isEn ? "./methodology.html" : "./metodika.html";
 
   dialog = document.createElement("dialog");
   dialog.id = "mobile-more-sheet";
@@ -207,12 +206,19 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
 
   const items = [
     {
-      href: isEn
-        ? "https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
-        : "https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md",
+      href: isEn ? "./methodology.html#for-clinicians" : "./metodika.html#pro-lekare",
       label: isEn ? "For clinicians" : "Pro lékaře",
       meta: isEn ? "Clinical quick guide" : "Klinický přehled",
-      external: true,
+    },
+    {
+      href: isEn ? "./methodology.html#press" : "./metodika.html#pro-media",
+      label: isEn ? "For media" : "Pro média",
+      meta: isEn ? "Citation & independence" : "Citace a nezávislost",
+    },
+    {
+      href: isEn ? "./methodology.html#glossary" : "./metodika.html#slovnicek",
+      label: isEn ? "Glossary" : "Slovníček",
+      meta: isEn ? "Terms & abbreviations" : "Pojmy a zkratky",
     },
     {
       href: "https://github.com/SheVyY/t1d-cz-data",
