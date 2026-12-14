@@ -6,8 +6,12 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import {
+  assertVerifierUrl,
   extractCitedLegalUrls,
   findUnlinkedStatuteCitations,
+  isRetryableHttpStatus,
+  renderVerifyWarningsIssue,
+  safeReadBoundedText,
   stripHtml,
   validateEsbirkaResponse,
   validateHtmlContentClaim,
@@ -192,6 +196,14 @@ test("legal-verify helpers catch unlinked citations, repealed acts, missing sect
   assert.equal(wafChallenge.ok, true);
   assert.equal(wafChallenge.warnings.length, 1);
 
+  const missingPage = validateHtmlContentClaim(
+    { id: "ikem", requiredContentPatterns: ["DiaPanther"] },
+    404,
+    "Not Found"
+  );
+  assert.equal(missingPage.ok, false);
+  assert.match(missingPage.errors[0]!, /HTTP 404/);
+
   assert.equal(
     stripHtml(
       "<style>.x{}</style ><script type='text/javascript'>alert(1)</script ><p>&sect;&nbsp;73</p>"
@@ -304,4 +316,184 @@ test("legacy nzip.cz/clanek and www.e-sbirka.cz URLs are replaced with canonical
     if (text.includes("nzip.cz/clanek/")) stale.push(`${rel}: contains nzip.cz/clanek/`);
   }
   assert.deepEqual(stale, []);
+});
+
+test("safeReadBoundedText retries transient 5xx/network errors with backoff and never retries 4xx or allowlist failures", async () => {
+  assert.equal(
+    assertVerifierUrl("https://e-sbirka.gov.cz/sb/2025/288").hostname,
+    "e-sbirka.gov.cz"
+  );
+  assert.throws(() => assertVerifierUrl("http://e-sbirka.gov.cz/sb/2025/288"), /Only HTTPS/);
+  assert.throws(() => assertVerifierUrl("https://user:pass@e-sbirka.gov.cz/"), /credentials\/port/);
+  assert.throws(() => assertVerifierUrl("https://e-sbirka.gov.cz:8443/"), /credentials\/port/);
+  assert.throws(() => assertVerifierUrl("https://evil.example/"), /not in verifier allowlist/);
+
+  assert.equal(isRetryableHttpStatus(408), true);
+  assert.equal(isRetryableHttpStatus(429), true);
+  assert.equal(isRetryableHttpStatus(503), true);
+  assert.equal(isRetryableHttpStatus(400), false);
+  assert.equal(isRetryableHttpStatus(404), false);
+  assert.equal(isRetryableHttpStatus(200), false);
+
+  const delays: number[] = [];
+  const sleepImpl = async (ms: number) => {
+    delays.push(ms);
+  };
+  const url = "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/%2Fsb%2F2025%2F288";
+
+  // 1. Retries on 503 then network error, succeeds on attempt 3 (with exponential backoff 500, 1000).
+  let calls = 0;
+  const retries: string[] = [];
+  const recovered = await safeReadBoundedText(url, "application/json", {
+    userAgent: "test-agent",
+    maxRetries: 2,
+    baseDelayMs: 500,
+    sleepImpl,
+    onRetry: (info) => retries.push(`${info.attempt}:${info.reason}:${info.delayMs}`),
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) return new Response("unavailable", { status: 503 });
+      if (calls === 2) throw new TypeError("fetch failed");
+      return new Response('{"typZneni":"AKTUALNI"}', { status: 200 });
+    },
+  });
+  assert.equal(recovered.status, 200);
+  assert.match(recovered.body, /AKTUALNI/);
+  assert.equal(calls, 3);
+  assert.deepEqual(delays, [500, 1000]);
+  assert.deepEqual(retries, ["1:HTTP 503:500", "2:fetch failed:1000"]);
+
+  // 2. Exhausts retries on persistent 503 and returns final HTTP status and body.
+  calls = 0;
+  const exhausted503 = await safeReadBoundedText(url, "application/json", {
+    userAgent: "test-agent",
+    maxRetries: 2,
+    baseDelayMs: 10,
+    sleepImpl: async () => {},
+    fetchImpl: async () => {
+      calls += 1;
+      return new Response("upstream down", { status: 503 });
+    },
+  });
+  assert.equal(calls, 3);
+  assert.equal(exhausted503.status, 503);
+  assert.equal(exhausted503.body, "upstream down");
+
+  // 3. Exhausts retries on persistent non-Error / timeout throw (using default sleepImpl at 0 ms) and rethrows.
+  calls = 0;
+  await assert.rejects(
+    () =>
+      safeReadBoundedText(url, "application/json", {
+        userAgent: "test-agent",
+        maxRetries: 1,
+        baseDelayMs: 0,
+        fetchImpl: async () => {
+          calls += 1;
+          throw "socket hang up";
+        },
+      }),
+    /socket hang up/
+  );
+  assert.equal(calls, 2);
+
+  // 4. Never retries 404 or 400.
+  for (const status of [400, 404]) {
+    calls = 0;
+    const res = await safeReadBoundedText(url, "*/*", {
+      userAgent: "test-agent",
+      sleepImpl: async () => {},
+      fetchImpl: async () => {
+        calls += 1;
+        return new Response("not found", { status });
+      },
+    });
+    assert.equal(res.status, status);
+    assert.equal(calls, 1, `HTTP ${status} must not be retried`);
+  }
+
+  // 5. Follows allowlisted redirect and handles empty body (null).
+  calls = 0;
+  const redirected = await safeReadBoundedText(url, "*/*", {
+    userAgent: "test-agent",
+    sleepImpl: async () => {},
+    fetchImpl: async (input) => {
+      calls += 1;
+      if (String(input) === url) {
+        return new Response(null, {
+          status: 302,
+          headers: { location: "https://e-sbirka.gov.cz/final" },
+        });
+      }
+      return new Response(null, { status: 202 });
+    },
+  });
+  assert.equal(calls, 2);
+  assert.deepEqual(redirected, { status: 202, body: "" });
+
+  // 6. Never retries permanent errors: missing Location, redirect loop, maxBytes cap, disallowed redirect.
+  calls = 0;
+  await assert.rejects(
+    () =>
+      safeReadBoundedText(url, "*/*", {
+        userAgent: "test-agent",
+        sleepImpl: async () => {},
+        fetchImpl: async () => {
+          calls += 1;
+          return new Response(null, { status: 302 });
+        },
+      }),
+    /Redirect without Location/
+  );
+  assert.equal(calls, 1);
+
+  calls = 0;
+  await assert.rejects(
+    () =>
+      safeReadBoundedText(url, "*/*", {
+        userAgent: "test-agent",
+        sleepImpl: async () => {},
+        fetchImpl: async () => {
+          calls += 1;
+          return new Response(null, { status: 302, headers: { location: url } });
+        },
+      }),
+    /Too many redirects/
+  );
+  assert.equal(calls, 6);
+
+  calls = 0;
+  await assert.rejects(
+    () =>
+      safeReadBoundedText(url, "*/*", {
+        userAgent: "test-agent",
+        maxBytes: 4,
+        sleepImpl: async () => {},
+        fetchImpl: async () => {
+          calls += 1;
+          return new Response("0123456789", { status: 200 });
+        },
+      }),
+    /Response exceeded 4 bytes/
+  );
+  assert.equal(calls, 1);
+});
+
+test("renderVerifyWarningsIssue renders a deterministic Czech checklist and sanitizes upstream text", () => {
+  assert.equal(renderVerifyWarningsIssue([]), null);
+  const body = renderVerifyWarningsIssue([
+    {
+      id: "cz-288-2025",
+      label: "Zákon č. 288/2025 Sb.",
+      url: "https://e-sbirka.gov.cz/sb/2025/288",
+      message:
+        "newer amendment effective from `2027-01-01`\n(last verified 2026-01-01); review cited clauses",
+    },
+  ]);
+  assert.ok(body);
+  assert.match(body, /## Nalezená upozornění/);
+  assert.match(body, /`cz-288-2025`/);
+  assert.match(body, /2027-01-01/);
+  assert.match(body, /- \[ \] /);
+  assert.doesNotMatch(body, /`2027-01-01`/);
+  assert.ok(!body.includes("\u2014"));
 });

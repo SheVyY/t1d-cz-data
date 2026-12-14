@@ -3,7 +3,7 @@
 // the ÚZIS data folders to find files the catalogue does not know yet, such as a new year's archive.
 // Why it never stops at the first error: one dead link must not hide a change in another source.
 // A host that stops answering is skipped for the rest of the run and named once (host-breaker.ts).
-import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { z } from "zod";
 import {
@@ -13,6 +13,8 @@ import {
   parseListing,
   renderWatchIssue,
   unknownFiles,
+  WATCH_PATHS,
+  writeStaleWatchState,
 } from "../src/archive-watch.ts";
 import { ProvenanceSchema, SourcesCatalogSchema } from "../src/contracts.ts";
 import type { Dispatcher } from "undici";
@@ -26,7 +28,7 @@ import {
 } from "../src/probe.ts";
 import { withDispatcher } from "../src/retrying-dispatcher.ts";
 import { safeFetchText } from "../src/safe-fetch.ts";
-import { lateRefreshes, type PendingChange } from "../src/refresh-lag.ts";
+import { waitingRefreshes, type PendingChange } from "../src/refresh-lag.ts";
 import { overdueSources } from "../src/source-overdue.ts";
 import { reusableHosts } from "../src/stale-reuse.ts";
 import {
@@ -40,7 +42,7 @@ import { extractVzpVersion, resolveVzpLatestUrl } from "../src/vzp.ts";
 
 const ROOT = process.cwd();
 // Read by refresh-data.yml, which turns it into one open issue.
-const WATCH_PATH = path.join(ROOT, ".local", "source-watch.md");
+const WATCH_PATH = path.join(ROOT, WATCH_PATHS.markdown);
 
 type Source = z.infer<typeof SourcesCatalogSchema>["sources"][number];
 type Provenance = z.infer<typeof ProvenanceSchema>;
@@ -200,9 +202,10 @@ async function main(net: Net) {
   const listed = await listUpstream(catalogueUrls, problems, net);
   const notUsed = watchList.notUsed.map((n) => n.url);
   const unknown = unknownFiles(listed, catalogueUrls, notUsed);
+  const now = new Date();
   const vzpYear = missingVzpYear(
     catalog.sources.map((s) => s.id),
-    new Date()
+    now
   );
   console.log(`[watch] souborů ve výpisech: ${listed.length}, neznámých: ${unknown.length}`);
   const full = process.env.FULL_REFRESH === "true";
@@ -229,14 +232,23 @@ async function main(net: Net) {
         : `Obnova dat poběží bez ${down.join(", ")}: jejich data zůstanou ve zveřejněné verzi, pokud jsou ověřené soubory ještě uložené. Jinak počká, až servery znovu odpoví.`,
     ],
   }[mode];
-  const issue = renderWatchIssue({
+  const findingsBase = {
     problems: [...net.breaker.problems(), ...problems, ...deferred],
-    waiting: mode === "defer" ? lateRefreshes(pending, new Date()) : [],
-    overdue: overdueSources(dates, new Date(), prov.sources),
+    overdue: overdueSources(dates, now, prov.sources),
     revised,
     unknown,
     vzpYear,
+  };
+  const issue = renderWatchIssue({
+    ...findingsBase,
+    waiting: waitingRefreshes({ mode, pending, now }),
   });
+  if (mode === "stale") {
+    // Saved so check-reuse.ts can surface 7-day lateRefreshes if offline cache reuse falls back (ready=false).
+    await writeStaleWatchState(ROOT, { findings: findingsBase, pending });
+  } else {
+    await rm(path.join(ROOT, WATCH_PATHS.state), { force: true });
+  }
   if (issue) {
     await mkdir(path.dirname(WATCH_PATH), { recursive: true });
     await writeFile(WATCH_PATH, issue);

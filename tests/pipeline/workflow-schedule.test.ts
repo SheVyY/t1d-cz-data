@@ -85,6 +85,14 @@ test("the cache keep-alive restores exactly what a refresh restores, and never s
   const keep = await readFile(path.join(WORKFLOWS, "raw-cache-keepalive.yml"), "utf8");
   const spec = rawCacheRestore(keep, "raw-cache-keepalive.yml");
   assert.deepEqual(spec, rawCacheRestore(refresh, "refresh-data.yml"));
+  const firstPartialIdx = spec.restoreKeys.findIndex((k) =>
+    k.startsWith("raw-registers-partial-v3-")
+  );
+  const lastCompleteIdx = spec.restoreKeys.findLastIndex((k) => k.startsWith("raw-registers-v3-"));
+  assert.ok(
+    lastCompleteIdx >= 0 && firstPartialIdx > lastCompleteIdx,
+    "complete raw-registers-v3-* prefixes must precede raw-registers-partial-v3-* fallback prefixes"
+  );
   assert.doesNotMatch(keep, /actions\/cache(\/save)?@/, "restore only, never save");
   // A lookup counts as use and downloads nothing; the refresh itself needs the files.
   assert.match(keep, /^[ \t]+lookup-only: true$/m, "the keep-alive only looks the cache up");
@@ -186,4 +194,18 @@ test("ci.yml validates CITATION.cff with hash-pinned cffconvert", async () => {
   const ci = await readFile(path.join(WORKFLOWS, "ci.yml"), "utf8");
   assert.match(ci, /--require-hashes --no-deps -r \.github\/requirements\/cffconvert\.txt/);
   assert.match(ci, /cffconvert" --validate/);
+});
+
+test("playwright-cache.yml runs a weekly schedule off :00/:30 to prevent 7-day browser cache eviction", async () => {
+  const pw = await readFile(path.join(WORKFLOWS, "playwright-cache.yml"), "utf8");
+  const cron = /^\s*- cron: "(\d+) (\d+) \* \* (\d)"/m.exec(pw);
+  assert.ok(cron, "playwright-cache.yml has a weekly schedule cron");
+  const minute = Number(cron[1]);
+  assert.ok(
+    minute !== 0 && minute !== 30,
+    `playwright-cache cron minute (${minute}) avoids :00/:30`
+  );
+  assert.match(pw, /uses: actions\/cache\/restore@[a-f0-9]{40}/);
+  assert.match(pw, /uses: actions\/cache\/save@[a-f0-9]{40}/);
+  assert.match(pw, /lookup-only: true/);
 });

@@ -2,7 +2,7 @@
 // change from one check to the next (the watch issue is rewritten only when its text changes).
 import assert from "node:assert/strict";
 import test from "node:test";
-import { LAG_DAYS, lateRefreshes } from "../../src/refresh-lag.ts";
+import { LAG_DAYS, lateRefreshes, waitingRefreshes } from "../../src/refresh-lag.ts";
 
 const at = (iso: string) => new Date(iso);
 const dlp = {
@@ -38,4 +38,21 @@ test("no claim without two readable dates or when the data are not older", () =>
 test("the Czech lines carry no long dash", () => {
   const late = lateRefreshes([dlp], at("2027-02-01T00:00:00Z"));
   assert.ok(!late[0]!.includes("—"));
+});
+
+test("waitingRefreshes surfaces >7-day updates on defer and on stale fallback (reuseReady=false)", () => {
+  const now = at("2027-01-10T00:00:00Z");
+  const expected = [
+    "`sukl-dlp`: u zdroje je soubor z 26. 12. 2026, data jsou ze souboru z 27. 11. 2026.",
+  ];
+  assert.deepEqual(waitingRefreshes({ mode: "defer", pending: [dlp], now }), expected);
+  assert.deepEqual(
+    waitingRefreshes({ mode: "stale", reuseReady: false, pending: [dlp], now }),
+    expected
+  );
+  // While stale reuse succeeds (or before offline check completes), no waiting alarm is raised.
+  assert.deepEqual(waitingRefreshes({ mode: "stale", reuseReady: true, pending: [dlp], now }), []);
+  assert.deepEqual(waitingRefreshes({ mode: "stale", pending: [dlp], now }), []);
+  assert.deepEqual(waitingRefreshes({ mode: "run", pending: [dlp], now }), []);
+  assert.deepEqual(waitingRefreshes({ mode: "skip", pending: [dlp], now }), []);
 });

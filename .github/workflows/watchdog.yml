@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    name: Ověřit, že kontrola zdrojů, zákonů a měsíční plná obnova pravidelně běží
+    name: Ověřit, že kontrola zdrojů, cache keep-alive, kontrola zákonů a měsíční plná obnova běží
     if: github.repository == 'SheVyY/t1d-cz-data'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -35,8 +35,9 @@ jobs:
           set -euo pipefail
           NOW=$(date +%s)
           PROBLEMS=""
-          # workflow file : longest allowed gap in hours (the probe runs every 6 h, the legal check weekly)
-          for ENTRY in refresh-data.yml:30 verify-sources.yml:200; do
+          # workflow file : longest allowed gap in hours
+          # (probe every 6 h, keep-alive Mon/Wed/Fri <= 72 h + slack < 168 h eviction, legal check weekly)
+          for ENTRY in refresh-data.yml:30 raw-cache-keepalive.yml:120 verify-sources.yml:200; do
             WF=${ENTRY%%:*}
             MAX_HOURS=${ENTRY##*:}
             STATE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF" --jq '.state')

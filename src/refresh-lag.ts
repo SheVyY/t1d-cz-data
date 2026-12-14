@@ -3,6 +3,7 @@
 // failed run opens its own issue and an open pull request is already in front of the owner. A
 // deferred refresh is the one case where new data can wait quietly behind a source that is down.
 import { czechDate } from "./czech-date.ts";
+import type { RefreshMode } from "./probe.ts";
 
 /** Days a new upstream file may wait. A short outage resolves itself; a week covers a weekend. */
 export const LAG_DAYS = 7;
@@ -29,4 +30,22 @@ export function lateRefreshes(pending: readonly PendingChange[], now: Date): str
     );
   }
   return lines;
+}
+
+/**
+ * Late upstream changes to show in the watch issue.
+ * Why both `defer` and `stale` with `reuseReady === false`: in `stale` mode the probe expects the
+ * raw cache to stand in for the down server; if offline verification rejects the cache, the refresh
+ * waits just like `defer` and must still surface changes waiting longer than `LAG_DAYS`.
+ */
+export function waitingRefreshes(o: {
+  mode: RefreshMode;
+  reuseReady?: boolean;
+  pending: readonly PendingChange[];
+  now: Date;
+}): string[] {
+  if (o.mode === "defer" || (o.mode === "stale" && o.reuseReady === false)) {
+    return lateRefreshes(o.pending, o.now);
+  }
+  return [];
 }

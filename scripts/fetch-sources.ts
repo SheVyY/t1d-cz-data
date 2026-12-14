@@ -16,7 +16,12 @@ import {
 } from "../src/safe-fetch.ts";
 import { HostBreaker } from "../src/host-breaker.ts";
 import { hostnameOf, runByHost } from "../src/host-queue.ts";
-import { mergeFetchResults, type FetchedEntry } from "../src/partial-manifest.ts";
+import {
+  clearFetchMarkers,
+  mergeFetchResults,
+  writeFetchMarker,
+  type FetchedEntry,
+} from "../src/partial-manifest.ts";
 import { fetchForce } from "../src/probe.ts";
 import { rawFileSpec } from "../src/source-family.ts";
 import { parseHosts, planReuseFromDisk } from "../src/stale-reuse.ts";
@@ -51,6 +56,7 @@ async function main() {
   const only = values.only ? new Set(values.only.split(",")) : null;
   const wanted = (id: string) => !only || only.has(id);
   await mkdir(RAW_DIR, { recursive: true });
+  if (!only) await clearFetchMarkers(ROOT);
   const catalog = SourcesCatalogSchema.parse(
     JSON.parse(await readFile(path.join(ROOT, "sources.json"), "utf8"))
   );
@@ -259,6 +265,7 @@ async function main() {
   const tmpManifest = `${MANIFEST_PATH}.${process.pid}.tmp`;
   await writeFile(tmpManifest, `${JSON.stringify(next, null, 2)}\n`);
   await rename(tmpManifest, MANIFEST_PATH);
+  if (!only) await writeFetchMarker(ROOT, failures.length === 0, next.updatedAt);
   console.log(`\nManifest uložen: ${MANIFEST_PATH}`);
 
   if (failures.length > 0) {

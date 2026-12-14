@@ -5,6 +5,7 @@
 // Usage: UNREACHABLE_HOSTS=datanzis.uzis.gov.cz node scripts/check-reuse.ts
 import { appendFile, readFile } from "node:fs/promises";
 import path from "node:path";
+import { applyStaleFallbackWatch } from "../src/archive-watch.ts";
 import { SourcesCatalogSchema } from "../src/contracts.ts";
 import { parseHosts, planReuseFromDisk } from "../src/stale-reuse.ts";
 
@@ -31,11 +32,30 @@ async function isReady(): Promise<boolean> {
 }
 
 async function main() {
-  const ready = await isReady().catch((err: unknown) => {
-    console.log("[reuse] Kontrola selhala, obnova počká na server:", err);
-    return false;
-  });
-  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `ready=${ready}\n`);
+  const ready =
+    process.env.REUSE_PRECHECK_OK === "false"
+      ? false
+      : await isReady().catch((err: unknown) => {
+          console.log("[reuse] Kontrola selhala, obnova počká na server:", err);
+          return false;
+        });
+  let hasWatch = false;
+  if (!ready) {
+    // Stale mode fell back to waiting: surface any >7-day pending updates in .local/source-watch.md.
+    const watch = await applyStaleFallbackWatch({ root: ROOT }).catch((err: unknown) => {
+      console.log("[reuse] Aktualizace souboru kontroly zdrojů selhala:", err);
+      return { updated: false, hasWatch: false };
+    });
+    hasWatch = watch.hasWatch;
+    if (watch.updated) {
+      console.log(
+        "[reuse] Doplněno upozornění na zpožděná data (> 7 dní) do .local/source-watch.md."
+      );
+    }
+  }
+  if (process.env.GITHUB_OUTPUT) {
+    await appendFile(process.env.GITHUB_OUTPUT, `ready=${ready}\nwatch=${hasWatch}\n`);
+  }
 }
 
 main().catch((err: unknown) => {

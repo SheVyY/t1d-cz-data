@@ -2,15 +2,20 @@
 // about files we already know. Listings below copy the shape of the real ÚZIS autoindex pages.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import {
+  applyStaleFallbackWatch,
   ArchiveWatchSchema,
   listingFolders,
   missingVzpYear,
   parseListing,
   renderWatchIssue,
   unknownFiles,
+  WATCH_PATHS,
+  writeStaleWatchState,
 } from "../../src/archive-watch.ts";
 
 const BASE = "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS";
@@ -137,4 +142,71 @@ test("archive-watch.json parses and names only files on the ÚZIS data portal", 
   const used = new Set(catalogue.sources.map((s) => s.url));
   for (const { url } of watch.notUsed)
     assert.ok(!used.has(url), `v katalogu i mezi nepoužitými: ${url}`);
+});
+
+test("applyStaleFallbackWatch updates source-watch.md with 7-day waiting section when stale cache reuse fails", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "t1d-watch-stale-"));
+  const pending = [
+    {
+      key: "sukl-dlp",
+      upstream: "Sat, 26 Dec 2026 18:45:45 GMT",
+      have: "Fri, 27 Nov 2026 18:45:45 GMT",
+    },
+  ];
+  const findings = {
+    problems: ["`datanzis.uzis.gov.cz` neodpovídá."],
+    overdue: [],
+    revised: [],
+    unknown: [],
+    vzpYear: null,
+  };
+  try {
+    // Missing state file returns quietly without throwing.
+    assert.deepEqual(await applyStaleFallbackWatch({ root }), {
+      updated: false,
+      hasWatch: false,
+    });
+
+    await writeStaleWatchState(root, { findings, pending });
+    // Within 7 days: no waiting section added, but existing findings still require a watch issue.
+    assert.deepEqual(
+      await applyStaleFallbackWatch({ root, now: new Date("2027-01-01T12:00:00Z") }),
+      { updated: false, hasWatch: true }
+    );
+
+    // Past 7 days: rewrites .local/source-watch.md with the waiting section.
+    assert.deepEqual(
+      await applyStaleFallbackWatch({ root, now: new Date("2027-01-05T12:00:00Z") }),
+      { updated: true, hasWatch: true }
+    );
+    const md = await readFile(path.join(root, WATCH_PATHS.markdown), "utf8");
+    assert.match(md, /## Zdroj neodpovídá/);
+    assert.match(md, /## Nová data čekají déle než 7 dní/);
+    assert.match(md, /`sukl-dlp`: u zdroje je soubor z 26\. 12\. 2026/);
+    assert.ok(!md.includes("\u2014"));
+
+    // Empty findings + non-late pending keeps hasWatch=false.
+    await writeStaleWatchState(root, {
+      findings: { problems: [], overdue: [], revised: [], unknown: [], vzpYear: null },
+      pending: [],
+    });
+    assert.deepEqual(
+      await applyStaleFallbackWatch({ root, now: new Date("2027-01-05T12:00:00Z") }),
+      { updated: false, hasWatch: false }
+    );
+
+    // Schema-invalid or corrupt JSON is ignored cleanly.
+    await writeFile(path.join(root, WATCH_PATHS.state), JSON.stringify({ findings: {} }));
+    assert.deepEqual(await applyStaleFallbackWatch({ root }), {
+      updated: false,
+      hasWatch: false,
+    });
+    await writeFile(path.join(root, WATCH_PATHS.state), "{ corrupt");
+    assert.deepEqual(await applyStaleFallbackWatch({ root }), {
+      updated: false,
+      hasWatch: false,
+    });
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
