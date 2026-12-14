@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "note": "Krajské podíly inzulinových pump a CGM/FGM senzorů (NR-18-01, 2010–2025) s ochranou malých buněk (< 5).",
   "years": [
@@ -276,7 +276,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "partial",
       "patients": 96,
@@ -546,7 +546,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 286,
@@ -816,7 +816,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 36,
@@ -1086,7 +1086,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 10,
@@ -1356,7 +1356,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "none",
       "patients": 118,
@@ -1626,7 +1626,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "none",
       "patients": 366,
@@ -1896,7 +1896,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 36,
@@ -2166,7 +2166,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 14,
@@ -2436,7 +2436,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "none",
       "patients": 167,
@@ -2706,7 +2706,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "none",
       "patients": 482,
@@ -2976,7 +2976,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 61,
@@ -3246,7 +3246,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 31,
@@ -3516,7 +3516,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "none",
       "patients": 138,
@@ -3786,7 +3786,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "none",
       "patients": 450,
@@ -4056,7 +4056,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 49,
@@ -4326,7 +4326,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 22,
@@ -4596,7 +4596,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "partial",
       "patients": 117,
@@ -4866,7 +4866,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 439,
@@ -5136,7 +5136,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 30,
@@ -5406,7 +5406,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 13,
@@ -5676,7 +5676,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "partial",
       "patients": 130,
@@ -5946,7 +5946,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 589,
@@ -6216,7 +6216,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 26,
@@ -6486,7 +6486,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 14,
@@ -6756,7 +6756,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "partial",
       "patients": 129,
@@ -7026,7 +7026,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 959,
@@ -7296,7 +7296,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 40,
@@ -7566,7 +7566,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 20,
@@ -7836,7 +7836,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "none",
       "patients": 136,
@@ -8106,7 +8106,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 1212,
@@ -8376,7 +8376,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 41,
@@ -8646,7 +8646,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 22,
@@ -8916,7 +8916,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "partial",
       "patients": 149,
@@ -9186,7 +9186,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 1724,
@@ -9456,7 +9456,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "none",
       "patients": 38,
@@ -9726,7 +9726,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "none",
       "patients": 21,
@@ -9996,7 +9996,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "partial",
       "patients": 127,
@@ -10266,7 +10266,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 2035,
@@ -10536,7 +10536,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 29,
@@ -10806,7 +10806,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 15,
@@ -11076,7 +11076,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "partial",
       "patients": 128,
@@ -11346,7 +11346,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 2364,
@@ -11616,7 +11616,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 47,
@@ -11886,7 +11886,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 17,
@@ -12156,7 +12156,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "partial",
       "patients": 136,
@@ -12426,7 +12426,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "partial",
       "patients": 2506,
@@ -12696,7 +12696,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 40,
@@ -12966,7 +12966,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 17,
@@ -13236,7 +13236,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "none",
       "patients": 147,
@@ -13506,7 +13506,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "none",
       "patients": 2744,
@@ -13776,7 +13776,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "partial",
       "patients": 39,
@@ -14046,7 +14046,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "partial",
       "patients": 20,
@@ -14316,7 +14316,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "none",
       "patients": 152,
@@ -14586,7 +14586,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "none",
       "patients": 3128,
@@ -14856,7 +14856,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "none",
       "patients": 64,
@@ -15126,7 +15126,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "none",
       "patients": 25,
@@ -15396,7 +15396,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "none",
       "patients": 163,
@@ -15666,7 +15666,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "none",
       "patients": 3396,
@@ -15936,7 +15936,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "none",
       "patients": 64,
@@ -16206,7 +16206,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "none",
       "patients": 31,
@@ -16476,7 +16476,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "suppression_flag": "none",
       "patients": 158,
@@ -16746,7 +16746,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "suppression_flag": "none",
       "patients": 3611,
@@ -17016,7 +17016,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "suppression_flag": "none",
       "patients": 62,
@@ -17286,7 +17286,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "suppression_flag": "none",
       "patients": 32,

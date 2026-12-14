@@ -1,6 +1,6 @@
 # Katalog všech 48 datových sad (`data/CATALOG.md`)
 
-Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **48 tabulek**, **51 listů** v kompletním Excelu, **255 souborů** v `SHA256SUMS`, ze **118,30 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
+Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **48 tabulek**, **51 listů** v kompletním Excelu, **255 souborů** v `SHA256SUMS`, ze **118,63 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
 
 - **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (20 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (51 listů)
 - **Popisy všech sloupců a číselníků:** [`processed/codebook.csv`](./processed/codebook.csv) · [`processed/codelists.csv`](./processed/codelists.csv) · [`processed/summary-metrics.json`](./processed/summary-metrics.json)
@@ -80,5 +80,5 @@ Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data`
 
 | List                       | Tabulka                              | Období    |  Řádky | Ochrana / režim            | Stáhnout                                                                                                                                                                                               |
 | -------------------------- | ------------------------------------ | --------- | -----: | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `6.1 SÚKL inzulin, kraje`  | `sukl-insulin-dispensing-by-region`  | 2018–2026 | 16 905 | Vlastní agregace (< 5 SDC) | [CSV](./processed/sukl-insulin-dispensing-by-region.csv) · [Parquet](./parquet/sukl-insulin-dispensing-by-region.parquet) · [CSVW](./processed/sukl-insulin-dispensing-by-region.csv-metadata.json)    |
+| `6.1 SÚKL inzulin, kraje`  | `sukl-insulin-dispensing-by-region`  | 2018–2026 | 17 055 | Vlastní agregace (< 5 SDC) | [CSV](./processed/sukl-insulin-dispensing-by-region.csv) · [Parquet](./parquet/sukl-insulin-dispensing-by-region.parquet) · [CSVW](./processed/sukl-insulin-dispensing-by-region.csv-metadata.json)    |
 | `6.2 SÚKL glukagon, kraje` | `sukl-glucagon-dispensing-by-region` | 2018–2026 |    240 | Vlastní agregace (< 5 SDC) | [CSV](./processed/sukl-glucagon-dispensing-by-region.csv) · [Parquet](./parquet/sukl-glucagon-dispensing-by-region.parquet) · [CSVW](./processed/sukl-glucagon-dispensing-by-region.csv-metadata.json) |

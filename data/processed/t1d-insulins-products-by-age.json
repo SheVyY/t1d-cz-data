@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz",
   "sources": [
     "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Archiv/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza-2024.csv.gz",
     "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-80/Otevrena-data-NR-04-80-hromadne-vyrabene-lecive-pripravky-unikatni-pacienti-vek-diagnoza.csv.gz"
   ],
-  "note": "Celopopulační unikátní pacienti podle názvu přípravku a 10letého věku (rok_nazev_vek, bez zkreslení chybějících diagnóz): nosní glukagon Baqsimi vs. injekční GlucaGen, ultra-rychlé inzuliny Fiasp/Lyumjev a 2. generace bazálů. Nesčítejte napříč přípravky.",
+  "note": "Celopopulační unikátní pacienti podle názvu přípravku a 10letého věku (rok_nazev_vek, bez zkreslení chybějících diagnóz): nosní glukagon Baqsimi vs. injekční GlucaGen, ultrarychlé inzuliny Fiasp/Lyumjev a 2. generace bazálních inzulinů. Nesčítejte napříč přípravky.",
   "maxQuarterByYear": {
     "2024": 4,
     "2025": 4,

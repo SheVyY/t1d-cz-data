@@ -1,6 +1,6 @@
 # For clinicians and researchers: quick guide and clinical interpretation
 
-A single-screen orientation sheet to [`t1d-cz-data`](../../README.en.md) for adult and pediatric diabetologists, diabetes nurses, epidemiologists, and clinical researchers. All outputs are compiled from 118.30 million source rows across official Czech public registers (ÚZIS ČR, 14 open datasets from 5 registers; CZSO `OBY02D`; VZP ČR Group 05 reimbursement catalog; SÚKL `eRecept` dispensing and `DLP`) with no patient-level personal data.
+A single-screen orientation sheet to [`t1d-cz-data`](../../README.en.md) for adult and pediatric diabetologists, diabetes nurses, epidemiologists, and clinical researchers. All outputs are compiled from 118.63 million source rows across official Czech public registers (ÚZIS ČR, 14 open datasets from 5 registers; CZSO `OBY02D`; VZP ČR Group 05 reimbursement catalog; SÚKL `eRecept` dispensing and `DLP`) with no patient-level personal data.
 
 ## 1. Where to look by clinical question
 

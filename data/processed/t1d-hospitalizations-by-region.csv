@@ -13,7 +13,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2024,CZ071,Olomoucký kraj,none,332,102,158,115,64.07
 2024,CZ072,Zlínský kraj,none,148,62,44,60,32.02
 2024,CZ080,Moravskoslezský kraj,none,412,211,95,157,43.87
-2024,CZ099,Neuvedeno / mimo ČR,none,82,41,33,32,224.04
+2024,CZ099,Neuvedeno,none,82,41,33,32,224.04
 2023,CZ010,Hlavní město Praha,none,400,167,201,184,62.39
 2023,CZ020,Středočeský kraj,none,531,245,238,272,64.06
 2023,CZ031,Jihočeský kraj,none,201,103,59,91,41.07
@@ -28,7 +28,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2023,CZ071,Olomoucký kraj,none,293,79,141,111,54.31
 2023,CZ072,Zlínský kraj,none,176,59,42,66,36.12
 2023,CZ080,Moravskoslezský kraj,none,428,238,109,161,42.41
-2023,CZ099,Neuvedeno / mimo ČR,none,55,33,17,21,114.11
+2023,CZ099,Neuvedeno,none,55,33,17,21,114.11
 2022,CZ010,Hlavní město Praha,none,432,176,207,186,63.13
 2022,CZ020,Středočeský kraj,none,545,272,214,250,62.29
 2022,CZ031,Jihočeský kraj,none,228,124,68,96,44.21
@@ -43,7 +43,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2022,CZ071,Olomoucký kraj,none,286,75,140,77,51.18
 2022,CZ072,Zlínský kraj,none,164,73,40,75,31.81
 2022,CZ080,Moravskoslezský kraj,none,410,213,89,165,38.06
-2022,CZ099,Neuvedeno / mimo ČR,none,62,35,15,15,137.78
+2022,CZ099,Neuvedeno,none,62,35,15,15,137.78
 2021,CZ010,Hlavní město Praha,none,378,160,170,157,56.16
 2021,CZ020,Středočeský kraj,none,488,244,199,268,54.41
 2021,CZ031,Jihočeský kraj,none,199,103,64,83,36.28
@@ -58,7 +58,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2021,CZ071,Olomoucký kraj,none,296,80,138,86,51.37
 2021,CZ072,Zlínský kraj,none,156,63,22,52,28.82
 2021,CZ080,Moravskoslezský kraj,none,407,198,81,155,35.88
-2021,CZ099,Neuvedeno / mimo ČR,none,35,20,5,13,79.73
+2021,CZ099,Neuvedeno,none,35,20,5,13,79.73
 2020,CZ010,Hlavní město Praha,none,348,147,170,145,51.06
 2020,CZ020,Středočeský kraj,none,514,279,184,209,56.3
 2020,CZ031,Jihočeský kraj,none,227,120,52,75,40.75
@@ -73,7 +73,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2020,CZ071,Olomoucký kraj,none,362,89,185,81,61.54
 2020,CZ072,Zlínský kraj,none,172,61,47,60,30.7
 2020,CZ080,Moravskoslezský kraj,none,499,253,119,153,42.69
-2020,CZ099,Neuvedeno / mimo ČR,partial,36,24,,8,61.12
+2020,CZ099,Neuvedeno,partial,36,24,,8,61.12
 2019,CZ010,Hlavní město Praha,none,439,162,224,152,64.4
 2019,CZ020,Středočeský kraj,none,880,498,284,234,95.78
 2019,CZ031,Jihočeský kraj,none,334,140,87,67,58.81
@@ -88,7 +88,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2019,CZ071,Olomoucký kraj,none,533,85,308,78,90.57
 2019,CZ072,Zlínský kraj,none,302,85,71,58,54.2
 2019,CZ080,Moravskoslezský kraj,none,788,382,190,165,67.37
-2019,CZ099,Neuvedeno / mimo ČR,partial,34,28,,9,35.45
+2019,CZ099,Neuvedeno,partial,34,28,,9,35.45
 2018,CZ010,Hlavní město Praha,none,472,210,207,152,68.18
 2018,CZ020,Středočeský kraj,none,863,493,262,175,93.07
 2018,CZ031,Jihočeský kraj,none,347,160,94,56,59.3
@@ -103,7 +103,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2018,CZ071,Olomoucký kraj,none,614,134,350,82,103.75
 2018,CZ072,Zlínský kraj,none,324,108,88,55,57.62
 2018,CZ080,Moravskoslezský kraj,none,924,348,224,141,78.3
-2018,CZ099,Neuvedeno / mimo ČR,partial,35,22,7,,28.88
+2018,CZ099,Neuvedeno,partial,35,22,7,,28.88
 2017,CZ010,Hlavní město Praha,none,566,234,280,196,81.92
 2017,CZ020,Středočeský kraj,none,1015,546,294,205,108.3
 2017,CZ031,Jihočeský kraj,none,416,167,130,71,70.56
@@ -118,7 +118,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2017,CZ071,Olomoucký kraj,none,895,244,476,81,150.12
 2017,CZ072,Zlínský kraj,none,448,156,138,66,78.6
 2017,CZ080,Moravskoslezský kraj,none,929,358,246,128,78.6
-2017,CZ099,Neuvedeno / mimo ČR,partial,38,20,13,,22.04
+2017,CZ099,Neuvedeno,partial,38,20,13,,22.04
 2016,CZ010,Hlavní město Praha,none,670,255,329,214,96.22
 2016,CZ020,Středočeský kraj,none,1104,578,323,224,116.16
 2016,CZ031,Jihočeský kraj,none,399,175,126,71,68.23
@@ -133,7 +133,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2016,CZ071,Olomoucký kraj,none,895,229,495,60,150.29
 2016,CZ072,Zlínský kraj,none,523,136,167,62,90.03
 2016,CZ080,Moravskoslezský kraj,none,1007,361,305,114,85.01
-2016,CZ099,Neuvedeno / mimo ČR,partial,37,24,,5,18.18
+2016,CZ099,Neuvedeno,partial,37,24,,5,18.18
 2015,CZ010,Hlavní město Praha,none,725,269,368,216,103.47
 2015,CZ020,Středočeský kraj,none,1180,572,366,203,125.08
 2015,CZ031,Jihočeský kraj,none,550,236,168,80,96.2
@@ -148,7 +148,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2015,CZ071,Olomoucký kraj,none,999,314,504,69,164.2
 2015,CZ072,Zlínský kraj,none,651,195,202,65,114.67
 2015,CZ080,Moravskoslezský kraj,none,1181,451,322,125,100.33
-2015,CZ099,Neuvedeno / mimo ČR,none,39,23,8,12,16.5
+2015,CZ099,Neuvedeno,none,39,23,8,12,16.5
 2014,CZ010,Hlavní město Praha,none,822,327,427,155,112.77
 2014,CZ020,Středočeský kraj,none,1295,623,394,221,135.39
 2014,CZ031,Jihočeský kraj,none,602,253,236,69,103.95
@@ -163,7 +163,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2014,CZ071,Olomoucký kraj,none,1078,318,505,59,174.49
 2014,CZ072,Zlínský kraj,none,733,215,212,52,129.14
 2014,CZ080,Moravskoslezský kraj,none,1258,532,361,126,105.41
-2014,CZ099,Neuvedeno / mimo ČR,partial,45,27,,,17.96
+2014,CZ099,Neuvedeno,partial,45,27,,,17.96
 2013,CZ010,Hlavní město Praha,none,969,357,505,182,133.64
 2013,CZ020,Středočeský kraj,none,1371,606,449,214,143.46
 2013,CZ031,Jihočeský kraj,none,696,291,245,78,118.51
@@ -178,7 +178,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2013,CZ071,Olomoucký kraj,none,932,339,370,65,150.96
 2013,CZ072,Zlínský kraj,none,839,264,246,55,151.5
 2013,CZ080,Moravskoslezský kraj,none,1374,640,416,103,116.34
-2013,CZ099,Neuvedeno / mimo ČR,none,53,40,6,12,19.31
+2013,CZ099,Neuvedeno,none,53,40,6,12,19.31
 2012,CZ010,Hlavní město Praha,none,1049,363,553,151,145.57
 2012,CZ020,Středočeský kraj,none,1313,531,461,195,140.88
 2012,CZ031,Jihočeský kraj,none,749,303,289,63,129.63
@@ -193,7 +193,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2012,CZ071,Olomoucký kraj,none,965,318,416,66,155.52
 2012,CZ072,Zlínský kraj,none,853,259,288,72,152.76
 2012,CZ080,Moravskoslezský kraj,none,1485,707,433,144,129.94
-2012,CZ099,Neuvedeno / mimo ČR,partial,34,18,11,,10.87
+2012,CZ099,Neuvedeno,partial,34,18,11,,10.87
 2011,CZ010,Hlavní město Praha,none,1249,434,600,161,174.13
 2011,CZ020,Středočeský kraj,none,1406,620,469,198,153.14
 2011,CZ031,Jihočeský kraj,none,791,321,327,62,137.4
@@ -208,7 +208,7 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2011,CZ071,Olomoucký kraj,none,1033,349,428,69,169.07
 2011,CZ072,Zlínský kraj,none,874,215,332,57,157.73
 2011,CZ080,Moravskoslezský kraj,none,1354,615,399,133,121.99
-2011,CZ099,Neuvedeno / mimo ČR,partial,19,14,,,5.59
+2011,CZ099,Neuvedeno,partial,19,14,,,5.59
 2010,CZ010,Hlavní město Praha,none,1294,460,674,179,182.36
 2010,CZ020,Středočeský kraj,none,1606,746,573,207,178.98
 2010,CZ031,Jihočeský kraj,none,871,336,345,57,156.46
@@ -223,4 +223,4 @@ year,region_code,region_name,suppression_flag,total_cases,urgent_cases,planned_c
 2010,CZ071,Olomoucký kraj,none,1132,377,462,88,187.39
 2010,CZ072,Zlínský kraj,none,849,233,290,45,155.47
 2010,CZ080,Moravskoslezský kraj,none,1578,608,509,146,144.85
-2010,CZ099,Neuvedeno / mimo ČR,partial,29,16,6,,8.03
+2010,CZ099,Neuvedeno,partial,29,16,6,,8.03

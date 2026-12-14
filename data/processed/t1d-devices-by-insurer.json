@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz",
-  "note": "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro skupinu 05 (bez neinzulinových infuzních pump a 0-Kč signálních kódů) napříč všemi 7 českými pojišťovnami. Úhrady i balení lze sčítat.",
+  "note": "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro skupinu 05 (bez neinzulinových infuzních pump a nulových signálních kódů) napříč všemi 7 českými pojišťovnami. Úhrady i balení lze sčítat.",
   "years": [
     2021,
     2022,

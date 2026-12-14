@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "note": "Tabulka t1d-ndr-by-region rozdělená na ženy a muže (NR-18-01, 2010–2025) s ochranou malých buněk (< 5) napříč tabulkami NDR a 95% Wilsonovými intervaly ze zveřejněných počtů.",
   "rows": [
@@ -804,7 +804,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "partial",
@@ -823,7 +823,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -842,7 +842,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -1659,7 +1659,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -1678,7 +1678,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -1697,7 +1697,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -2514,7 +2514,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -2533,7 +2533,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "primary",
@@ -2552,7 +2552,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "primary",
@@ -3369,7 +3369,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -3388,7 +3388,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "primary",
@@ -3407,7 +3407,7 @@
     {
       "year": 2025,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "primary",
@@ -4224,7 +4224,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "none",
@@ -4243,7 +4243,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -4262,7 +4262,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -5079,7 +5079,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "none",
@@ -5098,7 +5098,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -5117,7 +5117,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -5934,7 +5934,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -5953,7 +5953,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "primary",
@@ -5972,7 +5972,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "primary",
@@ -6789,7 +6789,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -6808,7 +6808,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "primary",
@@ -6827,7 +6827,7 @@
     {
       "year": 2024,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "primary",
@@ -7644,7 +7644,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "none",
@@ -7663,7 +7663,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -7682,7 +7682,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -8499,7 +8499,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "none",
@@ -8518,7 +8518,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -8537,7 +8537,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -9354,7 +9354,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -9373,7 +9373,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -9392,7 +9392,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -10209,7 +10209,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -10228,7 +10228,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -10247,7 +10247,7 @@
     {
       "year": 2023,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -11064,7 +11064,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "none",
@@ -11083,7 +11083,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -11102,7 +11102,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -11919,7 +11919,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "none",
@@ -11938,7 +11938,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -11957,7 +11957,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -12774,7 +12774,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -12793,7 +12793,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -12812,7 +12812,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -13629,7 +13629,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -13648,7 +13648,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -13667,7 +13667,7 @@
     {
       "year": 2022,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -14484,7 +14484,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "partial",
@@ -14503,7 +14503,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -14522,7 +14522,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -15339,7 +15339,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -15358,7 +15358,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -15377,7 +15377,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -16194,7 +16194,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -16213,7 +16213,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "primary",
@@ -16232,7 +16232,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "primary",
@@ -17049,7 +17049,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -17068,7 +17068,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -17087,7 +17087,7 @@
     {
       "year": 2021,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -17904,7 +17904,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "partial",
@@ -17923,7 +17923,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -17942,7 +17942,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -18759,7 +18759,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -18778,7 +18778,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -18797,7 +18797,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -19614,7 +19614,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -19633,7 +19633,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "primary",
@@ -19652,7 +19652,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "primary",
@@ -20469,7 +20469,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -20488,7 +20488,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "primary",
@@ -20507,7 +20507,7 @@
     {
       "year": 2020,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "primary",
@@ -21324,7 +21324,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "partial",
@@ -21343,7 +21343,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -21362,7 +21362,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -22179,7 +22179,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -22198,7 +22198,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -22217,7 +22217,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -23034,7 +23034,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -23053,7 +23053,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -23072,7 +23072,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -23889,7 +23889,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -23908,7 +23908,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -23927,7 +23927,7 @@
     {
       "year": 2019,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -24744,7 +24744,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "none",
@@ -24763,7 +24763,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -24782,7 +24782,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -25599,7 +25599,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -25618,7 +25618,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -25637,7 +25637,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -26454,7 +26454,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -26473,7 +26473,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -26492,7 +26492,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -27309,7 +27309,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -27328,7 +27328,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -27347,7 +27347,7 @@
     {
       "year": 2018,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -28164,7 +28164,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "partial",
@@ -28183,7 +28183,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -28202,7 +28202,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -29019,7 +29019,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -29038,7 +29038,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -29057,7 +29057,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -29874,7 +29874,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "none",
@@ -29893,7 +29893,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -29912,7 +29912,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -30729,7 +30729,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "none",
@@ -30748,7 +30748,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -30767,7 +30767,7 @@
     {
       "year": 2017,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -31584,7 +31584,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "partial",
@@ -31603,7 +31603,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -31622,7 +31622,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -32439,7 +32439,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -32458,7 +32458,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -32477,7 +32477,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -33294,7 +33294,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -33313,7 +33313,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -33332,7 +33332,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -34149,7 +34149,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -34168,7 +34168,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -34187,7 +34187,7 @@
     {
       "year": 2016,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -35004,7 +35004,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "partial",
@@ -35023,7 +35023,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -35042,7 +35042,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -35859,7 +35859,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -35878,7 +35878,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -35897,7 +35897,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -36714,7 +36714,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -36733,7 +36733,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -36752,7 +36752,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -37569,7 +37569,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -37588,7 +37588,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -37607,7 +37607,7 @@
     {
       "year": 2015,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -38424,7 +38424,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "partial",
@@ -38443,7 +38443,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "partial",
@@ -38462,7 +38462,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "partial",
@@ -39279,7 +39279,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "partial",
@@ -39298,7 +39298,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "partial",
@@ -39317,7 +39317,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "partial",
@@ -40134,7 +40134,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -40153,7 +40153,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -40172,7 +40172,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -40989,7 +40989,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -41008,7 +41008,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -41027,7 +41027,7 @@
     {
       "year": 2014,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -41844,7 +41844,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "none",
@@ -41863,7 +41863,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "none",
@@ -41882,7 +41882,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "none",
@@ -42699,7 +42699,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "none",
@@ -42718,7 +42718,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "none",
@@ -42737,7 +42737,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "none",
@@ -43554,7 +43554,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "partial",
@@ -43573,7 +43573,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "primary",
@@ -43592,7 +43592,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "primary",
@@ -44409,7 +44409,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "partial",
@@ -44428,7 +44428,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -44447,7 +44447,7 @@
     {
       "year": 2013,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -45264,7 +45264,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "none",
@@ -45283,7 +45283,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "none",
@@ -45302,7 +45302,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "none",
@@ -46119,7 +46119,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "none",
@@ -46138,7 +46138,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "none",
@@ -46157,7 +46157,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "none",
@@ -46974,7 +46974,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "none",
@@ -46993,7 +46993,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -47012,7 +47012,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -47829,7 +47829,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "none",
@@ -47848,7 +47848,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -47867,7 +47867,7 @@
     {
       "year": 2012,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -48684,7 +48684,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "none",
@@ -48703,7 +48703,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "none",
@@ -48722,7 +48722,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "none",
@@ -49539,7 +49539,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "none",
@@ -49558,7 +49558,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "none",
@@ -49577,7 +49577,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "none",
@@ -50394,7 +50394,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "none",
@@ -50413,7 +50413,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -50432,7 +50432,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -51249,7 +51249,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "none",
@@ -51268,7 +51268,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -51287,7 +51287,7 @@
     {
       "year": 2011,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",
@@ -52104,7 +52104,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "all",
       "suppression_flag": "none",
@@ -52123,7 +52123,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "male",
       "suppression_flag": "none",
@@ -52142,7 +52142,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_0_39",
       "sex": "female",
       "suppression_flag": "none",
@@ -52959,7 +52959,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "all",
       "suppression_flag": "none",
@@ -52978,7 +52978,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "male",
       "suppression_flag": "none",
@@ -52997,7 +52997,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "insulin_only_all",
       "sex": "female",
       "suppression_flag": "none",
@@ -53814,7 +53814,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "all",
       "suppression_flag": "none",
@@ -53833,7 +53833,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "male",
       "suppression_flag": "partial",
@@ -53852,7 +53852,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19",
       "sex": "female",
       "suppression_flag": "partial",
@@ -54669,7 +54669,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "all",
       "suppression_flag": "none",
@@ -54688,7 +54688,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "male",
       "suppression_flag": "partial",
@@ -54707,7 +54707,7 @@
     {
       "year": 2010,
       "region_code": "CZ099",
-      "region_name": "Neuvedeno / mimo ČR",
+      "region_name": "Neuvedeno",
       "cohort": "youth_0_19_insulin_only",
       "sex": "female",
       "suppression_flag": "partial",

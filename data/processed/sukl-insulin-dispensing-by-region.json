@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
   "sources": [
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2018.zip",
@@ -23,7 +23,7 @@
     "2023": 12,
     "2024": 12,
     "2025": 12,
-    "2026": 10
+    "2026": 11
   },
   "rows": [
     {
@@ -169074,6 +169074,1506 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 3649,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 18383,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 2448,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 2916,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 789,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 1195,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 1081,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 1159,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": 512,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 864,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 719,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 910,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 2379,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 756,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 1029,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "basal_glp1_combo",
+      "container": "pen",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 1626,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 9244,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 1621,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 545,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 472,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 371,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 189,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 375,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": 451,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 333,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 318,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 280,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 1243,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 928,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 697,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "cartridge",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 1421,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 59523,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 6086,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 5908,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 4510,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 3876,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 1566,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 5527,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": 1993,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 2702,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 2459,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 3006,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 6647,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 4559,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 3547,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "pen",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 7137,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 24851,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 7118,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 2005,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 1165,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 1799,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 652,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 1873,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": 941,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 1223,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 806,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 861,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 1962,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 1525,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 865,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "fast_acting",
+      "container": "vial",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 2056,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 189,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 13,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 6,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 11,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 23,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 7,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 11,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": null,
+      "suppression_flag": "primary"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": null,
+      "suppression_flag": "primary"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 5,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 10,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 39,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 21,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 20,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "cartridge",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 15,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 321,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 6,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 27,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 27,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 67,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 7,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 30,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": null,
+      "suppression_flag": "primary"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 6,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 21,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": null,
+      "suppression_flag": "primary"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 18,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 66,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 24,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "intermediate",
+      "container": "pen",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 16,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 2918,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 414,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 162,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 212,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 116,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 47,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 112,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": 213,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 135,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 132,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 78,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 497,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 189,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 222,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "cartridge",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 389,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 77416,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 8621,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 8366,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 5638,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 4721,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 1707,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 6997,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": 2660,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 4020,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 3972,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 4432,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 7792,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 4624,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 4955,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "long_acting",
+      "container": "pen",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 8911,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 886,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 28,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 41,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 31,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 19,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 5,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 60,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": 35,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 31,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 26,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 37,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 80,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 44,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 104,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "cartridge",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 345,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ",
+      "region_name": "Česko",
+      "packages": 17733,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ010",
+      "region_name": "Hlavní město Praha",
+      "packages": 723,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ020",
+      "region_name": "Středočeský kraj",
+      "packages": 1503,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ031",
+      "region_name": "Jihočeský kraj",
+      "packages": 771,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ032",
+      "region_name": "Plzeňský kraj",
+      "packages": 655,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ041",
+      "region_name": "Karlovarský kraj",
+      "packages": 438,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ042",
+      "region_name": "Ústecký kraj",
+      "packages": 2155,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ051",
+      "region_name": "Liberecký kraj",
+      "packages": 305,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ052",
+      "region_name": "Královéhradecký kraj",
+      "packages": 1658,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ053",
+      "region_name": "Pardubický kraj",
+      "packages": 1617,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ063",
+      "region_name": "Kraj Vysočina",
+      "packages": 411,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ064",
+      "region_name": "Jihomoravský kraj",
+      "packages": 2236,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ071",
+      "region_name": "Olomoucký kraj",
+      "packages": 736,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ072",
+      "region_name": "Zlínský kraj",
+      "packages": 1083,
+      "suppression_flag": "none"
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "insulin_group": "premixed",
+      "container": "pen",
+      "region_code": "CZ080",
+      "region_name": "Moravskoslezský kraj",
+      "packages": 3442,
       "suppression_flag": "none"
     }
   ]

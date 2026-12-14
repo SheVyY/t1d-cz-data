@@ -16904,3 +16904,153 @@ year,month,insulin_group,container,region_code,region_name,packages,suppression_
 2026,10,premixed,pen,CZ071,Olomoucký kraj,816,none
 2026,10,premixed,pen,CZ072,Zlínský kraj,1126,none
 2026,10,premixed,pen,CZ080,Moravskoslezský kraj,3649,none
+2026,11,basal_glp1_combo,pen,CZ,Česko,18383,none
+2026,11,basal_glp1_combo,pen,CZ010,Hlavní město Praha,2448,none
+2026,11,basal_glp1_combo,pen,CZ020,Středočeský kraj,2916,none
+2026,11,basal_glp1_combo,pen,CZ031,Jihočeský kraj,789,none
+2026,11,basal_glp1_combo,pen,CZ032,Plzeňský kraj,1195,none
+2026,11,basal_glp1_combo,pen,CZ041,Karlovarský kraj,1081,none
+2026,11,basal_glp1_combo,pen,CZ042,Ústecký kraj,1159,none
+2026,11,basal_glp1_combo,pen,CZ051,Liberecký kraj,512,none
+2026,11,basal_glp1_combo,pen,CZ052,Královéhradecký kraj,864,none
+2026,11,basal_glp1_combo,pen,CZ053,Pardubický kraj,719,none
+2026,11,basal_glp1_combo,pen,CZ063,Kraj Vysočina,910,none
+2026,11,basal_glp1_combo,pen,CZ064,Jihomoravský kraj,2379,none
+2026,11,basal_glp1_combo,pen,CZ071,Olomoucký kraj,756,none
+2026,11,basal_glp1_combo,pen,CZ072,Zlínský kraj,1029,none
+2026,11,basal_glp1_combo,pen,CZ080,Moravskoslezský kraj,1626,none
+2026,11,fast_acting,cartridge,CZ,Česko,9244,none
+2026,11,fast_acting,cartridge,CZ010,Hlavní město Praha,1621,none
+2026,11,fast_acting,cartridge,CZ020,Středočeský kraj,545,none
+2026,11,fast_acting,cartridge,CZ031,Jihočeský kraj,472,none
+2026,11,fast_acting,cartridge,CZ032,Plzeňský kraj,371,none
+2026,11,fast_acting,cartridge,CZ041,Karlovarský kraj,189,none
+2026,11,fast_acting,cartridge,CZ042,Ústecký kraj,375,none
+2026,11,fast_acting,cartridge,CZ051,Liberecký kraj,451,none
+2026,11,fast_acting,cartridge,CZ052,Královéhradecký kraj,333,none
+2026,11,fast_acting,cartridge,CZ053,Pardubický kraj,318,none
+2026,11,fast_acting,cartridge,CZ063,Kraj Vysočina,280,none
+2026,11,fast_acting,cartridge,CZ064,Jihomoravský kraj,1243,none
+2026,11,fast_acting,cartridge,CZ071,Olomoucký kraj,928,none
+2026,11,fast_acting,cartridge,CZ072,Zlínský kraj,697,none
+2026,11,fast_acting,cartridge,CZ080,Moravskoslezský kraj,1421,none
+2026,11,fast_acting,pen,CZ,Česko,59523,none
+2026,11,fast_acting,pen,CZ010,Hlavní město Praha,6086,none
+2026,11,fast_acting,pen,CZ020,Středočeský kraj,5908,none
+2026,11,fast_acting,pen,CZ031,Jihočeský kraj,4510,none
+2026,11,fast_acting,pen,CZ032,Plzeňský kraj,3876,none
+2026,11,fast_acting,pen,CZ041,Karlovarský kraj,1566,none
+2026,11,fast_acting,pen,CZ042,Ústecký kraj,5527,none
+2026,11,fast_acting,pen,CZ051,Liberecký kraj,1993,none
+2026,11,fast_acting,pen,CZ052,Královéhradecký kraj,2702,none
+2026,11,fast_acting,pen,CZ053,Pardubický kraj,2459,none
+2026,11,fast_acting,pen,CZ063,Kraj Vysočina,3006,none
+2026,11,fast_acting,pen,CZ064,Jihomoravský kraj,6647,none
+2026,11,fast_acting,pen,CZ071,Olomoucký kraj,4559,none
+2026,11,fast_acting,pen,CZ072,Zlínský kraj,3547,none
+2026,11,fast_acting,pen,CZ080,Moravskoslezský kraj,7137,none
+2026,11,fast_acting,vial,CZ,Česko,24851,none
+2026,11,fast_acting,vial,CZ010,Hlavní město Praha,7118,none
+2026,11,fast_acting,vial,CZ020,Středočeský kraj,2005,none
+2026,11,fast_acting,vial,CZ031,Jihočeský kraj,1165,none
+2026,11,fast_acting,vial,CZ032,Plzeňský kraj,1799,none
+2026,11,fast_acting,vial,CZ041,Karlovarský kraj,652,none
+2026,11,fast_acting,vial,CZ042,Ústecký kraj,1873,none
+2026,11,fast_acting,vial,CZ051,Liberecký kraj,941,none
+2026,11,fast_acting,vial,CZ052,Královéhradecký kraj,1223,none
+2026,11,fast_acting,vial,CZ053,Pardubický kraj,806,none
+2026,11,fast_acting,vial,CZ063,Kraj Vysočina,861,none
+2026,11,fast_acting,vial,CZ064,Jihomoravský kraj,1962,none
+2026,11,fast_acting,vial,CZ071,Olomoucký kraj,1525,none
+2026,11,fast_acting,vial,CZ072,Zlínský kraj,865,none
+2026,11,fast_acting,vial,CZ080,Moravskoslezský kraj,2056,none
+2026,11,intermediate,cartridge,CZ,Česko,189,none
+2026,11,intermediate,cartridge,CZ010,Hlavní město Praha,13,none
+2026,11,intermediate,cartridge,CZ020,Středočeský kraj,6,none
+2026,11,intermediate,cartridge,CZ031,Jihočeský kraj,11,none
+2026,11,intermediate,cartridge,CZ032,Plzeňský kraj,23,none
+2026,11,intermediate,cartridge,CZ041,Karlovarský kraj,7,none
+2026,11,intermediate,cartridge,CZ042,Ústecký kraj,11,none
+2026,11,intermediate,cartridge,CZ051,Liberecký kraj,,primary
+2026,11,intermediate,cartridge,CZ052,Královéhradecký kraj,,primary
+2026,11,intermediate,cartridge,CZ053,Pardubický kraj,5,none
+2026,11,intermediate,cartridge,CZ063,Kraj Vysočina,10,none
+2026,11,intermediate,cartridge,CZ064,Jihomoravský kraj,39,none
+2026,11,intermediate,cartridge,CZ071,Olomoucký kraj,21,none
+2026,11,intermediate,cartridge,CZ072,Zlínský kraj,20,none
+2026,11,intermediate,cartridge,CZ080,Moravskoslezský kraj,15,none
+2026,11,intermediate,pen,CZ,Česko,321,none
+2026,11,intermediate,pen,CZ010,Hlavní město Praha,6,none
+2026,11,intermediate,pen,CZ020,Středočeský kraj,27,none
+2026,11,intermediate,pen,CZ031,Jihočeský kraj,27,none
+2026,11,intermediate,pen,CZ032,Plzeňský kraj,67,none
+2026,11,intermediate,pen,CZ041,Karlovarský kraj,7,none
+2026,11,intermediate,pen,CZ042,Ústecký kraj,30,none
+2026,11,intermediate,pen,CZ051,Liberecký kraj,,primary
+2026,11,intermediate,pen,CZ052,Královéhradecký kraj,6,none
+2026,11,intermediate,pen,CZ053,Pardubický kraj,21,none
+2026,11,intermediate,pen,CZ063,Kraj Vysočina,,primary
+2026,11,intermediate,pen,CZ064,Jihomoravský kraj,18,none
+2026,11,intermediate,pen,CZ071,Olomoucký kraj,66,none
+2026,11,intermediate,pen,CZ072,Zlínský kraj,24,none
+2026,11,intermediate,pen,CZ080,Moravskoslezský kraj,16,none
+2026,11,long_acting,cartridge,CZ,Česko,2918,none
+2026,11,long_acting,cartridge,CZ010,Hlavní město Praha,414,none
+2026,11,long_acting,cartridge,CZ020,Středočeský kraj,162,none
+2026,11,long_acting,cartridge,CZ031,Jihočeský kraj,212,none
+2026,11,long_acting,cartridge,CZ032,Plzeňský kraj,116,none
+2026,11,long_acting,cartridge,CZ041,Karlovarský kraj,47,none
+2026,11,long_acting,cartridge,CZ042,Ústecký kraj,112,none
+2026,11,long_acting,cartridge,CZ051,Liberecký kraj,213,none
+2026,11,long_acting,cartridge,CZ052,Královéhradecký kraj,135,none
+2026,11,long_acting,cartridge,CZ053,Pardubický kraj,132,none
+2026,11,long_acting,cartridge,CZ063,Kraj Vysočina,78,none
+2026,11,long_acting,cartridge,CZ064,Jihomoravský kraj,497,none
+2026,11,long_acting,cartridge,CZ071,Olomoucký kraj,189,none
+2026,11,long_acting,cartridge,CZ072,Zlínský kraj,222,none
+2026,11,long_acting,cartridge,CZ080,Moravskoslezský kraj,389,none
+2026,11,long_acting,pen,CZ,Česko,77416,none
+2026,11,long_acting,pen,CZ010,Hlavní město Praha,8621,none
+2026,11,long_acting,pen,CZ020,Středočeský kraj,8366,none
+2026,11,long_acting,pen,CZ031,Jihočeský kraj,5638,none
+2026,11,long_acting,pen,CZ032,Plzeňský kraj,4721,none
+2026,11,long_acting,pen,CZ041,Karlovarský kraj,1707,none
+2026,11,long_acting,pen,CZ042,Ústecký kraj,6997,none
+2026,11,long_acting,pen,CZ051,Liberecký kraj,2660,none
+2026,11,long_acting,pen,CZ052,Královéhradecký kraj,4020,none
+2026,11,long_acting,pen,CZ053,Pardubický kraj,3972,none
+2026,11,long_acting,pen,CZ063,Kraj Vysočina,4432,none
+2026,11,long_acting,pen,CZ064,Jihomoravský kraj,7792,none
+2026,11,long_acting,pen,CZ071,Olomoucký kraj,4624,none
+2026,11,long_acting,pen,CZ072,Zlínský kraj,4955,none
+2026,11,long_acting,pen,CZ080,Moravskoslezský kraj,8911,none
+2026,11,premixed,cartridge,CZ,Česko,886,none
+2026,11,premixed,cartridge,CZ010,Hlavní město Praha,28,none
+2026,11,premixed,cartridge,CZ020,Středočeský kraj,41,none
+2026,11,premixed,cartridge,CZ031,Jihočeský kraj,31,none
+2026,11,premixed,cartridge,CZ032,Plzeňský kraj,19,none
+2026,11,premixed,cartridge,CZ041,Karlovarský kraj,5,none
+2026,11,premixed,cartridge,CZ042,Ústecký kraj,60,none
+2026,11,premixed,cartridge,CZ051,Liberecký kraj,35,none
+2026,11,premixed,cartridge,CZ052,Královéhradecký kraj,31,none
+2026,11,premixed,cartridge,CZ053,Pardubický kraj,26,none
+2026,11,premixed,cartridge,CZ063,Kraj Vysočina,37,none
+2026,11,premixed,cartridge,CZ064,Jihomoravský kraj,80,none
+2026,11,premixed,cartridge,CZ071,Olomoucký kraj,44,none
+2026,11,premixed,cartridge,CZ072,Zlínský kraj,104,none
+2026,11,premixed,cartridge,CZ080,Moravskoslezský kraj,345,none
+2026,11,premixed,pen,CZ,Česko,17733,none
+2026,11,premixed,pen,CZ010,Hlavní město Praha,723,none
+2026,11,premixed,pen,CZ020,Středočeský kraj,1503,none
+2026,11,premixed,pen,CZ031,Jihočeský kraj,771,none
+2026,11,premixed,pen,CZ032,Plzeňský kraj,655,none
+2026,11,premixed,pen,CZ041,Karlovarský kraj,438,none
+2026,11,premixed,pen,CZ042,Ústecký kraj,2155,none
+2026,11,premixed,pen,CZ051,Liberecký kraj,305,none
+2026,11,premixed,pen,CZ052,Královéhradecký kraj,1658,none
+2026,11,premixed,pen,CZ053,Pardubický kraj,1617,none
+2026,11,premixed,pen,CZ063,Kraj Vysočina,411,none
+2026,11,premixed,pen,CZ064,Jihomoravský kraj,2236,none
+2026,11,premixed,pen,CZ071,Olomoucký kraj,736,none
+2026,11,premixed,pen,CZ072,Zlínský kraj,1083,none
+2026,11,premixed,pen,CZ080,Moravskoslezský kraj,3442,none

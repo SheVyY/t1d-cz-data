@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-01T06:05:59.000Z",
+  "generatedAt": "2026-12-09T18:32:34.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "sources": [
-    "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
+    "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv"
   ],
   "note": "Standardizovaný poměr celkové úmrtnosti (SMR = O/E) přísné kohorty jen na inzulinu v NR-18-01 vůči úmrtnostním tabulkám ČSÚ OBY04BCR (qx, 2015–2025, prior_history_years >= 5, 95% Byar CI, < 5 SDC). Pozorovaná úmrtí z rok_umrti === rok jsou o 4,3–7,0 % nižší než NR-18-02; vymezení kohorty za celé období zvyšuje SMR v prvních letech, roky proto nesrovnávejte jako trend.",
   "rows": [
