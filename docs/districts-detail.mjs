@@ -176,7 +176,13 @@ export function renderDistrictDetailContent({
   copyBtn.type = "button";
   copyBtn.className = "district-action-btn";
   copyBtn.setAttribute("data-copy-district-link", row.district_code || "");
-  copyBtn.textContent = isEn ? "Copy link" : "Kopírovat odkaz";
+  copyBtn.textContent = isEn ? "Copy link" : "Zkopírovat odkaz";
+  copyBtn.setAttribute(
+    "aria-label",
+    isEn
+      ? `Copy link for ${row.district_name || row.district_code}`
+      : `Zkopírovat odkaz pro okres ${row.district_name || row.district_code}`
+  );
   copyBtn.addEventListener("click", () => {
     if (typeof onCopyLink === "function") onCopyLink(row.district_code, copyBtn);
   });

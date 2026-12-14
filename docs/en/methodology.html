@@ -1481,12 +1481,14 @@
 
     <main id="main" class="wrap">
       <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
-        <h2 id="katalog-heading">Interactive catalog of all 48 tables</h2>
-        <p class="section-intro">
-          Search all 48 published tables across 6 topic groups, preview the first rows in your
-          browser, open tables in Datasette Lite or DuckDB, and copy starter code (SQL, Python, R,
-          curl) with APA 7 and BibTeX citations.
-        </p>
+        <div id="data-catalog" class="catalog-head">
+          <h2 id="katalog-heading">Interactive catalog of all 48 tables</h2>
+          <p class="section-intro">
+            Search all 48 published tables across 6 topic groups, preview the first rows in your
+            browser, open tables in Datasette Lite or DuckDB, and copy starter code (SQL, Python, R,
+            curl) with APA 7 and BibTeX citations.
+          </p>
+        </div>
         <div
           class="filter-bar catalog-filter-bar"
           role="search"
@@ -1719,29 +1721,9 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 ><code>DATA_CARD.en.md</code></a
-              >.
+              >. Citation templates (CC BY 4.0, APA 7, BibTeX) are in <a href="#press">Press</a> or
+              via the “Cite dataset” button.
             </p>
-            <div class="cite-box">
-              <div class="cite-box-head">
-                <strong>Recommended citation (CC BY 4.0)</strong>
-                <button type="button" class="export-csv-btn" data-copy-target="#cite-full-text">
-                  Copy citation
-                </button>
-              </div>
-              <div id="cite-full-text">
-                <p>
-                  <strong>Short credit:</strong> Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed
-                  by t1d-cz-data (data.sjednickou.cz), CC BY 4.0.
-                </p>
-                <p>
-                  <strong>APA 7 (v1.0.0):</strong> Hozák, S. (2026).
-                  <em>t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia</em>
-                  (Version 1.0.0) [Data set]. https://data.sjednickou.cz/ (ÚZIS ČR, CZSO, VZP ČR,
-                  SÚKL). In research, also cite the primary extract and date from
-                  <code>provenance.json</code>.
-                </p>
-              </div>
-            </div>
           </div>
 
           <div id="chybejici">
@@ -1778,6 +1760,102 @@
             </ul>
           </div>
         </div>
+
+        <details class="tech-details" id="for-clinicians">
+          <summary>For clinicians &amp; researchers: quick guide and 6 clinical caveats</summary>
+          <div>
+            <p class="section-intro">
+              On-site orientation for diabetologists, pediatric diabetologists, diabetes nurses, and
+              researchers. A standalone single-page version mapped to Excel sheets and vector SVGs
+              lives in
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>for-clinicians.md</code> on GitHub&nbsp;↗</a
+              >.
+            </p>
+
+            <div class="editorial-pair">
+              <div>
+                <h3>Where to look by clinical question</h3>
+                <ul class="gaps-list">
+                  <li>
+                    <strong>T1D headcount (strict estimate 34,294 vs. mixed E10/E11):</strong>
+                    <a href="./#sekce-prevalence">prevalence definitions chart</a> and table
+                    <code>t1d-ndr-strict-insulin-only</code>.
+                  </li>
+                  <li>
+                    <strong>Sensors, pumps, age, and 77 districts:</strong>
+                    <a href="./#sekce-trendy">2010–2025 trends</a>,
+                    <a href="./#aid-vek-pohlavi">age &amp; sex uptake</a>, and
+                    <a href="./districts.html">district profiles with 95% CIs</a>.
+                  </li>
+                  <li>
+                    <strong>Age 14–25 transition and acute care:</strong>
+                    <a href="./#prechod">pediatric-to-adult transition</a>,
+                    <a href="./#sekce-dka">DKA hospitalizations (E10.1)</a>, and
+                    <a href="./#sekce-prevence">preventive screening</a>.
+                  </li>
+                  <li>
+                    <strong>2026 UHS caps, ePoukaz signal codes, and prior auth (RL):</strong>
+                    <a href="./devices.html#cgm-kalkulacka">annual CGM cap calculator</a> and Group
+                    05 catalog.
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3>Six clinical caveats for talks and papers</h3>
+                <ul class="gaps-list">
+                  <li>
+                    <strong>No clinical HbA1c or TIR values:</strong> ÚZIS registers cover 100% of
+                    statutory insurance claims, not lab outcomes or self-pay purchases.
+                    Cross-validation against pediatric ČENDA and adult DiaPanther lives in
+                    <a
+                      href="https://github.com/SheVyY/t1d-cz-data/blob/main/GAPS.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><code>GAPS.md</code></a
+                    >.
+                  </li>
+                  <li>
+                    <strong>NDR omits E10/E11 codes:</strong> the strict insulin-only history cohort
+                    since 2010 totals 34,294 people in 2025. It captures 97.2% of pediatric and
+                    82.8% of all pump users, excluding T1D with add-on metformin or GLP-1 RA.
+                  </li>
+                  <li>
+                    <strong>Primary diagnosis E10 is a lower bound:</strong> never sum unique
+                    patients across specialties or procedures in <code>NR-04-79</code> and
+                    <code>NR-04-77</code>. Ophthalmology (705) and clinical psychology (901) are
+                    conservative lower bounds.
+                  </li>
+                  <li>
+                    <strong>The AID proxy (pump + rtCGM) has two-sided bias:</strong> it includes
+                    non-looped pairs and mid-year switches. Conversely, it misses automated loops
+                    running on FreeStyle Libre 2 Plus (billed under FGM).
+                  </li>
+                  <li>
+                    <strong>Tubed vs. patch pumps and the 2026 break:</strong> tubed pumps bill
+                    every 48 months while patch pumps bill annually. From January 1, 2026,
+                    <a
+                      href="https://e-sbirka.gov.cz/sb/2025/288"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Act No. 288/2025 Sb.</a
+                    >
+                    expands sensors to adult T2D, breaking direct 2025–2026 comparisons.
+                  </li>
+                  <li>
+                    <strong>Small districts and no provider rankings:</strong> 30 of 77 districts
+                    have fewer than 50 youth aged 0–19, yielding 95% Wilson CIs of ±12 to ±21 pp for
+                    pumps. Registers omit FTE staffing and open clinic capacity.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
       </section>
 
       <section id="press" aria-labelledby="press-heading">
@@ -1817,12 +1895,7 @@
               </div>
             </div>
             <div class="tech-links">
-              <a class="dl-link" href="../../data/excel/t1d-cz-prehled.xlsx" download
-                >Excel Overview (20 sheets)</a
-              >
-              <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download
-                >Full Excel Workbook (51 sheets)</a
-              >
+              <a class="dl-link" href="#pro-analytiky">Excel &amp; downloads ↓</a>
               <a class="dl-link" href="./">Interactive &amp; SVG charts</a>
               <a
                 class="dl-link"

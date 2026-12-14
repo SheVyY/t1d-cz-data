@@ -1,5 +1,5 @@
-// Mobile-native (< 768px) vertical list views for VZP catalog, VZP changelog, and SHA-256
-// provenance, plus mobile segmented Catalog/Calculator pane switching.
+// Mobile/tablet (< 960px) vertical list views for VZP catalog, VZP changelog, and SHA-256
+// provenance, plus segmented Catalog/Calculator pane switching up to tablet portrait.
 export { renderDistrictMobileCards } from "./mobile-districts.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -349,7 +349,7 @@ export function initDevicesPaneSwitcher({ isEn = false, announceStatus } = {}) {
       btn.setAttribute("aria-selected", selected ? "true" : "false");
       btn.setAttribute("tabindex", selected ? "0" : "-1");
     }
-    if (scrollTop && window.matchMedia("(max-width: 767px)").matches) {
+    if (scrollTop && window.matchMedia("(max-width: 959px)").matches) {
       workspace.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (reveal) {
       revealTablist(tablist);

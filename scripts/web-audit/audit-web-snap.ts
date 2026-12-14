@@ -151,6 +151,7 @@ export type AuditSnap = {
   rexCols: number;
   editorialCols: number;
   devicesWorkspaceCols: number;
+  devicesPaneSwitchVisible: boolean;
 };
 
 /** Evaluates geometry, SVG legibility, sticky chrome, touch targets, and tab clipping on the active page. */
@@ -364,6 +365,7 @@ export function collectAuditSnap(page: AuditPage): Promise<AuditSnap> {
       rexCols: gridCols(".rex-grid"),
       editorialCols: gridCols(".editorial-pair"),
       devicesWorkspaceCols: gridCols(".devices-workspace"),
+      devicesPaneSwitchVisible: isVis(document.querySelector(".devices-pane-switch")),
     };
   })()`);
 }

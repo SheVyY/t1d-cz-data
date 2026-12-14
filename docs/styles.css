@@ -1204,72 +1204,7 @@ h3 {
   text-wrap: pretty;
 }
 
-/* Headline findings strip */
-section.findings-section {
-  padding: 28px 0 32px;
-}
-
-.findings-heading {
-  margin: 0 0 16px;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.32rem;
-  color: var(--ink);
-}
-
-.findings-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Two columns on a tablet squeezed each finding into 3-4 short lines. */
-@media (max-width: 900px) {
-  .findings-list {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .findings-list li {
-    max-width: 45.05em;
-  }
-}
-
-.findings-list li {
-  border-top: 1px solid var(--rule-strong);
-  padding-top: 14px;
-}
-
-.finding-kicker {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  margin-bottom: 4px;
-}
-
-.finding-num {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.finding-text {
-  display: block;
-  font-size: 14px;
-  line-height: 1.52;
-  color: var(--ink-secondary);
-  text-wrap: pretty;
-}
-
+/* Story panel jump links */
 .finding-jump {
   display: inline-block;
   margin-top: 6px;
@@ -1409,6 +1344,91 @@ section.findings-section {
     background: var(--page);
     padding-block: 8px;
   }
+}
+
+.catalog-head {
+  scroll-margin-top: 72px;
+}
+
+/* Collapsible jump index shown when a chart tab holds more than 6 charts */
+.chart-jump-index {
+  margin: 10px 0 4px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.chart-jump-index[hidden] {
+  display: none;
+}
+
+.chart-jump-index summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.chart-jump-index summary::-webkit-details-marker {
+  display: none;
+}
+
+.chart-jump-index summary::after {
+  content: "▾";
+  font-size: 12px;
+  color: var(--ink-muted);
+  transition: transform 140ms ease-out;
+}
+
+.chart-jump-index[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.chart-jump-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 8px 14px 12px;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 768px) {
+  .chart-jump-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chart-jump-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chart-jump-list a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chart-jump-num {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .category-tabs {
@@ -2025,6 +2045,7 @@ table {
 /* Hairline disclosures (<details> without filled callout boxes or native triangle) */
 details.method-note,
 details.tech-details {
+  scroll-margin-top: 72px;
   margin-top: 16px;
   padding: 0;
   background: transparent;
@@ -2669,7 +2690,9 @@ details.method-note .method-note-body li {
   box-shadow: 0 0 0 3px var(--accent-tint);
 }
 
-@media (max-width: 767px) {
+/* Keep the Catalog | Calculator pane switch through tablet portrait (768-959px)
+   so tablets do not drop the calculator below the entire VZP table. */
+@media (max-width: 959px) {
   .devices-pane-switch {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2708,8 +2731,19 @@ details.method-note .method-note-body li {
   }
   .devices-catalog-pane,
   .devices-calc-pane {
-    padding: 12px 0 24px;
+    padding: 16px 0 28px;
     border-bottom: 0;
+  }
+  .calc-signal-copy {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .devices-catalog-pane,
+  .devices-calc-pane {
+    padding: 12px 0 24px;
   }
   .devices-catalog-pane h2,
   .devices-calc-pane h2 {
@@ -2730,10 +2764,6 @@ details.method-note .method-note-body li {
   }
   .calc-panel.is-highlighted {
     box-shadow: none;
-  }
-  .calc-signal-copy {
-    min-height: 44px;
-    padding: 8px 12px;
   }
 }
 
@@ -2765,6 +2795,10 @@ details.method-note .method-note-body li {
 .calc-field-wide,
 #calc-tier-wrap {
   grid-column: 1 / -1;
+}
+
+.calc-field-compact {
+  justify-content: flex-end;
 }
 
 /* display: flex above would beat the hidden attribute, so the tier row never hid. */
@@ -2817,21 +2851,32 @@ details.method-note .method-note-body li {
     border-bottom: 0;
   }
   .devices-calc-pane .calc-panel {
-    padding: 18px 20px;
+    padding: 16px 18px;
   }
   .devices-calc-pane .calc-intro {
-    margin-bottom: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    margin-bottom: 10px;
   }
   .devices-calc-pane .calc-verdict {
+    padding: 8px 0;
+    font-size: 14.5px;
+  }
+  .devices-calc-pane .calc-signal {
     padding: 10px 0;
   }
   .devices-calc-pane .calc-results {
-    padding: 12px 0;
-    gap: 10px 14px;
+    padding: 10px 0;
+    gap: 10px 12px;
   }
-  /* At 340 px two fields per row and a title with its price on one line cut the device names short. */
+  .devices-calc-pane .calc-value {
+    font-size: 1.32rem;
+  }
+  /* Keep full-width selects on their own row while pairing short wear days + transmitter units. */
   .devices-calc-pane .calc-controls {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    margin-bottom: 12px;
   }
   .devices-calc-pane .cselect-trigger-label {
     flex-direction: column;
@@ -2904,9 +2949,28 @@ details.method-note .method-note-body li {
   color: var(--ink-secondary);
 }
 
+.calc-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.calc-share-row[hidden] {
+  display: none;
+}
+
+.calc-share-hint {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
 .calc-signal {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
 }
 
 .calc-signal[hidden] {
@@ -5161,7 +5225,6 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   section {
     padding: 28px 0;
   }
-  section.findings-section,
   section.story-section {
     padding: 20px 0 24px;
   }
@@ -6965,6 +7028,8 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   .row-calc-btn,
   .calc-signal-copy,
   .finding-jump,
+  .chart-jump-index summary,
+  .chart-jump-list a,
   .cselect-option,
   .cselect-search,
   .story-step-btn,
@@ -7036,6 +7101,7 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   .top-bar,
   .bottom-nav,
   .chart-stage,
+  .chart-jump-index,
   .chart-zoom-btn,
   .calc-panel,
   .rex-main-card,
@@ -7208,6 +7274,7 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   .chart-readout,
   .chart-views,
   .chart-tabs,
+  .chart-jump-index,
   .category-tabs,
   .filter-bar,
   .cite-btn,
@@ -7216,6 +7283,7 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   .export-csv-btn,
   .row-calc-btn,
   .calc-signal-copy,
+  .calc-share-row,
   .vzp-row-actions,
   .vzp-card-actions,
   .vzp-compare-actions {

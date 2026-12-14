@@ -48,8 +48,13 @@ test("the hero router offers the same places in Czech and English", async () => 
   };
   const cs = await routerHashes("docs/index.html");
   const en = await routerHashes("docs/en/index.html");
-  // The methodology anchors have language-specific ids; every chart anchor is shared.
-  const localized = new Map([["pro-media", "press"]]);
+  // The methodology anchors and subpage filenames have language-specific names; chart anchors are shared.
+  const localized = new Map([
+    ["okresy.html", "districts.html"],
+    ["pro-media", "press"],
+    ["pro-lekare", "for-clinicians"],
+    ["katalog-dat", "data-catalog"],
+  ]);
   assert.equal(cs.length, en.length);
   assert.deepEqual(
     cs.map((h) => localized.get(h) ?? h),

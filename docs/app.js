@@ -76,7 +76,15 @@ import {
   renderVzpMobileCards,
   revealTablist,
 } from "./mobile-views.mjs";
-import { replacePageUrl } from "./page-url.mjs";
+import {
+  buildCalculatorShareUrl,
+  buildDistrictShareUrl,
+  decodeDeviceFilterUrlParams,
+  decodeDistrictUrlParams,
+  encodeDeviceFilterUrlParams,
+  encodeDistrictUrlParams,
+  replacePageUrl,
+} from "./page-url.mjs";
 import { initPrintChrome } from "./print-chrome.mjs";
 import { openDistrictPrintProfile } from "./print-profile.mjs";
 import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
@@ -474,11 +482,56 @@ function settleOnTarget(target) {
     });
 }
 
+function syncChartJumpIndex(visibleSections) {
+  const detailsEl = document.getElementById("chart-jump-index");
+  const summaryEl = document.getElementById("chart-jump-summary");
+  const listEl = document.getElementById("chart-jump-list");
+  if (!detailsEl || !summaryEl || !listEl) return;
+  if (visibleSections.length <= 6) {
+    detailsEl.hidden = true;
+    detailsEl.open = false;
+    listEl.replaceChildren();
+    return;
+  }
+  summaryEl.textContent = IS_EN
+    ? `Charts in this view (${visibleSections.length})`
+    : `Seznam grafů v této sekci (${visibleSections.length})`;
+  const frag = document.createDocumentFragment();
+  for (const sec of visibleSections) {
+    const safeId = /^[a-z0-9-]+$/i.test(sec.id || "") ? sec.id : "";
+    if (!safeId) continue;
+    const h2 = sec.querySelector(".chart-article h2");
+    const figNum = sec.querySelector(".chart-fig-num");
+    const titleText = (h2?.textContent || "").replace(/\s+/g, " ").trim();
+    if (!titleText) continue;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `#${safeId}`;
+    if (figNum && figNum.textContent) {
+      const numSpan = document.createElement("span");
+      numSpan.className = "chart-jump-num";
+      numSpan.textContent = figNum.textContent.trim();
+      a.appendChild(numSpan);
+    }
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "chart-jump-title";
+    titleSpan.textContent = titleText;
+    a.appendChild(titleSpan);
+    a.addEventListener("click", () => {
+      detailsEl.open = false;
+    });
+    li.appendChild(a);
+    frag.appendChild(li);
+  }
+  listEl.replaceChildren(frag);
+  detailsEl.hidden = listEl.childNodes.length <= 6;
+}
+
 function applyChartGroup(group, opts = {}) {
   const safeGroup = VALID_CHART_GROUPS.has(group) ? group : "featured";
   activeChartGroup = safeGroup;
   let activeTabLabel = "";
-  let visibleCount = 0;
+  const visibleSections = [];
   for (const tab of document.querySelectorAll(".chart-tab[data-chart-group]")) {
     const selected = tab.getAttribute("data-chart-group") === safeGroup;
     tab.setAttribute("aria-selected", selected ? "true" : "false");
@@ -491,8 +544,10 @@ function applyChartGroup(group, opts = {}) {
       safeGroup === "all" ||
       (safeGroup === "featured" ? sec.hasAttribute("data-featured") : secGroup === safeGroup);
     sec.hidden = !show;
-    if (show) visibleCount += 1;
+    if (show) visibleSections.push(sec);
   }
+  const visibleCount = visibleSections.length;
+  syncChartJumpIndex(visibleSections);
   const mounts = [];
   for (const [el, specUrl, chartGroup] of charts) {
     if (isChartVisibleForGroup(el, chartGroup, safeGroup)) {
@@ -900,7 +955,7 @@ function selectSensorInCalculator(vzpCode) {
     sensorSelect.value = vzpCode;
     sensorSelect.dispatchEvent(new Event("change"));
   }
-  if (devicesPane && window.matchMedia("(max-width: 767px)").matches) {
+  if (devicesPane && window.matchMedia("(max-width: 959px)").matches) {
     devicesPane.setPane("calculator", { announce: true, scrollTop: true });
   } else if (calcPanel) {
     const rect = calcPanel.getBoundingClientRect();
@@ -1257,6 +1312,11 @@ function selectVzpCategory(cat, opts = {}) {
   }
   if (vzpCategorySelect) vzpCategorySelect.value = cat;
   renderVzpRows();
+  if (opts.syncUrl) {
+    replacePageUrl((params) =>
+      encodeDeviceFilterUrlParams(params, { category: cat, locale: LOCALE })
+    );
+  }
   if (opts.reveal) revealTablist(document.querySelector(".category-tabs"));
   if (opts.announce) {
     const noun = VZP_CATEGORY_NOUNS[cat] || cat;
@@ -1270,6 +1330,7 @@ if (vzpTabButtons.length > 0) {
       selectVzpCategory(tab.getAttribute("data-vzp-category") || "cgm_sensor", {
         announce: true,
         reveal: true,
+        syncUrl: true,
       });
     });
     tab.addEventListener("keydown", (e) => {
@@ -1285,13 +1346,16 @@ if (vzpTabButtons.length > 0) {
       selectVzpCategory(nextTab.getAttribute("data-vzp-category") || "cgm_sensor", {
         announce: true,
         reveal: true,
+        syncUrl: true,
       });
       nextTab.focus({ preventScroll: true });
     });
   });
 }
 if (vzpCategorySelect) {
-  vzpCategorySelect.addEventListener("change", () => selectVzpCategory(vzpCategorySelect.value));
+  vzpCategorySelect.addEventListener("change", () =>
+    selectVzpCategory(vzpCategorySelect.value, { syncUrl: true })
+  );
 }
 if (searchInput) searchInput.addEventListener("input", renderVzpRows);
 if (zeroCheckbox) zeroCheckbox.addEventListener("change", renderVzpRows);
@@ -1391,14 +1455,14 @@ function populateCgmCalculator() {
     }
     sensorSelect.appendChild(optgroup);
   }
-  // Honor ?senzor= / ?sensor= deep-link; otherwise the placeholder stays selected.
-  const urlParams = new URLSearchParams(window.location.search);
-  const requestedSensor = (urlParams.get("senzor") || urlParams.get("sensor") || "").trim();
-  const hasRequestedSensor =
-    requestedSensor && sensors.some(({ row: s }) => s.vzp_code === requestedSensor);
-  if (hasRequestedSensor) {
-    sensorSelect.value = requestedSensor;
-    if (devicesPane && window.matchMedia("(max-width: 767px)").matches) {
+  // Honor ?senzor= / ?sensor= & ?indikace= / ?indication= deep-links; otherwise the placeholder stays selected.
+  const validSensorCodes = new Set(sensors.map(({ row: s }) => s.vzp_code));
+  const urlCalc = decodeDeviceFilterUrlParams(window.location.search, {
+    validSensors: validSensorCodes,
+  });
+  if (urlCalc.sensor) {
+    sensorSelect.value = urlCalc.sensor;
+    if (devicesPane && window.matchMedia("(max-width: 959px)").matches) {
       devicesPane.setPane("calculator", { announce: false, scrollTop: false });
     }
   } else {
@@ -1471,7 +1535,7 @@ function populateCgmCalculator() {
   };
   const tierEl = document.getElementById("calc-tier");
   let activeIndicationGroup = "";
-  const syncIndicationOptions = () => {
+  const syncIndicationOptions = (preferredIndication = "") => {
     if (!tierEl) return;
     const chosen = sensors.find(({ row: s }) => s.vzp_code === sensorSelect.value)?.row;
     const uhs = String(chosen?.reimbursement_group || "");
@@ -1480,8 +1544,7 @@ function populateCgmCalculator() {
       activeIndicationGroup = "";
       return;
     }
-    if (activeIndicationGroup === uhs) return;
-    const prevValue = tierEl.value || "standard";
+    const prevValue = preferredIndication || tierEl.value || "standard";
     const mapped = resolveCgmSignalCode({
       uhsGroup: uhs,
       indication: prevValue,
@@ -1489,6 +1552,13 @@ function populateCgmCalculator() {
       locale: LOCALE,
     });
     const nextValue = mapped ? mapped.indication : options[0].value;
+    if (activeIndicationGroup === uhs) {
+      if (preferredIndication && tierEl.value !== nextValue) {
+        tierEl.value = nextValue;
+        syncCustomSelect(tierEl);
+      }
+      return;
+    }
     tierEl.replaceChildren();
     for (const item of options) {
       const opt = document.createElement("option");
@@ -1500,23 +1570,28 @@ function populateCgmCalculator() {
     activeIndicationGroup = uhs;
     syncCustomSelect(tierEl);
   };
-  const syncSensorUrl = (code) => {
-    if (!code) return;
-    replacePageUrl((params) => {
-      params.set(IS_EN ? "sensor" : "senzor", code);
-      params.delete(IS_EN ? "senzor" : "sensor");
-    });
+  const syncCalculatorUrl = () => {
+    const code = sensorSelect.value;
+    const ind = tierEl ? tierEl.value : "standard";
+    replacePageUrl((params) =>
+      encodeDeviceFilterUrlParams(params, {
+        sensor: code,
+        indication: ind,
+        locale: LOCALE,
+        validSensors: validSensorCodes,
+      })
+    );
   };
   syncCustomSelect(sensorSelect);
   syncCompatibleTransmitters();
   syncDefaultWear();
-  syncIndicationOptions();
+  syncIndicationOptions(urlCalc.indication);
   sensorSelect.addEventListener("change", () => {
     syncCustomSelect(sensorSelect);
     syncCompatibleTransmitters();
     syncDefaultWear();
     syncIndicationOptions();
-    syncSensorUrl(sensorSelect.value);
+    syncCalculatorUrl();
     renderCgmCalculator();
   });
   txSelect.addEventListener("change", () => {
@@ -1537,6 +1612,7 @@ function populateCgmCalculator() {
   if (tierEl)
     tierEl.addEventListener("change", () => {
       syncCustomSelect(tierEl);
+      syncCalculatorUrl();
       renderCgmCalculator();
     });
 
@@ -1545,49 +1621,83 @@ function populateCgmCalculator() {
     signalCopyBtn.addEventListener("click", () => {
       const code = signalCopyBtn.getAttribute("data-signal-code") || "";
       if (!isValidVzpCode(code)) return;
-      const baseLabel = IS_EN ? "Copy code" : "Zkopírovat kód";
-      const onCopied = () => {
-        if (signalCopyResetTimer) clearTimeout(signalCopyResetTimer);
-        signalCopyBtn.textContent = IS_EN ? "Copied" : "Zkopírováno";
-        announceStatus(
-          IS_EN
-            ? `Signal code ${code} copied to clipboard.`
-            : `Signální kód ${code} zkopírován do schránky.`
-        );
-        signalCopyResetTimer = setTimeout(() => {
-          signalCopyBtn.textContent = baseLabel;
-          signalCopyResetTimer = null;
-        }, 1600);
-      };
-      const tryLegacyCopy = () => {
-        let ok = false;
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = code;
-          ta.setAttribute("readonly", "");
-          ta.className = "sr-only";
-          document.body.appendChild(ta);
-          ta.select();
-          ok = typeof document.execCommand === "function" && document.execCommand("copy");
-          ta.remove();
-        } catch {
-          ok = false;
-        }
-        if (ok) onCopied();
-        else window.prompt(IS_EN ? "Copy signal code:" : "Zkopírujte signální kód:", code);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(onCopied, tryLegacyCopy);
-      } else {
-        tryLegacyCopy();
-      }
+      copyTextWithFallback(code, {
+        btnEl: signalCopyBtn,
+        baseLabel: IS_EN ? "Copy code" : "Zkopírovat kód",
+        statusMsg: IS_EN
+          ? `Signal code ${code} copied to clipboard.`
+          : `Signální kód ${code} zkopírován do schránky.`,
+        promptLabel: IS_EN ? "Copy signal code:" : "Zkopírujte signální kód:",
+        timerRef: signalCopyTimerRef,
+      });
+    });
+  }
+
+  const calcCopyLinkBtn = document.getElementById("calc-copy-link");
+  if (calcCopyLinkBtn) {
+    calcCopyLinkBtn.addEventListener("click", () => {
+      const code = sensorSelect.value;
+      if (!isValidVzpCode(code)) return;
+      const ind = tierEl ? tierEl.value : "standard";
+      const urlText = buildCalculatorShareUrl(window.location.href, {
+        sensor: code,
+        indication: ind,
+        category: getActiveVzpCategory(),
+        locale: LOCALE,
+        validSensors: validSensorCodes,
+      });
+      copyTextWithFallback(urlText, {
+        btnEl: calcCopyLinkBtn,
+        baseLabel: IS_EN ? "Copy link" : "Zkopírovat odkaz",
+        statusMsg: IS_EN
+          ? `Shareable calculator link for VZP code ${code} copied.`
+          : `Odkaz na výpočet pro kód VZP ${code} zkopírován do schránky.`,
+        promptLabel: IS_EN ? "Copy calculator link:" : "Zkopírujte odkaz na výpočet:",
+        timerRef: calcLinkCopyTimerRef,
+      });
     });
   }
 
   renderCgmCalculator();
 }
 
-let signalCopyResetTimer = null;
+const signalCopyTimerRef = { id: null };
+const calcLinkCopyTimerRef = { id: null };
+const districtCopyLinkTimerRef = { id: null };
+
+function copyTextWithFallback(value, { btnEl, baseLabel, statusMsg, promptLabel, timerRef }) {
+  const onCopied = () => {
+    if (timerRef.id) clearTimeout(timerRef.id);
+    if (btnEl) btnEl.textContent = IS_EN ? "Copied" : "Zkopírováno";
+    announceStatus(statusMsg);
+    timerRef.id = setTimeout(() => {
+      if (btnEl) btnEl.textContent = baseLabel;
+      timerRef.id = null;
+    }, 1600);
+  };
+  const tryLegacyCopy = () => {
+    let ok = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.className = "sr-only";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = typeof document.execCommand === "function" && document.execCommand("copy");
+      ta.remove();
+    } catch {
+      ok = false;
+    }
+    if (ok) onCopied();
+    else window.prompt(promptLabel, value);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(value).then(onCopied, tryLegacyCopy);
+  } else {
+    tryLegacyCopy();
+  }
+}
 
 // Before a sensor is chosen the panel shows dashes and one hint, never a stale result.
 function renderCgmCalculatorEmpty(tierWrap) {
@@ -1602,6 +1712,8 @@ function renderCgmCalculatorEmpty(tierWrap) {
   if (tierWrap) tierWrap.hidden = true;
   const signalEl = document.getElementById("calc-signal");
   if (signalEl) signalEl.hidden = true;
+  const shareRow = document.getElementById("calc-share-row");
+  if (shareRow) shareRow.hidden = true;
   const verdictEl = document.getElementById("calc-verdict");
   if (verdictEl) {
     verdictEl.classList.remove("is-warn");
@@ -1734,6 +1846,17 @@ function renderCgmCalculator() {
         : `všechna potřebná balení se vejdou do ročního limitu${monthlyNote}`
   );
 
+  const shareRow = document.getElementById("calc-share-row");
+  if (shareRow) shareRow.hidden = false;
+  const calcCopyBtn = document.getElementById("calc-copy-link");
+  if (calcCopyBtn) {
+    if (calcLinkCopyTimerRef.id) {
+      clearTimeout(calcLinkCopyTimerRef.id);
+      calcLinkCopyTimerRef.id = null;
+    }
+    calcCopyBtn.textContent = IS_EN ? "Copy link" : "Zkopírovat odkaz";
+  }
+
   const signalEl = document.getElementById("calc-signal");
   if (signalEl) {
     if (!signal) {
@@ -1754,9 +1877,9 @@ function renderCgmCalculator() {
       }
       const copyBtn = document.getElementById("calc-signal-copy");
       if (copyBtn) {
-        if (signalCopyResetTimer) {
-          clearTimeout(signalCopyResetTimer);
-          signalCopyResetTimer = null;
+        if (signalCopyTimerRef.id) {
+          clearTimeout(signalCopyTimerRef.id);
+          signalCopyTimerRef.id = null;
         }
         copyBtn.setAttribute("data-signal-code", signal.code);
         copyBtn.textContent = IS_EN ? "Copy code" : "Zkopírovat kód";
@@ -1825,10 +1948,12 @@ if (
         console.error(err);
       }
       const validCodes = new Set(allVzpRows.map((r) => r.vzp_code).filter(Boolean));
-      const urlDev = parseDeviceUrlState(new URLSearchParams(window.location.search), validCodes);
+      const searchParams = new URLSearchParams(window.location.search);
+      const urlDev = parseDeviceUrlState(searchParams, validCodes);
+      const urlFilters = decodeDeviceFilterUrlParams(searchParams, { validSensors: validCodes });
       vzpFocusedCode = urlDev.focusedCode;
       vzpCompareCodes = urlDev.compareCodes;
-      let targetCat = urlDev.category;
+      let targetCat = urlFilters.category || urlDev.category;
       if (!targetCat && vzpFocusedCode) {
         const matchedDev = allVzpRows.find((r) => r.vzp_code === vzpFocusedCode);
         if (
@@ -1892,14 +2017,13 @@ let districtViewMode = window.matchMedia("(min-width: 768px) and (max-width: 119
   ? "detail"
   : "table";
 
-// Search, region and sort live in the address so a shared or reloaded link shows the same list (#67).
-function syncDistrictListUrl({ query, region }) {
+// Search, region, cohort and sort live in the address so a shared or reloaded link shows the same list (#67, #126).
+function syncDistrictListUrl({ query, region, cohort }) {
   replacePageUrl((params) => {
     const q = query.trim();
     if (q) params.set("hledat", q);
     else params.delete("hledat");
-    if (region) params.set("kraj", region);
-    else params.delete("kraj");
+    encodeDistrictUrlParams(params, { region, cohort, locale: LOCALE });
     const sort = serializeDistrictSort(districtSort);
     if (sort) params.set("razeni", sort);
     else params.delete("razeni");
@@ -1908,11 +2032,11 @@ function syncDistrictListUrl({ query, region }) {
 
 function syncDistrictUrl(code) {
   replacePageUrl((params) => {
-    const key = IS_EN ? "district" : "okres";
-    const other = IS_EN ? "okres" : "district";
-    if (code) params.set(key, code);
-    else params.delete(key);
-    params.delete(other);
+    encodeDistrictUrlParams(params, {
+      district: code,
+      cohort: getActiveDistrictCohort(),
+      locale: LOCALE,
+    });
   });
 }
 
@@ -1941,29 +2065,22 @@ function setDistrictViewMode(mode, { announce = false } = {}) {
 
 function copyDistrictShareLink(code, btnEl) {
   if (!code) return;
-  const u = new URL(window.location.href);
-  u.searchParams.set(IS_EN ? "district" : "okres", code);
-  u.searchParams.delete(IS_EN ? "okres" : "district");
-  const urlText = u.toString();
-  const orig = btnEl ? btnEl.textContent : "";
-  const done = () => {
-    if (btnEl) {
-      btnEl.textContent = IS_EN ? "Copied" : "Zkopírováno";
-      setTimeout(() => {
-        btnEl.textContent = orig;
-      }, 1600);
-    }
-    announceStatus(
-      IS_EN ? `Link to district ${code} copied.` : `Odkaz na okres ${code} zkopírován do schránky.`
-    );
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(urlText).then(done, () => {
-      window.prompt(IS_EN ? "Copy district link:" : "Zkopírujte odkaz na okres:", urlText);
-    });
-  } else {
-    window.prompt(IS_EN ? "Copy district link:" : "Zkopírujte odkaz na okres:", urlText);
-  }
+  const regionEl = document.getElementById("district-region");
+  const urlText = buildDistrictShareUrl(window.location.href, {
+    district: code,
+    cohort: getActiveDistrictCohort(),
+    region: regionEl && regionEl.value ? regionEl.value : "",
+    locale: LOCALE,
+  });
+  copyTextWithFallback(urlText, {
+    btnEl,
+    baseLabel: IS_EN ? "Copy link" : "Zkopírovat odkaz",
+    statusMsg: IS_EN
+      ? `Link to district ${code} copied.`
+      : `Odkaz na okres ${code} zkopírován do schránky.`,
+    promptLabel: IS_EN ? "Copy district link:" : "Zkopírujte odkaz na okres:",
+    timerRef: districtCopyLinkTimerRef,
+  });
 }
 
 // The cohort is a two-option radio switch (#district-cohort fieldset), not a select.
@@ -2147,7 +2264,7 @@ function renderDistrictRows() {
     sortSelect.value = sortValue;
     syncCustomSelect(sortSelect);
   }
-  syncDistrictListUrl({ query, region });
+  syncDistrictListUrl({ query, region, cohort });
 
   const districtResetBtn = document.getElementById("district-reset-filters");
   if (districtResetBtn) {
@@ -2420,21 +2537,31 @@ if (document.getElementById("district-body")) {
       }
 
       const params = new URLSearchParams(window.location.search);
+      const validDistrictCodes = new Set(
+        allDistrictRows.map((r) => String(r.district_code || "").toUpperCase()).filter(Boolean)
+      );
+      const validRegionCodes = new Set(
+        allDistrictRows.map((r) => String(r.region_code || "").toUpperCase()).filter(Boolean)
+      );
+      const urlDistrictState = decodeDistrictUrlParams(params, {
+        validDistricts: validDistrictCodes,
+        validRegions: validRegionCodes,
+      });
       const urlQuery = (params.get("hledat") || "").trim();
       if (urlQuery && districtSearchInput) districtSearchInput.value = urlQuery.slice(0, 80);
-      const urlRegion = params.get("kraj") || "";
-      if (
-        urlRegion &&
-        districtRegionSelect &&
-        [...districtRegionSelect.options].some((o) => o.value === urlRegion)
-      ) {
-        districtRegionSelect.value = urlRegion;
+      if (urlDistrictState.region && districtRegionSelect) {
+        districtRegionSelect.value = urlDistrictState.region;
         syncCustomSelect(districtRegionSelect);
       }
+      const cohortRadio = document.querySelector(
+        `input[name="district-cohort"][value="${urlDistrictState.cohort}"]`
+      );
+      if (cohortRadio) cohortRadio.checked = true;
       districtSort = parseDistrictSort(params.get("razeni"));
-      const rawOkres = (params.get("okres") || params.get("district") || "").trim().toUpperCase();
-      const matched = rawOkres
-        ? allDistrictRows.find((r) => String(r.district_code || "").toUpperCase() === rawOkres)
+      const matched = urlDistrictState.district
+        ? allDistrictRows.find(
+            (r) => String(r.district_code || "").toUpperCase() === urlDistrictState.district
+          )
         : null;
       if (matched) {
         selectedDistrictCode = matched.district_code;

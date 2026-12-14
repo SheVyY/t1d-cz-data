@@ -24,20 +24,281 @@ const LANG_PARAM_PAIRS = [
   ["tabulka", "table"],
   ["sekce", "section"],
   ["okres", "district"],
+  ["skupina", "cohort"],
+  ["kraj", "region"],
   ["senzor", "sensor"],
+  ["indikace", "indication"],
+  ["kategorie", "category"],
+  ["kod", "code"],
+  ["srovnat", "compare"],
+  ["kat", "cat"],
 ];
 
 // Query parameters that share the same key in Czech and English routes.
 const SHARED_LANG_PARAMS = new Set([
   "group",
   "hledat",
-  "kraj",
   "kraje",
   "pohled",
   "razeni",
   "rok",
   "ukazatel",
 ]);
+
+// Strict allowlists for shareable filter query parameters (#126).
+const LAU1_CODE_RE = /^CZ0[1-8]\d[0-9A-C]$/;
+const VZP_CODE_RE = /^\d{7}$/;
+const DEFAULT_DISTRICT_COHORT = "youth_0_19_insulin_only";
+
+const ALLOWED_REGION_CODES = new Set([
+  "CZ010",
+  "CZ020",
+  "CZ031",
+  "CZ032",
+  "CZ041",
+  "CZ042",
+  "CZ051",
+  "CZ052",
+  "CZ053",
+  "CZ063",
+  "CZ064",
+  "CZ071",
+  "CZ072",
+  "CZ080",
+]);
+
+const DISTRICT_COHORT_ALIASES = new Map([
+  ["youth_0_19_insulin_only", "youth_0_19_insulin_only"],
+  ["0-19", "youth_0_19_insulin_only"],
+  ["youth", "youth_0_19_insulin_only"],
+  ["insulin_only_all", "insulin_only_all"],
+  ["vse", "insulin_only_all"],
+  ["all", "insulin_only_all"],
+]);
+
+const ALLOWED_DEVICE_INDICATIONS = new Set([
+  "standard",
+  "dm1_child_pregnant",
+  "transplant",
+  "non_dm1_child_pregnant",
+  "lower_11_14",
+  "continuation",
+]);
+
+const ALLOWED_DEVICE_CATEGORIES = new Set([
+  "cgm_sensor",
+  "cgm_transmitter_receiver",
+  "insulin_pump",
+]);
+
+function toSearchParams(input) {
+  if (input instanceof URLSearchParams) return input;
+  return new URLSearchParams(String(input || ""));
+}
+
+function pickAllowed(params, keys, normalize, isAllowed) {
+  for (const key of keys) {
+    const raw = params.get(key);
+    if (raw === null) continue;
+    const val = normalize(raw);
+    if (val && isAllowed(val)) return val;
+  }
+  return "";
+}
+
+/** Decodes and strictly whitelists district explorer query params (?okres/?district, ?skupina/?cohort, ?kraj/?region). */
+export function decodeDistrictUrlParams(
+  searchOrParams,
+  { validDistricts = null, validRegions = ALLOWED_REGION_CODES } = {}
+) {
+  const params = toSearchParams(searchOrParams);
+  const district = pickAllowed(
+    params,
+    ["okres", "district"],
+    (v) => v.trim().toUpperCase(),
+    (v) => LAU1_CODE_RE.test(v) && (!validDistricts || validDistricts.has(v))
+  );
+  const rawCohort = pickAllowed(
+    params,
+    ["skupina", "cohort"],
+    (v) => v.trim().toLowerCase(),
+    (v) => DISTRICT_COHORT_ALIASES.has(v)
+  );
+  const cohort = DISTRICT_COHORT_ALIASES.get(rawCohort) || DEFAULT_DISTRICT_COHORT;
+  const allowedRegions = validRegions || ALLOWED_REGION_CODES;
+  const region = pickAllowed(
+    params,
+    ["kraj", "region"],
+    (v) => v.trim().toUpperCase(),
+    (v) => allowedRegions.has(v)
+  );
+  return { district, cohort, region };
+}
+
+/** Encodes validated district filter state into URLSearchParams in place (omitting default cohort unless requested). */
+export function encodeDistrictUrlParams(
+  params,
+  {
+    district,
+    cohort,
+    region,
+    locale = "cs",
+    validDistricts = null,
+    validRegions = ALLOWED_REGION_CODES,
+    includeDefaultCohort = false,
+  } = {}
+) {
+  const isEn = locale === "en";
+  if (district !== undefined) {
+    const key = isEn ? "district" : "okres";
+    const other = isEn ? "okres" : "district";
+    params.delete(other);
+    const clean = String(district ?? "")
+      .trim()
+      .toUpperCase();
+    if (LAU1_CODE_RE.test(clean) && (!validDistricts || validDistricts.has(clean))) {
+      params.set(key, clean);
+    } else {
+      params.delete(key);
+    }
+  }
+  if (cohort !== undefined) {
+    const key = isEn ? "cohort" : "skupina";
+    const other = isEn ? "skupina" : "cohort";
+    params.delete(other);
+    const canonical =
+      DISTRICT_COHORT_ALIASES.get(
+        String(cohort ?? "")
+          .trim()
+          .toLowerCase()
+      ) || "";
+    if (canonical === "insulin_only_all") {
+      params.set(key, isEn ? "all" : "vse");
+    } else if (canonical === DEFAULT_DISTRICT_COHORT && includeDefaultCohort) {
+      params.set(key, "0-19");
+    } else {
+      params.delete(key);
+    }
+  }
+  if (region !== undefined) {
+    const key = isEn ? "region" : "kraj";
+    const other = isEn ? "kraj" : "region";
+    params.delete(other);
+    const clean = String(region ?? "")
+      .trim()
+      .toUpperCase();
+    const allowedRegions = validRegions || ALLOWED_REGION_CODES;
+    if (allowedRegions.has(clean)) params.set(key, clean);
+    else params.delete(key);
+  }
+}
+
+/** Builds a clean absolute shareable URL for the selected district and active filters. */
+export function buildDistrictShareUrl(baseHref, state = {}) {
+  const u = new URL(baseHref);
+  u.hash = "";
+  encodeDistrictUrlParams(u.searchParams, state);
+  return u.toString();
+}
+
+/** Decodes and strictly whitelists device/calculator query params (?senzor/?sensor, ?indikace/?indication, ?kategorie/?category). */
+export function decodeDeviceFilterUrlParams(searchOrParams, { validSensors = null } = {}) {
+  const params = toSearchParams(searchOrParams);
+  const sensor = pickAllowed(
+    params,
+    ["senzor", "sensor"],
+    (v) => v.trim(),
+    (v) => VZP_CODE_RE.test(v) && (!validSensors || validSensors.has(v))
+  );
+  const indication = pickAllowed(
+    params,
+    ["indikace", "indication"],
+    (v) => v.trim().toLowerCase(),
+    (v) => ALLOWED_DEVICE_INDICATIONS.has(v)
+  );
+  const category = pickAllowed(
+    params,
+    ["kategorie", "category", "kat", "cat"],
+    (v) => v.trim().toLowerCase(),
+    (v) => ALLOWED_DEVICE_CATEGORIES.has(v)
+  );
+  return { sensor, indication, category };
+}
+
+/** Encodes validated calculator/catalog filter state into URLSearchParams in place. */
+export function encodeDeviceFilterUrlParams(
+  params,
+  {
+    sensor,
+    indication,
+    category,
+    locale = "cs",
+    validSensors = null,
+    includeDefaultIndication = false,
+  } = {}
+) {
+  const isEn = locale === "en";
+  let hasValidSensor = false;
+  if (sensor !== undefined) {
+    const key = isEn ? "sensor" : "senzor";
+    const other = isEn ? "senzor" : "sensor";
+    params.delete(other);
+    const clean = String(sensor ?? "").trim();
+    if (VZP_CODE_RE.test(clean) && (!validSensors || validSensors.has(clean))) {
+      params.set(key, clean);
+      hasValidSensor = true;
+    } else {
+      params.delete(key);
+    }
+  } else {
+    const existing = (params.get("senzor") || params.get("sensor") || "").trim();
+    hasValidSensor = VZP_CODE_RE.test(existing) && (!validSensors || validSensors.has(existing));
+  }
+
+  if (indication !== undefined || (sensor !== undefined && !hasValidSensor)) {
+    const key = isEn ? "indication" : "indikace";
+    const other = isEn ? "indikace" : "indication";
+    params.delete(other);
+    const clean = String(indication ?? "")
+      .trim()
+      .toLowerCase();
+    if (
+      hasValidSensor &&
+      ALLOWED_DEVICE_INDICATIONS.has(clean) &&
+      (clean !== "standard" || includeDefaultIndication)
+    ) {
+      params.set(key, clean);
+    } else {
+      params.delete(key);
+    }
+  }
+
+  if (category !== undefined) {
+    const key = isEn ? "category" : "kategorie";
+    for (const alias of ["kategorie", "category", "kat", "cat"]) {
+      if (alias !== key) params.delete(alias);
+    }
+    const clean = String(category ?? "")
+      .trim()
+      .toLowerCase();
+    if (ALLOWED_DEVICE_CATEGORIES.has(clean) && clean !== "cgm_sensor") {
+      params.set(key, clean);
+    } else {
+      params.delete(key);
+    }
+  }
+}
+
+/** Builds a clean absolute shareable URL for the active CGM calculator sensor and indication. */
+export function buildCalculatorShareUrl(baseHref, state = {}) {
+  const u = new URL(baseHref);
+  u.hash = "";
+  encodeDeviceFilterUrlParams(u.searchParams, {
+    ...state,
+    includeDefaultIndication: Boolean(state?.sensor),
+  });
+  return u.toString();
+}
 
 /** Translates recognized query parameters to the target language ("cs" or "en"). */
 export function translateSearchParamsForLang(search, targetLang) {
@@ -48,7 +309,15 @@ export function translateSearchParamsForLang(search, targetLang) {
     const val = (
       toEn ? src.get(enKey) || src.get(csKey) : src.get(csKey) || src.get(enKey)
     )?.trim();
-    if (val) out.set(toEn ? enKey : csKey, val);
+    if (val) {
+      let nextVal = val;
+      if (csKey === "skupina") {
+        const lower = val.toLowerCase();
+        if (toEn && lower === "vse") nextVal = "all";
+        else if (!toEn && lower === "all") nextVal = "vse";
+      }
+      out.set(toEn ? enKey : csKey, nextVal);
+    }
   }
   for (const key of SHARED_LANG_PARAMS) {
     const val = src.get(key)?.trim();
