@@ -97,7 +97,12 @@ test("published metadata (Schema.org JSON-LD, sitemap, CITATION.cff, .zenodo.jso
     }
   }
 
-  // Author website in CITATION.cff matches JSON-LD creator.url on both landing pages.
+  // Author website and project contact email in CITATION.cff stay in sync with published metadata.
+  assert.match(
+    cffRaw,
+    /^\s+email:\s+"data@sjednickou\.cz"\s*$/m,
+    "CITATION.cff author email must point to data@sjednickou.cz"
+  );
   assert.match(
     cffRaw,
     /^\s+website:\s+"https:\/\/github\.com\/SheVyY"\s*$/m,

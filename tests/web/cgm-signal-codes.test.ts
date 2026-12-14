@@ -188,6 +188,42 @@ test("getCgmIndicationOptions and indication aliases keep switching between CGM 
   assert.deepEqual(getCgmIndicationOptions("05.03.03.01"), []);
   assert.deepEqual(getCgmIndicationOptions(null), []);
 
+  // Statutory age boundaries under Act No. 288/2025 Sb. (Table 1) must not overlap at age 18:
+  // children are 0–18 (inclusive), adults are 19+.
+  for (const list of [rtCs, rtEn, limCs, limEn]) {
+    for (const opt of list) {
+      assert.doesNotMatch(
+        opt.label,
+        /\b18\+/,
+        `CGM indication label must use 19+ rather than overlapping 18+: ${opt.label}`
+      );
+    }
+  }
+  assert.match(rtCs[0]!.label, /dospělí 19\+/);
+  assert.match(rtCs[1]!.label, /děti 0–18 let \(včetně\)/);
+  assert.match(rtEn[0]!.label, /adults 19\+/);
+  assert.match(rtEn[1]!.label, /children 0–18 \(inclusive\)/);
+  assert.match(limCs[1]!.label, /děti 0–18 let \(včetně\)/);
+  assert.match(limCs[2]!.label, /dospělí 19\+/);
+  assert.match(limEn[1]!.label, /children 0–18 \(inclusive\)/);
+  assert.match(limEn[2]!.label, /adults 19\+/);
+
+  const adultEnSignal = resolveCgmSignalCode({
+    uhsGroup: "05.02.05.01",
+    indication: "standard",
+    vzpRows,
+    locale: "en",
+  });
+  const childEnSignal = resolveCgmSignalCode({
+    uhsGroup: "05.02.05.01",
+    indication: "dm1_child_pregnant",
+    vzpRows,
+    locale: "en",
+  });
+  assert.match(adultEnSignal?.shortLabel ?? "", /adults \(19\+\)/);
+  assert.doesNotMatch(adultEnSignal?.shortLabel ?? "", /\b18\+/);
+  assert.match(childEnSignal?.shortLabel ?? "", /children 0–18 \(inclusive\)/);
+
   // Cross-tier aliases map cleanly when switching between rtCGM and LIM CGM/FGM sensors.
   assert.equal(
     resolveCgmSignalCode({ uhsGroup: "05.02.04.02", indication: "dm1_child_pregnant", vzpRows })
@@ -361,6 +397,34 @@ test("CS and EN devices pages wire the signal-code cheat sheet and all portal pa
       }
     });
     assert.ok(hasAct48, `${rel} must hyperlink Act No. 48/1997 Sb. via e-sbirka.gov.cz`);
+
+    // Initial static <select id="calc-tier"> options must match getCgmIndicationOptions("05.02.05.01")
+    // with non-overlapping 19+ vs. 0–18 (inclusive) age bounds.
+    const tierSelectMatch = html.match(/<select id="calc-tier"[^>]*>([\s\S]*?)<\/select>/);
+    assert.ok(tierSelectMatch, `${rel} missing <select id="calc-tier">`);
+    const optionTexts = [...tierSelectMatch[1]!.matchAll(/<option[^>]*>([\s\S]*?)<\/option>/g)].map(
+      (m) =>
+        m[1]!
+          .replace(/&nbsp;/g, " ")
+          .replace(/&amp;/g, "&")
+          .replace(/\s+/g, " ")
+          .trim()
+    );
+    const locale = rel.includes("/en/") ? "en" : "cs";
+    assert.deepEqual(
+      optionTexts,
+      getCgmIndicationOptions("05.02.05.01", locale).map((o) => o.label),
+      `${rel} static #calc-tier options must match explorer-logic.mjs`
+    );
+    assert.doesNotMatch(tierSelectMatch[1]!, /\b18\+/, `${rel} #calc-tier must not contain 18+`);
+  }
+
+  for (const rel of ["docs/pro-lekare.md", "docs/en/for-clinicians.md"]) {
+    const md = await readFile(path.join(ROOT, rel), "utf8");
+    assert.ok(
+      md.includes("mailto:data@sjednickou.cz"),
+      `${rel} must offer direct data@sjednickou.cz email contact for clinicians without GitHub`
+    );
   }
 
   for (const rel of [

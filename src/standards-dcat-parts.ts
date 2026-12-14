@@ -29,6 +29,16 @@ export const CC_BY_UZIS_META: Record<string, CcByUzisMeta> = {
     authorsCs: "Vysoudil M. a kol.",
     authorsEn: "Vysoudil M. et al.",
   },
+  "uzis-nr-23-01": {
+    label: "NR-23-01",
+    authorsCs: "Kyseľová A., Opatřilová K. a kol.",
+    authorsEn: "Kyseľová A., Opatřilová K. et al.",
+  },
+  "uzis-nr-04-09": {
+    label: "NR-04-09",
+    authorsCs: "Kyseľová A., Opatřilová K. a kol.",
+    authorsEn: "Kyseľová A., Opatřilová K. et al.",
+  },
 };
 
 const CC_BY_UZIS_ORDER = [
@@ -36,6 +46,8 @@ const CC_BY_UZIS_ORDER = [
   "uzis-nr-05-01",
   "uzis-nr-04-40",
   "uzis-nr-04-30",
+  "uzis-nr-23-01",
+  "uzis-nr-04-09",
 ] as const;
 
 /** Returns every CC BY 4.0 UZIS source referenced by a dataset so multi-register tables credit all authors. */
@@ -80,6 +92,8 @@ export function dcatFrequency(name: string, sourceIds: string[]): string {
         id === "uzis-nr-05-01" ||
         id === "uzis-nr-04-40" ||
         id === "uzis-nr-04-30" ||
+        id === "uzis-nr-23-01" ||
+        id === "uzis-nr-04-09" ||
         id === "uzis-nr-04-78" ||
         id === "uzis-nr-04-79" ||
         id === "uzis-nr-04-46"

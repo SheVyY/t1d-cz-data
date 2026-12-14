@@ -5211,7 +5211,7 @@
         "@id": "http://publications.europa.eu/resource/authority/country/CZE"
       },
       "dct:accrualPeriodicity": {
-        "@id": "http://publications.europa.eu/resource/authority/frequency/QUARTERLY"
+        "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
@@ -5226,7 +5226,7 @@
         "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-hospitalizations-intensive-care"
       },
       "dct:license": {
-        "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "dcat:contactPoint": {
         "@type": "vcard:Organization",
@@ -5307,11 +5307,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-intensive-care.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 4505,
+          "dcat:byteSize": 4494,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "6e8373cfdabbc4e6e5976927599745ef89eb66939dcb6da9ca016d309be0cac1"
+            "spdx:checksumValue": "7b8960e467b26711cd7a7146818f6d0e312bb96dc2d2010bac166bd71694defb"
           }
         },
         {
@@ -5361,7 +5361,7 @@
         "@id": "http://publications.europa.eu/resource/authority/country/CZE"
       },
       "dct:accrualPeriodicity": {
-        "@id": "http://publications.europa.eu/resource/authority/frequency/QUARTERLY"
+        "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
@@ -5376,7 +5376,7 @@
         "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-hospitalizations-length-of-stay"
       },
       "dct:license": {
-        "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "dcat:contactPoint": {
         "@type": "vcard:Organization",
@@ -5457,11 +5457,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-length-of-stay.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 6453,
+          "dcat:byteSize": 6442,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "3e01a78fb80fbcb0044324d30ac2e592052d34c7af8275fcb721862e2f62bafc"
+            "spdx:checksumValue": "d0f32ec819afcfabd078cd2ba14588dadcdeffc17004f836d17042ce08628018"
           }
         },
         {
