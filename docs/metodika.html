@@ -1746,99 +1746,103 @@
             </ul>
           </div>
         </div>
-      </section>
 
-      <section id="pro-lekare" aria-labelledby="pro-lekare-heading">
-        <h2 id="pro-lekare-heading">Pro lékaře a výzkumníky: rychlý rozcestník a omezení</h2>
-        <p class="section-intro">
-          Orientační přehled pro diabetology, dětské diabetology, sestry a výzkumníky přímo na webu.
-          Podrobnou jednostránkovou verzi s mapováním na listy Excelu a SVG grafy vede
-          <a
-            href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><code>pro-lekare.md</code> na GitHubu&nbsp;↗</a
-          >.
-        </p>
-
-        <div class="editorial-pair">
+        <details class="tech-details" id="pro-lekare">
+          <summary>Pro lékaře a výzkumníky: rychlý rozcestník a 6 klinických omezení</summary>
           <div>
-            <h3>Kam podle klinické otázky</h3>
-            <ul class="gaps-list">
-              <li>
-                <strong>Počet lidí s DM1 (34&nbsp;294 vs. smíšené E10/E11):</strong>
-                <a href="./#sekce-prevalence">srovnání definic prevalence</a> a tabulka
-                <code>t1d-ndr-strict-insulin-only</code>.
-              </li>
-              <li>
-                <strong>Senzory, pumpy, věk a 77 okresů:</strong>
-                <a href="./#sekce-trendy">vývoj 2010–2025</a>,
-                <a href="./#aid-vek-pohlavi">věk a pohlaví</a> a
-                <a href="./okresy.html">okresní profily s 95% intervaly</a>.
-              </li>
-              <li>
-                <strong>Přechod 14–25 let a akutní komplikace:</strong>
-                <a href="./#prechod">tranzice do dospělé péče</a>,
-                <a href="./#sekce-dka">hospitalizace pro DKA (E10.1)</a> a
-                <a href="./#sekce-prevence">preventivní výkony</a>.
-              </li>
-              <li>
-                <strong>Úhrady 2026, signální kódy ePoukazu a režim RL:</strong>
-                <a href="./pomucky.html#cgm-kalkulacka">kalkulačka ročního limitu ÚHS</a> a katalog
-                skupiny 05.
-              </li>
-            </ul>
-          </div>
+            <p class="section-intro">
+              Orientační přehled pro diabetology, dětské diabetology, sestry a výzkumníky přímo na
+              webu. Podrobnou jednostránkovou verzi s mapováním na listy Excelu a SVG grafy vede
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><code>pro-lekare.md</code> na GitHubu&nbsp;↗</a
+              >.
+            </p>
 
-          <div>
-            <h3>Šest klinických omezení do přednášky a článku</h3>
-            <ul class="gaps-list">
-              <li>
-                <strong>Bez klinických hodnot HbA1c a TIR:</strong> registry ÚZIS sledují vykázanou
-                péči ze 100&nbsp;% veřejného pojištění, nikoli laboratorní kompenzaci ani
-                samoplátce. Srovnání s registry ČENDA a DiaPanther je v
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/GAPS.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><code>GAPS.md</code></a
-                >.
-              </li>
-              <li>
-                <strong>NDR neuvádí kód E10/E11:</strong> přísná kohorta čistě na inzulinu od roku
-                2010 čítá 34&nbsp;294 osob v roce 2025. Zachytí 97,2&nbsp;% dětských a 82,8&nbsp;%
-                všech uživatelů pump, ale vyřadí DM1 s přidaným metforminem či GLP-1&nbsp;RA.
-              </li>
-              <li>
-                <strong>Hlavní diagnóza E10 je dolní mez:</strong> v <code>NR-04-79</code> a
-                <code>NR-04-77</code> nelze sčítat unikátní pacienty napříč odbornostmi ani výkony.
-                Oční screening (705) a klinická psychologie (901) jsou konzervativní dolní meze.
-              </li>
-              <li>
-                <strong>Odhad AID (pumpa + rtCGM) má obousměrné zkreslení:</strong> zahrnuje i
-                nepropojené sestavy či změny během roku. Naopak nezachycuje uzavřené smyčky s
-                FreeStyle Libre 2 Plus, které pojišťovny vedou ve skupině FGM.
-              </li>
-              <li>
-                <strong>Hadičkové vs. náplasťové pumpy a zlom 2026:</strong> hadičkové pumpy se
-                vykazují jednou za 48 měsíců, náplasťové každoročně. Od 1. 1. 2026 rozšiřuje
-                <a
-                  href="https://e-sbirka.gov.cz/sb/2025/288"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >zákon č. 288/2025 Sb.</a
-                >
-                úhradu senzorů i na dospělé s DM2, takže řady 2026 nebudou přímo srovnatelné s rokem
-                2025.
-              </li>
-              <li>
-                <strong>Malé okresy a zákaz žebříčků:</strong> 30 ze 77 okresů má pod 50 dětí 0–19
-                let, takže 95% Wilsonovy intervaly u pump dosahují ±12 až ±21 p. b. Data neobsahují
-                úvazky ani volnou kapacitu ambulancí.
-              </li>
-            </ul>
+            <div class="editorial-pair">
+              <div>
+                <h3>Kam podle klinické otázky</h3>
+                <ul class="gaps-list">
+                  <li>
+                    <strong>Počet lidí s DM1 (34&nbsp;294 vs. smíšené E10/E11):</strong>
+                    <a href="./#sekce-prevalence">srovnání definic prevalence</a> a tabulka
+                    <code>t1d-ndr-strict-insulin-only</code>.
+                  </li>
+                  <li>
+                    <strong>Senzory, pumpy, věk a 77 okresů:</strong>
+                    <a href="./#sekce-trendy">vývoj 2010–2025</a>,
+                    <a href="./#aid-vek-pohlavi">věk a pohlaví</a> a
+                    <a href="./okresy.html">okresní profily s 95% intervaly</a>.
+                  </li>
+                  <li>
+                    <strong>Přechod 14–25 let a akutní komplikace:</strong>
+                    <a href="./#prechod">tranzice do dospělé péče</a>,
+                    <a href="./#sekce-dka">hospitalizace pro DKA (E10.1)</a> a
+                    <a href="./#sekce-prevence">preventivní výkony</a>.
+                  </li>
+                  <li>
+                    <strong>Úhrady 2026, signální kódy ePoukazu a režim RL:</strong>
+                    <a href="./pomucky.html#cgm-kalkulacka">kalkulačka ročního limitu ÚHS</a> a
+                    katalog skupiny 05.
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3>Šest klinických omezení do přednášky a článku</h3>
+                <ul class="gaps-list">
+                  <li>
+                    <strong>Bez klinických hodnot HbA1c a TIR:</strong> registry ÚZIS sledují
+                    vykázanou péči ze 100&nbsp;% veřejného pojištění, nikoli laboratorní kompenzaci
+                    ani samoplátce. Srovnání s registry ČENDA a DiaPanther je v
+                    <a
+                      href="https://github.com/SheVyY/t1d-cz-data/blob/main/GAPS.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><code>GAPS.md</code></a
+                    >.
+                  </li>
+                  <li>
+                    <strong>NDR neuvádí kód E10/E11:</strong> přísná kohorta čistě na inzulinu od
+                    roku 2010 čítá 34&nbsp;294 osob v roce 2025. Zachytí 97,2&nbsp;% dětských a
+                    82,8&nbsp;% všech uživatelů pump, ale vyřadí DM1 s přidaným metforminem či
+                    GLP-1&nbsp;RA.
+                  </li>
+                  <li>
+                    <strong>Hlavní diagnóza E10 je dolní mez:</strong> v <code>NR-04-79</code> a
+                    <code>NR-04-77</code> nelze sčítat unikátní pacienty napříč odbornostmi ani
+                    výkony. Oční screening (705) a klinická psychologie (901) jsou konzervativní
+                    dolní meze.
+                  </li>
+                  <li>
+                    <strong>Odhad AID (pumpa + rtCGM) má obousměrné zkreslení:</strong> zahrnuje i
+                    nepropojené sestavy či změny během roku. Naopak nezachycuje uzavřené smyčky s
+                    FreeStyle Libre 2 Plus, které pojišťovny vedou ve skupině FGM.
+                  </li>
+                  <li>
+                    <strong>Hadičkové vs. náplasťové pumpy a zlom 2026:</strong> hadičkové pumpy se
+                    vykazují jednou za 48 měsíců, náplasťové každoročně. Od 1. 1. 2026 rozšiřuje
+                    <a
+                      href="https://e-sbirka.gov.cz/sb/2025/288"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >zákon č. 288/2025 Sb.</a
+                    >
+                    úhradu senzorů i na dospělé s DM2, takže řady 2026 nebudou přímo srovnatelné s
+                    rokem 2025.
+                  </li>
+                  <li>
+                    <strong>Malé okresy a zákaz žebříčků:</strong> 30 ze 77 okresů má pod 50 dětí
+                    0–19 let, takže 95% Wilsonovy intervaly u pump dosahují ±12 až ±21 p. b. Data
+                    neobsahují úvazky ani volnou kapacitu ambulancí.
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </section>
 
       <section id="pro-media" aria-labelledby="pro-media-heading">
