@@ -3,12 +3,12 @@
   "title": {
     "text": "Věk při prvním záchytu čistě na inzulinu: děti i dospělí (2015–2024)",
     "subtitle": [
-      "ÚZIS NDR (NR-18-01, očistné 2010–2014, trvalí Y0+Y+1 bez přechodného GDM) · CC BY 4.0",
+      "ÚZIS NDR (NR-18-01, filtrační období 2010–2014, na inzulinu i další rok bez přechodného GDM) · CC BY 4.0",
       "Průměr osob/rok · 0–39 let: 60 % děti 0–19, 40 % dospělí 20–39 · Od 40 let roste T2D/LADA"
     ],
     "anchor": "start"
   },
-  "description": "Průměrný roční počet nově evidovaných pacientů čistě na inzulinu v ČR (ÚZIS NR-18-01, sloučené 10leté okno 2015–2024 po 5letém očistném období 2010–2014), kteří zůstali čistě na inzulinu i v roce Y+1 (odfiltruje ~80 % nových ženských záznamů ve věku 20–39 let, převážně přechodného GDM), rozdělený po 5letých věkových pásmech 0–4 až 55–59 let a podle pohlaví. Záchyty 20–39 let tvoří 40,0 % všech záchytů do 39 let.",
+  "description": "Průměrný roční počet nově evidovaných pacientů čistě na inzulinu v ČR (ÚZIS NR-18-01, sloučené 10leté okno 2015–2024 po 5letém vstupním filtračním období 2010–2014), kteří zůstali čistě na inzulinu i v roce Y+1 (odfiltruje ~80 % nových ženských záznamů ve věku 20–39 let, převážně přechodného GDM), rozdělený po 5letých věkových pásmech 0–4 až 55–59 let a podle pohlaví. Záchyty 20–39 let tvoří 40,0 % všech záchytů do 39 let.",
   "width": "container",
   "height": 300,
   "data": {
@@ -26,7 +26,7 @@
   "transform": [
     { "filter": "datum.sex !== 'all'" },
     {
-      "calculate": "datum.sex === 'female' ? 'Ženy (trvalí Y0+Y+1)' : 'Muži (trvalí Y0+Y+1)'",
+      "calculate": "datum.sex === 'female' ? 'Ženy (i další rok)' : 'Muži (i další rok)'",
       "as": "pohlavi_label"
     }
   ],
@@ -63,7 +63,7 @@
         "xOffset": {
           "field": "pohlavi_label",
           "type": "nominal",
-          "scale": { "domain": ["Ženy (trvalí Y0+Y+1)", "Muži (trvalí Y0+Y+1)"] }
+          "scale": { "domain": ["Ženy (i další rok)", "Muži (i další rok)"] }
         },
         "y": {
           "field": "annual_avg_persistent",
@@ -77,7 +77,7 @@
           "type": "nominal",
           "title": null,
           "scale": {
-            "domain": ["Ženy (trvalí Y0+Y+1)", "Muži (trvalí Y0+Y+1)"],
+            "domain": ["Ženy (i další rok)", "Muži (i další rok)"],
             "range": ["#b5226d", "#0072b2"]
           },
           "legend": { "orient": "top", "direction": "horizontal", "labelLimit": 260 }
@@ -88,7 +88,7 @@
           {
             "field": "annual_avg_persistent",
             "type": "quantitative",
-            "title": "Průměr/rok (trvalí Y0+Y+1)",
+            "title": "Průměr/rok (i další rok)",
             "format": ".1f"
           },
           {

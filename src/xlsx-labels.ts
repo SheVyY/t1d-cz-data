@@ -66,7 +66,7 @@ export const FIELD_LABELS_CS: Record<string, string> = {
   insurer_share_of_category_czk_pct: "Podíl pojišťovny na úhradách (%)",
   source_scope: "Rozsah řady",
   suppression_flag: "Skryto kvůli soukromí",
-  person_months: "Pojištěnec-měsíce",
+  person_months: "Osoboměsíce",
   atc: "Kód ATC",
   substance_name: "Účinná látka",
   insulin_group: "Skupina inzulinu",
@@ -125,7 +125,7 @@ export const FIELD_LABELS_CS: Record<string, string> = {
   sex: "Pohlaví",
   age_band: "Věkové pásmo",
   age_from: "Věk od",
-  patient_years: "Paciento-roky",
+  patient_years: "Osoboroky",
   eligible_next_year: "Sledovatelní další rok",
   observed_next_year: "V registru i další rok",
   care_gap_next_year: "Bez záznamu další rok",
@@ -314,8 +314,8 @@ export const DATASET_FIELD_LABELS_CS: Record<string, Record<string, string>> = {
   "vzp-reimbursement-changelog": { reimbursement_czk: "Úhrada za balení (Kč)" },
   "t1d-clinics-sites": { name: "Pracoviště" },
   "t1d-ndr-transition": {
-    with_pump: "Paciento-roky s pumpou",
-    with_any_sensor: "Paciento-roky se senzorem",
+    with_pump: "Osoboroky s pumpou",
+    with_any_sensor: "Osoboroky se senzorem",
   },
   "t1d-device-prescribing-by-region": {
     region_code: "Kód kraje předepisujícího",

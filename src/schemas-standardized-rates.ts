@@ -159,7 +159,7 @@ export const STANDARDIZED_RATE_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "suppression_flag",
         type: "string",
-        descriptionCs: "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+        descriptionCs: "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
       },
     ],
   },
@@ -256,7 +256,7 @@ export const STANDARDIZED_RATE_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "suppression_flag",
         type: "string",
-        descriptionCs: "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+        descriptionCs: "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
       },
     ],
   },

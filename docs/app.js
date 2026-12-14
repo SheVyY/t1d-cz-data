@@ -1639,7 +1639,7 @@ function renderCgmCalculator() {
     res.uncoveredPacks > 0
       ? IS_EN
         ? `${res.uncoveredPacks} ${res.uncoveredPacks === 1 ? "pack" : "packs"} above cap (${uncoveredDaysText} self-paid)${monthlyNote}`
-        : `${res.uncoveredPacks} balení nad limit (${uncoveredDaysText} samoplátce)${monthlyNote}`
+        : `${res.uncoveredPacks} balení nad limit (${uncoveredDaysText} bez úhrady)${monthlyNote}`
       : IS_EN
         ? `all required packs fit within the annual statutory cap${monthlyNote}`
         : `všechna potřebná balení se vejdou do ročního limitu${monthlyNote}`

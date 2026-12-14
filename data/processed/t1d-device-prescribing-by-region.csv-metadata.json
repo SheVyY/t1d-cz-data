@@ -24,7 +24,7 @@
   ],
   "dc:description": [
     {
-      "@value": "Pojištěnec-měsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+      "@value": "Osoboměsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
       "@language": "cs"
     },
     {
@@ -228,7 +228,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Pojištěnec-měsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",
+            "@value": "Osoboměsíce: součet pojištěnců s prostředkem za každý měsíc; jeden člověk se započítá v každém měsíci výdeje, a když v měsíci dostane víc kódů nebo předpis od víc poskytovatelů, i víckrát; nejde o počet lidí za rok",
             "@language": "cs"
           },
           {

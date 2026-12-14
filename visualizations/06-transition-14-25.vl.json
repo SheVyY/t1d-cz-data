@@ -3,12 +3,12 @@
   "title": {
     "text": "Přechod z dětské do dospělé péče (14–25 let, ženy a muži)",
     "subtitle": [
-      "ÚZIS ČR, NDR (NR-18-01, n = 24 672 paciento-roků, 2020–2024; 2025 muži 20–29: 87,8 %)",
+      "ÚZIS ČR, NDR (NR-18-01, n = 24 672 osoboroků, 2020–2024; 2025 muži 20–29: 87,8 %)",
       "Ženy 20–25 vč. GDM · Dole: rok bez hrazeného senzoru v y+1 (věk 16 SDC < 5) · CC BY 4.0"
     ],
     "anchor": "start"
   },
-  "description": "Dvoupanelový graf přechodu 14–25 let (čistě na inzulinu, n = 24 672 paciento-roků v okně 2020–2024): horní panel ukazuje průřezový podíl senzorů (muži 95,1 % ve 14 letech na 71,9 % ve 25, minimum 71,7 % ve 24; ženy 96,0 % na 76,9 %) a pump (ženy 34,2–40,2 % vs. muži 26,4–32,2 %); spodní panel porovnává podíl uživatelů senzoru setrvávajících v NDR, kteří mají následující rok bez hrazeného senzoru (samoplátci v datech nejsou a příčina z dat nevyplývá; muži z 0,58 % na maximum 4,48 % ve 22 letech a 4,38 % ve 25; ženy 1,86–3,17 % v 19–25 letech; věk 16 skryt kvůli SDC < 5).",
+  "description": "Dvoupanelový graf přechodu 14–25 let (čistě na inzulinu, n = 24 672 osoboroků v okně 2020–2024): horní panel ukazuje průřezový podíl senzorů (muži 95,1 % ve 14 letech na 71,9 % ve 25, minimum 71,7 % ve 24; ženy 96,0 % na 76,9 %) a pump (ženy 34,2–40,2 % vs. muži 26,4–32,2 %); spodní panel porovnává podíl uživatelů senzoru setrvávajících v NDR, kteří mají následující rok bez hrazeného senzoru (samoplátci v datech nejsou a příčina z dat nevyplývá; muži z 0,58 % na maximum 4,48 % ve 22 letech a 4,38 % ve 25; ženy 1,86–3,17 % v 19–25 letech; věk 16 skryt kvůli SDC < 5).",
   "data": {
     "url": "../data/processed/t1d-ndr-transition.csv",
     "format": {
@@ -152,7 +152,7 @@
               {
                 "field": "patient_years",
                 "type": "quantitative",
-                "title": "Paciento-roky",
+                "title": "Osoboroky",
                 "format": ","
               }
             ]
@@ -204,7 +204,7 @@
               {
                 "field": "patient_years",
                 "type": "quantitative",
-                "title": "Paciento-roky",
+                "title": "Osoboroky",
                 "format": ","
               }
             ]
@@ -293,7 +293,7 @@
               {
                 "field": "patient_years",
                 "type": "quantitative",
-                "title": "Paciento-roky",
+                "title": "Osoboroky",
                 "format": ","
               }
             ]

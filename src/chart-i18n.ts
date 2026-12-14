@@ -258,7 +258,7 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   Ženy: "Women",
   Muži: "Men",
   "Věk (roky)": "Age (years)",
-  "Paciento-roky": "Patient-years",
+  Osoboroky: "Patient-years",
   "Věk k 31. 12. (roky)": "Age on Dec 31 (years)",
   "Rok bez hrazeného senzoru (%)": "Next yr without reimbursed sensor (%)",
   Pohlaví: "Sex",
@@ -267,7 +267,7 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   // Chart 07
   "rtCGM (v reálném čase)": "rtCGM (real-time)",
   "FGM / isCGM": "FGM / isCGM",
-  "Pumpa + rtCGM (proxy AID)": "Pump + rtCGM (AID proxy)",
+  "Pumpa + rtCGM (odhad AID)": "Pump + rtCGM (AID proxy)",
   "Podíl pacientů (%)": "Share of patients (%)",
   "Věkové pásmo (roky)": "Age band (years)",
   Technologie: "Technology",
@@ -304,12 +304,12 @@ const EXACT_PHRASE_EN: Record<string, string> = {
     "Unique insured per year (each code separately; never sum)",
 
   // Chart 10
-  "Ženy (trvalí Y0+Y+1)": "Women (persistent Y0+Y+1)",
-  "Muži (trvalí Y0+Y+1)": "Men (persistent Y0+Y+1)",
+  "Ženy (i další rok)": "Women (persistent Y0+Y+1)",
+  "Muži (i další rok)": "Men (persistent Y0+Y+1)",
   "Věk při prvním záznamu v NDR (roky)": "Age at first NDR record (years)",
   "Nově zachycení za rok (průměr 2015–2024)": "Newly recorded per year (2015–2024 avg)",
   "Věk při záchytu": "Age at onset",
-  "Průměr/rok (trvalí Y0+Y+1)": "Average/yr (persistent Y0+Y+1)",
+  "Průměr/rok (i další rok)": "Average/yr (persistent Y0+Y+1)",
   "Celkem za 10 let (2015–2024)": "10-year total (2015–2024)",
   "Všichni v Y0 (vč. přechodného GDM)": "All in Y0 (incl. transient GDM)",
   "Od 40 let přibývá T2D / LADA": "40+: rising T2D / LADA share",
@@ -361,7 +361,7 @@ const EXACT_PHRASE_EN: Record<string, string> = {
 
   // Chart 14
   "Odchylka od průměru ČR (%)": "Deviation from CZ avg (%)",
-  "Mládež 0–19 let (proxy DM1): počet na 100 000 obyvatel 0–19 let":
+  "Mládež 0–19 let (odhad DM1): počet na 100 000 obyvatel 0–19 let":
     "Youth ages 0–19 (T1D proxy): rate per 100,000 inhabitants ages 0–19",
   "Všichni na inzulinu (hlavně starší s T2D): míra ESP 2013 na 100 000 obyvatel":
     "All insulin-only (mostly older insulin-treated T2D): ESP 2013 rate per 100,000",
@@ -400,11 +400,11 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Ostatní diabetologie": "Other diabetology",
   Pediatrie: "Pediatrics",
   Ostatní: "Other",
-  "Podíl pojištěnec-měsíců podle typu pracoviště (2025)":
+  "Podíl osoboměsíců podle typu pracoviště (2025)":
     "Share of person-months by type of prescribing site (2025)",
   "Předepisující pracoviště": "Prescribing site",
   Podíl: "Share",
-  "Pojištěnec-měsíce": "Person-months",
+  Osoboměsíce: "Person-months",
 };
 
 // Expression-level replacements for Vega `calculate`, `labelExpr`, and `test` strings.

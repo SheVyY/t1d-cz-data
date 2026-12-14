@@ -23,7 +23,7 @@ export const SPECIALTY_GROUP_LABELS_CS: Readonly<Record<SpecialtyGroupId, string
   core_diabetes: "Diabetologie, endokrinologie, interna a ambulantní pediatrie",
   primary_care: "Primární péče (všeobecní praktici a PLDD)",
   screening_complications: "Screening a léčba orgánových komplikací (oční, cévní, ledviny, nervy)",
-  multidisciplinary: "Psychologie, nutrice, gynekologie, klinická farmacie a fyzioterapie",
+  multidisciplinary: "Psychologie, nutriční péče, gynekologie, klinická farmacie a fyzioterapie",
   inpatient_acute: "Urgentní příjem a lůžková oddělení nemocnic",
   diagnostics_nursing: "Laboratorní a zobrazovací diagnostika a ošetřovatelská péče",
 };

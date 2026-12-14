@@ -223,7 +223,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Idempotentní append-only historie nově zařazených, vyřazených a upravených diabetologických pomůcek skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety, proužky, pera, jehly, lancety i glukometry) v Úhradovém katalogu VZP ČR, včetně preskripčního omezení, souhlasu revizního lékaře a velikosti balení. Každý řádek zachycuje jednu změnu mezi dvěma po sobě jdoucími verzemi číselníku VZP PZT (např. v1150 -> v1151). U typů added a removed má sloupec changed_field hodnotu 'record'; u typu changed obsahuje název konkrétního sledovaného pole a hodnoty před/po změně."
+          "@value": "Průběžně doplňovaná historie (bez mazání starších záznamů) nově zařazených, vyřazených a upravených diabetologických pomůcek skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety, proužky, pera, jehly, lancety i glukometry) v Úhradovém katalogu VZP ČR, včetně preskripčního omezení, souhlasu revizního lékaře a velikosti balení. Každý řádek zachycuje jednu změnu mezi dvěma po sobě jdoucími verzemi číselníku VZP PZT (např. v1150 -> v1151). U typů added a removed má sloupec changed_field hodnotu 'record'; u typu changed obsahuje název konkrétního sledovaného pole a hodnoty před/po změně."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -851,7 +851,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro zdravotnické prostředky skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety/zásobníky, proužky, glukometry, jehly/pera) rozdělená podle všech 7 českých veřejných zdravotních pojišťoven (111 VZP ČR, 201 VoZP, 205 ČPZP, 207 OZP, 209 ZPŠ, 211 ZPMV ČR, 213 RBP) v letech 2021–2025. METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a 0-Kč signální kódy jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami."
+          "@value": "Roční objem vykázaných balení a celková úhrada zdravotních pojišťoven v Kč (uhrada_ZP) pro zdravotnické prostředky skupiny 05 (CGM senzory, vysílače, inzulinové pumpy, sety/zásobníky, proužky, glukometry, jehly/pera) rozdělená podle všech 7 českých veřejných zdravotních pojišťoven (111 VZP ČR, 201 VoZP, 205 ČPZP, 207 OZP, 209 ZPŠ, 211 ZPMV ČR, 213 RBP) v letech 2021–2025. METODIKA ÚZIS (NR-04-30): Zahrnuje všechny výkazy PZT skupiny 05 (typ = 05) napříč diagnózami (včetně T2D u glukometrů, proužků a části senzorů; neinzulinové infuzní pumpy a signální kódy s nulovou úhradou jsou vyloučeny). Kódy jsou klasifikovány z historických číselníků VZP 2021–2026 (100,0 % úhrad v letech 2022–2025; 96,7 % v roce 2021, zbylých 3,3 % tvoří položky vyřazené před 12/2021 vedené jako other_diabetes). Finanční objemy (Kč) i balení LZE sčítat napříč kategoriemi i pojišťovnami."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -968,11 +968,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-insurer.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 8183,
+          "dcat:byteSize": 8196,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "5fa26342bd54c0819f747fb192f3f20ee6d6cfaaa0c09a11b8e93d5e668b00f4"
+            "spdx:checksumValue": "20616fa406347577cf938ed64b3308f45bc1207d5bfd6c4ab90c2ebb76cf92f8"
           }
         },
         {
@@ -1014,7 +1014,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po resetu ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně pojištěnec-měsíců s < 5 SDC). Dvě zřetelně oddělené řady (nikdy je nesčítejte dohromady): (1) source_scope = all_diagnoses_nr0430 pochází z ÚZIS NR-04-30 (2021–2025, všech 7 pojišťoven, všechny diagnózy sk. 05; roční součet měsíců přesně odpovídá t1d-devices-by-insurer; sloupec person_months je null); (2) source_scope = e10_nr0468 pochází z ÚZIS NR-04-68 (2025–2026, explicitní diagnóza E10 na dokladu či položce, 4 kategorie pump a CGM; person_months je součet pojištěnců v měsíci napříč kódy a pracovišti, nikoliv unikátní osoby za rok). OCHRANA SOUKROMÍ: u e10_nr0468 skrývá měsíce s < 5 pojištěnci u jednoho kódu nebo < 3 předepisujícími poskytovateli (IČO) i doplňkově v roční řadě proti dopočtu z t1d-device-prescribing-by-site-type."
+          "@value": "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po obnovení ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně osoboměsíců s < 5 SDC). Dvě zřetelně oddělené řady (nikdy je nesčítejte dohromady): (1) source_scope = all_diagnoses_nr0430 pochází z ÚZIS NR-04-30 (2021–2025, všech 7 pojišťoven, všechny diagnózy sk. 05; roční součet měsíců přesně odpovídá t1d-devices-by-insurer; sloupec person_months je null); (2) source_scope = e10_nr0468 pochází z ÚZIS NR-04-68 (2025–2026, explicitní diagnóza E10 na dokladu či položce, 4 kategorie pump a CGM; person_months je součet pojištěnců v měsíci napříč kódy a pracovišti, nikoliv unikátní osoby za rok). OCHRANA SOUKROMÍ: u e10_nr0468 skrývá měsíce s < 5 pojištěnci u jednoho kódu nebo < 3 předepisujícími poskytovateli (IČO) i doplňkově v roční řadě proti dopočtu z t1d-device-prescribing-by-site-type."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -1494,7 +1494,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Celopopulační roční počty unikátních pojištěnců podle přesného názvu přípravku a 10leté věkové skupiny (sloupec rok_nazev_vek, bez zkreslení 84,5 % chybějících diagnóz na eReceptech): rozlišuje nosní glukagon (Baqsimi) vs. injekční (GlucaGen), ultra-rychlá prandiální analoga (Fiasp, Lyumjev) a 2. generaci bazálů (Toujeo, Tresiba). METODIKA ÚZIS: Jeden pacient může během roku přejít mezi přípravky nebo kombinovat bazální a bolusový inzulin; hodnoty unique_patients_name_year NIKDY nesčítejte napříč přípravky ani řádky. Roky s max_quarter < 4 (2026 Q1–Q2) jsou předběžné a zejména u glukagonu (preskripce po 1–2 letech) nelze půlrok přímo srovnávat s celým rokem."
+          "@value": "Celopopulační roční počty unikátních pojištěnců podle přesného názvu přípravku a 10leté věkové skupiny (sloupec rok_nazev_vek, bez zkreslení 84,5 % chybějících diagnóz na eReceptech): rozlišuje nosní glukagon (Baqsimi) vs. injekční (GlucaGen), ultrarychlá prandiální analoga (Fiasp, Lyumjev) a bazální inzuliny 2. generace (Toujeo, Tresiba). METODIKA ÚZIS: Jeden pacient může během roku přejít mezi přípravky nebo kombinovat bazální a bolusový inzulin; hodnoty unique_patients_name_year NIKDY nesčítejte napříč přípravky ani řádky. Roky s max_quarter < 4 (2026 Q1–Q2) jsou předběžné a zejména u glukagonu (preskripce po 1–2 letech) nelze půlrok přímo srovnávat s celým rokem."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -2102,7 +2102,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Dlouhodobý vývoj z Národního diabetologického registru (16 mil. paciento-roků, 2010–2025) rozdělený na kohorty: youth_0_19_insulin_only (primární dětská), youth_0_19, insulin_only_0_39, insulin_only_all a all_dm. NR-18-01 neobsahuje MKN-10 rozlišení E10/E11. Primární dětskou kohortou je youth_0_19_insulin_only (A10A bez A10B). Hodnoty 1–4 a rozdíly 1–4 mezi vnořenými kohortami jsou potlačeny (null)."
+          "@value": "Dlouhodobý vývoj z Národního diabetologického registru (16 mil. osoboroků, 2010–2025) rozdělený na kohorty: youth_0_19_insulin_only (primární dětská), youth_0_19, insulin_only_0_39, insulin_only_all a all_dm. NR-18-01 neobsahuje MKN-10 rozlišení E10/E11. Primární dětskou kohortou je youth_0_19_insulin_only (A10A bez A10B). Hodnoty 1–4 a rozdíly 1–4 mezi vnořenými kohortami jsou potlačeny (null)."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -2407,7 +2407,7 @@
         },
         {
           "@language": "cs",
-          "@value": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez + 1roční návaznost)"
+          "@value": "ÚZIS NDR NR-18-01: Přechod z dětské do dospělé péče (14–25 let, průřez a meziroční návaznost)"
         }
       ],
       "dct:description": [
@@ -2417,7 +2417,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Sledování unikátních pojištěnců čistě na inzulinu (A10A bez A10B) ve věku 14–25 let napříč roky rozdělené podle pohlaví (all / male / female): podíl senzorů a pump, skutečný výpadek z NDR a ztráta senzoru v následujícím roce. Přítomnost v následujícím roce se ověřuje vůči celému NDR (přidání metforminu není započteno jako výpadek) a nezahrnuje zemřelé (rok_umrti). Pohlaví male odděluje zkreslení těhotenským diabetem (GDM)."
+          "@value": "Sledování unikátních pojištěnců čistě na inzulinu (A10A bez A10B) ve věku 14–25 let napříč roky rozdělené podle pohlaví (all / male / female): podíl senzorů a pump, skutečný výpadek z NDR a rok bez hrazeného senzoru v následujícím roce. Přítomnost v následujícím roce se ověřuje vůči celému NDR (přidání metforminu není započteno jako výpadek) a nezahrnuje zemřelé (rok_umrti). Pohlaví male odděluje zkreslení těhotenským diabetem (GDM)."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -2527,11 +2527,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 3891,
+          "dcat:byteSize": 3894,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "4004b58dab3fa475a5cac5c4a5c5ca97c7e91f68c2bf539a92c7d1276b520f13"
+            "spdx:checksumValue": "e1183a99d6f0de6472fb77403c1d238ad890eafc8ea5995ec96cd5d2e6415e9c"
           }
         },
         {
@@ -2719,7 +2719,7 @@
         },
         {
           "@language": "cs",
-          "@value": "ÚZIS NDR NR-18-01: Okresní přehled adopce CGM a pump (77 okresů LAU-1)"
+          "@value": "ÚZIS NDR NR-18-01: Okresní přehled využívání CGM a pump (77 okresů LAU-1)"
         }
       ],
       "dct:description": [
@@ -2729,7 +2729,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Podíly senzorů a inzulinových pump v 77 okresech ČR (LAU-1 kódy CZ0100–CZ0806) za poslední uzavřený rok NDR se statistickou ochranou malých buněk (< 5). Pacienti s neznámým nebo neuvedeným okresem bydliště (CZ0999) nejsou zahrnuti v řádcích 77 okresů, takže součet okresních počtů se nemusí rovnat celostátní kohortě NDR (t1d-ndr-trends). OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i komplementární/sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny neprůhledným příznakem suppression_flag (none / partial / primary)."
+          "@value": "Podíly senzorů a inzulinových pump v 77 okresech ČR (LAU-1 kódy CZ0100–CZ0806) za poslední uzavřený rok NDR se statistickou ochranou malých buněk (< 5). Pacienti s neznámým nebo neuvedeným okresem bydliště (CZ0999) nejsou zahrnuti v řádcích 77 okresů, takže součet okresních počtů se nemusí rovnat celostátní kohortě NDR (t1d-ndr-trends). OCHRANA SOUKROMÍ (SDC): Buňky s 1–4 osobami i doplňkové a sekundární buňky jsou nahrazeny prázdnou hodnotou (null) a označeny jednotným příznakem suppression_flag (none / partial / primary)."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -2852,7 +2852,7 @@
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "1e04019653642b53256a266c0d3663a43792ecb2388695116dd1ee9ab7aa8059"
+            "spdx:checksumValue": "137d2a9f90f4a56e721d5092cdc539cd27ede927f883d972b5556eead6d660d1"
           }
         },
         {
@@ -2884,7 +2884,7 @@
         },
         {
           "@language": "cs",
-          "@value": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)"
+          "@value": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM jako odhad AID) podle věkových pásem a pohlaví (2018–2025)"
         }
       ],
       "dct:description": [
@@ -2894,7 +2894,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Rozpad čistě inzulinové kohorty (ATC A10A bez A10B a GLP-1 RA) do 6 věkových pásem (0–19 až 60+) a 3 pohlavních vrstev (all, male, female). Měří přechod z FGM na rtCGM a souběh pumpy s rtCGM (proxy pro hybridní uzavřenou smyčku / AID). U mladých žen (20–39 let) může kohorta zahrnovat podíl těhotenského diabetu (GDM) na inzulinu; pro čistě ne-GDM srovnání použijte vrstvu sex = male. Všechny malé buňky (1–4), doplňky, duální překryvy i sourozenecké pohlaví jsou chráněny potlačením (< 5 SDC)."
+          "@value": "Členění čistě inzulinové kohorty (ATC A10A bez A10B a GLP-1 RA) do 6 věkových pásem (0–19 až 60+) a 3 skupin podle pohlaví (all, male, female). Měří přechod z FGM na rtCGM a souběh pumpy s rtCGM (orientační odhad hybridní uzavřené smyčky / AID). U mladých žen (20–39 let) může kohorta zahrnovat podíl těhotenského diabetu (GDM) na inzulinu; pro srovnání bez vlivu těhotenského diabetu použijte skupinu sex = male. Všechny malé buňky (1–4), doplňky, duální překryvy i druhé pohlaví ve dvojici jsou chráněny potlačením (< 5 SDC)."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -3003,11 +3003,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-age-sex-tech.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 10936,
+          "dcat:byteSize": 10964,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "c51fb9d49dd3c1e53d9d34a658e14ad61c4c7f6aa9989cf34adf853501fbc69b"
+            "spdx:checksumValue": "85c3aeb46ca79711dc9afcfdad5558289a0b9f7032ea29980e72459cfdc94854"
           }
         },
         {
@@ -3039,7 +3039,7 @@
         },
         {
           "@language": "cs",
-          "@value": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)"
+          "@value": "ÚZIS NDR NR-18-01: Děti 0–19 let v 5letých pásmech (0–4, 5–9, 10–14 a 15–19 let) podle pohlaví (2015–2025)"
         }
       ],
       "dct:description": [
@@ -3049,7 +3049,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Rozpad primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, sourozenecké pohlaví i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s neprůhledným příznakem suppression_flag."
+          "@value": "Členění primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, druhé pohlaví ve dvojici i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s jednotným příznakem suppression_flag."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -3159,11 +3159,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-pediatric-age-bands.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 8122,
+          "dcat:byteSize": 8138,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "589eae9fff9f56ea8d6a33b2b08475ade90b18cded2179ee01daedbc9188877e"
+            "spdx:checksumValue": "222e174cc3ad7515882c4c21002d452c16f400d35aa16c67310d5b5bb2ffe362"
           }
         },
         {
@@ -3195,7 +3195,7 @@
         },
         {
           "@language": "cs",
-          "@value": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)"
+          "@value": "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, 1. rok vs. na inzulinu i další rok)"
         }
       ],
       "dct:description": [
@@ -3205,7 +3205,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Sloučené 10leté okno (2015–2024 po 5letém očistném období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes. Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i sourozenecké pohlaví jsou chráněny pod < 5 SDC."
+          "@value": "Sloučené 10leté okno (2015–2024 po 5letém vstupním filtračním období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes. Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i druhé pohlaví ve dvojici jsou chráněny pod < 5 SDC."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -3315,11 +3315,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-by-age.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 3927,
+          "dcat:byteSize": 3946,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "adafc6715a251a45a503a627280617210d1d6ebae2f024bddac6b633bbb11839"
+            "spdx:checksumValue": "9241d8f12bf1f2499d7a50d945a6b4abee5f0c9de2e0d3f418221e1911e62e75"
           }
         },
         {
@@ -3351,7 +3351,7 @@
         },
         {
           "@language": "cs",
-          "@value": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a proxy AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)"
+          "@value": "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a orientačního odhadu AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)"
         }
       ],
       "dct:description": [
@@ -3361,7 +3361,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém washout okně (2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (proxy AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1). Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění. Registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Pro poslední uzavřený rok (2025) jsou sloupce Y+1 prázdné (rok 2026 ještě není uzavřen). Veškeré malé buňky (1–4), doplňky, duální překryvy i úbytek new_patients - observed_y1 v intervalu 1–4 jsou potlačeny (< 5 SDC)."
+          "@value": "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém vstupním filtračním období (washout, 2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (orientační odhad AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1). Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění. Registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Pro poslední uzavřený rok (2025) jsou sloupce Y+1 prázdné (rok 2026 ještě není uzavřen). Veškeré malé buňky (1–4), doplňky, duální překryvy i úbytek new_patients - observed_y1 v intervalu 1–4 jsou potlačeny (< 5 SDC)."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -3471,11 +3471,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 3943,
+          "dcat:byteSize": 3959,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "3639965d8a232cb814a42cb5461b71c2d4b77bd11d978cca7eb01e1978aa20f2"
+            "spdx:checksumValue": "cb97b3e7b1afd3730f87d312907cedbf3961a2b88aa7877d12a58f5613f38d35"
           }
         },
         {
@@ -3517,7 +3517,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Roční celostátní počty nově zachycených osob čistě na inzulinu (po 5letém očistném okně 2010–2014) a zástupné míry incidence na 100 000 obyvatel ČR s 95% Byarovými intervaly spolehlivosti pro 12 pětiletých věkových pásem (0–4 až 55–59 let) a pohlaví (all, male, female) v letech 2015–2024. Čitatel pochází z ÚZIS NDR (NR-18-01, věk k 31. 12. v roce prvního záznamu Y0 po 5letém washout okně 2010–2014); jmenovatel je střední stav obyvatel ČR k 1. 7. daného roku z ČSÚ DataStat OBY02D (IndicatorType 9379, území CZ) pro shodný rok, pětileté věkové pásmo a pohlaví (od roku 2021 navazuje ČSÚ na sčítání lidu 2021). Sloupec new_patients_y0 uvádí počet nových případů v roce Y0 (u žen 20–39 let zahrnuje přechodný těhotenský diabetes); persistent_y0_y1 vyžaduje čistě inzulinovou léčbu i v roce Y+1. Jde o zástupnou míru incidence podle léčby (srov. klinický registr PMC9538386), nikoliv laboratorně potvrzený registr T1D. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4, rozdíly y0 - persistent v 1–4, zbytkové neznámé pohlaví v 1–4, párově obě pohlaví i doplňkovou sekundární ochranu přes 10leté okno proti dopočtu z t1d-ndr-onset-by-age."
+          "@value": "Roční celostátní počty nově zachycených osob čistě na inzulinu (po 5letém vstupním filtračním období 2010–2014) a zástupné míry incidence na 100 000 obyvatel ČR s 95% Byarovými intervaly spolehlivosti pro 12 pětiletých věkových pásem (0–4 až 55–59 let) a pohlaví (all, male, female) v letech 2015–2024. Čitatel pochází z ÚZIS NDR (NR-18-01, věk k 31. 12. v roce prvního záznamu Y0 po 5letém vstupním filtračním období 2010–2014); jmenovatel je střední stav obyvatel ČR k 1. 7. daného roku z ČSÚ DataStat OBY02D (IndicatorType 9379, území CZ) pro shodný rok, pětileté věkové pásmo a pohlaví (od roku 2021 navazuje ČSÚ na sčítání lidu 2021). Sloupec new_patients_y0 uvádí počet nových případů v roce Y0 (u žen 20–39 let zahrnuje přechodný těhotenský diabetes); persistent_y0_y1 vyžaduje čistě inzulinovou léčbu i v roce Y+1. Jde o zástupnou míru incidence podle léčby (srov. klinický registr PMC9538386), nikoliv laboratorně potvrzený registr T1D. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4, rozdíly y0 - persistent v 1–4, zbytkové neznámé pohlaví v 1–4, obě pohlaví společně i doplňkovou sekundární ochranu přes 10leté okno proti dopočtu z t1d-ndr-onset-by-age."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -3625,11 +3625,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-rates-by-age-sex.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 16120,
+          "dcat:byteSize": 16139,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "73e6db14190d778c6ce0dc9922136f4c23fde5cc2bfc99d3b5e2f54cb902299a"
+            "spdx:checksumValue": "9b48f1818fce5aca9fe99beb83598b7630167f7fea325a86b1a820f43cc42c0d"
           }
         },
         {
@@ -3671,7 +3671,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Longitudinální roční rozpad pacientů aktivně léčených inzulinem v letech 2015–2025, kteří do registru vstoupili čistě na inzulinu (inzulin do 1 roku od prvního záznamu a bez neinzulinových antidiabetik v roce zahájení inzulinu ani dříve), a v daném roce k inzulinu užívají přídatné neinzulinové antidiabetikum: metformin, SGLT2i, GLP-1 RA nebo jiná A10B podle věkového pásma (all, 0-19, 20-39, 40-59, 60+). Výchozí kohorta (baseline_insulin_only_patients) v roce Y zahrnuje pacienty v NR-18-01 na inzulinu v roce Y, kteří zahájili léčbu čistě inzulinem do 1 roku od prvního záznamu v registru bez předchozí či souběžné neinzulinové léčby v roce zahájení. Klasifikace přídatných lékových tříd zahrnuje i starší kódy WHO ATC před rokem 2017 (SGLT2i: A10BK* a A10BX09/11/12; GLP-1 RA: A10BJ*, fixní kombinace A10AE5*, A10BX04/07/10 a duální GIP/GLP-1 A10BX16; metformin: A10BA* a metforminové fixní kombinace A10BD* včetně A10BD15/16/20/23 počítaných do metforminu i SGLT2i). Třídy se mohou překrývat (pacient může mít současně metformin i SGLT2i), takže jejich součet může převýšit with_any_adjunct. KLÍČOVÉ OMEZENÍ: registr nerozlišuje T1D a T2D; ve věkových pásmech 40–59 a 60+ zahrnuje kohorta i pacienty s T2D zahájeným inzulinem (nejčistší signál přídatné léčby u T1D je v pásmech 0–19 a 20–39 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4, rozdíly 1–4 a provádí doplňkovou sekundární ochranu přes věková pásma proti součtu all."
+          "@value": "Longitudinální roční přehled pacientů aktivně léčených inzulinem v letech 2015–2025, kteří do registru vstoupili čistě na inzulinu (inzulin do 1 roku od prvního záznamu a bez neinzulinových antidiabetik v roce zahájení inzulinu ani dříve), a v daném roce k inzulinu užívají přídatné neinzulinové antidiabetikum: metformin, SGLT2i, GLP-1 RA nebo jiná A10B podle věkového pásma (all, 0-19, 20-39, 40-59, 60+). Výchozí kohorta (baseline_insulin_only_patients) v roce Y zahrnuje pacienty v NR-18-01 na inzulinu v roce Y, kteří zahájili léčbu čistě inzulinem do 1 roku od prvního záznamu v registru bez předchozí či souběžné neinzulinové léčby v roce zahájení. Klasifikace přídatných lékových tříd zahrnuje i starší kódy WHO ATC před rokem 2017 (SGLT2i: A10BK* a A10BX09/11/12; GLP-1 RA: A10BJ*, fixní kombinace A10AE5*, A10BX04/07/10 a duální GIP/GLP-1 A10BX16; metformin: A10BA* a metforminové fixní kombinace A10BD* včetně A10BD15/16/20/23 počítaných do metforminu i SGLT2i). Třídy se mohou překrývat (pacient může mít současně metformin i SGLT2i), takže jejich součet může převýšit with_any_adjunct. KLÍČOVÉ OMEZENÍ: registr nerozlišuje T1D a T2D; ve věkových pásmech 40–59 a 60+ zahrnuje kohorta i pacienty s T2D zahájeným inzulinem (nejčistší signál přídatné léčby u T1D je v pásmech 0–19 a 20–39 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4, rozdíly 1–4 a provádí doplňkovou sekundární ochranu přes věková pásma proti součtu all."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -3811,7 +3811,7 @@
         },
         {
           "@language": "cs",
-          "@value": "ÚZIS NDR + ČSÚ OBY04BCR: Věkově a pohlavně standardizovaný poměr úmrtnosti (SMR) přísné kohorty jen na inzulinu (2015–2025)"
+          "@value": "ÚZIS NDR + ČSÚ OBY04BCR: Poměr úmrtnosti (SMR) standardizovaný podle věku a pohlaví u přísné kohorty jen na inzulinu (2015–2025)"
         }
       ],
       "dct:description": [
@@ -3821,7 +3821,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Roční celková úmrtnost přísné kohorty jen na inzulinu v NR-18-01 (bez neinzulinových antidiabetik od roku 2010, start inzulinu do 1 roku, prior_history_years >= 5) porovnaná s očekávanými úmrtími podle oficiálních úmrtnostních tabulek ČSÚ OBY04BCR (roční pravděpodobnost úmrtí qx pro jednoleté věky 0–84 let a Px-vážený průměr 85+ podle pohlaví) jako poměr SMR = O/E s 95% Byarovými Poissonovými CI pro pásma all, 0-39, 40-59 a 60+ a pohlaví. Nepřímá standardizace (SMR = observed_deaths / expected_deaths): pro každou osobu v přísné kohortě jen na inzulinu (se známým jednoletým věkem či 85+ a pohlavím 1/2) se přičítá roční pravděpodobnost úmrtí qx (IndicatorType 5500UT) z úmrtnostních tabulek ČSÚ OBY04BCR pro týž rok, věk a pohlaví (u 85+ váženo populací Px 9379UT). DVĚ ZKRESLENÍ OPAČNÝM SMĚREM: observed_deaths vychází z příznaku rok_umrti === rok v NR-18-01, který zachycuje jen zemřelé se záznamem v registru v samotném roce úmrtí (o 4,3–7,0 % méně než celková úmrtnost NR-18-02), což SMR snižuje. Přísná kohorta se ale vymezuje za celé období 2010–2025: kdo zemřel, už nemůže být později vyřazen kvůli neinzulinovému antidiabetiku, kdežto přeživší ano, což SMR zvyšuje, nejvíc v prvních letech. Roky proto nesrovnávejte jako trend. Na rozdíl od prvotní příčiny smrti E10 (NR-06-34) jde o celkovou úmrtnost ze všech příčin (vč. kardiovaskulárních). Ve věku 60+ kohorta obsahuje i starší pacienty s inzulinovaným T2D (čistší odhad T1D poskytuje pásmo 0–39 a 40–59 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4 u observed_deaths i patients, rozdíly 1–4, párově obě pohlaví i sekundární věkové pásmo proti součtu all."
+          "@value": "Roční celková úmrtnost přísné kohorty jen na inzulinu v NR-18-01 (bez neinzulinových antidiabetik od roku 2010, start inzulinu do 1 roku, prior_history_years >= 5) porovnaná s očekávanými úmrtími podle oficiálních úmrtnostních tabulek ČSÚ OBY04BCR (roční pravděpodobnost úmrtí qx pro jednoleté věky 0–84 let a Px-vážený průměr 85+ podle pohlaví) jako poměr SMR = O/E s 95% Byarovými Poissonovými CI pro pásma all, 0-39, 40-59 a 60+ a pohlaví. Nepřímá standardizace (SMR = observed_deaths / expected_deaths): pro každou osobu v přísné kohortě jen na inzulinu (se známým jednoletým věkem či 85+ a pohlavím 1/2) se přičítá roční pravděpodobnost úmrtí qx (IndicatorType 5500UT) z úmrtnostních tabulek ČSÚ OBY04BCR pro týž rok, věk a pohlaví (u 85+ váženo populací Px 9379UT). DVĚ ZKRESLENÍ OPAČNÝM SMĚREM: observed_deaths vychází z příznaku rok_umrti === rok v NR-18-01, který zachycuje jen zemřelé se záznamem v registru v samotném roce úmrtí (o 4,3–7,0 % méně než celková úmrtnost NR-18-02), což SMR snižuje. Přísná kohorta se ale vymezuje za celé období 2010–2025: kdo zemřel, už nemůže být později vyřazen kvůli neinzulinovému antidiabetiku, kdežto přeživší ano, což SMR zvyšuje, nejvíc v prvních letech. Roky proto nesrovnávejte jako trend. Na rozdíl od prvotní příčiny smrti E10 (NR-06-34) jde o celkovou úmrtnost ze všech příčin (vč. kardiovaskulárních). Ve věku 60+ kohorta obsahuje i starší pacienty s inzulinovaným T2D (čistší odhad T1D poskytuje pásmo 0–39 a 40–59 let). OCHRANA SOUKROMÍ (< 5 SDC): skrývá buňky 1–4 u observed_deaths i patients, rozdíly 1–4, obě pohlaví společně i sekundární věkové pásmo proti součtu all."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -3931,11 +3931,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-mortality-smr.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 7157,
+          "dcat:byteSize": 7163,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "52735cfddf7eec130d69a4b1cb66bfa3054a93d68114887562dad33562aa7894"
+            "spdx:checksumValue": "ab67d09725a470c6975673224ac939d46e20ebe5a2664a704292b4590669b81a"
           }
         },
         {
@@ -3977,7 +3977,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Počet osob v Národním diabetologickém registru, které mají v daném roce vykázaný jen inzulin (ATC A10A bez A10B a bez fixních kombinací A10AE5*), v žádném roce souboru nemají vykázané neinzulinové antidiabetikum a inzulin dostaly nejpozději rok po prvním záznamu. Rozpad na 4 věková pásma (0–19, 20–39, 40–59, 60+) a pohlaví, vždy se součtovým řádkem all. Pro srovnání obsahuje i širší kohortu jen na inzulinu (insulin_only_patients) a všechny osoby s diabetem v daném roce (all_dm_patients). Registr nerozlišuje diabetes 1. a 2. typu, proto jde o odhad z historie léčby, ne o diagnózu. Podmínky pro rok Y: (1) v roce Y jen inzulin, tedy aspoň jeden kód A10A a žádný kód A10B ani A10AE5* (fixní kombinace inzulinu s GLP-1, léčba diabetu 2. typu); (2) žádné neinzulinové antidiabetikum v žádném roce od 2010 do posledního roku souboru, takže se s každým vydáním přepočítávají i starší roky; (3) první rok s inzulinem je nejvýše o 1 rok později než první záznam v registru. Věk je věk k 31. 12. daného roku, pohlaví je pohlaví uvedené v záznamu daného roku. Kohorta nezachytí lidi s diabetem 1. typu, kteří k inzulinu brali nebo berou další lék (LADA, metformin, SGLT2, GLP-1): v roce 2025 mimo ni zůstává 17,2 % lidí s inzulinovou pumpou a inzulinem (1 963 z 11 402; u 0–19 jen 2,8 %, u 20–39 15,8 %, u 40–59 25,4 %, u 60+ 34,4 %). Naopak zahrnuje jednorázový těhotenský diabetes na inzulinu v posledním roce (odhadem 300 až 370 žen v roce 2025; z ročníku 2024 zmizelo v dalším roce 63,7 % nově zachycených žen 15–49 let oproti 14,8 % mužů) a část neinzulinově neevidovaných případů 60+ (2 759 osob s prvním záznamem od roku 2011 má jen 1,7 % pump; 7 626 osob vstoupilo už v roce 2010 bez předchozí lékové historie). Obě chyby působí opačným směrem a celostátně se částečně vyrovnávají. Roky blízko roku 2010 jsou nadsazené (sloupec prior_history_years): pokles 2010–2023 je artefakt délky historie, ne úbytek prevalence. Hodnoty 1–4, rozdíly 1–4 mezi vnořenými počty a buňky, které by šly dopočítat z věkových pásem nebo pohlaví, jsou skryté (< 5 SDC)."
+          "@value": "Počet osob v Národním diabetologickém registru, které mají v daném roce vykázaný jen inzulin (ATC A10A bez A10B a bez fixních kombinací A10AE5*), v žádném roce souboru nemají vykázané neinzulinové antidiabetikum a inzulin dostaly nejpozději rok po prvním záznamu. Členění na 4 věková pásma (0–19, 20–39, 40–59, 60+) a pohlaví, vždy se součtovým řádkem all. Pro srovnání obsahuje i širší kohortu jen na inzulinu (insulin_only_patients) a všechny osoby s diabetem v daném roce (all_dm_patients). Registr nerozlišuje diabetes 1. a 2. typu, proto jde o odhad z historie léčby, ne o diagnózu. Podmínky pro rok Y: (1) v roce Y jen inzulin, tedy aspoň jeden kód A10A a žádný kód A10B ani A10AE5* (fixní kombinace inzulinu s GLP-1, léčba diabetu 2. typu); (2) žádné neinzulinové antidiabetikum v žádném roce od 2010 do posledního roku souboru, takže se s každým vydáním přepočítávají i starší roky; (3) první rok s inzulinem je nejvýše o 1 rok později než první záznam v registru. Věk je věk k 31. 12. daného roku, pohlaví je pohlaví uvedené v záznamu daného roku. Kohorta nezachytí lidi s diabetem 1. typu, kteří k inzulinu brali nebo berou další lék (LADA, metformin, SGLT2, GLP-1): v roce 2025 mimo ni zůstává 17,2 % lidí s inzulinovou pumpou a inzulinem (1 963 z 11 402; u 0–19 jen 2,8 %, u 20–39 15,8 %, u 40–59 25,4 %, u 60+ 34,4 %). Naopak zahrnuje jednorázový těhotenský diabetes na inzulinu v posledním roce (odhadem 300 až 370 žen v roce 2025; z ročníku 2024 zmizelo v dalším roce 63,7 % nově zachycených žen 15–49 let oproti 14,8 % mužů) a část případů 60+, u kterých nebyla dříve vykázána neinzulinová léčba (2 759 osob s prvním záznamem od roku 2011 má jen 1,7 % pump; 7 626 osob vstoupilo už v roce 2010 bez předchozí lékové historie). Obě chyby působí opačným směrem a celostátně se částečně vyrovnávají. Roky blízko roku 2010 jsou nadsazené (sloupec prior_history_years): pokles 2010–2023 je artefakt délky historie, ne úbytek prevalence. Hodnoty 1–4, rozdíly 1–4 mezi vnořenými počty a buňky, které by šly dopočítat z věkových pásem nebo pohlaví, jsou skryté (< 5 SDC)."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -4081,11 +4081,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-strict-insulin-only.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 7906,
+          "dcat:byteSize": 7937,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "ca11de5742bd6ede701c9fd40538c24967401885fe5ae8bed54f0d16d1f10b0d"
+            "spdx:checksumValue": "97837b2473e748055fd216e7c78474d1e7e57653849e37ff21d2d273dd4a377e"
           }
         },
         {
@@ -4442,7 +4442,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Tabulka t1d-ndr-onset-adoption rozdělená na dívky a chlapce: nově zachycené děti a dospívající 0–19 let čistě na inzulinu a podíl se senzorem, rtCGM, pumpou a pumpou + rtCGM (proxy AID) v roce prvního záznamu (Y0) a v následujícím roce (Y+1). Řádky sex = all se přesně shodují s t1d-ndr-onset-adoption. Pohlaví je pohlaví uvedené v záznamu roku Y0. Ročník nově zachycených dětí má jen několik set osob, takže po rozdělení na pohlaví bývají malé hlavně počty s pumpou nebo pumpou + rtCGM v roce Y0; takové buňky jsou skryté u obou pohlaví. Pro poslední rok (2025) jsou sloupce Y+1 prázdné i v řádku all, protože navazující rok 2026 ještě není uzavřen; nejde o potlačení. Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění; registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Ochrana malých buněk jako v t1d-ndr-trends-by-sex."
+          "@value": "Tabulka t1d-ndr-onset-adoption rozdělená na dívky a chlapce: nově zachycené děti a dospívající 0–19 let čistě na inzulinu a podíl se senzorem, rtCGM, pumpou a pumpou + rtCGM (orientační odhad AID) v roce prvního záznamu (Y0) a v následujícím roce (Y+1). Řádky sex = all se přesně shodují s t1d-ndr-onset-adoption. Pohlaví je pohlaví uvedené v záznamu roku Y0. Ročník nově zachycených dětí má jen několik set osob, takže po rozdělení na pohlaví bývají malé hlavně počty s pumpou nebo pumpou + rtCGM v roce Y0; takové buňky jsou skryté u obou pohlaví. Pro poslední rok (2025) jsou sloupce Y+1 prázdné i v řádku all, protože navazující rok 2026 ještě není uzavřen; nejde o potlačení. Rok 2022 (n = 754) pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého veřejného zdravotního pojištění; registr důvod ani státní příslušnost neuvádí, z dat to ověřit nejde. Ochrana malých buněk jako v t1d-ndr-trends-by-sex."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -5053,7 +5053,7 @@
         },
         {
           "@language": "cs",
-          "@value": "16letý vývoj akutních hospitalizačních případů s hlavní 4znakovou diagnózou E10.0–E10.9 z NRHZS (metodika CZ-DRG): diabetická ketoacidóza (E10.1 DKA), kóma (E10.0), ledvinné/oční/neurologické/cévní komplikace (E10.2–E10.5) i nekomplikovaná přijetí (E10.9), rozdělené podle 4 věkových pásem, pohlaví a operací. Jde o počty akutních hospitalizačních případů (nikoliv unikátních osob; neobsahuje následnou/dlouhodobou péči ani samoplátce). Bez vazby na id_pacient neoddělí DKA při prvním záchytu (manifestaci) od opakované DKA u již známého T1D. Všechny malé buňky (1–4), doplňky, sourozenecké pohlaví i sekundární buňky napříč věkovými pásmy a podkódy jsou chráněny pod < 5 SDC."
+          "@value": "16letý vývoj akutních hospitalizačních případů s hlavní 4znakovou diagnózou E10.0–E10.9 z NRHZS (metodika CZ-DRG): diabetická ketoacidóza (E10.1 DKA), kóma (E10.0), ledvinné/oční/neurologické/cévní komplikace (E10.2–E10.5) i nekomplikovaná přijetí (E10.9), rozdělené podle 4 věkových pásem, pohlaví a operací. Jde o počty akutních hospitalizačních případů (nikoliv unikátních osob; neobsahuje následnou/dlouhodobou péči ani samoplátce). Bez vazby na id_pacient neoddělí DKA při prvním záchytu (manifestaci) od opakované DKA u již známého T1D. Všechny malé buňky (1–4), doplňky, druhé pohlaví ve dvojici i sekundární buňky napříč věkovými pásmy a podkódy jsou chráněny pod < 5 SDC."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -5157,11 +5157,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10-subcodes.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 8511,
+          "dcat:byteSize": 8515,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "73be96fee667e62d68e43b01660dd2bcbd555cd022fd4d1dc59c6e8db53ad601"
+            "spdx:checksumValue": "3b102596eed821f334c54eaf246becb759338b72727dbde76eb863fefc4f0b2a"
           }
         },
         {
@@ -5503,7 +5503,7 @@
         },
         {
           "@language": "cs",
-          "@value": "16letý vývoj akutních hospitalizačních případů v těhotenství, za porodu a v šestinedělí s hlavní 4znakovou diagnózou O24.0–O24.9 z NRHZS: pregestační diabetes 1. typu (O24.0), pregestační diabetes 2. typu (O24.1), gestační diabetes vzniklý v těhotenství (O24.4) a ostatní podkódy, rozdělené podle věku matky (do 29 let vs. 30+ let) a operačních výkonů. Otevřený registr rodiček NR-12-16 uvádí pouze binární příznak diabetu bez rozlišení typu; 4znaková sada NR-04-40 odděluje O24.0 od O24.4 na úrovni hospitalizačních případů s hlavní diagnózou O24 (při samotném porodu bývá jako hlavní diagnóza často vykázána porodnická diagnóza O80–O84). Všechny malé buňky (1–4), doplňky, sekundární a holubníkové (pigeonhole) součty i roční podíly v letech se skrytým podkódem jsou chráněny pod < 5 SDC."
+          "@value": "16letý vývoj akutních hospitalizačních případů v těhotenství, za porodu a v šestinedělí s hlavní 4znakovou diagnózou O24.0–O24.9 z NRHZS: pregestační diabetes 1. typu (O24.0), pregestační diabetes 2. typu (O24.1), gestační diabetes vzniklý v těhotenství (O24.4) a ostatní podkódy, rozdělené podle věku matky (do 29 let vs. 30+ let) a operačních výkonů. Otevřený registr rodiček NR-12-16 uvádí pouze binární příznak diabetu bez rozlišení typu; 4znaková sada NR-04-40 odděluje O24.0 od O24.4 na úrovni hospitalizačních případů s hlavní diagnózou O24 (při samotném porodu bývá jako hlavní diagnóza často vykázána porodnická diagnóza O80–O84). Všechny malé buňky (1–4), doplňky, sekundární potlačení i ochrana proti dopočtu ze součtu skrytých podkódů a roční podíly v letech se skrytým podkódem jsou chráněny pod < 5 SDC."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -5606,11 +5606,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-pregnancy-hospitalizations-o24.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 4140,
+          "dcat:byteSize": 4171,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "b1d550fbd85fa0d663a82ccba4271b17138611bf99292c753b6226691e4a5c00"
+            "spdx:checksumValue": "7b0fff2a048e0f29b83dd58177b83800b2a1be3ee8a572e37e7e78d00811e2cb"
           }
         },
         {
@@ -5810,7 +5810,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Roční přehled všech 7 diabetických kategorií MKN-10 (E10 T1D, E11 T2D, E12 podvýživový, E13 jiný určený včetně typu 3c/CFRD/PTDM/části MODY, E14 neurčený, O24 těhotenský a P70 novorozenecký) v ambulantních výkonech (NR-04-77) a hospitalizacích (NR-05-01). Ambulantní sloupce z NR-04-77 představují unikátní pacienty u jednoho konkrétního výkonu na přesnou 3znakovou hlavní diagnózu (nikdy nesčítejte sloupce mezi sebou) a stejně jako hospitalizace z NR-05-01 uplatňují < 5 SDC ochranu malých počtů (rok 2025 v NRHOSP zatím není uzavřen). LADA a MODY nemají vlastní 3znakový kód MKN-10."
+          "@value": "Roční přehled všech 7 diabetických kategorií MKN-10 (E10 T1D, E11 T2D, E12 spojený s podvýživou, E13 jiný určený včetně typu 3c/CFRD/PTDM/části MODY, E14 neurčený, O24 těhotenský a P70 novorozenecký) v ambulantních výkonech (NR-04-77) a hospitalizacích (NR-05-01). Ambulantní sloupce z NR-04-77 představují unikátní pacienty u jednoho konkrétního výkonu na přesnou 3znakovou hlavní diagnózu (nikdy nesčítejte sloupce mezi sebou) a stejně jako hospitalizace z NR-05-01 uplatňují < 5 SDC ochranu malých počtů (rok 2025 v NRHOSP zatím není uzavřen). LADA a MODY nemají vlastní 3znakový kód MKN-10."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -6318,7 +6318,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Roční přehled vykázaných výkonů s hlavní diagnózou E10 rozdělený podle 14 ověřených odborností (103 diabetologie, 104 endokrinologie, 301 ambulantní pediatrie, 3F1 lůžková pediatrie, 705 oftalmologie, 801 biochemie aj.). METODIKA ÚZIS (NR-04-78): Sloupec max_unique_patients_single_code udává maximum unikátních pacientů u jednoho výkonu dané odbornosti (počty pacientů napříč kódy nikdy nesčítejte). Oproti deduplikované sadě NR-04-79 (t1d-patients-by-specialty) zachytí NR-04-79 více osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), zatímco u laboratorní a vyžádané péče (801 biochemie 52 687 vs. 18 986, 818 hematologie 12 730 vs. 174) i části konziliárních či lůžkových odborností (705 oční 19 538 vs. 15 484, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie, 925 domácí péče) vykazuje nejčetnější kód v NR-04-78 vyšší počet než přímé hlavičky s hlavní E10 v NR-04-79. Odbornost 302 v číselníku MZČR je dětská neurologie, nikoliv dětská diabetologie (dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1)."
+          "@value": "Roční přehled vykázaných výkonů s hlavní diagnózou E10 rozdělený podle 14 ověřených odborností (103 diabetologie, 104 endokrinologie, 301 ambulantní pediatrie, 3F1 lůžková pediatrie, 705 oftalmologie, 801 biochemie aj.). METODIKA ÚZIS (NR-04-78): Sloupec max_unique_patients_single_code udává maximum unikátních pacientů u jednoho výkonu dané odbornosti (počty pacientů napříč kódy nikdy nesčítejte). Oproti sadě NR-04-79 očištěné o duplicity (t1d-patients-by-specialty) zachytí NR-04-79 více osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), zatímco u laboratorní a vyžádané péče (801 biochemie 52 687 vs. 18 986, 818 hematologie 12 730 vs. 174) i části konziliárních či lůžkových odborností (705 oční 19 538 vs. 15 484, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie, 925 domácí péče) vykazuje nejčetnější kód v NR-04-78 vyšší počet než přímé hlavičky s hlavní E10 v NR-04-79. Odbornost 302 v číselníku MZČR je dětská neurologie, nikoliv dětská diabetologie (dětská diabetologie vykazuje převážně pod 103, 104, 301 a 3F1)."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -6430,11 +6430,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-procedures-by-specialty.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 5369,
+          "dcat:byteSize": 5379,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "180de5d37994b4505f63dc660b91d71f17b42fd6f7e8941a3d6456de2962f81a"
+            "spdx:checksumValue": "ee4cf0f8bbfeb89cd3d9d4f3dc29c6cc924ffee54785b57d45c085f0a7eefc49"
           }
         },
         {
@@ -6476,7 +6476,7 @@
         },
         {
           "@language": "cs",
-          "@value": "16letý přehled přesného počtu unikátních pacientů, kterým byla v daném kalendářním roce vykázána hlavní diagnóza E10 v dané smluvní odbornosti (ÚZIS NRHZS NR-04-79: živá sada 2021–2025 + neměnné archivy 2020 a 2010–2019), napříč 30 ověřenými odbornostmi v 6 funkčních skupinách (diabetologie, primární péče, screening komplikací, psychologie/nutrice/gynekologie/klinická farmacie, urgentní a lůžková péče, diagnostika a ošetřovatelská péče). METODIKA ÚZIS (NR-04-79): Sada NR-04-79 je na straně ÚZIS ČR deduplikována na jednoho pojištěnce v kombinaci (rok, vykazující odbornost, 3znaková hlavní diagnóza E10). Oproti výkonové sadě NR-04-78 (t1d-procedures-by-specialty) zachytí NR-04-79 více unikátních osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), kdežto u laboratorních oborů a vyžádané či části konziliární péče (801 biochemie 18 986 vs. 52 687, 818 hematologie 174 vs. 12 730, 705 oční 15 484 vs. 19 538, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie) má NR-04-79 nižší počty, protože zahrnuje jen doklady vyúčtované přímo danou odborností s hlavní diagnózou E10. Názvy odborností vycházejí z vyhlášky č. 134/1998 Sb. a číselníku VZP ODBORN; zkrácená upřesnění v závorce (specialty_name_cs), anglické názvy (specialty_name_en) a 6 skupin péče (specialty_group) přiřazuje repozitář. Chybějící kombinace (rok, odbornost) v tabulce znamená buď 0 vykázaných pacientů pod hlavní diagnózou E10 v daném roce, nebo neaktivní/neexistující kód odbornosti v číselníku ODBORN v daném roce (např. 719 od 2021, 006 od 2018, 911 jen 2010–2014). Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi. U dospělých odrážejí počty pod E10 také historický překryv kódování u části inzulinem léčeného diabetu 2. typu (pokles v odb. 103 z 86 033 v roce 2010 na 53 353 v roce 2025 odpovídá zpřesňování kódování E10 vs. E11). Nízký počet pod hlavní dg. E10 u klinické psychologie (901: 26 osob v roce 2025) a samostatných nutričních terapeutů (916: 91 osob v roce 2025) odráží jak úzkou síť těchto pracovišť, tak vykazování psychologické péče pod diagnózami F43/F54 a nutriční péče pod odborností 103. Všechny buňky s 1 až 4 pacienty jsou skryty na null pod < 5 SDC."
+          "@value": "16letý přehled přesného počtu unikátních pacientů, kterým byla v daném kalendářním roce vykázána hlavní diagnóza E10 v dané smluvní odbornosti (ÚZIS NRHZS NR-04-79: živá sada 2021–2025 + neměnné archivy 2020 a 2010–2019), napříč 30 ověřenými odbornostmi v 6 funkčních skupinách (diabetologie, primární péče, screening komplikací, psychologie/nutriční péče/gynekologie/klinická farmacie, urgentní a lůžková péče, diagnostika a ošetřovatelská péče). METODIKA ÚZIS (NR-04-79): Sada NR-04-79 je na straně ÚZIS ČR očištěna o duplicity na jednoho pojištěnce v kombinaci (rok, vykazující odbornost, 3znaková hlavní diagnóza E10). Oproti výkonové sadě NR-04-78 (t1d-procedures-by-specialty) zachytí NR-04-79 více unikátních osob u klinických ambulantních oborů s více kódy vyšetření (2025: diabetologie 103 53 353 vs. 51 671, interna 101 10 539 vs. 4 575, praktici 001 6 997 vs. 5 679, PLDD 002 563 vs. 189, chirurgie 501 1 900 vs. 1 795, neurologie 209 1 572 vs. 1 425), kdežto u laboratorních oborů a vyžádané či části konziliární péče (801 biochemie 18 986 vs. 52 687, 818 hematologie 174 vs. 12 730, 705 oční 15 484 vs. 19 538, 301/3F1 pediatrie, 104 endokrinologie, 108 nefrologie) má NR-04-79 nižší počty, protože zahrnuje jen doklady vyúčtované přímo danou odborností s hlavní diagnózou E10. Názvy odborností vycházejí z vyhlášky č. 134/1998 Sb. a číselníku VZP ODBORN; zkrácená upřesnění v závorce (specialty_name_cs), anglické názvy (specialty_name_en) a 6 skupin péče (specialty_group) přiřazuje repozitář. Chybějící kombinace (rok, odbornost) v tabulce znamená buď 0 vykázaných pacientů pod hlavní diagnózou E10 v daném roce, nebo neaktivní/neexistující kód odbornosti v číselníku ODBORN v daném roce (např. 719 od 2021, 006 od 2018, 911 jen 2010–2014). Počty pacientů se nikdy nesmějí sčítat napříč odbornostmi. U dospělých odrážejí počty pod E10 také historický překryv kódování u části inzulinem léčeného diabetu 2. typu (pokles v odb. 103 z 86 033 v roce 2010 na 53 353 v roce 2025 odpovídá zpřesňování kódování E10 vs. E11). Nízký počet pod hlavní dg. E10 u klinické psychologie (901: 26 osob v roce 2025) a samostatných nutričních terapeutů (916: 91 osob v roce 2025) odráží jak úzkou síť těchto pracovišť, tak vykazování psychologické péče pod diagnózami F43/F54 a nutriční péče pod odborností 103. Všechny buňky s 1 až 4 pacienty jsou skryty na null pod < 5 SDC."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -6586,11 +6586,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-patients-by-specialty.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 8349,
+          "dcat:byteSize": 8358,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "c15b65bd0184778e3e01ad921f8dfe87766fbd408ecf7a4e970e50d02731b324"
+            "spdx:checksumValue": "66070bc4ad0b217b7ed7c3c0024e000c2b1858117b449e44c78cebea218afca3"
           }
         },
         {
@@ -6805,7 +6805,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Pojištěnec-měsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště."
+          "@value": "Osoboměsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -6940,11 +6940,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 8607,
+          "dcat:byteSize": 8599,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "08f35f95632fef8dc33abd25e07b1845f4a99460367ee77bfd2beb99d5a9b1d3"
+            "spdx:checksumValue": "f9c4dc0d59339bf678bff1e419369ea53d5fa6047d54bb074d885354e42f3edb"
           }
         },
         {
@@ -6986,7 +6986,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Celostátní pojištěnec-měsíce, množství a úhrada pump a CGM u diagnózy E10 podle typu pracoviště: poskytovatelé center ČDS, ostatní diabetologie, ostatní dětské lékařství a ostatní odbornosti. cds_centre znamená pracoviště poskytovatele, který provozuje některé z 26 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-09, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v pojištěnec-měsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště."
+          "@value": "Celostátní osoboměsíce, množství a úhrada pump a CGM u diagnózy E10 podle typu pracoviště: poskytovatelé center ČDS, ostatní diabetologie, ostatní dětské lékařství a ostatní odbornosti. cds_centre znamená pracoviště poskytovatele, který provozuje některé z 26 diabetologických center ČDS (seznam diab.cz ověřený 2026-12-09, 21 poskytovatelů dle IČO v NRPZS); jedno IČO může mít i další ambulance, takže nejde jen o samotné centrum. Ostatní řádky se dělí podle odbornosti předpisu: 103 diabetologie, 301 dětské lékařství, jinak other. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -7116,11 +7116,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-site-type.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 5225,
+          "dcat:byteSize": 5217,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "c7fd084a284843ba755317967317dd496c61dd08b4c322ac9082cd2cebe80adc"
+            "spdx:checksumValue": "750894c934b4de88fb685a7a50a0796acb1cd8d183c4cc17b8dfa13bd03e690f"
           }
         },
         {
@@ -7162,7 +7162,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Krajské pokrytí všech pěti odborně garantovaných sítí České diabetologické společnosti ČLS JEP ve všech 14 krajích ČR spárovaných s veřejným registrem NRPZS (NR-01-06): akreditovaná Diabetologická centra (20 dospělých + 6 dětských VSPC), podiatrické ambulance (45), edukační pracoviště (46), psychologické pevné body (29, z toho 7 i pro děti) a rozšířené diabetologické ambulance s nutričním terapeutem (11, společný projekt ČDS a VZP ČR). Referenční seznamy ČDS na diab.cz (ověřeno 2026-12-09, hlídáno přes pnpm verify:sources) jsou ručně spárovány na místo poskytování v NRPZS (NR-01-06) bez automatického scrapingu v datovém buildu a bez jakýchkoliv jmen či e-mailů fyzických osob. Dvě doslovně duplicitní karty na diab.cz (Nemocnice Jihlava v edukačních pracovištích a Masarykova nemocnice Ústí nad Labem v psychologických pevných bodech) jsou započteny jednou; u dospělých center se počítá všech 20 karet ze seznamu ČDS. Ve 4 případech u psychologie a 1 u edukace jde o poradnu mimo zdravotnický registr NRPZS nebo dřívější soukromou praxi bez aktivního záznamu v NRPZS; do krajského počtu pracovišť sítě se počítají podle adresy na diab.cz, zatímco sloupec institutional_network_sites udává počet unikátních institucionálních míst poskytování (site_id právnických osob bez titulů fyzických osob) v NRPZS."
+          "@value": "Krajské pokrytí všech pěti odborně garantovaných sítí České diabetologické společnosti ČLS JEP ve všech 14 krajích ČR spárovaných s veřejným registrem NRPZS (NR-01-06): akreditovaná Diabetologická centra (20 dospělých + 6 dětských VSPC), podiatrické ambulance (45), edukační pracoviště (46), psychologové v síti ČDS (tzv. „pevné body“, 29, z toho 7 i pro děti) a diabetologické ambulance s nutričním terapeutem (11, společný projekt ČDS a VZP ČR). Referenční seznamy ČDS na diab.cz (ověřeno 2026-12-09, hlídáno přes pnpm verify:sources) jsou ručně spárovány na místo poskytování v NRPZS (NR-01-06) bez automatického stahování stránek při sestavování dat a bez jakýchkoliv jmen či e-mailů fyzických osob. Dvě doslovně duplicitní karty na diab.cz (Nemocnice Jihlava v edukačních pracovištích a Masarykova nemocnice Ústí nad Labem v síti psychologů ČDS) jsou započteny jednou; u dospělých center se počítá všech 20 karet ze seznamu ČDS. Ve 4 případech u psychologie a 1 u edukace jde o poradnu mimo zdravotnický registr NRPZS nebo dřívější soukromou praxi bez aktivního záznamu v NRPZS; do krajského počtu pracovišť sítě se počítají podle adresy na diab.cz, zatímco sloupec institutional_network_sites udává počet unikátních institucionálních míst poskytování (site_id právnických osob bez titulů fyzických osob) v NRPZS."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -7260,11 +7260,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 3603,
+          "dcat:byteSize": 3609,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "b8d5bc63a87499efe91104049f215105ddca9eb8ad4a65645aeb69e51cf47135"
+            "spdx:checksumValue": "fd904401bae409e534cd54f2eabc7d95f080be8b68827b3796c0f7c37416a7c0"
           }
         },
         {
@@ -7306,7 +7306,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách v 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, patrona, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Jen elektronické recepty (eRecept). Poslední rok je neúplný, dokud SÚKL nezveřejní všech 12 měsíců; jeho součet proto nesrovnávejte s celými roky. Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí. Inzulin používají lidé se všemi typy diabetu, proto tabulka popisuje všechny uživatele inzulinu. Množství může být zlomek balení; sčítá se přesně a zaokrouhluje se až při zveřejnění. Kraj určuje okres výdeje (ČSÚ kód okresu); řádky bez okresu jsou jen v celostátním součtu. Přípravek se zařazuje podle ATC z číselníku DLP; kódy, které v aktuálním DLP chybí, se zařadí podle shodného názvu, jen když se ATC všech shodných názvů shoduje. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku. Publikují se jen kombinace, které mají v měsíci celostátně nenulový součet."
+          "@value": "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách ve 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, zásobník, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Jen elektronické recepty (eRecept). Poslední rok je neúplný, dokud SÚKL nezveřejní všech 12 měsíců; jeho součet proto nesrovnávejte s celými roky. Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí. Inzulin používají lidé se všemi typy diabetu, proto tabulka popisuje všechny uživatele inzulinu. Množství může být zlomek balení; sčítá se přesně a zaokrouhluje se až při zveřejnění. Kraj určuje okres výdeje (ČSÚ kód okresu); řádky bez okresu jsou jen v celostátním součtu. Přípravek se zařazuje podle ATC z číselníku DLP; kódy, které v aktuálním DLP chybí, se zařadí podle shodného názvu, jen když se ATC všech shodných názvů shoduje. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku. Publikují se jen kombinace, které mají v měsíci celostátně nenulový součet."
         }
       ],
       "dct:modified": "2026-12-01",
@@ -7491,7 +7491,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Jen elektronické recepty (eRecept). Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku."
+          "@value": "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách ve 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Jen elektronické recepty (eRecept). Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku."
         }
       ],
       "dct:modified": "2026-12-01",

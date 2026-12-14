@@ -11,11 +11,11 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "Czech Diabetes Society (CDS) + UZIS NRPZS NR-01-06: Guaranteed Specialized Diabetes Care Networks by Region",
     descriptionCs:
-      "Krajské pokrytí všech pěti odborně garantovaných sítí České diabetologické společnosti ČLS JEP ve všech 14 krajích ČR spárovaných s veřejným registrem NRPZS (NR-01-06): akreditovaná Diabetologická centra (20 dospělých + 6 dětských VSPC), podiatrické ambulance (45), edukační pracoviště (46), psychologické pevné body (29, z toho 7 i pro děti) a rozšířené diabetologické ambulance s nutričním terapeutem (11, společný projekt ČDS a VZP ČR).",
+      "Krajské pokrytí všech pěti odborně garantovaných sítí České diabetologické společnosti ČLS JEP ve všech 14 krajích ČR spárovaných s veřejným registrem NRPZS (NR-01-06): akreditovaná Diabetologická centra (20 dospělých + 6 dětských VSPC), podiatrické ambulance (45), edukační pracoviště (46), psychologové v síti ČDS (tzv. „pevné body“, 29, z toho 7 i pro děti) a diabetologické ambulance s nutričním terapeutem (11, společný projekt ČDS a VZP ČR).",
     descriptionEn:
       "Regional counts across all 14 Czech NUTS-3 regions of the five specialized care networks guaranteed by the Czech Diabetes Society (CDS) matched to UZIS CR NRPZS (NR-01-06): accredited Diabetes Centers (20 adult and 6 tertiary pediatric VSPC), podiatry clinics (45), education sites (46), psychology support sites (29, including 7 pediatric), and extended dietitian clinics (11, joint CDS and VZP CR program).",
     methodologyNoteCs:
-      "Referenční seznamy ČDS na diab.cz (ověřeno 2026-12-09, hlídáno přes pnpm verify:sources) jsou ručně spárovány na místo poskytování v NRPZS (NR-01-06) bez automatického scrapingu v datovém buildu a bez jakýchkoliv jmen či e-mailů fyzických osob. Dvě doslovně duplicitní karty na diab.cz (Nemocnice Jihlava v edukačních pracovištích a Masarykova nemocnice Ústí nad Labem v psychologických pevných bodech) jsou započteny jednou; u dospělých center se počítá všech 20 karet ze seznamu ČDS. Ve 4 případech u psychologie a 1 u edukace jde o poradnu mimo zdravotnický registr NRPZS nebo dřívější soukromou praxi bez aktivního záznamu v NRPZS; do krajského počtu pracovišť sítě se počítají podle adresy na diab.cz, zatímco sloupec institutional_network_sites udává počet unikátních institucionálních míst poskytování (site_id právnických osob bez titulů fyzických osob) v NRPZS.",
+      "Referenční seznamy ČDS na diab.cz (ověřeno 2026-12-09, hlídáno přes pnpm verify:sources) jsou ručně spárovány na místo poskytování v NRPZS (NR-01-06) bez automatického stahování stránek při sestavování dat a bez jakýchkoliv jmen či e-mailů fyzických osob. Dvě doslovně duplicitní karty na diab.cz (Nemocnice Jihlava v edukačních pracovištích a Masarykova nemocnice Ústí nad Labem v síti psychologů ČDS) jsou započteny jednou; u dospělých center se počítá všech 20 karet ze seznamu ČDS. Ve 4 případech u psychologie a 1 u edukace jde o poradnu mimo zdravotnický registr NRPZS nebo dřívější soukromou praxi bez aktivního záznamu v NRPZS; do krajského počtu pracovišť sítě se počítají podle adresy na diab.cz, zatímco sloupec institutional_network_sites udává počet unikátních institucionálních míst poskytování (site_id právnických osob bez titulů fyzických osob) v NRPZS.",
     sourceIds: ["uzis-nr-01-06"],
     primaryKey: ["region_code"],
     foreignKeys: [
@@ -68,21 +68,21 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
         type: "integer",
         unit: "sites",
         descriptionCs:
-          "Unikátní psychologické pevné body ČDS v kraji po sloučení duplicitní karty (celkem 29 v ČR)",
+          "Unikátní pracoviště psychologů v síti ČDS (tzv. „pevné body“) v kraji po sloučení duplicitní karty (celkem 29 v ČR)",
       },
       {
         name: "psychology_paediatric_sites",
         type: "integer",
         unit: "sites",
         descriptionCs:
-          "Psychologické pevné body ČDS v kraji výslovně určené i pro děti a dospívající (celkem 7 v ČR)",
+          "Pracoviště psychologů v síti ČDS (tzv. „pevné body“) v kraji výslovně určená i pro děti a dospívající (celkem 7 v ČR)",
       },
       {
         name: "nutrition_sites",
         type: "integer",
         unit: "sites",
         descriptionCs:
-          "Rozšířené diabetologické ambulance s nutričním terapeutem (projekt ČDS a VZP ČR, celkem 11 v ČR)",
+          "Diabetologické ambulance s nutričním terapeutem (projekt ČDS a VZP ČR, celkem 11 v ČR)",
       },
       {
         name: "institutional_network_sites",
@@ -99,7 +99,7 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
     titleCs: "SÚKL eRecept: Vydaná balení inzulinů podle kraje a měsíce (od 2018)",
     titleEn: "SUKL eRecept: Insulin Packages Dispensed by Region and Month (2018 onwards)",
     descriptionCs:
-      "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách v 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, patrona, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Jen elektronické recepty (eRecept). Poslední rok je neúplný, dokud SÚKL nezveřejní všech 12 měsíců; jeho součet proto nesrovnávejte s celými roky.",
+      "Měsíční počty balení inzulinů (ATC A10A) vydaných v lékárnách ve 14 krajích a celkem v Česku, podle typu inzulinu a obalu (pero, zásobník, lahvička). Platí pro všechny lidi s inzulinem, nejen pro diabetes 1. typu. Jen elektronické recepty (eRecept). Poslední rok je neúplný, dokud SÚKL nezveřejní všech 12 měsíců; jeho součet proto nesrovnávejte s celými roky.",
     descriptionEn:
       "Monthly community pharmacy eRecept dispensing volumes (packages, not unique patients) of insulins (WHO ATC A10A) across all 14 Czech NUTS-3 regions and Czechia nationwide by WHO ATC insulin group and container type (pen, cartridge, vial, other) from SUKL (State Institute for Drug Control) eRecept and DLP (2018 onwards). Covers all insulin users across diabetes types; partial current years cannot be summed directly against full 12-month years; protected under < 5 packages SDC.",
     methodologyNoteCs:
@@ -154,7 +154,7 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
         name: "suppression_flag",
         type: "string",
         descriptionCs:
-          "Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",
+          "Jednotný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",
       },
     ],
   },
@@ -164,7 +164,7 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
     titleCs: "SÚKL eRecept: Vydaná balení glukagonu podle kraje a roku (od 2018)",
     titleEn: "SUKL eRecept: Glucagon Packages Dispensed by Region and Year (2018 onwards)",
     descriptionCs:
-      "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách v 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Jen elektronické recepty (eRecept).",
+      "Roční počty balení glukagonu (ATC H04AA) vydaných v lékárnách ve 14 krajích a celkem v Česku, podle formy (injekce, nosní). Rok, který ještě neskončil, je neúplný; months_covered říká, kolik měsíců obsahuje. Jen elektronické recepty (eRecept).",
     descriptionEn:
       "Annual community pharmacy eRecept dispensing volumes (packages, not unique patients or severe hypoglycemia episodes) of rescue glucagon (WHO ATC H04AA) across all 14 Czech NUTS-3 regions and Czechia nationwide split by formulation (injection vs. nasal) from SUKL eRecept and DLP (2018 onwards). Includes months_covered to flag provisional partial years and applies < 5 packages primary and complementary SDC.",
     methodologyNoteCs:
@@ -209,7 +209,7 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
         name: "suppression_flag",
         type: "string",
         descriptionCs:
-          "Neprůhledný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",
+          "Jednotný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",
       },
     ],
   },

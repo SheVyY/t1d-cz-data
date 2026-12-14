@@ -7,15 +7,15 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
     name: "t1d-ndr-onset-by-age",
     excelSheetName: "1.8 Záchyt podle věku",
     titleCs:
-      "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, Y0 vs. trvalí Y0+Y+1)",
+      "ÚZIS NDR NR-18-01: Věkový profil při prvním záznamu čistě na inzulinu 0–59 let (okno 2015–2024, 1. rok vs. na inzulinu i další rok)",
     titleEn:
       "UZIS NDR NR-18-01: Age Profile at First Insulin-Only Record Ages 0–59 (2015–2024 Window, Y0 vs. Persistent Y0+Y+1)",
     descriptionCs:
-      "Sloučené 10leté okno (2015–2024 po 5letém očistném období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes.",
+      "Sloučené 10leté okno (2015–2024 po 5letém vstupním filtračním období 2010–2014 dle NZIP 1768) zachycující věkové rozdělení nově evidovaných osob čistě na inzulinu v 5letých pásmech 0–4 až 55–59 let podle pohlaví. Odděluje první výskyt (new_patients_y0) od trvale čistě inzulinových pacientů setrvávajících i v následujícím roce (persistent_y0_y1), čímž u žen 25–39 let odpadne 82,9 % nových záznamů (5 505 → 944), převážně přechodný těhotenský diabetes.",
     descriptionEn:
       "Pooled 10-year first-record window (2015 to 2024 after a 5-year washout 2010 to 2014 per NZIP 1768) showing age distribution at first insulin-only NDR record across twelve 5-year bands (0-4 through 55-59) by sex from UZIS CR NR-18-01. Separates initial Y0 entries from persistent Y0+Y+1 insulin-only patients to filter out transient gestational diabetes among women aged 25 to 39 under < 5 SDC.",
     methodologyNoteCs:
-      "Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i sourozenecké pohlaví jsou chráněny pod < 5 SDC.",
+      "Podíl share_of_0_39_persistent_pct je počítán jen pro pásma 0–39 let (od 40 let roste příměs T2D a LADA na inzulinu, proto je pro 40–59 null). Všechny buňky 1–4, doplňky i druhé pohlaví ve dvojici jsou chráněny pod < 5 SDC.",
     sourceIds: ["uzis-nr-18-01"],
     primaryKey: ["window", "age_band", "sex"],
     fields: [
@@ -37,7 +37,7 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
       {
         name: "suppression_flag",
         type: "string",
-        descriptionCs: "Neprůhledný příznak ochrany malých buněk (< 5): none, partial, primary",
+        descriptionCs: "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
       },
       {
         name: "new_patients_y0",
@@ -45,7 +45,7 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
         nullable: true,
         unit: "unique_patients",
         descriptionCs:
-          "Nově zachycené osoby čistě na inzulinu v roce Y0 (u žen 20–39 zahrnuje i přechodný GDM); první záznam v registru nejdřív v roce 2015, po 5letém očistném okně 2010–2014 (NZIP 1768). Dětská tabulka t1d-ndr-onset-adoption začíná už rokem 2013, protože dítě na inzulinu z registru na roky nevypadává",
+          "Nově zachycené osoby čistě na inzulinu v roce Y0 (u žen 20–39 zahrnuje i přechodný GDM); první záznam v registru nejdřív v roce 2015, po 5letém vstupním filtračním období 2010–2014 (NZIP 1768). Dětská tabulka t1d-ndr-onset-adoption začíná už rokem 2013, protože dítě na inzulinu z registru na roky nevypadává",
       },
       {
         name: "persistent_y0_y1",
@@ -101,11 +101,11 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
     name: "t1d-ndr-onset-adoption",
     excelSheetName: "1.9 První rok záchytu",
     titleCs:
-      "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a proxy AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
+      "ÚZIS NDR NR-18-01: Rychlost nasazení senzoru, pumpy a orientačního odhadu AID v kalendářním roce prvního záznamu dětí 0–19 let (2013–2025)",
     titleEn:
       "UZIS NDR NR-18-01: Sensor, Pump & AID-Proxy Adoption in Calendar Year of First NDR Record (Youth 0–19, 2013–2025)",
     descriptionCs:
-      "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém washout okně (2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (proxy AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1).",
+      "Nově zachycené děti a dospívající (0–19 let, čistě na inzulinu) při prvním výskytu v NDR po 3letém vstupním filtračním období (washout, 2010–2012): podíl nasazení senzoru, rtCGM, pumpy a kombinace pumpa + rtCGM (orientační odhad AID) v kalendářním roce prvního záznamu (Y0, ITT jmenovatel new_patients) a v následujícím roce (Y+1, podmíněný per-protocol jmenovatel observed_y1).",
     descriptionEn:
       "First-year (Y0) and next-year (Y+1) sensor, rtCGM, insulin pump, and pump + rtCGM (AID proxy) adoption among newly recorded insulin-only children and adolescents aged 0 to 19 years from UZIS CR NR-18-01 (2013 to 2025 after a 3-year washout 2010 to 2012). Y+1 columns are empty for 2025 (not yet observable), 2022 likely includes newly insured children entering Czech statutory coverage, and small cells are protected under < 5 SDC.",
     methodologyNoteCs:
@@ -125,7 +125,7 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
         type: "integer",
         nullable: true,
         descriptionCs:
-          "Počet nově zachycených dětí 0–19 let čistě na inzulinu v roce Y0; první záznam v registru nejdřív v roce 2013, po 3letém očistném okně 2010–2012, protože dítě na inzulinu z registru na roky nevypadává. Tabulka t1d-ndr-onset-by-age pro všechny věky začíná rokem 2015 (5leté okno, NZIP 1768)",
+          "Počet nově zachycených dětí 0–19 let čistě na inzulinu v roce Y0; první záznam v registru nejdřív v roce 2013, po 3letém vstupním filtračním období 2010–2012, protože dítě na inzulinu z registru na roky nevypadává. Tabulka t1d-ndr-onset-by-age pro všechny věky začíná rokem 2015 (5leté filtrační období, NZIP 1768)",
       },
       {
         name: "with_sensor_y0",
@@ -155,7 +155,8 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
         name: "with_pump_and_cgm_y0",
         type: "integer",
         nullable: true,
-        descriptionCs: "Nově zachycené děti s pumpou + rtCGM (proxy AID) už v roce záchytu Y0",
+        descriptionCs:
+          "Nově zachycené děti s pumpou + rtCGM (orientační odhad AID) už v roce záchytu Y0",
       },
       {
         name: "pct_sensor_y0",
@@ -179,7 +180,8 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
         name: "pct_pump_and_cgm_y0",
         type: "number",
         nullable: true,
-        descriptionCs: "Podíl s pumpou + rtCGM (proxy AID) v roce Y0 (%, jmenovatel new_patients)",
+        descriptionCs:
+          "Podíl s pumpou + rtCGM (orientační odhad AID) v roce Y0 (%, jmenovatel new_patients)",
       },
       {
         name: "observed_y1",
@@ -210,7 +212,7 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
         nullable: true,
         missingSemantics: "sdc_under_5_or_not_yet_observable",
         descriptionCs:
-          "Podíl s pumpou + rtCGM (proxy AID) v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)",
+          "Podíl s pumpou + rtCGM (orientační odhad AID) v následujícím roce Y+1 (%, podmíněný jmenovatel observed_y1)",
       },
     ],
   },
@@ -222,11 +224,11 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NDR + CZSO OBY02D: Annual Newly Recorded Insulin-Only Cases & Proxy Rates per 100,000 Inhabitants by Age Band and Sex (2015–2024)",
     descriptionCs:
-      "Roční celostátní počty nově zachycených osob čistě na inzulinu (po 5letém očistném okně 2010–2014) a zástupné míry incidence na 100 000 obyvatel ČR s 95% Byarovými intervaly spolehlivosti pro 12 pětiletých věkových pásem (0–4 až 55–59 let) a pohlaví (all, male, female) v letech 2015–2024.",
+      "Roční celostátní počty nově zachycených osob čistě na inzulinu (po 5letém vstupním filtračním období 2010–2014) a zástupné míry incidence na 100 000 obyvatel ČR s 95% Byarovými intervaly spolehlivosti pro 12 pětiletých věkových pásem (0–4 až 55–59 let) a pohlaví (all, male, female) v letech 2015–2024.",
     descriptionEn:
       "Annual nationwide newly recorded insulin-only counts (after a 5-year washout 2010 to 2014) and proxy incidence rates per 100,000 Czech inhabitants with 95% Byar Poisson confidence intervals across twelve 5-year age bands (0-4 to 55-59) and sex from UZIS CR NR-18-01 and CZSO OBY02D (2015 to 2024). Distinguishes Y0 entries from persistent Y0+Y+1 cases under < 5 SDC; reflects therapy-history proxy incidence rather than a laboratory autoantibody registry.",
     methodologyNoteCs:
-      "Čitatel pochází z ÚZIS NDR (NR-18-01, věk k 31. 12. v roce prvního záznamu Y0 po 5letém washout okně 2010–2014); jmenovatel je střední stav obyvatel ČR k 1. 7. daného roku z ČSÚ DataStat OBY02D (IndicatorType 9379, území CZ) pro shodný rok, pětileté věkové pásmo a pohlaví (od roku 2021 navazuje ČSÚ na sčítání lidu 2021). Sloupec new_patients_y0 uvádí počet nových případů v roce Y0 (u žen 20–39 let zahrnuje přechodný těhotenský diabetes); persistent_y0_y1 vyžaduje čistě inzulinovou léčbu i v roce Y+1. Jde o zástupnou míru incidence podle léčby (srov. klinický registr PMC9538386), nikoliv laboratorně potvrzený registr T1D. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4, rozdíly y0 - persistent v 1–4, zbytkové neznámé pohlaví v 1–4, párově obě pohlaví i doplňkovou sekundární ochranu přes 10leté okno proti dopočtu z t1d-ndr-onset-by-age.",
+      "Čitatel pochází z ÚZIS NDR (NR-18-01, věk k 31. 12. v roce prvního záznamu Y0 po 5letém vstupním filtračním období 2010–2014); jmenovatel je střední stav obyvatel ČR k 1. 7. daného roku z ČSÚ DataStat OBY02D (IndicatorType 9379, území CZ) pro shodný rok, pětileté věkové pásmo a pohlaví (od roku 2021 navazuje ČSÚ na sčítání lidu 2021). Sloupec new_patients_y0 uvádí počet nových případů v roce Y0 (u žen 20–39 let zahrnuje přechodný těhotenský diabetes); persistent_y0_y1 vyžaduje čistě inzulinovou léčbu i v roce Y+1. Jde o zástupnou míru incidence podle léčby (srov. klinický registr PMC9538386), nikoliv laboratorně potvrzený registr T1D. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4, rozdíly y0 - persistent v 1–4, zbytkové neznámé pohlaví v 1–4, obě pohlaví společně i doplňkovou sekundární ochranu přes 10leté okno proti dopočtu z t1d-ndr-onset-by-age.",
     sourceIds: ["uzis-nr-18-01", "csu-oby02d"],
     primaryKey: ["year", "age_band", "sex"],
     fields: [
@@ -252,7 +254,7 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
         name: "suppression_flag",
         type: "string",
         descriptionCs:
-          "Neprůhledný příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skryto persistent_y0_y1 a odvozená míra, primary = skryty oba počty i míry",
+          "Jednotný příznak ochrany malých buněk (< 5): none = bez potlačení, partial = skryto persistent_y0_y1 a odvozená míra, primary = skryty oba počty i míry",
       },
       {
         name: "csu_pop_midyear",
@@ -268,7 +270,7 @@ export const NDR_ONSET_SCHEMAS: readonly DatasetSpec[] = [
         unit: "unique_patients",
         missingSemantics: "sdc_under_5",
         descriptionCs:
-          "Počet nových případů čistě na inzulinu v roce Y0 (po 5letém washoutu 2010–2014; u žen 20–39 let vč. GDM; prázdné při < 5 SDC)",
+          "Počet nových případů čistě na inzulinu v roce Y0 (po 5letém vstupním filtračním období 2010–2014; u žen 20–39 let vč. GDM; prázdné při < 5 SDC)",
       },
       {
         name: "rate_y0_per_100k",

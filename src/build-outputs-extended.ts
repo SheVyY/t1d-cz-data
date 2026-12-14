@@ -214,7 +214,7 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
   }
   if (p.devicePrescribing) {
     const note =
-      "Pojištěnec-měsíce u diagnózy E10 (ÚZIS NR-04-68): součet pojištěnců za každý měsíc, nikoliv počet lidí za rok. Řádky pod 5 pojištěnci u jednoho kódu v nejsilnějším měsíci nebo pod 3 předepisujícími poskytovateli jsou skryty, včetně doplňkové ochrany.";
+      "Osoboměsíce u diagnózy E10 (ÚZIS NR-04-68): součet pojištěnců za každý měsíc, nikoliv počet lidí za rok. Řádky pod 5 pojištěnci u jednoho kódu v nejsilnějším měsíci nebo pod 3 předepisujícími poskytovateli jsou skryty, včetně doplňkové ochrany.";
     const meta = {
       generatedAt,
       source: srcUrl("uzis-nr-04-68"),

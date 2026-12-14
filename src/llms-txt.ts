@@ -57,6 +57,7 @@ export function formatTimeRangeEn(raw: string): string {
   return raw
     .replaceAll("měsíčně (aktuální)", "monthly (current)")
     .replaceAll("kumulativně (měsíčně)", "cumulative (monthly)")
+    .replaceAll("aktuální stav", "current snapshot")
     .replaceAll("aktuální snímek", "current snapshot");
 }
 

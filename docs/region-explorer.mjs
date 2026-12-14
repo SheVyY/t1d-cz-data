@@ -42,7 +42,7 @@ const GLOSSARY_COPY = {
   cs: {
     strict: {
       term: "Přísná kohorta (čistě na inzulinu)",
-      body: "Pacienti v registru ÚZIS NDR s vykázanou léčbou inzulinem (ATC A10A) bez neinzulinových antidiabetik (A10B včetně GLP-1 RA A10BJ) a bez fixních kombinací A10AE5*. U mládeže 0–19 let jde o spolehlivou proxy DM1; u všech věků dává přísná kohorta bez jiného léku na cukrovku od roku 2010 celkem 34 294 osob.",
+      body: "Pacienti v registru ÚZIS NDR s vykázanou léčbou inzulinem (ATC A10A) bez neinzulinových antidiabetik (A10B včetně GLP-1 RA A10BJ) a bez fixních kombinací A10AE5*. U mládeže 0–19 let jde o spolehlivý zástupný odhad DM1; u všech věků dává přísná kohorta bez jiného léku na cukrovku od roku 2010 celkem 34 294 osob.",
     },
     esp2013: {
       term: "ESP 2013 (věková standardizace)",

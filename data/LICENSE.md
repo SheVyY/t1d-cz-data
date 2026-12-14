@@ -66,7 +66,7 @@ Při převzetí nebo citování dat prosím uveďte zpracování i primární zd
      Vysoudil M., Jarkovský J., Klika P., Klimeš D., Mužík J., Komenda M., Dušek L.,
      „Zdravotnické prostředky – kód, měsíc, pojišťovna“, ÚZIS ČR / NZIP, ISSN 2695-0340
      (https://www.nzip.cz/data/2216-zdravotnicke-prostredky-kod-mesic-pojistovna-otevrena-data).
-     Provedené úpravy: filtrování skupiny typ = 05 (bez neinzulinových infuzních pump a 0-Kč
+     Provedené úpravy: filtrování skupiny typ = 05 (bez neinzulinových infuzních pump a nulových
      signálních kódů), historická klasifikace kódů dle VZP PZT 2021–2026 a roční agregace
      balení a korunových úhrad (uhrada_ZP) napříč všemi 7 zdravotními pojišťovnami.
    - Všeobecná zdravotní pojišťovna ČR (VZP ČR): Úhradový katalog zdravotnických prostředků na poukaz,

@@ -14,7 +14,7 @@
   },
   "dc:title": [
     {
-      "@value": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM proxy AID) podle věkových pásem a pohlaví (2018–2025)",
+      "@value": "ÚZIS NDR NR-18-01: Technologie (rtCGM, FGM, pumpa + rtCGM jako odhad AID) podle věkových pásem a pohlaví (2018–2025)",
       "@language": "cs"
     },
     {
@@ -24,7 +24,7 @@
   ],
   "dc:description": [
     {
-      "@value": "Rozpad čistě inzulinové kohorty (ATC A10A bez A10B a GLP-1 RA) do 6 věkových pásem (0–19 až 60+) a 3 pohlavních vrstev (all, male, female). Měří přechod z FGM na rtCGM a souběh pumpy s rtCGM (proxy pro hybridní uzavřenou smyčku / AID). U mladých žen (20–39 let) může kohorta zahrnovat podíl těhotenského diabetu (GDM) na inzulinu; pro čistě ne-GDM srovnání použijte vrstvu sex = male. Všechny malé buňky (1–4), doplňky, duální překryvy i sourozenecké pohlaví jsou chráněny potlačením (< 5 SDC).",
+      "@value": "Členění čistě inzulinové kohorty (ATC A10A bez A10B a GLP-1 RA) do 6 věkových pásem (0–19 až 60+) a 3 skupin podle pohlaví (all, male, female). Měří přechod z FGM na rtCGM a souběh pumpy s rtCGM (orientační odhad hybridní uzavřené smyčky / AID). U mladých žen (20–39 let) může kohorta zahrnovat podíl těhotenského diabetu (GDM) na inzulinu; pro srovnání bez vlivu těhotenského diabetu použijte skupinu sex = male. Všechny malé buňky (1–4), doplňky, duální překryvy i druhé pohlaví ve dvojici jsou chráněny potlačením (< 5 SDC).",
       "@language": "cs"
     },
     {
@@ -209,7 +209,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Pacienti současně s pumpou i rtCGM v daném roce (proxy pro AID / HCL)",
+            "@value": "Pacienti současně s pumpou i rtCGM v daném roce (orientační odhad AID / HCL)",
             "@language": "cs"
           },
           {
@@ -289,7 +289,7 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Podíl pacientů se souběhem pumpy a rtCGM (proxy AID, %)",
+            "@value": "Podíl pacientů se souběhem pumpy a rtCGM (orientační odhad AID, %)",
             "@language": "cs"
           },
           {

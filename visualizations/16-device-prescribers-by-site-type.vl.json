@@ -1,11 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Podíl pojištěnec-měsíců se senzorem CGM nebo inzulinovou pumpou v roce 2025 podle typu předepisujícího pracoviště, zvlášť pro děti 0–19 let a dospělé 20+ (ÚZIS NR-04-68). Skryté buňky nejsou zobrazené a nejsou dopočítané.",
+  "description": "Podíl osoboměsíců se senzorem CGM nebo inzulinovou pumpou v roce 2025 podle typu předepisujícího pracoviště, zvlášť pro děti 0–19 let a dospělé 20+ (ÚZIS NR-04-68). Skryté buňky nejsou zobrazené a nejsou dopočítané.",
   "title": {
     "text": "Kdo předepisuje senzory a pumpy (2025)",
     "subtitle": [
       "ÚZIS ČR, NRHZS (NR-04-68), zpracování t1d-cz-data · 12 měsíců 2025 · CC BY 4.0",
-      "Podíl pojištěnec-měsíců (pojištěnec s receptem v měsíci se počítá jednou za měsíc)",
+      "Podíl osoboměsíců (pojištěnec s poukazem v měsíci se počítá jednou za měsíc)",
       "Centrum ČDS = pracoviště poskytovatele s centrem ČDS (místo předepsání, ne bydliště)",
       "Skryté buňky (méně než 5 lidí nebo 3 poskytovatelů) se nezobrazují; podíl je ze zobrazených",
       "pracovišť a pruh s jediným viditelným typem pracoviště graf vynechá"
@@ -91,7 +91,7 @@
         "x": {
           "field": "share",
           "type": "quantitative",
-          "title": "Podíl pojištěnec-měsíců podle typu pracoviště (2025)",
+          "title": "Podíl osoboměsíců podle typu pracoviště (2025)",
           "stack": "zero",
           "scale": {
             "domain": [0, 1]
@@ -145,7 +145,7 @@
           {
             "field": "person_months",
             "type": "quantitative",
-            "title": "Pojištěnec-měsíce",
+            "title": "Osoboměsíce",
             "format": ","
           }
         ]

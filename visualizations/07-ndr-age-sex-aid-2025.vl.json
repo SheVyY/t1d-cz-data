@@ -1,14 +1,14 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Technologie a proxy AID (pumpa + rtCGM) podle věku a pohlaví (2025)",
+    "text": "Technologie a odhad AID (pumpa + rtCGM) podle věku a pohlaví (2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, 2025, čistě na inzulinu A10A bez A10B, n = 68 109) · CC BY 4.0",
       "rtCGM + FGM > 100 % (přechod) · Libre 2 Plus pod FGM · Ženy 20–39 vč. GDM, 40+ přibývá T2D"
     ],
     "anchor": "start"
   },
-  "description": "Dvoupanelový graf využívání diabetologických technologií podle 6 věkových pásem a pohlaví v roce 2025 (ÚZIS NDR NR-18-01, čistě inzulinová kohorta A10A bez A10B): horní panel ukazuje přechod od rtCGM (68,2 % u 0–19 let, 50,1 % u 20–29 let) k FGM ve starších věkových skupinách (43,9 % u 40–49 let, 40,0 % u 50–59 let) a podíl souběhu pumpy s rtCGM jako proxy pro hybridní uzavřenou smyčku AID (54,4 % u 0–19 let, 38,7 % u 20–29 let, 29,5 % u 30–39 let); dolní panel porovnává kombinaci pumpa + rtCGM mezi ženami a muži (ženy vedou napříč všemi věky pod 60 let: 58,0 % vs. 51,4 % u 0–19 let, 45,2 % vs. 33,4 % u 20–29 let, 34,7 % vs. 25,3 % u 30–39 let a 30,4 % vs. 17,0 % u 40–49 let).",
+  "description": "Dvoupanelový graf využívání diabetologických technologií podle 6 věkových pásem a pohlaví v roce 2025 (ÚZIS NDR NR-18-01, čistě inzulinová kohorta A10A bez A10B): horní panel ukazuje přechod od rtCGM (68,2 % u 0–19 let, 50,1 % u 20–29 let) k FGM ve starších věkových skupinách (43,9 % u 40–49 let, 40,0 % u 50–59 let) a podíl souběhu pumpy s rtCGM jako orientační odhad pro hybridní uzavřenou smyčku AID (54,4 % u 0–19 let, 38,7 % u 20–29 let, 29,5 % u 30–39 let); dolní panel porovnává kombinaci pumpa + rtCGM mezi ženami a muži (ženy vedou napříč všemi věky pod 60 let: 58,0 % vs. 51,4 % u 0–19 let, 45,2 % vs. 33,4 % u 20–29 let, 34,7 % vs. 25,3 % u 30–39 let a 30,4 % vs. 17,0 % u 40–49 let).",
   "data": {
     "url": "../data/processed/t1d-ndr-age-sex-tech.csv",
     "format": {
@@ -48,7 +48,7 @@
           "as": ["ukazatel", "procenta"]
         },
         {
-          "calculate": "datum.ukazatel === 'pct_cgm' ? 'rtCGM (v reálném čase)' : datum.ukazatel === 'pct_fgm' ? 'FGM / isCGM' : 'Pumpa + rtCGM (proxy AID)'",
+          "calculate": "datum.ukazatel === 'pct_cgm' ? 'rtCGM (v reálném čase)' : datum.ukazatel === 'pct_fgm' ? 'FGM / isCGM' : 'Pumpa + rtCGM (odhad AID)'",
           "as": "technologie"
         }
       ],
@@ -69,7 +69,7 @@
           "field": "technologie",
           "type": "nominal",
           "scale": {
-            "domain": ["rtCGM (v reálném čase)", "FGM / isCGM", "Pumpa + rtCGM (proxy AID)"]
+            "domain": ["rtCGM (v reálném čase)", "FGM / isCGM", "Pumpa + rtCGM (odhad AID)"]
           }
         },
         "y": {
@@ -84,7 +84,7 @@
           "type": "nominal",
           "title": null,
           "scale": {
-            "domain": ["rtCGM (v reálném čase)", "FGM / isCGM", "Pumpa + rtCGM (proxy AID)"],
+            "domain": ["rtCGM (v reálném čase)", "FGM / isCGM", "Pumpa + rtCGM (odhad AID)"],
             "range": ["#0072b2", "#009e73", "#b45309"]
           },
           "legend": {

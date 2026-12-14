@@ -194,7 +194,7 @@ export function buildCodelistRows(): {
       codelist: "suppression_flag",
       code: "none",
       label_cs:
-        "Bez potlačení < 5 (všechny buňky >= 5 nebo 0; u neuzavřeného navazujícího roku jako 2025 Y+1 značí prázdná buňka not_yet_observable)",
+        "Bez potlačení < 5 (všechny buňky >= 5 nebo 0; u ještě neuzavřeného navazujícího roku jako 2025 Y+1 značí prázdná buňka neuzavřený rok)",
     },
     {
       codelist: "suppression_flag",
@@ -206,7 +206,7 @@ export function buildCodelistRows(): {
       codelist: "suppression_flag",
       code: "primary",
       label_cs:
-        "Celořádkové potlačení (celkový počet pacientů, případů nebo balení je skryt pod ochranou < 5 včetně sekundární ochrany proti dopočtu)",
+        "Skrytí celého řádku (celkový počet pacientů, případů nebo balení je skryt pod ochranou < 5 včetně sekundární ochrany proti dopočtu)",
     },
     {
       codelist: "vzp_change_type",
@@ -326,12 +326,12 @@ export function buildCodelistRows(): {
     { codelist: "sex_stratum", code: "male", label_cs: "Muži (pohlavi = 1)" },
     { codelist: "sex_stratum", code: "female", label_cs: "Ženy (pohlavi = 2)" },
     ...[
-      ["0-19", "Děti a dospívající 0–19 let (NDR age-sex-tech)"],
-      ["20-29", "Mladí dospělí 20–29 let (NDR age-sex-tech)"],
-      ["30-39", "Dospělí 30–39 let (NDR age-sex-tech)"],
-      ["40-49", "Dospělí 40–49 let (NDR age-sex-tech)"],
-      ["50-59", "Dospělí 50–59 let (NDR age-sex-tech)"],
-      ["60+", "Dospělí a senioři 60+ let (NDR age-sex-tech)"],
+      ["0-19", "Děti a dospívající 0–19 let (NDR podle věku a pohlaví)"],
+      ["20-29", "Mladí dospělí 20–29 let (NDR podle věku a pohlaví)"],
+      ["30-39", "Dospělí 30–39 let (NDR podle věku a pohlaví)"],
+      ["40-49", "Dospělí 40–49 let (NDR podle věku a pohlaví)"],
+      ["50-59", "Dospělí 50–59 let (NDR podle věku a pohlaví)"],
+      ["60+", "Dospělí a senioři 60+ let (NDR podle věku a pohlaví)"],
     ].map(([code, label_cs]) => ({ codelist: "age_band_ndr", code: code!, label_cs: label_cs! })),
     ...[
       ["all", "Všechny věky (t1d-ndr-strict-insulin-only)"],

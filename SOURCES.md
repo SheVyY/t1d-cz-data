@@ -7,15 +7,15 @@ Tento dokument popisuje kompletní ekosystém veřejných dat o diabetu 1. typu 
 ```mermaid
 flowchart TD
     subgraph CZ["Oficiální české veřejné zdroje (HTTPS allowlist)"]
-        NDR["ÚZIS NDR NR-18-01\nEpidemiologie DM 2010–2025\n(16 mil. paciento-roků, kraje, CGM/pumpy)"]
+        NDR["ÚZIS NDR NR-18-01\nEpidemiologie DM 2010–2025\n(16 mil. osoboroků, kraje, CGM/pumpy)"]
         NR82["ÚZIS NRHZS NR-04-82\nZdravotnické prostředky 2024–2026\n(kódy VZP, věk, E10)"]
         NR80["ÚZIS NRHZS NR-04-80\nLéčiva A10A + glukagon 2024–2026\n(ATC, věk, E10)"]
         NRHOSP["ÚZIS NRHOSP NR-05-01\nHospitalizace 1994–2024\n(zdg E10, akutní vs. plánované)"]
         NR77["ÚZIS NRHZS NR-04-77\nVýkony dle diagnózy 2021–2025\n(E10, body odbornosti 103)"]
         NR78["ÚZIS NRHZS NR-04-78\nVýkony dle odbornosti 2021–2025\n(E10 napříč 14 odbornostmi)"]
-        NR79["ÚZIS NRHZS NR-04-79\nPacienti dle odbornosti 2010–2025\n(deduplikované E10 v 30 oborech)"]
+        NR79["ÚZIS NRHZS NR-04-79\nPacienti dle odbornosti 2010–2025\n(jedinečné E10 ve 30 oborech)"]
         NR46["ÚZIS NRHZS NR-04-46\nDojíždění za ZP 2021–2025\n(okres bydliště vs. předepsání)"]
-        NR68["ÚZIS NRHZS NR-04-68\nPreskripce pump a CGM 2025–2026\n(kraj a typ pracoviště, pojištěnec-měsíce)"]
+        NR68["ÚZIS NRHZS NR-04-68\nPreskripce pump a CGM 2025–2026\n(kraj a typ pracoviště, osoboměsíce)"]
         NR40["ÚZIS NRHZS NR-04-40\n4znakové akutní hosp. 2010–2025\n(DKA E10.1, kóma E10.0, 6,9 mil. ř.)"]
         NR2301["ÚZIS NRIP NR-23-01\nIntenzivní péče 2010–2025\n(dny JIP a ARO u E10)"]
         NR0409["ÚZIS NRHZS NR-04-09\nDélka pobytu 2010–2025\n(fakultní a ostatní nemocnice)"]

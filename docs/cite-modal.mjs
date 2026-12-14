@@ -68,14 +68,14 @@ function buildFormats(isEn, meta) {
       label: "APA 7",
       hint: "Odborné texty, závěrečné práce a veřejné analýzy (uveďte i primární sadu ÚZIS ČR, ČSÚ, VZP ČR či SÚKL z provenance.json).",
       code: false,
-      text: `Hozák, S. (${year}). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${version}, snímek ${snapshotDate}) [datová sada]. ${apaLocator} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
+      text: `Hozák, S. (${year}). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${version}, stav dat ${snapshotDate}) [datová sada]. ${apaLocator} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
     },
     {
       id: "vancouver",
       label: "Vancouver",
       hint: "Lékařské časopisy dle normy ICMJE (Diabetologia, Diabetes Care, The Lancet, DMEV).",
       code: false,
-      text: `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${version}. ${year} [snímek ${snapshotDate}; cit. ${todayIso}]. Dostupné z: ${PORTAL_URL}${vancouverDoi} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
+      text: `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${version}. ${year} [stav dat ${snapshotDate}; cit. ${todayIso}]. Dostupné z: ${PORTAL_URL}${vancouverDoi} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
     },
     {
       id: "bibtex",
@@ -170,7 +170,7 @@ export function initCitationModal({ isEn = false, announceStatus } = {}) {
     footNote.className = "cite-modal-foot";
     footNote.textContent = isEn
       ? "Data license: CC BY 4.0; pipeline code: MIT. For peer-reviewed papers, please also cite the primary ÚZIS ČR / CZSO / VZP ČR / SÚKL extract and snapshot date from provenance.json."
-      : "Licence dat: CC BY 4.0; kód zpracování: MIT. V odborných pracích citujte také primární zdroj (ÚZIS ČR / ČSÚ / VZP ČR / SÚKL) a datum snímku z provenance.json.";
+      : "Licence dat: CC BY 4.0; kód zpracování: MIT. V odborných pracích citujte také primární zdroj (ÚZIS ČR / ČSÚ / VZP ČR / SÚKL) a datum stavu dat z provenance.json.";
 
     const tabButtons = [];
     const renderActive = () => {

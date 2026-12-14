@@ -3,11 +3,11 @@
   "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-pediatric-age-bands.jsonld",
   "typ": "Datová sada",
   "název": {
-    "cs": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025)",
+    "cs": "ÚZIS NDR NR-18-01: Děti 0–19 let v 5letých pásmech (0–4, 5–9, 10–14 a 15–19 let) podle pohlaví (2015–2025)",
     "en": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025)"
   },
   "popis": {
-    "cs": "Rozpad primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, sourozenecké pohlaví i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s neprůhledným příznakem suppression_flag.",
+    "cs": "Členění primární dětské čistě inzulinové kohorty (youth_0_19_insulin_only) na 4 pětiletá pásma (0–4 předškoláci, 5–9 1. stupeň, 10–14 2. stupeň, 15–19 SŠ) podle pohlaví (all, male, female) v letech 2015–2025. Veškeré malé buňky (1–4), doplňky, duální překryvy, druhé pohlaví ve dvojici i křížové součty napříč 4 věkovými pásmy proti celku 0–19 let jsou potlačeny (< 5 SDC) s jednotným příznakem suppression_flag.",
     "en": "Breakdown of the primary pediatric insulin-only NDR cohort (youth_0_19_insulin_only) into four 5-year age bands (0-4 preschool, 5-9 primary, 10-14 lower secondary, 15-19 upper secondary) by sex from UZIS CR NR-18-01 (2015 to 2025), tracking sensors, rtCGM, FGM, insulin pumps, and pump + rtCGM (AID proxy) under < 5 SDC. (Open data derived from UZIS CR.)"
   },
   "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
@@ -62,7 +62,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-pediatric-age-bands.jsonld#dist-csv",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025) (CSV UTF-8)",
+        "cs": "ÚZIS NDR NR-18-01: Děti 0–19 let v 5letých pásmech (0–4, 5–9, 10–14 a 15–19 let) podle pohlaví (2015–2025) (CSV UTF-8)",
         "en": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025) (CSV UTF-8)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-pediatric-age-bands.csv",
@@ -89,7 +89,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-pediatric-age-bands.jsonld#dist-parquet",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025) (Apache Parquet)",
+        "cs": "ÚZIS NDR NR-18-01: Děti 0–19 let v 5letých pásmech (0–4, 5–9, 10–14 a 15–19 let) podle pohlaví (2015–2025) (Apache Parquet)",
         "en": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025) (Apache Parquet)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-pediatric-age-bands.parquet",
@@ -115,7 +115,7 @@
       "iri": "https://data.sjednickou.cz/data/dcat/t1d-ndr-pediatric-age-bands.jsonld#dist-json",
       "typ": "Distribuce",
       "název": {
-        "cs": "ÚZIS NDR NR-18-01: Jemný dětský rozpad 0–4, 5–9, 10–14 a 15–19 let podle pohlaví (2015–2025) (JSON)",
+        "cs": "ÚZIS NDR NR-18-01: Děti 0–19 let v 5letých pásmech (0–4, 5–9, 10–14 a 15–19 let) podle pohlaví (2015–2025) (JSON)",
         "en": "UZIS NDR NR-18-01: Pediatric 5-Year Age Bands (0–4, 5–9, 10–14, 15–19) by Sex (2015–2025) (JSON)"
       },
       "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-ndr-pediatric-age-bands.json",

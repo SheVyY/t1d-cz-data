@@ -500,7 +500,7 @@ export function renderDevicesAndInsulinsSections(input: DevicesReportInput): {
           return [
             `### Roční úhrady zdravotních pojišťoven za pomůcky sk. 05 (ÚZIS NR-04-30, ${firstY}–${latestY})`,
             "",
-            `_Celkové úhrady veřejného zdravotního pojištění za diabetologické prostředky skupiny 05 (bez neinzulinových infuzních pump a 0-Kč signálních kódů) vzrostly z **${fmtMil(firstTot)}** (${firstY}) na **${fmtMil(latestTot)}** (${latestY}), z toho samotné CGM/FGM senzory činily v roce ${latestY} **${fmtMil(cgmLatest)}** (${latestTot > 0 ? ((cgmLatest / latestTot) * 100).toFixed(1).replace(".", ",") : "0"} %). Zahrnuje všechny diagnózy (i T2D); finanční objemy i balení lze sčítat._`,
+            `_Celkové úhrady veřejného zdravotního pojištění za diabetologické prostředky skupiny 05 (bez neinzulinových infuzních pump a signálních kódů s nulovou úhradou) vzrostly z **${fmtMil(firstTot)}** (${firstY}) na **${fmtMil(latestTot)}** (${latestY}), z toho samotné CGM/FGM senzory činily v roce ${latestY} **${fmtMil(cgmLatest)}** (${latestTot > 0 ? ((cgmLatest / latestTot) * 100).toFixed(1).replace(".", ",") : "0"} %). Zahrnuje všechny diagnózy (i T2D); finanční objemy i balení lze sčítat._`,
             "",
             "| Kód | Pojišťovna | Celkem sk. 05 | Podíl | CGM senzory | Inzulinové pumpy |",
             "| --- | --- | ---: | ---: | ---: | ---: |",
