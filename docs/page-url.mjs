@@ -25,6 +25,7 @@ const LANG_PARAM_PAIRS = [
   ["sekce", "section"],
   ["okres", "district"],
   ["skupina", "cohort"],
+  ["kraj", "region"],
   ["senzor", "sensor"],
   ["indikace", "indication"],
   ["kategorie", "category"],
@@ -37,7 +38,6 @@ const LANG_PARAM_PAIRS = [
 const SHARED_LANG_PARAMS = new Set([
   "group",
   "hledat",
-  "kraj",
   "kraje",
   "pohled",
   "razeni",
@@ -322,11 +322,6 @@ export function translateSearchParamsForLang(search, targetLang) {
   for (const key of SHARED_LANG_PARAMS) {
     const val = src.get(key)?.trim();
     if (val) out.set(key, val);
-  }
-  const regionVal = src.get("region")?.trim();
-  if (regionVal) {
-    if (toEn) out.set("region", regionVal);
-    else if (!out.has("kraj")) out.set("kraj", regionVal);
   }
   return out.toString();
 }

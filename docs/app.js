@@ -1616,40 +1616,6 @@ function populateCgmCalculator() {
       renderCgmCalculator();
     });
 
-  const copyTextWithFallback = (value, { btnEl, baseLabel, statusMsg, promptLabel, timerRef }) => {
-    const onCopied = () => {
-      if (timerRef.id) clearTimeout(timerRef.id);
-      if (btnEl) btnEl.textContent = IS_EN ? "Copied" : "Zkopírováno";
-      announceStatus(statusMsg);
-      timerRef.id = setTimeout(() => {
-        if (btnEl) btnEl.textContent = baseLabel;
-        timerRef.id = null;
-      }, 1600);
-    };
-    const tryLegacyCopy = () => {
-      let ok = false;
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = value;
-        ta.setAttribute("readonly", "");
-        ta.className = "sr-only";
-        document.body.appendChild(ta);
-        ta.select();
-        ok = typeof document.execCommand === "function" && document.execCommand("copy");
-        ta.remove();
-      } catch {
-        ok = false;
-      }
-      if (ok) onCopied();
-      else window.prompt(promptLabel, value);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(onCopied, tryLegacyCopy);
-    } else {
-      tryLegacyCopy();
-    }
-  };
-
   const signalCopyBtn = document.getElementById("calc-signal-copy");
   if (signalCopyBtn) {
     signalCopyBtn.addEventListener("click", () => {
@@ -1697,6 +1663,41 @@ function populateCgmCalculator() {
 
 const signalCopyTimerRef = { id: null };
 const calcLinkCopyTimerRef = { id: null };
+const districtCopyLinkTimerRef = { id: null };
+
+function copyTextWithFallback(value, { btnEl, baseLabel, statusMsg, promptLabel, timerRef }) {
+  const onCopied = () => {
+    if (timerRef.id) clearTimeout(timerRef.id);
+    if (btnEl) btnEl.textContent = IS_EN ? "Copied" : "Zkopírováno";
+    announceStatus(statusMsg);
+    timerRef.id = setTimeout(() => {
+      if (btnEl) btnEl.textContent = baseLabel;
+      timerRef.id = null;
+    }, 1600);
+  };
+  const tryLegacyCopy = () => {
+    let ok = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.className = "sr-only";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = typeof document.execCommand === "function" && document.execCommand("copy");
+      ta.remove();
+    } catch {
+      ok = false;
+    }
+    if (ok) onCopied();
+    else window.prompt(promptLabel, value);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(value).then(onCopied, tryLegacyCopy);
+  } else {
+    tryLegacyCopy();
+  }
+}
 
 // Before a sensor is chosen the panel shows dashes and one hint, never a stale result.
 function renderCgmCalculatorEmpty(tierWrap) {
@@ -2062,8 +2063,6 @@ function setDistrictViewMode(mode, { announce = false } = {}) {
   }
 }
 
-let districtCopyLinkTimer = null;
-
 function copyDistrictShareLink(code, btnEl) {
   if (!code) return;
   const regionEl = document.getElementById("district-region");
@@ -2073,40 +2072,15 @@ function copyDistrictShareLink(code, btnEl) {
     region: regionEl && regionEl.value ? regionEl.value : "",
     locale: LOCALE,
   });
-  const baseLabel = IS_EN ? "Copy link" : "Zkopírovat odkaz";
-  const done = () => {
-    if (districtCopyLinkTimer) clearTimeout(districtCopyLinkTimer);
-    if (btnEl) btnEl.textContent = IS_EN ? "Copied" : "Zkopírováno";
-    announceStatus(
-      IS_EN ? `Link to district ${code} copied.` : `Odkaz na okres ${code} zkopírován do schránky.`
-    );
-    districtCopyLinkTimer = setTimeout(() => {
-      if (btnEl) btnEl.textContent = baseLabel;
-      districtCopyLinkTimer = null;
-    }, 1600);
-  };
-  const tryLegacyCopy = () => {
-    let ok = false;
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = urlText;
-      ta.setAttribute("readonly", "");
-      ta.className = "sr-only";
-      document.body.appendChild(ta);
-      ta.select();
-      ok = typeof document.execCommand === "function" && document.execCommand("copy");
-      ta.remove();
-    } catch {
-      ok = false;
-    }
-    if (ok) done();
-    else window.prompt(IS_EN ? "Copy district link:" : "Zkopírujte odkaz na okres:", urlText);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(urlText).then(done, tryLegacyCopy);
-  } else {
-    tryLegacyCopy();
-  }
+  copyTextWithFallback(urlText, {
+    btnEl,
+    baseLabel: IS_EN ? "Copy link" : "Zkopírovat odkaz",
+    statusMsg: IS_EN
+      ? `Link to district ${code} copied.`
+      : `Odkaz na okres ${code} zkopírován do schránky.`,
+    promptLabel: IS_EN ? "Copy district link:" : "Zkopírujte odkaz na okres:",
+    timerRef: districtCopyLinkTimerRef,
+  });
 }
 
 // The cohort is a two-option radio switch (#district-cohort fieldset), not a select.

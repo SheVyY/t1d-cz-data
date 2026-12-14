@@ -94,7 +94,7 @@ test("translateSearchParamsForLang maps CS <-> EN paired parameters and preserve
   );
   assert.equal(
     translateSearchParamsForLang("?okres=CZ0643&kraj=CZ064&hledat=Brno", "en"),
-    "district=CZ0643&hledat=Brno&kraj=CZ064"
+    "district=CZ0643&region=CZ064&hledat=Brno"
   );
   assert.equal(
     translateSearchParamsForLang("?district=CZ0642&razeni=patients-desc", "cs"),

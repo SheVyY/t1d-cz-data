@@ -1204,72 +1204,7 @@ h3 {
   text-wrap: pretty;
 }
 
-/* Headline findings strip */
-section.findings-section {
-  padding: 28px 0 32px;
-}
-
-.findings-heading {
-  margin: 0 0 16px;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.32rem;
-  color: var(--ink);
-}
-
-.findings-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Two columns on a tablet squeezed each finding into 3-4 short lines. */
-@media (max-width: 900px) {
-  .findings-list {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .findings-list li {
-    max-width: 45.05em;
-  }
-}
-
-.findings-list li {
-  border-top: 1px solid var(--rule-strong);
-  padding-top: 14px;
-}
-
-.finding-kicker {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  margin-bottom: 4px;
-}
-
-.finding-num {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.finding-text {
-  display: block;
-  font-size: 14px;
-  line-height: 1.52;
-  color: var(--ink-secondary);
-  text-wrap: pretty;
-}
-
+/* Story panel jump links */
 .finding-jump {
   display: inline-block;
   margin-top: 6px;
@@ -2110,6 +2045,7 @@ table {
 /* Hairline disclosures (<details> without filled callout boxes or native triangle) */
 details.method-note,
 details.tech-details {
+  scroll-margin-top: 72px;
   margin-top: 16px;
   padding: 0;
   background: transparent;
@@ -5289,7 +5225,6 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   section {
     padding: 28px 0;
   }
-  section.findings-section,
   section.story-section {
     padding: 20px 0 24px;
   }
