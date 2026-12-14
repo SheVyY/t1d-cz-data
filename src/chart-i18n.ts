@@ -112,7 +112,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       "Unique insured patients in Czechia for the top 5 actively reimbursed insulin pump models in 2024, 2025, and provisional 2026 (Q1–Q2), shown separately for ages 10–19 and 40–49. Never sum across codes or compare 48-month tubed pumps 1:1 with annually billed Medtrum A8 Nano.",
   },
   "10-onset-age-distribution.vl.json": {
-    text: "Age at first insulin-only record: children & adults (2015–2024)",
+    text: "Age at first insulin-only NDR record (2015–2024)",
     subtitle: [
       "ÚZIS NDR (NR-18-01, 5-yr washout 2010–2014, persistent Y0+Y+1, excl. transient GDM) · CC BY 4.0",
       "Avg people/yr · Under 40: 60% youth 0–19, 40% adults 20–39 · 40+: T2D/LADA",
@@ -151,10 +151,10 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
     text: "Youth 0–19 prevalence is broadly similar across regions; west-to-east gradient is in older adults",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01) + CZSO OBY02D (mid-year Jul 1, 2025) · CC BY 4.0",
-      "Shared deviation from CZ average · Youth 0–19: 204–251 · ESP 2013 (mostly older insulin-treated T2D): 441–755 / 100k",
+      "Shared deviation from CZ average · Youth 0–19: 204–251 · ESP 2013 (incl. older insulin-treated T2D): 441–755 / 100k",
     ],
     description:
-      "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows that insulin-only youth aged 0–19 prevalence is broadly similar across Czech regions (204–251 per 100k, -10% to +11%); bottom map shows a west-to-east gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%), appearing mainly in older adults (mostly insulin-treated T2D).",
+      "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows that insulin-only youth aged 0–19 prevalence is broadly similar across Czech regions (204–251 per 100k, -10% to +11%); bottom map shows a west-to-east gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%), appearing mainly in older adults (likely mostly insulin-treated T2D).",
   },
   "15-device-commuting-by-district.vl.json": {
     text: "Prescribed outside home district: CGM & pumps (top 15, 2025)",
@@ -307,8 +307,8 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Ženy (i další rok)": "Women (persistent Y0+Y+1)",
   "Muži (i další rok)": "Men (persistent Y0+Y+1)",
   "Věk při prvním záznamu v NDR (roky)": "Age at first NDR record (years)",
-  "Nově zachycení za rok (průměr 2015–2024)": "Newly recorded per year (2015–2024 avg)",
-  "Věk při záchytu": "Age at onset",
+  "První záznamy za rok (průměr 2015–2024)": "First NDR records per year (2015–2024 avg)",
+  "Věk při prvním záznamu": "Age at first record",
   "Průměr/rok (i další rok)": "Average/yr (persistent Y0+Y+1)",
   "Celkem za 10 let (2015–2024)": "10-year total (2015–2024)",
   "Všichni v Y0 (vč. přechodného GDM)": "All in Y0 (incl. transient GDM)",
@@ -363,8 +363,8 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "Odchylka od průměru ČR (%)": "Deviation from CZ avg (%)",
   "Mládež 0–19 let (odhad DM1): počet na 100 000 obyvatel 0–19 let":
     "Youth ages 0–19 (T1D proxy): rate per 100,000 inhabitants ages 0–19",
-  "Všichni na inzulinu (hlavně starší s T2D): míra ESP 2013 na 100 000 obyvatel":
-    "All insulin-only (mostly older insulin-treated T2D): ESP 2013 rate per 100,000",
+  "Všichni na inzulinu (vč. starších s DM2): míra ESP 2013 na 100 000 obyvatel":
+    "All insulin-only (incl. older insulin-treated T2D): ESP 2013 rate per 100,000",
   "Na 100 tis. (0–19)": "Per 100k (0–19)",
   "ESP 2013 / 100 tis.": "ESP 2013 / 100k",
   "Mládež 0–19 / 100 tis.": "Youth 0–19 / 100k",

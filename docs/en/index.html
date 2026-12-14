@@ -932,7 +932,7 @@
           tabindex="-1"
           data-chart-group="pracoviste"
         >
-          Clinics &amp; Commuting (6)
+          Clinics &amp; Prescribing (6)
         </button>
       </div>
 
@@ -1280,6 +1280,25 @@
                   and early T2D. It excludes T1D with add-on metformin (adults 20–39 alone: 81.7%
                   sensor, 35.0% pump).
                 </p>
+                <p>
+                  <strong>2019 reimbursement expansion:</strong>
+                  <a
+                    href="https://e-sbirka.gov.cz/sb/2018/282"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Act No. 282/2018 Sb.</a
+                  >
+                  (effective January 1, 2019; statutory categorization of groups
+                  <code>05.02.04.02</code> FGM and <code>05.02.05.01</code> CGM from December 1,
+                  2019) introduced statutory sensor coverage for T1D. Rapid pediatric uptake in the
+                  ČENDA registry in 2019 is documented by
+                  <a
+                    href="https://pubmed.ncbi.nlm.nih.gov/33533545/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Šumník et al. (2021)</a
+                  >.
+                </p>
               </div>
             </details>
           </article>
@@ -1617,7 +1636,7 @@
 
         <section id="zeny-muzi" class="chart-section" data-chart-group="ndr">
           <article class="chart-article">
-            <h2>Women and men with type 1 diabetes by age</h2>
+            <h2>Women and men with type 1 diabetes by age (estimate)</h2>
             <p class="chart-deck">
               An estimate from therapy history gives about 34,300 people with type 1 diabetes in
               2025. There are more men in every age band, most of all at 40–59. At 60+ the counts
@@ -2115,7 +2134,7 @@
 
         <section id="sekce-zachyt" class="chart-section" data-chart-group="ndr">
           <article class="chart-article">
-            <h2>Age at first insulin-only record across the life course (2015–2024)</h2>
+            <h2>Age at first insulin-only NDR record (2015–2024)</h2>
             <p class="chart-deck">
               Among persistent new insulin-only records under age 40, four in ten appear in young
               adults (ages 20–39). Above age 40, the register cannot separate T1D/LADA from T2D
@@ -2124,14 +2143,16 @@
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Childhood onset (ages 0–19)</span>
+                <span class="chart-stat-kicker">First NDR record (ages 0–19)</span>
                 <span class="chart-stat-val">60.0%</span>
-                <span class="chart-stat-label">of 0–39 persistent onset (10–14 peak: 177/yr)</span>
+                <span class="chart-stat-label"
+                  >of 0–39 persistent records (10–14 peak: 177/yr)</span
+                >
               </li>
               <li>
-                <span class="chart-stat-kicker">Young adult onset (ages 20–39)</span>
+                <span class="chart-stat-kicker">First NDR record (ages 20–39)</span>
                 <span class="chart-stat-val">40.0%</span>
-                <span class="chart-stat-label">of 0–39 persistent onset (25–29: 88/yr)</span>
+                <span class="chart-stat-label">of 0–39 persistent records (25–29: 88/yr)</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -2182,7 +2203,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/10-onset-age-distribution.svg"
                   width="734"
-                  height="535"
+                  height="515"
                   loading="lazy"
                   decoding="async"
                   alt="Age distribution at first persistent insulin-only record (2015–2024, ages 0–59)"
@@ -2255,6 +2276,25 @@
                   Pooled 10-year window 2015–2024 after a 5-year washout (2010–2014). Requiring
                   insulin-only therapy in both <code>Y0</code> and <code>Y+1</code> removes ~80% of
                   new female records in ages 20–39 (chiefly transient gestational diabetes).
+                </p>
+                <p>
+                  A first NDR record is not the clinical date of diagnosis. It can also include
+                  people diagnosed earlier who newly joined Czech public health insurance or
+                  returned after more than 5 unrecorded years. Adult predominance of T1D onset is
+                  documented by
+                  <a
+                    href="https://pubmed.ncbi.nlm.nih.gov/36113507/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Gregory et al. (2022)</a
+                  >
+                  and
+                  <a
+                    href="https://pubmed.ncbi.nlm.nih.gov/29199115/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Thomas et al. (2018)</a
+                  >.
                 </p>
                 <p>
                   Shares are crude counts of new cases without age standardization; annual proxy
@@ -2660,7 +2700,7 @@
                 <img
                   class="chart-fallback"
                   src="../../visualizations/svg/en/14-cz-map-youth-prevalence.svg"
-                  width="822"
+                  width="812"
                   height="837"
                   loading="lazy"
                   decoding="async"
@@ -3052,9 +3092,17 @@
             <details class="method-note">
               <summary>Methodology &amp; provisional 2026 note</summary>
               <div class="method-note-body">
-                2026 covers Q1–Q2 only. For clean like-for-like 3-month comparisons (2025-Q2 vs.
-                2026-Q2), see <code>t1d-devices-quarterly.csv</code>. Never sum unique patients
-                across VZP codes.
+                <p>
+                  2026 covers Q1–Q2 only. For clean like-for-like 3-month comparisons (2025-Q2 vs.
+                  2026-Q2), see <code>t1d-devices-quarterly.csv</code>. Never sum unique patients
+                  across VZP codes.
+                </p>
+                <p>
+                  Code <code>5015875</code> (FreeStyle Libre 2) is no longer in the active VZP Group
+                  05 codebook; its last billed dispensings appear in 2026-Q1 (last monthly claim in
+                  <code>NR-04-68</code> in February 2026), replaced by <code>5018758</code> (Libre 2
+                  Plus).
+                </p>
               </div>
             </details>
           </article>
@@ -3849,15 +3897,33 @@
               </span>
             </div>
             <details class="method-note">
-              <summary>Methodology, 60+ recoding shift &amp; missing patient ID</summary>
+              <summary>Methodology, ICD-10 DKA coding &amp; missing patient ID</summary>
               <div class="method-note-body">
-                Compiled from ÚZIS
-                <a href="./methodology.html#nrhzs"><code>NR-04-40</code></a> (6.90M acute inpatient
-                episodes, not unique patients; inter-hospital transfers count as 2 episodes). In
-                2010, adults 60+ represented 46.5% of <code>E10.0</code> and 63.2% of
-                <code>E10.7</code>, so part of the decline likely reflects T2D recoding to
-                <code>E11</code>. Without a patient identifier, open claims cannot separate DKA at
-                initial onset from recurrent DKA.
+                <p>
+                  Compiled from ÚZIS
+                  <a href="./methodology.html#nrhzs"><code>NR-04-40</code></a> (6.90M acute
+                  inpatient episodes, not unique patients; inter-hospital transfers count as 2
+                  episodes). In 2010, adults 60+ represented 46.5% of <code>E10.0</code> and 63.2%
+                  of <code>E10.7</code>, so part of the decline likely reflects T2D recoding to
+                  <code>E11</code>.
+                </p>
+                <p>
+                  <strong>ICD-10 DKA coding:</strong> Ketoacidosis with coma is billed under
+                  <code>E10.0</code>, secondary diagnoses and <code>E11</code>/<code>E13</code>
+                  codes are excluded, and <code>E10.1</code> can include some insulin-treated T2D.
+                  Thus <code>E10.1</code> is not a complete DKA count; read <code>E10.1</code> and
+                  <code>E10.0</code> together.
+                </p>
+                <p>
+                  <strong>Onset vs. recurrent DKA:</strong> Without a patient identifier, open
+                  claims cannot separate DKA at initial onset from recurrent DKA. In Czech ČENDA
+                  pediatric registry data for 2006–2016 (<a
+                    href="https://pubmed.ncbi.nlm.nih.gov/32382815/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Cherubini et al., 2020</a
+                  >), 28.8% of 2,261 newly diagnosed children presented with DKA.
+                </p>
               </div>
             </details>
           </article>
@@ -4021,6 +4087,12 @@
                   Some people recorded under <code>E10</code> also have an
                   <code>E11</code> diagnosis (type 2 diabetes), so the drop among seniors does not
                   necessarily mean fewer severe cases.
+                </p>
+                <p>
+                  <strong>Pediatric care organization:</strong> Children in Czechia with newly
+                  diagnosed type 1 diabetes or ketoacidosis are routinely admitted to pediatric ICU
+                  beds for monitoring. The 53% share for ages 0–19 therefore reflects standard
+                  pediatric care organization alongside clinical severity.
                 </p>
                 <p>
                   In 2010 the bands are hidden to protect small counts. The shaded years 2020–2021
@@ -4282,7 +4354,7 @@
                   height="710"
                   loading="lazy"
                   decoding="async"
-                  alt="Acute pregnancy hospitalizations: pre-existing T1D O24.0 vs. gestational diabetes O24.4 (2010–2025)"
+                  alt="Acute pregnancy hospitalizations: pre-existing insulin-treated diabetes O24.0 vs. gestational diabetes O24.4 (2010–2025)"
                 />
               </div>
             </div>
@@ -4346,14 +4418,25 @@
               </span>
             </div>
             <details class="method-note">
-              <summary>Why primary diagnosis O24.0 does not equal total T1D births</summary>
+              <summary>
+                Why primary O24.0 does not equal total births and what "with surgery" means
+              </summary>
               <div class="method-note-body">
-                <a href="./methodology.html#nrhzs"><code>NR-04-40</code></a> records discharged
-                inpatient episodes by primary diagnosis (<code>zdg</code>). At delivery itself,
-                maternity wards frequently code an obstetric delivery code (<code>O80–O84</code>) as
-                primary and diabetes as secondary. Thus
-                <code>t1d-pregnancy-hospitalizations-o24.csv</code> captures admissions billed
-                primarily for diabetes in pregnancy, protected under &lt; 5 SDC.
+                <p>
+                  <a href="./methodology.html#nrhzs"><code>NR-04-40</code></a> records discharged
+                  inpatient episodes by primary diagnosis (<code>zdg</code>). At delivery itself,
+                  maternity wards frequently code an obstetric delivery code (<code>O80–O84</code>)
+                  as primary and diabetes as secondary. Code <code>O24.0</code> covers pre-existing
+                  insulin-dependent diabetes (T1D plus part of insulin-treated T2D).
+                </p>
+                <p>
+                  <strong>What "with surgery" means:</strong> <code>NR-04-40</code> reports only a
+                  binary surgery flag without procedure codes. In obstetrics this typically reflects
+                  operative delivery (such as cesarean section), though exact procedures cannot be
+                  verified from open data. Table
+                  <code>t1d-pregnancy-hospitalizations-o24.csv</code> applies &lt; 5 SDC
+                  suppression.
+                </p>
               </div>
             </details>
           </article>
@@ -5151,12 +5234,12 @@
                 >
                 <a
                   href="../../data/processed/t1d-device-commuting-by-district.csv"
-                  aria-label="CSV data: Cross-district commuting (77 districts)"
+                  aria-label="CSV data: Prescribed outside home district (77 districts)"
                   >CSV</a
                 >
                 <a
                   href="../../data/parquet/t1d-device-commuting-by-district.parquet"
-                  aria-label="Parquet data: Cross-district commuting (77 districts)"
+                  aria-label="Parquet data: Prescribed outside home district (77 districts)"
                   >Parquet</a
                 >
                 <button

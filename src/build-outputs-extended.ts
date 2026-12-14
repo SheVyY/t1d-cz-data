@@ -273,7 +273,7 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
         {
           generatedAt,
           source: srcUrl("uzis-nr-04-40"),
-          note: "Akutní hospitalizační případy v těhotenství podle 4znakové hlavní diagnózy O24.0–O24.9 z NRHZS (NR-04-40, 2010–2025): oddělení pregestačního T1D (O24.0) od gestačního diabetu (O24.4) s plnou ochranou malých buněk (< 5 SDC).",
+          note: "Akutní hospitalizační případy v těhotenství podle 4znakové hlavní diagnózy O24.0–O24.9 z NRHZS (NR-04-40, 2010–2025): oddělení pregestačního diabetu léčeného inzulinem (O24.0) od gestačního diabetu (O24.4) s plnou ochranou malých buněk (< 5 SDC).",
           years: hospSubcodes.pregnancyYears ?? hospSubcodes.years,
         },
         hospSubcodes.pregnancyRows
