@@ -213,7 +213,13 @@
         <p class="meta-strip">
           <span id="meta-date">Data snapshot: 2026-12-01</span> ·
           <a href="../../data/processed/vzp-diabetes-devices.csv">Catalog CSV</a> ·
-          <a href="../vzp-feed.xml">Monthly changes Atom/RSS feed</a>
+          <a href="../vzp-feed.xml">Monthly changes Atom/RSS feed</a> ·
+          <a
+            href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >For clinicians&nbsp;↗</a
+          >
         </p>
       </div>
     </header>
@@ -608,10 +614,19 @@
                 </select>
               </label>
               <label class="calc-field" id="calc-tier-wrap">
-                <span>Indication tier (rtCGM 05.02.05.01)</span>
+                <span id="calc-tier-label">Patient indication (UHS cap &amp; signal code)</span>
                 <select id="calc-tier" class="filter-select">
-                  <option value="standard">T1D &amp; post-transplant (53,144&nbsp;CZK)</option>
-                  <option value="lower_11_14">Non-T1D / escalation (38,959.84&nbsp;CZK)</option>
+                  <option value="standard">T1D adults 18+ (53,144&nbsp;CZK)</option>
+                  <option value="dm1_child_pregnant">
+                    T1D children 0–18 &amp; pregnancy (53,144&nbsp;CZK)
+                  </option>
+                  <option value="transplant">
+                    Post-transplant / pancreatectomy (53,144&nbsp;CZK)
+                  </option>
+                  <option value="lower_11_14">T2D &amp; other non-T1D (38,959.84&nbsp;CZK)</option>
+                  <option value="continuation">
+                    Continuation / insurer switch (53,144&nbsp;CZK)
+                  </option>
                 </select>
               </label>
             </div>
@@ -637,6 +652,40 @@
                 <strong class="calc-value" id="calc-out-cost">–</strong>
                 <span class="calc-sub" id="calc-out-cost-detail"></span>
               </div>
+            </div>
+            <div
+              id="calc-signal"
+              class="calc-signal"
+              role="region"
+              aria-labelledby="calc-signal-heading"
+              hidden
+            >
+              <div class="calc-signal-head">
+                <span class="calc-label" id="calc-signal-heading"
+                  >ePoukaz signal code &amp; prior auth (2026)</span
+                >
+                <span class="calc-signal-regime" id="calc-signal-regime"></span>
+              </div>
+              <div class="calc-signal-row">
+                <div class="calc-signal-main">
+                  <code class="calc-signal-code" id="calc-signal-code">–</code>
+                  <span class="calc-signal-name" id="calc-signal-name"></span>
+                </div>
+                <button type="button" class="calc-signal-copy" id="calc-signal-copy">
+                  Copy code
+                </button>
+              </div>
+              <p class="calc-signal-cont" id="calc-signal-cont"></p>
+              <p class="calc-signal-disclaimer">
+                Indicative summary from the VZP Group 05 catalog;
+                <a
+                  href="https://e-sbirka.gov.cz/sb/1997/48"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Czech Act No. 48/1997 Sb.</a
+                >
+                and VZP/SZP guidelines are binding.
+              </p>
             </div>
             <p class="calc-note">
               Indicative estimate based on statutory maximum prices in VZP Group 05 (whole packs).
@@ -731,6 +780,14 @@
                 <button type="button" class="footer-cite-btn" data-cite-modal-open>
                   Cite dataset
                 </button>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >For clinicians&nbsp;↗</a
+                >
               </li>
               <li><a href="./methodology.html#press">Press</a></li>
               <li><a href="../pomucky.html" lang="cs" hreflang="cs">Česká verze</a></li>

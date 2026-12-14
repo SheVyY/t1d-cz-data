@@ -25,6 +25,7 @@ export type VzpDeviceRow = {
   annual_uhs_limit_czk?: number | null;
   period_months?: number | null;
   approval_flag?: string | null;
+  effective_date?: string | null;
 };
 
 export type DistrictRow = {
@@ -255,3 +256,43 @@ export function formatVzpTableDisplay(
   row: Partial<VzpDeviceRow>,
   locale?: "cs" | "en"
 ): { name: string; supplement: string };
+
+export type CgmApprovalRegime = "none" | "first_prescription" | "after_month_8";
+
+export type CgmIndicationOption = {
+  value: string;
+  label: string;
+  budgetTier: "standard" | "lower_11_14";
+  signalCode: string;
+};
+
+export type CgmSignalCodeEntry = {
+  code: string;
+  shortLabel: string;
+  officialName: string;
+  officialSupplement: string;
+  effectiveDate: string | null;
+  fromCatalog: boolean;
+  approvalRegime: CgmApprovalRegime;
+  approvalLabel: string;
+};
+
+export type CgmSignalCodeResult = CgmSignalCodeEntry & {
+  uhsGroup: string;
+  indication: string;
+  budgetTier: "standard" | "lower_11_14";
+  isContinuation: boolean;
+  continuation: CgmSignalCodeEntry;
+};
+
+export function getCgmIndicationOptions(
+  uhsGroup: string | null | undefined,
+  locale?: "cs" | "en"
+): CgmIndicationOption[];
+
+export function resolveCgmSignalCode(opts: {
+  uhsGroup: string | null | undefined;
+  indication?: string | null;
+  vzpRows?: VzpDeviceRow[] | null;
+  locale?: "cs" | "en";
+}): CgmSignalCodeResult | null;

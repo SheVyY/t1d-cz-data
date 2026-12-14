@@ -213,7 +213,13 @@
         <p class="meta-strip">
           <span id="meta-date">Data k: 2026-12-01</span> ·
           <a href="../data/processed/vzp-diabetes-devices.csv">CSV katalogu</a> ·
-          <a href="./vzp-feed.xml">Kanál Atom/RSS měsíčních změn</a>
+          <a href="./vzp-feed.xml">Kanál Atom/RSS měsíčních změn</a> ·
+          <a
+            href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Pro lékaře&nbsp;↗</a
+          >
         </p>
       </div>
     </header>
@@ -608,12 +614,13 @@
                 </select>
               </label>
               <label class="calc-field" id="calc-tier-wrap">
-                <span>Skupina nároku (rtCGM 05.02.05.01)</span>
+                <span id="calc-tier-label">Indikace pacienta (limit ÚHS a signální kód)</span>
                 <select id="calc-tier" class="filter-select">
-                  <option value="standard">DM1 a po transplantaci (53 144 Kč)</option>
-                  <option value="lower_11_14">
-                    Indikace mimo DM1 / přechod ze zákl. CGM (38 959,84 Kč)
-                  </option>
+                  <option value="standard">DM1 dospělí 18+ (53 144 Kč)</option>
+                  <option value="dm1_child_pregnant">DM1 děti 0–18 a těhotné (53 144 Kč)</option>
+                  <option value="transplant">Transplantace / pankreatektomie (53 144 Kč)</option>
+                  <option value="lower_11_14">DM2 a jiný DM mimo DM1 (38 959,84 Kč)</option>
+                  <option value="continuation">Pokračování v léčbě / změna ZP (53 144 Kč)</option>
                 </select>
               </label>
             </div>
@@ -639,6 +646,40 @@
                 <strong class="calc-value" id="calc-out-cost">–</strong>
                 <span class="calc-sub" id="calc-out-cost-detail"></span>
               </div>
+            </div>
+            <div
+              id="calc-signal"
+              class="calc-signal"
+              role="region"
+              aria-labelledby="calc-signal-heading"
+              hidden
+            >
+              <div class="calc-signal-head">
+                <span class="calc-label" id="calc-signal-heading"
+                  >Signální kód ePoukazu + režim RL (2026)</span
+                >
+                <span class="calc-signal-regime" id="calc-signal-regime"></span>
+              </div>
+              <div class="calc-signal-row">
+                <div class="calc-signal-main">
+                  <code class="calc-signal-code" id="calc-signal-code">–</code>
+                  <span class="calc-signal-name" id="calc-signal-name"></span>
+                </div>
+                <button type="button" class="calc-signal-copy" id="calc-signal-copy">
+                  Zkopírovat kód
+                </button>
+              </div>
+              <p class="calc-signal-cont" id="calc-signal-cont"></p>
+              <p class="calc-signal-disclaimer">
+                Orientační přehled z číselníku VZP sk. 05; rozhodující je
+                <a
+                  href="https://e-sbirka.gov.cz/sb/1997/48"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >zákon č. 48/1997 Sb.</a
+                >
+                a Metodika VZP/SZP.
+              </p>
             </div>
             <p class="calc-note">
               Orientační výpočet vychází z maximálních cen v katalogu VZP (celá balení zvoleného
@@ -726,6 +767,14 @@
                 <button type="button" class="footer-cite-btn" data-cite-modal-open>
                   Citovat data
                 </button>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Pro lékaře&nbsp;↗</a
+                >
               </li>
               <li><a href="./metodika.html#pro-media">Pro média</a></li>
               <li><a href="./en/devices.html" lang="en" hreflang="en">English version</a></li>

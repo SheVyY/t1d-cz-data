@@ -918,3 +918,252 @@ export function formatCgmDeviceOption(row, locale = "cs") {
     groupLabel,
   };
 }
+
+// Official 2026 VZP Group 05 ePoukaz signal codes for CGM/FGM reimbursement groups.
+// Live official names, supplements, and effective dates are read dynamically from loaded
+// `vzp-diabetes-devices` rows (`category === "cgm_signal_code"`); fallback labels are used
+// only when catalog rows are unavailable.
+const CGM_SIGNAL_SPECS = {
+  "0142942": {
+    uhsGroup: "05.02.05.01",
+    defaultRegime: "first_prescription",
+    fallbackCs: "CGM – DM1 DOSPĚLÍ",
+    en: "rtCGM: T1D adults (18+)",
+  },
+  "0201139": {
+    uhsGroup: "05.02.05.01",
+    defaultRegime: "none",
+    fallbackCs: "CGM – DM1 DĚTI A TĚHOTNÉ",
+    en: "rtCGM: T1D children (0–18) & pregnancy",
+  },
+  "0201138": {
+    uhsGroup: "05.02.05.01",
+    defaultRegime: "none",
+    fallbackCs: "CGM – TRANSPLANTACE A PANKREATEKTOMIE",
+    en: "rtCGM: post-transplant & pancreatectomy",
+  },
+  "0201137": {
+    uhsGroup: "05.02.05.01",
+    defaultRegime: "after_month_8",
+    fallbackCs: "CGM – DM2 A DALŠÍ DM KROMĚ DM1",
+    en: "rtCGM: T2D & other non-T1D",
+  },
+  "0201363": {
+    uhsGroup: "05.02.05.01",
+    defaultRegime: "none",
+    fallbackCs: "CGM – POKRAČOVÁNÍ V LÉČBĚ",
+    en: "rtCGM: continuation of therapy",
+  },
+  "0201140": {
+    uhsGroup: "05.02.04.02",
+    defaultRegime: "none",
+    fallbackCs: "LIM CGM/FGM – DM1; PO TRANSPLANTACI; PO PANKREATEKTOMII",
+    en: "Basic CGM/FGM: T1D, post-transplant, pancreatectomy",
+  },
+  "0201141": {
+    uhsGroup: "05.02.04.02",
+    defaultRegime: "none",
+    fallbackCs: "LIM CGM/FGM – DM DĚTI A TĚHOTNÉ KROMĚ DM1",
+    en: "Basic CGM/FGM: non-T1D children & pregnancy",
+  },
+  "0201142": {
+    uhsGroup: "05.02.04.02",
+    defaultRegime: "after_month_8",
+    fallbackCs: "LIM CGM/FGM – DM2 A DALŠÍ DM DOSPĚLÍ KROMĚ DM1",
+    en: "Basic CGM/FGM: T2D & other non-T1D adults",
+  },
+  "0201364": {
+    uhsGroup: "05.02.04.02",
+    defaultRegime: "none",
+    fallbackCs: "LIM CGM/FGM - POKRAČOVÁNÍ V LÉČBĚ",
+    en: "Basic CGM/FGM: continuation of therapy",
+  },
+};
+
+const CGM_INDICATION_DEFS = {
+  "05.02.05.01": {
+    continuationCode: "0201363",
+    options: [
+      {
+        value: "standard",
+        budgetTier: "standard",
+        signalCode: "0142942",
+        cs: "DM1 dospělí 18+ (53 144 Kč)",
+        en: "T1D adults 18+ (53,144 CZK)",
+      },
+      {
+        value: "dm1_child_pregnant",
+        budgetTier: "standard",
+        signalCode: "0201139",
+        cs: "DM1 děti 0–18 a těhotné (53 144 Kč)",
+        en: "T1D children 0–18 & pregnancy (53,144 CZK)",
+      },
+      {
+        value: "transplant",
+        budgetTier: "standard",
+        signalCode: "0201138",
+        cs: "Transplantace / pankreatektomie (53 144 Kč)",
+        en: "Post-transplant / pancreatectomy (53,144 CZK)",
+      },
+      {
+        value: "lower_11_14",
+        budgetTier: "lower_11_14",
+        signalCode: "0201137",
+        cs: "DM2 a jiný DM mimo DM1 (38 959,84 Kč)",
+        en: "T2D & other non-T1D (38,959.84 CZK)",
+      },
+      {
+        value: "continuation",
+        budgetTier: "standard",
+        signalCode: "0201363",
+        cs: "Pokračování v léčbě / změna ZP (53 144 Kč)",
+        en: "Continuation / insurer switch (53,144 CZK)",
+      },
+    ],
+    aliases: {
+      dm1_adult: "standard",
+      dm2_other: "lower_11_14",
+      non_dm1_child_pregnant: "lower_11_14",
+    },
+  },
+  "05.02.04.02": {
+    continuationCode: "0201364",
+    options: [
+      {
+        value: "standard",
+        budgetTier: "standard",
+        signalCode: "0201140",
+        cs: "DM1, transplantace, pankreatektomie (36 433,84 Kč)",
+        en: "T1D, post-transplant, pancreatectomy (36,433.84 CZK)",
+      },
+      {
+        value: "non_dm1_child_pregnant",
+        budgetTier: "standard",
+        signalCode: "0201141",
+        cs: "DM děti a těhotné mimo DM1 (36 433,84 Kč)",
+        en: "Non-T1D children & pregnancy (36,433.84 CZK)",
+      },
+      {
+        value: "lower_11_14",
+        budgetTier: "standard",
+        signalCode: "0201142",
+        cs: "DM2 a jiný DM dospělí mimo DM1 (36 433,84 Kč)",
+        en: "T2D & other non-T1D adults (36,433.84 CZK)",
+      },
+      {
+        value: "continuation",
+        budgetTier: "standard",
+        signalCode: "0201364",
+        cs: "Pokračování v léčbě / změna ZP (36 433,84 Kč)",
+        en: "Continuation / insurer switch (36,433.84 CZK)",
+      },
+    ],
+    aliases: {
+      dm1_transplant: "standard",
+      dm1_adult: "standard",
+      dm1_child_pregnant: "standard",
+      transplant: "standard",
+      dm2_other: "lower_11_14",
+      dm2_other_adult: "lower_11_14",
+    },
+  },
+};
+
+const CGM_APPROVAL_LABELS = {
+  cs: {
+    none: "Bez schválení RL",
+    first_prescription: "Schválení RL při první preskripci",
+    after_month_8: "Schválení RL po 8. měsíci",
+  },
+  en: {
+    none: "No prior authorization",
+    first_prescription: "Prior authorization on first prescription",
+    after_month_8: "Prior authorization after month 8",
+  },
+};
+
+function parseSignalApprovalRegime(supplement, fallback) {
+  const norm = normQuery(supplement || "");
+  if (norm.includes("neschvalovany")) return "none";
+  if (norm.includes("prvni preskripci")) return "first_prescription";
+  if (norm.includes("po 8")) return "after_month_8";
+  return fallback;
+}
+
+/**
+ * Returns the selectable 2026 CGM patient indications for a VZP UHS group
+ * (`05.02.05.01` real-time CGM or `05.02.04.02` basic LIM CGM/FGM).
+ */
+export function getCgmIndicationOptions(uhsGroup, locale = "cs") {
+  const def = CGM_INDICATION_DEFS[String(uhsGroup || "").trim()];
+  if (!def) return [];
+  const isEn = locale === "en";
+  return def.options.map((opt) => ({
+    value: opt.value,
+    label: isEn ? opt.en : opt.cs,
+    budgetTier: opt.budgetTier,
+    signalCode: opt.signalCode,
+  }));
+}
+
+/**
+ * Resolves the official Czech 2026 VZP Group 05 ePoukaz signal code, insurer medical-reviewer
+ * (RL) approval regime, and continuation code for a CGM/FGM UHS group and indication.
+ * Reads live official names and supplements from `vzpRows` (`category === "cgm_signal_code"`),
+ * falling back cleanly when catalog rows are absent.
+ */
+export function resolveCgmSignalCode({
+  uhsGroup,
+  indication = "standard",
+  vzpRows = [],
+  locale = "cs",
+}) {
+  const uhs = String(uhsGroup || "").trim();
+  const groupDef = CGM_INDICATION_DEFS[uhs];
+  if (!groupDef) return null;
+
+  const isEn = locale === "en";
+  const labels = isEn ? CGM_APPROVAL_LABELS.en : CGM_APPROVAL_LABELS.cs;
+  const rawKey = String(indication || "standard").trim();
+  const canonicalKey = groupDef.aliases[rawKey] || rawKey;
+  const option = groupDef.options.find((opt) => opt.value === canonicalKey) || groupDef.options[0];
+
+  const byCode = new Map();
+  if (Array.isArray(vzpRows)) {
+    for (const row of vzpRows) {
+      if (row && row.category === "cgm_signal_code" && row.vzp_code) {
+        byCode.set(String(row.vzp_code), row);
+      }
+    }
+  }
+
+  const buildEntry = (code) => {
+    const spec = CGM_SIGNAL_SPECS[code];
+    const row = byCode.get(code) || null;
+    const officialName = row && row.name ? String(row.name) : spec.fallbackCs;
+    const officialSupplement = row && row.supplement ? String(row.supplement) : "";
+    const approvalRegime = parseSignalApprovalRegime(officialSupplement, spec.defaultRegime);
+    return {
+      code,
+      shortLabel: isEn ? spec.en : officialName,
+      officialName,
+      officialSupplement,
+      effectiveDate: row && row.effective_date ? String(row.effective_date) : null,
+      fromCatalog: Boolean(row),
+      approvalRegime,
+      approvalLabel: labels[approvalRegime],
+    };
+  };
+
+  const primary = buildEntry(option.signalCode);
+  const continuation = buildEntry(groupDef.continuationCode);
+
+  return {
+    uhsGroup: uhs,
+    indication: option.value,
+    budgetTier: option.budgetTier,
+    ...primary,
+    isContinuation: option.value === "continuation",
+    continuation,
+  };
+}
