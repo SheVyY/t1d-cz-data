@@ -207,6 +207,14 @@ function buildMoreSheet({ isEn, rootPrefix, announceStatus }) {
 
   const items = [
     {
+      href: isEn
+        ? "https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+        : "https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md",
+      label: isEn ? "For clinicians" : "Pro lékaře",
+      meta: isEn ? "Clinical quick guide" : "Klinický přehled",
+      external: true,
+    },
+    {
       href: "https://github.com/SheVyY/t1d-cz-data",
       label: "GitHub",
       meta: isEn ? "Code & issues" : "Kód a podněty",

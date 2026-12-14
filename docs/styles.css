@@ -2731,6 +2731,10 @@ details.method-note .method-note-body li {
   .calc-panel.is-highlighted {
     box-shadow: none;
   }
+  .calc-signal-copy {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
 }
 
 .calc-intro {
@@ -2898,6 +2902,117 @@ details.method-note .method-note-body li {
 .calc-sub {
   font-size: 12.5px;
   color: var(--ink-secondary);
+}
+
+.calc-signal {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.calc-signal[hidden] {
+  display: none;
+}
+
+.calc-signal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.calc-signal-regime {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.calc-signal-regime.is-warn {
+  background: var(--warn-tint);
+  color: var(--warn-ink);
+}
+
+.calc-signal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.calc-signal-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 11em;
+}
+
+.calc-signal-code {
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: transparent;
+  padding: 0;
+}
+
+.calc-signal-name {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.calc-signal-copy {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 11px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition:
+    border-color 140ms ease-out,
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
+
+.calc-signal-cont {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.calc-signal-cont code {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.calc-signal-disclaimer {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-muted);
 }
 
 .calc-note {
@@ -6803,9 +6918,11 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   }
   .district-action-btn:hover:not(:disabled),
   .catalog-schema-btn:hover,
-  .catalog-tool-btn:hover {
+  .catalog-tool-btn:hover,
+  .calc-signal-copy:hover {
     border-color: var(--accent);
     color: var(--accent);
+    background: var(--accent-surface);
   }
   .catalog-snippet-tab:hover {
     color: var(--ink);
@@ -6846,6 +6963,7 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   .export-csv-btn,
   .reset-filter-btn,
   .row-calc-btn,
+  .calc-signal-copy,
   .finding-jump,
   .cselect-option,
   .cselect-search,
@@ -6957,8 +7075,12 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   .rex-btn,
   .district-action-btn,
   .catalog-tool-btn,
-  .export-csv-btn {
+  .export-csv-btn,
+  .calc-signal-copy {
     border: 1px solid ButtonText;
+  }
+  .calc-signal-regime {
+    border: 1px solid CanvasText;
   }
   .spark-line-cgm,
   .spark-dot-cgm {
@@ -7093,6 +7215,7 @@ dialog.chart-zoom-modal .chart-zoom-stage {
   .rex-print-btn,
   .export-csv-btn,
   .row-calc-btn,
+  .calc-signal-copy,
   .vzp-row-actions,
   .vzp-card-actions,
   .vzp-compare-actions {

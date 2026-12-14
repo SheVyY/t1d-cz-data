@@ -54,11 +54,13 @@ import {
   formatVzpChangelogEntry,
   formatVzpLimitOrTerm,
   formatVzpTableDisplay,
+  getCgmIndicationOptions,
   getCompatibleTransmittersForSensor,
   inferSensorWearDays,
   isSafeOfficialUrl,
   normQuery,
   parseDistrictSort,
+  resolveCgmSignalCode,
   serializeDistrictSort,
   serializeSafeCsv,
   translateProvenanceField,
@@ -1467,6 +1469,37 @@ function populateCgmCalculator() {
       wearInput.value = String(inferSensorWearDays(chosen));
     }
   };
+  const tierEl = document.getElementById("calc-tier");
+  let activeIndicationGroup = "";
+  const syncIndicationOptions = () => {
+    if (!tierEl) return;
+    const chosen = sensors.find(({ row: s }) => s.vzp_code === sensorSelect.value)?.row;
+    const uhs = String(chosen?.reimbursement_group || "");
+    const options = getCgmIndicationOptions(uhs, LOCALE);
+    if (!options.length) {
+      activeIndicationGroup = "";
+      return;
+    }
+    if (activeIndicationGroup === uhs) return;
+    const prevValue = tierEl.value || "standard";
+    const mapped = resolveCgmSignalCode({
+      uhsGroup: uhs,
+      indication: prevValue,
+      vzpRows: allVzpRows,
+      locale: LOCALE,
+    });
+    const nextValue = mapped ? mapped.indication : options[0].value;
+    tierEl.replaceChildren();
+    for (const item of options) {
+      const opt = document.createElement("option");
+      opt.value = item.value;
+      opt.textContent = item.label;
+      tierEl.appendChild(opt);
+    }
+    tierEl.value = nextValue;
+    activeIndicationGroup = uhs;
+    syncCustomSelect(tierEl);
+  };
   const syncSensorUrl = (code) => {
     if (!code) return;
     replacePageUrl((params) => {
@@ -1477,10 +1510,12 @@ function populateCgmCalculator() {
   syncCustomSelect(sensorSelect);
   syncCompatibleTransmitters();
   syncDefaultWear();
+  syncIndicationOptions();
   sensorSelect.addEventListener("change", () => {
     syncCustomSelect(sensorSelect);
     syncCompatibleTransmitters();
     syncDefaultWear();
+    syncIndicationOptions();
     syncSensorUrl(sensorSelect.value);
     renderCgmCalculator();
   });
@@ -1493,7 +1528,6 @@ function populateCgmCalculator() {
     syncCustomSelect(txSelect);
     renderCgmCalculator();
   });
-  const tierEl = document.getElementById("calc-tier");
   if (wearInput) wearInput.addEventListener("input", renderCgmCalculator);
   if (txCountEl)
     txCountEl.addEventListener("change", () => {
@@ -1506,8 +1540,54 @@ function populateCgmCalculator() {
       renderCgmCalculator();
     });
 
+  const signalCopyBtn = document.getElementById("calc-signal-copy");
+  if (signalCopyBtn) {
+    signalCopyBtn.addEventListener("click", () => {
+      const code = signalCopyBtn.getAttribute("data-signal-code") || "";
+      if (!isValidVzpCode(code)) return;
+      const baseLabel = IS_EN ? "Copy code" : "Zkopírovat kód";
+      const onCopied = () => {
+        if (signalCopyResetTimer) clearTimeout(signalCopyResetTimer);
+        signalCopyBtn.textContent = IS_EN ? "Copied" : "Zkopírováno";
+        announceStatus(
+          IS_EN
+            ? `Signal code ${code} copied to clipboard.`
+            : `Signální kód ${code} zkopírován do schránky.`
+        );
+        signalCopyResetTimer = setTimeout(() => {
+          signalCopyBtn.textContent = baseLabel;
+          signalCopyResetTimer = null;
+        }, 1600);
+      };
+      const tryLegacyCopy = () => {
+        let ok = false;
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = code;
+          ta.setAttribute("readonly", "");
+          ta.className = "sr-only";
+          document.body.appendChild(ta);
+          ta.select();
+          ok = typeof document.execCommand === "function" && document.execCommand("copy");
+          ta.remove();
+        } catch {
+          ok = false;
+        }
+        if (ok) onCopied();
+        else window.prompt(IS_EN ? "Copy signal code:" : "Zkopírujte signální kód:", code);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(onCopied, tryLegacyCopy);
+      } else {
+        tryLegacyCopy();
+      }
+    });
+  }
+
   renderCgmCalculator();
 }
+
+let signalCopyResetTimer = null;
 
 // Before a sensor is chosen the panel shows dashes and one hint, never a stale result.
 function renderCgmCalculatorEmpty(tierWrap) {
@@ -1520,6 +1600,8 @@ function renderCgmCalculatorEmpty(tierWrap) {
     if (el) el.textContent = "";
   }
   if (tierWrap) tierWrap.hidden = true;
+  const signalEl = document.getElementById("calc-signal");
+  if (signalEl) signalEl.hidden = true;
   const verdictEl = document.getElementById("calc-verdict");
   if (verdictEl) {
     verdictEl.classList.remove("is-warn");
@@ -1553,7 +1635,14 @@ function renderCgmCalculator() {
     syncCustomSelect(txCountEl);
   }
   const txCount = transmitter ? Number(txCountEl ? txCountEl.value : 1) : 0;
-  const tier = tierEl ? tierEl.value : "standard";
+  const rawIndication = tierEl ? tierEl.value : "standard";
+  const signal = resolveCgmSignalCode({
+    uhsGroup: sensor.reimbursement_group,
+    indication: rawIndication,
+    vzpRows: allVzpRows,
+    locale: LOCALE,
+  });
+  const tier = signal ? signal.budgetTier : "standard";
   const rawWear = Number(wearInput ? wearInput.value : "");
   const wearDays =
     Number.isFinite(rawWear) && rawWear >= 1 && rawWear <= 30
@@ -1561,7 +1650,7 @@ function renderCgmCalculator() {
       : inferSensorWearDays(sensor);
 
   if (tierWrap) {
-    tierWrap.hidden = sensor.reimbursement_group !== "05.02.05.01";
+    tierWrap.hidden = !signal;
   }
 
   const res = calculateAnnualCgmBudget({
@@ -1644,6 +1733,63 @@ function renderCgmCalculator() {
         ? `all required packs fit within the annual statutory cap${monthlyNote}`
         : `všechna potřebná balení se vejdou do ročního limitu${monthlyNote}`
   );
+
+  const signalEl = document.getElementById("calc-signal");
+  if (signalEl) {
+    if (!signal) {
+      signalEl.hidden = true;
+    } else {
+      signalEl.hidden = false;
+      setText("calc-signal-code", signal.code);
+      const nameEl = document.getElementById("calc-signal-name");
+      if (nameEl) {
+        nameEl.textContent = signal.shortLabel;
+        if (IS_EN && signal.officialName) nameEl.title = signal.officialName;
+        else nameEl.removeAttribute("title");
+      }
+      const regimeEl = document.getElementById("calc-signal-regime");
+      if (regimeEl) {
+        regimeEl.textContent = signal.approvalLabel;
+        regimeEl.classList.toggle("is-warn", signal.approvalRegime !== "none");
+      }
+      const copyBtn = document.getElementById("calc-signal-copy");
+      if (copyBtn) {
+        if (signalCopyResetTimer) {
+          clearTimeout(signalCopyResetTimer);
+          signalCopyResetTimer = null;
+        }
+        copyBtn.setAttribute("data-signal-code", signal.code);
+        copyBtn.textContent = IS_EN ? "Copy code" : "Zkopírovat kód";
+        copyBtn.setAttribute(
+          "aria-label",
+          IS_EN ? `Copy signal code ${signal.code}` : `Zkopírovat signální kód ${signal.code}`
+        );
+      }
+      const contEl = document.getElementById("calc-signal-cont");
+      if (contEl) {
+        contEl.replaceChildren();
+        if (signal.isContinuation) {
+          contEl.textContent = IS_EN
+            ? "One-time code for continuing therapy or switching health insurers."
+            : "Jednorázový kód pro stávající uživatele nebo při změně zdravotní pojišťovny.";
+        } else {
+          const contCode = document.createElement("code");
+          contCode.textContent = signal.continuation.code;
+          const contApproval = signal.continuation.approvalLabel;
+          const contApprovalInline = contApproval
+            ? contApproval.charAt(0).toLowerCase() + contApproval.slice(1)
+            : "";
+          contEl.append(
+            document.createTextNode(
+              IS_EN ? "Continuation / insurer switch: " : "Pokračování v léčbě / přechod: "
+            ),
+            contCode,
+            document.createTextNode(contApprovalInline ? ` (${contApprovalInline})` : "")
+          );
+        }
+      }
+    }
+  }
 }
 
 const coverageRoot = document.querySelector("[data-coverage-summary]");
