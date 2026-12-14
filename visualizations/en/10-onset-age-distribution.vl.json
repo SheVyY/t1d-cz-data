@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Age at first insulin-only record: children & adults (2015–2024)",
+    "text": "Age at first insulin-only NDR record (2015–2024)",
     "subtitle": [
       "ÚZIS NDR (NR-18-01, 5-yr washout 2010–2014, persistent Y0+Y+1, excl. transient GDM) · CC BY 4.0",
       "Avg people/yr · Under 40: 60% youth 0–19, 40% adults 20–39 · 40+: T2D/LADA"
@@ -76,7 +76,7 @@
         "y": {
           "field": "annual_avg_persistent",
           "type": "quantitative",
-          "title": "Newly recorded per year (2015–2024 avg)",
+          "title": "First NDR records per year (2015–2024 avg)",
           "scale": {
             "domain": [0, 115],
             "zero": true
@@ -103,7 +103,7 @@
           {
             "field": "age_band",
             "type": "ordinal",
-            "title": "Age at onset"
+            "title": "Age at first record"
           },
           {
             "field": "pohlavi_label",

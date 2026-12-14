@@ -8,7 +8,7 @@
       "cs": "Hospitalizace, DKA a prevence",
       "en": "Hospitalizations & DKA"
     },
-    { "id": "pracoviste", "cs": "Pracoviště a dojíždění", "en": "Clinics & Commuting" }
+    { "id": "pracoviste", "cs": "Pracoviště a předepisování", "en": "Clinics & Prescribing" }
   ],
   "charts": [
     {
@@ -84,9 +84,9 @@
     {
       "file": "10-onset-age-distribution",
       "topic": "ndr",
-      "name": "Věk při prvním záchytu čistě na inzulinu: děti i mladí dospělí (2015–2024)",
+      "name": "Věk při prvním záznamu v NDR čistě na inzulinu: děti i mladí dospělí (2015–2024)",
       "form": "Seskupené sloupce",
-      "why": "Rozložení věku při záchytu, ženy a muži vedle sebe.",
+      "why": "Rozložení věku při prvním záznamu v NDR, ženy a muži vedle sebe.",
       "featured": false,
       "status": "web",
       "svgWidth": 560

@@ -343,7 +343,7 @@ export function renderDistrictDetailContent({
   commHead.className = "district-subhead";
   commHead.textContent = isEn
     ? `Out-of-district device prescribing (${commutingYear || 2025})`
-    : `Dojíždění za předepsáním pomůcek (${commutingYear || 2025})`;
+    : `Předepsáno mimo okres bydliště (${commutingYear || 2025})`;
   const commGrid = document.createElement("div");
   commGrid.className = "commuting-grid";
   commGrid.append(
@@ -373,8 +373,8 @@ export function renderDistrictDetailContent({
   const commNote = document.createElement("p");
   commNote.className = "district-commuting-note";
   commNote.textContent = isEn
-    ? "Source: ÚZIS NR-04-46 (prescribed packages by patient residence vs. prescribing site). Cells < 5 and complementary cells are suppressed."
-    : "Zdroj: ÚZIS NR-04-46 (objem předepsaných balení podle bydliště pacienta a okresu předepisujícího pracoviště). Buňky < 5 a doplňkové buňky jsou skryty.";
+    ? "Source: ÚZIS NR-04-46 (prescribed packages across all diagnoses by patient residence vs. prescribing site). Cells < 5 and complementary cells are suppressed."
+    : "Zdroj: ÚZIS NR-04-46 (objem předepsaných balení u všech diagnóz podle bydliště pacienta a okresu předepisujícího pracoviště). Buňky < 5 a doplňkové buňky jsou skryty.";
   commSec.append(commHead, commGrid, commNote);
   frag.appendChild(commSec);
 

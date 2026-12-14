@@ -64,6 +64,22 @@
       "claimSummary": "Výjimečná úhrada revizním lékařem (§ 16) a měsíční celostátní Seznam ZP publikovaný SÚKL (§ 39t odst. 1)."
     },
     {
+      "id": "cz-282-2018",
+      "citation": "Zákon č. 282/2018 Sb.",
+      "url": "https://e-sbirka.gov.cz/sb/2018/282",
+      "eSbirkaPath": "/sb/2018/282",
+      "lastVerifiedEffectiveFrom": "2020-01-01",
+      "expectedTitlePattern": "282/2018 Sb\\..*veřejném zdravotním pojištění",
+      "requiredSections": ["39r", "39t"],
+      "requiredContentPatterns": [
+        "05\\.02\\.04\\.02",
+        "05\\.02\\.05\\.01",
+        "1\\. ledna 2019",
+        "1\\. prosince 2019"
+      ],
+      "claimSummary": "Novela zákona č. 48/1997 Sb. zavádějící od roku 2019 zákonnou kategorizaci ZP na poukaz včetně úhradových skupin 05.02.04.02 (FGM) a 05.02.05.01 (CGM) v příloze č. 3 oddílu C (zařazení ohlášených prostředků od 1. 12. 2019)."
+    },
+    {
       "id": "cz-288-2025",
       "citation": "Zákon č. 288/2025 Sb.",
       "url": "https://e-sbirka.gov.cz/sb/2025/288",

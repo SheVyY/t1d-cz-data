@@ -431,8 +431,12 @@ export function buildDistrictPrintModel({
   const sections = [
     {
       heading: isEn
-        ? "National Diabetes Register (NR-18-01, " + year + ") & prescribing travel (NR-04-46)"
-        : "Národní diabetologický registr (NR-18-01, " + year + ") a dojíždění (NR-04-46)",
+        ? "National Diabetes Register (NR-18-01, " +
+          year +
+          ") & out-of-district prescribing (NR-04-46)"
+        : "Národní diabetologický registr (NR-18-01, " +
+          year +
+          ") a předepsání mimo okres (NR-04-46)",
       columns: isEn
         ? ["Cohort / indicator", "Patients (n)", "CGM / FGM", "Insulin pumps", "CZ benchmark"]
         : [

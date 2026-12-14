@@ -209,7 +209,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-pregnancy-hospitalizations-o24") {
     caveats.push(
-      "PREGNANCY O24 SCOPE: Over 85% of O24 admissions are gestational diabetes (O24.4), NOT pre-existing T1D (O24.0); always filter by exact icd10_code. Rows count acute hospital episodes with primary O24 (not total births/pregnancies, usually billed under O80-O84); with_surgery_cases mainly reflects operative deliveries (C-section); share_of_year_pct is null across all years because rare O24 subcodes are SDC-suppressed."
+      "PREGNANCY O24 SCOPE: Over 85% of O24 admissions are gestational diabetes (O24.4), NOT pre-existing insulin-dependent diabetes (O24.0, which covers T1D plus part of insulin-treated T2D); always filter by exact icd10_code. Rows count acute hospital episodes with primary O24 (not total births/pregnancies, usually billed under O80-O84); with_surgery_cases is a general surgery flag without procedure codes (in obstetrics typically operative delivery such as C-section, not verifiable from open data); share_of_year_pct is null across all years because rare O24 subcodes are SDC-suppressed."
     );
   }
 
