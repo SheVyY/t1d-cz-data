@@ -42,16 +42,16 @@
     "mcp:http": "node scripts/mcp-server.ts --http"
   },
   "dependencies": {
-    "hyparquet-writer": "^0.18.3",
-    "read-excel-file": "^9.3.20",
+    "hyparquet-writer": "^0.18.6",
+    "read-excel-file": "^9.3.25",
     "undici": "^8.14.1",
-    "write-excel-file": "^4.1.1",
+    "write-excel-file": "^4.1.8",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "hyparquet": "^1.34.1",
-    "knip": "6.51.1",
+    "hyparquet": "^1.34.3",
+    "knip": "6.53.0",
     "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "vega": "^6.4.0",
