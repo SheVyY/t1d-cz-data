@@ -6,6 +6,8 @@ export interface StatuteSpec {
   id: string;
   citation: string;
   url: string;
+  /** Optional machine-readable HTTPS URL used by `pnpm verify:sources` when `url` sits behind an anti-bot WAF (e.g. EU CELLAR for EUR-Lex). */
+  verifyUrl?: string;
   eSbirkaPath: string | null;
   lastVerifiedEffectiveFrom: string;
   expectedTitlePattern: string;
@@ -67,6 +69,8 @@ export const ALLOWED_VERIFIER_HOSTS: ReadonlySet<string> = new Set([
   "e-sbirka.gov.cz",
   "www.e-sbirka.cz",
   "eur-lex.europa.eu",
+  // Official Publications Office of the EU CELLAR repository (machine-readable mirror of EUR-Lex without AWS WAF).
+  "publications.europa.eu",
   "www.nzip.cz",
   "www.vzp.cz",
   "www.ikem.cz",
@@ -107,6 +111,11 @@ export function assertVerifierUrl(
     throw new PermanentVerifierError(`Host not in verifier allowlist: ${u.hostname}`);
   }
   return u;
+}
+
+/** Returns the live verification URL for a source (`verifyUrl` override when present, else `url`). */
+export function resolveVerifyUrl(spec: { url: string; verifyUrl?: string }): string {
+  return spec.verifyUrl ?? spec.url;
 }
 
 /** True for transient HTTP status codes worth retrying (408, 429, 5xx); 400/404 are never retried. */

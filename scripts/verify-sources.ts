@@ -6,6 +6,7 @@ import path from "node:path";
 import { CDS_NETWORK_PAGES, countCdsPageCards } from "../src/cds-networks.ts";
 import {
   renderVerifyWarningsIssue,
+  resolveVerifyUrl,
   safeReadBoundedText,
   stripHtml,
   validateEsbirkaResponse,
@@ -77,9 +78,10 @@ async function verifyEsbirkaStatute(statute: StatuteSpec) {
 async function verifyHtmlSource(spec: {
   id: string;
   url: string;
+  verifyUrl?: string;
   requiredContentPatterns: string[];
 }) {
-  const { status, body } = await fetchBoundedText(spec.url, "*/*");
+  const { status, body } = await fetchBoundedText(resolveVerifyUrl(spec), "*/*");
   return validateHtmlContentClaim(spec, status, body);
 }
 
