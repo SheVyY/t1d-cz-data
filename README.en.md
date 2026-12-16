@@ -290,30 +290,29 @@ Original documentation, reports, charts, and added classifications in `data/*` a
 <details>
 <summary>Academic citations (APA 7, Vancouver, ČSN ISO 690, BibTeX)</summary>
 
-- **APA 7:** Hozák, S. (2026). _t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia_ (Version 1.0.0) [Data set]. https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
-- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
-- **Czech ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/. Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
+- **APA 7:** Hozák, S. (2026). _t1d-cz-data: Open Data on Type 1 Diabetes in Czechia_ (Version 1.0.0) [Data set]. https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
+- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes in Czechia [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
+- **Czech ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Portál: https://data.sjednickou.cz/ (repozitář: https://github.com/SheVyY/t1d-cz-data). Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
 
 _For academic publications, also cite the primary ÚZIS ČR, CZSO, VZP ČR, or SÚKL source dataset(s) and their `lastModified` / `sha256` recorded in `data/processed/provenance.json`._
 
 ```bibtex
 @misc{hozak_t1d_cz_data_2026,
   author       = {Hozák, Sebastian},
-  title        = {{t1d-cz-data}: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia},
+  title        = {{t1d-cz-data}: Open Data on Type 1 Diabetes in Czechia},
   year         = {2026},
-  howpublished = {\url{https://github.com/SheVyY/t1d-cz-data}},
+  howpublished = {Data portal: \url{https://data.sjednickou.cz/}, repository: \url{https://github.com/SheVyY/t1d-cz-data}},
   note         = {Version 1.0.0; derived from official public registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 
 @dataset{hozak_t1d_cz_data_2026_biblatex,
   author       = {Hozák, Sebastian},
-  title        = {t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia},
+  title        = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia},
   version      = {1.0.0},
   date         = {2026-12-08},
   publisher    = {GitHub},
-  url          = {https://github.com/SheVyY/t1d-cz-data},
-  urldate      = {2026-12-08},
-  note         = {Derived from official open registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
+  url          = {https://data.sjednickou.cz/},
+  note         = {Source repository: https://github.com/SheVyY/t1d-cz-data. Derived from official open registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 ```
 

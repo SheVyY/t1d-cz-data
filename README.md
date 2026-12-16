@@ -294,7 +294,7 @@ Autorská dokumentace, reporty, grafy a přidané klasifikace v `data/*` jsou po
 <details>
 <summary>Akademické citace (ČSN ISO 690, APA 7, Vancouver, BibTeX)</summary>
 
-- **ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://github.com/SheVyY/t1d-cz-data. Zpracováno z otevřených dat ÚZIS ČR (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), ČSÚ (OBY02D, OBY04BCR), VZP ČR (PZT sk. 05) a SÚKL (eRecept výdej, DLP).
+- **ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Portál: https://data.sjednickou.cz/ (repozitář: https://github.com/SheVyY/t1d-cz-data). Zpracováno z otevřených dat ÚZIS ČR (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), ČSÚ (OBY02D, OBY04BCR), VZP ČR (PZT sk. 05) a SÚKL (eRecept výdej, DLP).
 - **APA 7:** Hozák, S. (2026). _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ (verze 1.0.0) [datová sada]. https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).
 - **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).
 
@@ -303,21 +303,20 @@ _V odborné práci vždy uveďte také konkrétní primární sadu ÚZIS ČR, Č
 ```bibtex
 @misc{hozak_t1d_cz_data_2026,
   author       = {Hozák, Sebastian},
-  title        = {{t1d-cz-data}: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},
+  title        = {{t1d-cz-data}: Otevřená data o diabetu 1. typu v Česku},
   year         = {2026},
-  howpublished = {\url{https://github.com/SheVyY/t1d-cz-data}},
+  howpublished = {Datový portál: \url{https://data.sjednickou.cz/}, repozitář: \url{https://github.com/SheVyY/t1d-cz-data}},
   note         = {Verze 1.0.0; zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 
 @dataset{hozak_t1d_cz_data_2026_biblatex,
   author       = {Hozák, Sebastian},
-  title        = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},
+  title        = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku},
   version      = {1.0.0},
   date         = {2026-12-08},
   publisher    = {GitHub},
-  url          = {https://github.com/SheVyY/t1d-cz-data},
-  urldate      = {2026-12-08},
-  note         = {Zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
+  url          = {https://data.sjednickou.cz/},
+  note         = {Zdrojový repozitář: https://github.com/SheVyY/t1d-cz-data. Zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 ```
 
