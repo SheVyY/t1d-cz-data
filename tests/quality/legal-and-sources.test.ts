@@ -11,6 +11,7 @@ import {
   findUnlinkedStatuteCitations,
   isRetryableHttpStatus,
   renderVerifyWarningsIssue,
+  resolveVerifyUrl,
   safeReadBoundedText,
   stripHtml,
   validateEsbirkaResponse,
@@ -61,6 +62,9 @@ test("every legal citation across reader docs is hyperlinked and registered in l
 
   for (const s of manifest.statutes) {
     assert.match(s.url, /^https:\/\/(?:e-sbirka\.gov\.cz\/sb\/|eur-lex\.europa\.eu\/eli\/)/);
+    if (s.verifyUrl) {
+      assertVerifierUrl(s.verifyUrl);
+    }
     assert.ok(
       s.requiredContentPatterns.length >= 1,
       `statute ${s.id} must define >= 1 content truth pattern`
@@ -72,6 +76,15 @@ test("every legal citation across reader docs is hyperlinked and registered in l
       );
     }
   }
+
+  const gdpr = manifest.statutes.find((s) => s.id === "eu-gdpr-2016-679");
+  assert.ok(gdpr?.verifyUrl, "GDPR entry must define an official EU CELLAR verifyUrl");
+  assert.equal(new URL(gdpr.verifyUrl).hostname, "publications.europa.eu");
+  assert.equal(resolveVerifyUrl(gdpr), gdpr.verifyUrl);
+  assert.equal(
+    resolveVerifyUrl({ url: "https://e-sbirka.gov.cz/sb/2025/288" }),
+    "https://e-sbirka.gov.cz/sb/2025/288"
+  );
 
   const unlinked: string[] = [];
   const unregisteredUrls: string[] = [];
