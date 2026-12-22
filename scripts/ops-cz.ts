@@ -304,7 +304,7 @@ async function main(): Promise<number> {
   const logFile = path.join(logDir, `${now.toISOString().replaceAll(":", "-")}.log`);
   const log = createWriteStream(logFile);
   steps.attach(log);
-  const unlock = await acquireLock(path.join(root, ".local", "ops-cz.lock"));
+  const releaseLock = await acquireLock(path.join(root, ".local", "ops-cz.lock"));
   try {
     await preflight(root);
     const state = await sh("gh", ["variable", "get", OPS_STATE_VAR, "--repo", REPO], root);
@@ -346,7 +346,7 @@ async function main(): Promise<number> {
     note(`Hotovo. Plná obnova za ${next.lastFull ?? "žádný měsíc"}.`);
     return 0;
   } finally {
-    await unlock();
+    await releaseLock();
     await pruneLogs(logDir);
     log.end();
   }
