@@ -37,7 +37,7 @@ export const CDS_NETWORK_PAGES: readonly CdsPageSpec[] = [
   {
     id: "education",
     url: "https://www.diab.cz/edukacni-pracoviste/",
-    expectedCardCount: 47,
+    expectedCardCount: 48,
     verifiedAt: CDS_NETWORKS_VERIFIED_AT,
     labelCs: "Edukační pracoviště ČDS",
   },
@@ -142,7 +142,7 @@ export const CDS_SPECIALIZED_RECORDS: readonly string[] = [
   "pod-44|podiatry|CZ031|CZ0311|124907|26068877|I|",
   "pod-45|podiatry|CZ064|CZ0644|131924|00390780|I|",
 
-  // 2. Education (47 cards; edu-31 duplicates edu-03 -> 46 distinct workplaces)
+  // 2. Education (48 cards; edu-31 duplicates edu-03, edu-48 duplicates edu-33 -> 46 distinct workplaces)
   "edu-01|education|CZ010|CZ0100|123277|00064203|I|",
   "edu-02|education|CZ071|CZ0715|246808|08999970|IP|",
   "edu-03|education|CZ063|CZ0632|154093|00090638|I|",
@@ -190,6 +190,7 @@ export const CDS_SPECIALIZED_RECORDS: readonly string[] = [
   "edu-45|education|CZ071|CZ0713|140919|27797660|I|",
   "edu-46|education|CZ010|CZ0100|121119|00023761|I|",
   "edu-47|education|CZ032|CZ0323|164961|00669806|IP|",
+  "edu-48|education|CZ031|CZ0311|246589|21683956|I|edu-33",
 
   // 3. Psychology (30 cards; psy-25 duplicates psy-08 -> 29 distinct workplaces, 7 paediatric)
   "psy-01|psychology|CZ052|CZ0521|||-|",
