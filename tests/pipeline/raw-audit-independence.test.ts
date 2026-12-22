@@ -22,6 +22,31 @@ test("raw audits import nothing from src/", async () => {
   }
 });
 
+const CELLS = path.join(ROOT, "scripts", "audit-cells");
+
+test("the cell audit takes only editorial lists from src/, through shared-rules.ts", async () => {
+  for (const file of (await readdir(CELLS)).filter((f) => f.endsWith(".py"))) {
+    const text = await readFile(path.join(CELLS, file), "utf8");
+    assert.doesNotMatch(text, /\bsrc\//, `${file} must not read src/`);
+  }
+});
+
+test("the cell audit names every published table", async () => {
+  const files = (await readdir(CELLS)).filter((f) => f.endsWith(".py"));
+  const code = (await Promise.all(files.map((f) => readFile(path.join(CELLS, f), "utf8")))).join(
+    ""
+  );
+  const tables = (await readdir(path.join(ROOT, "data", "processed")))
+    .filter((f) => /^(t1d|sukl|vzp)-.*\.csv$/.test(f)) // codebook and codelists hold no figures
+    .map((f) => f.slice(0, -".csv".length));
+  assert.ok(tables.length >= 48);
+  assert.deepEqual(
+    tables.filter((t) => !code.includes(`"${t}"`)),
+    [],
+    "add a check for the new table to scripts/audit-cells/"
+  );
+});
+
 test("parseCsvRow keeps commas inside quotes and unescapes doubled quotes", () => {
   assert.deepEqual(parseCsvRow('1,"Praha, hl. m.","a ""b"""'), ["1", "Praha, hl. m.", 'a "b"']);
   assert.deepEqual(parseCsvRow("a,,b,"), ["a", "", "b", ""]);

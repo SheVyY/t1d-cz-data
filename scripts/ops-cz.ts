@@ -1,7 +1,7 @@
 // `pnpm ops:cz`: the data refresh from a Czech network, because ÚZIS answers nothing else
 // (src/cz-only-hosts.ts). It does what refresh-data.yml would do on GitHub, in its own worktree so a
 // person's checkout stays untouched, then opens the data PR, checks the ÚZIS facts and reports back.
-// Any computer in Czechia with node, pnpm, git and a `gh` login with push rights can run it.
+// Any computer in Czechia with node, pnpm, uv, git and a `gh` login with push rights can run it.
 // Usage: pnpm ops:cz [--full] [--dry-run [--ref <branch>]]
 //   --full     re-read every source, as a person's force_refresh on GitHub does
 //   --dry-run  build and check, but push, report and record nothing; --ref tests a branch's code
@@ -65,6 +65,12 @@ async function preflight(root: string) {
   } catch (err) {
     throw new Error(
       `ÚZIS z této sítě neodpovídá (${err instanceof Error ? err.message : err}). Běh potřebuje připojení v Česku.`
+    );
+  }
+  const uv = await sh("uv", ["--version"], root).catch(() => null);
+  if (uv?.code !== 0) {
+    throw new Error(
+      "Chybí uv, bez něj nejde přepočítat data nezávisle. Nainstalovat: brew install uv"
     );
   }
   const push = await sh("gh", ["api", `repos/${REPO}`, "--jq", ".permissions.push"], root);
@@ -228,6 +234,10 @@ async function refresh(root: string, wt: string, full: boolean, findings: OpsFin
     await must(gate, "pnpm", ["check-types"], wt);
     await must(gate, "pnpm", ["exec", "prettier", "--check", "."], wt);
   });
+  // A second implementation must agree on every number before a person sees the PR.
+  await step("Nezávisle přepočítat každé číslo", () =>
+    must("Nezávisle přepočítat každé číslo", "pnpm", ["audit:cells", "--self-test"], wt)
+  );
   const parity = await step("Ověřit čísla v ručních textech", () =>
     sh("node", ["--test", ...PARITY_TESTS], wt)
   );
@@ -334,7 +344,8 @@ async function main(): Promise<number> {
     const next = nextRunState(prev, {
       now,
       full,
-      refreshed,
+      // Data left unpushed beside a person's commit must not count as this month's refresh.
+      refreshed: refreshed && !findings.keptBranch,
       runner: process.env.OPS_CZ_RUNNER ?? "local",
     });
     await must(

@@ -8,6 +8,8 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **Nezávislý přepočet každého čísla:** `pnpm audit:cells` přepočítá všech 48 tabulek ze surových souborů v Pythonu a DuckDB. Sloupec nebo zdrojový řádek, který nikdo nekontroluje, je chyba. `--self-test` pokazí hodnotu v každém sloupci a ověří, že to kontrola pozná. `pnpm ops:cz` bez ní datové PR neotevře.
+- **Hlídání budoucích znění předpisů:** `pnpm verify:sources` čte i schválená znění, která teprve začnou platit, a hlásí změnu citovaných ustanovení předem. Datum znění, které v e-Sbírce neexistuje, je chyba (opraveno u vyhlášky 372/2011 Sb.).
 - **List „Co hradí pojišťovna“ k tisku:** druhý list obou Excel sešitů shrnuje pro každý typ pomůcky počet výrobků bez doplatku, rozpětí doplatku a úhrady, kdo předepisuje, schválení revizním lékařem a množstevní limit. Nahoře je datum číselníku VZP a upozornění, že jde o neoficiální přehled bez záruky. List se tiskne na šířku a všechny sloupce se vejdou na stránku. Texty bere z `docs/coverage-logic.mjs`, hlídá to `tests/standards/xlsx-coverage-sheet.test.ts`.
 - **Stejný přehled na webu:** stránky Pomůcky a Devices mají nad katalogem rozbalovací přehled „Co hradí pojišťovna“ se stejnými čísly a upozorněním (`docs/coverage-view.mjs`). Na telefonu ve dvou sloupcích, bez vodorovného posouvání.
 - **SMR úmrtnosti přísné kohorty (Issue #13):** tabulka `t1d-ndr-mortality-smr` porovnává úmrtnost kohorty z `NR-18-01` s úmrtnostními tabulkami ČSÚ `OBY04BCR` nepřímou standardizací.
