@@ -61,3 +61,15 @@ export function mergeFetchResults(o: {
   for (const { key, entry } of o.done) files[key] = entry;
   return files;
 }
+
+/**
+ * The earlier entry for each key: the manifest's, else main's provenance. Why: a raw folder that
+ * outlived its manifest made a pinned archive skip the network with no `Last-Modified`, and the
+ * provenance check failed (22. 12. 2026). safe-fetch reuses an entry only when the file's SHA-256 matches it.
+ */
+export function previousEntries(
+  manifest: Record<string, ManifestEntry> | undefined,
+  provenance: Record<string, ManifestEntry> | undefined
+): Record<string, ManifestEntry> {
+  return { ...provenance, ...manifest };
+}

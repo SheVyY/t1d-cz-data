@@ -19,6 +19,7 @@ import { hostnameOf, runByHost } from "../src/host-queue.ts";
 import {
   clearFetchMarkers,
   mergeFetchResults,
+  previousEntries,
   writeFetchMarker,
   type FetchedEntry,
 } from "../src/partial-manifest.ts";
@@ -66,6 +67,8 @@ async function main() {
   const provJson = await readManifestIfExists<{ sources?: Record<string, { finalUrl?: string }> }>(
     PROVENANCE_PATH
   );
+  const provFiles = RawManifestSchema.shape.files.safeParse(provJson?.sources);
+  const earlier = previousEntries(prev?.files, provFiles.success ? provFiles.data : undefined);
   const knownVzpVersion = Math.max(
     extractVzpVersion(prev?.files["vzp-pzt-poukaz"]?.finalUrl ?? "") ?? 0,
     extractVzpVersion(provJson?.sources?.["vzp-pzt-poukaz"]?.finalUrl ?? "") ?? 0
@@ -209,7 +212,7 @@ async function main() {
           ttlHoursOverride: closedSukl ? CLOSED_SUKL_YEAR_TTL_HOURS : undefined,
           timeoutMs: src.downloadTimeoutMs,
           expectedSha256: src.sha256,
-          previous: prev?.files[target.key],
+          previous: earlier[target.key],
         })
       );
     } catch (err) {
