@@ -126,6 +126,17 @@ test("renderWatchIssue is null when all is known and lists each finding with a c
     vzpYear: 2030,
   });
   assert.ok(onlyVzp && !onlyVzp.includes("## Zdroj") && onlyVzp.includes("vzp-pzt-2030"));
+  // On GitHub a change waits for the Czech run, not for a dead server: the checklist says so.
+  const czech = renderWatchIssue({
+    problems: [],
+    waiting: ["`sukl-dlp`: čeká"],
+    overdue: [],
+    revised: [],
+    unknown: [],
+    vzpYear: null,
+    waitingFor: "czech-run",
+  });
+  assert.ok(czech?.includes("`pnpm ops:cz`") && !czech.includes("kontaktovat správce"));
 });
 
 test("archive-watch.json parses and names only files on the ÚZIS data portal", () => {

@@ -1,0 +1,211 @@
+// The split between GitHub and the run from a Czech network. Why: since 11. 12. 2026 ÚZIS answers
+// only Czech networks, so GitHub must never ask it and `pnpm ops:cz` must do its part (#75, #94, #133).
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { CZ_ONLY_HOSTS, hostScope, inScope, unreachableHere } from "../../src/cz-only-hosts.ts";
+import {
+  branchFor,
+  canReplace,
+  monthOf,
+  needsFullRun,
+  nextRunState,
+  OPS_STATE_VAR,
+  OPS_TRAILER,
+  parseOutputs,
+  parseRunState,
+  prBody,
+  REFRESH_OUTPUTS,
+  renderOpsIssue,
+} from "../../src/ops-cz.ts";
+import { acquireLock, createSteps, failLines, StepError, TAIL_CHARS } from "../../src/ops-steps.ts";
+
+const ROOT = path.join(import.meta.dirname, "..", "..");
+const NZIP = "https://www.nzip.cz/data/1768-diabetes";
+const SUKL = "https://opendata.sukl.gov.cz/soubory/x.zip";
+
+test("GitHub never contacts a Czech-only host, a Czech run reaches them all", () => {
+  assert.deepEqual(unreachableHere({ GITHUB_ACTIONS: "true" }), [...CZ_ONLY_HOSTS]);
+  assert.deepEqual(unreachableHere({}), []);
+  const github = hostScope({ GITHUB_ACTIONS: "true" }, "ONLY");
+  assert.equal(inScope(NZIP, github), false);
+  assert.equal(
+    inScope("https://DATANZIS.uzis.gov.cz/data/", github),
+    false,
+    "host case is ignored"
+  );
+  assert.equal(inScope(SUKL, github), true);
+  const czech = hostScope({ ONLY: " www.nzip.cz, ,DATANZIS.uzis.gov.cz " }, "ONLY");
+  assert.deepEqual(czech, { skip: [], only: ["www.nzip.cz", "datanzis.uzis.gov.cz"] });
+  assert.equal(inScope(NZIP, czech), true);
+  assert.equal(inScope(SUKL, czech), false, "a Czech run reports only what GitHub cannot see");
+  assert.equal(inScope(SUKL, hostScope({}, "ONLY")), true, "no list means every host");
+});
+
+test("every Czech-only host is a catalogue or fact host, so the list cannot go stale unnoticed", async () => {
+  const sources = JSON.parse(await readFile(path.join(ROOT, "sources.json"), "utf8")) as {
+    sources: { url: string }[];
+  };
+  const facts = JSON.parse(await readFile(path.join(ROOT, "legal-and-facts.json"), "utf8")) as {
+    externalFacts: { url: string }[];
+  };
+  const hosts = new Set(
+    [...sources.sources, ...facts.externalFacts].map((s) => new URL(s.url).hostname)
+  );
+  for (const host of CZ_ONLY_HOSTS) assert.ok(hosts.has(host), `${host} is used`);
+});
+
+test("the run state counts a month only when a full refresh rebuilt the data", () => {
+  const now = new Date("2026-12-22T07:40:00Z");
+  assert.equal(monthOf(now), "2026-12");
+  assert.equal(parseRunState(undefined), null);
+  assert.equal(parseRunState("not json"), null);
+  assert.equal(parseRunState('{"lastRun":"x","lastFull":null,"runner":"mac"}'), null);
+  assert.equal(needsFullRun(null, now), true, "no state means a full run");
+  const first = nextRunState(null, { now, full: true, refreshed: false, runner: "mac" });
+  assert.deepEqual(first, { lastRun: now.toISOString(), lastFull: null, runner: "mac" });
+  const done = nextRunState(first, { now, full: true, refreshed: true, runner: "" });
+  assert.equal(done.lastFull, "2026-12");
+  assert.equal(done.runner, "local", "an empty label falls back");
+  assert.deepEqual(parseRunState(JSON.stringify(done)), done, "the stored text reads back");
+  assert.equal(needsFullRun(done, now), false);
+  assert.equal(needsFullRun(done, new Date("2027-01-01T00:10:00Z")), true, "a new month");
+  const later = nextRunState(done, { now, full: false, refreshed: true, runner: "x".repeat(60) });
+  assert.equal(later.lastFull, "2026-12", "a change-only run keeps the month");
+  assert.equal(later.runner.length, 40);
+});
+
+test("the run writes its own branch and never overwrites a person's commit", () => {
+  assert.equal(branchFor(new Date("2026-12-22T07:40:09Z")), "data/refresh-2026-12-22-0740-cz");
+  assert.equal(canReplace([`data: x\n\n${OPS_TRAILER}`]), true);
+  assert.equal(canReplace([`data: x\n\n${OPS_TRAILER}`, "fix: ruční oprava textu"]), false);
+  assert.equal(canReplace([]), false, "an empty branch is not the run's");
+  assert.deepEqual(parseOutputs("changed=true\nrefresh_mode=run\n\nbroken\nids=a=b\n"), {
+    changed: "true",
+    refresh_mode: "run",
+    ids: "a=b",
+  });
+});
+
+test("the data PR text names drifted hand-written numbers like the GitHub refresh does", () => {
+  assert.equal(prBody("Souhrn", null), "Souhrn");
+  assert.match(prBody("  ", null), /z české sítě/);
+  const drifted = prBody("Souhrn", "ok line\n✖ narrative `README` drift\nexpected 5 ~~~~\n");
+  assert.match(drifted, /koncept \(Draft\)/);
+  assert.match(drifted, /✖ narrative README drift\nexpected 5 ----\n~~~~/);
+  assert.doesNotMatch(drifted, /ok line/);
+});
+
+test("the ops issue lists what needs a person and is null when nothing does", () => {
+  assert.equal(renderOpsIssue({}), null);
+  assert.equal(renderOpsIssue({ verify: { failures: [], warnings: null }, watch: null }), null);
+  const body = renderOpsIssue({
+    failure: { step: "Stáhnout změněné zdroje a přepočítat data", tail: "Error ~~~~ end" },
+    keptBranch: "data/refresh-2026-12-22-0740-cz",
+    verify: {
+      failures: ["nzip-nr-18-01 (https://www.nzip.cz/x): HTTP 404"],
+      warnings: "## Novela\n",
+    },
+    watch: "## Neznámý soubor\n",
+  });
+  assert.ok(body);
+  for (const part of [
+    "## Běh selhal: Stáhnout změněné zdroje a přepočítat data",
+    "Error ---- end",
+    "data/refresh-2026-12-22-0740-cz",
+    "- nzip-nr-18-01",
+    "## Novela",
+    "## Neznámý soubor",
+    "zavře samo",
+  ]) {
+    assert.ok(body.includes(part), part);
+  }
+  assert.doesNotMatch(body, /—/, "no em-dash in issue copy");
+});
+
+test("the Czech run commits exactly the files the GitHub refresh uploads and stages", async () => {
+  const refresh = await readFile(
+    path.join(ROOT, ".github", "workflows", "refresh-data.yml"),
+    "utf8"
+  );
+  const staged = /^\s+git add (.+)$/m.exec(refresh)?.[1]?.trim().split(/\s+/);
+  assert.deepEqual(REFRESH_OUTPUTS, staged);
+});
+
+test("the watchdog reads the month of the Czech run from the variable ops:cz writes", async () => {
+  const watchdog = await readFile(path.join(ROOT, ".github", "workflows", "watchdog.yml"), "utf8");
+  assert.match(watchdog, new RegExp(`${OPS_STATE_VAR}: \\$\\{\\{ vars\\.${OPS_STATE_VAR} \\}\\}`));
+  assert.match(watchdog, /jq -r '\.lastFull \/\/ ""'/);
+  assert.match(watchdog, /\$\(date -u \+%Y-%m\)/, "the same UTC month as monthOf");
+  assert.match(watchdog, /pnpm ops:cz/, "the issue says what to run");
+  const pkg = JSON.parse(await readFile(path.join(ROOT, "package.json"), "utf8")) as {
+    scripts: Record<string, string>;
+  };
+  assert.equal(pkg.scripts["ops:cz"], "node scripts/ops-cz.ts");
+});
+
+test("a step logs, times and fails with the end of the command's output", async () => {
+  const printed: string[] = [];
+  const logged: string[] = [];
+  const steps = createSteps((l) => printed.push(l));
+  steps.attach({ write: (c) => logged.push(String(c)) });
+  const ok = await steps.sh(
+    process.execPath,
+    ["-e", "console.log('ven'); console.error('chyba')"],
+    "."
+  );
+  assert.equal(ok.code, 0);
+  assert.match(ok.out, /ven/);
+  assert.match(logged.join(""), /chyba/, "stderr goes to the log too");
+  const value = await steps.step("Krok", async () => 42);
+  assert.equal(value, 42);
+  assert.deepEqual(printed.slice(0, 2), ["▸ Krok", "  hotovo za 0 s"]);
+  await assert.rejects(
+    steps.must(
+      "Pád",
+      process.execPath,
+      ["-e", "console.log('x'.repeat(5000)); process.exit(3)"],
+      "."
+    ),
+    (err: unknown) =>
+      err instanceof StepError && err.step === "Pád" && err.tail.length === TAIL_CHARS
+  );
+  await assert.rejects(
+    steps.step("Obal", async () => {
+      throw new Error("uvnitř");
+    }),
+    (err: unknown) => err instanceof StepError && err.step === "Obal" && err.tail === "uvnitř"
+  );
+  await assert.rejects(
+    steps.step("Venku", () => Promise.reject(new StepError("Uvnitř", "t"))),
+    (err: unknown) => err instanceof StepError && err.step === "Uvnitř",
+    "an inner step keeps its own name"
+  );
+  await assert.rejects(steps.sh("/neexistuje/prikaz", [], "."), "a command that cannot start");
+  assert.deepEqual(failLines("  OK   a\n  FAIL b (u): HTTP 404\nFAIL bez odsazení\n"), [
+    "b (u): HTTP 404",
+  ]);
+});
+
+test("only one run holds the lock, and a dead run's lock is taken over", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "ops-cz-"));
+  const file = path.join(dir, "ops-cz.lock");
+  try {
+    const release = await acquireLock(file);
+    await assert.rejects(acquireLock(file), /už běží/);
+    await release();
+    await writeFile(file, "2147483646");
+    await (
+      await acquireLock(file)
+    )();
+    await writeFile(file, "nesmysl");
+    await (
+      await acquireLock(file)
+    )();
+    await assert.rejects(acquireLock(path.join(dir, "chybí", "x.lock")), /ENOENT/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

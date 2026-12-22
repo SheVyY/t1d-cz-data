@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { RetryAgent } from "undici";
 import { HostBreaker, HostDownError, isConnectionFailure } from "../../src/host-breaker.ts";
-import { refreshMode } from "../../src/probe.ts";
+import { deferNotes, refreshMode } from "../../src/probe.ts";
 import { withDispatcher } from "../../src/retrying-dispatcher.ts";
 
 const coded = (code: string) => Object.assign(new Error(code), { code });
@@ -157,4 +157,37 @@ test("withDispatcher destroys its dispatcher after the work, and after a failure
   );
   assert.ok(kept);
   await refuses(kept);
+});
+
+test("refreshMode never builds on GitHub without the Czech-only hosts, even by hand", () => {
+  // Their files can never be in the Actions cache, so reuse is impossible and a build would fail.
+  const away = ["datanzis.uzis.gov.cz"];
+  const base = { changed: true, full: false, manual: false, down: [] as string[], away };
+  assert.equal(refreshMode(base), "defer");
+  assert.equal(refreshMode({ ...base, changedUp: true, reusable: away }), "defer");
+  assert.equal(refreshMode({ ...base, manual: true, full: true }), "defer");
+  assert.equal(refreshMode({ ...base, changed: false }), "skip");
+  assert.equal(refreshMode({ ...base, away: [] }), "run");
+});
+
+test("deferNotes stay quiet when only the Czech-only split holds the refresh back", () => {
+  assert.deepEqual(deferNotes({ mode: "defer", full: true, down: [] }), []);
+  assert.deepEqual(deferNotes({ mode: "run", full: false, down: [] }), []);
+  assert.match(deferNotes({ mode: "defer", full: true, down: ["a.example"] })[0]!, /Měsíční/);
+  assert.match(deferNotes({ mode: "defer", full: false, down: ["a.example"] })[0]!, /počká/);
+  assert.match(deferNotes({ mode: "stale", full: false, down: ["a.example"] })[0]!, /jeho data/);
+  assert.match(deferNotes({ mode: "stale", full: false, down: ["a", "b"] })[0]!, /a, b: jejich/);
+});
+
+test("HostBreaker reports only the hosts a run is responsible for", async () => {
+  const breaker = new HostBreaker();
+  const dead = () => Promise.reject(coded("ECONNRESET"));
+  for (const url of ["https://a.example/1", "https://b.example/1"]) {
+    await breaker.run(url, dead).catch(() => {});
+  }
+  assert.equal(breaker.problems().length, 2);
+  assert.deepEqual(
+    breaker.problems((host) => host === "b.example"),
+    ["b.example: server neodpověděl, neověřeno 1 adresa"]
+  );
 });

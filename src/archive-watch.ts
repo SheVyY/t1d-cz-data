@@ -82,6 +82,8 @@ export type WatchFindings = {
   revised: readonly string[];
   unknown: readonly string[];
   vzpYear: number | null;
+  /** Why `waiting` waits: a source that does not answer, or the run from a Czech network (`pnpm ops:cz`). */
+  waitingFor?: "source" | "czech-run";
 };
 
 /** Czech issue body with a checklist, or null when there is nothing to do. */
@@ -98,7 +100,9 @@ export function renderWatchIssue(f: WatchFindings): string | null {
     parts.push(
       `## Nová data čekají déle než ${LAG_DAYS} dní`,
       f.waiting.map((line) => `- ${line}`).join("\n"),
-      "Obnova dat čeká, dokud neodpoví zdroje z části Zdroj neodpovídá. Proběhne sama, až odpoví.\n\n- [ ] Pokud výpadek trvá, kontaktovat správce zdroje, který neodpovídá."
+      f.waitingFor === "czech-run"
+        ? "Data ÚZIS jdou stáhnout jen z české sítě, proto data přepočítá běh `pnpm ops:cz` na počítači v Česku.\n\n- [ ] Sloučit otevřené datové PR, nebo spustit `pnpm ops:cz`."
+        : "Obnova dat čeká, dokud neodpoví zdroje z části Zdroj neodpovídá. Proběhne sama, až odpoví.\n\n- [ ] Pokud výpadek trvá, kontaktovat správce zdroje, který neodpovídá."
     );
   }
   if (f.overdue.length > 0) {

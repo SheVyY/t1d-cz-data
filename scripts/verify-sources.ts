@@ -1,9 +1,11 @@
 // Live content truth verifier for all cited Czech laws (via official e-sbirka.gov.cz JSON API),
 // EU GDPR (EUR-Lex), and external clinical/institutional fact sources in legal-and-facts.json.
 // Usage: `pnpm verify:sources` (on-demand or scheduled; polite 300ms spacing per request).
+// On GitHub the Czech-only hosts are skipped; `pnpm ops:cz` checks just them via VERIFY_ONLY_HOSTS.
 import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { CDS_NETWORK_PAGES, countCdsPageCards } from "../src/cds-networks.ts";
+import { hostScope, inScope } from "../src/cz-only-hosts.ts";
 import {
   renderVerifyWarningsIssue,
   resolveVerifyUrl,
@@ -22,6 +24,7 @@ import { USER_AGENT } from "../src/safe-fetch.ts";
 const ROOT = process.cwd();
 const MANIFEST_PATH = path.join(ROOT, "legal-and-facts.json");
 const WARNINGS_PATH = path.join(ROOT, VERIFY_WARNINGS_PATH);
+const SCOPE = hostScope(process.env, "VERIFY_ONLY_HOSTS");
 const ESBIRKA_API_BASE = "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/";
 
 async function sleep(ms: number) {
@@ -92,10 +95,20 @@ async function main() {
   );
 
   let failures = 0;
+  let skipped = 0;
   const warningItems: VerifyWarning[] = [];
+  // Out of scope: a Czech-only host on GitHub, or anything else when ops:cz names its hosts.
+  const outOfScope = (id: string, url: string) => {
+    if (inScope(url, SCOPE)) return false;
+    skipped += 1;
+    if (SCOPE.only.length === 0)
+      console.log(`  SKIP ${id}: dostupné jen z české sítě (pnpm ops:cz)`);
+    return true;
+  };
 
   console.log("=== 1. Právní předpisy (e-sbirka.cz JSON API & EUR-Lex) ===");
   for (const statute of manifest.statutes) {
+    if (outOfScope(statute.id, statute.url)) continue;
     try {
       const result = statute.eSbirkaPath
         ? await verifyEsbirkaStatute(statute)
@@ -127,6 +140,7 @@ async function main() {
 
   console.log("\n=== 2. Externí faktické zdroje (HTTP 200 + obsahová shoda) ===");
   for (const fact of manifest.externalFacts) {
+    if (outOfScope(fact.id, resolveVerifyUrl(fact))) continue;
     try {
       const result = await verifyHtmlSource(fact);
       if (result.ok) {
@@ -150,6 +164,7 @@ async function main() {
 
   console.log("\n=== 3. Počty pracovišť v 5 specializovaných sítích ČDS (diab.cz) ===");
   for (const page of CDS_NETWORK_PAGES) {
+    if (outOfScope(`cds:${page.id}`, page.url)) continue;
     try {
       const { status, body } = await fetchBoundedText(page.url, "*/*");
       if (status < 200 || status >= 300) {
@@ -192,7 +207,7 @@ async function main() {
   }
 
   console.log(
-    `\n[verify:sources] Hotovo: ${failures} selhání, ${warningItems.length} upozornění na novější novelu či neověřený zdroj.`
+    `\n[verify:sources] Hotovo: ${failures} selhání, ${warningItems.length} upozornění na novější novelu či neověřený zdroj, ${skipped} mimo rozsah tohoto běhu.`
   );
   if (failures > 0) {
     process.exitCode = 1;

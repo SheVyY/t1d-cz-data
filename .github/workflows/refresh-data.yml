@@ -10,6 +10,8 @@ on:
     # Když některý server neodpovídá, obnova počká na další kontrolu (refresh_mode z probe). Výjimka
     # je režim stale: soubory toho serveru jsou v cache a sedí s main, pak obnova poběží bez něj.
     # Když to ověřit nejde, běh skončí stejně klidně jako odložený: bez chyby a bez issue o selhání.
+    # ÚZIS odpovídá jen z české sítě (src/cz-only-hosts.ts): tady se jeho servery neptáme a přepočet
+    # dat dělá `pnpm ops:cz` na počítači v Česku. Tahle kontrola hlídá ostatní zdroje a čekající změny.
     # Minuty mimo celou hodinu: GitHub plány na celou hodinu často odkládá o mnoho hodin.
     - cron: "17 */6 * * *"
     # Měsíční plná obnova (~40 minut, hlavně roční soubory SÚKL): pojistka pro zdroj, který opraví

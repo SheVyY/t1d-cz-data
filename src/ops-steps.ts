@@ -1,0 +1,114 @@
+// Command steps for scripts/ops-cz.ts. Each step is named, timed and logged, and fails with the end of
+// its output, so the issue shows why a run stopped. Why in src: the runner logic is tested like the rest.
+import { spawn } from "node:child_process";
+import { open, readFile, rm } from "node:fs/promises";
+
+/** How much output an issue shows: enough for a stack trace, short enough to read. */
+export const TAIL_CHARS = 4000;
+
+/** A failed step with the end of its output. */
+export class StepError extends Error {
+  readonly step: string;
+  readonly tail: string;
+  constructor(step: string, tail: string) {
+    super(step);
+    this.step = step;
+    this.tail = tail;
+  }
+}
+
+export type Result = { code: number; out: string };
+type Sink = { write(chunk: string | Buffer): unknown };
+
+/** Runs commands into one log; `attach` sets the log once the run knows where it goes. */
+export function createSteps(print: (line: string) => void = console.log) {
+  let sink: Sink | null = null;
+  const note = (line: string) => {
+    print(line);
+    sink?.write(`${line}\n`);
+  };
+
+  /** Runs a command and keeps its output. Never throws on an exit code, only when it cannot start. */
+  const sh = (
+    cmd: string,
+    args: readonly string[],
+    cwd: string,
+    env: Record<string, string> = {}
+  ) =>
+    new Promise<Result>((resolve, reject) => {
+      const child = spawn(cmd, args, { cwd, env: { ...process.env, ...env } });
+      let out = "";
+      const take = (chunk: Buffer) => {
+        out += chunk.toString();
+        sink?.write(chunk);
+      };
+      child.stdout.on("data", take);
+      child.stderr.on("data", take);
+      child.on("error", reject);
+      child.on("close", (code) => resolve({ code: code ?? 1, out }));
+    });
+
+  /** Like `sh`, but a non-zero exit fails `step` with the end of the output. */
+  const must = async (
+    step: string,
+    cmd: string,
+    args: readonly string[],
+    cwd: string,
+    env: Record<string, string> = {}
+  ) => {
+    const r = await sh(cmd, args, cwd, env);
+    if (r.code !== 0) throw new StepError(step, r.out.slice(-TAIL_CHARS));
+    return r.out;
+  };
+
+  /** Names and times a step; any other error becomes a StepError the issue can show. */
+  const step = async <T>(name: string, fn: () => Promise<T>): Promise<T> => {
+    const started = Date.now();
+    note(`▸ ${name}`);
+    try {
+      const value = await fn();
+      note(`  hotovo za ${Math.round((Date.now() - started) / 1000)} s`);
+      return value;
+    } catch (err) {
+      if (err instanceof StepError) throw err;
+      throw new StepError(name, err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  return { note, sh, must, step, attach: (s: Sink) => void (sink = s) };
+}
+
+/** One run at a time. A lock left by a process that no longer exists is taken over. */
+export async function acquireLock(file: string): Promise<() => Promise<void>> {
+  try {
+    const handle = await open(file, "wx");
+    await handle.writeFile(String(process.pid));
+    await handle.close();
+    return () => rm(file, { force: true });
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "EEXIST") throw err;
+    const pid = Number(await readFile(file, "utf8"));
+    if (!Number.isInteger(pid) || pid <= 0 || !alive(pid)) {
+      await rm(file, { force: true });
+      return acquireLock(file);
+    }
+    throw new Error(`ops:cz už běží (proces ${pid}).`);
+  }
+}
+
+function alive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    // EPERM: the process exists but belongs to another user.
+    return (err as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+/** The FAIL lines of `verify-sources.ts`, without the marker. */
+export const failLines = (out: string): string[] =>
+  out
+    .split("\n")
+    .filter((l) => /^\s+FAIL /.test(l))
+    .map((l) => l.trim().replace(/^FAIL /, ""));

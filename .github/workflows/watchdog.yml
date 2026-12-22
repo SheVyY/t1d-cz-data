@@ -30,6 +30,8 @@ jobs:
           TITLE: "[watchdog]: Automatická kontrola zdrojů neběží"
           # Both must match refresh-data.yml (tests/pipeline/workflow-alerts.test.ts).
           FULL_TITLE: "Plná obnova dat"
+          # Written by `pnpm ops:cz` (src/ops-cz.ts OPS_STATE_VAR): ÚZIS answers only from Czechia.
+          CZ_RUN_STATE: ${{ vars.CZ_RUN_STATE }}
           REFRESH_STEP: "Stáhnout změněné zdroje a přepočítat data"
         run: |
           set -euo pipefail
@@ -59,10 +61,15 @@ jobs:
 
           # The monthly full refresh is the safety net for a file corrected without new headers. It
           # counts only if its download step succeeded: a deferred or failed run did not refresh.
+          # Since ÚZIS answers only from Czechia, `pnpm ops:cz` does it and records the month in
+          # CZ_RUN_STATE; a GitHub run still counts if ÚZIS opens up again. From the 4th: the run
+          # needs a computer in Czechia that is switched on, so the first days of a month are spared.
           # The month is named, never a day count, so the issue text stays the same all month.
-          if [ "$(date -u +%-d)" -ge 2 ]; then
+          if [ "$(date -u +%-d)" -ge 4 ]; then
             FULL_OK=""
-            for RUN in $(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/refresh-data.yml/runs" \
+            CZ_FULL=$(printf '%s' "${CZ_RUN_STATE:-}" | jq -r '.lastFull // ""' 2>/dev/null || true)
+            if [ "$CZ_FULL" = "$(date -u +%Y-%m)" ]; then FULL_OK=yes; fi
+            [ -n "$FULL_OK" ] || for RUN in $(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/refresh-data.yml/runs" \
               -f created=">=$(date -u +%Y-%m-01)" -F per_page=100 --paginate \
               --jq '.workflow_runs[] | select(.display_title == env.FULL_TITLE) | .id'); do
               STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" \
@@ -70,7 +77,7 @@ jobs:
               if [ "$STEP" = "success" ]; then FULL_OK=yes; break; fi
             done
             if [ -z "$FULL_OK" ]; then
-              PROBLEMS="${PROBLEMS}- Měsíční plná obnova dat za $(date -u +%-m/%Y) zatím neproběhla. Až zdroje odpovídají, spustit ji ručně: Actions, Kontrola a aktualizace dat ÚZIS a VZP, Run workflow, force_refresh."$'\n'
+              PROBLEMS="${PROBLEMS}- Měsíční plná obnova dat za $(date -u +%-m/%Y) zatím neproběhla. Spustit ji na počítači v Česku: \`pnpm ops:cz\`. Data ÚZIS jdou stáhnout jen z české sítě."$'\n'
             fi
           fi
 
