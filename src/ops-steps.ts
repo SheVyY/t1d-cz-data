@@ -17,6 +17,25 @@ export class StepError extends Error {
   }
 }
 
+/** Longest line kept from a failed test: an assertion can print a whole XML file. */
+const LINE_CHARS = 300;
+
+/**
+ * What an issue shows from a failed command: with `node --test`, each failed test and its message,
+ * otherwise the end of the output. Why: the end of a test run is one long assertion value (22. 12. 2026).
+ */
+export function failureTail(out: string): string {
+  const at = out.lastIndexOf("✖ failing tests:");
+  if (at < 0) return out.slice(-TAIL_CHARS);
+  const keep = /^(test at |✖ |\s*(AssertionError|Error|TypeError)\b)/;
+  const lines = out
+    .slice(at)
+    .split("\n")
+    .filter((line) => keep.test(line))
+    .map((line) => (line.length > LINE_CHARS ? `${line.slice(0, LINE_CHARS)}…` : line));
+  return lines.join("\n").slice(0, TAIL_CHARS);
+}
+
 export type Result = { code: number; out: string };
 type Sink = { write(chunk: string | Buffer): unknown };
 
@@ -57,7 +76,7 @@ export function createSteps(print: (line: string) => void = console.log) {
     env: Record<string, string> = {}
   ) => {
     const r = await sh(cmd, args, cwd, env);
-    if (r.code !== 0) throw new StepError(step, r.out.slice(-TAIL_CHARS));
+    if (r.code !== 0) throw new StepError(step, failureTail(r.out));
     return r.out;
   };
 

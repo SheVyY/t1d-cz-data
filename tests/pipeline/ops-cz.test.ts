@@ -20,7 +20,14 @@ import {
   REFRESH_OUTPUTS,
   renderOpsIssue,
 } from "../../src/ops-cz.ts";
-import { acquireLock, createSteps, failLines, StepError, TAIL_CHARS } from "../../src/ops-steps.ts";
+import {
+  acquireLock,
+  createSteps,
+  failLines,
+  failureTail,
+  StepError,
+  TAIL_CHARS,
+} from "../../src/ops-steps.ts";
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 const NZIP = "https://www.nzip.cz/data/1768-diabetes";
@@ -184,6 +191,21 @@ test("a step logs, times and fails with the end of the command's output", async 
     "an inner step keeps its own name"
   );
   await assert.rejects(steps.sh("/neexistuje/prikaz", [], "."), "a command that cannot start");
+  const run = [
+    "✔ ostatní (1ms)",
+    "✖ failing tests:",
+    "",
+    "test at tests/a.test.ts:3:1",
+    "✖ Excel nese formáty (2ms)",
+    `  AssertionError [ERR_ASSERTION]: chybí formát ${"<x/>".repeat(200)}`,
+    "    actual: '<styleSheet>'",
+    "    at TestContext (file.ts:1:1)",
+  ].join("\n");
+  const digest = failureTail(run);
+  assert.match(digest, /^✖ failing tests:\ntest at tests\/a\.test\.ts:3:1\n✖ Excel nese formáty/);
+  assert.doesNotMatch(digest, /actual:|TestContext/);
+  assert.ok(digest.split("\n").every((l) => l.length <= 301));
+  assert.equal(failureTail("x".repeat(5000)).length, TAIL_CHARS);
   assert.deepEqual(failLines("  OK   a\n  FAIL b (u): HTTP 404\nFAIL bez odsazení\n"), [
     "b (u): HTTP 404",
   ]);
