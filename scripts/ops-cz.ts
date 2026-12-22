@@ -102,6 +102,8 @@ async function prepareWorktree(root: string, wt: string) {
     await must(s, "git", ["checkout", "--detach", "--force", REF], wt);
     await must(s, "git", ["clean", "-fd"], wt);
   }
+  // Ignored by git, so a fresh checkout lacks it, and the first probe writes its output there.
+  await mkdir(path.join(wt, ".local"), { recursive: true });
   await must("Nainstalovat závislosti", "pnpm", ["install", "--frozen-lockfile"], wt);
 }
 
