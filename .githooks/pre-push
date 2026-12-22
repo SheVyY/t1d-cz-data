@@ -14,6 +14,8 @@ while read -r _local_ref _local_sha remote_ref _remote_sha; do
   fi
 done
 
+# git hands hooks GIT_DIR of this repo. A test that makes a scratch repo would then commit here.
+unset $(git rev-parse --local-env-vars)
 pnpm validate:quiet
 
 # These are Go and Python tools, not npm packages, so they run only when installed. CI always runs them.

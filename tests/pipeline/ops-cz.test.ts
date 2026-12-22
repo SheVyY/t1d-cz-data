@@ -157,10 +157,18 @@ test("the Czech run commits exactly the files the GitHub refresh uploads and sta
 
 test("a real amended commit is told apart from the run's own", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "ops-cz-git-"));
+  // Inside a git hook GIT_DIR points at this repository; the scratch commits must never land there.
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_"))
+  );
   const git = (...args: string[]) => {
     const id = ["-c", "user.name=t", "-c", "user.email=t@example.invalid"];
     const off = ["-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"];
-    return execFileSync("git", [...id, ...off, ...args], { cwd: dir, encoding: "utf8" });
+    return execFileSync("git", [...id, ...off, ...args], {
+      cwd: dir,
+      env,
+      encoding: "utf8",
+    });
   };
   const history = () => git("log", `--format=${HISTORY_FORMAT}`);
   try {
