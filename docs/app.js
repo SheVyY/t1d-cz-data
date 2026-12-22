@@ -52,6 +52,7 @@ import {
   formatDaysCount,
   formatExactDistrictPct,
   formatVzpChangelogEntry,
+  withEditionDates,
   formatVzpLimitOrTerm,
   formatVzpTableDisplay,
   getCgmIndicationOptions,
@@ -2734,19 +2735,21 @@ if (document.getElementById("vzp-changelog-body")) {
     .then((data) => {
       const tbody = document.getElementById("vzp-changelog-body");
       if (!tbody) return;
-      allVzpChangelogRows = Array.isArray(data.rows) ? data.rows : [];
+      allVzpChangelogRows = withEditionDates(data);
       renderVzpCompare();
       const rows = allVzpChangelogRows.slice(0, 60);
       const headingEl = document.getElementById("vzp-historie-heading");
       if (headingEl && rows.length > 0) {
-        const latestDate = rows[0]?.effective_date || "";
+        // The table shows the newest 60; the heading counts every recorded change.
+        const total = allVzpChangelogRows.length;
+        const latestDate = rows[0]?.edition_date || "";
         const entryPhrase = IS_EN
-          ? `${rows.length} ${rows.length === 1 ? "entry" : "entries"}`
-          : rows.length === 1
+          ? `${total} ${total === 1 ? "entry" : "entries"}`
+          : total === 1
             ? "1 záznam"
-            : rows.length >= 2 && rows.length <= 4
-              ? `${rows.length} záznamy`
-              : `${rows.length} záznamů`;
+            : total >= 2 && total <= 4
+              ? `${total} záznamy`
+              : `${total} záznamů`;
         headingEl.textContent = IS_EN
           ? `Monthly VZP reimbursement changelog (${entryPhrase}${latestDate ? `, latest ${latestDate}` : ""})`
           : `Historie měsíčních změn úhrad VZP (${entryPhrase}${latestDate ? `, nejnovější ${latestDate}` : ""})`;

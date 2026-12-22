@@ -598,6 +598,23 @@ const VZP_CHANGELOG_CATEGORY_EN = {
 };
 
 /**
+ * Adds the date each change took effect. Why not the row's `effective_date`: that is the item's own
+ * validity date in the codebook, often years older than the edition that changed its price.
+ */
+export function withEditionDates(changelog) {
+  const dates = new Map(
+    (Array.isArray(changelog?.editions) ? changelog.editions : []).map((e) => [
+      e.version,
+      e.effective_date,
+    ])
+  );
+  return (Array.isArray(changelog?.rows) ? changelog.rows : []).map((row) => ({
+    ...row,
+    edition_date: dates.get(row.current_version) ?? "",
+  }));
+}
+
+/**
  * Formats one row from `vzp-reimbursement-changelog.json` into plain display cells
  * for the collapsible history table in `docs/index.html` and `docs/en/index.html` (#160).
  */
@@ -616,7 +633,7 @@ export function formatVzpChangelogEntry(row, locale = "cs") {
         : "-";
   return {
     versionRange,
-    effectiveDate: row.effective_date || "-",
+    effectiveDate: (row.edition_date ?? row.effective_date) || "-",
     changeLabel,
     categoryLabel,
     detail,

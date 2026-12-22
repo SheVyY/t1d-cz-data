@@ -1,19 +1,25 @@
 // The split between GitHub and the run from a Czech network. Why: since 11. 12. 2026 ÚZIS answers
 // only Czech networks, so GitHub must never ask it and `pnpm ops:cz` must do its part (#75, #94, #133).
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { CZ_ONLY_HOSTS, hostScope, inScope, unreachableHere } from "../../src/cz-only-hosts.ts";
 import {
   branchFor,
   canReplace,
+  HISTORY_FORMAT,
+  hideHome,
   monthOf,
   needsFullRun,
   nextRunState,
   OPS_STATE_VAR,
   OPS_TRAILER,
+  opsTrailers,
+  PARITY_TESTS,
   parseOutputs,
   parseRunState,
   prBody,
@@ -86,9 +92,17 @@ test("the run state counts a month only when a full refresh rebuilt the data", (
 
 test("the run writes its own branch and never overwrites a person's commit", () => {
   assert.equal(branchFor(new Date("2026-12-22T07:40:09Z")), "data/refresh-2026-12-22-0740-cz");
-  assert.equal(canReplace([`data: x\n\n${OPS_TRAILER}`]), true);
-  assert.equal(canReplace([`data: x\n\n${OPS_TRAILER}`, "fix: ruční oprava textu"]), false);
-  assert.equal(canReplace([]), false, "an empty branch is not the run's");
+  // `git log --format=HISTORY_FORMAT`: tree, message, NUL.
+  const own = `aaa111\ndata: x\n\n${opsTrailers("aaa111")}\n\0\n`;
+  assert.equal(canReplace(own), true);
+  assert.equal(canReplace(`${own}bbb222\nfix: ruční oprava textu\n\0\n`), false);
+  assert.equal(
+    canReplace(`ccc333\ndata: x\n\n${opsTrailers("aaa111")}\n\0\n`),
+    false,
+    "an amended commit keeps the trailers but not the files"
+  );
+  assert.equal(canReplace(`aaa111\ndata: x\n\n${OPS_TRAILER}\n\0\n`), false, "no tree, no proof");
+  assert.equal(canReplace(""), false, "an empty branch is not the run's");
   assert.deepEqual(parseOutputs("changed=true\nrefresh_mode=run\n\nbroken\nids=a=b\n"), {
     changed: "true",
     refresh_mode: "run",
@@ -139,6 +153,57 @@ test("the Czech run commits exactly the files the GitHub refresh uploads and sta
   );
   const staged = /^\s+git add (.+)$/m.exec(refresh)?.[1]?.trim().split(/\s+/);
   assert.deepEqual(REFRESH_OUTPUTS, staged);
+});
+
+test("a real amended commit is told apart from the run's own", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "ops-cz-git-"));
+  const git = (...args: string[]) => {
+    const id = ["-c", "user.name=t", "-c", "user.email=t@example.invalid"];
+    const off = ["-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"];
+    return execFileSync("git", [...id, ...off, ...args], { cwd: dir, encoding: "utf8" });
+  };
+  const history = () => git("log", `--format=${HISTORY_FORMAT}`);
+  try {
+    git("init", "--quiet");
+    await writeFile(path.join(dir, "a.csv"), "1\n");
+    git("add", ".");
+    git("commit", "--quiet", "-m", "data: x", "-m", opsTrailers(git("write-tree").trim()));
+    assert.equal(canReplace(history()), true);
+    await writeFile(path.join(dir, "a.csv"), "2\n");
+    git("commit", "--quiet", "--all", "--amend", "--no-edit");
+    assert.equal(canReplace(history()), false);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("issue and PR texts never show the home folder", () => {
+  assert.equal(hideHome("at /home/jana/repo/a.ts", "/home/jana"), "at ~/repo/a.ts");
+  assert.equal(hideHome("/a/b", "/"), "/a/b", "a root home would rewrite every path");
+  const trace = `✖ expected at ${homedir()}/repo/a.test.ts`;
+  for (const text of [
+    renderOpsIssue({ failure: { step: "Krok", tail: trace } }),
+    prBody("Souhrn", trace),
+    prBody(trace, null),
+  ]) {
+    assert.ok(text?.includes("~/repo/a.test.ts"));
+    assert.ok(!text?.includes(homedir()));
+  }
+});
+
+test("both runs treat the same tests as hand-written numbers, and each of them exists", async () => {
+  const refresh = await readFile(
+    path.join(ROOT, ".github", "workflows", "refresh-data.yml"),
+    "utf8"
+  );
+  const listed = /PARITY_TESTS: >-\n((?:\s+tests\/\S+\n)+)/.exec(refresh)?.[1]?.trim().split(/\s+/);
+  assert.deepEqual(listed, PARITY_TESTS);
+  for (const file of PARITY_TESTS) assert.ok(existsSync(path.join(ROOT, file)), file);
+  // A new chart with quoted numbers gets the same treatment without anyone remembering the list.
+  const facts = (await readdir(path.join(ROOT, "tests", "web"))).filter((f) =>
+    f.endsWith("-facts.test.ts")
+  );
+  for (const file of facts) assert.ok(PARITY_TESTS.includes(`tests/web/${file}`), file);
 });
 
 test("the watchdog reads the month of the Czech run from the variable ops:cz writes", async () => {
@@ -206,6 +271,9 @@ test("a step logs, times and fails with the end of the command's output", async 
   assert.doesNotMatch(digest, /actual:|TestContext/);
   assert.ok(digest.split("\n").every((l) => l.length <= 301));
   assert.equal(failureTail("x".repeat(5000)).length, TAIL_CHARS);
+  const dots =
+    "..X.\n\nFailed tests:\n\n✖ Krátký výpis (1ms)\n  AssertionError: 1 !== 2\n    + actual\n";
+  assert.equal(failureTail(dots), "✖ Krátký výpis (1ms)\n  AssertionError: 1 !== 2");
   assert.deepEqual(failLines("  OK   a\n  FAIL b (u): HTTP 404\nFAIL bez odsazení\n"), [
     "b (u): HTTP 404",
   ]);
@@ -222,6 +290,7 @@ test("only one run holds the lock, and a dead run's lock is taken over", async (
     await (
       await acquireLock(file)
     )();
+    assert.deepEqual(await readdir(dir), [], "nothing is left behind");
     await writeFile(file, "nesmysl");
     await (
       await acquireLock(file)

@@ -194,10 +194,11 @@ def vzp(a, raw):
     rows = a.rows(table)
     editions = json.loads((a.processed / f"{table}.json").read_text())["editions"]
     newest = max(e["version"] for e in editions)
+    compared = {e["version"] for e in editions if e["compared"]}
     for r in rows:
         a.cell(table, "previous_version", r["vzp_code"], r["previous_version"], r["current_version"] - 1)
-        a.cell(table, "current_version", r["vzp_code"], r["current_version"],
-               newest if r["current_version"] == newest else newest - 1)
+        # Older editions stay in the list, so any compared edition is a valid one.
+        a.same(table, "current_version", r["vzp_code"], r["current_version"] in compared, True)
     latest = [r for r in rows if r["current_version"] == newest]
     watched = {r["vzp_code"] for r in latest}
     for kind, codes in (("added", set(now) - set(before)), ("removed", set(before) - set(now))):

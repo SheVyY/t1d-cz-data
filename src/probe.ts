@@ -136,7 +136,7 @@ export async function safeHeadRequest(
 
 /**
  * Reads `FETCH_FORCE` from the refresh workflow:
- * - `all`: every non-pinned source (manual `workflow_dispatch` `force_refresh: true` or `--force`),
+ * - `all`: every non-pinned source (`pnpm ops:cz --full` or `--force`),
  * - `monthly`: scheduled monthly full refresh (#16): forces all non-pinned sources EXCEPT closed
  *   SÚKL eRecept years (`year < currentYear - 1`), which are forced only once per quarter
  *   (Jan/Apr/Jul/Oct) unless explicitly named in the same comma list by the daily HEAD probe,
@@ -173,7 +173,7 @@ export type RefreshMode = "run" | "stale" | "defer" | "skip";
 /**
  * Whether the download runs after the probe. Why defer: with a source down, the refresh got only
  * part of the files, failed and opened a second issue (11. 12. 2026). The change stays unpinned,
- * so the next check after the source answers again runs it. A person's force_refresh always runs.
+ * so the next check after the source answers again runs it.
  *
  * `stale`: a source that answers changed, and every down host serves only fixed files that main
  * already publishes (`reusable`). The refresh then runs without the down hosts if their last
@@ -186,7 +186,6 @@ export type RefreshMode = "run" | "stale" | "defer" | "skip";
 export function refreshMode(o: {
   changed: boolean;
   full: boolean;
-  manual: boolean;
   down: readonly string[];
   /** Whether a source on a host that answers changed. */
   changedUp?: boolean;
@@ -196,7 +195,6 @@ export function refreshMode(o: {
   away?: readonly string[];
 }): RefreshMode {
   const away = o.away ?? [];
-  if (o.manual && away.length === 0) return "run";
   if (!o.changed && !o.full) return "skip";
   if (o.down.length === 0 && away.length === 0) return "run";
   const reusable = o.reusable ?? [];
@@ -219,8 +217,8 @@ export function deferNotes(o: {
   if (o.mode === "defer" && o.down.length > 0) {
     return [
       o.full
-        ? "Měsíční plná obnova se kvůli tomu odložila. Až zdroj odpoví, spustit ji ručně: Actions, Run workflow, force_refresh."
-        : "Obnova dat počká, až zdroj znovu odpoví. Změny se nepromeškají, další kontrola je najde znovu.",
+        ? "Měsíční plná obnova se kvůli tomu odložila. Až zdroj odpoví, spustit na počítači v Česku `pnpm ops:cz`."
+        : "Obnova dat počká, až zdroj znovu odpoví. Změny se nepromeškají: najde je další běh `pnpm ops:cz` na počítači v Česku.",
     ];
   }
   if (o.mode === "stale") {

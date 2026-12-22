@@ -112,10 +112,14 @@ def mortality(a):
         weights = [people.get((year, sex, x), 0) for x in ages]
         return sum(w * risk[(year, sex, x)] for w, x in zip(weights, ages)) / sum(weights)
 
+    # A register year can come out before its life table; the published table waits for both.
+    known = {year for year, _, _ in risk}
     sums = collections.defaultdict(lambda: [0, 0, 0.0])
     for year, sex, age, n, died in a.con.execute("""select y,sx,a0,count(*),count(*) filter(died)
         from n join hist using(pid) where io and fi-fy<=1 and fo is null and y>=2015 and sx in(1,2)
         and (a0=a1 or a0>=85) group by all""").fetchall():
+        if year not in known:
+            continue
         band = "0-39" if age <= 39 else "40-59" if age <= 59 else "60+"
         for b in ("all", band):
             for s in ("all", {1: "male", 2: "female"}[sex]):
@@ -124,6 +128,7 @@ def mortality(a):
                 cell[1] += died
                 cell[2] += n * death_risk(year, sex, age)
     first = a.con.execute("select min(y) from n").fetchone()[0]
+    a.same(table, "year", "all rows", sorted((r["year"], r["age_band"], r["sex"]) for r in a.rows(table)), sorted(sums))
     for r in a.rows(table):
         key = (r["year"], r["age_band"], r["sex"])
         n, died, expected = sums[key]

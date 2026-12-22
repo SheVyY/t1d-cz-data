@@ -102,7 +102,7 @@ export function renderWatchIssue(f: WatchFindings): string | null {
       f.waiting.map((line) => `- ${line}`).join("\n"),
       f.waitingFor === "czech-run"
         ? "Data ÚZIS jdou stáhnout jen z české sítě, proto data přepočítá běh `pnpm ops:cz` na počítači v Česku.\n\n- [ ] Sloučit otevřené datové PR, nebo spustit `pnpm ops:cz`."
-        : "Obnova dat čeká, dokud neodpoví zdroje z části Zdroj neodpovídá. Proběhne sama, až odpoví.\n\n- [ ] Pokud výpadek trvá, kontaktovat správce zdroje, který neodpovídá."
+        : "Obnova dat čeká, dokud neodpoví zdroje z části Zdroj neodpovídá.\n\n- [ ] Až odpoví, spustit na počítači v Česku `pnpm ops:cz`.\n- [ ] Pokud výpadek trvá, kontaktovat správce zdroje, který neodpovídá."
     );
   }
   if (f.overdue.length > 0) {

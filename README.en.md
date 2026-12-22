@@ -249,15 +249,14 @@ pnpm render:charts     # regenerate 28 accessible SVG charts from Vega-Lite spec
 
 Sources change data without notice. The repository notices on its own, but changes nothing without a person.
 
-| When                  | What happens on its own                                                                                                                                   |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Every 6 hours         | A short check asks whether ÚZIS, CZSO, VZP or SÚKL changed anything. If so, it rebuilds the tables and opens a pull request that summarizes what differs. |
-| 1st of the month      | Every live source is downloaded again, in case a source fixed a file in a way the regular check cannot see.                                               |
-| Every Monday          | The cited laws and insurer pages are read again. New wording opens an issue.                                                                              |
-| Every day             | A watchdog confirms the checks and the monthly full refresh really run. If they stop, it opens an issue.                                                  |
-| When something is off | A new file, an unreachable source, an error or a run that did not finish opens an issue. The issue closes itself once everything matches again.           |
+| When                  | What happens on its own                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every 6 hours         | A short check asks whether CZSO, VZP or SÚKL changed anything. It skips ÚZIS, which answers only from a Czech network.                          |
+| Every Monday          | The cited laws and insurer pages are read again. New wording opens an issue.                                                                    |
+| Every day             | A watchdog confirms the checks and the monthly full refresh really run. If they stop, it opens an issue.                                        |
+| When something is off | A new file, an unreachable source, an error or a run that did not finish opens an issue. The issue closes itself once everything matches again. |
 
-**What needs a person:** approving a pull request, deciding about a new file from a source, and rewriting the prevention fund overview of the 7 insurers each January ([steps, in Czech](./data/README.md#lednová-revize)).
+**What needs a person:** running `pnpm ops:cz` on a computer in Czechia at least once a month (it downloads ÚZIS too, rebuilds the tables and opens a pull request), approving a pull request, deciding about a new file from a source, and rewriting the prevention fund overview of the 7 insurers each January ([steps, in Czech](./data/README.md#lednová-revize)).
 
 **If nobody looks after it:** nothing is published on its own. The data stays as of the last check (each source's date is in [`provenance.json`](./data/processed/provenance.json)) and open issues show what is waiting. The sources are public and the code and data carry open licenses, so anyone can take the repository over and run `pnpm refresh`. Details (in Czech) in [`SOURCES.md`, section 4](./SOURCES.md#4-co-se-stane-když-zdroj-změní-data).
 

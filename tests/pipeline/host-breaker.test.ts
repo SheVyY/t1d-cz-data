@@ -90,19 +90,18 @@ test("HostBreaker words the count in Czech for one, a few and many addresses", a
   assert.deepEqual(breaker.down, [], "a higher limit keeps both hosts open");
 });
 
-test("refreshMode runs on change, waits while a source is down and always runs by hand", () => {
-  const base = { changed: false, full: false, manual: false, down: [] as string[] };
+test("refreshMode runs on change, waits while a source is down", () => {
+  const base = { changed: false, full: false, down: [] as string[] };
   assert.equal(refreshMode(base), "skip");
   assert.equal(refreshMode({ ...base, changed: true }), "run");
   assert.equal(refreshMode({ ...base, full: true }), "run");
   assert.equal(refreshMode({ ...base, changed: true, down: ["a.example"] }), "defer");
   assert.equal(refreshMode({ ...base, full: true, down: ["a.example"] }), "defer");
   assert.equal(refreshMode({ ...base, down: ["a.example"] }), "skip", "nothing to refresh");
-  assert.equal(refreshMode({ ...base, manual: true, down: ["a.example"] }), "run");
 });
 
 test("refreshMode reuses a down host's files only when an answering source changed", () => {
-  const base = { changed: true, full: false, manual: false, down: ["a.example"] };
+  const base = { changed: true, full: false, down: ["a.example"] };
   const reusable = ["a.example", "b.example"];
   assert.equal(refreshMode({ ...base, changedUp: true, reusable }), "stale");
   assert.equal(
@@ -126,7 +125,6 @@ test("refreshMode reuses a down host's files only when an answering source chang
     "monthly run"
   );
   assert.equal(refreshMode({ ...base, changedUp: true }), "defer", "no reusable list");
-  assert.equal(refreshMode({ ...base, manual: true, changedUp: true, reusable }), "run");
   assert.equal(refreshMode({ ...base, down: [], changedUp: true, reusable }), "run");
 });
 
@@ -159,13 +157,13 @@ test("withDispatcher destroys its dispatcher after the work, and after a failure
   await refuses(kept);
 });
 
-test("refreshMode never builds on GitHub without the Czech-only hosts, even by hand", () => {
+test("refreshMode never builds on GitHub without the Czech-only hosts, even a full run", () => {
   // Their files can never be in the Actions cache, so reuse is impossible and a build would fail.
   const away = ["datanzis.uzis.gov.cz"];
-  const base = { changed: true, full: false, manual: false, down: [] as string[], away };
+  const base = { changed: true, full: false, down: [] as string[], away };
   assert.equal(refreshMode(base), "defer");
   assert.equal(refreshMode({ ...base, changedUp: true, reusable: away }), "defer");
-  assert.equal(refreshMode({ ...base, manual: true, full: true }), "defer");
+  assert.equal(refreshMode({ ...base, full: true }), "defer");
   assert.equal(refreshMode({ ...base, changed: false }), "skip");
   assert.equal(refreshMode({ ...base, away: [] }), "run");
 });
@@ -175,6 +173,10 @@ test("deferNotes stay quiet when only the Czech-only split holds the refresh bac
   assert.deepEqual(deferNotes({ mode: "run", full: false, down: [] }), []);
   assert.match(deferNotes({ mode: "defer", full: true, down: ["a.example"] })[0]!, /Měsíční/);
   assert.match(deferNotes({ mode: "defer", full: false, down: ["a.example"] })[0]!, /počká/);
+  for (const full of [true, false]) {
+    const note = deferNotes({ mode: "defer", full, down: ["a.example"] })[0]!;
+    assert.match(note, /`pnpm ops:cz`/, "GitHub cannot rebuild, so the text names what can");
+  }
   assert.match(deferNotes({ mode: "stale", full: false, down: ["a.example"] })[0]!, /jeho data/);
   assert.match(deferNotes({ mode: "stale", full: false, down: ["a", "b"] })[0]!, /a, b: jejich/);
 });

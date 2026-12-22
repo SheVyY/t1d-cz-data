@@ -119,6 +119,7 @@ test("the changelog contract catches a reordered, repeated or uncompared edition
   const contract = CONTRACT.find((c) => c.file === "vzp-reimbursement-changelog")!;
   const file = read("vzp-reimbursement-changelog");
   const editions = file.editions as Record<string, unknown>[];
+  const named = file.rows![0]!.current_version;
   const problemsWith = (changed: Record<string, unknown>[]) =>
     contractProblems(contract, { ...file, editions: changed }, read).join("\n");
 
@@ -126,7 +127,8 @@ test("the changelog contract catches a reordered, repeated or uncompared edition
   assert.match(problemsWith([...editions].reverse()), /repeated or not newest first/);
   assert.match(problemsWith([editions[0]!, editions[0]!]), /repeated or not newest first/);
   assert.match(
-    problemsWith(editions.map((e, i) => (i === 0 ? { ...e, compared: false } : e))),
+    // The newest edition may change nothing, so the one a row names is broken, not the first.
+    problemsWith(editions.map((e) => (e.version === named ? { ...e, compared: false } : e))),
     /current_version is not a compared edition/
   );
   assert.match(

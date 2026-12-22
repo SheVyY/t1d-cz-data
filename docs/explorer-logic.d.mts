@@ -215,8 +215,12 @@ export type VzpChangelogRow = {
   max_copay_czk: number | null;
 };
 
+export function withEditionDates(changelog: {
+  rows?: VzpChangelogRow[];
+  editions?: { version: number; effective_date: string }[];
+}): (VzpChangelogRow & { edition_date: string })[];
 export function formatVzpChangelogEntry(
-  row: VzpChangelogRow,
+  row: VzpChangelogRow & { edition_date?: string },
   locale?: "cs" | "en"
 ): {
   versionRange: string;

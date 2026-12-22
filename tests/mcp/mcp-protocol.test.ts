@@ -412,7 +412,17 @@ test("live STDIO subprocess completes MCP handshake with zero non-JSON noise on 
       Record<string, unknown>
     >
   )[0]!;
-  assert.equal(district["with_any_sensor"], null, "live STDIO preserved Benešov SDC < 5 null");
+  const table = JSON.parse(
+    await readFile(path.join(ROOT, "data", "processed", "t1d-ndr-by-district.json"), "utf8")
+  ) as { rows: Record<string, unknown>[] };
+  const published = table.rows.find(
+    (r) => r.district_code === "CZ0201" && r.cohort === "youth_0_19_insulin_only"
+  )!;
+  assert.equal(
+    district["with_any_sensor"],
+    published.with_any_sensor,
+    "live STDIO must pass the published cell on, a hidden one as null"
+  );
   assert.equal(parsed[2]!.error?.code, -32700);
 });
 

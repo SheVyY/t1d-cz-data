@@ -3,21 +3,24 @@
 // person's checkout stays untouched, then opens the data PR, checks the ÚZIS facts and reports back.
 // Any computer in Czechia with node, pnpm, uv, git and a `gh` login with push rights can run it.
 // Usage: pnpm ops:cz [--full] [--dry-run [--ref <branch>]]
-//   --full     re-read every source, as a person's force_refresh on GitHub does
+//   --full     re-read every source, closed SÚKL years included
 //   --dry-run  build and check, but push, report and record nothing; --ref tests a branch's code
 import { createWriteStream, existsSync } from "node:fs";
 import { glob, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { WATCH_PATHS } from "../src/archive-watch.ts";
 import { CZ_ONLY_HOSTS } from "../src/cz-only-hosts.ts";
 import {
   branchFor,
   canReplace,
+  HISTORY_FORMAT,
   needsFullRun,
   nextRunState,
   OPS_ISSUE_TITLE,
   OPS_STATE_VAR,
-  OPS_TRAILER,
+  opsTrailers,
+  PARITY_TESTS,
   parseOutputs,
   parseRunState,
   prBody,
@@ -25,16 +28,20 @@ import {
   renderOpsIssue,
   type OpsFindings,
 } from "../src/ops-cz.ts";
-import { acquireLock, createSteps, failLines, StepError, TAIL_CHARS } from "../src/ops-steps.ts";
+import {
+  acquireLock,
+  createSteps,
+  failLines,
+  failureTail,
+  StepError,
+  TAIL_CHARS,
+} from "../src/ops-steps.ts";
+import { REUSE_PATHS } from "../src/stale-reuse.ts";
 
 const REPO = "SheVyY/t1d-cz-data";
 const ASSIGNEE = "SheVyY";
 // A folder the probe reads anyway; any answer proves the network reaches ÚZIS.
 const CZ_CHECK_URL = "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/";
-const PARITY_TESTS = [
-  "tests/quality/narrative-parity.test.ts",
-  "tests/web/chart-text-parity.test.ts",
-];
 const KEEP_LOGS = 30;
 
 const { values: flags } = parseArgs({
@@ -142,6 +149,38 @@ async function verifyFacts(wt: string): Promise<NonNullable<OpsFindings["verify"
   return { failures, warnings: await readIf(path.join(wt, ".local", "verify-warnings.md")) };
 }
 
+/** The open data PRs of this repository, newest first. */
+async function openDataPrs(s: string, wt: string) {
+  const query = `pr list --repo ${REPO} --state open --label data-refresh --json headRefName,isCrossRepository`;
+  const list = JSON.parse(await must(s, "gh", words(query), wt)) as {
+    headRefName: string;
+    isCrossRepository: boolean;
+  }[];
+  return list.filter((p) => !p.isCrossRepository).map((p) => p.headRefName);
+}
+
+/**
+ * Whether the last verified files may stand in for the servers that do not answer, by the same rules
+ * as on GitHub (scripts/check-reuse.ts). An open data PR may hold newer files, so they are compared too.
+ */
+async function canReuse(wt: string, downHosts: string, outFile: string): Promise<boolean> {
+  const s = "Ověřit uložené soubory nedostupného serveru";
+  const published = path.join(wt, REUSE_PATHS.openPr);
+  await rm(published, { force: true });
+  const branch = (await openDataPrs(s, wt)).find((b) => b.startsWith("data/refresh-"));
+  if (branch) {
+    await must(s, "git", ["fetch", "--quiet", "origin", branch], wt);
+    const file = "FETCH_HEAD:data/processed/provenance.json";
+    await writeFile(published, await must(s, "git", ["show", file], wt));
+  }
+  await rm(outFile, { force: true });
+  await must(s, "node", ["scripts/check-reuse.ts"], wt, {
+    UNREACHABLE_HOSTS: downHosts,
+    GITHUB_OUTPUT: outFile,
+  });
+  return parseOutputs((await readIf(outFile)) ?? "").ready === "true";
+}
+
 /** Commits the refresh and opens or updates the PR. Returns the branch a person changed, if any. */
 async function publish(wt: string, body: string, draft: boolean, stale: boolean, now: Date) {
   const s = "Otevřít datové PR";
@@ -150,41 +189,35 @@ async function publish(wt: string, body: string, draft: boolean, stale: boolean,
     note("  žádná změna souborů k zapsání");
     return null;
   }
-  const query = `pr list --repo ${REPO} --state open --label data-refresh --json headRefName`;
-  const list = await must(s, "gh", words(query), wt);
-  const openPr = (JSON.parse(list) as { headRefName: string }[]).find((p) =>
-    p.headRefName.endsWith("-cz")
-  );
-  let branch = branchFor(now);
+  const openPr = (await openDataPrs(s, wt)).find((b) => b.endsWith("-cz"));
+  const branch = openPr ?? branchFor(now);
   if (openPr) {
-    await must(s, "git", ["fetch", "--quiet", "origin", openPr.headRefName], wt);
+    await must(s, "git", ["fetch", "--quiet", "origin", openPr], wt);
     const history = await must(
       s,
       "git",
-      ["log", "--format=%B%x00", `origin/main..origin/${openPr.headRefName}`],
+      ["log", `--format=${HISTORY_FORMAT}`, `origin/main..origin/${openPr}`],
       wt
     );
-    const messages = history
-      .split("\0")
-      .map((m) => m.trim())
-      .filter(Boolean);
-    if (!canReplace(messages)) return openPr.headRefName;
-    branch = openPr.headRefName;
+    if (!canReplace(history)) return openPr;
   }
   const date = now.toISOString().slice(0, 10);
-  await must(s, "git", ["checkout", "-B", branch], wt);
   const subject = `data: aktualizace ze zdrojů ÚZIS, ČSÚ, VZP a SÚKL (${date})`;
-  await must(s, "git", ["commit", "--quiet", "-m", subject, "-m", OPS_TRAILER], wt);
+  const tree = (await must(s, "git", ["write-tree"], wt)).trim();
+  await must(s, "git", ["commit", "--quiet", "-m", subject, "-m", opsTrailers(tree)], wt);
   const bodyFile = path.join(wt, ".local", "ops-cz-pr.md");
   await writeFile(bodyFile, body);
-  await must(
-    "Odeslat větev (pre-push spouští pnpm validate)",
-    "git",
-    ["push", "--force-with-lease", "-u", "origin", branch],
-    wt
-  );
+  // No pre-push hook: it runs the hand-written number tests too, so a draft with a drift could never
+  // leave. The gate above ran everything else and CI runs it all again on the PR. HEAD stays detached,
+  // so no local branch is left behind for a later push to bring back.
+  const target = `HEAD:refs/heads/${branch}`;
+  const push = ["push", "--no-verify", "--force-with-lease", "origin", target];
+  await must("Odeslat větev", "git", push, wt);
   if (openPr) {
     await must(s, "gh", ["pr", "edit", branch, "--repo", REPO, "--body-file", bodyFile], wt);
+    // The state follows the newest data: a drift makes it a draft again, a fixed text makes it ready.
+    const ready = words(`pr ready ${branch} --repo ${REPO}`);
+    await must(s, "gh", draft ? [...ready, "--undo"] : ready, wt);
     note(`  aktualizováno PR na větvi ${branch}`);
   } else {
     const title = `data: aktualizace českých T1D dat (${date})`;
@@ -192,8 +225,16 @@ async function publish(wt: string, body: string, draft: boolean, stale: boolean,
     const args = [...words(fixed), "--title", title, "--body-file", bodyFile];
     note(`  ${(await must(s, "gh", draft ? [...args, "--draft"] : args, wt)).trim()}`);
   }
-  const label = stale ? "--add-label" : "--remove-label";
-  await sh("gh", ["pr", "edit", branch, "--repo", REPO, label, "stale-source"], wt);
+  if (stale) {
+    const label = words(`label create stale-source --repo ${REPO} --force --color fbca04`);
+    const about = ["--description", "Zdroj neověřen, server neodpovídal"];
+    await must(s, "gh", [...label, ...about], wt);
+  }
+  const change = stale ? "--add-label" : "--remove-label";
+  const edit = words(`pr edit ${branch} --repo ${REPO} ${change} stale-source`);
+  const labelled = await sh("gh", edit, wt);
+  // Removing a label that does not exist yet fails, and then there is nothing to remove.
+  if (stale && labelled.code !== 0) throw new StepError(s, failureTail(labelled.out));
   return null;
 }
 
@@ -201,6 +242,7 @@ async function publish(wt: string, body: string, draft: boolean, stale: boolean,
 async function refresh(root: string, wt: string, full: boolean, findings: OpsFindings, now: Date) {
   const outFile = path.join(wt, ".local", "ops-cz-output.txt");
   await rm(outFile, { force: true });
+  await rm(path.join(wt, WATCH_PATHS.markdown), { force: true });
   const probe = await step("Zkontrolovat zdroje", async () => {
     await must("Zkontrolovat zdroje", "node", ["scripts/probe-sources.ts"], wt, {
       FULL_REFRESH: String(full),
@@ -209,8 +251,15 @@ async function refresh(root: string, wt: string, full: boolean, findings: OpsFin
     });
     return parseOutputs(await readFile(outFile, "utf8"));
   });
-  findings.watch = await readIf(path.join(wt, ".local", "source-watch.md"));
-  if (probe.refresh_mode !== "run") {
+  const downHosts = probe.refresh_mode === "stale" ? (probe.down_hosts ?? "") : "";
+  const reuse =
+    downHosts !== "" &&
+    (await step("Ověřit uložené soubory nedostupného serveru", () =>
+      canReuse(wt, downHosts, outFile)
+    ));
+  // Read after the reuse check: it adds the changes that have waited for more than a week.
+  findings.watch = await readIf(path.join(wt, WATCH_PATHS.markdown));
+  if (probe.refresh_mode !== "run" && !reuse) {
     note(`  obnova neproběhne (režim ${probe.refresh_mode})`);
     return false;
   }
@@ -221,6 +270,7 @@ async function refresh(root: string, wt: string, full: boolean, findings: OpsFin
     must("Stáhnout změněné zdroje a přepočítat data", "pnpm", ["refresh"], wt, {
       FETCH_FORCE: force && ids ? `${force},${ids}` : force || ids,
       PLAYWRIGHT_MODULE: module,
+      FETCH_UNREACHABLE_HOSTS: downHosts,
     })
   );
   await step("Ověřit data, typy a formátování", async () => {
@@ -245,6 +295,7 @@ async function refresh(root: string, wt: string, full: boolean, findings: OpsFin
   await step("Napsat popis změn", () =>
     must("Napsat popis změn", "node", ["scripts/refresh-summary.ts", "refresh-body.md"], wt, {
       GITHUB_OUTPUT: outFile,
+      STALE_HOSTS: downHosts,
     })
   );
   const summary = parseOutputs(await readFile(outFile, "utf8"));

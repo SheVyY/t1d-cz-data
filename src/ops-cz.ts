@@ -1,6 +1,7 @@
 // Pure parts of the run from a Czech network (`pnpm ops:cz`), so scripts/ops-cz.ts only runs commands.
 // Why the run exists: ÚZIS answers only Czech networks (cz-only-hosts.ts), so GitHub cannot rebuild
 // the data. Any computer in Czechia with node, pnpm, git and gh runs the same command.
+import { homedir } from "node:os";
 import { z } from "zod";
 
 /** Repository variable with the last finished run; the watchdog reads it to see the monthly refresh. */
@@ -9,6 +10,22 @@ export const OPS_STATE_VAR = "CZ_RUN_STATE";
 export const OPS_ISSUE_TITLE = "[ops:cz]: Běh z české sítě potřebuje člověka";
 /** Marks a commit as written by the run, so a branch with a person's commit is never overwritten. */
 export const OPS_TRAILER = "Automated-By: pnpm ops:cz";
+/** Names the files the run committed. An amended or rebased commit keeps the text but not the files. */
+const TREE_TRAILER = "Automated-Tree: ";
+
+/**
+ * Tests of numbers written by hand in texts. A drift there opens a draft PR; everything else stops
+ * the run. The same list as PARITY_TESTS in refresh-data.yml (tests/pipeline/ops-cz.test.ts).
+ */
+export const PARITY_TESTS: readonly string[] = [
+  "tests/quality/narrative-parity.test.ts",
+  "tests/web/chart-source-years.test.ts",
+  "tests/web/chart-text-parity.test.ts",
+  "tests/web/docs-facts.test.ts",
+  "tests/web/hospitalizations-by-region-facts.test.ts",
+  "tests/web/hospitalizations-intensive-care-facts.test.ts",
+  "tests/web/hospitalizations-length-of-stay-facts.test.ts",
+];
 
 /**
  * Files a refresh may change. The same list refresh-data.yml uploads and stages, so a data PR from
@@ -115,29 +132,47 @@ export function parseOutputs(text: string): Record<string, string> {
 export const branchFor = (now: Date): string =>
   `data/refresh-${now.toISOString().slice(0, 16).replace("T", "-").replace(":", "")}-cz`;
 
-/** The run may overwrite an open data branch only if it wrote every commit on it. */
-export function canReplace(messages: readonly string[]): boolean {
-  return messages.length > 0 && messages.every((m) => m.includes(OPS_TRAILER));
+/** Last paragraph of the run's commit: who wrote it and with which files. */
+export const opsTrailers = (tree: string): string => `${OPS_TRAILER}\n${TREE_TRAILER}${tree}`;
+
+/** `git log` format that `canReplace` reads: the tree on the first line, then the message. */
+export const HISTORY_FORMAT = "%T%n%B%x00";
+
+/** The run may overwrite an open data branch only if it wrote every commit on it, files included. */
+export function canReplace(history: string): boolean {
+  const commits = history
+    .split("\0")
+    .map((c) => c.trim())
+    .filter(Boolean);
+  return (
+    commits.length > 0 &&
+    commits.every((c) => c.split("\n").includes(`${TREE_TRAILER}${c.split("\n", 1)[0]}`))
+  );
 }
+
+/** Issues and PRs are public, and the home folder in a path holds the person's user name. */
+export const hideHome = (text: string, home = homedir()): string =>
+  home.length > 1 ? text.replaceAll(home, "~") : text;
 
 /** Data PR text: the refresh summary, plus the drifted numbers when hand-written text needs an edit. */
 export function prBody(summary: string, drift: string | null): string {
   const base =
     summary.trim() ||
     "Aktualizace ze zdrojů ÚZIS, ČSÚ, VZP a SÚKL z české sítě. Prošly kontroly dat, schémat, ochrany malých buněk, typů a formátování.";
-  if (drift === null) return base;
+  if (drift === null) return hideHome(base);
   const lines = drift
     .split("\n")
     .filter((l) => /✖|AssertionError|drift|expected|actual/.test(l))
     .map((l) => l.replaceAll("`", "").replaceAll("~~~~", "----"))
     .slice(0, 30);
-  return [
+  const text = [
     base,
     "## Ručně psaná čísla",
     "Otevřeno jako **koncept (Draft)**, protože se změnila čísla uvedená v ručně psaných textech:",
     `~~~~text\n${lines.join("\n")}\n~~~~`,
     "Po úpravě textů a úspěšném `pnpm validate` lze PR označit jako připravený ke sloučení.",
   ].join("\n\n");
+  return hideHome(text);
 }
 
 /** What needs a person after a run. */
@@ -181,9 +216,10 @@ export function renderOpsIssue(f: OpsFindings): string | null {
   }
   if (f.watch) parts.push(f.watch.trim());
   if (parts.length === 0) return null;
-  return [
+  const text = [
     "Běh `pnpm ops:cz` z české sítě našel něco, co potřebuje člověka. Stránky dál ukazují poslední ověřená data.",
     ...parts,
     "Issue se zavře samo po dalším běhu, který nic nenajde.",
   ].join("\n\n");
+  return hideHome(text);
 }

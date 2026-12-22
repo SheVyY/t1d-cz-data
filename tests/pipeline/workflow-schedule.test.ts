@@ -28,27 +28,25 @@ test("the monthly full refresh sets FULL_REFRESH and the longer time limit from 
   // would quietly turn the monthly full refresh into an ordinary daily check with a short limit.
   const text = await readFile(path.join(WORKFLOWS, "refresh-data.yml"), "utf8");
   const full = /FULL_REFRESH: .*github\.event\.schedule == '([^']+)'/.exec(text)?.[1];
-  const forceMode =
-    /FORCE_MODE: .*inputs\.force_refresh == true && 'all' \|\| \(github\.event\.schedule == '([^']+)' && 'monthly'/.exec(
-      text
-    )?.[1];
+  const forceMode = /FORCE_MODE: .*github\.event\.schedule == '([^']+)' && 'monthly'/.exec(
+    text
+  )?.[1];
   const timeout = /timeout-minutes: .*github\.event\.schedule == '([^']+)'.*&& 90 \|\| 60/.exec(
     text
   )?.[1];
-  const runName =
-    /^run-name: \$\{\{ \(inputs\.force_refresh == true \|\| github\.event\.schedule == '([^']+)'\)/m.exec(
-      text
-    )?.[1];
+  const runName = /^run-name: \$\{\{ github\.event\.schedule == '([^']+)' /m.exec(text)?.[1];
   assert.ok(full, "FULL_REFRESH reads the monthly cron");
   assert.equal(forceMode, full, "FORCE_MODE uses the same cron as FULL_REFRESH (#16)");
   assert.equal(timeout, full, "timeout-minutes uses the same cron as FULL_REFRESH");
   assert.equal(runName, full, "run-name, which the watchdog reads, uses the same cron");
-  // timeout-minutes and run-name cannot read env, so only these lines may read the input directly.
+  // ÚZIS never answers GitHub, so a button that promises a full rebuild there would do nothing.
+  assert.doesNotMatch(text, /force_refresh/);
+  // timeout-minutes and run-name cannot read env, so only these lines may read the cron directly.
   const direct = text
     .split("\n")
     .filter(
       (l) =>
-        l.includes("inputs.force_refresh ==") &&
+        l.includes("github.event.schedule ==") &&
         !/^\s*(FULL_REFRESH|FORCE_MODE|timeout-minutes|run-name):/.test(l)
     );
   assert.deepEqual(

@@ -230,19 +230,25 @@ async function main(net: Net) {
   const mode = refreshMode({
     changed: changed.length > 0,
     full,
-    manual: full && process.env.GITHUB_EVENT_NAME === "workflow_dispatch",
     down,
     changedUp: [...changedHosts].some((h) => !down.includes(h)),
     reusable: reusableHosts(catalog.sources),
     away: SCOPE.skip,
   });
+  // A host the other run watches is late there, not here. A host this run must skip stays in: its
+  // last file growing old is the only sign that nobody started `pnpm ops:cz`.
+  const keptSources = Object.fromEntries(
+    Object.entries(prov.sources).filter(
+      ([, s]) => reports(s.finalUrl) || SCOPE.skip.includes(hostnameOf(s.finalUrl))
+    )
+  );
   const findingsBase = {
     problems: [
       ...net.breaker.problems((host) => reports(`https://${host}/`)),
       ...problems,
       ...deferNotes({ mode, full, down }),
     ],
-    overdue: overdueSources(dates, now, prov.sources),
+    overdue: overdueSources(dates, now, keptSources),
     revised,
     unknown,
     vzpYear,
@@ -258,6 +264,8 @@ async function main(net: Net) {
   } else {
     await rm(path.join(ROOT, WATCH_PATHS.state), { force: true });
   }
+  // An old finding must not outlive its cause: `pnpm ops:cz` keeps .local between runs.
+  await rm(WATCH_PATH, { force: true });
   if (issue) {
     await mkdir(path.dirname(WATCH_PATH), { recursive: true });
     await writeFile(WATCH_PATH, issue);

@@ -1,7 +1,7 @@
 // Command steps for scripts/ops-cz.ts. Each step is named, timed and logged, and fails with the end of
 // its output, so the issue shows why a run stopped. Why in src: the runner logic is tested like the rest.
 import { spawn } from "node:child_process";
-import { open, readFile, rm } from "node:fs/promises";
+import { link, readFile, rm, writeFile } from "node:fs/promises";
 
 /** How much output an issue shows: enough for a stack trace, short enough to read. */
 export const TAIL_CHARS = 4000;
@@ -25,7 +25,8 @@ const LINE_CHARS = 300;
  * otherwise the end of the output. Why: the end of a test run is one long assertion value (22. 12. 2026).
  */
 export function failureTail(out: string): string {
-  const at = out.lastIndexOf("✖ failing tests:");
+  // The spec reporter and the dot reporter head the list of failures differently.
+  const at = Math.max(out.lastIndexOf("✖ failing tests:"), out.lastIndexOf("Failed tests:"));
   if (at < 0) return out.slice(-TAIL_CHARS);
   const keep = /^(test at |✖ |\s*(AssertionError|Error|TypeError)\b)/;
   const lines = out
@@ -99,19 +100,23 @@ export function createSteps(print: (line: string) => void = console.log) {
 
 /** One run at a time. A lock left by a process that no longer exists is taken over. */
 export async function acquireLock(file: string): Promise<() => Promise<void>> {
+  // Linked in one step with the number inside, so another run never reads a half-written lock.
+  const own = `${file}.${process.pid}`;
+  await writeFile(own, String(process.pid));
   try {
-    const handle = await open(file, "wx");
-    await handle.writeFile(String(process.pid));
-    await handle.close();
+    await link(own, file);
     return () => rm(file, { force: true });
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== "EEXIST") throw err;
     const pid = Number(await readFile(file, "utf8"));
     if (!Number.isInteger(pid) || pid <= 0 || !alive(pid)) {
       await rm(file, { force: true });
-      return acquireLock(file);
+      // Awaited: the cleanup below must not remove the file the second try is about to link.
+      return await acquireLock(file);
     }
     throw new Error(`ops:cz už běží (proces ${pid}).`);
+  } finally {
+    await rm(own, { force: true });
   }
 }
 

@@ -158,7 +158,7 @@ test("fetchForce monthly mode rechecks closed SÚKL eRecept years quarterly unle
     monthlyPlusChanged("sukl-erecept-vydej-2018", false, { year: 2018, now: feb }),
     false
   );
-  // Manual force_refresh ('all') always forces closed years regardless of month.
+  // A person's --full run ('all') always forces closed years regardless of month.
   assert.equal(fetchForce("all")("sukl-erecept-vydej-2018", false, { year: 2018, now: feb }), true);
 
   // ttlHoursOverride keeps closed SÚKL files cached between quarterly refreshes (e.g. 40 days old).

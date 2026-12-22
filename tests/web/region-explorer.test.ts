@@ -45,6 +45,9 @@ test("buildMetricSeries preserves < 5 SDC nulls and matches official CZ benchmar
     loadJson("data/processed/t1d-ndr-trends.json"),
     loadJson("data/processed/t1d-regional-rates-esp2013.json"),
   ]);
+  // The values below belong to 2025, so newer years stay out.
+  for (const file of [regJson, trJson, rateJson])
+    file.rows = file.rows.filter((r: { year: number }) => r.year <= 2025);
 
   // 1. NDR metric: pediatric pumps (Karlovy Vary CZ041 is suppressed as null in 2025)
   const pumpSeries = buildMetricSeries("youth_pump", {

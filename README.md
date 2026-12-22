@@ -249,15 +249,14 @@ pnpm render:charts     # přegenerování 28 přístupných SVG grafů z Vega-Li
 
 Zdroje mění data bez ohlášení. Repozitář to pozná sám, ale bez člověka nic nezmění.
 
-| Kdy              | Co se stane samo                                                                                                                               |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Každých 6 hodin  | Krátká kontrola zjistí, jestli ÚZIS, ČSÚ, VZP nebo SÚKL něco změnily. Když ano, přepočítá tabulky a otevře návrh změn se souhrnem, co se liší. |
-| 1. den v měsíci  | Všechny živé zdroje se stáhnou znovu, kdyby zdroj opravil soubor tak, že to běžná kontrola nepozná.                                            |
-| Každé pondělí    | Znovu se přečtou citované zákony a stránky pojišťoven. Nové znění otevře úkol.                                                                 |
-| Každý den        | Hlídání ověří, že kontroly i měsíční plná obnova opravdu běží. Když se zastaví, otevře úkol.                                                   |
-| Když něco nesedí | Nový soubor, nedostupný zdroj, chyba nebo nedokončený běh otevře úkol. Úkol se sám zavře, až zase všechno odpovídá.                            |
+| Kdy              | Co se stane samo                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Každých 6 hodin  | Krátká kontrola zjistí, jestli ČSÚ, VZP nebo SÚKL něco změnily. ÚZIS odpovídá jen v české síti, proto ho kontrola vynechává. |
+| Každé pondělí    | Znovu se přečtou citované zákony a stránky pojišťoven. Nové znění otevře úkol.                                               |
+| Každý den        | Hlídání ověří, že kontroly i měsíční plná obnova opravdu běží. Když se zastaví, otevře úkol.                                 |
+| Když něco nesedí | Nový soubor, nedostupný zdroj, chyba nebo nedokončený běh otevře úkol. Úkol se sám zavře, až zase všechno odpovídá.          |
 
-**Co potřebuje člověka:** schválit návrh změn, rozhodnout o novém souboru ze zdroje a v lednu přepsat přehled fondů prevence 7 pojišťoven ([postup](./data/README.md#lednová-revize)).
+**Co potřebuje člověka:** aspoň jednou za měsíc spustit na počítači v Česku `pnpm ops:cz` (stáhne i ÚZIS, přepočítá tabulky a otevře návrh změn), schválit návrh změn, rozhodnout o novém souboru ze zdroje a v lednu přepsat přehled fondů prevence 7 pojišťoven ([postup](./data/README.md#lednová-revize)).
 
 **Když se nikdo nestará:** nic se samo nezveřejní. Data zůstanou ve stavu poslední kontroly (datum u každého zdroje je v [`provenance.json`](./data/processed/provenance.json)) a otevřené úkoly ukazují, co čeká. Zdroje jsou veřejné a kód i data mají otevřenou licenci, takže repozitář může převzít kdokoli a spustit `pnpm refresh`. Podrobně v [`SOURCES.md`, část 4](./SOURCES.md#4-co-se-stane-když-zdroj-změní-data).
 

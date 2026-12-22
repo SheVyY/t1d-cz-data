@@ -125,6 +125,28 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2026-09-23 JS
     );
   }
 
+  // The end of each coverage follows the newest month the registers hold, so new data never stop here.
+  const { coverage: cover } = JSON.parse(
+    await readFile(path.join(DATA_DIR, "processed", "provenance.json"), "utf8")
+  ) as {
+    coverage: Record<
+      | "uzisDevicesMaxQuarterByYear"
+      | "uzisDevicesInsurerMaxMonthByYear"
+      | "uzisPrescribingMonthsByYear",
+      Record<string, number>
+    >;
+  };
+  const monthEnd = (monthByYear: Record<string, number>) => {
+    const year = Math.max(...Object.keys(monthByYear).map(Number));
+    // Day 0 of the next month is the last day of this one.
+    return new Date(Date.UTC(year, monthByYear[year]!, 0)).toISOString().slice(0, 10);
+  };
+  const quarterEnd = monthEnd(
+    Object.fromEntries(
+      Object.entries(cover.uzisDevicesMaxQuarterByYear).map(([year, q]) => [year, q * 3])
+    )
+  );
+
   for (const spec of DATASET_SCHEMAS) {
     const ds = JSON.parse(
       await readFile(path.join(DATA_DIR, "dcat", `${spec.name}.jsonld`), "utf8")
@@ -173,14 +195,15 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2026-09-23 JS
     }
     if (spec.name === "t1d-devices-by-insurer") {
       assert.match(ds.periodicita_aktualizace, /ANNUAL$/);
-      assert.equal(ds.časové_pokrytí.konec, "2025-12-31");
+      assert.equal(ds.časové_pokrytí.konec, monthEnd(cover.uzisDevicesInsurerMaxMonthByYear));
     } else if (spec.name.startsWith("t1d-devices-")) {
       assert.match(ds.periodicita_aktualizace, /QUARTERLY$/);
-      assert.equal(ds.časové_pokrytí.konec, "2026-06-30");
+      assert.equal(ds.časové_pokrytí.konec, quarterEnd);
     }
     if (spec.name.startsWith("t1d-device-prescribing-")) {
-      // 2026 has only January-June, so the coverage must not claim December.
-      assert.equal(ds.časové_pokrytí.konec, "2026-06-30");
+      // A year still in progress must not claim December. These tables come from another register
+      // than the device tables above, so their newest month is their own.
+      assert.equal(ds.časové_pokrytí.konec, monthEnd(cover.uzisPrescribingMonthsByYear));
     }
     assert.equal(ds.distribuce.length, 3, `${spec.name}.jsonld should expose CSV, Parquet, JSON`);
     for (const dist of ds.distribuce) {
