@@ -19,6 +19,7 @@ import {
   formatDistrictPct,
   formatExactDistrictPct,
   formatVzpChangelogEntry,
+  withEditionDates,
   formatVzpLimitOrTerm,
   formatVzpTableDisplay,
   getCompatibleTransmittersForSensor,
@@ -233,7 +234,10 @@ test("formatVzpChangelogEntry formats real and synthetic VZP changelog rows for 
     await readFile(path.join(ROOT, "data", "processed", "vzp-reimbursement-changelog.json"), "utf8")
   ) as { rows: VzpChangelogRow[] };
   assert.ok(changelog.rows.length >= 1, "expected at least 1 changelog row");
-  const first = formatVzpChangelogEntry(changelog.rows[0]!);
+  // The newest row changes every month, so the wording is checked on an added item.
+  const added = changelog.rows.find((r) => r.change_type === "added" && r.reimbursement_group);
+  assert.ok(added, "expected an added item");
+  const first = formatVzpChangelogEntry(added);
   assert.match(first.versionRange, /^v\d+ → v\d+$/);
   assert.equal(first.changeLabel, "Nově hrazeno");
   assert.match(first.detail, /^ÚHS /);
@@ -247,6 +251,16 @@ test("formatVzpChangelogEntry formats real and synthetic VZP changelog rows for 
   });
   assert.equal(changed.changeLabel, "Změna");
   assert.equal(changed.detail, "reimbursement_czk: 1500 → 1420");
+});
+
+test("a VZP change shows when its edition took effect, not the item's own older date", () => {
+  const row = { current_version: 1152, effective_date: "2024-03-01" } as VzpChangelogRow;
+  const editions = [{ version: 1152, effective_date: "2026-12-01" }];
+  const [dated] = withEditionDates({ rows: [row], editions });
+  assert.equal(formatVzpChangelogEntry(dated!).effectiveDate, "2026-12-01");
+  const [unknown] = withEditionDates({ rows: [row], editions: [] });
+  assert.equal(formatVzpChangelogEntry(unknown!).effectiveDate, "-", "no guess from the item");
+  assert.deepEqual(withEditionDates({}), []);
 });
 
 test("mergeDistrictClinics joins all 77 LAU-1 districts 1:1, filters by region, and serializeSafeCsv neutralizes formulas", async () => {

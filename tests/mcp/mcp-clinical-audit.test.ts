@@ -8,6 +8,7 @@ import { test } from "node:test";
 import { isExactMatchColumn } from "../../src/mcp-clinical-caveats.ts";
 import { ALL_DATASET_NAMES, MCP_SERVER_INSTRUCTIONS } from "../../src/mcp-tool-defs.ts";
 import { executeMcpTool, readMcpResource, type McpDataLoader } from "../../src/mcp-tools.ts";
+import { withHiddenCell } from "./hidden-cell.ts";
 
 const PROCESSED = path.join(process.cwd(), "data", "processed");
 const diskLoader: McpDataLoader = async (filename: string) =>
@@ -123,7 +124,7 @@ test("specialist clinical caveats trigger automatically for provisional years, p
     const res = await executeMcpTool(
       "t1d_query_dataset",
       { dataset, filters, limit: 10 },
-      diskLoader
+      withHiddenCell(diskLoader)
     );
     assert.equal(res.isError, undefined, `Query failed for ${dataset}: ${res.content[0]!.text}`);
     const caveats = (res.structuredContent?.["caveats"] as string[]).join(" | ");
@@ -263,32 +264,44 @@ test("anti-hallucination layer explicitly refuses unknown Czech register gaps an
   assert.ok(Number(hba1c.structuredContent?.["total_matched"]) >= 1);
   assert.ok(Array.isArray(hba1c.structuredContent?.["known_data_gaps"]));
 
+  // Ranges come from the tables, so a new year in the registers does not stop the data refresh.
+  const range = async (table: string) => {
+    const file = (await diskLoader(`${table}.json`)) as { rows: { year: number }[] };
+    const years = file.rows.map((r) => r.year);
+    return { min: Math.min(...years), max: Math.max(...years) };
+  };
+  const [ndr, hosp, sukl] = await Promise.all([
+    range("t1d-ndr-trends"),
+    range("t1d-hospitalizations-e10"),
+    range("sukl-insulin-dispensing-by-region"),
+  ]);
+
   // 4. Unpublished years explicitly cite real min-max range and forbid extrapolation
   const futureNdr = await executeMcpTool(
     "t1d_get_trends",
-    { from_year: 2027, to_year: 2027 },
+    { from_year: ndr.max + 1, to_year: ndr.max + 1 },
     diskLoader
   );
   assert.equal(futureNdr.isError, true);
-  assert.match(futureNdr.content[0]!.text, /2010-2025/);
+  assert.match(futureNdr.content[0]!.text, new RegExp(`${ndr.min}-${ndr.max}`));
   assert.match(futureNdr.content[0]!.text, /Do NOT extrapolate/);
 
   const futureHosp = await executeMcpTool(
     "t1d_query_dataset",
-    { dataset: "t1d-hospitalizations-e10", filters: { year: 2025 } },
+    { dataset: "t1d-hospitalizations-e10", filters: { year: hosp.max + 1 } },
     diskLoader
   );
   assert.equal(futureHosp.isError, true);
-  assert.match(futureHosp.content[0]!.text, /1994-2024/);
+  assert.match(futureHosp.content[0]!.text, new RegExp(`${hosp.min}-${hosp.max}`));
   assert.match(futureHosp.content[0]!.text, /Do NOT extrapolate/);
 
   const futureSukl = await executeMcpTool(
     "t1d_get_sukl_dispensing",
-    { kind: "insulin", region: "CZ", year: 2029 },
+    { kind: "insulin", region: "CZ", year: sukl.max + 1 },
     diskLoader
   );
   assert.equal(futureSukl.isError, true);
-  assert.match(futureSukl.content[0]!.text, /2018-2026/);
+  assert.match(futureSukl.content[0]!.text, new RegExp(`${sukl.min}-${sukl.max}`));
   assert.match(futureSukl.content[0]!.text, /Do NOT extrapolate/);
 });
 
@@ -329,7 +342,7 @@ test("VZP search handles codebook spacing quirks (Libre 2 Plus / 3 Plus / multi-
   const benesov = await executeMcpTool(
     "t1d_get_district_care",
     { district: "Benesov" },
-    diskLoader
+    withHiddenCell(diskLoader)
   );
   assert.equal(benesov.isError, undefined);
   const caveats = (benesov.structuredContent?.["caveats"] as string[]).join(" ");

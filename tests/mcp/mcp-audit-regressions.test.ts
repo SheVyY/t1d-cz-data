@@ -48,10 +48,13 @@ test("parallel audit regressions: Karlovy Vary, VZP clean token search, cgm_sign
       .isError,
     undefined
   );
+  const sites = (await diskLoader("t1d-clinics-sites.json")) as { rows: { region_code: string }[] };
+  const pragueSites = sites.rows.filter((r) => r.region_code === "CZ010").length;
+  assert.ok(pragueSites >= 100, `only ${pragueSites} sites in Prague`);
   assert.equal(
     (await executeMcpTool("t1d_find_clinics", { district: "Prague" }, diskLoader))
       .structuredContent?.["total_matched"],
-    132
+    pragueSites
   );
 
   // 2. VZP clean search: no digit bleed from vzp_code/group, libra->libre, Dexcom 7 -> G7 #1, cgm_signal_code works, pack_size included
@@ -126,15 +129,22 @@ test("parallel audit regressions: Karlovy Vary, VZP clean token search, cgm_sign
     (insMonths.structuredContent?.["rows"] as Array<{ month: number }>).map((r) => r.month),
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   );
+  const glucagonRows = (await diskLoader("sukl-glucagon-dispensing-by-region.json")) as {
+    rows: { year: number; months_covered: number }[];
+  };
+  // The newest year is provisional until December is published.
+  const inProgress = glucagonRows.rows.at(-1)!.months_covered < 12;
   const glu2026 = await executeMcpTool(
     "t1d_get_sukl_dispensing",
     { kind: "glucagon", region: "CZ", form: "nasal" },
     diskLoader
   );
-  assert.equal(glu2026.structuredContent?.["provisional"], true);
-  assert.match(
-    (glu2026.structuredContent?.["caveats"] as string[]).join(" "),
-    /PROVISIONAL DATA PRESENT/
+  assert.equal(glu2026.structuredContent?.["provisional"], inProgress);
+  assert.equal(
+    (glu2026.structuredContent?.["caveats"] as string[])
+      .join(" ")
+      .includes("PROVISIONAL DATA PRESENT"),
+    inProgress
   );
   const secCheck = await executeMcpTool(
     "t1d_get_sukl_dispensing",

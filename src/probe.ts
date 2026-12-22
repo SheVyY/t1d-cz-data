@@ -136,7 +136,7 @@ export async function safeHeadRequest(
 
 /**
  * Reads `FETCH_FORCE` from the refresh workflow:
- * - `all`: every non-pinned source (manual `workflow_dispatch` `force_refresh: true` or `--force`),
+ * - `all`: every non-pinned source (`pnpm ops:cz --full` or `--force`),
  * - `monthly`: scheduled monthly full refresh (#16): forces all non-pinned sources EXCEPT closed
  *   SÚKL eRecept years (`year < currentYear - 1`), which are forced only once per quarter
  *   (Jan/Apr/Jul/Oct) unless explicitly named in the same comma list by the daily HEAD probe,
@@ -173,27 +173,61 @@ export type RefreshMode = "run" | "stale" | "defer" | "skip";
 /**
  * Whether the download runs after the probe. Why defer: with a source down, the refresh got only
  * part of the files, failed and opened a second issue (11. 12. 2026). The change stays unpinned,
- * so the next check after the source answers again runs it. A person's force_refresh always runs.
+ * so the next check after the source answers again runs it.
  *
  * `stale`: a source that answers changed, and every down host serves only fixed files that main
  * already publishes (`reusable`). The refresh then runs without the down hosts if their last
  * verified files are still in the cache; the workflow checks that and otherwise waits as in defer.
  * A full monthly run never goes stale: it exists to re-read every source.
+ *
+ * `away`: hosts this run never contacts because they answer only from Czechia (cz-only-hosts.ts).
+ * They block the build like down hosts and are never reusable: their files cannot be in the cache.
  */
 export function refreshMode(o: {
   changed: boolean;
   full: boolean;
-  manual: boolean;
   down: readonly string[];
   /** Whether a source on a host that answers changed. */
   changedUp?: boolean;
   /** Hosts whose files can be reused while they are down (`reusableHosts`). */
   reusable?: readonly string[];
+  /** Hosts out of reach by design on this runner (`unreachableHere`). */
+  away?: readonly string[];
 }): RefreshMode {
-  if (o.manual) return "run";
+  const away = o.away ?? [];
   if (!o.changed && !o.full) return "skip";
-  if (o.down.length === 0) return "run";
+  if (o.down.length === 0 && away.length === 0) return "run";
   const reusable = o.reusable ?? [];
-  if (!o.full && o.changedUp && o.down.every((h) => reusable.includes(h))) return "stale";
+  if (away.length === 0 && !o.full && o.changedUp && o.down.every((h) => reusable.includes(h))) {
+    return "stale";
+  }
   return "defer";
+}
+
+/**
+ * Lines for the watch issue that explain a held-back refresh. None when only `away` hosts hold it
+ * back: that is the expected split with `pnpm ops:cz`, not an outage, and an issue for it every six
+ * hours would bury real ones (#75). A change that waits too long still surfaces via `waitingRefreshes`.
+ */
+export function deferNotes(o: {
+  mode: RefreshMode;
+  full: boolean;
+  down: readonly string[];
+}): string[] {
+  if (o.mode === "defer" && o.down.length > 0) {
+    return [
+      o.full
+        ? "Měsíční plná obnova se kvůli tomu odložila. Až zdroj odpoví, spustit na počítači v Česku `pnpm ops:cz`."
+        : "Obnova dat počká, až zdroj znovu odpoví. Změny se nepromeškají: najde je další běh `pnpm ops:cz` na počítači v Česku.",
+    ];
+  }
+  if (o.mode === "stale") {
+    const hosts = o.down.join(", ");
+    return [
+      o.down.length === 1
+        ? `Obnova dat poběží bez ${hosts}: jeho data zůstanou ve zveřejněné verzi, pokud jsou ověřené soubory ještě uložené. Jinak počká, až server znovu odpoví.`
+        : `Obnova dat poběží bez ${hosts}: jejich data zůstanou ve zveřejněné verzi, pokud jsou ověřené soubory ještě uložené. Jinak počká, až servery znovu odpoví.`,
+    ];
+  }
+  return [];
 }

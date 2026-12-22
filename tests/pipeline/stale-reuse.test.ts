@@ -11,6 +11,7 @@ import {
   clearFetchMarkers,
   FETCH_MARKER_PATHS,
   mergeFetchResults,
+  previousEntries,
   writeFetchMarker,
 } from "../../src/partial-manifest.ts";
 import { pathExists } from "../../src/path-exists.ts";
@@ -226,6 +227,17 @@ test("mergeFetchResults keeps the previous entry of a failed file and adds new d
     failed: ["a", "d"],
   });
   assert.deepEqual(files, { c: reused, a: old, b: fresh });
+});
+
+test("previousEntries takes the manifest first and main's provenance for a file it never recorded", () => {
+  const cached = entry("a", "z cache\n");
+  const published = entry("a", "z main\n");
+  const archive = entry("b", "archiv\n");
+  assert.deepEqual(previousEntries({ a: cached }, { a: published, b: archive }), {
+    a: cached,
+    b: archive,
+  });
+  assert.deepEqual(previousEntries(undefined, undefined), {});
 });
 
 test("fetch markers strictly separate complete and partial runs and clear cleanly", async () => {

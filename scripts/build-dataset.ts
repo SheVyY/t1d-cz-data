@@ -45,6 +45,7 @@ import { existingDistinctFiles, loadOptionalSource } from "../src/raw-files.ts";
 import { archiveFiles } from "../src/source-family.ts";
 import { loadSukl } from "../src/sukl-build.ts";
 import { readManifestIfExists, sha256File } from "../src/safe-fetch.ts";
+import { assertNoLeftovers } from "../src/leftover-tables.ts";
 import { writeLocalSqlite } from "../src/sqlite-store.ts";
 import { aggregateUzisDeviceCommuting } from "../src/uzis-commuting.ts";
 import { mergeDiabetesTypeOverview } from "../src/uzis-diabetes-types.ts";
@@ -64,6 +65,7 @@ const OUT_DIR = path.join(ROOT, "data", "processed");
 const SQLITE_PATH = path.join(ROOT, ".local", "t1d-cz.sqlite");
 
 async function main() {
+  const startedAt = Date.now();
   await mkdir(OUT_DIR, { recursive: true });
   const rawManifestJson = await readManifestIfExists<unknown>(path.join(RAW_DIR, "manifest.json"));
   if (!rawManifestJson) {
@@ -403,6 +405,7 @@ async function main() {
     cdsNetworks
   );
 
+  await assertNoLeftovers(OUT_DIR, startedAt);
   console.log(`\nHotovo: SQLite (${SQLITE_PATH}) + zpracovaná data v ${OUT_DIR}`);
 }
 

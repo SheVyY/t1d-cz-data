@@ -28,6 +28,8 @@ pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 E
 pnpm render:charts     # regenerate 56 WCAG-accessible SVG charts (28 CS + 28 EN) & visualizations/en/*.vl.json from visualizations/*.vl.json
 pnpm probe:sources     # lightweight HEAD + VZP version check (~10 KB, ~5s) against provenance.json
 pnpm verify:sources    # live content truth check of cited Czech laws (e-sbirka.cz JSON API), GDPR & external fact pages
+pnpm ops:cz            # data refresh, NZIP facts and data PR from a Czech network: ÚZIS answers nothing else (--dry-run, --full)
+pnpm audit:cells       # recomputes every published number in Python and DuckDB from .local/raw/ (needs uv; --self-test damages each column and must find it)
 pnpm audit:raw         # independent zero-trust recomputation from .local/raw/ (imports zero src/ code) against published JSONs
 pnpm audit:web         # Playwright visual, interactive, 2x PNG export & WCAG 2.1 AA a11y audit across 8 routes x 3 viewports (24 checks) + layout shift (CLS < 0.1 with slow data and fonts, every page x phone/tablet/desktop); `--preset pr` or `--pages/--browsers/--widths/--schemes` run a subset
 pnpm fonts:fit         # after changing docs/fonts/*.woff2: measures the fallback faces from the page text and prints them to paste into docs/styles.css (tests/web/font-fallbacks.test.ts fails until then)

@@ -297,7 +297,7 @@ export async function writeCdsNetworksOutput(
       cdsUrls,
       expectedCardCounts: summary.expectedCardCounts,
       institutionalSiteNetworks: summary.institutionalSiteNetworks,
-      note: "Krajské počty garantovaných sítí České diabetologické společnosti ČLS JEP (centra, podiatrie, edukace, psychologie a rozšířené ambulance s nutričním terapeutem) spárované s registrem NRPZS (NR-01-06). Duplicitní karty na diab.cz (Jihlava u edukace a Ústí nad Labem u psychologie) jsou sloučeny; pole institutionalSiteNetworks nese vazbu na site_id výhradně pro institucionální právnické osoby bez osobních údajů.",
+      note: "Krajské počty garantovaných sítí České diabetologické společnosti ČLS JEP (centra, podiatrie, edukace, psychologie a rozšířené ambulance s nutričním terapeutem) spárované s registrem NRPZS (NR-01-06). Duplicitní karty na diab.cz (Jihlava a České Budějovice u edukace, Ústí nad Labem u psychologie) jsou sloučeny; pole institutionalSiteNetworks nese vazbu na site_id výhradně pro institucionální právnické osoby bez osobních údajů.",
     },
     summary.rows
   );

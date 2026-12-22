@@ -103,7 +103,8 @@ test("published Excel workbooks carry number formats and AutoFilter ranges on gl
     const buf = await readFile(path.join(ROOT, rel));
     const stylesXml = extractZipEntryXml(buf, "xl/styles.xml");
     assert.match(stylesXml, /#,##0/, `${rel}: missing thousands separator format`);
-    assert.match(stylesXml, /#,##0\.00/, `${rel}: missing CZK decimal format`);
+    // write-excel-file 4.1.8 (#136) refers to Excel's built-in formats by id (4 = #,##0.00).
+    assert.match(stylesXml, /#,##0\.00|<xf numFmtId="4"/, `${rel}: missing CZK decimal format`);
 
     const coverXml = extractZipEntryXml(buf, "xl/worksheets/sheet1.xml");
     assert.doesNotMatch(coverXml, /<autoFilter/, `${rel}: cover sheet should not carry AutoFilter`);

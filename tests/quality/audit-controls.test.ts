@@ -322,7 +322,11 @@ test("3. cross-table national sum reconciliation holds for NR-04-68, NR-04-46, a
     for (const col of ["person_months", "quantity", "reimbursement_czk"] as const) {
       const rSum = rr.reduce((s, r) => s + (r[col] ?? 0), 0);
       const sSum = sr.reduce((s, r) => s + (r[col] ?? 0), 0);
-      if (rSup === 0 && sSup === 0) assert.equal(rSum, sSum, `NR-04-68 ${k} ${col}`);
+      // Each row of crowns is rounded on its own, so two splits may differ by half a crown per row.
+      const slack = col === "reimbursement_czk" ? (rr.length + sr.length) / 2 : 0;
+      const diff = Math.abs(rSum - sSum);
+      if (rSup === 0 && sSup === 0)
+        assert.ok(diff <= slack, `NR-04-68 ${k} ${col}: ${rSum} vs ${sSum}`);
       else if (sSup === 0 && rSup > 0) assert.ok(rSum <= sSum && sSum - rSum >= rSup);
       else if (rSup === 0 && sSup > 0) assert.ok(sSum <= rSum && rSum - sSum >= sSup);
     }

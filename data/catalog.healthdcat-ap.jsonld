@@ -7276,11 +7276,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 27301,
+          "dcat:byteSize": 27322,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "7b85083f6658710bf165146b9931a2b05695c2dbab551b644309448e4bc8ca42"
+            "spdx:checksumValue": "ba4551100db5243fc060908ce6df326bad66b28159f65e000689589518f0ac93"
           }
         }
       ]

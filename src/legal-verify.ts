@@ -33,6 +33,8 @@ export interface LegalAndFactsManifest {
 export interface EsbirkaDetail {
   typZneni?: string;
   datumUcinnostiZneniOd?: string;
+  /** Last day of this version; set only when a later version is already approved. */
+  datumUcinnostiZneniDo?: string;
   uplnaCitace?: string;
   staleUrl?: string;
 }
@@ -404,6 +406,17 @@ export function validateEsbirkaResponse(
   ) {
     warnings.push(
       `newer amendment effective from ${detail.datumUcinnostiZneniOd} (last verified ${statute.lastVerifiedEffectiveFrom}); review cited clauses`
+    );
+  }
+
+  // An older version than the recorded one means the record is wrong: nobody can have read a text that
+  // e-Sbírka does not have. This passed silently for 372/2011 until 22. 12. 2026.
+  if (
+    detail.datumUcinnostiZneniOd &&
+    detail.datumUcinnostiZneniOd < statute.lastVerifiedEffectiveFrom
+  ) {
+    errors.push(
+      `recorded version ${statute.lastVerifiedEffectiveFrom} does not exist in e-sbirka (current one is effective from ${detail.datumUcinnostiZneniOd}); fix lastVerifiedEffectiveFrom`
     );
   }
 

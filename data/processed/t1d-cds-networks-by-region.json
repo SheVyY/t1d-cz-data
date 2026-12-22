@@ -12,7 +12,7 @@
   "expectedCardCounts": {
     "centres": 26,
     "podiatry": 45,
-    "education": 47,
+    "education": 48,
     "psychology": 30,
     "nutrition": 11
   },
@@ -846,7 +846,7 @@
       "nutrition": false
     }
   ],
-  "note": "Krajské počty garantovaných sítí České diabetologické společnosti ČLS JEP (centra, podiatrie, edukace, psychologie a rozšířené ambulance s nutričním terapeutem) spárované s registrem NRPZS (NR-01-06). Duplicitní karty na diab.cz (Jihlava u edukace a Ústí nad Labem u psychologie) jsou sloučeny; pole institutionalSiteNetworks nese vazbu na site_id výhradně pro institucionální právnické osoby bez osobních údajů.",
+  "note": "Krajské počty garantovaných sítí České diabetologické společnosti ČLS JEP (centra, podiatrie, edukace, psychologie a rozšířené ambulance s nutričním terapeutem) spárované s registrem NRPZS (NR-01-06). Duplicitní karty na diab.cz (Jihlava a České Budějovice u edukace, Ústí nad Labem u psychologie) jsou sloučeny; pole institutionalSiteNetworks nese vazbu na site_id výhradně pro institucionální právnické osoby bez osobních údajů.",
   "rows": [
     {
       "region_code": "CZ010",

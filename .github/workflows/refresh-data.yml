@@ -1,7 +1,7 @@
 name: Kontrola a aktualizace dat ÚZIS a VZP
 # Název běhu podle druhu: watchdog.yml podle něj pozná měsíční plnou obnovu. run-name nečte env,
 # proto podmínka opakuje FULL_REFRESH (hlídá tests/pipeline/workflow-schedule.test.ts).
-run-name: ${{ (inputs.force_refresh == true || github.event.schedule == '23 7 1 * *') && 'Plná obnova dat' || 'Kontrola zdrojů' }}
+run-name: ${{ github.event.schedule == '23 7 1 * *' && 'Plná obnova dat' || 'Kontrola zdrojů' }}
 
 on:
   schedule:
@@ -10,18 +10,17 @@ on:
     # Když některý server neodpovídá, obnova počká na další kontrolu (refresh_mode z probe). Výjimka
     # je režim stale: soubory toho serveru jsou v cache a sedí s main, pak obnova poběží bez něj.
     # Když to ověřit nejde, běh skončí stejně klidně jako odložený: bez chyby a bez issue o selhání.
+    # ÚZIS odpovídá jen z české sítě (src/cz-only-hosts.ts): tady se jeho servery neptáme a přepočet
+    # dat dělá `pnpm ops:cz` na počítači v Česku. Tahle kontrola hlídá ostatní zdroje a čekající změny.
     # Minuty mimo celou hodinu: GitHub plány na celou hodinu často odkládá o mnoho hodin.
     - cron: "17 */6 * * *"
     # Měsíční plná obnova (~40 minut, hlavně roční soubory SÚKL): pojistka pro zdroj, který opraví
     # soubor a nezmění ETag, Last-Modified ani velikost. Řetězec musí sedět s FULL_REFRESH a s
     # timeout-minutes v úloze build (hlídá tests/pipeline/workflow-schedule.test.ts).
     - cron: "23 7 1 * *"
+  # Ručně jen kontrola zdrojů. Plné stažení na přání dělá `pnpm ops:cz --full` v Česku: bez ÚZIS by
+  # tady přepočet nikdy neproběhl.
   workflow_dispatch:
-    inputs:
-      force_refresh:
-        description: "Vynutit plné stažení a přepočet i když HEAD probe nehlásí změnu"
-        type: boolean
-        default: false
 
 permissions: {}
 
@@ -37,18 +36,27 @@ jobs:
     # Plná obnova stahuje všechny roky SÚKL po ~60 MB a potřebuje víc času než běžná kontrola (#263).
     # I běžná změna musí stihnout studenou cache (~25 minut stahování + přepočet), jinak se cache
     # nikdy neuloží a každý další běh skončí stejně (9. 12. 2026). Krok obnovy má vlastní kratší limit.
-    timeout-minutes: ${{ (inputs.force_refresh == true || github.event.schedule == '23 7 1 * *') && 90 || 60 }}
+    timeout-minutes: ${{ github.event.schedule == '23 7 1 * *' && 90 || 60 }}
     permissions:
       contents: read
       issues: read
       # Stale mode reads the open data PR's branch name (scripts/check-reuse.ts compares its files).
       pull-requests: read
     env:
-      FULL_REFRESH: ${{ inputs.force_refresh == true || github.event.schedule == '23 7 1 * *' }}
-      # Manual force_refresh forces every non-pinned file ('all'); scheduled monthly cron uses
-      # 'monthly' so closed SÚKL eRecept years (older than current & previous year) are force-checked
+      FULL_REFRESH: ${{ github.event.schedule == '23 7 1 * *' }}
+      # The monthly cron uses 'monthly' so closed SÚKL eRecept years (older than current & previous year) are force-checked
       # quarterly (Jan/Apr/Jul/Oct) while daily HEAD probes still catch header changes immediately (#16).
-      FORCE_MODE: ${{ inputs.force_refresh == true && 'all' || (github.event.schedule == '23 7 1 * *' && 'monthly' || '') }}
+      FORCE_MODE: ${{ github.event.schedule == '23 7 1 * *' && 'monthly' || '' }}
+      # Tests of numbers written by hand in texts: a drift opens a draft PR instead of stopping the
+      # refresh. The same list as PARITY_TESTS in src/ops-cz.ts (tests/pipeline/ops-cz.test.ts).
+      PARITY_TESTS: >-
+        tests/quality/narrative-parity.test.ts
+        tests/web/chart-source-years.test.ts
+        tests/web/chart-text-parity.test.ts
+        tests/web/docs-facts.test.ts
+        tests/web/hospitalizations-by-region-facts.test.ts
+        tests/web/hospitalizations-intensive-care-facts.test.ts
+        tests/web/hospitalizations-length-of-stay-facts.test.ts
     outputs:
       has_diff: ${{ steps.diff.outputs.has_diff }}
       needs_review: ${{ steps.diff.outputs.needs_review }}
@@ -200,7 +208,7 @@ jobs:
       - name: Ověřit data, schémata, SDC, invarianty, typy a formátování (tvrdý gate)
         if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
         run: |
-          mapfile -t CORE_TESTS < <(find tests -name '*.test.ts' ! -name 'narrative-parity.test.ts' ! -name 'chart-text-parity.test.ts' | sort)
+          mapfile -t CORE_TESTS < <(find tests -name '*.test.ts' | grep -vxFf <(tr ' ' '\n' <<< "$PARITY_TESTS") | sort)
           node --test "${CORE_TESTS[@]}" \
             && pnpm check-types \
             && pnpm exec prettier --check .
@@ -209,7 +217,8 @@ jobs:
         id: parity
         if: steps.probe.outputs.refresh_mode == 'run' || steps.reuse.outputs.ready == 'true'
         run: |
-          if node --test tests/quality/narrative-parity.test.ts tests/web/chart-text-parity.test.ts > parity-drift.txt 2>&1; then
+          read -ra PARITY <<< "$PARITY_TESTS"
+          if node --test "${PARITY[@]}" > parity-drift.txt 2>&1; then
             echo "needs_narrative_update=false" >> "$GITHUB_OUTPUT"
             rm -f parity-drift.txt
           else

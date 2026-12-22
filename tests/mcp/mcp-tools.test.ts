@@ -8,6 +8,7 @@ import { MCP_ALLOWED_FILES, MCP_RESOURCES, MCP_TOOLS } from "../../src/mcp-tool-
 import { executeMcpTool, readMcpResource, type McpDataLoader } from "../../src/mcp-tools.ts";
 import { DATASET_SCHEMAS } from "../../src/schemas.ts";
 import type { SummaryMetrics } from "../../src/summary-metrics.ts";
+import { withHiddenCell } from "./hidden-cell.ts";
 
 const ROOT = process.cwd();
 const PROCESSED = path.join(ROOT, "data", "processed");
@@ -32,8 +33,11 @@ test("docs/llms.txt matches deterministic generator and carries verified figures
 
   const generated = renderLlmsTxt(metrics, strictLatest);
   assert.equal(committed, generated, "docs/llms.txt is out of sync; run pnpm sync:docs");
-  assert.ok(committed.includes("34,294"), "expected strict 2025 all-age T1D figure");
-  assert.ok(committed.includes("5,193"), "expected 2025 youth insulin-only figure");
+  assert.ok(strictLatest, "the strict all-age table is empty");
+  assert.ok(
+    committed.includes(Number(strictLatest.patients).toLocaleString("en-US")),
+    "expected the newest strict all-age T1D figure"
+  );
   assert.ok(
     committed.includes(`${DATASET_SCHEMAS.length} datasets`),
     `expected ${DATASET_SCHEMAS.length} dataset count`
@@ -140,8 +144,14 @@ test("t1d_get_trends returns strict all-age estimate, supports sex split, and re
   const rows = res.structuredContent?.["rows"] as Array<{ year: number; patients: number }>;
   assert.equal(rows.length, 6);
   const strict = res.structuredContent?.["strict_all_age_latest"] as StrictAllAgeSnapshot;
-  assert.equal(strict.year, 2025);
-  assert.equal(strict.patients, 34294);
+  const strictTable = (await diskLoader("t1d-ndr-strict-insulin-only.json")) as {
+    rows: { year: number; age_band: string; sex: string; patients: number }[];
+  };
+  const newest = strictTable.rows
+    .filter((r) => r.age_band === "all" && r.sex === "all")
+    .reduce((a, b) => (b.year > a.year ? b : a));
+  assert.equal(strict.year, newest.year);
+  assert.equal(strict.patients, newest.patients);
 
   const female = await executeMcpTool(
     "t1d_get_trends",
@@ -149,6 +159,7 @@ test("t1d_get_trends returns strict all-age estimate, supports sex split, and re
       cohort: "youth_0_19_insulin_only",
       sex: "female",
       from_year: 2025,
+      to_year: 2025,
       include_strict_all_age: false,
     },
     diskLoader
@@ -180,7 +191,7 @@ test("t1d_get_district_care joins 3 tables and strictly preserves SDC < 5 nulls 
   const benesov = await executeMcpTool(
     "t1d_get_district_care",
     { district: "Benesov" },
-    diskLoader
+    withHiddenCell(diskLoader)
   );
   assert.equal(benesov.isError, undefined);
   const districts = benesov.structuredContent?.["districts"] as Array<Record<string, unknown>>;
@@ -279,7 +290,11 @@ test("t1d_get_sukl_dispensing filters cleanly without truncating full year and v
     diskLoader
   );
   assert.equal(ins.isError, undefined);
-  assert.equal(ins.structuredContent?.["year"], 2025, "defaults to latest full 12-month year");
+  const dispensed = (await diskLoader("sukl-insulin-dispensing-by-region.json")) as {
+    rows: { year: number; month: number }[];
+  };
+  const fullYear = Math.max(...dispensed.rows.filter((r) => r.month === 12).map((r) => r.year));
+  assert.equal(ins.structuredContent?.["year"], fullYear, "defaults to latest full 12-month year");
   assert.equal(ins.structuredContent?.["resolved_region_name"], "Česko");
   assert.equal(ins.structuredContent?.["returned"], 12);
   assert.equal(ins.structuredContent?.["truncated"], false);
@@ -326,8 +341,10 @@ test("t1d_get_sukl_dispensing filters cleanly without truncating full year and v
     diskLoader
   );
   assert.equal(prov2026.isError, undefined);
-  assert.equal(prov2026.structuredContent?.["provisional"], true);
-  assert.ok(Number(prov2026.structuredContent?.["months_covered"]) < 12);
+  // Provisional exactly while December is missing.
+  const months2026 = new Set(dispensed.rows.filter((r) => r.year === 2026).map((r) => r.month));
+  assert.equal(prov2026.structuredContent?.["months_covered"], months2026.size);
+  assert.equal(prov2026.structuredContent?.["provisional"], months2026.size < 12);
 
   const glu = await executeMcpTool(
     "t1d_get_sukl_dispensing",
@@ -451,7 +468,11 @@ test("MCP error handling guards invalid types, unknown tools, and resources", as
   const r1 = await readMcpResource("t1d://methodology-rules", diskLoader);
   assert.ok(r1.contents[0]!.text.includes("SDC < 5"));
   const r2 = await readMcpResource("t1d://llms.txt", diskLoader);
-  assert.ok(r2.contents[0]!.text.includes("34,294"));
+  assert.equal(
+    r2.contents[0]!.text,
+    await readFile(path.join(ROOT, "docs", "llms.txt"), "utf8"),
+    "the resource must be the published llms.txt"
+  );
   const r3 = await readMcpResource("t1d://catalog", diskLoader);
   assert.equal(JSON.parse(r3.contents[0]!.text).inventory.datasetsCount, DATASET_SCHEMAS.length);
   await assert.rejects(() => readMcpResource("t1d://unknown", diskLoader), /Unknown resource URI/);

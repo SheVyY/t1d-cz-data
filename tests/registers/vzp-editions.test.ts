@@ -15,7 +15,12 @@ import {
   parseKnownVzpEditions,
   type VzpEdition,
 } from "../../src/vzp-editions.ts";
-import { newestVzpValidityDate, parseVzpDiabetesXlsx, readVzpEditionDate } from "../../src/vzp.ts";
+import {
+  extractVzpVersion,
+  newestVzpValidityDate,
+  parseVzpDiabetesXlsx,
+  readVzpEditionDate,
+} from "../../src/vzp.ts";
 
 const url = (version: number) =>
   `https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt${version}p.xlsx`;
@@ -174,16 +179,23 @@ test("published VZP changelog includes edition 1150, all compared sources, and m
       parseVzpDiabetesXlsx(prevXlsx),
       parseVzpDiabetesXlsx(currXlsx),
     ]);
+    // The pair moves with every monthly codebook, so it comes from the downloaded files themselves.
+    const { files } = JSON.parse(
+      await readFile(path.join(root, ".local/raw/manifest.json"), "utf8")
+    ) as { files: Record<string, { finalUrl: string }> };
+    const previousVersion = extractVzpVersion(files["vzp-pzt-prev"]?.finalUrl ?? "");
+    const currentVersion = extractVzpVersion(files["vzp-pzt-poukaz"]?.finalUrl ?? "");
+    assert.ok(previousVersion && currentVersion && previousVersion < currentVersion);
     const fresh = buildVzpChangelogRows(
       diffVzpCatalogues(prevRows, currRows, WATCHED_DIABETES_CATEGORIES),
-      { previousVersion: 1151, currentVersion: 1152 }
+      { previousVersion, currentVersion }
     );
-    const published1152 = ch.rows.filter(
-      (r) => r.previous_version === 1151 && r.current_version === 1152
+    const published = ch.rows.filter(
+      (r) => r.previous_version === previousVersion && r.current_version === currentVersion
     );
-    assert.equal(published1152.length, fresh.length, "1151->1152 row count must match live diff");
+    assert.equal(published.length, fresh.length, "the newest pair must match the live diff");
     assert.deepEqual(
-      published1152.map((r) => `${r.change_type}:${r.vzp_code}:${r.changed_field}`).sort(),
+      published.map((r) => `${r.change_type}:${r.vzp_code}:${r.changed_field}`).sort(),
       fresh.map((r) => `${r.change_type}:${r.vzp_code}:${r.changed_field}`).sort()
     );
   }

@@ -83,10 +83,13 @@ export class HostBreaker {
     return [...this.streak].filter(([, n]) => n >= this.limit).map(([host]) => host);
   }
 
-  /** One issue line per host that missed any address, in place of one line per address. */
-  problems(): string[] {
-    return [...this.missed].map(
-      ([host, n]) => `${host}: server neodpověděl, neověřeno ${n} ${addresses(n)}`
-    );
+  /**
+   * One issue line per host that missed any address, in place of one line per address. `keep`
+   * limits the lines to the hosts a run reports on (`pnpm ops:cz` reports only Czech-only hosts).
+   */
+  problems(keep: (host: string) => boolean = () => true): string[] {
+    return [...this.missed]
+      .filter(([host]) => keep(host))
+      .map(([host, n]) => `${host}: server neodpověděl, neověřeno ${n} ${addresses(n)}`);
   }
 }

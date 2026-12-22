@@ -3,6 +3,8 @@
 // the ÚZIS data folders to find files the catalogue does not know yet, such as a new year's archive.
 // Why it never stops at the first error: one dead link must not hide a change in another source.
 // A host that stops answering is skipped for the rest of the run and named once (host-breaker.ts).
+// On GitHub the Czech-only ÚZIS hosts are never contacted; `pnpm ops:cz` covers them from Czechia and
+// sets PROBE_REPORT_HOSTS so its issue names only what this check cannot see (cz-only-hosts.ts).
 import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { z } from "zod";
@@ -17,10 +19,12 @@ import {
   writeStaleWatchState,
 } from "../src/archive-watch.ts";
 import { ProvenanceSchema, SourcesCatalogSchema } from "../src/contracts.ts";
+import { hostScope, inScope } from "../src/cz-only-hosts.ts";
 import type { Dispatcher } from "undici";
 import { HostBreaker, isConnectionFailure } from "../src/host-breaker.ts";
 import { hostnameOf, runByHost } from "../src/host-queue.ts";
 import {
+  deferNotes,
   evaluateSourceProbe,
   frozenArchiveState,
   refreshMode,
@@ -41,6 +45,10 @@ import {
 import { extractVzpVersion, resolveVzpLatestUrl } from "../src/vzp.ts";
 
 const ROOT = process.cwd();
+// `skip`: hosts this runner cannot reach, never contacted. `only`: hosts whose findings this run reports.
+const SCOPE = hostScope(process.env, "PROBE_REPORT_HOSTS");
+const contacts = (url: string) => !SCOPE.skip.includes(hostnameOf(url));
+const reports = (url: string) => inScope(url, SCOPE);
 // Read by refresh-data.yml, which turns it into one open issue.
 const WATCH_PATH = path.join(ROOT, WATCH_PATHS.markdown);
 
@@ -100,10 +108,13 @@ async function listUpstream(
     return folders;
   };
   for (const folder of listingFolders(urls)) {
+    if (!contacts(folder)) continue;
     try {
       if ((await list(folder)).includes("Archiv/")) await list(new URL("Archiv/", folder).href);
     } catch (err) {
-      if (!isConnectionFailure(err)) problems.push(`výpis složky ${folder}: ${brief(err)}`);
+      if (!isConnectionFailure(err) && reports(folder)) {
+        problems.push(`výpis složky ${folder}: ${brief(err)}`);
+      }
     }
     await pause();
   }
@@ -126,16 +137,16 @@ async function main(net: Net) {
   const probeJobs: Array<{ src: Source; target: DownloadTarget }> = [];
   for (const src of catalog.sources) {
     // The previous-month VZP snapshot only moves when the current VZP catalogue moves.
-    if (src.id === "vzp-pzt-prev") continue;
+    if (src.id === "vzp-pzt-prev" || !contacts(src.url)) continue;
     let targets: DownloadTarget[];
     try {
       targets = await targetsOf(src, prov, year, net);
     } catch (err) {
-      if (!isConnectionFailure(err)) problems.push(`${src.id}: ${brief(err)}`);
+      if (!isConnectionFailure(err) && reports(src.url)) problems.push(`${src.id}: ${brief(err)}`);
       continue;
     }
     for (const target of targets) {
-      probeJobs.push({ src, target });
+      if (contacts(target.url)) probeJobs.push({ src, target });
     }
   }
 
@@ -166,12 +177,12 @@ async function main(net: Net) {
         console.log(`[probe] ${target.key}: soubor za ${target.year} zatím neexistuje`);
       } else if (isConnectionFailure(err)) {
         console.log(`[probe] ${target.key}: neověřeno, ${brief(err)}`);
-      } else {
+      } else if (reports(target.url)) {
         problems.push(`${target.key}: ${brief(err)}`);
       }
       continue;
     }
-    dates.set(src.id, [...(dates.get(src.id) ?? []), head.lastModified]);
+    if (reports(target.url)) dates.set(src.id, [...(dates.get(src.id) ?? []), head.lastModified]);
     const res = evaluateSourceProbe(prov.sources[target.key], head);
     let mark = res.changed ? `ZMĚNA (${res.reason})` : "beze změny";
     if (src.fetchPolicy === "immutable") {
@@ -180,7 +191,7 @@ async function main(net: Net) {
         changed.push({ id: target.key, reason: "new_pin" });
         changedHosts.add(hostnameOf(target.url));
       }
-      if (state === "revised") revised.push(target.key);
+      if (state === "revised" && reports(target.url)) revised.push(target.key);
       mark = {
         refetch: "NOVÝ OTISK, stáhne se znovu",
         revised: "ZMĚNA, čeká na schválení",
@@ -189,11 +200,13 @@ async function main(net: Net) {
     } else if (res.changed) {
       changed.push({ id: target.key, reason: res.reason });
       changedHosts.add(hostnameOf(target.url));
-      pending.push({
-        key: target.key,
-        upstream: head.lastModified,
-        have: prov.sources[target.key]?.lastModified ?? null,
-      });
+      if (reports(target.url)) {
+        pending.push({
+          key: target.key,
+          upstream: head.lastModified,
+          have: prov.sources[target.key]?.lastModified ?? null,
+        });
+      }
     }
     console.log(`[probe] ${target.key} (${src.fetchPolicy ?? "monthly"}): ${mark}`);
   }
@@ -201,40 +214,41 @@ async function main(net: Net) {
   const catalogueUrls = catalog.sources.map((s) => s.url);
   const listed = await listUpstream(catalogueUrls, problems, net);
   const notUsed = watchList.notUsed.map((n) => n.url);
-  const unknown = unknownFiles(listed, catalogueUrls, notUsed);
+  const unknown = unknownFiles(listed, catalogueUrls, notUsed).filter(reports);
   const now = new Date();
-  const vzpYear = missingVzpYear(
-    catalog.sources.map((s) => s.id),
-    now
-  );
+  const vzpUrl = catalog.sources.find((s) => s.id === "vzp-pzt-poukaz")?.url;
+  const vzpYear =
+    vzpUrl && reports(vzpUrl)
+      ? missingVzpYear(
+          catalog.sources.map((s) => s.id),
+          now
+        )
+      : null;
   console.log(`[watch] souborů ve výpisech: ${listed.length}, neznámých: ${unknown.length}`);
   const full = process.env.FULL_REFRESH === "true";
   const down = net.breaker.down;
   const mode = refreshMode({
     changed: changed.length > 0,
     full,
-    manual: full && process.env.GITHUB_EVENT_NAME === "workflow_dispatch",
     down,
     changedUp: [...changedHosts].some((h) => !down.includes(h)),
     reusable: reusableHosts(catalog.sources),
+    away: SCOPE.skip,
   });
-  const deferred = {
-    run: [],
-    skip: [],
-    defer: [
-      full
-        ? "Měsíční plná obnova se kvůli tomu odložila. Až zdroj odpoví, spustit ji ručně: Actions, Run workflow, force_refresh."
-        : "Obnova dat počká, až zdroj znovu odpoví. Změny se nepromeškají, další kontrola je najde znovu.",
-    ],
-    stale: [
-      down.length === 1
-        ? `Obnova dat poběží bez ${down[0]}: jeho data zůstanou ve zveřejněné verzi, pokud jsou ověřené soubory ještě uložené. Jinak počká, až server znovu odpoví.`
-        : `Obnova dat poběží bez ${down.join(", ")}: jejich data zůstanou ve zveřejněné verzi, pokud jsou ověřené soubory ještě uložené. Jinak počká, až servery znovu odpoví.`,
-    ],
-  }[mode];
+  // A host the other run watches is late there, not here. A host this run must skip stays in: its
+  // last file growing old is the only sign that nobody started `pnpm ops:cz`.
+  const keptSources = Object.fromEntries(
+    Object.entries(prov.sources).filter(
+      ([, s]) => reports(s.finalUrl) || SCOPE.skip.includes(hostnameOf(s.finalUrl))
+    )
+  );
   const findingsBase = {
-    problems: [...net.breaker.problems(), ...problems, ...deferred],
-    overdue: overdueSources(dates, now, prov.sources),
+    problems: [
+      ...net.breaker.problems((host) => reports(`https://${host}/`)),
+      ...problems,
+      ...deferNotes({ mode, full, down }),
+    ],
+    overdue: overdueSources(dates, now, keptSources),
     revised,
     unknown,
     vzpYear,
@@ -242,6 +256,7 @@ async function main(net: Net) {
   const issue = renderWatchIssue({
     ...findingsBase,
     waiting: waitingRefreshes({ mode, pending, now }),
+    waitingFor: down.length === 0 && SCOPE.skip.length > 0 ? "czech-run" : "source",
   });
   if (mode === "stale") {
     // Saved so check-reuse.ts can surface 7-day lateRefreshes if offline cache reuse falls back (ready=false).
@@ -249,6 +264,8 @@ async function main(net: Net) {
   } else {
     await rm(path.join(ROOT, WATCH_PATHS.state), { force: true });
   }
+  // An old finding must not outlive its cause: `pnpm ops:cz` keeps .local between runs.
+  await rm(WATCH_PATH, { force: true });
   if (issue) {
     await mkdir(path.dirname(WATCH_PATH), { recursive: true });
     await writeFile(WATCH_PATH, issue);
@@ -256,10 +273,17 @@ async function main(net: Net) {
   }
 
   const summary = changed.map((c) => `${c.id}:${c.reason}`).join(",") || "none";
+  // Hosts that hold the build back here, the Czech-only ones included, for the stale reuse check.
+  const blocked = [...new Set([...down, ...SCOPE.skip])];
+  if (SCOPE.skip.length > 0) {
+    console.log(
+      `[probe] ${SCOPE.skip.join(", ")}: dostupné jen z české sítě, pokrývá je pnpm ops:cz.`
+    );
+  }
   console.log(
     {
       run: `\n[probe] Obnova dat proběhne (změny: ${summary}).`,
-      defer: `\n[probe] Změna u ${changed.length} zdrojů, ale ${down.join(", ")} neodpovídá: obnova počká.`,
+      defer: `\n[probe] Změna u ${changed.length} zdrojů, ale ${blocked.join(", ")} tu neodpovídá: obnova počká.`,
       stale: `\n[probe] Změna u ${changed.length} zdrojů, ${down.join(", ")} neodpovídá: obnova zkusí už ověřené soubory.`,
       skip: "\n[probe] Žádný sledovaný soubor se nezměnil.",
     }[mode]
@@ -268,7 +292,7 @@ async function main(net: Net) {
     const ids = changed.map((c) => c.id).join(",");
     await appendFile(
       process.env.GITHUB_OUTPUT,
-      `changed=${changed.length > 0}\nrefresh_mode=${mode}\nreasons=${summary}\nchanged_ids=${ids}\nwatch=${issue !== null}\ndown_hosts=${down.join(",")}\n`
+      `changed=${changed.length > 0}\nrefresh_mode=${mode}\nreasons=${summary}\nchanged_ids=${ids}\nwatch=${issue !== null}\ndown_hosts=${blocked.join(",")}\n`
     );
   }
 }
