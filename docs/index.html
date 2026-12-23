@@ -67,7 +67,7 @@
     />
     <meta
       name="twitter:description"
-      content="Otevřená data o diabetu 1. typu v ČR ze 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 28 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
+      content="Otevřená data o diabetu 1. typu v ČR ze 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 29 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta
@@ -302,7 +302,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí má hrazený senzor a kolik se
-            doplácí za pomůcky? Odpovědi z veřejných registrů: 28 grafů, 48 tabulek, kalkulačka
+            doplácí za pomůcky? Odpovědi z veřejných registrů: 29 grafů, 48 tabulek, kalkulačka
             doplatků a všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -486,7 +486,7 @@
               klávesnici.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 28 grafů ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 29 grafů ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Čtyři kroky úvodního přehledu">
           <button
@@ -819,7 +819,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          Vše (28)
+          Vše (29)
         </button>
         <button
           type="button"
@@ -830,7 +830,7 @@
           tabindex="-1"
           data-chart-group="ndr"
         >
-          Senzory, pumpy a věk (11)
+          Senzory, pumpy a věk (12)
         </button>
         <button
           type="button"
@@ -2742,6 +2742,178 @@
                   perorálních antidiabetik).
                 </p>
                 <p>Geometrie krajů: Eurostat GISCO 2024 (NUTS-3, 1:3M).</p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-umrtnost" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Poměr úmrtnosti (SMR) u diabetu 1. typu podle věku (odhad, 2025)</h2>
+            <p class="chart-deck">
+              V roce 2025 zemřelo z jakékoli příčiny 706 z 34 294 lidí v odhadu diabetu 1. typu. U
+              stejně starých žen a mužů v celé ČR by jich bylo 442. Poměr obou čísel (SMR) je 1,60,
+              hodnota 1 by znamenala stejnou úmrtnost.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Celý odhad (2025)</span
+                ><span class="chart-stat-val">1,60</span
+                ><span class="chart-stat-label">95% interval 1,48–1,72</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Věk 0–39 let</span
+                ><span class="chart-stat-val">19 ze 14 130</span
+                ><span class="chart-stat-label">lidí zemřelo, očekávaných 7,2</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Věk 40–59 let</span
+                ><span class="chart-stat-val">103 z 9 779</span
+                ><span class="chart-stat-label">lidí zemřelo, očekávaných 31,2</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="Zobrazení: Poměr úmrtnosti u diabetu 1. typu"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Graf
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-29-table"
+                  >
+                    Tabulka
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-29"
+                  aria-haspopup="dialog"
+                  aria-label="Zvětšit graf: Poměr úmrtnosti u diabetu 1. typu"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Zvětšit</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-29-table" hidden></div>
+              <div class="chart-mount" id="vis-29">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/29-mortality-smr-by-age-2025.svg"
+                  width="778"
+                  height="482"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Poměr úmrtnosti (SMR) s 95% intervaly u žen a mužů ve 3 věkových pásmech v roce 2025. Ve věku 60+ je nejblíž hodnotě 1, do 40 let jsou intervaly nejširší."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Zdroj:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                a ČSÚ OBY04BCR (2025)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/29-mortality-smr-by-age-2025.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): Poměr úmrtnosti u diabetu 1. typu"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-29"
+                  data-png-name="29-mortality-smr-by-age-2025.png"
+                  aria-label="Stáhnout PNG: Poměr úmrtnosti u diabetu 1. typu"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/29-mortality-smr-by-age-2025.svg"
+                  download
+                  aria-label="Stáhnout SVG: Poměr úmrtnosti u diabetu 1. typu"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/29-mortality-smr-by-age-2025.vl.json"
+                  aria-label="Specifikace Vega-Lite: Poměr úmrtnosti u diabetu 1. typu"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/t1d-ndr-mortality-smr.csv"
+                  aria-label="CSV data: Poměr úmrtnosti u diabetu 1. typu"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/t1d-ndr-mortality-smr.parquet"
+                  aria-label="Parquet data: Poměr úmrtnosti u diabetu 1. typu"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: Poměr úmrtnosti u diabetu 1. typu"
+                  data-cite="Graf Poměr úmrtnosti (SMR) u diabetu 1. typu podle věku (odhad, 2025) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS ČR NR-18-01 a ČSÚ OBY04BCR, přísná kohorta jen na inzulinu, n = 34 294), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Co poměr znamená a kde se může mýlit</summary>
+              <div class="method-note-body">
+                <p>
+                  <strong>Co je SMR:</strong> počet skutečných úmrtí dělený počtem, který by
+                  odpovídal úmrtnosti stejně starých lidí stejného pohlaví v celé ČR (<a
+                    href="./metodika.html"
+                    >úmrtnostní tabulky ČSÚ</a
+                  >). Popisuje celou skupinu, ne riziko jednoho člověka.
+                </p>
+                <p>
+                  <strong>Malé počty:</strong> do 40 let je úmrtí málo, proto jsou intervaly široké.
+                  Vysoký poměr tu vzniká i z velmi nízké úmrtnosti mladých lidí v celé populaci.
+                </p>
+                <p>
+                  <strong>Příčiny:</strong> počítají se úmrtí ze všech příčin. Data neříkají, kolik
+                  z nich souvisí s diabetem.
+                </p>
+                <p>
+                  <strong>Zkreslení oběma směry:</strong> chybí část lidí, kteří se v roce úmrtí už
+                  neléčili, což poměr snižuje. Zemřelé už nejde z odhadu vyřadit kvůli pozdějšímu
+                  jinému léku, což ho zvyšuje, nejvíc v prvních letech. Graf proto ukazuje jen
+                  poslední rok a starší roky v tabulce nejsou trend.
+                </p>
+                <p>
+                  <strong>Věk 60+:</strong> patří sem i lidé s jiným typem diabetu, kteří začali
+                  rovnou inzulinem. Diabetu 1. typu lépe odpovídají pásma 0–39 a 40–59 let.
+                </p>
               </div>
             </details>
           </article>

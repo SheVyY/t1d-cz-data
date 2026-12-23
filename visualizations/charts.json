@@ -1,14 +1,26 @@
 {
   "$comment": "Jediný seznam grafů. Pořadí = pořadí na webu (Obr. 1, 2, …). Z něj se generuje tabulka ve visualizations/README.md, počty v záložkách webu a šířky SVG (pnpm sync:docs, pnpm render:charts). Datová sada bez grafu patří do withoutChart s důvodem, hlídá to tests/web/chart-coverage.test.ts.",
   "topics": [
-    { "id": "ndr", "cs": "Senzory, pumpy a věk", "en": "Sensors, Pumps & Age" },
-    { "id": "pomucky", "cs": "Úhrady a pomůcky", "en": "Spend & Devices" },
+    {
+      "id": "ndr",
+      "cs": "Senzory, pumpy a věk",
+      "en": "Sensors, Pumps & Age"
+    },
+    {
+      "id": "pomucky",
+      "cs": "Úhrady a pomůcky",
+      "en": "Spend & Devices"
+    },
     {
       "id": "hospitalizace",
       "cs": "Hospitalizace, DKA a prevence",
       "en": "Hospitalizations & DKA"
     },
-    { "id": "pracoviste", "cs": "Pracoviště a předepisování", "en": "Clinics & Prescribing" }
+    {
+      "id": "pracoviste",
+      "cs": "Pracoviště a předepisování",
+      "en": "Clinics & Prescribing"
+    }
   ],
   "charts": [
     {
@@ -118,6 +130,16 @@
       "form": "Dvě mapy krajů",
       "why": "Odchylka od průměru ČR v prostoru, sousední kraje vedle sebe.",
       "featured": true,
+      "status": "web",
+      "svgWidth": 620
+    },
+    {
+      "file": "29-mortality-smr-by-age-2025",
+      "topic": "ndr",
+      "name": "Poměr úmrtnosti (SMR) proti celé ČR podle věku a pohlaví (odhad z přísné kohorty, 2025)",
+      "form": "Body s intervalem spolehlivosti",
+      "why": "Šířka intervalu ukazuje nejistotu u malých počtů, čára na 1 je úmrtnost celé ČR.",
+      "featured": false,
       "status": "web",
       "svgWidth": 620
     },
@@ -332,11 +354,6 @@
       "resource": "sukl-glucagon-dispensing-by-region",
       "status": "planned",
       "reason": "Kraje seřazené podle vydaných balení glukagonu na obyvatele, jen roky se všemi 12 měsíci."
-    },
-    {
-      "resource": "t1d-ndr-mortality-smr",
-      "status": "planned",
-      "reason": "Body s intervalem spolehlivosti a čárou na 1 podle věku a pohlaví, s pečlivým popisem, co poměr znamená."
     },
     {
       "resource": "t1d-hospitalizations-by-age",

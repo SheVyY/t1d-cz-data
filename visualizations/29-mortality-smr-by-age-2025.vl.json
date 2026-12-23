@@ -1,0 +1,266 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Poměr úmrtnosti (SMR) u diabetu 1. typu podle věku (odhad, 2025)",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01) + ČSÚ (OBY04BCR), přísná kohorta, n = 34 294 · CC BY 4.0",
+      "Úmrtí ze všech příčin · 1 = stejně jako stejně staří lidé v celé ČR",
+      "Úsečka = 95% interval spolehlivosti · věk 60+ zahrnuje i část lidí s jiným typem"
+    ],
+    "anchor": "start"
+  },
+  "description": "Standardizovaný poměr úmrtnosti (SMR) ze všech příčin v přísné kohortě jen na inzulinu (odhad diabetu 1. typu z historie léčby, ÚZIS NDR NR-18-01) proti úmrtnostním tabulkám ČSÚ v roce 2025, s 95% intervaly spolehlivosti. Hodnota 1 znamená stejnou úmrtnost jako u stejně starých lidí stejného pohlaví v celé ČR. Celkem 1,60 (1,48–1,72), tedy 706 úmrtí při 442 očekávaných. Ženy a muži podle věku: 0–39 let 3,67 (1,34–7,99) a 2,35 (1,25–4,01), 40–59 let 4,92 (3,43–6,85) a 2,83 (2,19–3,58), 60+ let 1,42 (1,25–1,60) a 1,47 (1,31–1,64).",
+  "data": {
+    "url": "../data/processed/t1d-ndr-mortality-smr.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "patients": "number",
+        "observed_deaths": "number",
+        "expected_deaths": "number",
+        "smr": "number",
+        "smr_ci_low": "number",
+        "smr_ci_high": "number"
+      }
+    }
+  },
+  "width": "container",
+  "height": 230,
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "ref": 1
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [4, 3],
+        "strokeWidth": 1.3,
+        "color": "#475569"
+      },
+      "encoding": {
+        "x": {
+          "field": "ref",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year && datum.age_band !== 'all'"
+        },
+        {
+          "filter": "datum.sex !== 'all' && isValid(datum.smr)"
+        },
+        {
+          "calculate": "datum.age_band === '0-39' ? '0–39 let' : datum.age_band === '40-59' ? '40–59 let' : '60+ let'",
+          "as": "pasmo"
+        },
+        {
+          "calculate": "datum.sex === 'female' ? 'Ženy' : 'Muži'",
+          "as": "pohlavi_label"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2.4
+      },
+      "encoding": {
+        "y": {
+          "field": "pasmo",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0–39 let", "40–59 let", "60+ let"]
+          }
+        },
+        "yOffset": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Ženy", "Muži"],
+            "paddingOuter": 0.6
+          }
+        },
+        "color": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Ženy", "Muži"],
+            "range": ["#b5226d", "#0072b2"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal"
+          }
+        },
+        "x": {
+          "field": "smr_ci_low",
+          "type": "quantitative",
+          "title": "Poměr úmrtnosti (1 = stejně jako v celé ČR)",
+          "scale": {
+            "domain": [0, 8],
+            "zero": true
+          },
+          "axis": {
+            "tickCount": 8,
+            "format": ".0f"
+          }
+        },
+        "x2": {
+          "field": "smr_ci_high"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "latest_year"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.latest_year && datum.age_band !== 'all'"
+        },
+        {
+          "filter": "datum.sex !== 'all' && isValid(datum.smr)"
+        },
+        {
+          "calculate": "datum.age_band === '0-39' ? '0–39 let' : datum.age_band === '40-59' ? '40–59 let' : '60+ let'",
+          "as": "pasmo"
+        },
+        {
+          "calculate": "datum.sex === 'female' ? 'Ženy' : 'Muži'",
+          "as": "pohlavi_label"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90,
+        "opacity": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "pasmo",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0–39 let", "40–59 let", "60+ let"]
+          }
+        },
+        "yOffset": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Ženy", "Muži"],
+            "paddingOuter": 0.6
+          }
+        },
+        "color": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Ženy", "Muži"],
+            "range": ["#b5226d", "#0072b2"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal"
+          }
+        },
+        "x": {
+          "field": "smr",
+          "type": "quantitative"
+        },
+        "shape": {
+          "field": "pohlavi_label",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Ženy", "Muži"],
+            "range": ["circle", "square"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "pasmo",
+            "type": "nominal",
+            "title": "Věkové pásmo"
+          },
+          {
+            "field": "pohlavi_label",
+            "type": "nominal",
+            "title": "Pohlaví"
+          },
+          {
+            "field": "smr",
+            "type": "quantitative",
+            "title": "Poměr úmrtnosti (SMR)",
+            "format": ".2f"
+          },
+          {
+            "field": "smr_ci_low",
+            "type": "quantitative",
+            "title": "95% interval od",
+            "format": ".2f"
+          },
+          {
+            "field": "smr_ci_high",
+            "type": "quantitative",
+            "title": "95% interval do",
+            "format": ".2f"
+          },
+          {
+            "field": "observed_deaths",
+            "type": "quantitative",
+            "title": "Počet úmrtí",
+            "format": ",.0f"
+          },
+          {
+            "field": "expected_deaths",
+            "type": "quantitative",
+            "title": "Očekávaná úmrtí",
+            "format": ",.1f"
+          },
+          {
+            "field": "patients",
+            "type": "quantitative",
+            "title": "Počet osob",
+            "format": ",.0f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}

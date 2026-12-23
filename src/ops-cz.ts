@@ -25,6 +25,7 @@ export const PARITY_TESTS: readonly string[] = [
   "tests/web/hospitalizations-by-region-facts.test.ts",
   "tests/web/hospitalizations-intensive-care-facts.test.ts",
   "tests/web/hospitalizations-length-of-stay-facts.test.ts",
+  "tests/web/mortality-smr-facts.test.ts",
 ];
 
 /**

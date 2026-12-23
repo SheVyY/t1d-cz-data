@@ -6,7 +6,7 @@ An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czech
 
 | Estimated T1D in Czechia    | Youth 0–19 with sensor      | Published scope                | Source volume                                             |
 | --------------------------- | --------------------------- | ------------------------------ | --------------------------------------------------------- |
-| **~35,000 people**          | **98.6%** _(2025)_          | **48 tables · 28 charts**      | **118.63 million source rows**                            |
+| **~35,000 people**          | **98.6%** _(2025)_          | **48 tables · 29 charts**      | **118.63 million source rows**                            |
 | Strict NDR cohort: `34,294` | Pump: `55.7%` (`n = 5,193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (14 open datasets from 5 registers), CZSO, VZP, SÚKL |
 
 _Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
@@ -176,7 +176,7 @@ Tracking insulin-only youth (0–19) at their first-ever record in `NR-18-01` (a
 
 </details>
 
-All **28 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)) and Vega-Lite specs are live on the [web explorer](https://data.sjednickou.cz/docs/en/) with one-click PNG export.
+All **29 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)) and Vega-Lite specs are live on the [web explorer](https://data.sjednickou.cz/docs/en/) with one-click PNG export.
 
 ## AI assistants
 
@@ -190,7 +190,7 @@ A public MCP server for AI assistants will follow if there is interest. Say so i
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | [`data/excel/`](./data/README.md)                                                           | 2 ready-to-open Excel workbooks with column glossary: **Overview (20 sheets)** + **Full (51 sheets)**; the overview opens with a printable “Co hradí pojišťovna” (what insurance covers) sheet in Czech | Clinicians, journalists, families |
 | [`reports/`](./reports/README.md)                                                           | Generated Markdown summaries (`cz-t1d-overview.md` + monthly VZP diff)                                                                                                                                  | Readers & media                   |
-| [`visualizations/`](./visualizations/README.md)                                             | All 28 publication-ready `.svg` charts and Vega-Lite specs                                                                                                                                              | Articles, talks, reports          |
+| [`visualizations/`](./visualizations/README.md)                                             | All 29 publication-ready `.svg` charts and Vega-Lite specs                                                                                                                                              | Articles, talks, reports          |
 | [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md)                   | 48 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                                                                                                                      | Data analysts & researchers       |
 | [`docs/`](./docs/README.md)                                                                 | 4-page static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt)                                                                                           | Web contributors & AI agents      |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Node 26 streaming pipeline and domain-organized automated test suite                                                                                                                                    | Software developers               |
@@ -238,7 +238,7 @@ pnpm verify:sources    # live content check of cited Czech laws (e-sbirka.cz API
 pnpm refresh           # polite cadence-aware fetch -> SQLite -> CSV/JSON/Parquet/Excel/DCAT/SVG + reports
 pnpm diff:vzp          # compare current vs. previous monthly VZP Group 05 catalog
 pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, Excel & SHA256SUMS
-pnpm render:charts     # regenerate 28 accessible SVG charts from Vega-Lite specs
+pnpm render:charts     # regenerate 29 accessible SVG charts from Vega-Lite specs
 ```
 
 </details>
@@ -288,7 +288,7 @@ You can contribute right now, without money: a correction, a comment, a checked 
 
 ## Accessibility
 
-The website [`data.sjednickou.cz`](https://data.sjednickou.cz/docs/en/) aims for WCAG 2.2 AA: contrast in both themes, keyboard navigation, and text alternatives and CSV/Excel tables for each of the 28 charts. Interactive Vega-Lite charts fall back to static SVG with a direct data download. If you run into an accessibility barrier, please write to `data@sjednickou.cz` or open an [Issue](https://github.com/SheVyY/t1d-cz-data/issues).
+The website [`data.sjednickou.cz`](https://data.sjednickou.cz/docs/en/) aims for WCAG 2.2 AA: contrast in both themes, keyboard navigation, and text alternatives and CSV/Excel tables for each of the 29 charts. Interactive Vega-Lite charts fall back to static SVG with a direct data download. If you run into an accessibility barrier, please write to `data@sjednickou.cz` or open an [Issue](https://github.com/SheVyY/t1d-cz-data/issues).
 
 ## License and citation
 
