@@ -8,6 +8,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **Dva nové grafy (Issue #61):** poměr úmrtnosti (SMR) podle věku a pohlaví za rok 2025 s 95% intervaly a hospitalizace `E10` podle věku a typu přijetí za rok 2024. Čísla ve specifikacích i v textech obou stránek přepočítávají z tabulek `tests/web/mortality-smr-facts.test.ts` a `tests/web/hospitalizations-by-age-facts.test.ts`.
 - **Nezávislý přepočet každého čísla:** `pnpm audit:cells` přepočítá všech 48 tabulek ze surových souborů v Pythonu a DuckDB. Sloupec nebo zdrojový řádek, který nikdo nekontroluje, je chyba. `--self-test` pokazí hodnotu v každém sloupci a ověří, že to kontrola pozná. `pnpm ops:cz` bez ní datové PR neotevře.
 - **Obnova dat z české sítě se nezastaví na textech:** nový číselník VZP, nové čtvrtletí nebo změna počtu pracovišť už běh `pnpm ops:cz` nezastaví. Rozdíl v ručně psaných číslech otevře koncept PR. Běh pozná i upravený commit člověka, při výpadku jiného zdroje použije ověřené soubory a do veřejných úkolů nepíše cestu k domovské složce. Tlačítko `force_refresh` na GitHubu zmizelo, bez ÚZIS nic nepřepočítalo.
 - **Zkouška na budoucích datech:** kontroly proběhly na zkušební kopii s novým rokem registru, novým čtvrtletím, další edicí VZP a úbytkem ambulancí. Kontroly teď berou roky a počty z tabulek, takže je nová data nezastaví. Když některá tabulka vyjde prázdná, sestavení skončí chybou a stará verze se nevydá za novou. Audit buněk zvládne třetí edici VZP i rok, ke kterému ČSÚ ještě nevydal úmrtnostní tabulky.
@@ -34,6 +35,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Zranitelný `minimatch` ve vývojových závislostech:** `write-excel-file` 4.1.21 přináší opravenou verzi 11. Soubory v `data/` vyšly po výměně beze změny.
 - **Počty listů v testech odvozené, ne napevno:** test odkazů v Excelu hledal první datový list jako `sheet3.xml` a test metrik počítal s „+ 2“ pomocnými listy. Po přidání listu „Co hradí pojišťovna“ oba čtou počet z `EXCEL_SUPPORT_SHEET_NAMES`.
 - **Počet listů přehledu v dokumentaci:** `pnpm sync:docs` neuměl rozlišit přehledový a kompletní sešit. Když přehled narostl z 18 na 19 listů, přepsal jeho počet všude na 50. Nově čte, o kterém sešitu věta mluví, a kontroluje i zápis „19 / 50 listů“. Hlídá to `tests/quality/inventory-docs.test.ts`.
 - **Hlídání zdrojů bez tichých výpadků:** 9. 12. 2026 kontrola našla změnu u eReceptu SÚKL, ale stahování nestihlo 25minutový limit, GitHub běh zrušil a žádné issue nevzniklo. Prázdná cache pak každý další běh dovedla ke stejnému konci. Nově: kontrola zdrojů běží každých 6 hodin, běžná obnova má 60 minut a krok stahování vlastní kratší limit, stažené soubory se uloží do cache i po selhání, zrušený nebo nedoběhnutý běh otevře issue s hlášenou změnou a další úspěšná obnova ho zavře. Kontrola zákonů běží každé pondělí místo jednou měsíčně. Nové `watchdog.yml` denně ověří, že obě kontroly jsou zapnuté a běží, jinak otevře issue. Hlídá to `tests/pipeline/workflow-alerts.test.ts`.
