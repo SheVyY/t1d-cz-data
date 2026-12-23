@@ -232,6 +232,17 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
     re: /(_Snapshot:\s+)([A-Z][a-z]+\s+\d{4})(\s*·)/gu,
     expected: (m) => snapshotMonth(m.generatedAt, "en"),
   },
+  // The same month in the README citations: no release exists yet, so they name the data, not a version.
+  {
+    id: "snapshot-citation-cs",
+    re: /([Ss]tav dat:\s+)(\p{L}+\s+\d{4})([).;}])/gu,
+    expected: (m) => snapshotMonth(m.generatedAt, "cs"),
+  },
+  {
+    id: "snapshot-citation-en",
+    re: /([Ss]napshot:\s+)([A-Z][a-z]+\s+\d{4})([).;}])/gu,
+    expected: (m) => snapshotMonth(m.generatedAt, "en"),
+  },
   // Registered diabetology care sites (NRPZS KPI).
   {
     id: "clinics-total-cs",

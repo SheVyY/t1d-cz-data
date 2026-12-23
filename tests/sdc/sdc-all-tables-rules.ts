@@ -158,7 +158,8 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
       {
         name: "annual years add up to pooled onset-by-age window",
         groupBy: ["age_band", "sex"],
-        total: { table: "t1d-ndr-onset-by-age", where: { window: ["2015-2024"] } },
+        // The table holds one window, and its end moves with every new year of the register.
+        total: { table: "t1d-ndr-onset-by-age" },
         columns: same(["new_patients_y0", "persistent_y0_y1"]),
         minLines: 12 * 3 * 2,
       },

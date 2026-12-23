@@ -257,7 +257,9 @@ test("published regional ESP 2013 and district rate tables have complete coverag
   const regDoc = JSON.parse(
     await readFile(path.join(outDir, "t1d-regional-rates-esp2013.json"), "utf8")
   ) as { rows: Array<Record<string, number | string | null>> };
-  assert.equal(regDoc.rows.length, 224, "expected 16 years x 14 NUTS-3 regions = 224 rows");
+  const rateYears = new Set(regDoc.rows.map((r) => r.year)).size;
+  assert.ok(rateYears >= 16, `expected at least 16 years, got ${rateYears}`);
+  assert.equal(regDoc.rows.length, rateYears * 14, "every year needs all 14 NUTS-3 regions");
   for (const r of regDoc.rows) {
     assert.ok(
       typeof r.youth_0_19_per_100k === "number" &&

@@ -18,6 +18,7 @@ import type {
   DistrictCommutingRow,
   DistrictRow,
 } from "../../docs/explorer-logic.mjs";
+import { hideBenesovSensors } from "../mcp/hidden-cell.ts";
 import { FakeNode, installGlobals } from "./fake-dom.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
@@ -50,11 +51,14 @@ test("buildDistrictPrintModel preserves < 5 SDC nulls, joins real tables, exclud
     null
   );
 
-  // Benešov (CZ0201) has suppressed youth CGM share (null) and 8 clinics (6 institutional + 2 private)
+  // Benešov (CZ0201) with a hidden youth CGM share; clinics open and close, so counts come from the table
+  const hidden = hideBenesovSensors(ndrDist);
+  const clinics = clinicsDist.rows.find((r) => r.district_code === "CZ0201")!.total_sites;
+  const institutional = clinicsSites.rows.filter((r) => r.district_code === "CZ0201").length;
   for (const locale of ["cs", "en"] as const) {
     const model = buildDistrictPrintModel({
       districtCode: "CZ0201",
-      ndrDistrictRows: ndrDist.rows,
+      ndrDistrictRows: hidden.rows,
       ndrTrendRows: ndrTrends.rows,
       clinicDistrictRows: clinicsDist.rows,
       clinicSiteRows: clinicsSites.rows,
@@ -86,8 +90,11 @@ test("buildDistrictPrintModel preserves < 5 SDC nulls, joins real tables, exclud
 
     // Clinics show aggregate institutional vs private split without any site or physician names
     const clinicMetric = model.metrics[2]!;
-    assert.equal(clinicMetric.value, "8");
-    assert.match(clinicMetric.detail, /6.*2/);
+    assert.equal(clinicMetric.value, String(clinics));
+    assert.match(
+      clinicMetric.detail,
+      new RegExp(`${institutional}.*${Number(clinics) - institutional}`)
+    );
 
     // Mandatory anti-ranking caveat + CC BY 4.0 footer + primary sources
     const joinedCaveats = model.caveats.join(" ");
@@ -236,6 +243,9 @@ test("buildRegionPrintModel joins regional tables, computes multi-year deltas, a
     loadJson<{ generatedAt: string }>("provenance.json"),
   ]);
   const snapshotDate = prov.generatedAt.slice(0, 10);
+  // The hidden cells and the 2020-2025 change below belong to 2025, so newer years stay out.
+  for (const file of [ndrReg, ndrTrends, hosp, presc])
+    file.rows = file.rows.filter((r) => Number(r.year) <= 2025);
 
   assert.equal(buildRegionPrintModel({ regionCode: "", ndrRegionRows: ndrReg.rows }), null);
   assert.equal(buildRegionPrintModel({ regionCode: "CZ999", ndrRegionRows: ndrReg.rows }), null);

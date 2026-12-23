@@ -47,7 +47,7 @@ test("buildCdsNetworksSummary produces exact 14-region totals, deduplicates dupl
   assert.equal(sum("paediatric_centres"), 6);
   assert.equal(sum("total_centres"), 26);
   assert.equal(sum("podiatry_sites"), 45);
-  assert.equal(sum("education_sites"), 46); // 47 cards minus 1 Jihlava duplicate
+  assert.equal(sum("education_sites"), 46); // 48 cards minus the Jihlava and České Budějovice duplicates
   assert.equal(sum("psychology_sites"), 29); // 30 cards minus 1 Ústí nad Labem duplicate
   assert.equal(sum("psychology_paediatric_sites"), 7);
   assert.equal(sum("nutrition_sites"), 11);

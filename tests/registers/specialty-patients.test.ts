@@ -161,17 +161,20 @@ test("published t1d-patients-by-specialty.json covers 2010-2025, passes Zod sche
     }
   }
 
-  // Primary-care codes ("001", "002") must span all 16 years (verifying 2010-2019 zero-padding).
+  // Primary-care codes ("001", "002") must span every year since 2010 (verifying 2010-2019 zero-padding).
+  const years = new Set(payload.rows.map((r) => r.year)).size;
+  assert.ok(years >= 16, `expected at least 16 years, got ${years}`);
   for (const code of ["001", "002", "103", "705"]) {
     const codeYears = payload.rows.filter((r) => r.specialty_code === code).map((r) => r.year);
-    assert.equal(codeYears.length, 16, `specialty ${code} must have all 16 annual snapshots`);
+    assert.equal(codeYears.length, years, `specialty ${code} must have every annual snapshot`);
   }
 
   // Latest year must include all multidisciplinary & screening specialties.
+  const latestYear = Math.max(...payload.rows.map((r) => r.year));
   const latestCodes = new Set(
-    payload.rows.filter((r) => r.year === 2025).map((r) => r.specialty_code)
+    payload.rows.filter((r) => r.year === latestYear).map((r) => r.specialty_code)
   );
   for (const required of ["103", "705", "108", "209", "102", "107", "006", "916", "901", "719"]) {
-    assert.ok(latestCodes.has(required), `missing specialty ${required} in 2025`);
+    assert.ok(latestCodes.has(required), `missing specialty ${required} in ${latestYear}`);
   }
 });

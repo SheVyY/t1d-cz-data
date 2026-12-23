@@ -1,9 +1,11 @@
 // Live content truth verifier for all cited Czech laws (via official e-sbirka.gov.cz JSON API),
 // EU GDPR (EUR-Lex), and external clinical/institutional fact sources in legal-and-facts.json.
 // Usage: `pnpm verify:sources` (on-demand or scheduled; polite 300ms spacing per request).
+// On GitHub the Czech-only hosts are skipped; `pnpm ops:cz` checks just them via VERIFY_ONLY_HOSTS.
 import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { CDS_NETWORK_PAGES, countCdsPageCards } from "../src/cds-networks.ts";
+import { hostScope, inScope } from "../src/cz-only-hosts.ts";
 import {
   renderVerifyWarningsIssue,
   resolveVerifyUrl,
@@ -17,12 +19,15 @@ import {
   type StatuteSpec,
   type VerifyWarning,
 } from "../src/legal-verify.ts";
+import { compareUpcomingVersion, dayAfter, upcomingWarning } from "../src/legal-upcoming.ts";
 import { USER_AGENT } from "../src/safe-fetch.ts";
 
 const ROOT = process.cwd();
 const MANIFEST_PATH = path.join(ROOT, "legal-and-facts.json");
 const WARNINGS_PATH = path.join(ROOT, VERIFY_WARNINGS_PATH);
+const SCOPE = hostScope(process.env, "VERIFY_ONLY_HOSTS");
 const ESBIRKA_API_BASE = "https://e-sbirka.gov.cz/sbr-cache/dokumenty-sbirky/";
+const MAX_FRAGMENT_PAGES = 100;
 
 async function sleep(ms: number) {
   await new Promise((r) => setTimeout(r, ms));
@@ -48,31 +53,51 @@ async function fetchJson<T>(url: string): Promise<T> {
   return JSON.parse(body) as T;
 }
 
+type FragmentPage = { seznam?: Array<{ xhtml?: string }>; pocetStranek?: number };
+
+/** Reads fragment pages in order until `enough` says stop; no `enough` reads the whole act. */
+async function fetchFragments(base: string, enough?: (texts: string[]) => boolean) {
+  const texts: string[] = [];
+  let pages = 1;
+  for (let p = 0; p < pages; p++) {
+    const page = await fetchJson<FragmentPage>(`${base}/fragmenty?cisloStranky=${p}`);
+    pages = page.pocetStranek ?? 1;
+    // A cap that cuts the act short would report a section as missing or unchanged, so it stops instead.
+    if (pages > MAX_FRAGMENT_PAGES)
+      throw new Error(`e-Sbírka: ${pages} stránek předpisu, čekáno méně`);
+    texts.push(...(page.seznam ?? []).map((f) => stripHtml(f.xhtml ?? "")));
+    if (enough?.(texts)) break;
+    await sleep(200);
+  }
+  return texts;
+}
+
 async function verifyEsbirkaStatute(statute: StatuteSpec) {
-  const encodedPath = encodeURIComponent(statute.eSbirkaPath!);
-  const detailUrl = `${ESBIRKA_API_BASE}${encodedPath}`;
-  const detail = await fetchJson<EsbirkaDetail>(detailUrl);
+  const base = `${ESBIRKA_API_BASE}${encodeURIComponent(statute.eSbirkaPath!)}`;
+  const detail = await fetchJson<EsbirkaDetail>(base);
   await sleep(250);
 
-  const fragBase = `${ESBIRKA_API_BASE}${encodedPath}/fragmenty`;
-  const firstPage = await fetchJson<{ seznam?: Array<{ xhtml?: string }>; pocetStranek?: number }>(
-    `${fragBase}?cisloStranky=0`
+  const until = detail.datumUcinnostiZneniDo;
+  // Without an approved next version, stop once every section and clause is found.
+  const texts = await fetchFragments(
+    base,
+    until ? undefined : (t) => validateEsbirkaResponse(statute, detail, t).ok
   );
-  const texts = (firstPage.seznam ?? []).map((f) => stripHtml(f.xhtml ?? ""));
-  const totalPages = Math.min(firstPage.pocetStranek ?? 1, 25);
+  const result = validateEsbirkaResponse(statute, detail, texts);
+  if (!until) return result;
 
-  // Stop fetching further pages once every section and content pattern is already verified.
-  for (let p = 1; p < totalPages; p++) {
-    const probe = validateEsbirkaResponse(statute, detail, texts);
-    if (probe.ok) break;
-    await sleep(200);
-    const page = await fetchJson<{ seznam?: Array<{ xhtml?: string }> }>(
-      `${fragBase}?cisloStranky=${p}`
-    );
-    texts.push(...(page.seznam ?? []).map((f) => stripHtml(f.xhtml ?? "")));
+  const from = dayAfter(until);
+  const nextBase = `${ESBIRKA_API_BASE}${encodeURIComponent(`${statute.eSbirkaPath}/${from}`)}`;
+  const next = await fetchJson<EsbirkaDetail>(nextBase);
+  if (next.datumUcinnostiZneniOd !== from) {
+    result.errors.push(`version effective from ${from} could not be read from e-sbirka`);
+    return { ...result, ok: false };
   }
-
-  return validateEsbirkaResponse(statute, detail, texts);
+  const change = compareUpcomingVersion(statute, from, texts, await fetchFragments(nextBase));
+  const warning = upcomingWarning(change);
+  if (warning) result.warnings.push(warning);
+  else console.log(`  NEXT ${statute.id}: znění od ${from} citované části nemění`);
+  return result;
 }
 
 async function verifyHtmlSource(spec: {
@@ -92,10 +117,20 @@ async function main() {
   );
 
   let failures = 0;
+  let skipped = 0;
   const warningItems: VerifyWarning[] = [];
+  // Out of scope: a Czech-only host on GitHub, or anything else when ops:cz names its hosts.
+  const outOfScope = (id: string, url: string) => {
+    if (inScope(url, SCOPE)) return false;
+    skipped += 1;
+    if (SCOPE.only.length === 0)
+      console.log(`  SKIP ${id}: dostupné jen z české sítě (pnpm ops:cz)`);
+    return true;
+  };
 
   console.log("=== 1. Právní předpisy (e-sbirka.cz JSON API & EUR-Lex) ===");
   for (const statute of manifest.statutes) {
+    if (outOfScope(statute.id, statute.url)) continue;
     try {
       const result = statute.eSbirkaPath
         ? await verifyEsbirkaStatute(statute)
@@ -127,6 +162,7 @@ async function main() {
 
   console.log("\n=== 2. Externí faktické zdroje (HTTP 200 + obsahová shoda) ===");
   for (const fact of manifest.externalFacts) {
+    if (outOfScope(fact.id, resolveVerifyUrl(fact))) continue;
     try {
       const result = await verifyHtmlSource(fact);
       if (result.ok) {
@@ -150,6 +186,7 @@ async function main() {
 
   console.log("\n=== 3. Počty pracovišť v 5 specializovaných sítích ČDS (diab.cz) ===");
   for (const page of CDS_NETWORK_PAGES) {
+    if (outOfScope(`cds:${page.id}`, page.url)) continue;
     try {
       const { status, body } = await fetchBoundedText(page.url, "*/*");
       if (status < 200 || status >= 300) {
@@ -192,7 +229,7 @@ async function main() {
   }
 
   console.log(
-    `\n[verify:sources] Hotovo: ${failures} selhání, ${warningItems.length} upozornění na novější novelu či neověřený zdroj.`
+    `\n[verify:sources] Hotovo: ${failures} selhání, ${warningItems.length} upozornění na novější novelu či neověřený zdroj, ${skipped} mimo rozsah tohoto běhu.`
   );
   if (failures > 0) {
     process.exitCode = 1;

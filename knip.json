@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["docs/app.js", "docs/theme-init.js"],
+  "entry": ["docs/app.js", "docs/theme-init.js", "scripts/audit-cells/shared-rules.ts"],
   "ignoreFiles": ["docs/*.d.mts"],
-  "ignoreBinaries": ["gitleaks", "actionlint", "zizmor", "frictionless", "cffconvert"],
+  "ignoreBinaries": ["gitleaks", "actionlint", "zizmor", "frictionless", "cffconvert", "uv"],
   "ignoreExportsUsedInFile": true
 }

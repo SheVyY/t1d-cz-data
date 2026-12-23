@@ -302,6 +302,18 @@ test("rules catch every stale wording that was found in the docs, and sync repai
   }
 });
 
+test("the snapshot month in README citations follows the data, like the header", async () => {
+  const metrics = { ...(await savedMetrics()), generatedAt: "2026-12-01T06:05:59.000Z" };
+  const stale =
+    "Stav dat: listopad 2026. 2026 · (stav dat: listopad 2026) · Snapshot: November 2026; · " +
+    "version = {snapshot: November 2026}";
+  assert.equal(
+    syncInventoryText(stale, metrics),
+    "Stav dat: prosinec 2026. 2026 · (stav dat: prosinec 2026) · Snapshot: December 2026; · " +
+      "version = {snapshot: December 2026}"
+  );
+});
+
 test("DATA_CHANGELOG.md is checked only above its snapshot log; dated history is left alone", () => {
   const md = [
     "## Aktuální datový snímek",
