@@ -263,7 +263,7 @@ function minMaxYears(rows: Array<Record<string, unknown>>): [number | null, numb
 function minMaxPeriods(rows: Array<Record<string, unknown>>): [number | null, number | null] {
   const years: Array<{ year: number }> = [];
   for (const r of rows) {
-    const period = r.window ?? r.start_years ?? r.discharge_years;
+    const period = r.window ?? r.start_years ?? r.discharge_years ?? r.death_years;
     const m = /^(\d{4})-(\d{4})$/.exec(typeof period === "string" ? period.trim() : "");
     // People first seen in 2024 and followed for 1 year are looked up in 2025.
     if (m)

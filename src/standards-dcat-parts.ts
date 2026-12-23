@@ -86,6 +86,7 @@ export function dcatFrequency(name: string, sourceIds: string[]): string {
     name === "t1d-procedures-by-specialty" ||
     name === "t1d-patients-by-specialty" ||
     name === "t1d-device-commuting-by-district" ||
+    name === "t1d-deaths-underlying-cause" ||
     sourceIds.some(
       (id) =>
         id === "uzis-nr-18-01" ||
@@ -178,6 +179,12 @@ export function dcatTemporal(
   ) {
     return {
       začátek: temporalStartOverride ?? "2015-01-01",
+      konec: temporalEndOverride ?? "2025-12-31",
+    };
+  }
+  if (name === "t1d-deaths-underlying-cause") {
+    return {
+      začátek: temporalStartOverride ?? "2001-01-01",
       konec: temporalEndOverride ?? "2025-12-31",
     };
   }
@@ -312,10 +319,15 @@ export function dcatKeywords(name: string, sourceIds: string[]): { cs: string[];
   if (
     name.includes("-e10") ||
     name === "t1d-diabetes-types-overview" ||
+    name === "t1d-deaths-underlying-cause" ||
     name.startsWith("t1d-hospitalizations-")
   ) {
     cs.add("MKN-10 E10");
     en.add("ICD-10 E10");
+  }
+  if (name === "t1d-deaths-underlying-cause") {
+    cs.add("příčiny smrti");
+    en.add("causes of death");
   }
   if (name.startsWith("t1d-ndr-")) {
     cs.add("NDR");

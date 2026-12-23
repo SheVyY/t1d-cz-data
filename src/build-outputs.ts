@@ -99,6 +99,7 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
               }
             : {}),
           ...p.hospitalRowsScanned,
+          ...(p.deathsRowsScanned ? { csuDeathsRowsScanned: p.deathsRowsScanned } : {}),
           ...(p.sukl ? suklCoverage(p.sukl) : {}),
           ...(p.devicePrescribing
             ? {

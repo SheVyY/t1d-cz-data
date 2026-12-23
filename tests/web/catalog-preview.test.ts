@@ -376,6 +376,7 @@ test("matchesCatalogQuery resolves Czech inflections, brand synonyms, English cl
     ["hospitalization", "t1d-hospitalizations-e10"],
     ["pregnancy", "t1d-pregnancy-hospitalizations-o24"],
     ["mortality", "t1d-ndr-mortality-smr"],
+    ["pricina smrti", "t1d-deaths-underlying-cause"],
     ["transition", "t1d-ndr-transition"],
     ["glucagon", "sukl-glucagon-dispensing-by-region"],
     ["insulin", "t1d-insulins-e10"],

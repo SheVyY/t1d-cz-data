@@ -9,6 +9,7 @@ import { resolveBuildTimestamp } from "../src/build-timestamp.ts";
 import { buildDevicePrescribing } from "../src/device-prescribing-tables.ts";
 import { loadAndBuildMortalitySmr } from "../src/mortality-smr.ts";
 import { loadHospitalCareTables } from "../src/hospital-care-build.ts";
+import { loadDeathsByCause } from "../src/csu-deaths.ts";
 import { loadCsuMidYearPopulation } from "../src/csu-population.ts";
 import { aggregateCdsNetworksFromNrpzs, writeCdsNetworksOutput } from "../src/cds-networks.ts";
 import { aggregateUzisClinics } from "../src/clinics.ts";
@@ -287,6 +288,7 @@ async function main() {
       ? buildOnsetRatesByAgeSex(ndr.onsetByAgeAnnualRaw, csu.czByYearAgeSex)
       : [];
   const mortalitySmr = await loadAndBuildMortalitySmr(RAW_DIR, ndr.strictMortalityRaw);
+  const deaths = await loadDeathsByCause(RAW_DIR);
 
   const specialtyProcs = await loadOptionalSource(
     path.join(RAW_DIR, "uzis-nr-04-78.csv.gz"),
@@ -390,6 +392,7 @@ async function main() {
     districtRatesLatest,
     onsetRatesByAgeSex,
     mortalitySmr: mortalitySmr.rows,
+    ...deaths,
     ...hospitalCare,
     specialtyProcs,
     specialtyPatients,

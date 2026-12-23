@@ -374,6 +374,16 @@ export function buildCodelistRows(): {
       label_cs: "Senzor CGM nebo FGM (DM_prostredky_CGM, DM_prostredky_FGM)",
     },
     ...[
+      ["all", "Všechny věky (t1d-deaths-underlying-cause)"],
+      ["0-39", "Děti a mladí dospělí 0–39 let (t1d-deaths-underlying-cause)"],
+      ["40-59", "Dospělí 40–59 let (t1d-deaths-underlying-cause)"],
+      ["60+", "Dospělí a senioři 60+ let (t1d-deaths-underlying-cause)"],
+    ].map(([code, label_cs]) => ({
+      codelist: "age_band_deaths",
+      code: code!,
+      label_cs: label_cs!,
+    })),
+    ...[
       ["all", "Všechny věky (t1d-ndr-mortality-smr)"],
       ["0-39", "Děti a mladí dospělí 0–39 let (t1d-ndr-mortality-smr)"],
       ["40-59", "Dospělí 40–59 let (t1d-ndr-mortality-smr)"],

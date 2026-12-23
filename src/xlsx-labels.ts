@@ -199,6 +199,11 @@ export const FIELD_LABELS_CS: Record<string, string> = {
 
   // Mortality and the strict cohort
   prior_history_years: "Let historie v registru",
+  death_years: "Roky úmrtí",
+  deaths_e10_e14: "Úmrtí na diabetes (E10–E14)",
+  deaths_e10: "Z toho 1. typ (E10)",
+  deaths_e11_e14: "Z toho ostatní typy (E11–E14)",
+  pct_e10: "Podíl E10 (%)",
   observed_deaths: "Zemřelí",
   expected_deaths: "Očekávaná úmrtí",
   smr: "SMR (poměr úmrtnosti)",

@@ -50,7 +50,7 @@
     />
     <meta
       property="og:description"
-      content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR ze 15 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL (139,31 mil. řádků, 50 tabulek): 98,6 % mládeže 0–19 let se senzorem, mapa ESP 2013, 4znaková DKA E10.1, úhrady 7 pojišťoven (2,68 mld. Kč) a všech 77 okresů. CC BY 4.0."
+      content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR ze 15 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL (140,66 mil. řádků, 51 tabulek): 98,6 % mládeže 0–19 let se senzorem, mapa ESP 2013, 4znaková DKA E10.1, úhrady 7 pojišťoven (2,68 mld. Kč) a všech 77 okresů. CC BY 4.0."
     />
     <meta property="og:url" content="https://data.sjednickou.cz/docs/" />
     <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
@@ -87,7 +87,7 @@
         "@type": "Dataset",
         "name": "t1d-cz-data: Otevřená data o diabetu 1. typu v České republice (MKN-10 E10)",
         "alternateName": "Czech Type 1 Diabetes Open Data (UZIS CR + CZSO + VZP CR + SUKL)",
-        "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v ČR ze 15 oficiálních sad z 5 registrů ÚZIS ČR (NDR NR-18-01 2010-2025, NRHZS NR-04-82/80/79/77/78/68/46/40/38/30/09, NRHOSP NR-05-01 1994-2024, NRIP NR-23-01 2010-2025, NRPZS NR-01-06), ČSÚ DataStat OBY02D a OBY04BCR (2010-2025; celkem 139,31 mil. řádků), SÚKL (eRecept výdej a DLP) a VZP ČR (skupina 05) ve 50 tabulkách. Bez přímých osobních údajů pacientů (49 agregovaných/katalogových tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+        "description": "Reprodukovatelné otevřené datové sady o diabetu 1. typu (MKN-10 E10) v ČR ze 15 oficiálních sad z 5 registrů ÚZIS ČR (NDR NR-18-01 2010-2025, NRHZS NR-04-82/80/79/77/78/68/46/40/38/30/09, NRHOSP NR-05-01 1994-2024, NRIP NR-23-01 2010-2025, NRPZS NR-01-06), ČSÚ DataStat OBY02D, OBY04BCR a OBY04PRIC05 (2001-2025; celkem 140,66 mil. řádků), SÚKL (eRecept výdej a DLP) a VZP ČR (skupina 05) v 51 tabulkách. Bez přímých osobních údajů pacientů (50 agregovaných/katalogových tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
         "url": "https://github.com/SheVyY/t1d-cz-data",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
@@ -120,6 +120,7 @@
           "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
           "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
           "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
+          "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv",
           "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky",
           "https://opendata.sukl.gov.cz/katalog-otevrenych-dat",
           "https://opendata.sukl.gov.cz/katalog-otevrenych-dat/databaze-lecivych-pripravku-dlp"
@@ -133,7 +134,7 @@
           },
           {
             "@type": "DataDownload",
-            "name": "Kompletní Excel (53 listů)",
+            "name": "Kompletní Excel (54 listů)",
             "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "contentUrl": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx"
           },
@@ -295,7 +296,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí má hrazený senzor a kolik se
-            doplácí za pomůcky? Odpovědi z veřejných registrů: 30 grafů, 50 tabulek, kalkulačka
+            doplácí za pomůcky? Odpovědi z veřejných registrů: 30 grafů, 51 tabulek, kalkulačka
             doplatků a všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -442,10 +443,10 @@
                   >, <span class="router-note">hlavní tabulky k rychlému čtení</span></span
                 >
                 <span class="router-dl"
-                  ><a href="../data/excel/t1d-cz-data.xlsx" download>Kompletní Excel (53 listů)</a>,
+                  ><a href="../data/excel/t1d-cz-data.xlsx" download>Kompletní Excel (54 listů)</a>,
                   <span class="router-note">všechny tabulky pro vlastní výpočty</span></span
                 >
-                <a href="./metodika.html#katalog-dat">Katalog 50 tabulek (CSV, Parquet)</a>
+                <a href="./metodika.html#katalog-dat">Katalog 51 tabulek (CSV, Parquet)</a>
               </span>
             </li>
           </ul>

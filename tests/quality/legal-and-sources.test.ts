@@ -256,6 +256,7 @@ function creditKeys(id: string): string[] {
   if (uzis) return [uzis[1]!.toUpperCase()];
   if (id === "csu-oby02d") return ["OBY02D"];
   if (id === "csu-oby04bcr") return ["OBY04BCR"];
+  if (id === "csu-oby04pric05") return ["OBY04PRIC05"];
   if (id.startsWith("vzp-pzt-")) return ["VZP ČR", "skupina 05"];
   if (id === "sukl-erecept-vydej") return ["SÚKL", "eRecept"];
   if (id === "sukl-dlp") return ["SÚKL", "DLP"];

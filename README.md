@@ -2,25 +2,25 @@
 
 # Diabetes 1. typu v Česku: otevřená data
 
-Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Česku ze čtyř veřejných institucí (**ÚZIS ČR**, **ČSÚ**, **VZP ČR**, **SÚKL**) ve **50 tabulkách** (1994-2026; **265 kontrolovaných souborů**). Bez osobních údajů pacientů, s kryptografickou vazbou na primární zdroje přes `SHA-256`.
+Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Česku ze čtyř veřejných institucí (**ÚZIS ČR**, **ČSÚ**, **VZP ČR**, **SÚKL**) v **51 tabulkách** (1994-2026; **270 kontrolovaných souborů**). Bez osobních údajů pacientů, s kryptografickou vazbou na primární zdroje přes `SHA-256`.
 
 | Odhad T1D v ČR               | Mládež 0–19 se senzorem       | Rozsah publikace               | Zdrojová data                              |
 | ---------------------------- | ----------------------------- | ------------------------------ | ------------------------------------------ |
-| **~35 000 osob**             | **98,6 %** _(2025)_           | **50 tabulek · 30 grafů**      | **139,31 mil. vstupních řádků**            |
+| **~35 000 osob**             | **98,6 %** _(2025)_           | **51 tabulek · 30 grafů**      | **140,66 mil. vstupních řádků**            |
 | Přísná kohorta NDR: `34 294` | Pumpa: `55,7 %` (`n = 5 193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (15 sad z 5 registrů), ČSÚ, VZP, SÚKL |
 
 _Stav dat: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL · Data a grafy: [CC BY 4.0](./data/LICENSE.md) · Kód: [MIT](./LICENSE)_
 
-[Webový portál](https://data.sjednickou.cz/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [50 tabulek](./data/CATALOG.md) · [AI](#ai-asistenti) · [Metodika](./METHODOLOGY.md) · [Citace](#licence-a-citace)
+[Webový portál](https://data.sjednickou.cz/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [51 tabulek](./data/CATALOG.md) · [AI](#ai-asistenti) · [Metodika](./METHODOLOGY.md) · [Citace](#licence-a-citace)
 
 ## Začněte podle toho, kdo jste
 
 | Role                                    | Kam jít rovnou                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Novinář, lékař nebo veřejnost**       | **[Webový portál](https://data.sjednickou.cz/)** ([co hradí pojišťovna](https://data.sjednickou.cz/docs/pomucky.html#co-hradi), [pomůcky a kalkulačka limitů](https://data.sjednickou.cz/docs/pomucky.html), [77 okresů](https://data.sjednickou.cz/docs/okresy.html)) · **[Excel přehled (20 listů, ~284 KB)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** a [komplet (53 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx) · 1stránkový tahák ([pro lékaře](./docs/pro-lekare.md), [pro novináře](./docs/pro-novinare.md)) · [textový souhrn](./reports/cz-t1d-overview.md) a [změny VZP](./reports/vzp-monthly-diff.md) |
-| **Datový analytik nebo výzkumník**      | Všech **50 tabulek** v Apache Parquet, CSV a JSON bez Node.js: [katalog (`data/CATALOG.md`)](./data/CATALOG.md) · [složka `data/`](./data/README.md) · [skripty pro DuckDB, Python a R (`examples/`)](./examples/README.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Novinář, lékař nebo veřejnost**       | **[Webový portál](https://data.sjednickou.cz/)** ([co hradí pojišťovna](https://data.sjednickou.cz/docs/pomucky.html#co-hradi), [pomůcky a kalkulačka limitů](https://data.sjednickou.cz/docs/pomucky.html), [77 okresů](https://data.sjednickou.cz/docs/okresy.html)) · **[Excel přehled (20 listů, ~284 KB)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** a [komplet (54 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx) · 1stránkový tahák ([pro lékaře](./docs/pro-lekare.md), [pro novináře](./docs/pro-novinare.md)) · [textový souhrn](./reports/cz-t1d-overview.md) a [změny VZP](./reports/vzp-monthly-diff.md) |
+| **Datový analytik nebo výzkumník**      | Všech **51 tabulek** v Apache Parquet, CSV a JSON bez Node.js: [katalog (`data/CATALOG.md`)](./data/CATALOG.md) · [složka `data/`](./data/README.md) · [skripty pro DuckDB, Python a R (`examples/`)](./examples/README.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | **AI asistent nebo vývojář**            | [`docs/llms.txt`](./docs/llms.txt) ([AI asistenti](#ai-asistenti)) · strojová metadata [DCAT-AP-CZ](./data/catalog.dcat.jsonld) a [Frictionless v2](./data/datapackage.json)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Zdravotnický projekt nebo odběratel** | Kontrolní součty [`data/SHA256SUMS`](./data/SHA256SUMS) (265 souborů) a [stabilní kontrakt (`v1.x`)](./CONTRIBUTING.md#stabilní-kontrakt-pro-externí-odběratele-dat) se zaručenými názvy souborů, kohort a polí                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Zdravotnický projekt nebo odběratel** | Kontrolní součty [`data/SHA256SUMS`](./data/SHA256SUMS) (270 souborů) a [stabilní kontrakt (`v1.x`)](./CONTRIBUTING.md#stabilní-kontrakt-pro-externí-odběratele-dat) se zaručenými názvy souborů, kohort a polí                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 První dotaz v **DuckDB** přímo nad předpočítaným Parquetem na webu (bez stahování repozitáře a bez Node.js):
 
@@ -180,18 +180,18 @@ Všech **30 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`vi
 
 ## AI asistenti
 
-Pro jazykové modely je připravený strojový souhrn **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), publikovaný na `https://data.sjednickou.cz/llms.txt`): všech 50 tabulek, ověřená hlavní čísla, metodická pravidla a přímé odkazy na Parquet, JSON, DCAT a `SHA256SUMS`.
+Pro jazykové modely je připravený strojový souhrn **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), publikovaný na `https://data.sjednickou.cz/llms.txt`): všech 51 tabulek, ověřená hlavní čísla, metodická pravidla a přímé odkazy na Parquet, JSON, DCAT a `SHA256SUMS`.
 
 Veřejný MCP server pro AI asistenty vznikne, pokud o něj bude zájem. Stačí se ozvat v [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
 
-## Repozitář, 50 tabulek a dokumentace
+## Repozitář, 51 tabulek a dokumentace
 
 | Složka                                                                                      | Obsah                                                                                                                                             | Pro koho                  |
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| [`data/excel/`](./data/README.md)                                                           | 2 hotové Excel sešity se slovníčkem sloupců: **Přehled (20 listů)** a **Komplet (53 listů)**; přehled začíná listem „Co hradí pojišťovna“ k tisku | Lékaři, novináři, rodiny  |
+| [`data/excel/`](./data/README.md)                                                           | 2 hotové Excel sešity se slovníčkem sloupců: **Přehled (20 listů)** a **Komplet (54 listů)**; přehled začíná listem „Co hradí pojišťovna“ k tisku | Lékaři, novináři, rodiny  |
 | [`reports/`](./reports/README.md)                                                           | Textový souhrn (`cz-t1d-overview.md`) a měsíční změny VZP                                                                                         | Čtenáři bez programování  |
 | [`visualizations/`](./visualizations/README.md)                                             | Všech 30 vektorových grafů `.svg` a specifikací Vega-Lite                                                                                         | Články, prezentace, tisk  |
-| [`data/parquet/`](./data/README.md) a [`examples/`](./examples/README.md)                   | 50 tabulek v Apache Parquet / CSV + skripty pro DuckDB, Python a R                                                                                | Datoví analytici a výzkum |
+| [`data/parquet/`](./data/README.md) a [`examples/`](./examples/README.md)                   | 51 tabulek v Apache Parquet / CSV + skripty pro DuckDB, Python a R                                                                                | Datoví analytici a výzkum |
 | [`docs/`](./docs/README.md)                                                                 | Zdrojové soubory 4stránkového [webového portálu](https://data.sjednickou.cz/) a [`llms.txt`](./docs/llms.txt)                                     | Úpravy webu a AI agenti   |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Streamovací zpracování v Node 26 a sada automatických testů rozdělená podle oblastí                                                               | Vývojáři                  |
 
@@ -200,7 +200,7 @@ _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `docu
 **Dokumentace:** [`docs/pro-lekare.md`](./docs/pro-lekare.md) (klinický rozcestník) · [`docs/pro-novinare.md`](./docs/pro-novinare.md) (tahák pro média) · [`GLOSSARY.md`](./GLOSSARY.md) (slovníček) · [`DATA_CARD.md`](./DATA_CARD.md) (vhodné a zakázané použití, `< 5` SDC) · [`METHODOLOGY.md`](./METHODOLOGY.md) (pravidla a kohorty) · [`SOURCES.md`](./SOURCES.md) (mapa zdrojů) · [`GAPS.md`](./GAPS.md) (co v datech chybí a křížová validace) · [`LEGAL.md`](./LEGAL.md) (zákony č. [372/2011](https://e-sbirka.gov.cz/sb/2011/372), [110/2019](https://e-sbirka.gov.cz/sb/2019/110), [106/1999](https://e-sbirka.gov.cz/sb/1999/106), [48/1997](https://e-sbirka.gov.cz/sb/1997/48), [288/2025](https://e-sbirka.gov.cz/sb/2025/288) Sb. a [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)) · [`DATA_CHANGELOG.md`](./DATA_CHANGELOG.md) · [`CHANGELOG.md`](./CHANGELOG.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`SECURITY.md`](./SECURITY.md).
 
 <details>
-<summary><strong>Co je ve 50 tabulkách, otevřené standardy a lokální spuštění (Node 26)</strong></summary>
+<summary><strong>Co je v 51 tabulkách, otevřené standardy a lokální spuštění (Node 26)</strong></summary>
 
 ### Zpracované tabulky (`data/processed/`, `data/parquet/`, `data/excel/`)
 
@@ -224,7 +224,7 @@ _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `docu
 - **Frictionless Data Package v2:** [`data/datapackage.json`](./data/datapackage.json)
 - **Český NKOD / DIA (`DCAT-AP-CZ 2026-09-23` LKOD):** [`data/catalog.dcat.jsonld`](./data/catalog.dcat.jsonld) + `data/dcat/*.jsonld`
 - **W3C CSVW, Codebook a číselníky:** `data/processed/*.csv-metadata.json`, [`codebook.csv`](./data/processed/codebook.csv), [`codelists.csv`](./data/processed/codelists.csv)
-- **Kontrolní součty (`SHA-256`):** [`data/SHA256SUMS`](./data/SHA256SUMS) (265 souborů, ověření: `(cd data && shasum -a 256 -c SHA256SUMS)`)
+- **Kontrolní součty (`SHA-256`):** [`data/SHA256SUMS`](./data/SHA256SUMS) (270 souborů, ověření: `(cd data && shasum -a 256 -c SHA256SUMS)`)
 
 ### Lokální spuštění (Node 26 LTS)
 
@@ -299,7 +299,7 @@ Autorská dokumentace, reporty, grafy a přidané klasifikace v `data/*` jsou po
 <details>
 <summary>Akademické citace (ČSN ISO 690, APA 7, Vancouver, BibTeX)</summary>
 
-- **ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Stav dat: prosinec 2026. 2026 [cit. RRRR-MM-DD]. Portál: https://data.sjednickou.cz/ (repozitář: https://github.com/SheVyY/t1d-cz-data). Zpracováno z otevřených dat ÚZIS ČR (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/38/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), ČSÚ (OBY02D, OBY04BCR), VZP ČR (PZT sk. 05) a SÚKL (eRecept výdej, DLP).
+- **ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Stav dat: prosinec 2026. 2026 [cit. RRRR-MM-DD]. Portál: https://data.sjednickou.cz/ (repozitář: https://github.com/SheVyY/t1d-cz-data). Zpracováno z otevřených dat ÚZIS ČR (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/38/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), ČSÚ (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT sk. 05) a SÚKL (eRecept výdej, DLP).
 - **APA 7:** Hozák, S. (2026). _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ (stav dat: prosinec 2026) [datová sada]. https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).
 - **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Stav dat: prosinec 2026. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).
 
@@ -311,7 +311,7 @@ _V odborné práci vždy uveďte také konkrétní primární sadu ÚZIS ČR, Č
   title        = {{t1d-cz-data}: Otevřená data o diabetu 1. typu v Česku},
   year         = {2026},
   howpublished = {Datový portál: \url{https://data.sjednickou.cz/}, repozitář: \url{https://github.com/SheVyY/t1d-cz-data}},
-  note         = {Stav dat: prosinec 2026; zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
+  note         = {Stav dat: prosinec 2026; zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 
 @dataset{hozak_t1d_cz_data_2026_biblatex,
@@ -321,7 +321,7 @@ _V odborné práci vždy uveďte také konkrétní primární sadu ÚZIS ČR, Č
   date         = {2026},
   publisher    = {GitHub},
   url          = {https://data.sjednickou.cz/},
-  note         = {Zdrojový repozitář: https://github.com/SheVyY/t1d-cz-data. Zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
+  note         = {Zdrojový repozitář: https://github.com/SheVyY/t1d-cz-data. Zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 ```
 

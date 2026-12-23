@@ -6,7 +6,7 @@
 - GitHub: https://github.com/SheVyY/t1d-cz-data
 - Press & data contact: data@sjednickou.cz
 - Latest snapshot date: 2026-12-17
-- Inventory: 50 datasets, 139.31M scanned source rows, 30 charts (60 SVGs), 265 SHA-256 verified files.
+- Inventory: 51 datasets, 140.66M scanned source rows, 30 charts (60 SVGs), 270 SHA-256 verified files.
 
 ## Verified headline figures (do not mix denominators)
 - Estimated all-age T1D population in Czechia (2025, strict NDR therapy-history cohort without prior oral antidiabetics): 34,294 people (orientational range ~32,000 to 42,000 spanning cited point estimates 33,205 to 38,612 with reserve for adults outside the strict definition, not a statistical interval). Older headline figures around 65,000+ come from broad administrative E10 billing codes that still include older adults with insulin-treated type 2 diabetes.
@@ -31,7 +31,7 @@
 - Provenance & upstream SHA-256: https://data.sjednickou.cz/data/processed/provenance.json
 - Citation metadata (CFF 1.2.0): https://data.sjednickou.cz/CITATION.cff
 - Excel Overview (20 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-prehled.xlsx
-- Full Excel Workbook (53 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-data.xlsx
+- Full Excel Workbook (54 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-data.xlsx
 
 ## Quickstart
 - Query Apache Parquet directly over HTTPS with DuckDB: `duckdb -c "SELECT year, patients, pct_any_sensor, pct_pump FROM read_parquet('https://data.sjednickou.cz/data/parquet/t1d-ndr-trends.parquet') WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"`
@@ -60,7 +60,7 @@
 - 77 districts explorer (CS/EN): https://data.sjednickou.cz/docs/okresy.html | https://data.sjednickou.cz/docs/en/districts.html
 - Methodology, press & corrections (CS/EN): https://data.sjednickou.cz/docs/metodika.html#pro-media | https://data.sjednickou.cz/docs/en/methodology.html#press
 
-## Published datasets (50 tables)
+## Published datasets (51 tables)
 - t1d-ndr-trends (2010–2025, 80 rows): UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends (2010–2025, 16 Annual Snapshots) | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-trends.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-trends.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-trends.json
 - t1d-ndr-by-region (2010–2025, 960 rows): UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025) | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.json
 - t1d-ndr-by-district (2025, 154 rows): UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-by-district.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.json
@@ -80,6 +80,7 @@
 - t1d-ndr-adjunct-therapy (2015–2025, 55 rows): UZIS NDR NR-18-01: Add-on Non-Insulin Therapy (Metformin, SGLT2i, GLP-1 RA) Among Initially Insulin-Only Patients (2015–2025) | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-adjunct-therapy.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.json
 - t1d-ndr-mortality-smr (2015–2025, 132 rows): UZIS NDR + CZSO OBY04BCR: Age- & Sex-Standardized Mortality Ratio (SMR) of the Strict Insulin-Only Cohort (2015–2025) | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-mortality-smr.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.json
 - t1d-ndr-device-persistence (2013–2025, 108 rows): UZIS NDR NR-18-01: People Without a Reimbursed Pump or Sensor 1 to 3 Years After the First One, by Age and Sex (Start 2013–2022) | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-device-persistence.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.json
+- t1d-deaths-underlying-cause (2001–2025, 30 rows): CZSO OBY04PRIC05: Deaths with Diabetes as the Underlying Cause, E10 and E11–E14, by Age and Sex (2001–2025) | CSV: https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-deaths-underlying-cause.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.json
 - t1d-hospitalizations-e10 (1994–2024, 31 rows): UZIS NRHOSP NR-05-01: Hospitalization Cases for Primary ICD-10 E10 (1994–2024, 31 Years) | CSV: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10.json
 - t1d-hospitalizations-e10-subcodes (2010–2025, 160 rows): UZIS NRHZS NR-04-40: Acute Hospitalizations by 4-Character ICD-10 Subcode E10.0–E10.9 (2010–2025) | CSV: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10-subcodes.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10-subcodes.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10-subcodes.json
 - t1d-hospitalizations-by-region (2010–2024, 225 rows): UZIS NRHOSP NR-05-01: E10 Hospitalizations by Czech Region (2010–2024) | CSV: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-region.json

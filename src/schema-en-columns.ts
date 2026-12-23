@@ -75,6 +75,11 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
   csu_pop_midyear:
     "Denominator: mid-year Czech population on July 1 of the reference year by 5-year age band and sex from CZSO OBY02D (IndicatorType 9379).",
   current_version: "New VZP CR PZT catalog edition number (for example 1151).",
+  death_years: "Five consecutive calendar years of death (for example 2021-2025).",
+  deaths_e10: "Deaths with underlying cause E10 (type 1 diabetes).",
+  deaths_e10_e14: "Deaths with underlying cause E10 to E14 (any diabetes).",
+  deaths_e11_e14:
+    "Deaths with underlying cause E11 to E14 (type 2, other and unspecified diabetes).",
   deaths_in_year:
     "All-cause deaths in the calendar year among patients recorded in NDR during that year (lower than total UZIS NR-18-02 mortality, which also counts patients treated only in the prior year; empty when suppressed under < 5 SDC).",
   device_category:
@@ -248,6 +253,7 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
   pct_glp1:
     "Share of the baseline insulin-only cohort receiving an add-on GLP-1 RA or dual GIP/GLP-1 agonist (%).",
   pct_metformin: "Share of the baseline insulin-only cohort receiving add-on metformin (%).",
+  pct_e10: "Share of E10 among deaths with underlying cause E10 to E14 (%).",
   pct_other_region:
     "Share of acute hospitalization episodes in another region (%, denominator total_cases).",
   pct_pump:

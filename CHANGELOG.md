@@ -8,6 +8,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **Diabetes jako příčina smrti (Issue #10):** tabulka `t1d-deaths-underlying-cause` z ČSÚ `OBY04PRIC05` ukazuje úmrtí s prvotní příčinou `E10` a `E11–E14` v pěti obdobích od roku 2001. Kódování příčin smrti se měnilo, takže období nejsou trend, a tabulka i její popis to říkají výslovně.
 - **Kolik hospitalizací proběhne mimo kraj bydliště (Issue #10):** tabulka `t1d-hospitalizations-commuting-by-region` z `NR-04-38` pro děti a dospělé ve třech pětiletých obdobích. Jde o případy, ne o lidi, a podíl neříká nic o kvalitě péče. Sestavení dat porovná roční součty s `NR-04-09`.
 - **Kdo je po 1 až 3 letech bez hrazené pumpy nebo senzoru (Issue #3):** tabulka `t1d-ndr-device-persistence` z `NR-18-01` podle věku a pohlaví. Rok bez úhrady neznamená ukončení, tabulka i její popis to říkají výslovně.
 - **Dva nové grafy (Issue #61):** poměr úmrtnosti (SMR) podle věku a pohlaví za rok 2025 s 95% intervaly a hospitalizace `E10` podle věku a typu přijetí za rok 2024. Čísla ve specifikacích i v textech obou stránek přepočítávají z tabulek `tests/web/mortality-smr-facts.test.ts` a `tests/web/hospitalizations-by-age-facts.test.ts`.

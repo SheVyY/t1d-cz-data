@@ -178,6 +178,7 @@
     "uzisIntensiveCareRowsScanned": 1511707,
     "uzisHospitalStayRowsScanned": 5506243,
     "uzisHospitalCommutingRowsScanned": 13670740,
+    "csuDeathsRowsScanned": 1342440,
     "suklEreceptRowsScanned": 34333823,
     "suklEreceptRelevantRows": 375627,
     "suklEreceptYears": [
@@ -760,6 +761,20 @@
       "lastModified": "Thu, 17 Dec 2026 14:55:39 GMT",
       "etag": "\"41723d7-662d595ad90c0\"",
       "fetchedAt": "2026-12-23T11:58:43.896Z"
+    },
+    "csu-oby04pric05": {
+      "sourceId": "csu-oby04pric05",
+      "name": "ČSÚ DataStat OBY04PRIC05: Zemřelí na nemoci endokrinní, výživy a přeměny látek podle pohlaví, věku a krajů (2001–2025)",
+      "publisher": "Český statistický úřad (ČSÚ)",
+      "license": "Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138)",
+      "filename": "csu-oby04pric05.csv",
+      "url": "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv",
+      "finalUrl": "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv",
+      "bytes": 222639186,
+      "sha256": "a5a31584f43e746b3eef05fb8fa4c310583f1a6de5d7f4f8905bf916a1ddc7a4",
+      "lastModified": "Fri, 09 Oct 2026 04:02:50 GMT",
+      "etag": "\"6ac8676a-d453452\"",
+      "fetchedAt": "2026-12-23T19:57:58.068Z"
     }
   }
 }

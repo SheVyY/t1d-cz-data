@@ -1,0 +1,129 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-otevřená-data/2026-09-23/datová-sada/kontext.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-deaths-underlying-cause.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ČSÚ OBY04PRIC05: Úmrtí s diabetem jako prvotní příčinou smrti, E10 a E11–E14, podle věku a pohlaví (2001–2025)",
+    "en": "CZSO OBY04PRIC05: Deaths with Diabetes as the Underlying Cause, E10 and E11–E14, by Age and Sex (2001–2025)"
+  },
+  "popis": {
+    "cs": "Kolik lidí v Česku zemřelo s diabetem jako prvotní příčinou smrti v pěti pětiletých obdobích: zvlášť kód E10 (diabetes 1. typu) a zvlášť E11–E14 (2. typ a ostatní), podle věku a pohlaví. Pokles úmrtí s E10 nedokládá, že lidé s diabetem 1. typu umírají méně, protože se změnilo kódování. Zdroj je Český statistický úřad (ČSÚ), DataStat OBY04PRIC05, podle Listů o prohlídce zemřelého. Každý zemřelý má jednu prvotní příčinu smrti. Většina lidí s diabetem 1. typu má jako prvotní příčinu jinou nemoc, takže v tabulce nejsou; úmrtnost ze všech příčin ukazuje t1d-ndr-mortality-smr. OBDOBÍ NESROVNÁVEJTE JAKO TREND: podle ČSÚ nejsou některé diagnózy od roku 2011 srovnatelné s dřívějšími roky, protože se změnilo uvádění příčin smrti, aktualizovala se MKN-10 a začalo automatizované kódování. Úmrtí s E10 ubylo a úmrtí s E11–E14 přibylo hlavně u lidí nad 60 let, kde E10 dřív zahrnovalo i část lidí s 2. typem léčených inzulinem. Nejblíž diabetu 1. typu je pásmo 0–39 let. Období má pět let, protože roční počty mladších lidí jsou malé. Součty podle věku, pohlaví a krajů se musí shodovat, sestavení dat to kontroluje. OCHRANA SOUKROMÍ (< 5 SDC): věk a pohlaví se nekombinují a žádný zveřejněný počet není 1 až 4, proto není nic skryté; kdyby takový vznikl, sestavení dat se zastaví.",
+    "en": "Deaths in Czechia with diabetes as the underlying cause of death, separately for ICD-10 E10 and for E11 to E14, in five 5-year periods from 2001 to 2025, by age band and by sex, from the Czech Statistical Office (OBY04PRIC05). The fall in E10 deaths does not show falling mortality in type 1 diabetes, because the coding of causes of death changed. Most people with type 1 diabetes die of other causes and are not counted here. (Open data derived from CZSO.)"
+  },
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2001-01-01",
+    "konec": "2025-12-31"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ČSÚ",
+      "MKN-10 E10",
+      "příčiny smrti"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "CZSO",
+      "ICD-10 E10",
+      "causes of death"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "vstupní_stránka": "https://data.sjednickou.cz/docs/metodika.html?tabulka=t1d-deaths-underlying-cause",
+  "právní_předpis": [
+    "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+  ],
+  "distribuce": [
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-deaths-underlying-cause.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ČSÚ OBY04PRIC05: Úmrtí s diabetem jako prvotní příčinou smrti, E10 a E11–E14, podle věku a pohlaví (2001–2025) (CSV UTF-8)",
+        "en": "CZSO OBY04PRIC05: Deaths with Diabetes as the Underlying Cause, E10 and E11–E14, by Age and Sex (2001–2025) (CSV UTF-8)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.csv-metadata.json",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-deaths-underlying-cause.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ČSÚ OBY04PRIC05: Úmrtí s diabetem jako prvotní příčinou smrti, E10 a E11–E14, podle věku a pohlaví (2001–2025) (Apache Parquet)",
+        "en": "CZSO OBY04PRIC05: Deaths with Diabetes as the Underlying Cause, E10 and E11–E14, by Age and Sex (2001–2025) (Apache Parquet)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-deaths-underlying-cause.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-deaths-underlying-cause.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-deaths-underlying-cause.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ČSÚ OBY04PRIC05: Úmrtí s diabetem jako prvotní příčinou smrti, E10 a E11–E14, podle věku a pohlaví (2001–2025) (JSON)",
+        "en": "CZSO OBY04PRIC05: Deaths with Diabetes as the Underlying Cause, E10 and E11–E14, by Age and Sex (2001–2025) (JSON)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

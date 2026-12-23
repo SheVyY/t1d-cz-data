@@ -80,6 +80,7 @@ test("1. codelists.csv covers 100% of observed codified values across published 
   const BAND_MAP: Record<string, string> = {
     "t1d-ndr-age-sex-tech": "age_band_ndr",
     "t1d-ndr-mortality-smr": "age_band_ndr_smr",
+    "t1d-deaths-underlying-cause": "age_band_deaths",
     "t1d-ndr-strict-insulin-only": "age_band_ndr_strict",
     "t1d-ndr-adjunct-therapy": "age_band_ndr_strict",
     "t1d-ndr-device-persistence": "age_band_ndr_persistence",

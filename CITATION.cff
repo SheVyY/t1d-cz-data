@@ -251,6 +251,11 @@ references:
       - name: "Český statistický úřad (ČSÚ)"
     url: "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv"
   - type: data
+    title: "Zemřelí na nemoci endokrinní, výživy a přeměny látek podle pohlaví, věku a krajů (DataStat OBY04PRIC05)"
+    authors:
+      - name: "Český statistický úřad (ČSÚ)"
+    url: "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv"
+  - type: data
     title: "Úhradový katalog zdravotnických prostředků předepisovaných na poukaz (PZT, skupina 05)"
     authors:
       - name: "Všeobecná zdravotní pojišťovna ČR (VZP ČR)"

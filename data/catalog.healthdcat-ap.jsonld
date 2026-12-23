@@ -6608,6 +6608,159 @@
       ]
     },
     {
+      "@id": "https://data.sjednickou.cz/data/dcat/t1d-deaths-underlying-cause.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "t1d-deaths-underlying-cause",
+      "dct:title": [
+        {
+          "@language": "en",
+          "@value": "CZSO OBY04PRIC05: Deaths with Diabetes as the Underlying Cause, E10 and E11–E14, by Age and Sex (2001–2025)"
+        },
+        {
+          "@language": "cs",
+          "@value": "ČSÚ OBY04PRIC05: Úmrtí s diabetem jako prvotní příčinou smrti, E10 a E11–E14, podle věku a pohlaví (2001–2025)"
+        }
+      ],
+      "dct:description": [
+        {
+          "@language": "en",
+          "@value": "Deaths in Czechia with diabetes as the underlying cause of death, separately for ICD-10 E10 and for E11 to E14, in five 5-year periods from 2001 to 2025, by age band and by sex, from the Czech Statistical Office (OBY04PRIC05). The fall in E10 deaths does not show falling mortality in type 1 diabetes, because the coding of causes of death changed. Most people with type 1 diabetes die of other causes and are not counted here. (Open data derived from CZSO.)"
+        },
+        {
+          "@language": "cs",
+          "@value": "Kolik lidí v Česku zemřelo s diabetem jako prvotní příčinou smrti v pěti pětiletých obdobích: zvlášť kód E10 (diabetes 1. typu) a zvlášť E11–E14 (2. typ a ostatní), podle věku a pohlaví. Pokles úmrtí s E10 nedokládá, že lidé s diabetem 1. typu umírají méně, protože se změnilo kódování. Zdroj je Český statistický úřad (ČSÚ), DataStat OBY04PRIC05, podle Listů o prohlídce zemřelého. Každý zemřelý má jednu prvotní příčinu smrti. Většina lidí s diabetem 1. typu má jako prvotní příčinu jinou nemoc, takže v tabulce nejsou; úmrtnost ze všech příčin ukazuje t1d-ndr-mortality-smr. OBDOBÍ NESROVNÁVEJTE JAKO TREND: podle ČSÚ nejsou některé diagnózy od roku 2011 srovnatelné s dřívějšími roky, protože se změnilo uvádění příčin smrti, aktualizovala se MKN-10 a začalo automatizované kódování. Úmrtí s E10 ubylo a úmrtí s E11–E14 přibylo hlavně u lidí nad 60 let, kde E10 dřív zahrnovalo i část lidí s 2. typem léčených inzulinem. Nejblíž diabetu 1. typu je pásmo 0–39 let. Období má pět let, protože roční počty mladších lidí jsou malé. Součty podle věku, pohlaví a krajů se musí shodovat, sestavení dat to kontroluje. OCHRANA SOUKROMÍ (< 5 SDC): věk a pohlaví se nekombinují a žádný zveřejněný počet není 1 až 4, proto není nic skryté; kdyby takový vznikl, sestavení dat se zastaví."
+        }
+      ],
+      "dct:modified": "2026-12-17",
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CZE"
+      },
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2001-01-01",
+        "dcat:endDate": "2025-12-31"
+      },
+      "dct:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC"
+      },
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-deaths-underlying-cause"
+      },
+      "dct:license": {
+        "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "healthdcatap:healthCategory": [
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/PHDR"
+        },
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/MRMR"
+        }
+      ],
+      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:populationCoverage": [
+        {
+          "@language": "en",
+          "@value": "All-age residents of the Czech Republic (~10.9M inhabitants covered by universal statutory health insurance)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Obyvatelé České republiky všech věkových skupin (~10,9 mil. pojištěnců ve veřejném zdravotním pojištění)."
+        }
+      ],
+      "healthdcatap:codingSystem": [
+        "ICD-10"
+      ],
+      "healthdcatap:hasCodingSystem": [
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ICD-10"
+        }
+      ],
+      "dct:conformsTo": [
+        {
+          "@id": "https://icd.who.int/browse10/2019/en",
+          "dct:title": "WHO ICD-10 (MKN-10)"
+        }
+      ],
+      "healthdcatap:numberOfRecords": 30,
+      "healthdcatap:minTypicalAge": 0,
+      "dpv:hasPersonalData": {
+        "@id": "dpv:NonPersonalData",
+        "dct:description": "Anonymous aggregate health statistics with < 5 primary, complementary, and secondary statistical disclosure control (no directly identifiable personal data; see LEGAL.md)."
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.csv"
+          },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": 1242,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "d1aafe098545475c486236ba9c9cad6dc7470b4e62cc7668dfcb66e29dd81e5b"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-deaths-underlying-cause.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-deaths-underlying-cause.parquet"
+          },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": 3301,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "357769c1bb7c399769d858549d2cbc5953a68a819299ed2acc1b3eeeb2cf904a"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.json"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.json"
+          },
+          "dcat:mediaType": "application/json",
+          "dcat:byteSize": 6494,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "04938321454f20d6de3997a0b5fc7e13a2d7d79c083f48ea49badd7168792481"
+          }
+        }
+      ]
+    },
+    {
       "@id": "https://data.sjednickou.cz/data/dcat/t1d-procedures-by-specialty.jsonld",
       "@type": "dcat:Dataset",
       "dct:identifier": "t1d-procedures-by-specialty",

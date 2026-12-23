@@ -80,6 +80,10 @@ Při převzetí nebo citování dat prosím uveďte zpracování i primární zd
    - Český statistický úřad (ČSÚ): DataStat OBY04BCR, úmrtnostní tabulky za ČR podle věku a pohlaví
      (volný přístup, https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv). Provedené
      úpravy: očekávaná úmrtí z pravděpodobností úmrtí qx pro výpočet SMR, věk 85+ vážen populací Px.
+   - Český statistický úřad (ČSÚ): DataStat OBY04PRIC05, zemřelí na nemoci endokrinní, výživy a přeměny
+     látek podle pohlaví, věku a krajů (volný přístup,
+     https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv). Provedené úpravy: výběr
+     prvotních příčin E10 a E11–E14 za celou ČR, součty za pětiletá období a tři věková pásma.
    - Zdroj: Státní ústav pro kontrolu léčiv (SÚKL), otevřená data eRecept (výdej léčivých přípravků
      podle okresů) a Databáze léčivých přípravků (DLP), https://opendata.sukl.gov.cz/katalog-otevrenych-dat,
      podmínky užití: https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat (uvést SÚKL jako zdroj,

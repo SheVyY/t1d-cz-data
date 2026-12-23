@@ -30,6 +30,7 @@ TABLES = [
     ("i80b", "uzis-nr-04-80-2024.csv.gz", "ATC like 'A10A%' or ATC like 'H04AA%'"),
     ("oby", "csu-oby02d.csv", "\"UZ01234596D\" like 'CZ%'"),
     ("life", "csu-oby04bcr.csv", "true"),
+    ("causes", "csu-oby04pric05.csv", "regexp_matches(PRICSMRTE,'^E1[0-4]$')"),
     ("prov", "uzis-nr-01-06.csv", "true"),
 ]
 

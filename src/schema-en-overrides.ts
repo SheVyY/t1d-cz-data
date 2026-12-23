@@ -165,6 +165,10 @@ export const DATASET_COLUMN_EN: Readonly<Record<string, Readonly<Record<string, 
       "Small-cell statistical disclosure control (< 5 SDC) flag: none, partial, primary, or secondary.",
     year: "Observed calendar year (2015 to 2025).",
   },
+  "t1d-deaths-underlying-cause": {
+    age_band: "Age at death: all, 0-39, 40-59, or 60+.",
+    sex: "Sex: all, male, or female (age bands only for all).",
+  },
   "t1d-ndr-mortality-smr": {
     age_band: "Patient age band on December 31: all, 0-39, 40-59, or 60+.",
     patients:

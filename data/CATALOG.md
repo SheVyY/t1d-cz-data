@@ -1,8 +1,8 @@
-# Katalog všech 50 datových sad (`data/CATALOG.md`)
+# Katalog všech 51 datových sad (`data/CATALOG.md`)
 
-Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **50 tabulek**, **53 listů** v kompletním Excelu, **265 souborů** v `SHA256SUMS`, ze **139,31 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
+Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **51 tabulek**, **54 listů** v kompletním Excelu, **270 souborů** v `SHA256SUMS`, ze **140,66 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
 
-- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (20 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (53 listů)
+- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (20 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (54 listů)
 - **Popisy všech sloupců a číselníků:** [`processed/codebook.csv`](./processed/codebook.csv) · [`processed/codelists.csv`](./processed/codelists.csv) · [`processed/summary-metrics.json`](./processed/summary-metrics.json)
 
 ## 1. Epidemiologie, technologie a demografie (NDR + ČSÚ)
@@ -28,6 +28,7 @@ Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data`
 | `1.17 Přídatná léčba`             | `t1d-ndr-adjunct-therapy`        | 2015–2025 |    55 | Vlastní agregace (< 5 SDC) | [CSV](./processed/t1d-ndr-adjunct-therapy.csv) · [Parquet](./parquet/t1d-ndr-adjunct-therapy.parquet) · [CSVW](./processed/t1d-ndr-adjunct-therapy.csv-metadata.json)                      |
 | `1.18 Nadúmrtnost SMR`            | `t1d-ndr-mortality-smr`          | 2015–2025 |   132 | Vlastní agregace (< 5 SDC) | [CSV](./processed/t1d-ndr-mortality-smr.csv) · [Parquet](./parquet/t1d-ndr-mortality-smr.parquet) · [CSVW](./processed/t1d-ndr-mortality-smr.csv-metadata.json)                            |
 | `1.19 Roky bez úhrady`            | `t1d-ndr-device-persistence`     | 2013–2025 |   108 | Vlastní agregace (< 5 SDC) | [CSV](./processed/t1d-ndr-device-persistence.csv) · [Parquet](./parquet/t1d-ndr-device-persistence.parquet) · [CSVW](./processed/t1d-ndr-device-persistence.csv-metadata.json)             |
+| `1.20 Diabetes, příčina smrti`    | `t1d-deaths-underlying-cause`    | 2001–2025 |    30 | Vlastní agregace (< 5 SDC) | [CSV](./processed/t1d-deaths-underlying-cause.csv) · [Parquet](./parquet/t1d-deaths-underlying-cause.parquet) · [CSVW](./processed/t1d-deaths-underlying-cause.csv-metadata.json)          |
 
 ## 2. Hospitalizace, DKA a ambulantní výkony (NRHOSP + NRHZS)
 

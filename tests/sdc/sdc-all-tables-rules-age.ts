@@ -11,6 +11,8 @@ import {
   within,
 } from "./sdc-rules-helpers.ts";
 
+const DEATH_COUNTS = ["deaths_e10_e14", "deaths_e10", "deaths_e11_e14"];
+
 export const AGE_BAND_CLASSIFICATION: Readonly<Record<string, TableClass>> = {
   "t1d-ndr-device-persistence": own(NDR, {
     subsets: [["without_device", "followed_patients"]],
@@ -30,6 +32,27 @@ export const AGE_BAND_CLASSIFICATION: Readonly<Record<string, TableClass>> = {
         total: { where: { age_band: ["all"] } },
         columns: same(["followed_patients", "without_device"]),
         minLines: 3 * 3 * 3 * 2,
+      },
+    ],
+  }),
+  "t1d-deaths-underlying-cause": own("summed here from ČSÚ OBY04PRIC05 rows", {
+    subsets: within(["deaths_e10", "deaths_e11_e14"], "deaths_e10_e14"),
+    splits: [
+      {
+        name: "sexes add up to all",
+        groupBy: ["death_years", "age_band"],
+        parts: SEXES,
+        total: ALL_SEXES,
+        columns: same(DEATH_COUNTS),
+        minLines: 5 * 3,
+      },
+      {
+        name: "age bands add up to all",
+        groupBy: ["death_years", "sex"],
+        parts: { age_band: ["0-39", "40-59", "60+"] },
+        total: { where: { age_band: ["all"] } },
+        columns: same(DEATH_COUNTS),
+        minLines: 5 * 3,
       },
     ],
   }),

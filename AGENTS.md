@@ -24,7 +24,7 @@ pnpm validate          # all tests (unit, Zod, SDC, DIA CSV, Parquet, Vega-Lite 
 pnpm scan:secrets      # local gitleaks secret scan (optional locally; mandatory in CI)
 pnpm lint:actions      # actionlint (+ shellcheck) and zizmor over workflows, actions and Dependabot (optional locally; mandatory in CI)
 pnpm check:datapackage # frictionless validate data/datapackage.json against the Data Package standard (optional locally; mandatory in CI)
-pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (20/53 sheets) & SHA256SUMS after schema/data edits
+pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (20/54 sheets) & SHA256SUMS after schema/data edits
 pnpm render:charts     # regenerate 60 WCAG-accessible SVG charts (30 CS + 30 EN) & visualizations/en/*.vl.json from visualizations/*.vl.json
 pnpm vendor:charts     # after a Vega version change: copy libraries to docs/vendor/ and rewrite SRI
 pnpm probe:sources     # lightweight HEAD + VZP version check (~10 KB, ~5s) against provenance.json
@@ -36,7 +36,7 @@ pnpm audit:web         # Playwright visual, interactive, 2x PNG export & WCAG 2.
 pnpm fonts:fit         # after changing docs/fonts/*.woff2: measures the fallback faces from the page text and prints them to paste into docs/styles.css (tests/web/font-fallbacks.test.ts fails until then)
 pnpm mcp:stdio         # local read-only MCP 2025-06-18 STDIO server (Zed, Claude Desktop, Claude Code, Cursor, Gemini CLI)
 pnpm mcp:http          # local read-only Streamable HTTP MCP server on http://127.0.0.1:8787/mcp (with Host + Origin DNS-rebinding guard)
-pnpm refresh           # polite fetch -> 50-table SQLite/VZP pipeline -> CSV/JSON/Parquet/Excel/DCAT/SVG + reports (only when ingestion changes)
+pnpm refresh           # polite fetch -> 51-table SQLite/VZP pipeline -> CSV/JSON/Parquet/Excel/DCAT/SVG + reports (only when ingestion changes)
 ```
 
 ## Cross-Domain Change-Impact Matrix

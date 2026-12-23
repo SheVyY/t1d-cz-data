@@ -3,8 +3,8 @@
   "name": "t1d-cz-data",
   "title": "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
   "title_en": "Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR, and SUKL)",
-  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (49 ze 50 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
-  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (49 of the 50 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
+  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (50 ze 51 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (50 of the 51 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
   "version": "1.0.0",
   "created": "2026-12-17T14:55:39.000Z",
   "snapshot_date": "2026-12-17",
@@ -121,6 +121,10 @@
     {
       "title": "ČSÚ DataStat OBY04BCR: Úmrtnostní tabulky za ČR podle věku a pohlaví (1920–2025) (Český statistický úřad (ČSÚ), Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138))",
       "path": "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv"
+    },
+    {
+      "title": "ČSÚ DataStat OBY04PRIC05: Zemřelí na nemoci endokrinní, výživy a přeměny látek podle pohlaví, věku a krajů (2001–2025) (Český statistický úřad (ČSÚ), Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138))",
+      "path": "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv"
     },
     {
       "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
@@ -6965,6 +6969,127 @@
             "type": "string",
             "description": "Jednotný příznak ochrany malých buněk (< 5): none, partial, primary",
             "description_en": "Opaque small-cell statistical disclosure control (< 5 SDC) flag: none, partial, or primary (intentionally does not distinguish primary vs. complementary/secondary suppression).",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d-deaths-underlying-cause",
+      "type": "table",
+      "path": "processed/t1d-deaths-underlying-cause.csv",
+      "title": "ČSÚ OBY04PRIC05: Úmrtí s diabetem jako prvotní příčinou smrti, E10 a E11–E14, podle věku a pohlaví (2001–2025)",
+      "title_en": "CZSO OBY04PRIC05: Deaths with Diabetes as the Underlying Cause, E10 and E11–E14, by Age and Sex (2001–2025)",
+      "description": "Kolik lidí v Česku zemřelo s diabetem jako prvotní příčinou smrti v pěti pětiletých obdobích: zvlášť kód E10 (diabetes 1. typu) a zvlášť E11–E14 (2. typ a ostatní), podle věku a pohlaví. Pokles úmrtí s E10 nedokládá, že lidé s diabetem 1. typu umírají méně, protože se změnilo kódování. Zdroj je Český statistický úřad (ČSÚ), DataStat OBY04PRIC05, podle Listů o prohlídce zemřelého. Každý zemřelý má jednu prvotní příčinu smrti. Většina lidí s diabetem 1. typu má jako prvotní příčinu jinou nemoc, takže v tabulce nejsou; úmrtnost ze všech příčin ukazuje t1d-ndr-mortality-smr. OBDOBÍ NESROVNÁVEJTE JAKO TREND: podle ČSÚ nejsou některé diagnózy od roku 2011 srovnatelné s dřívějšími roky, protože se změnilo uvádění příčin smrti, aktualizovala se MKN-10 a začalo automatizované kódování. Úmrtí s E10 ubylo a úmrtí s E11–E14 přibylo hlavně u lidí nad 60 let, kde E10 dřív zahrnovalo i část lidí s 2. typem léčených inzulinem. Nejblíž diabetu 1. typu je pásmo 0–39 let. Období má pět let, protože roční počty mladších lidí jsou malé. Součty podle věku, pohlaví a krajů se musí shodovat, sestavení dat to kontroluje. OCHRANA SOUKROMÍ (< 5 SDC): věk a pohlaví se nekombinují a žádný zveřejněný počet není 1 až 4, proto není nic skryté; kdyby takový vznikl, sestavení dat se zastaví.",
+      "description_en": "Deaths in Czechia with diabetes as the underlying cause of death, separately for ICD-10 E10 and for E11 to E14, in five 5-year periods from 2001 to 2025, by age band and by sex, from the Czech Statistical Office (OBY04PRIC05). The fall in E10 deaths does not show falling mortality in type 1 diabetes, because the coding of causes of death changed. Most people with type 1 diabetes die of other causes and are not counted here.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1242,
+      "rowCount": 30,
+      "hash": "sha256:d1aafe098545475c486236ba9c9cad6dc7470b4e62cc7668dfcb66e29dd81e5b",
+      "licenses": [
+        {
+          "name": "cz-volny-pristup",
+          "title": "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+          "path": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ČSÚ DataStat OBY04PRIC05: Zemřelí na nemoci endokrinní, výživy a přeměny látek podle pohlaví, věku a krajů (2001–2025) (Český statistický úřad (ČSÚ), Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138))",
+          "path": "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-deaths-underlying-cause.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-deaths-underlying-cause.parquet",
+          "bytes": 3301,
+          "hash": "sha256:357769c1bb7c399769d858549d2cbc5953a68a819299ed2acc1b3eeeb2cf904a"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-deaths-underlying-cause.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.json",
+          "bytes": 6494,
+          "hash": "sha256:04938321454f20d6de3997a0b5fc7e13a2d7d79c083f48ea49badd7168792481"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "death_years",
+          "age_band",
+          "sex"
+        ],
+        "fields": [
+          {
+            "name": "death_years",
+            "type": "string",
+            "description": "Pětileté období podle roku úmrtí (např. 2021-2025)",
+            "description_en": "Five consecutive calendar years of death (for example 2021-2025).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "age_band",
+            "type": "string",
+            "description": "Věk při úmrtí: all (všechny věky), 0-39, 40-59 nebo 60+",
+            "description_en": "Age at death: all, 0-39, 40-59, or 60+.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "Pohlaví: all, male, female (věková pásma jen all)",
+            "description_en": "Sex: all, male, or female (age bands only for all).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "deaths_e10_e14",
+            "type": "integer",
+            "description": "Úmrtí s prvotní příčinou E10–E14 (jakýkoli diabetes)",
+            "description_en": "Deaths with underlying cause E10 to E14 (any diabetes).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "deaths_e10",
+            "type": "integer",
+            "description": "Z toho s prvotní příčinou E10 (diabetes 1. typu)",
+            "description_en": "Deaths with underlying cause E10 (type 1 diabetes).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "deaths_e11_e14",
+            "type": "integer",
+            "description": "Z toho s prvotní příčinou E11–E14 (2. typ, jiný a neurčený diabetes)",
+            "description_en": "Deaths with underlying cause E11 to E14 (type 2, other and unspecified diabetes).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "pct_e10",
+            "type": "number",
+            "description": "Podíl E10 na úmrtích s prvotní příčinou E10–E14 (%)",
+            "description_en": "Share of E10 among deaths with underlying cause E10 to E14 (%).",
             "constraints": {
               "required": true
             }

@@ -19,6 +19,7 @@ import { HOSPITALIZATION_SCHEMAS } from "./schemas-hospitalizations.ts";
 import { HOSPITAL_CARE_SCHEMAS } from "./schemas-hospital-care.ts";
 import { PROCEDURES_OVERVIEW_SCHEMAS } from "./schemas-procedures-overview.ts";
 import { STANDARDIZED_RATE_SCHEMAS } from "./schemas-standardized-rates.ts";
+import { DEATHS_SCHEMAS } from "./schemas-deaths.ts";
 import { SPECIALTY_SCHEMAS } from "./schemas-specialties.ts";
 import { DEVICE_PRESCRIBING_SCHEMAS } from "./schemas-device-prescribing.ts";
 import { CDS_SUKL_SCHEMAS } from "./schemas-cds-sukl.ts";
@@ -39,6 +40,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
   ...HOSPITAL_CARE_SCHEMAS,
   ...PROCEDURES_OVERVIEW_SCHEMAS,
   ...STANDARDIZED_RATE_SCHEMAS,
+  ...DEATHS_SCHEMAS,
   ...SPECIALTY_SCHEMAS,
   ...DEVICE_PRESCRIBING_SCHEMAS,
   ...CDS_SUKL_SCHEMAS,

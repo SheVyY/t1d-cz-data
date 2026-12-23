@@ -439,6 +439,11 @@
       "resource": "t1d-clinics-sites",
       "status": "planned",
       "reason": "Mapa diabetologických pracovišť, aby šlo najít to nejbližší."
+    },
+    {
+      "resource": "t1d-deaths-underlying-cause",
+      "status": "planned",
+      "reason": "Dva sloupce na období, E10 a E11–E14, s větou o změně kódování přímo v grafu, aby se pokles E10 nečetl jako trend."
     }
   ]
 }

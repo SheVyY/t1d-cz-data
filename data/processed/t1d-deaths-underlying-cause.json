@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "source": "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv",
+  "note": "Úmrtí v Česku s prvotní příčinou smrti E10 a E11–E14 v pětiletých obdobích podle věku a pohlaví (ČSÚ OBY04PRIC05, 2001–2025). Období nesrovnávejte jako trend: kódování příčin smrti se měnilo. Většina lidí s diabetem 1. typu má jinou prvotní příčinu smrti a v tabulce není.",
+  "rows": [
+    {
+      "death_years": "2001-2005",
+      "age_band": "all",
+      "sex": "all",
+      "deaths_e10_e14": 6705,
+      "deaths_e10": 4410,
+      "deaths_e11_e14": 2295,
+      "pct_e10": 65.77
+    },
+    {
+      "death_years": "2001-2005",
+      "age_band": "all",
+      "sex": "male",
+      "deaths_e10_e14": 2838,
+      "deaths_e10": 1922,
+      "deaths_e11_e14": 916,
+      "pct_e10": 67.72
+    },
+    {
+      "death_years": "2001-2005",
+      "age_band": "all",
+      "sex": "female",
+      "deaths_e10_e14": 3867,
+      "deaths_e10": 2488,
+      "deaths_e11_e14": 1379,
+      "pct_e10": 64.34
+    },
+    {
+      "death_years": "2001-2005",
+      "age_band": "0-39",
+      "sex": "all",
+      "deaths_e10_e14": 77,
+      "deaths_e10": 68,
+      "deaths_e11_e14": 9,
+      "pct_e10": 88.31
+    },
+    {
+      "death_years": "2001-2005",
+      "age_band": "40-59",
+      "sex": "all",
+      "deaths_e10_e14": 743,
+      "deaths_e10": 549,
+      "deaths_e11_e14": 194,
+      "pct_e10": 73.89
+    },
+    {
+      "death_years": "2001-2005",
+      "age_band": "60+",
+      "sex": "all",
+      "deaths_e10_e14": 5885,
+      "deaths_e10": 3793,
+      "deaths_e11_e14": 2092,
+      "pct_e10": 64.45
+    },
+    {
+      "death_years": "2006-2010",
+      "age_band": "all",
+      "sex": "all",
+      "deaths_e10_e14": 9808,
+      "deaths_e10": 4342,
+      "deaths_e11_e14": 5466,
+      "pct_e10": 44.27
+    },
+    {
+      "death_years": "2006-2010",
+      "age_band": "all",
+      "sex": "male",
+      "deaths_e10_e14": 4328,
+      "deaths_e10": 2067,
+      "deaths_e11_e14": 2261,
+      "pct_e10": 47.76
+    },
+    {
+      "death_years": "2006-2010",
+      "age_band": "all",
+      "sex": "female",
+      "deaths_e10_e14": 5480,
+      "deaths_e10": 2275,
+      "deaths_e11_e14": 3205,
+      "pct_e10": 41.51
+    },
+    {
+      "death_years": "2006-2010",
+      "age_band": "0-39",
+      "sex": "all",
+      "deaths_e10_e14": 77,
+      "deaths_e10": 69,
+      "deaths_e11_e14": 8,
+      "pct_e10": 89.61
+    },
+    {
+      "death_years": "2006-2010",
+      "age_band": "40-59",
+      "sex": "all",
+      "deaths_e10_e14": 850,
+      "deaths_e10": 497,
+      "deaths_e11_e14": 353,
+      "pct_e10": 58.47
+    },
+    {
+      "death_years": "2006-2010",
+      "age_band": "60+",
+      "sex": "all",
+      "deaths_e10_e14": 8881,
+      "deaths_e10": 3776,
+      "deaths_e11_e14": 5105,
+      "pct_e10": 42.52
+    },
+    {
+      "death_years": "2011-2015",
+      "age_band": "all",
+      "sex": "all",
+      "deaths_e10_e14": 15601,
+      "deaths_e10": 4955,
+      "deaths_e11_e14": 10646,
+      "pct_e10": 31.76
+    },
+    {
+      "death_years": "2011-2015",
+      "age_band": "all",
+      "sex": "male",
+      "deaths_e10_e14": 7060,
+      "deaths_e10": 2404,
+      "deaths_e11_e14": 4656,
+      "pct_e10": 34.05
+    },
+    {
+      "death_years": "2011-2015",
+      "age_band": "all",
+      "sex": "female",
+      "deaths_e10_e14": 8541,
+      "deaths_e10": 2551,
+      "deaths_e11_e14": 5990,
+      "pct_e10": 29.87
+    },
+    {
+      "death_years": "2011-2015",
+      "age_band": "0-39",
+      "sex": "all",
+      "deaths_e10_e14": 95,
+      "deaths_e10": 77,
+      "deaths_e11_e14": 18,
+      "pct_e10": 81.05
+    },
+    {
+      "death_years": "2011-2015",
+      "age_band": "40-59",
+      "sex": "all",
+      "deaths_e10_e14": 863,
+      "deaths_e10": 443,
+      "deaths_e11_e14": 420,
+      "pct_e10": 51.33
+    },
+    {
+      "death_years": "2011-2015",
+      "age_band": "60+",
+      "sex": "all",
+      "deaths_e10_e14": 14643,
+      "deaths_e10": 4435,
+      "deaths_e11_e14": 10208,
+      "pct_e10": 30.29
+    },
+    {
+      "death_years": "2016-2020",
+      "age_band": "all",
+      "sex": "all",
+      "deaths_e10_e14": 21032,
+      "deaths_e10": 3403,
+      "deaths_e11_e14": 17629,
+      "pct_e10": 16.18
+    },
+    {
+      "death_years": "2016-2020",
+      "age_band": "all",
+      "sex": "male",
+      "deaths_e10_e14": 9692,
+      "deaths_e10": 1737,
+      "deaths_e11_e14": 7955,
+      "pct_e10": 17.92
+    },
+    {
+      "death_years": "2016-2020",
+      "age_band": "all",
+      "sex": "female",
+      "deaths_e10_e14": 11340,
+      "deaths_e10": 1666,
+      "deaths_e11_e14": 9674,
+      "pct_e10": 14.69
+    },
+    {
+      "death_years": "2016-2020",
+      "age_band": "0-39",
+      "sex": "all",
+      "deaths_e10_e14": 101,
+      "deaths_e10": 77,
+      "deaths_e11_e14": 24,
+      "pct_e10": 76.24
+    },
+    {
+      "death_years": "2016-2020",
+      "age_band": "40-59",
+      "sex": "all",
+      "deaths_e10_e14": 878,
+      "deaths_e10": 316,
+      "deaths_e11_e14": 562,
+      "pct_e10": 35.99
+    },
+    {
+      "death_years": "2016-2020",
+      "age_band": "60+",
+      "sex": "all",
+      "deaths_e10_e14": 20053,
+      "deaths_e10": 3010,
+      "deaths_e11_e14": 17043,
+      "pct_e10": 15.01
+    },
+    {
+      "death_years": "2021-2025",
+      "age_band": "all",
+      "sex": "all",
+      "deaths_e10_e14": 24742,
+      "deaths_e10": 1782,
+      "deaths_e11_e14": 22960,
+      "pct_e10": 7.2
+    },
+    {
+      "death_years": "2021-2025",
+      "age_band": "all",
+      "sex": "male",
+      "deaths_e10_e14": 11805,
+      "deaths_e10": 933,
+      "deaths_e11_e14": 10872,
+      "pct_e10": 7.9
+    },
+    {
+      "death_years": "2021-2025",
+      "age_band": "all",
+      "sex": "female",
+      "deaths_e10_e14": 12937,
+      "deaths_e10": 849,
+      "deaths_e11_e14": 12088,
+      "pct_e10": 6.56
+    },
+    {
+      "death_years": "2021-2025",
+      "age_band": "0-39",
+      "sex": "all",
+      "deaths_e10_e14": 101,
+      "deaths_e10": 65,
+      "deaths_e11_e14": 36,
+      "pct_e10": 64.36
+    },
+    {
+      "death_years": "2021-2025",
+      "age_band": "40-59",
+      "sex": "all",
+      "deaths_e10_e14": 966,
+      "deaths_e10": 210,
+      "deaths_e11_e14": 756,
+      "pct_e10": 21.74
+    },
+    {
+      "death_years": "2021-2025",
+      "age_band": "60+",
+      "sex": "all",
+      "deaths_e10_e14": 23675,
+      "deaths_e10": 1507,
+      "deaths_e11_e14": 22168,
+      "pct_e10": 6.37
+    }
+  ]
+}
