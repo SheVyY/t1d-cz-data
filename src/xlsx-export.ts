@@ -3,7 +3,7 @@
 // thematic workbook (`t1d-cz-data.xlsx`, one sheet per table) with clickable TOC, column glossary, and normalized
 // ZIP timestamps so repeated builds with the same `SOURCE_DATE_EPOCH` are bit-identical (#141).
 import { readFile, stat, writeFile } from "node:fs/promises";
-import writeXlsxFile, { type Row, type Sheet } from "write-excel-file/node";
+import writeXlsxFile, { type Row } from "write-excel-file/node";
 import { buildCodelistRows, inferMissingSemantics, inferUnit } from "./codelists.ts";
 import { DATA_VERSION, DATASET_SCHEMAS, REPO_URL, type DatasetSpec } from "./standards.ts";
 import {
@@ -11,6 +11,7 @@ import {
   injectXlsxAutoFilters,
   injectXlsxFitToWidth,
   type WorksheetAutoFilterSpec,
+  type RowSheet,
 } from "./xlsx-format.ts";
 import { coverDay, coverSourceIds } from "./xlsx-cover-sources.ts";
 import { excelFieldLabelCs, splitExcelTitleCs } from "./xlsx-labels.ts";
@@ -237,7 +238,7 @@ export function buildExcelCoverSheet(
   generatedAt: string,
   sources: Record<string, ProvenanceSourceEntry>,
   options: ExcelCoverOptions = {}
-): Sheet<never> {
+): RowSheet {
   const edition = options.edition ?? "full";
   const orderedToc = orderExcelItems(options.tocEntries ?? []);
   const subtitle =
@@ -443,7 +444,7 @@ export function buildExcelCoverSheet(
 }
 
 /** Builds a human-readable Czech column glossary & codelist reference sheet for the workbook. */
-export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<never> {
+export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): RowSheet {
   const ordered = orderExcelItems(specs.map((spec) => ({ spec }))).map((x) => x.spec);
   const rows: Row[] = [
     [
@@ -527,7 +528,7 @@ export function buildExcelGlossarySheet(specs: readonly DatasetSpec[]): Sheet<ne
 
 /** Writes the multi-sheet `.xlsx` workbook with AutoFilters and normalized ZIP timestamps. */
 export async function writeDeterministicWorkbook(
-  sheets: Sheet<never>[],
+  sheets: RowSheet[],
   xlsxPath: string,
   generatedAt: string
 ): Promise<number> {

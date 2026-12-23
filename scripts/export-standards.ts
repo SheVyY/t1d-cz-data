@@ -4,7 +4,6 @@
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parquetWriteFile, type BasicType, type ColumnSource } from "hyparquet-writer";
-import type { Sheet } from "write-excel-file/node";
 import { renderChecksums } from "../src/checksums.ts";
 import { buildCodebookRows, buildCodelistRows } from "../src/codelists.ts";
 import { ProvenanceSchema, SourcesCatalogSchema } from "../src/contracts.ts";
@@ -38,6 +37,7 @@ import {
   OVERVIEW_EXCEL_DATASETS,
   writeDeterministicWorkbook,
 } from "../src/xlsx-export.ts";
+import type { RowSheet } from "../src/xlsx-format.ts";
 import { buildExcelSheet } from "../src/xlsx-sheet.ts";
 
 const ROOT = process.cwd();
@@ -158,8 +158,8 @@ async function main() {
     temporalEnd?: string;
   }[] = [];
 
-  const excelItems: { spec: DatasetSpec; rowCount: number; sheet: Sheet<never> }[] = [];
-  const coverageSheets: Sheet<never>[] = []; // empty only in --allow-partial runs without devices
+  const excelItems: { spec: DatasetSpec; rowCount: number; sheet: RowSheet }[] = [];
+  const coverageSheets: RowSheet[] = []; // empty only in --allow-partial runs without devices
 
   for (const spec of DATASET_SCHEMAS) {
     const jsonPath = path.join(OUT_DIR, `${spec.name}.json`);
@@ -306,7 +306,7 @@ async function main() {
   const overviewSet = new Set(OVERVIEW_EXCEL_DATASETS);
   const overviewExcelItems = orderedExcelItems.filter((item) => overviewSet.has(item.spec.name));
 
-  const fullExcelSheets: Sheet<never>[] = [
+  const fullExcelSheets: RowSheet[] = [
     buildExcelCoverSheet(prov.generatedAt, prov.sources, {
       edition: "full",
       tocEntries: orderedExcelItems.map(({ spec, rowCount }) => ({ spec, rowCount })),
@@ -315,7 +315,7 @@ async function main() {
     buildExcelGlossarySheet(orderedExcelItems.map((i) => i.spec)),
     ...orderedExcelItems.map((i) => i.sheet),
   ];
-  const overviewExcelSheets: Sheet<never>[] = [
+  const overviewExcelSheets: RowSheet[] = [
     buildExcelCoverSheet(prov.generatedAt, prov.sources, {
       edition: "overview",
       tocEntries: overviewExcelItems.map(({ spec, rowCount }) => ({ spec, rowCount })),

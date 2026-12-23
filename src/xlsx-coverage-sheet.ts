@@ -1,7 +1,8 @@
 // "Co hradí pojišťovna": the printable one-page summary of VZP group 05 diabetes devices. The rows
 // come from docs/coverage-logic.mjs, the same code the devices web page runs, so the printout and
 // the phone view always agree. The disclaimer sits on the sheet itself: a printout travels alone.
-import type { Row, Sheet } from "write-excel-file/node";
+import type { Row } from "write-excel-file/node";
+import type { RowSheet } from "./xlsx-format.ts";
 import {
   COVERAGE_CATEGORY_LABELS,
   COVERAGE_FIELD_LABELS,
@@ -41,7 +42,7 @@ const span = (cell: Record<string, unknown>): Row => [
 ];
 
 /** Builds the sheet from the vzp-diabetes-devices rows; the date is the newest price-list entry. */
-export function buildExcelCoverageSheet(input: readonly Record<string, unknown>[]): Sheet<never> {
+export function buildExcelCoverageSheet(input: readonly Record<string, unknown>[]): RowSheet {
   const rows = input as unknown as CoverageDeviceRow[];
   const asOfIso = coverageAsOf(rows);
   if (!asOfIso) throw new Error("[xlsx] Číselník pomůcek nemá žádné datum účinnosti.");
