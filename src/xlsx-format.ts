@@ -2,7 +2,12 @@
 // Keeps `src/xlsx-export.ts` focused on workbook structure while ensuring every data sheet opens
 // with readable number formats and ready-to-use Excel/LibreOffice/Sheets AutoFilters.
 import { crc32, deflateRawSync, inflateRawSync } from "node:zlib";
+import type { Row, Sheet } from "write-excel-file/node";
 import type { FieldSpec } from "./standards.ts";
+
+// Our sheets are always built from rows. write-excel-file 4.1.17 also lets `Sheet` be made from
+// objects, which have no `data`, so the row variant is picked once here.
+export type RowSheet = Extract<Sheet<never>, { data: Row[] }>;
 
 const PLAIN_INTEGER_FIELDS = new Set([
   "year",

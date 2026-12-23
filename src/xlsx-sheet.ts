@@ -1,14 +1,14 @@
 // One data sheet of the Excel workbooks, laid out for people rather than parsers:
 // title, source and what one row means, then the machine name in grey above the Czech header.
 // CSV and Parquet keep the raw codes; only the Excel shows Czech values (see xlsx-values.ts).
-import type { Row, Sheet } from "write-excel-file/node";
+import type { Row } from "write-excel-file/node";
 import type { DatasetSpec, FieldSpec } from "./standards.ts";
 import {
   EXCEL_COVER_SHEET_NAME,
   escapeExcelSheetRef,
   getExcelSectionForSpec,
 } from "./xlsx-export.ts";
-import { excelNumberFormatForField } from "./xlsx-format.ts";
+import { excelNumberFormatForField, type RowSheet } from "./xlsx-format.ts";
 import { excelFieldLabelCs, excelRowMeaningCs, splitExcelTitleCs } from "./xlsx-labels.ts";
 import { excelDisplayValueCs, excelValueVocabulary } from "./xlsx-values.ts";
 
@@ -44,7 +44,7 @@ function dataCell(spec: DatasetSpec, field: FieldSpec, value: unknown): Row[numb
 }
 
 /** Builds the worksheet for one dataset; string codes stay text so leading zeros survive. */
-export function buildExcelSheet(spec: DatasetSpec, rows: Record<string, unknown>[]): Sheet<never> {
+export function buildExcelSheet(spec: DatasetSpec, rows: Record<string, unknown>[]): RowSheet {
   const section = getExcelSectionForSpec(spec);
   const { source, title } = splitExcelTitleCs(spec.titleCs);
   const labels = spec.fields.map((f) => excelFieldLabelCs(spec.name, f.name));
