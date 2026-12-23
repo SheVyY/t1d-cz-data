@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:32:34.000Z",
+  "generatedAt": "2026-12-15T14:14:31.000Z",
   "pipelineVersion": "1.0.0",
   "nodeVersion": "v26.14.0",
   "license": "CC BY 4.0 (kód MIT, primární zdroje ÚZIS ČR a VZP ČR)",
@@ -252,7 +252,7 @@
       "sha256": "27c90d74417c5221306e6c1add71b431bd2b6ddca6ecfd52e70268b3c936670d",
       "lastModified": "Thu, 22 Oct 2026 06:28:48 GMT",
       "etag": "\"1d5542b-65e67f9f8b1ea\"",
-      "fetchedAt": "2026-12-14T16:37:26.749Z"
+      "fetchedAt": "2026-12-23T09:55:08.663Z"
     },
     "uzis-nr-04-82-2024": {
       "sourceId": "uzis-nr-04-82-2024",
@@ -266,7 +266,7 @@
       "sha256": "b0eb67df1f835c9ebd648ddddd05aff86ec0d4c929e7896b8894920aaae9b5fb",
       "lastModified": "Fri, 10 Jul 2026 05:54:04 GMT",
       "etag": "\"13020e2-6563b5e435004\"",
-      "fetchedAt": "2026-11-25T10:26:40.599Z"
+      "fetchedAt": "2026-12-22T23:03:56.170Z"
     },
     "uzis-nr-04-80": {
       "sourceId": "uzis-nr-04-80",
@@ -280,7 +280,7 @@
       "sha256": "a52809b819eaa03c2a0eae0b94fde2ddd05cbf71e2eeb044294d15cedf7a8062",
       "lastModified": "Tue, 24 Nov 2026 14:15:08 GMT",
       "etag": "\"4b48473-66106566dd300\"",
-      "fetchedAt": "2026-12-14T16:37:28.226Z"
+      "fetchedAt": "2026-12-23T09:55:28.678Z"
     },
     "uzis-nr-04-80-2024": {
       "sourceId": "uzis-nr-04-80-2024",
@@ -294,7 +294,7 @@
       "sha256": "275cc6681278777c626df5877537dad8c75b04939666a1d9539866227958b6a5",
       "lastModified": "Thu, 09 Jul 2026 22:22:38 GMT",
       "etag": "\"3eb12a1-656350fd01206\"",
-      "fetchedAt": "2026-11-25T10:26:44.301Z"
+      "fetchedAt": "2026-12-22T23:04:29.243Z"
     },
     "uzis-nr-18-01": {
       "sourceId": "uzis-nr-18-01",
@@ -308,7 +308,7 @@
       "sha256": "aeda6a52a44a98f1a1c3d6b8b5164f62bda0154c6dd469e341c6817f0749956c",
       "lastModified": "Thu, 09 Jul 2026 07:13:58 GMT",
       "etag": "\"7f9de30-656285e1e7980\"",
-      "fetchedAt": "2026-11-25T10:36:24.666Z"
+      "fetchedAt": "2026-12-23T09:56:02.675Z"
     },
     "uzis-nr-05-01": {
       "sourceId": "uzis-nr-05-01",
@@ -322,7 +322,7 @@
       "sha256": "ebdc02ebe5fc0ee088b28f15d6560766e1ff9c367671476d03e672f6d62f077c",
       "lastModified": "Fri, 31 Oct 2025 09:56:59 GMT",
       "etag": "\"2766952-6427162fcde30\"",
-      "fetchedAt": "2026-11-25T10:36:26.323Z"
+      "fetchedAt": "2026-12-23T09:55:03.269Z"
     },
     "uzis-nr-04-40": {
       "sourceId": "uzis-nr-04-40",
@@ -336,7 +336,7 @@
       "sha256": "b5547f8b77ad26cff431185d3af2b97e91dbc50d119d72de3771af6578ce5729",
       "lastModified": "Wed, 04 Nov 2026 09:00:23 GMT",
       "etag": "\"1822abd-65f6f9bf817c0\"",
-      "fetchedAt": "2026-11-30T14:45:09.196Z"
+      "fetchedAt": "2026-12-23T09:56:10.128Z"
     },
     "uzis-nr-23-01": {
       "sourceId": "uzis-nr-23-01",
@@ -350,7 +350,7 @@
       "sha256": "258e455c4f9b101b9a7375ba20f7a0185f06c5ca5fc205fa678281225dd7f017",
       "lastModified": "Wed, 04 Nov 2026 10:01:37 GMT",
       "etag": "\"b62542-65f7076f4e240\"",
-      "fetchedAt": "2026-12-10T10:31:03.748Z"
+      "fetchedAt": "2026-12-23T09:56:13.475Z"
     },
     "uzis-nr-04-09": {
       "sourceId": "uzis-nr-04-09",
@@ -364,7 +364,7 @@
       "sha256": "ac43f8b242d915082ba4b9c253e8658bbd11995f635d32e97b041ace3dc5815f",
       "lastModified": "Mon, 09 Nov 2026 12:37:52 GMT",
       "etag": "\"1d9acfa-65fd73af4e800\"",
-      "fetchedAt": "2026-12-10T10:31:06.484Z"
+      "fetchedAt": "2026-12-23T09:56:19.792Z"
     },
     "uzis-nr-04-30": {
       "sourceId": "uzis-nr-04-30",
@@ -378,7 +378,7 @@
       "sha256": "ab0ee4f92ae15a1cb2d11a47f60e9502a900073660b4a309c9b92ac9179ba4f7",
       "lastModified": "Wed, 18 Nov 2026 06:59:46 GMT",
       "etag": "\"171590d-660878e66507f\"",
-      "fetchedAt": "2026-11-30T15:11:33.196Z"
+      "fetchedAt": "2026-12-23T09:56:24.205Z"
     },
     "uzis-nr-04-77": {
       "sourceId": "uzis-nr-04-77",
@@ -392,7 +392,7 @@
       "sha256": "1595dcc656abab837a7d3c8f3a983585934b6e2c887e2c678d52b254b8d26bdd",
       "lastModified": "Wed, 18 Nov 2026 07:06:16 GMT",
       "etag": "\"2915102-66087a5a4118d\"",
-      "fetchedAt": "2026-12-14T16:37:29.692Z"
+      "fetchedAt": "2026-12-23T09:56:32.061Z"
     },
     "uzis-nr-04-78": {
       "sourceId": "uzis-nr-04-78",
@@ -406,7 +406,7 @@
       "sha256": "6097d5524fc4a2ce89903bc16b5492507d92eb2c56efd47007291512a1393ead",
       "lastModified": "Wed, 18 Nov 2026 07:06:41 GMT",
       "etag": "\"45e8082-66087a722a16d\"",
-      "fetchedAt": "2026-12-01T11:50:52.576Z"
+      "fetchedAt": "2026-12-23T09:56:45.182Z"
     },
     "uzis-nr-04-79": {
       "sourceId": "uzis-nr-04-79",
@@ -420,7 +420,7 @@
       "sha256": "52fcabde23cb06fbb2383f7568d7b85a0e9d8623bef290962433ede16e71d80f",
       "lastModified": "Wed, 18 Nov 2026 07:07:03 GMT",
       "etag": "\"929e33-66087a877795e\"",
-      "fetchedAt": "2026-12-14T16:37:31.711Z"
+      "fetchedAt": "2026-12-23T09:56:46.762Z"
     },
     "uzis-nr-04-79-2020": {
       "sourceId": "uzis-nr-04-79-2020",
@@ -434,7 +434,7 @@
       "sha256": "7abea3e97525111a228dd058d573e158588cd0505aaed24a275bd9c17a08b092",
       "lastModified": "Mon, 16 Nov 2026 18:19:12 GMT",
       "etag": "\"5469e-66068d0921591\"",
-      "fetchedAt": "2026-12-14T16:37:32.669Z"
+      "fetchedAt": "2026-12-22T23:05:56.679Z"
     },
     "uzis-nr-04-79-2010-2019": {
       "sourceId": "uzis-nr-04-79-2010-2019",
@@ -448,7 +448,7 @@
       "sha256": "c438c844fb5f7e02c62c6e332d7311c6e801c9a67fb96c416bd80ee55e9e7b30",
       "lastModified": "Tue, 11 Aug 2026 07:16:33 GMT",
       "etag": "\"28dbca-658c0401ef640\"",
-      "fetchedAt": "2026-12-14T16:37:34.310Z"
+      "fetchedAt": "2026-12-22T23:05:58.574Z"
     },
     "uzis-nr-04-46": {
       "sourceId": "uzis-nr-04-46",
@@ -462,7 +462,7 @@
       "sha256": "e6c9b34b1821421bbfe2824f5cda12736e706f37f23ebfd1bba73c1560ab193d",
       "lastModified": "Wed, 18 Nov 2026 07:01:57 GMT",
       "etag": "\"12308fa-660879639cb59\"",
-      "fetchedAt": "2026-12-01T11:50:53.909Z"
+      "fetchedAt": "2026-12-23T09:56:50.455Z"
     },
     "uzis-nr-04-68": {
       "sourceId": "uzis-nr-04-68",
@@ -476,7 +476,7 @@
       "sha256": "4cf63cb9f72896b3c044de5a3cdfbdf3c4e7c156f87e8454e0a105ce6d577762",
       "lastModified": "Thu, 22 Oct 2026 06:24:09 GMT",
       "etag": "\"825658b-65e67e94db076\"",
-      "fetchedAt": "2026-12-14T16:37:35.757Z"
+      "fetchedAt": "2026-12-23T09:57:16.411Z"
     },
     "uzis-nr-01-06": {
       "sourceId": "uzis-nr-01-06",
@@ -490,7 +490,7 @@
       "sha256": "e13480083557c99add4ec5289dcefd372e5267a343cf466eddcf1143527600c0",
       "lastModified": "Tue, 01 Dec 2026 06:05:59 GMT",
       "etag": "\"1b364eb-6618c5203aa4d\"",
-      "fetchedAt": "2026-12-14T16:37:37.168Z"
+      "fetchedAt": "2026-12-23T09:57:21.682Z"
     },
     "csu-oby02d": {
       "sourceId": "csu-oby02d",
@@ -504,7 +504,7 @@
       "sha256": "882200b3273c913e51adb4f25fc698ae7c865ca004e0517c286262ab4131d127",
       "lastModified": "Wed, 16 Sep 2026 04:01:44 GMT",
       "etag": "\"6aaa14a8-ba5718d\"",
-      "fetchedAt": "2026-12-01T10:55:24.003Z"
+      "fetchedAt": "2026-12-23T09:55:01.163Z"
     },
     "csu-oby04bcr": {
       "sourceId": "csu-oby04bcr",
@@ -518,7 +518,7 @@
       "sha256": "b9534272718a1b0292b9ac1ce2d2c6e53913624a78bfc5b5e82fd2424ab20dbf",
       "lastModified": "Tue, 27 Oct 2026 05:01:03 GMT",
       "etag": "\"6ae0300f-1b10b4c\"",
-      "fetchedAt": "2026-12-14T16:37:27.254Z"
+      "fetchedAt": "2026-12-23T09:55:04.344Z"
     },
     "vzp-pzt-poukaz": {
       "sourceId": "vzp-pzt-poukaz",
@@ -532,7 +532,7 @@
       "sha256": "f77958f2a41f40764d8b3457934a51a4f47e9d438517fd07fda5bf5b59de6ecd",
       "lastModified": "Mon, 30 Nov 2026 11:12:09 GMT",
       "etag": "0x8DF4ED2C6CA4425",
-      "fetchedAt": "2026-12-14T16:37:26.857Z"
+      "fetchedAt": "2026-12-23T09:54:50.142Z"
     },
     "vzp-pzt-prev": {
       "sourceId": "vzp-pzt-prev",
@@ -546,7 +546,7 @@
       "sha256": "b2d9137eb655204043b4dc550293f1146eeada7d9158a59f6d3f80653d8afa8b",
       "lastModified": "Fri, 30 Oct 2026 11:02:12 GMT",
       "etag": "0x8DF367540618E40",
-      "fetchedAt": "2026-12-14T16:37:28.320Z"
+      "fetchedAt": "2026-12-23T09:54:54.707Z"
     },
     "vzp-pzt-2025": {
       "sourceId": "vzp-pzt-2025",
@@ -560,7 +560,7 @@
       "sha256": "c726d74cc6bae68a211cd41364e105ea614dc7bf3f727116d0c0ea2daa73c714",
       "lastModified": "Wed, 22 Jan 2025 12:18:07 GMT",
       "etag": "0x8DD3ADED47C3793",
-      "fetchedAt": "2026-11-25T10:26:49.114Z"
+      "fetchedAt": "2026-12-22T23:03:43.555Z"
     },
     "vzp-pzt-2024": {
       "sourceId": "vzp-pzt-2024",
@@ -574,7 +574,7 @@
       "sha256": "695d6184485798046b16d7ef26eb032ef691682bfb58362f476d8eb5af5b2847",
       "lastModified": "Mon, 15 Jan 2024 09:57:45 GMT",
       "etag": "0x8DC15B06C0E4032",
-      "fetchedAt": "2026-11-25T10:26:49.525Z"
+      "fetchedAt": "2026-12-22T23:03:45.195Z"
     },
     "vzp-pzt-2023": {
       "sourceId": "vzp-pzt-2023",
@@ -586,9 +586,9 @@
       "finalUrl": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1086p.xlsx",
       "bytes": 1659533,
       "sha256": "1c4a463c9d673f77e7ebaec087bab2dc1654f6f92e14039890808f76c2d61deb",
-      "lastModified": null,
-      "etag": null,
-      "fetchedAt": "2026-11-30T15:15:03.721Z"
+      "lastModified": "Tue, 31 Jan 2023 10:05:44 GMT",
+      "etag": "0x8DB0372B7E79901",
+      "fetchedAt": "2026-12-22T23:03:46.717Z"
     },
     "vzp-pzt-2021": {
       "sourceId": "vzp-pzt-2021",
@@ -600,9 +600,9 @@
       "finalUrl": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/pzt1065p.xlsx",
       "bytes": 2348397,
       "sha256": "d429a322d00d0ae897deccef38bb6fe8a83ff96ec43f61cde8c94595fc093410",
-      "lastModified": null,
-      "etag": null,
-      "fetchedAt": "2026-11-30T15:15:03.726Z"
+      "lastModified": "Tue, 30 Nov 2021 10:47:45 GMT",
+      "etag": "0x8D9B3EED80C5343",
+      "fetchedAt": "2026-12-22T23:03:49.034Z"
     },
     "sukl-erecept-vydej-2018": {
       "sourceId": "sukl-erecept-vydej-2018",
@@ -616,7 +616,7 @@
       "sha256": "0f0661fa5acab2f3706223a700d8bed757f72d2302468d1b5b71cfb3b5eef2a4",
       "lastModified": "Tue, 25 Aug 2026 10:56:30 GMT",
       "etag": "\"35f51c2-659dcf48a9ab1\"",
-      "fetchedAt": "2026-12-14T16:37:33.164Z"
+      "fetchedAt": "2026-12-22T23:04:20.413Z"
     },
     "sukl-erecept-vydej-2019": {
       "sourceId": "sukl-erecept-vydej-2019",
@@ -630,7 +630,7 @@
       "sha256": "5bc01978639145faf13c7003b7b76ad286f7a19f5e15b459c5299693f5c037f3",
       "lastModified": "Tue, 25 Aug 2026 10:56:29 GMT",
       "etag": "\"3a55140-659dcf4747e6e\"",
-      "fetchedAt": "2026-12-14T16:37:39.059Z"
+      "fetchedAt": "2026-12-22T23:04:48.979Z"
     },
     "sukl-erecept-vydej-2020": {
       "sourceId": "sukl-erecept-vydej-2020",
@@ -644,7 +644,7 @@
       "sha256": "06aaa3be912bc5ab1a3e9fa10fce6eaf2a13c899b8f3477509b7cc428e033222",
       "lastModified": "Tue, 25 Aug 2026 10:56:29 GMT",
       "etag": "\"3b83ea2-659dcf4799b0c\"",
-      "fetchedAt": "2026-12-14T16:37:44.300Z"
+      "fetchedAt": "2026-12-22T23:05:31.080Z"
     },
     "sukl-erecept-vydej-2021": {
       "sourceId": "sukl-erecept-vydej-2021",
@@ -658,7 +658,7 @@
       "sha256": "37e04467e4c97c24f4ce2f343807a046e6870f7d5e126bff544f9d334cb7ad70",
       "lastModified": "Tue, 25 Aug 2026 10:56:29 GMT",
       "etag": "\"3be7a62-659dcf47f34ab\"",
-      "fetchedAt": "2026-12-14T16:37:49.864Z"
+      "fetchedAt": "2026-12-22T23:06:27.429Z"
     },
     "sukl-erecept-vydej-2022": {
       "sourceId": "sukl-erecept-vydej-2022",
@@ -672,7 +672,7 @@
       "sha256": "7d1233adedda1391e63a2297357e1f1b575c596d407d553ae6d37ecf9725c8ab",
       "lastModified": "Tue, 25 Aug 2026 10:56:32 GMT",
       "etag": "\"3c729cd-659dcf4a34736\"",
-      "fetchedAt": "2026-12-14T16:37:55.602Z"
+      "fetchedAt": "2026-12-22T23:07:02.246Z"
     },
     "sukl-erecept-vydej-2023": {
       "sourceId": "sukl-erecept-vydej-2023",
@@ -686,7 +686,7 @@
       "sha256": "3f890b92907e864b5d90450db868407b1d446208dd778b8ed10827afba6ab131",
       "lastModified": "Tue, 25 Aug 2026 10:56:33 GMT",
       "etag": "\"3c42c62-659dcf4b33951\"",
-      "fetchedAt": "2026-12-14T16:38:01.226Z"
+      "fetchedAt": "2026-12-22T23:07:23.196Z"
     },
     "sukl-erecept-vydej-2024": {
       "sourceId": "sukl-erecept-vydej-2024",
@@ -700,7 +700,7 @@
       "sha256": "83368e86783ebf15691a0b44b6b0a2c7a8ee4ac2b7afe53974c8e0bddca61597",
       "lastModified": "Tue, 25 Aug 2026 10:56:34 GMT",
       "etag": "\"3cd7af3-659dcf4c4bdc6\"",
-      "fetchedAt": "2026-12-14T16:38:07.198Z"
+      "fetchedAt": "2026-12-22T23:07:40.083Z"
     },
     "sukl-erecept-vydej-2025": {
       "sourceId": "sukl-erecept-vydej-2025",
@@ -714,7 +714,7 @@
       "sha256": "67e520b122373b8bd737dc210fc9b224e82ce4db1b0259a2a3756272f1412a45",
       "lastModified": "Tue, 25 Aug 2026 10:56:34 GMT",
       "etag": "\"3cbabb7-659dcf4cae405\"",
-      "fetchedAt": "2026-12-14T16:38:13.018Z"
+      "fetchedAt": "2026-12-23T09:55:33.821Z"
     },
     "sukl-erecept-vydej-2026": {
       "sourceId": "sukl-erecept-vydej-2026",
@@ -728,7 +728,7 @@
       "sha256": "3ee7891021460e06b905cdcb96678297f62af61073fe0afc15677de55197344b",
       "lastModified": "Wed, 09 Dec 2026 18:32:34 GMT",
       "etag": "\"398be91-66237aeb62911\"",
-      "fetchedAt": "2026-12-14T16:38:17.887Z"
+      "fetchedAt": "2026-12-23T09:56:07.016Z"
     },
     "sukl-dlp": {
       "sourceId": "sukl-dlp",
@@ -736,13 +736,13 @@
       "publisher": "Státní ústav pro kontrolu léčiv (SÚKL)",
       "license": "Otevřená data SÚKL: uvést zdroj a nezměnit význam dat",
       "filename": "sukl-dlp.zip",
-      "url": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip",
-      "finalUrl": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip",
-      "bytes": 9751816,
-      "sha256": "ade9a254c1e37c57db4e9cd6c4adf47eac32e84f9d70d18c2b5add62e1c03b2d",
-      "lastModified": "Fri, 27 Nov 2026 18:45:45 GMT",
-      "etag": "\"94cd08-6614677cfed44\"",
-      "fetchedAt": "2026-12-14T16:38:18.716Z"
+      "url": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip",
+      "finalUrl": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip",
+      "bytes": 9784755,
+      "sha256": "04b118143a4b645d69e3e972e6571517c8d0eedda624ae61e7aeac59fc216962",
+      "lastModified": "Tue, 15 Dec 2026 14:14:31 GMT",
+      "etag": "\"954db3-662acc6eab557\"",
+      "fetchedAt": "2026-12-23T09:56:12.449Z"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:32:34.000Z",
+  "generatedAt": "2026-12-15T14:14:31.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
   "note": "Jednotlivá diabetologická pracoviště právnických osob a nemocnic (poskytovatel_osoba_typ = právnická osoba bez akademických/lékařských titulů a bez mobilních čísel) dle shodného filtru NRPZS jako t1d-clinics-by-region. Soukromé ordinace OSVČ jsou zahrnuty pouze v krajských a okresních součtech; z důvodu možného výskytu jména zakladatele v obchodní firmě s.r.o. (SDEU Schecke) deklaruje DCAT-AP-CZ obsahuje-osobni-udaje dle čl. 6(1)(f) GDPR (viz LEGAL.md).",
   "totalSitesAll": 814,

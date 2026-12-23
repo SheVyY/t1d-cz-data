@@ -6,8 +6,8 @@
   "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (47 ze 48 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
   "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (47 of the 48 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
   "version": "1.0.0",
-  "created": "2026-12-09T18:32:34.000Z",
-  "snapshot_date": "2026-12-09",
+  "created": "2026-12-15T14:14:31.000Z",
+  "snapshot_date": "2026-12-15",
   "homepage": "https://data.sjednickou.cz",
   "contributors": [
     {
@@ -203,7 +203,7 @@
           "path": "parquet/vzp-diabetes-devices.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/vzp-diabetes-devices.parquet",
           "bytes": 31681,
-          "hash": "sha256:750f36ce3aea3bee1b0277132b32159dfb595f9f2fd97481d181a5cf37861062"
+          "hash": "sha256:c788ae31b736ba370cb5a69c3232356cbd4808bf10b0b5c88e2ba5a73de27552"
         },
         {
           "format": "json",
@@ -211,7 +211,7 @@
           "path": "processed/vzp-diabetes-devices.json",
           "url": "https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.json",
           "bytes": 434694,
-          "hash": "sha256:50e0ac873497a81a1b7672c4f075029e4c09f368ca28c10f65742658d5fe4f6a"
+          "hash": "sha256:bd5d5f5b70aa4e1580d1aee4ea2cb213181b4563fda5872329e84d78fd9e90e2"
         }
       ],
       "schema": {
@@ -431,7 +431,7 @@
           "path": "parquet/vzp-reimbursement-changelog.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/vzp-reimbursement-changelog.parquet",
           "bytes": 6085,
-          "hash": "sha256:ac472697669a8790c0cc966697794416329e51a45a26e304ca9405507191e9cd"
+          "hash": "sha256:1f84da5d5d870c964ce89044610091af78f5956478ae8f8338944b4865bc1103"
         },
         {
           "format": "json",
@@ -439,7 +439,7 @@
           "path": "processed/vzp-reimbursement-changelog.json",
           "url": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.json",
           "bytes": 19841,
-          "hash": "sha256:4a62b5097e3d179360b61997f30bbec1904e9f887459cbd8ded5a2f5789a3b6b"
+          "hash": "sha256:ea891357fbbdb0422dd857441e914a3968b51d85f34f94e4c7f9a5a89fae65d3"
         }
       ],
       "schema": {
@@ -660,7 +660,7 @@
           "path": "parquet/t1d-devices-e10.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-e10.parquet",
           "bytes": 107181,
-          "hash": "sha256:7e140885546cda9094d1d8e463e77b79233ce37afbecbc9b2e10bb37e6211fee"
+          "hash": "sha256:b7c5838b9f698f1c91c9fb120af9a3a8b268157da1a1bcb6d7d3cfe03932363b"
         },
         {
           "format": "json",
@@ -668,7 +668,7 @@
           "path": "processed/t1d-devices-e10.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-e10.json",
           "bytes": 4049494,
-          "hash": "sha256:da85ae0c998c781a1f7ec3183b887ea755e222327f1bbdf2abcc01dd29bd3244"
+          "hash": "sha256:76691e47e38af61ba8446ce8fce792673803b024cfb6485b8c9fd9bccde6736d"
         }
       ],
       "schema": {
@@ -831,7 +831,7 @@
           "path": "parquet/t1d-devices-quarterly.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-quarterly.parquet",
           "bytes": 33500,
-          "hash": "sha256:c0827bf9d72eb191c69584fb9652c2ad287e1e9df1e8b4a197688d1b0ef4de5b"
+          "hash": "sha256:63558c792a3cf93d05253dfa8b5ee7b47d28899ca55b856a409a2d7c50f6dbc1"
         },
         {
           "format": "json",
@@ -839,7 +839,7 @@
           "path": "processed/t1d-devices-quarterly.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-quarterly.json",
           "bytes": 2852713,
-          "hash": "sha256:70b8ec3eafad7b3be78dd7d36dcb305820b1f7961a9f3bd6a40726597c6e08ee"
+          "hash": "sha256:ca75a3ae0261fcb108aa93a3442e3640373ecd0a479770ed0714a73043394f40"
         }
       ],
       "schema": {
@@ -1002,7 +1002,7 @@
           "path": "parquet/t1d-devices-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-age.parquet",
           "bytes": 43304,
-          "hash": "sha256:c89cd35a5b4830b1a43cca1f8146f98b74ac80d655e50efdced36c64ea400b4e"
+          "hash": "sha256:ad7a065cf75154232afecc92984a353dae0ce9a7c9e320be069f989a0c946609"
         },
         {
           "format": "json",
@@ -1010,7 +1010,7 @@
           "path": "processed/t1d-devices-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-by-age.json",
           "bytes": 2710822,
-          "hash": "sha256:5a939ab49673bfda8d14ee960891c1aded234a777d29754cc9c60245655c2c91"
+          "hash": "sha256:5fd861ce99ca04ce9d753e05856af826b3129865d830cc80b0ee3c6199d088a1"
         }
       ],
       "schema": {
@@ -1176,7 +1176,7 @@
           "path": "parquet/t1d-devices-by-insurer.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-insurer.parquet",
           "bytes": 8196,
-          "hash": "sha256:b7b587c7e729db446e2fb4e2ce03e7ea33f28a31e118250815f2fd5987444104"
+          "hash": "sha256:60eb447d3af2c3b693ce2123801219a1600cb883d204d319c66f909bacde3a3a"
         },
         {
           "format": "json",
@@ -1184,7 +1184,7 @@
           "path": "processed/t1d-devices-by-insurer.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-by-insurer.json",
           "bytes": 91507,
-          "hash": "sha256:98b42e412355435986f4e2e64a614d70cab5ac34ed674498b910b153b13489b1"
+          "hash": "sha256:a74747f0ea94cd87d12e2b87864f8f3dfb781348ba48e93392bbd6a56bf48633"
         }
       ],
       "schema": {
@@ -1348,7 +1348,7 @@
           "path": "parquet/t1d-devices-monthly.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-monthly.parquet",
           "bytes": 11200,
-          "hash": "sha256:98229c5fe1d8627dab69c3b042244a55e4889e5f211c194652e76ff4c40a81e6"
+          "hash": "sha256:4f77604b0f5b458d5038c0352fd5709d38d6aa91da9ec9f05ac8ef39925ebd99"
         },
         {
           "format": "json",
@@ -1356,7 +1356,7 @@
           "path": "processed/t1d-devices-monthly.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-monthly.json",
           "bytes": 180789,
-          "hash": "sha256:dbeab7d3be3610d1bd295335397b7fe57e988b18a44f07012921d37fae01752c"
+          "hash": "sha256:4b2f97bdddb65f33a614972c59576994db7cbcf4cd472524e285811ffcb50e69"
         }
       ],
       "schema": {
@@ -1492,7 +1492,7 @@
           "path": "parquet/t1d-insulins-e10.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-e10.parquet",
           "bytes": 9064,
-          "hash": "sha256:d11f16b4a6f021cc1aaec00a43489e44472cf4dab3abc8e59a029d0c3ca26d3f"
+          "hash": "sha256:9eabbdebc730336f43805c8dc89bd9e9c5304aefb8129bd0eba09cf83544e3e5"
         },
         {
           "format": "json",
@@ -1500,7 +1500,7 @@
           "path": "processed/t1d-insulins-e10.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-e10.json",
           "bytes": 344471,
-          "hash": "sha256:83a7a820608d297d71f776ace34a355a8dffced49d2399f01ec2a4eea54b221c"
+          "hash": "sha256:09260ca9765a7b691e575b1141b9aaf685eb352ff5144b30e22c8fbfad6a0c6e"
         }
       ],
       "schema": {
@@ -1655,7 +1655,7 @@
           "path": "parquet/t1d-insulins-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-by-age.parquet",
           "bytes": 4621,
-          "hash": "sha256:62d405222b7bc5cfa46766979679f8d0e4ea66f7f00c62b6a5be0d1ef5dc27ab"
+          "hash": "sha256:efedcb2ac9f43349301dc6b9a091b62e4123cb9c643e6179e93d59678bce6218"
         },
         {
           "format": "json",
@@ -1663,7 +1663,7 @@
           "path": "processed/t1d-insulins-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-age.json",
           "bytes": 125011,
-          "hash": "sha256:4867147a59d3a9beb5a9e97d988af49821b1bb88eda0d4c85ab4212717eb8b72"
+          "hash": "sha256:a64afb6ee9e55ca62fa6ad11fb32baf993c656c7c4c4d64c1fd9f2e4877c4cf3"
         }
       ],
       "schema": {
@@ -1798,7 +1798,7 @@
           "path": "parquet/t1d-insulins-products-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-products-by-age.parquet",
           "bytes": 9858,
-          "hash": "sha256:9cb3eadc17b690a69cdb40462573a061f454f4bdc3c1d5d17b7d99aabbaffaf2"
+          "hash": "sha256:c62b9e9fa28ad9cbc5f6dd247b2aad3f426ff47fd3cee089c2dcccf7e8d10d3a"
         },
         {
           "format": "json",
@@ -1806,7 +1806,7 @@
           "path": "processed/t1d-insulins-products-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-products-by-age.json",
           "bytes": 384441,
-          "hash": "sha256:fda1ffef12645ba85e1eeb613d989699e020cf7a12dd9591f3df559691fef443"
+          "hash": "sha256:0be5486c1f640f5a6da17a9a19326ce8845dbe8953d66c12abea9a5f4d086bba"
         }
       ],
       "schema": {
@@ -1951,7 +1951,7 @@
           "path": "parquet/t1d-clinics-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet",
           "bytes": 2475,
-          "hash": "sha256:f8835528fa734ec489efabd0e87883c062c6d09f2a9d159649ce097df0f4bf81"
+          "hash": "sha256:5148986810c2f3803d37aff91d336c7d82a4507e0f386b783fdc6ff08bca074e"
         },
         {
           "format": "json",
@@ -1959,7 +1959,7 @@
           "path": "processed/t1d-clinics-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json",
           "bytes": 3912,
-          "hash": "sha256:1db353c72551198fba1c443b951eabd63366ae3c90683cd3bdd9603a94a1b9fb"
+          "hash": "sha256:43fd0e40cdc7d0141cd9015c3e950b13308ed8ffec56cac3f8aa4a7061dcaff1"
         }
       ],
       "schema": {
@@ -2067,7 +2067,7 @@
           "path": "parquet/t1d-clinics-by-district.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-district.parquet",
           "bytes": 4248,
-          "hash": "sha256:6db567474f8c19640fe70d710563deb0877392a43e09b6582ee38bb94c296153"
+          "hash": "sha256:e8cd4c8a5de7df03f36fc03622de06cae3739a6c00b1cb8a431320f68479adb7"
         },
         {
           "format": "json",
@@ -2075,7 +2075,7 @@
           "path": "processed/t1d-clinics-by-district.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-district.json",
           "bytes": 26932,
-          "hash": "sha256:d50aadbcd7096c6e83cede2273cea446c9d8beffc8a5b57f1d525e189bd10f0b"
+          "hash": "sha256:4e3745ef938ff7f84d0ab087beb1e16649ac3fc620cd6ae5c530e796ba6533e1"
         }
       ],
       "schema": {
@@ -2217,7 +2217,7 @@
           "path": "parquet/t1d-clinics-sites.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-sites.parquet",
           "bytes": 43777,
-          "hash": "sha256:9b207bca44a36c5dd861d6cf7fd4e165742eeda6995c8c0d06141244663c5bb3"
+          "hash": "sha256:2fb1ec7de9d820c4c8ace95a98fb54178428f8d10f6d586f0afec78ad2f7bda7"
         },
         {
           "format": "json",
@@ -2225,7 +2225,7 @@
           "path": "processed/t1d-clinics-sites.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-sites.json",
           "bytes": 296662,
-          "hash": "sha256:9adae967eddf1a1272a8497cc3937a484e489459b6e5a20df36de1a450afc548"
+          "hash": "sha256:b28b372e5913fb2dcb67a344738efd2bd140344bef0612b610b84b63ee975b5d"
         }
       ],
       "schema": {
@@ -2414,7 +2414,7 @@
           "path": "parquet/t1d-ndr-trends.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-trends.parquet",
           "bytes": 4971,
-          "hash": "sha256:8816cc98e52c93fa801db9f96bf13104d06c01664d6923110460326db707821a"
+          "hash": "sha256:bab3c8229b25d701dd212375638c928af397f33a477a609c88e7393b5458a074"
         },
         {
           "format": "json",
@@ -2422,7 +2422,7 @@
           "path": "processed/t1d-ndr-trends.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-trends.json",
           "bytes": 24869,
-          "hash": "sha256:6f7e2080696e2aaab70810157b9a6c49237a50a3762d55a62fd81c0b80f04ea6"
+          "hash": "sha256:c544fb746ff4e62cde52ec557b9e155a7428841142b6d2acf9a836376ea053a5"
         }
       ],
       "schema": {
@@ -2549,7 +2549,7 @@
           "path": "parquet/t1d-ndr-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region.parquet",
           "bytes": 35172,
-          "hash": "sha256:795cb97eb85a45fa64fad4d1660ecb6dd7f44bee8ec2cf714ab4bb0c11f0a03d"
+          "hash": "sha256:b54d9ba3a7804cc49a1238d66d4a94c990529b22bc1c31f3be27b4880116612e"
         },
         {
           "format": "json",
@@ -2557,7 +2557,7 @@
           "path": "processed/t1d-ndr-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.json",
           "bytes": 460723,
-          "hash": "sha256:482e828383d7f565507ba5592236745fa4c9450b265053692c53ca6be7235bfa"
+          "hash": "sha256:826863a9176c91f126865412cd546c8262a107f2f60b1eb301962b05660ed8a8"
         }
       ],
       "schema": {
@@ -2733,7 +2733,7 @@
           "path": "parquet/t1d-ndr-transition.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition.parquet",
           "bytes": 3894,
-          "hash": "sha256:f61e6c006f9259cb5aa2113ba21f15439ba58fb1e540737f7ca633726c9cecc2"
+          "hash": "sha256:556a9f52fce275a9a09171643de47b27062c109a6837c1e4c4faf2ee51abc584"
         },
         {
           "format": "json",
@@ -2741,7 +2741,7 @@
           "path": "processed/t1d-ndr-transition.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition.json",
           "bytes": 14366,
-          "hash": "sha256:afa9252664e9ae558508a71aa13343043fea6023605f0c3304619c7762b3aca3"
+          "hash": "sha256:8cb70ad87dd9d4956d1536796d6a00ed764a5e99d3263e9fa97019d10a3e154c"
         }
       ],
       "schema": {
@@ -2892,7 +2892,7 @@
           "path": "parquet/t1d-ndr-transition-cohort.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition-cohort.parquet",
           "bytes": 4882,
-          "hash": "sha256:c3945512690593f69b5d4fff671098bc3da42770acc2c5889b78eaa29d555264"
+          "hash": "sha256:878f6d57d4ba7a5098e49b8aaad730e399ca85fe4252cb994e4b2884457b982a"
         },
         {
           "format": "json",
@@ -2900,7 +2900,7 @@
           "path": "processed/t1d-ndr-transition-cohort.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.json",
           "bytes": 22552,
-          "hash": "sha256:b3a1d0fa89cbac3d410159b3f36392de573dd00720831c4d07b4542234ce8b6d"
+          "hash": "sha256:7291ed4e200c7c13b217aa1aa22d3c86612fa5868cf78d70c2b9d639e3cbaa0c"
         }
       ],
       "schema": {
@@ -3067,7 +3067,7 @@
           "path": "parquet/t1d-ndr-by-district.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-district.parquet",
           "bytes": 10503,
-          "hash": "sha256:34e7c89b474c09cfadce330e48c85c6ffaeb9deb5a65effc3d9033bca5c92f39"
+          "hash": "sha256:b14ca5cce17a0ae80392dca90f5d3e58f99954124d3e838cad0beed5da352867"
         },
         {
           "format": "json",
@@ -3075,7 +3075,7 @@
           "path": "processed/t1d-ndr-by-district.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.json",
           "bytes": 78819,
-          "hash": "sha256:2e998f5ec6ad6c50094e5166fc005d3abd7ab7488255596f17b5cefec2a71173"
+          "hash": "sha256:38522f1a5125ee5b432954b48d03a6846eebf37e67b29b2ba9535a742300c502"
         }
       ],
       "schema": {
@@ -3259,7 +3259,7 @@
           "path": "parquet/t1d-ndr-age-sex-tech.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-age-sex-tech.parquet",
           "bytes": 10964,
-          "hash": "sha256:5ab0f1fc0e2f305e34247cf3f6539e0086fe24a214aef759cf176b61ca3cb9d0"
+          "hash": "sha256:1d4e82b398031090b2e0c233dc99a240ac727445705a52a952318875498bf3f4"
         },
         {
           "format": "json",
@@ -3267,7 +3267,7 @@
           "path": "processed/t1d-ndr-age-sex-tech.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.json",
           "bytes": 64128,
-          "hash": "sha256:ece5147300af60c95362aae6ec5db57ae3c32703ddd1f6344dedf44fe50b2c03"
+          "hash": "sha256:c0d7c3db9b30a7a0925bebe0076e3851402079b1fa38f0383c5bf35e7f26f2ee"
         }
       ],
       "schema": {
@@ -3425,7 +3425,7 @@
           "path": "parquet/t1d-ndr-pediatric-age-bands.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-pediatric-age-bands.parquet",
           "bytes": 8138,
-          "hash": "sha256:26b66ae6ab81455c4317ca21e4b46b124d8d2dd6b826b8f2e3c4267dd4dd85af"
+          "hash": "sha256:99628c180ea96c80923e70285caa8c0f8dc9f095677cf6d6ef92f7fcba28e2e3"
         },
         {
           "format": "json",
@@ -3433,7 +3433,7 @@
           "path": "processed/t1d-ndr-pediatric-age-bands.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-pediatric-age-bands.json",
           "bytes": 53779,
-          "hash": "sha256:ac6a3a2d85ef9b101498e003072ff488440dda2fa3abe9fdfb61bc6dd7d22f2d"
+          "hash": "sha256:79abcc41519ca31f004da7ffc2a30a40dcfe522bdf6fd00ec05b24782da0aeaf"
         }
       ],
       "schema": {
@@ -3585,7 +3585,7 @@
           "path": "parquet/t1d-ndr-onset-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-by-age.parquet",
           "bytes": 3946,
-          "hash": "sha256:d173460c7f712166d9a03af474095da5276af47193b906c64731a6c003ba6ee8"
+          "hash": "sha256:d197f6139854791d460bfa534cfaa1c7abadd928abe2d3ac461c86496f26fccd"
         },
         {
           "format": "json",
@@ -3593,7 +3593,7 @@
           "path": "processed/t1d-ndr-onset-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-by-age.json",
           "bytes": 14071,
-          "hash": "sha256:a4fb1e47d7067ebcf5d6d6c38bd05a6fd3df0f22428fa610091f74d5ff3b5c5f"
+          "hash": "sha256:e9b969d2e56ae008c0d071f386d5394253b1d00d0b4e4008d0e5b351c390103a"
         }
       ],
       "schema": {
@@ -3727,7 +3727,7 @@
           "path": "parquet/t1d-ndr-onset-adoption.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption.parquet",
           "bytes": 3959,
-          "hash": "sha256:11f767c2eaf19faa5b13d5f112a6ccc32be64c21bd0339a9458cf013aa5236cd"
+          "hash": "sha256:5fa746c316fc6630c708531cce55bfde8a2ffbb00191e4715d50d328ee8d3aac"
         },
         {
           "format": "json",
@@ -3735,7 +3735,7 @@
           "path": "processed/t1d-ndr-onset-adoption.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-adoption.json",
           "bytes": 6559,
-          "hash": "sha256:c9abf85cb610b17f9c9ccd809009b7ff673c26f3c4b718963d2218f0e051c34a"
+          "hash": "sha256:5c11f7910f62c44e0808e4476419df97d5b283d5ccde31aff6e05608e1f38f69"
         }
       ],
       "schema": {
@@ -3889,7 +3889,7 @@
           "path": "parquet/t1d-ndr-onset-rates-by-age-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-rates-by-age-sex.parquet",
           "bytes": 16139,
-          "hash": "sha256:7bb456256939975a8b41bcda0c30fb61318bf82dba87175f4abed62b582cbdf8"
+          "hash": "sha256:8f14266fa1453057f3e135342733b124454a584a88a5dee8f86406c4f162eb4c"
         },
         {
           "format": "json",
@@ -3897,7 +3897,7 @@
           "path": "processed/t1d-ndr-onset-rates-by-age-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-rates-by-age-sex.json",
           "bytes": 152421,
-          "hash": "sha256:c6fd60f3376b4354394b031f12199197410b3bbd9a0e86fbe486305e5b3d1f3f"
+          "hash": "sha256:42f559493a11d87bed46ca8a97e5cda94e945ab79dfd1ff1460a8d326c2afb37"
         }
       ],
       "schema": {
@@ -4040,7 +4040,7 @@
           "path": "parquet/t1d-ndr-adjunct-therapy.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-adjunct-therapy.parquet",
           "bytes": 5971,
-          "hash": "sha256:96b26bef26c23cc6fdd7b312d936f74e290cda1cd06e76f533aeb64980873031"
+          "hash": "sha256:15716c81bd5c1dcf6867b50efae05aa884b0455cded9c75fe2953450a2e88fb5"
         },
         {
           "format": "json",
@@ -4048,7 +4048,7 @@
           "path": "processed/t1d-ndr-adjunct-therapy.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.json",
           "bytes": 22368,
-          "hash": "sha256:2f2742eacf09b1c4961cfa5a77338763334d14ec6cd74158b84db34f85f355aa"
+          "hash": "sha256:b2a6363a4ecb2a1d70f184cad92f2e65bb4a213d806807e7a3af32d8cd40890c"
         }
       ],
       "schema": {
@@ -4188,7 +4188,7 @@
           "path": "parquet/t1d-ndr-mortality-smr.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-mortality-smr.parquet",
           "bytes": 7163,
-          "hash": "sha256:6b746e3bf43981e952ee414389ff3a5bdf7e3b29e9201f09c2e4167eb33e2651"
+          "hash": "sha256:8c715da2afe5e582b80434d5e22f6ab7950c5e84d6b42c5c7bd1dfae9e8cdbe5"
         },
         {
           "format": "json",
@@ -4196,7 +4196,7 @@
           "path": "processed/t1d-ndr-mortality-smr.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.json",
           "bytes": 40915,
-          "hash": "sha256:1ca044c30e29b806a94562b59131bc0104dd1796b1721ac57221034f6a81a068"
+          "hash": "sha256:bbd30d911b9745ae8db97387f1847fa4b7ee7554f999d0641b178fff5455ef19"
         }
       ],
       "schema": {
@@ -4327,7 +4327,7 @@
           "path": "parquet/t1d-ndr-strict-insulin-only.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-strict-insulin-only.parquet",
           "bytes": 7937,
-          "hash": "sha256:9d52debe1d980dfacf99ef754e1afe6c37d651fc598abcfb89ad78b552dddfee"
+          "hash": "sha256:ee6bf5a019aec5031b49930a61e2b0ae8a4f86bfb2e7864e818c99b09be2c385"
         },
         {
           "format": "json",
@@ -4335,7 +4335,7 @@
           "path": "processed/t1d-ndr-strict-insulin-only.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-strict-insulin-only.json",
           "bytes": 66589,
-          "hash": "sha256:3b6881bf665a33f98bd16b0c77cae519d54c2ade1a5b96421b5f8f622917292c"
+          "hash": "sha256:c96e9a6f56da801d3430cc34f05846b0f829b4aac00d6f39945e784394317852"
         }
       ],
       "schema": {
@@ -4454,7 +4454,7 @@
           "path": "parquet/t1d-ndr-trends-by-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-trends-by-sex.parquet",
           "bytes": 10536,
-          "hash": "sha256:210d147e0924a7eb93088a28c295d2e3e113fbc6253176c750bcf79e5771bfe9"
+          "hash": "sha256:71890415c2d467becc80e2e24e968afa9290b9366c78d2f43e3a81709fc25a2c"
         },
         {
           "format": "json",
@@ -4462,7 +4462,7 @@
           "path": "processed/t1d-ndr-trends-by-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-trends-by-sex.json",
           "bytes": 86965,
-          "hash": "sha256:9ccc774e0aa752d73bb2e261dc4833879d32e54fc79a1d533afe433cee33134c"
+          "hash": "sha256:76c3d446cfeca28858ac9f75e0a7709c029f7f694c3bb759390c1fb4c4b18d05"
         }
       ],
       "schema": {
@@ -4617,7 +4617,7 @@
           "path": "parquet/t1d-ndr-by-region-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region-sex.parquet",
           "bytes": 90676,
-          "hash": "sha256:84b90abc3a2867d5278e84e937957dadc0f021af9ae222798bba887f2d675486"
+          "hash": "sha256:26de1a694c5b5a94d08ff5b28d13083aae0748f0885f7451a295f0d8a90504db"
         },
         {
           "format": "json",
@@ -4625,7 +4625,7 @@
           "path": "processed/t1d-ndr-by-region-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-region-sex.json",
           "bytes": 1442741,
-          "hash": "sha256:ac90bde078e5b0c6cd17c793a2ce83087babac214620c660cadd534fb8ce26de"
+          "hash": "sha256:53987ec9604a2d3c9995e216739de6026ec84a70252ca81f5ac70d4fd6e19947"
         }
       ],
       "schema": {
@@ -4813,7 +4813,7 @@
           "path": "parquet/t1d-ndr-onset-adoption-by-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption-by-sex.parquet",
           "bytes": 5362,
-          "hash": "sha256:c60bcb93cc61995196c23483750e192f9acede064734fb36fc29e9288049fba5"
+          "hash": "sha256:287c2d5198c98a28fd1edb0e6b9d24a454b99febf3fc48d5e51fd69b2ca8a662"
         },
         {
           "format": "json",
@@ -4821,7 +4821,7 @@
           "path": "processed/t1d-ndr-onset-adoption-by-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-adoption-by-sex.json",
           "bytes": 19629,
-          "hash": "sha256:ee94f7431dc91d31574e7a40539b332cd43967045df35d06d9a7ac69534fb15d"
+          "hash": "sha256:c9063d49edf65a22dcb4b210cbba253187415d04925a6df4c7a5d63316991c3e"
         }
       ],
       "schema": {
@@ -4994,7 +4994,7 @@
           "path": "parquet/t1d-hospitalizations-e10.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10.parquet",
           "bytes": 3777,
-          "hash": "sha256:239d614b295b99cbffa2f10de33a20dd9ce7b2bea10389d2df432bb75e5f0f51"
+          "hash": "sha256:4327f518beaeb81993c83b8d49965ec855bfd68dedaac1af4de47c52e9561cce"
         },
         {
           "format": "json",
@@ -5002,7 +5002,7 @@
           "path": "processed/t1d-hospitalizations-e10.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10.json",
           "bytes": 12381,
-          "hash": "sha256:e5b209a42380b51d578d5f9a1ca940e7a9b62438f7d98d84f6939306f383d9ad"
+          "hash": "sha256:d2e0ca71f4495b937c98c6cff2fd9b0b3ae2ea8a22fd7b0e1d0a823e39ba5045"
         }
       ],
       "schema": {
@@ -5152,7 +5152,7 @@
           "path": "parquet/t1d-hospitalizations-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-region.parquet",
           "bytes": 6715,
-          "hash": "sha256:54aa275d02d994ce5aab6eaf71112692fce2818128e0dd22da6027edde49ce16"
+          "hash": "sha256:83f536cce2ab52c8607182f85c0c93e999bd919b58e96247e256653bd553f78f"
         },
         {
           "format": "json",
@@ -5160,7 +5160,7 @@
           "path": "processed/t1d-hospitalizations-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-region.json",
           "bytes": 63918,
-          "hash": "sha256:f6b0a41d70a8569f6846c7b73ad979092a611110e4e650dea23c631ab0c85534"
+          "hash": "sha256:3672394593f734328df345e2122ac17197f1fa8b9f35af90fc7b2ccdda124cb8"
         }
       ],
       "schema": {
@@ -5288,7 +5288,7 @@
           "path": "parquet/t1d-hospitalizations-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-age.parquet",
           "bytes": 5201,
-          "hash": "sha256:5737a69332b91f725722593144becd3121bb71f9c00dd061706887a76d985289"
+          "hash": "sha256:dafb471d0aed26389c70e21ca258dbbadbf4b5028e456c42e14dd3a3ce6fb67e"
         },
         {
           "format": "json",
@@ -5296,7 +5296,7 @@
           "path": "processed/t1d-hospitalizations-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-age.json",
           "bytes": 39171,
-          "hash": "sha256:f09dae87747de6669e15263d72a4e7e9b3be4c561eb0abd0d2c99e9989bee39a"
+          "hash": "sha256:3565783c12e769c9e75bc1ae8645fbe90dd37eb04997afd0ff3bc230270cec4b"
         }
       ],
       "schema": {
@@ -5415,7 +5415,7 @@
           "path": "parquet/t1d-hospitalizations-e10-subcodes.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10-subcodes.parquet",
           "bytes": 8515,
-          "hash": "sha256:f9bba0a2744d577313458177d66cf613d1d7f4796b7f79145594b278b754d495"
+          "hash": "sha256:80f6f65ae38e9c0a8d043bfd822e6af79c14c3457e365c8c33c99b6fbdf6b9a0"
         },
         {
           "format": "json",
@@ -5423,7 +5423,7 @@
           "path": "processed/t1d-hospitalizations-e10-subcodes.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10-subcodes.json",
           "bytes": 76818,
-          "hash": "sha256:dbaf05a40d2992fdf051b74d9db14c4b082fc1d0de058eaa0936867c4f041363"
+          "hash": "sha256:6065fc6b628564946e2e5d7d1c0e8a418ae2ad69ee3bfe01d745695ba43da2ae"
         }
       ],
       "schema": {
@@ -5571,7 +5571,7 @@
           "path": "parquet/t1d-hospitalizations-intensive-care.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-intensive-care.parquet",
           "bytes": 4494,
-          "hash": "sha256:692ee17b40455673978e64529cddc1e1d78dcbae5c03e93d74164be8d5091f32"
+          "hash": "sha256:a73ec9eaea5703ca23e0860e742a0ab96d2ce0fa01ad51d23fbcbd5fe437eebb"
         },
         {
           "format": "json",
@@ -5579,7 +5579,7 @@
           "path": "processed/t1d-hospitalizations-intensive-care.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-intensive-care.json",
           "bytes": 9972,
-          "hash": "sha256:fb077f65fcafef3fb90d126ade1b69028c9d27349ba6be426352d2977bce33b1"
+          "hash": "sha256:84cc44d614c1e340de8445a3d66d8d4742e7878ecc32c74100f5cdc0a1426d6c"
         }
       ],
       "schema": {
@@ -5729,7 +5729,7 @@
           "path": "parquet/t1d-hospitalizations-length-of-stay.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-length-of-stay.parquet",
           "bytes": 6442,
-          "hash": "sha256:dca7e0a763bb46a7ef7749dbc6b5fa7ef3d5686990642287c2d70630a17fdb78"
+          "hash": "sha256:3e9eb97d745f9dc94583d191ca9d739689beef2b1d03a72a4dff23babc9e60d1"
         },
         {
           "format": "json",
@@ -5737,7 +5737,7 @@
           "path": "processed/t1d-hospitalizations-length-of-stay.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-length-of-stay.json",
           "bytes": 30771,
-          "hash": "sha256:26ef281f9e799097270113bbae5e332dba4899ba1545d7d2681a94ae020c0387"
+          "hash": "sha256:eed4fe45d4a30566edfda7ab064fa7c5052d74e36f9ca473ebc02615e5d0ce12"
         }
       ],
       "schema": {
@@ -5900,7 +5900,7 @@
           "path": "parquet/t1d-pregnancy-hospitalizations-o24.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-pregnancy-hospitalizations-o24.parquet",
           "bytes": 4171,
-          "hash": "sha256:8160ba0adcc1b12ae99cd32dd212dfe219812b1cbc6c02fb2e10ff2a51a237d5"
+          "hash": "sha256:804be1b243c90962d6265a8eb9273b5f22bee1bd9025e0d57430b9ca1fed2dae"
         },
         {
           "format": "json",
@@ -5908,7 +5908,7 @@
           "path": "processed/t1d-pregnancy-hospitalizations-o24.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-pregnancy-hospitalizations-o24.json",
           "bytes": 42397,
-          "hash": "sha256:e66ade33629edb4cf889016606dfa165585bf95135399310ed8a1eec71d84ec5"
+          "hash": "sha256:3b050412be23ea7dc7c73f30273e8a0560e9689e155cc57675ec04738b0fa668"
         }
       ],
       "schema": {
@@ -6038,7 +6038,7 @@
           "path": "parquet/t1d-procedures-e10.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-procedures-e10.parquet",
           "bytes": 8897,
-          "hash": "sha256:5209e51439637085c34b6acfc698d1d994d15aa0463180995da11c9345bfc2d4"
+          "hash": "sha256:03a120c46aa9975b59472e1556dfb5e22e396b26b559fdd9c1e32d8bff63352a"
         },
         {
           "format": "json",
@@ -6046,7 +6046,7 @@
           "path": "processed/t1d-procedures-e10.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-procedures-e10.json",
           "bytes": 79484,
-          "hash": "sha256:44bddd45a8b7a25e52f8d283f16c150ac42bd86399442d116e178a1d02eb304a"
+          "hash": "sha256:1c512578c3f0fde7363ad9a10d40803163f9069f6c5cffae595598423622914d"
         }
       ],
       "schema": {
@@ -6174,7 +6174,7 @@
           "path": "parquet/t1d-diabetes-types-overview.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-diabetes-types-overview.parquet",
           "bytes": 4083,
-          "hash": "sha256:c2ef473d6e5a3fd298573dfad706b42e5821cbac865e7aa1d241cf79f54e3c61"
+          "hash": "sha256:0803c934d2cabd667981097bdc3ae0ec807e3fa01c75ae46e49f7fe1bb53cad9"
         },
         {
           "format": "json",
@@ -6182,7 +6182,7 @@
           "path": "processed/t1d-diabetes-types-overview.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-diabetes-types-overview.json",
           "bytes": 17029,
-          "hash": "sha256:a7f9ec2b85ddcf8b0f0c7e4c88d5b3b1af13e5038f9ca98eade2c0252a640815"
+          "hash": "sha256:a66e90c2dce695280cf0f2fac6e07d1c2e31d9ba32cf22704c7960152560b854"
         }
       ],
       "schema": {
@@ -6321,7 +6321,7 @@
           "path": "parquet/t1d-regional-rates-esp2013.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-regional-rates-esp2013.parquet",
           "bytes": 20716,
-          "hash": "sha256:6df3058e14f084f4204fd801c5106d08ad6c66e4522297e9c248ac2e68dea6ae"
+          "hash": "sha256:1afeafe66c3f7d04d53b82be0d67eb53216d8d86bdc780a1a07ee1e9e94e4306"
         },
         {
           "format": "json",
@@ -6329,7 +6329,7 @@
           "path": "processed/t1d-regional-rates-esp2013.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-regional-rates-esp2013.json",
           "bytes": 176321,
-          "hash": "sha256:ab733419ccfa499638d1164a601bed7ce5064a3712a4a65c0b8224492fac2bf7"
+          "hash": "sha256:4f0126646c2211e94b1275fde7fe91b76ebca4f97a3bbfc50a1931942745efc1"
         }
       ],
       "schema": {
@@ -6533,7 +6533,7 @@
           "path": "parquet/t1d-district-rates.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet",
           "bytes": 8345,
-          "hash": "sha256:c3ca40fdb98bf939b5f3844cb60527496e4b2e892e26de5c7fdee3f30494a775"
+          "hash": "sha256:3bddf9b04f6dd2c67cd5779e4e0a9648eb6601e030819be9cc503c1a6e6e5556"
         },
         {
           "format": "json",
@@ -6541,7 +6541,7 @@
           "path": "processed/t1d-district-rates.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-district-rates.json",
           "bytes": 41858,
-          "hash": "sha256:44d633f07d568e6011a2f8d9206a16e73318e2d59bb010ed35f9ae3807885da6"
+          "hash": "sha256:bdd6caed83422eca54964739d5d76efce50e9ad6cd73d6ee158914b0e144162c"
         }
       ],
       "schema": {
@@ -6704,7 +6704,7 @@
           "path": "parquet/t1d-procedures-by-specialty.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-procedures-by-specialty.parquet",
           "bytes": 5379,
-          "hash": "sha256:234bf189a87cd9cbda41b8a41f54e7ec861f5c41642afcaf2cf1d7e37f8235ac"
+          "hash": "sha256:d7bd7be772bdff4bee574969f0b0a6318d9c60b460639a5838daef3652e1e9ef"
         },
         {
           "format": "json",
@@ -6712,7 +6712,7 @@
           "path": "processed/t1d-procedures-by-specialty.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-procedures-by-specialty.json",
           "bytes": 27073,
-          "hash": "sha256:71477eb6c580747a180e0c587cb31044e16bd46b947d1e539eed1e1374cc5edb"
+          "hash": "sha256:5f5b6f57294ba101e400a660bfb0da50ecea0b8f3be08e2558e5b6e4f75e1bc1"
         }
       ],
       "schema": {
@@ -6859,7 +6859,7 @@
           "path": "parquet/t1d-patients-by-specialty.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-patients-by-specialty.parquet",
           "bytes": 8358,
-          "hash": "sha256:51d8d6f5ed2da2178b132a30c6eb22401dcf7003a4230d7ef12618f861f4a533"
+          "hash": "sha256:4e2f9d3bed11b44e6a4750caca406b0aa036f5608b87cf983b83555420d77c7f"
         },
         {
           "format": "json",
@@ -6867,7 +6867,7 @@
           "path": "processed/t1d-patients-by-specialty.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.json",
           "bytes": 127831,
-          "hash": "sha256:ea38283ac693cbeaa78760a3539429f5e7d1367a1c2e6284227f8f4cfceb017a"
+          "hash": "sha256:89aced6cd765a49e7c8aa1d70ee998b59097697371e80bac5404c608ef422f7f"
         }
       ],
       "schema": {
@@ -6996,7 +6996,7 @@
           "path": "parquet/t1d-device-commuting-by-district.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-device-commuting-by-district.parquet",
           "bytes": 24516,
-          "hash": "sha256:dcca03d36d199f9f553d57a0f06ccee5da4a8a04f8fcb9521fd6e079057677d8"
+          "hash": "sha256:c2a298e0308d45e1b5a17c25156243496421d50fd7babd8828992b6237e39b04"
         },
         {
           "format": "json",
@@ -7004,7 +7004,7 @@
           "path": "processed/t1d-device-commuting-by-district.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-device-commuting-by-district.json",
           "bytes": 528867,
-          "hash": "sha256:3c60cbd9f74cc081d4c78a4efe947cf9350ff32b7764649be468cb04aadf86ef"
+          "hash": "sha256:a542a55f96743e82fab560f4bea55fdf90e16973d2f21da0dff8bc569f1f07bf"
         }
       ],
       "schema": {
@@ -7217,7 +7217,7 @@
           "path": "parquet/t1d-device-prescribing-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-region.parquet",
           "bytes": 8599,
-          "hash": "sha256:fcf5d3caba6032619fe5fa01d1885c5a85ae5946ea6f5312f0dd8e10caf01591"
+          "hash": "sha256:0576b2423388e9aa68327efdce85610cfabca546dde6f654dfe2f13ec9a3ef75"
         },
         {
           "format": "json",
@@ -7225,7 +7225,7 @@
           "path": "processed/t1d-device-prescribing-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.json",
           "bytes": 106263,
-          "hash": "sha256:3ad221b51d1b2dc2da4dad723250d72b778894c056f1149b062f0b5489b5e3a1"
+          "hash": "sha256:7cf729fd5c4875c648287fa8f8cf1f78cc2b834b2ac6e91a61338cd1c8286abf"
         }
       ],
       "schema": {
@@ -7402,7 +7402,7 @@
           "path": "parquet/t1d-device-prescribing-by-site-type.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-site-type.parquet",
           "bytes": 5217,
-          "hash": "sha256:bbac11544063233024d6c6c545613f42081ad6e5ada8c61abebcd889a7013ce6"
+          "hash": "sha256:d5ee940a8c746c45fd6c36e9046aa35b4434292104039d25a07bcbca169da9db"
         },
         {
           "format": "json",
@@ -7410,7 +7410,7 @@
           "path": "processed/t1d-device-prescribing-by-site-type.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-site-type.json",
           "bytes": 22530,
-          "hash": "sha256:f78443f11ee03bee4242787d5dd0e0ac51a3ab1ea8c4500e6a29ef75763cc83f"
+          "hash": "sha256:93a7440dbb26e5eb75a587d8af162773c9123323f5212e944f69c650cd715dc3"
         }
       ],
       "schema": {
@@ -7574,7 +7574,7 @@
           "path": "parquet/t1d-cds-networks-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet",
           "bytes": 3609,
-          "hash": "sha256:1e73d2251d0101f79373f6b45efdc000e7aa72cb6be71d230848ccd86f6792b5"
+          "hash": "sha256:e41acfbbb9482c686c428a1aa5d361bee4e2df9451666e337a1aaa3be37e35bc"
         },
         {
           "format": "json",
@@ -7582,7 +7582,7 @@
           "path": "processed/t1d-cds-networks-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.json",
           "bytes": 27322,
-          "hash": "sha256:ba4551100db5243fc060908ce6df326bad66b28159f65e000689589518f0ac93"
+          "hash": "sha256:eab5c4a1144bbce7f9dc41d3940774c42a47d08fadf3eeab470ea786c90167c7"
         }
       ],
       "schema": {
@@ -7768,7 +7768,7 @@
         },
         {
           "title": "SÚKL: Databáze léčivých přípravků (DLP), číselník kódů SÚKL a ATC (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
-          "path": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
+          "path": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
         }
       ],
       "distributions": [
@@ -7778,7 +7778,7 @@
           "path": "parquet/sukl-insulin-dispensing-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/sukl-insulin-dispensing-by-region.parquet",
           "bytes": 58112,
-          "hash": "sha256:fad9bf20cdea3971668e7b36e7b8b8930d0547bbb4fa7776da58aced4b36750c"
+          "hash": "sha256:9a1e380a314bdb984c483942b1d47b059a959980b650290f7eb6017204eae2c4"
         },
         {
           "format": "json",
@@ -7786,7 +7786,7 @@
           "path": "processed/sukl-insulin-dispensing-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.json",
           "bytes": 4183551,
-          "hash": "sha256:8b85c64ded35b6fdca51bf8b6ee5afeeda4197f2aa73544ae67cb644a7a3017d"
+          "hash": "sha256:a444f057f321c70ca46a8acca2d8dbdcdd752ba9a189d6ddc0e44edb2f495035"
         }
       ],
       "schema": {
@@ -7933,7 +7933,7 @@
         },
         {
           "title": "SÚKL: Databáze léčivých přípravků (DLP), číselník kódů SÚKL a ATC (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
-          "path": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
+          "path": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
         }
       ],
       "distributions": [
@@ -7943,7 +7943,7 @@
           "path": "parquet/sukl-glucagon-dispensing-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/sukl-glucagon-dispensing-by-region.parquet",
           "bytes": 4097,
-          "hash": "sha256:053598abb9bbdb51dfb4a736e3e4bcb5ee22dc384f8160dbb47b8746b01f3d45"
+          "hash": "sha256:4d880cbcbc3b65189efe0a3f57e7cd148fd68a6766ae4aea99fa05d5c6f69741"
         },
         {
           "format": "json",
@@ -7951,7 +7951,7 @@
           "path": "processed/sukl-glucagon-dispensing-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/sukl-glucagon-dispensing-by-region.json",
           "bytes": 52610,
-          "hash": "sha256:6eff4ab3d44d00e0c3563dbf5bc6985c50003fbfa1e1cab4cbeb033c1d272803"
+          "hash": "sha256:79f1c7777dedff9ec933ed7442f60623c689daf9177ed7b7d22c60fe60e1050f"
         }
       ],
       "schema": {

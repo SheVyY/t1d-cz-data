@@ -1,6 +1,6 @@
 # Diabetes 1. typu v Česku: přehled z otevřených dat
 
-Vygenerováno automaticky: **2026-12-09** · Licence zpracování: **CC BY 4.0** (primární zdroje: ÚZIS ČR, ČSÚ, VZP ČR a SÚKL) · [Pro lékaře](../docs/pro-lekare.md) · [Metodika](../METHODOLOGY.md).
+Vygenerováno automaticky: **2026-12-15** · Licence zpracování: **CC BY 4.0** (primární zdroje: ÚZIS ČR, ČSÚ, VZP ČR a SÚKL) · [Pro lékaře](../docs/pro-lekare.md) · [Metodika](../METHODOLOGY.md).
 
 Nezávislé komunitní zpracování z 118,63 mil. vstupních řádků veřejných dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL (48 tabulek, 1994–2026) bez záruky úplnosti a bezchybnosti; interpretace zatím neprošly formální odbornou recenzí klinického diabetologa ani epidemiologa a neslouží jako lékařská ani právní rada. Připomínky a opravy vítány v [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues).
 
@@ -710,8 +710,8 @@ Poznámka: data za rok **2026** jsou zatím předběžná (uzavřeno po Q2).
 | `vzp-pzt-prev`            | Fri, 30 Oct 2026 11:02:12 GMT | `b2d9137eb6552040` |
 | `vzp-pzt-2025`            | Wed, 22 Jan 2025 12:18:07 GMT | `c726d74cc6bae68a` |
 | `vzp-pzt-2024`            | Mon, 15 Jan 2024 09:57:45 GMT | `695d618448579804` |
-| `vzp-pzt-2023`            | neuvedeno                     | `1c4a463c9d673f77` |
-| `vzp-pzt-2021`            | neuvedeno                     | `d429a322d00d0ae8` |
+| `vzp-pzt-2023`            | Tue, 31 Jan 2023 10:05:44 GMT | `1c4a463c9d673f77` |
+| `vzp-pzt-2021`            | Tue, 30 Nov 2021 10:47:45 GMT | `d429a322d00d0ae8` |
 | `sukl-erecept-vydej-2018` | Tue, 25 Aug 2026 10:56:30 GMT | `0f0661fa5acab2f3` |
 | `sukl-erecept-vydej-2019` | Tue, 25 Aug 2026 10:56:29 GMT | `5bc01978639145fa` |
 | `sukl-erecept-vydej-2020` | Tue, 25 Aug 2026 10:56:29 GMT | `06aaa3be912bc5ab` |
@@ -721,4 +721,4 @@ Poznámka: data za rok **2026** jsou zatím předběžná (uzavřeno po Q2).
 | `sukl-erecept-vydej-2024` | Tue, 25 Aug 2026 10:56:34 GMT | `83368e86783ebf15` |
 | `sukl-erecept-vydej-2025` | Tue, 25 Aug 2026 10:56:34 GMT | `67e520b122373b8b` |
 | `sukl-erecept-vydej-2026` | Wed, 09 Dec 2026 18:32:34 GMT | `3ee7891021460e06` |
-| `sukl-dlp`                | Fri, 27 Nov 2026 18:45:45 GMT | `ade9a254c1e37c57` |
+| `sukl-dlp`                | Tue, 15 Dec 2026 14:14:31 GMT | `04b118143a4b645d` |
