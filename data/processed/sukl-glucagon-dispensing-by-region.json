@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:32:34.000Z",
+  "generatedAt": "2026-12-15T14:14:31.000Z",
   "source": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
   "sources": [
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2018.zip",
@@ -11,7 +11,7 @@
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2024.zip",
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2025.zip",
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
-    "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
+    "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
   ],
   "note": "Glukagon (ATC H04AA) podle kraje, roku a formy; months_covered ukazuje neúplný rok. Zdroj: SÚKL, otevřená data eRecept a číselník DLP. Počet vydaných balení, ne počet lidí. Součty 1 až 4 balení jsou skryté, včetně doplňkové ochrany.",
   "monthsByYear": {
