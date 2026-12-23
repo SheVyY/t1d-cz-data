@@ -8,6 +8,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **Ověřené zdroje nákladů (Issue #7):** `GAPS.md` popisuje, co jde a nejde zjistit z `NR-04-28`, `NR-04-23`, `NR-04-56` a CZ-DRG. Žádná z těchto sad nedává spolehlivé náklady jen pro diabetes 1. typu.
 - **Ověřené limity záchranky a dodávek léků (Issue #10):** `GAPS.md` vysvětluje, proč z `NR-04-22` nejde spočítat výjezdy k dětem s 1. typem a proč soubory SÚKL `DIS-13` a `LEK-13` neodhalí tiché výpadky inzulinu. Tabulky z nich proto nevznikly.
 - **Diabetes jako příčina smrti (Issue #10):** tabulka `t1d-deaths-underlying-cause` z ČSÚ `OBY04PRIC05` ukazuje úmrtí s prvotní příčinou `E10` a `E11–E14` v pěti obdobích od roku 2001. Kódování příčin smrti se měnilo, takže období nejsou trend, a tabulka i její popis to říkají výslovně.
 - **Kolik hospitalizací proběhne mimo kraj bydliště (Issue #10):** tabulka `t1d-hospitalizations-commuting-by-region` z `NR-04-38` pro děti a dospělé ve třech pětiletých obdobích. Jde o případy, ne o lidi, a podíl neříká nic o kvalitě péče. Sestavení dat porovná roční součty s `NR-04-09`.
