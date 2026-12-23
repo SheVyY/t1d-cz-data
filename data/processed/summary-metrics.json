@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-15T14:14:31.000Z",
+  "generatedAt": "2026-12-17T14:55:39.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
-    "datasetsCount": 49,
+    "datasetsCount": 50,
     "excelOverviewSheets": 20,
     "excelOverviewKb": 284,
-    "excelFullSheets": 52,
+    "excelFullSheets": 53,
     "chartsCount": 30,
     "svgCount": 60,
-    "sha256FilesCount": 260,
-    "uzisOpenDatasets": 14,
+    "sha256FilesCount": 265,
+    "uzisOpenDatasets": 15,
     "uzisRegisters": 5,
     "sourceRowsByCounter": {
       "csuPopulationRowsScanned": 1286897,
@@ -20,16 +20,19 @@
       "uzisDevicesRowsScanned": 5011782,
       "uzisHosp4CharRowsScanned": 6896905,
       "uzisHospRowsScanned": 11277805,
+      "uzisHospitalCommutingRowsScanned": 13670740,
+      "uzisHospitalStayRowsScanned": 5506243,
       "uzisInsulinsRowsScanned": 11666188,
+      "uzisIntensiveCareRowsScanned": 1511707,
       "uzisNdrRowsScanned": 16027845,
       "uzisPrescribingRowsScanned": 10203074,
       "uzisProcRowsScanned": 5280584,
       "uzisSpecialtyPatientsRowsScanned": 1457101,
       "uzisSpecialtyProcRowsScanned": 9376447
     },
-    "totalSourceRows": 118625304,
-    "totalSourceRowsMillionsCs": "118,63 mil.",
-    "totalSourceRowsMillionsEn": "118.63M"
+    "totalSourceRows": 139313994,
+    "totalSourceRowsMillionsCs": "139,31 mil.",
+    "totalSourceRowsMillionsEn": "139.31M"
   },
   "latestYears": {
     "ndrFirstYear": 2010,
@@ -335,8 +338,8 @@
       "titleEn": "UZIS NDR NR-18-01: People Without a Reimbursed Pump or Sensor 1 to 3 Years After the First One, by Age and Sex (Start 2013–2022)",
       "descriptionEn": "Share of the strict insulin-only NDR cohort with no reimbursement of the same device 1, 2 and 3 calendar years after the first reimbursed insulin pump or glucose sensor (CGM or FGM), by age in the first year (0-19, 20-39, 40+) and sex, with 95% Wilson intervals. A year without reimbursement is a gap, not proof of stopping, because some people return; protected under < 5 SDC.",
       "rowCount": 108,
-      "timeRange": "aktuální stav",
-      "timeRangeEn": "current snapshot",
+      "timeRange": "2013–2025",
+      "timeRangeEn": "2013–2025",
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-18-01"
@@ -508,6 +511,21 @@
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "uzis-nr-04-09"
+      ]
+    },
+    {
+      "name": "t1d-hospitalizations-commuting-by-region",
+      "section": "2",
+      "excelSheetName": "2.12 Dojíždění do nemocnice",
+      "titleCs": "ÚZIS NRHZS NR-04-38: Akutní hospitalizace E10 mimo kraj bydliště podle věku (2011–2025)",
+      "titleEn": "UZIS NRHZS NR-04-38: Acute E10 Hospitalizations Outside the Region of Residence by Age (2011–2025)",
+      "descriptionEn": "Acute ICD-10 E10 hospitalization episodes treated inside and outside the patient's region of residence, with the most common other region, for the 14 Czech NUTS-3 regions and the whole country, in three 5-year periods and for ages 0 to 19 and 20 and older, from UZIS CR NRHZS (NR-04-38, 2011 to 2025). Counts hospitalization episodes rather than unique patients. A hospital in another region may be the nearest one and says nothing about quality of care.",
+      "rowCount": 135,
+      "timeRange": "2011–2025",
+      "timeRangeEn": "2011–2025",
+      "sdcModeCs": "Vlastní agregace (< 5 SDC)",
+      "sourceIds": [
+        "uzis-nr-04-38"
       ]
     },
     {

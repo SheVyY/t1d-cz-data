@@ -246,6 +246,13 @@ export const DATASET_COLUMN_EN: Readonly<Record<string, Readonly<Record<string, 
     youth_0_19_cases:
       "Hospitalization episodes with ICU or ARO intensive care for patients aged 0 to 19 years (empty when suppressed under < 5 SDC).",
   },
+  "t1d-hospitalizations-commuting-by-region": {
+    age_band: "Age band: all, 0-19, or 20+.",
+    region_code: "Czech NUTS-3 code of the patient's region of residence (CZ = whole country).",
+    region_name: "Patient's region of residence.",
+    total_cases:
+      "Acute hospitalization episodes with primary diagnosis E10 of patients living in the region (not unique patients).",
+  },
   "t1d-hospitalizations-length-of-stay": {
     icu_days:
       "Combined ICU and ARO intensive-care bed days, matching UZIS NR-23-01 (empty when suppressed under < 5 SDC).",

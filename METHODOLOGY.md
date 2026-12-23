@@ -173,6 +173,18 @@ Obě sady počítají akutní hospitalizační případy s 3znakovou hlavní dia
 - **Proč se liší od `NR-05-01`:** `t1d-hospitalizations-e10` (NRHOSP) uvádí pro rok 2024 3 673 případů, `NR-04-09` (NRHZS) 3 590. Jde o jiný registr s jiným vymezením péče, řady proto nesměšujte a pro dlouhou řadu případů zůstaňte u `NR-05-01`.
 - **Ochrana malých buněk:** věková pásma (0–19, 20–39, 40–59, 60+) a typy zařízení s `1–4` případy jsou skryté i s jejich dny a průměry, včetně doplňkové buňky proti dopočtu ze součtu. V roce 2010 je celé věkové členění skryté, protože malý počet (< 5) případů nemá uvedený věk.
 
+### Hospitalizace mimo kraj bydliště (`NR-04-38`, 2011–2025)
+
+Tabulka `t1d-hospitalizations-commuting-by-region` ukazuje, kolik akutních hospitalizací s hlavní diagnózou `E10` proběhlo v jiném kraji, než kde pacient bydlí. Počítají se hospitalizační případy, ne lidé. Rok je rok propuštění.
+
+- **Tři pětiletá období** (2011–2015, 2016–2020, 2021–2025): počty jednoho kraje za jeden rok jsou příliš malé na srovnání. Období končí posledním rokem zdroje, takže se s novým rokem posunou.
+- **Věk:** `0-19`, `20+` a `all`. Za celé Česko proběhlo v letech 2021–2025 mimo kraj bydliště 23,0 % hospitalizací u lidí do 19 let a 16,9 % u starších.
+- **Podíl u dospělých ovlivňuje kódování:** případů `E10` u lidí nad 60 let ubylo, nejspíš hlavně kvůli přesunu do `E11` (viz `NR-05-01`). Změnilo se tím složení skupiny. Růst podílu z 11,8 % na 16,9 % proto sám nedokládá, že lidé jezdí za péčí dál.
+- **Co podíl neříká:** nemocnice v jiném kraji může být nejbližší, hlavně ve Středočeském kraji kolem Prahy. Zdroj neuvádí vzdálenost ani důvod volby nemocnice. Podíl není měřítko kvality péče a kraje podle něj neřaďte.
+- **Neuvedené bydliště:** případy s krajem `CZ099` v tabulce nejsou, ani v řádku za celé Česko. Je jich 1,4–3,6 % podle období.
+- **Kontrola mezi sestavami:** roční počty případů `E10` z `NR-04-38` se musí rovnat `acute_cases` z `NR-04-09` (řádek `all`). Sestavení dat při rozdílu skončí chybou.
+- **Ochrana malých buněk:** žádný zveřejněný počet ani počet, který jde dopočítat odečtením, není `1–4`, proto není nic skryté. Kdyby takový vznikl, sestavení dat se zastaví.
+
 ### Výkony (`NR-04-77`, 2021–2025)
 
 Z `NR-04-77` vybíráme řádky s hlavní diagnózou `diagnoza = E10` (výkony vykázané pod vedlejší diagnózou `E10`, např. oční nebo nefrologická vyšetření s hlavní diagnózou komplikace, v sadě nejsou). Výstup `t1d-procedures-e10.csv` obsahuje:

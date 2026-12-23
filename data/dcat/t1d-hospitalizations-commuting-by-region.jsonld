@@ -1,0 +1,127 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-otevřená-data/2026-09-23/datová-sada/kontext.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-hospitalizations-commuting-by-region.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NRHZS NR-04-38: Akutní hospitalizace E10 mimo kraj bydliště podle věku (2011–2025)",
+    "en": "UZIS NRHZS NR-04-38: Acute E10 Hospitalizations Outside the Region of Residence by Age (2011–2025)"
+  },
+  "popis": {
+    "cs": "Kolik akutních hospitalizací s hlavní diagnózou E10 proběhlo v kraji bydliště a kolik v jiném kraji, s nejčastějším jiným krajem, za 14 krajů a celé Česko, ve třech pětiletých obdobích a pro děti (0–19 let) a dospělé (20 a více let). Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-38, volný přístup. Jde o hospitalizační případy, ne unikátní osoby: jeden člověk může mít v období více případů. Rok je rok propuštění, kraj bydliště platí v době péče a kraj nemocnice je kraj poskytovatele. Období má pět let, protože počty jednoho kraje za jeden rok jsou příliš malé na srovnání. Případy bez uvedeného bydliště (CZ099) v tabulce nejsou. Roční součty zdroje se shodují s NR-04-09, sestavení dat to kontroluje. Podíl u dospělých ovlivňuje změna kódování: případů E10 u lidí nad 60 let ubylo, a tím se změnilo složení skupiny. Nemocnice v jiném kraji může být nejbližší (hlavně ve Středočeském kraji) a podíl nic neříká o kvalitě péče. OCHRANA SOUKROMÍ (< 5 SDC): žádný zveřejněný počet ani rozdíl dvou počtů není 1 až 4, proto není nic skryté; kdyby takový vznikl, sestavení dat se zastaví.",
+    "en": "Acute ICD-10 E10 hospitalization episodes treated inside and outside the patient's region of residence, with the most common other region, for the 14 Czech NUTS-3 regions and the whole country, in three 5-year periods and for ages 0 to 19 and 20 and older, from UZIS CR NRHZS (NR-04-38, 2011 to 2025). Counts hospitalization episodes rather than unique patients. A hospital in another region may be the nearest one and says nothing about quality of care. (Open data derived from UZIS CR.)"
+  },
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2011-01-01",
+    "konec": "2025-12-31"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "MKN-10 E10"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "ICD-10 E10"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/ANNUAL",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "vstupní_stránka": "https://data.sjednickou.cz/docs/metodika.html?tabulka=t1d-hospitalizations-commuting-by-region",
+  "právní_předpis": [
+    "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+  ],
+  "distribuce": [
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-hospitalizations-commuting-by-region.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NRHZS NR-04-38: Akutní hospitalizace E10 mimo kraj bydliště podle věku (2011–2025) (CSV UTF-8)",
+        "en": "UZIS NRHZS NR-04-38: Acute E10 Hospitalizations Outside the Region of Residence by Age (2011–2025) (CSV UTF-8)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.csv-metadata.json",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-hospitalizations-commuting-by-region.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NRHZS NR-04-38: Akutní hospitalizace E10 mimo kraj bydliště podle věku (2011–2025) (Apache Parquet)",
+        "en": "UZIS NRHZS NR-04-38: Acute E10 Hospitalizations Outside the Region of Residence by Age (2011–2025) (Apache Parquet)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-commuting-by-region.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-commuting-by-region.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-hospitalizations-commuting-by-region.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NRHZS NR-04-38: Akutní hospitalizace E10 mimo kraj bydliště podle věku (2011–2025) (JSON)",
+        "en": "UZIS NRHZS NR-04-38: Acute E10 Hospitalizations Outside the Region of Residence by Age (2011–2025) (JSON)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

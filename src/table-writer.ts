@@ -136,6 +136,8 @@ export type BuildExportPayload = {
   mortalitySmr?: TableRow[];
   intensiveCare?: TableRow[];
   hospitalStay?: TableRow[];
+  hospitalCommuting?: TableRow[];
+  hospitalRowsScanned?: Record<string, number>;
   specialtyProcs?: {
     rowsScanned: number;
     e10RowsMatched: number;

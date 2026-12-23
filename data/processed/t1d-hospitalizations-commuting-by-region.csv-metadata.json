@@ -1,0 +1,255 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-hospitalizations-commuting-by-region.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRHZS NR-04-38: Akutní hospitalizace E10 mimo kraj bydliště podle věku (2011–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRHZS NR-04-38: Acute E10 Hospitalizations Outside the Region of Residence by Age (2011–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Kolik akutních hospitalizací s hlavní diagnózou E10 proběhlo v kraji bydliště a kolik v jiném kraji, s nejčastějším jiným krajem, za 14 krajů a celé Česko, ve třech pětiletých obdobích a pro děti (0–19 let) a dospělé (20 a více let). Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-38, volný přístup. Jde o hospitalizační případy, ne unikátní osoby: jeden člověk může mít v období více případů. Rok je rok propuštění, kraj bydliště platí v době péče a kraj nemocnice je kraj poskytovatele. Období má pět let, protože počty jednoho kraje za jeden rok jsou příliš malé na srovnání. Případy bez uvedeného bydliště (CZ099) v tabulce nejsou. Roční součty zdroje se shodují s NR-04-09, sestavení dat to kontroluje. Podíl u dospělých ovlivňuje změna kódování: případů E10 u lidí nad 60 let ubylo, a tím se změnilo složení skupiny. Nemocnice v jiném kraji může být nejbližší (hlavně ve Středočeském kraji) a podíl nic neříká o kvalitě péče. OCHRANA SOUKROMÍ (< 5 SDC): žádný zveřejněný počet ani rozdíl dvou počtů není 1 až 4, proto není nic skryté; kdyby takový vznikl, sestavení dat se zastaví.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Acute ICD-10 E10 hospitalization episodes treated inside and outside the patient's region of residence, with the most common other region, for the 14 Czech NUTS-3 regions and the whole country, in three 5-year periods and for ages 0 to 19 and 20 and older, from UZIS CR NRHZS (NR-04-38, 2011 to 2025). Counts hospitalization episodes rather than unique patients. A hospital in another region may be the nearest one and says nothing about quality of care.",
+      "@language": "en"
+    }
+  ],
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/Otevrena-data-NR-04-38-migrace-luzkova-pece.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-17T14:55:39.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "discharge_years",
+      "region_code",
+      "age_band"
+    ],
+    "columns": [
+      {
+        "name": "discharge_years",
+        "titles": "discharge_years",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Pětileté období podle roku propuštění (např. 2021-2025)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Five consecutive calendar years of hospital discharge (for example 2021-2025).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Kód kraje bydliště pacienta (NUTS-3; CZ = celé Česko)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 code of the patient's region of residence (CZ = whole country).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "region_name",
+        "titles": "region_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Kraj bydliště pacienta",
+            "@language": "cs"
+          },
+          {
+            "@value": "Patient's region of residence.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "age_band",
+        "titles": "age_band",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Věkové pásmo: all (všechny věky), 0-19 nebo 20+",
+            "@language": "cs"
+          },
+          {
+            "@value": "Age band: all, 0-19, or 20+.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "total_cases",
+        "titles": "total_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Akutní hospitalizace E10 lidí s bydlištěm v kraji",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes with primary diagnosis E10 of patients living in the region (not unique patients).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "own_region_cases",
+        "titles": "own_region_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Z toho v nemocnici v kraji bydliště",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes in a hospital in the patient's region of residence.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "other_region_cases",
+        "titles": "other_region_cases",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Z toho v nemocnici v jiném kraji",
+            "@language": "cs"
+          },
+          {
+            "@value": "Acute hospitalization episodes in a hospital in another region.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "pct_other_region",
+        "titles": "pct_other_region",
+        "datatype": "number",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Podíl hospitalizací v jiném kraji (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of acute hospitalization episodes in another region (%, denominator total_cases).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "top_other_region_code",
+        "titles": "top_other_region_code",
+        "datatype": "string",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Kód jiného kraje, kde bylo hospitalizací nejvíc (prázdné v řádku za celé Česko)",
+            "@language": "cs"
+          },
+          {
+            "@value": "NUTS-3 code of the other region with the most episodes (empty in the national row).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "top_other_region_name",
+        "titles": "top_other_region_name",
+        "datatype": "string",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Jiný kraj, kde bylo hospitalizací nejvíc (prázdné v řádku za celé Česko)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Name of the other region with the most episodes (empty in the national row).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "top_other_region_cases",
+        "titles": "top_other_region_cases",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Hospitalizace v tomto nejčastějším jiném kraji (prázdné v řádku za celé Česko)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Episodes in the most common other region (empty in the national row).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "pct_top_other_region",
+        "titles": "pct_top_other_region",
+        "datatype": "number",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Podíl nejčastějšího jiného kraje na všech hospitalizacích lidí s bydlištěm v kraji (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the most common other region among all episodes of the region's residents (%; empty in the national row).",
+            "@language": "en"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -8,6 +8,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **Kolik hospitalizací proběhne mimo kraj bydliště (Issue #10):** tabulka `t1d-hospitalizations-commuting-by-region` z `NR-04-38` pro děti a dospělé ve třech pětiletých obdobích. Jde o případy, ne o lidi, a podíl neříká nic o kvalitě péče. Sestavení dat porovná roční součty s `NR-04-09`.
 - **Kdo je po 1 až 3 letech bez hrazené pumpy nebo senzoru (Issue #3):** tabulka `t1d-ndr-device-persistence` z `NR-18-01` podle věku a pohlaví. Rok bez úhrady neznamená ukončení, tabulka i její popis to říkají výslovně.
 - **Dva nové grafy (Issue #61):** poměr úmrtnosti (SMR) podle věku a pohlaví za rok 2025 s 95% intervaly a hospitalizace `E10` podle věku a typu přijetí za rok 2024. Čísla ve specifikacích i v textech obou stránek přepočítávají z tabulek `tests/web/mortality-smr-facts.test.ts` a `tests/web/hospitalizations-by-age-facts.test.ts`.
 - **Nezávislý přepočet každého čísla:** `pnpm audit:cells` přepočítá všech 48 tabulek ze surových souborů v Pythonu a DuckDB. Sloupec nebo zdrojový řádek, který nikdo nekontroluje, je chyba. `--self-test` pokazí hodnotu v každém sloupci a ověří, že to kontrola pozná. `pnpm ops:cz` bez ní datové PR neotevře.
@@ -36,6 +37,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Počet vstupních řádků a roky v katalogu:** součet vstupních řádků vynechával `NR-23-01` a `NR-04-09`. U tabulek s víceletými obdobími ukazoval katalog „aktuální stav“ místo let, například u `t1d-ndr-device-persistence`.
 - **Zranitelný `minimatch` ve vývojových závislostech:** `write-excel-file` 4.1.21 přináší opravenou verzi 11. Soubory v `data/` vyšly po výměně beze změny.
 - **Počty listů v testech odvozené, ne napevno:** test odkazů v Excelu hledal první datový list jako `sheet3.xml` a test metrik počítal s „+ 2“ pomocnými listy. Po přidání listu „Co hradí pojišťovna“ oba čtou počet z `EXCEL_SUPPORT_SHEET_NAMES`.
 - **Počet listů přehledu v dokumentaci:** `pnpm sync:docs` neuměl rozlišit přehledový a kompletní sešit. Když přehled narostl z 18 na 19 listů, přepsal jeho počet všude na 50. Nově čte, o kterém sešitu věta mluví, a kontroluje i zápis „19 / 50 listů“. Hlídá to `tests/quality/inventory-docs.test.ts`.

@@ -1,4 +1,4 @@
-// Dataset schemas: Intensive care, length of stay and O24 pregnancy hospitalizations.
+// Dataset schemas: Intensive care, length of stay, commuting and O24 pregnancy hospitalizations.
 // Part of DATASET_SCHEMAS in schemas.ts; file order there is the published table order.
 import type { DatasetSpec } from "./schema-types.ts";
 
@@ -285,6 +285,101 @@ export const HOSPITAL_CARE_SCHEMAS: readonly DatasetSpec[] = [
         unit: "days_per_case",
         missingSemantics: "sdc_under_5",
         descriptionCs: "Průměrná délka pobytu ve dnech ve věku 60 a více let",
+      },
+    ],
+  },
+  {
+    name: "t1d-hospitalizations-commuting-by-region",
+    excelSheetName: "2.12 Dojíždění do nemocnice",
+    titleCs:
+      "ÚZIS NRHZS NR-04-38: Akutní hospitalizace E10 mimo kraj bydliště podle věku (2011–2025)",
+    titleEn:
+      "UZIS NRHZS NR-04-38: Acute E10 Hospitalizations Outside the Region of Residence by Age (2011–2025)",
+    descriptionCs:
+      "Kolik akutních hospitalizací s hlavní diagnózou E10 proběhlo v kraji bydliště a kolik v jiném kraji, s nejčastějším jiným krajem, za 14 krajů a celé Česko, ve třech pětiletých obdobích a pro děti (0–19 let) a dospělé (20 a více let).",
+    descriptionEn:
+      "Acute ICD-10 E10 hospitalization episodes treated inside and outside the patient's region of residence, with the most common other region, for the 14 Czech NUTS-3 regions and the whole country, in three 5-year periods and for ages 0 to 19 and 20 and older, from UZIS CR NRHZS (NR-04-38, 2011 to 2025). Counts hospitalization episodes rather than unique patients. A hospital in another region may be the nearest one and says nothing about quality of care.",
+    methodologyNoteCs:
+      "Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-38, volný přístup. Jde o hospitalizační případy, ne unikátní osoby: jeden člověk může mít v období více případů. Rok je rok propuštění, kraj bydliště platí v době péče a kraj nemocnice je kraj poskytovatele. Období má pět let, protože počty jednoho kraje za jeden rok jsou příliš malé na srovnání. Případy bez uvedeného bydliště (CZ099) v tabulce nejsou. Roční součty zdroje se shodují s NR-04-09, sestavení dat to kontroluje. Podíl u dospělých ovlivňuje změna kódování: případů E10 u lidí nad 60 let ubylo, a tím se změnilo složení skupiny. Nemocnice v jiném kraji může být nejbližší (hlavně ve Středočeském kraji) a podíl nic neříká o kvalitě péče. OCHRANA SOUKROMÍ (< 5 SDC): žádný zveřejněný počet ani rozdíl dvou počtů není 1 až 4, proto není nic skryté; kdyby takový vznikl, sestavení dat se zastaví.",
+    sourceIds: ["uzis-nr-04-38"],
+    primaryKey: ["discharge_years", "region_code", "age_band"],
+    fields: [
+      {
+        name: "discharge_years",
+        type: "string",
+        descriptionCs: "Pětileté období podle roku propuštění (např. 2021-2025)",
+      },
+      {
+        name: "region_code",
+        type: "string",
+        descriptionCs: "Kód kraje bydliště pacienta (NUTS-3; CZ = celé Česko)",
+      },
+      {
+        name: "region_name",
+        type: "string",
+        descriptionCs: "Kraj bydliště pacienta",
+      },
+      {
+        name: "age_band",
+        type: "string",
+        descriptionCs: "Věkové pásmo: all (všechny věky), 0-19 nebo 20+",
+      },
+      {
+        name: "total_cases",
+        type: "integer",
+        unit: "hospitalization_cases",
+        descriptionCs: "Akutní hospitalizace E10 lidí s bydlištěm v kraji",
+      },
+      {
+        name: "own_region_cases",
+        type: "integer",
+        unit: "hospitalization_cases",
+        descriptionCs: "Z toho v nemocnici v kraji bydliště",
+      },
+      {
+        name: "other_region_cases",
+        type: "integer",
+        unit: "hospitalization_cases",
+        descriptionCs: "Z toho v nemocnici v jiném kraji",
+      },
+      {
+        name: "pct_other_region",
+        type: "number",
+        unit: "%",
+        descriptionCs: "Podíl hospitalizací v jiném kraji (%)",
+      },
+      {
+        name: "top_other_region_code",
+        type: "string",
+        nullable: true,
+        missingSemantics: "not_applicable",
+        descriptionCs:
+          "Kód jiného kraje, kde bylo hospitalizací nejvíc (prázdné v řádku za celé Česko)",
+      },
+      {
+        name: "top_other_region_name",
+        type: "string",
+        nullable: true,
+        missingSemantics: "not_applicable",
+        descriptionCs: "Jiný kraj, kde bylo hospitalizací nejvíc (prázdné v řádku za celé Česko)",
+      },
+      {
+        name: "top_other_region_cases",
+        type: "integer",
+        nullable: true,
+        unit: "hospitalization_cases",
+        missingSemantics: "not_applicable",
+        descriptionCs:
+          "Hospitalizace v tomto nejčastějším jiném kraji (prázdné v řádku za celé Česko)",
+      },
+      {
+        name: "pct_top_other_region",
+        type: "number",
+        nullable: true,
+        unit: "%",
+        missingSemantics: "not_applicable",
+        descriptionCs:
+          "Podíl nejčastějšího jiného kraje na všech hospitalizacích lidí s bydlištěm v kraji (%)",
       },
     ],
   },

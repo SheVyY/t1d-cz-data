@@ -1,4 +1,4 @@
-"""Hospital stays (NR-05-01, NR-04-40, NR-23-01, NR-04-09) and outpatient care (NR-04-77/78/79)."""
+"""Hospital stays (NR-05-01, NR-04-40, NR-23-01, NR-04-09, NR-04-38) and outpatient care (NR-04-77/78/79)."""
 
 N = "pocet_hosp::int"
 URGENT, PLANNED = "druh_prijeti='1'", "druh_prijeti='2'"
@@ -64,6 +64,27 @@ def stays(a):
           from h0409 where zdg='E10' and {where} group by all""", where=lambda r, k=kind: r["hospital_type"] == k)
 
 
+def commuting(a):
+    """Cases inside and outside the region of residence in the three newest 5-year periods."""
+    a.con.execute("""create or replace temp table hosp_trips as with c as (select rok::int y,kraj_pacient home,"kraj_ICZ" there,
+      vek[3:5]::int<20 young,pocet_hosp::int n from h0438 where diagnoza='E10' and coalesce(kraj_pacient,'') not in('','CZ099')
+      and vek like '66%'), p as (select max(y)-5*i last from c cross join range(3) r(i) group by i)
+      select (last-4)||'-'||last discharge_years,region_code,age_band,home,there,n,region_code='CZ' national from c
+      join p on y between last-4 and last cross join lateral (values (home),('CZ')) h(region_code)
+      cross join lateral (values ('all'),(if(young,'0-19','20+'))) g(age_band)""")
+    a.query("t1d-hospitalizations-commuting-by-region", ["discharge_years", "region_code", "age_band"], """
+      with t as (select discharge_years,region_code,age_band,sum(n)::int total_cases,
+        coalesce(sum(n) filter(home=there),0)::int own_region_cases,
+        coalesce(sum(n) filter(home<>there),0)::int other_region_cases from hosp_trips group by all),
+      d as (select discharge_years,region_code,age_band,there,sum(n)::int cases from hosp_trips
+        where home<>there and not national group by all),
+      o as (select discharge_years,region_code,age_band,there top_other_region_code,cases top_other_region_cases from d
+        qualify row_number() over(partition by discharge_years,region_code,age_band order by cases desc,there)=1)
+      select t.*,o.* exclude(discharge_years,region_code,age_band),100.0*other_region_cases/total_cases pct_other_region,
+        100.0*top_other_region_cases/total_cases pct_top_other_region
+      from t left join o using(discharge_years,region_code,age_band)""")
+
+
 def outpatient(a):
     whole = {"total_points": 0.5, "total_quantity": 0.5, "quantity": 0.5}
     key = {r["procedure_code"] for r in a.rows("t1d-procedures-e10") if r["is_key_diabetology"]}
@@ -102,4 +123,5 @@ def run(a):
     admissions(a)
     subcodes(a)
     stays(a)
+    commuting(a)
     outpatient(a)

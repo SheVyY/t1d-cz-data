@@ -109,6 +109,7 @@ const noPeople = (why: string): TableClass => ({ kind: "no-person-counts", why }
 const NRHOSP = "summed here from NR-05-01 hospitalization rows";
 
 const SUKL = "summed here from SÚKL eRecept dispensing rows";
+const COMMUTING_CASES = ["total_cases", "own_region_cases", "other_region_cases"];
 const KRAJE = [
   "CZ010",
   "CZ020",
@@ -126,12 +127,12 @@ const KRAJE = [
   "CZ080",
 ];
 // The 14 kraje add up to the national row of the same table; hidden cells must stay unrecoverable.
-const kraje = (groupBy: string[], minLines: number) => ({
+const kraje = (groupBy: string[], minLines: number, columns: readonly string[] = ["packages"]) => ({
   name: "kraje add up to the national row",
   groupBy,
   parts: { region_code: KRAJE },
   total: { where: { region_code: ["CZ"] } },
-  columns: { packages: "packages" },
+  columns: same(columns),
   minLines,
 });
 
@@ -494,6 +495,24 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
         total: { table: "t1d-hospitalizations-intensive-care" },
         columns: { icu_days: "intensive_days" },
         minLines: 16,
+      },
+    ],
+  }),
+  "t1d-hospitalizations-commuting-by-region": own("summed here from NR-04-38 acute cases", {
+    subsets: [
+      ...within(COMMUTING_CASES.slice(1), "total_cases"),
+      ["top_other_region_cases", "other_region_cases"],
+    ],
+    rowLines: [{ parts: COMMUTING_CASES.slice(1), total: "total_cases", exhaustive: true }],
+    splits: [
+      kraje(["discharge_years", "age_band"], 3 * 3 * 3, COMMUTING_CASES),
+      {
+        name: "both age bands add up to all ages",
+        groupBy: ["discharge_years", "region_code"],
+        parts: { age_band: ["0-19", "20+"] },
+        total: { where: { age_band: ["all"] } },
+        columns: same(COMMUTING_CASES),
+        minLines: 3 * 15 * 3,
       },
     ],
   }),

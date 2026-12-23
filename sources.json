@@ -207,6 +207,19 @@
       "t1dFilter": "historické ročníky 2010–2019 (sloupec zdg = E10, normalizace 1–2místných kódů odborností na 3 znaky) pro 16letou řadu 2010–2025"
     },
     {
+      "id": "uzis-nr-04-38",
+      "name": "ÚZIS NRHZS NR-04-38: Migrace za akutní lůžkovou péčí podle kraje bydliště a kraje nemocnice (2010–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
+      "licenseUrl": "https://data.gov.cz/podmínky-užití/volný-přístup/",
+      "format": "csv.gz",
+      "cadence": "ročně",
+      "fetchPolicy": "yearly",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/Otevrena-data-NR-04-38-migrace-luzkova-pece.csv.gz",
+      "metadataUrl": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/Otevrena-data-NR-04-38-migrace-luzkova-pece.csv-metadata.json",
+      "t1dFilter": "hlavní třímístná diagnóza (diagnoza) = E10: akutní hospitalizační případy (pocet_hosp) podle kraje bydliště (kraj_pacient) a kraje nemocnice (kraj_ICZ)"
+    },
+    {
       "id": "uzis-nr-04-46",
       "name": "ÚZIS NRHZS NR-04-46: Poukazy zdravotnických prostředků podle okresu předepsání, výdeje a bydliště",
       "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",

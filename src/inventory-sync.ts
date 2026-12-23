@@ -126,6 +126,7 @@ function perSourceMillions(m: SummaryMetrics): string[] {
  * rows. Why a map: the prose names the register, the counter is named after the build step.
  */
 export const REGISTER_ROW_COUNTERS: Readonly<Record<string, string>> = {
+  "NR-04-38": "uzisHospitalCommutingRowsScanned",
   "NR-04-30": "uzisDevicesInsurerRowsScanned",
   "NR-04-40": "uzisHosp4CharRowsScanned",
   "NR-05-01": "uzisHospRowsScanned",

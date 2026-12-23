@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:14:31.000Z",
+  "generatedAt": "2026-12-17T14:55:39.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
   "note": "Všech 77 okresů ČR (LAU-1): registrovaná pracoviště diabetologie v NRPZS (připojitelné 1:1 přes district_code na t1d-ndr-by-district). Hodnota 0 u dětské diabetologie neznamená chybějící péči (část center je v NRPZS zapsána pod pediatrií).",
   "districtsWithPaediatricSpecialty": 22,

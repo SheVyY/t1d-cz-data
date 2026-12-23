@@ -177,6 +177,16 @@ export const FIELD_LABELS_CS: Record<string, string> = {
   pct_sglt2: "S SGLT2 (%)",
   pct_glp1: "S GLP-1 (%)",
 
+  // Hospital cases outside the region of residence
+  discharge_years: "Roky propuštění",
+  own_region_cases: "V kraji bydliště",
+  other_region_cases: "V jiném kraji",
+  pct_other_region: "V jiném kraji (%)",
+  top_other_region_code: "Nejčastější jiný kraj (kód)",
+  top_other_region_name: "Nejčastější jiný kraj",
+  top_other_region_cases: "V nejčastějším jiném kraji",
+  pct_top_other_region: "V nejčastějším jiném kraji (%)",
+
   // Years without a reimbursed device
   device: "Zařízení",
   start_years: "Roky první úhrady",
@@ -354,6 +364,10 @@ export const DATASET_FIELD_LABELS_CS: Record<string, Record<string, string>> = {
   "t1d-hospitalizations-by-age": { year: "Rok propuštění" },
   "t1d-hospitalizations-e10-subcodes": { year: "Rok propuštění" },
   "t1d-hospitalizations-intensive-care": { year: "Rok propuštění" },
+  "t1d-hospitalizations-commuting-by-region": {
+    region_code: "Kód kraje bydliště",
+    region_name: "Kraj bydliště",
+  },
   "t1d-hospitalizations-length-of-stay": { year: "Rok propuštění", icu_days: "Dny na JIP/ARO" },
   "t1d-pregnancy-hospitalizations-o24": { year: "Rok propuštění" },
   "t1d-ndr-onset-adoption": { year: "Rok prvního záznamu" },

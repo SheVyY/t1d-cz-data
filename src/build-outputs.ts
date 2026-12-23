@@ -98,6 +98,7 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
                 uzisCommutingYears: p.deviceCommuting.years,
               }
             : {}),
+          ...p.hospitalRowsScanned,
           ...(p.sukl ? suklCoverage(p.sukl) : {}),
           ...(p.devicePrescribing
             ? {

@@ -381,6 +381,11 @@
       "reason": "Vývoj po čtvrtletích: pacienti se senzorem, pumpou a zásobníky podle věku."
     },
     {
+      "resource": "t1d-hospitalizations-commuting-by-region",
+      "status": "planned",
+      "reason": "Podíl hospitalizací mimo kraj bydliště ve třech obdobích, děti a dospělí zvlášť, kraje v pevném pořadí."
+    },
+    {
       "resource": "t1d-devices-monthly",
       "status": "planned",
       "reason": "Vývoj po měsících: vydaná balení a úhrady pomůcek podle kategorie."

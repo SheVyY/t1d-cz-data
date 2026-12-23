@@ -5,7 +5,11 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
-import { assertIcuDaysAgree, loadHospitalCareTables } from "../../src/hospital-care-build.ts";
+import {
+  assertAcuteCasesAgree,
+  assertIcuDaysAgree,
+  loadHospitalCareTables,
+} from "../../src/hospital-care-build.ts";
 import type { HospitalCareTables } from "../../src/hospital-care-build.ts";
 
 const tables = (
@@ -101,9 +105,34 @@ async function writeNr0409(dir: string, years: number[], icuPerBand = 15): Promi
 
 const YEARS = Array.from({ length: 10 }, (_, i) => 2016 + i);
 
+test("assertAcuteCasesAgree compares only the all-hospital row of years both sets have", () => {
+  const stay = [
+    { year: 2019, hospital_type: "all", acute_cases: 50 },
+    { year: 2020, hospital_type: "all", acute_cases: 80 },
+    { year: 2020, hospital_type: "faculty", acute_cases: 30 },
+    { year: 2021, hospital_type: "all", acute_cases: null },
+  ] as unknown as HospitalCareTables["hospitalStay"];
+  const cases = (n: number) =>
+    new Map([
+      [2020, n],
+      [2021, 7],
+    ]);
+  assert.doesNotThrow(() => assertAcuteCasesAgree(stay, cases(80)));
+  assert.throws(() => assertAcuteCasesAgree(stay, cases(81)), /v roce 2020/);
+});
+
 test("loadHospitalCareTables returns empty tables when both sources are missing", async () => {
   const res = await withRawDir((dir) => loadHospitalCareTables(dir));
-  assert.deepEqual(res, { intensiveCare: [], hospitalStay: [] });
+  assert.deepEqual(res, {
+    intensiveCare: [],
+    hospitalStay: [],
+    hospitalCommuting: [],
+    hospitalRowsScanned: {
+      uzisIntensiveCareRowsScanned: 0,
+      uzisHospitalStayRowsScanned: 0,
+      uzisHospitalCommutingRowsScanned: 0,
+    },
+  });
 });
 
 test("loadHospitalCareTables loads and validates both registers with agreeing ICU days", async () => {

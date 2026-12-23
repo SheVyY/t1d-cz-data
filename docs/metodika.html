@@ -76,12 +76,12 @@
         "@type": "DataCatalog",
         "@id": "https://data.sjednickou.cz/docs/metodika.html#catalog",
         "name": "t1d-cz-data: Katalog otevřených dat o diabetu 1. typu v Česku",
-        "description": "Katalog 49 zpracovaných otevřených tabulek o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL, se strojovými katalogy DCAT-AP-CZ, HealthDCAT-AP a Frictionless Data Package.",
+        "description": "Katalog 50 zpracovaných otevřených tabulek o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL, se strojovými katalogy DCAT-AP-CZ, HealthDCAT-AP a Frictionless Data Package.",
         "url": "https://data.sjednickou.cz/docs/metodika.html",
         "inLanguage": ["cs", "en"],
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
-        "dateModified": "2026-12-15",
+        "dateModified": "2026-12-17",
         "spatialCoverage": {
           "@type": "Place",
           "name": "Czech Republic"
@@ -1014,6 +1014,31 @@
           },
           {
             "@type": "Dataset",
+            "@id": "https://data.sjednickou.cz/data/dcat/t1d-hospitalizations-commuting-by-region.jsonld",
+            "identifier": "t1d-hospitalizations-commuting-by-region",
+            "name": "ÚZIS NRHZS NR-04-38: Akutní hospitalizace E10 mimo kraj bydliště podle věku (2011–2025)",
+            "url": "https://data.sjednickou.cz/docs/metodika.html?tabulka=t1d-hospitalizations-commuting-by-region",
+            "license": "https://data.gov.cz/podmínky-užití/volný-přístup/",
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/vnd.apache.parquet",
+                "contentUrl": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-commuting-by-region.parquet"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.json"
+              }
+            ]
+          },
+          {
+            "@type": "Dataset",
             "@id": "https://data.sjednickou.cz/data/dcat/t1d-pregnancy-hospitalizations-o24.jsonld",
             "identifier": "t1d-pregnancy-hospitalizations-o24",
             "name": "ÚZIS NRHZS NR-04-40: Akutní hospitalizace v těhotenství podle 4znakové diagnózy O24.0–O24.9 (2010–2025)",
@@ -1465,7 +1490,7 @@
     <header class="subpage-header">
       <div class="wrap">
         <p class="hero-kicker">
-          <span id="meta-date">Data k: 2026-12-15</span> · Licence dat: CC BY 4.0
+          <span id="meta-date">Data k: 2026-12-17</span> · Licence dat: CC BY 4.0
         </p>
         <div class="subpage-head-row">
           <div>
@@ -1478,7 +1503,7 @@
           <button type="button" class="btn-secondary" data-cite-modal-open>Citovat data</button>
         </div>
         <nav class="subpage-jump-nav" aria-label="Sekce stránky metodika">
-          <a href="#katalog-dat">49 tabulek</a>
+          <a href="#katalog-dat">50 tabulek</a>
           <a href="#github-archiv">Archiv GitHub</a>
           <a href="#pravidla">Pravidla čtení</a>
           <a href="#pro-media">Pro média</a>
@@ -1492,16 +1517,16 @@
 
     <main id="main" class="wrap">
       <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
-        <h2 id="katalog-heading">Interaktivní katalog všech 49 tabulek</h2>
+        <h2 id="katalog-heading">Interaktivní katalog všech 50 tabulek</h2>
         <p class="section-intro">
-          Vyhledávejte ve všech 49 publikovaných tabulkách z 6 tematických okruhů, zobrazte náhled
+          Vyhledávejte ve všech 50 publikovaných tabulkách z 6 tematických okruhů, zobrazte náhled
           prvních řádků přímo v prohlížeči, otevřete data v Datasette Lite nebo DuckDB a kopírujte
           kód (SQL, Python, R, curl) i citaci APA 7 a BibTeX.
         </p>
         <div
           class="filter-bar catalog-filter-bar"
           role="search"
-          aria-label="Hledat v katalogu 49 tabulek"
+          aria-label="Hledat v katalogu 50 tabulek"
         >
           <label class="sr-only" for="catalog-search">Hledat tabulku podle názvu nebo kódu</label>
           <input
@@ -2232,7 +2257,7 @@
       <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
         <h2 id="pro-analytiky-heading">Ke stažení, datové standardy a SQL pro analytiky</h2>
         <p class="section-intro">
-          Všech 49 zpracovaných tabulek (ze 118,63 mil. vstupních řádků) je k dispozici v Excelu,
+          Všech 50 zpracovaných tabulek (ze 139,31 mil. vstupních řádků) je k dispozici v Excelu,
           UTF-8 CSV, JSON a Apache Parquet. Skripty pro
           <a href="../examples/duckdb_queries.sql"><code>DuckDB</code></a
           >, <a href="../examples/analyze_python.py"><code>Python</code></a> a
@@ -2252,7 +2277,7 @@
             Excel přehled (20 listů)
           </a>
           <a class="dl-link" href="../data/excel/t1d-cz-data.xlsx" download>
-            Kompletní Excel (52 listů)
+            Kompletní Excel (53 listů)
           </a>
           <a
             class="dl-link"
@@ -2320,7 +2345,7 @@ ORDER BY age;</code></pre>
                 <div>
                   <strong>Veřejné registry ČR</strong>
                   <p>
-                    14 otevřených sad z 5 registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRIP, NRPZS), ČSÚ
+                    15 otevřených sad z 5 registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRIP, NRPZS), ČSÚ
                     (<code>OBY02D</code>, <code>OBY04BCR</code>), SÚKL (<code>eRecept</code>,
                     <code>DLP</code>) a měsíční katalog VZP ČR sk. 05 přes povolené domény HTTPS.
                   </p>
@@ -2342,7 +2367,7 @@ ORDER BY age;</code></pre>
                 <div>
                   <strong>Otevřené standardy (Parquet, DCAT)</strong>
                   <p>
-                    49 tabulek v CSV, JSON, Apache Parquet a Excelu (20 / 52 listů), Frictionless
+                    50 tabulek v CSV, JSON, Apache Parquet a Excelu (20 / 53 listů), Frictionless
                     v2, W3C CSVW, NKOD DCAT-AP-CZ a 30 grafů (60 SVG).
                   </p>
                 </div>
@@ -2364,7 +2389,7 @@ ORDER BY age;</code></pre>
               >
                 <title>Schéma zpracování dat t1d-cz-data</title>
                 <desc>
-                  14 otevřených sad z 5 registrů ÚZIS ČR, demografická data ČSÚ, otevřená data SÚKL
+                  15 otevřených sad z 5 registrů ÚZIS ČR, demografická data ČSÚ, otevřená data SÚKL
                   a katalog VZP ČR se šetrně stahují a v Node 26 agregují do standardů CSV, Parquet,
                   Excel, Frictionless v2, W3C CSVW a NKOD DCAT-AP-CZ.
                 </desc>
@@ -2550,7 +2575,7 @@ ORDER BY age;</code></pre>
 
                   <text x="751" y="248" font-weight="700">Lékaři, novináři a rodiny</text>
                   <text x="751" y="266" fill="#4b5563" font-size="11.5">
-                    Excel (.xlsx): Přehled (20 listů) + Komplet (52 listů)
+                    Excel (.xlsx): Přehled (20 listů) + Komplet (53 listů)
                   </text>
                   <text x="751" y="282" fill="#4b5563" font-size="11.5">
                     Souhrnný přehled + měsíční přehled změn VZP
