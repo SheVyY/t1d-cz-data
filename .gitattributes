@@ -19,6 +19,9 @@
 *.R text eol=lf
 .githooks/* text eol=lf
 
+# Byte-exact copies from node_modules: any line-ending rewrite would break their SRI hashes
+docs/vendor/** -text linguist-vendored
+
 # Binary open-data artifacts
 *.parquet binary
 *.xlsx binary

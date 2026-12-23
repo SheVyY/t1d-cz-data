@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <title>t1d-cz-data: Otevřená data o diabetu 1. typu v Česku</title>
     <link rel="canonical" href="https://data.sjednickou.cz/docs/" />
@@ -150,31 +150,23 @@
       }
     </script>
     <script
-      src="https://cdn.jsdelivr.net/npm/vega@6.4.2/build/vega.min.js"
+      src="./vendor/vega-6.4.2.min.js"
       integrity="sha384-0WD539jWvNZawBTWFMW3mp2MPRoW4WZaTU76MB80Q58cvQvBYLCe5Fe+qelH1jRD"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
       defer
     ></script>
     <script
-      src="https://cdn.jsdelivr.net/npm/vega-interpreter@1.2.1/build/vega-interpreter.min.js"
+      src="./vendor/vega-interpreter-1.2.1.min.js"
       integrity="sha384-4378an+z4dV5Q/Q5N11pn5Ciqbz3pQNJgStRyHWBwVQEIkV3q4vQEyda7OkUJoMQ"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
       defer
     ></script>
     <script
-      src="https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/build/vega-lite.min.js"
+      src="./vendor/vega-lite-6.5.0.min.js"
       integrity="sha384-pV2l7nzmyxZh02knvUH7N8zvtyCYsYiGt+SsE/emG/dFiBI6G0YJZFZ2FzEX72P3"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
       defer
     ></script>
     <script
-      src="https://cdn.jsdelivr.net/npm/vega-embed@7.4.0/build/vega-embed.min.js"
+      src="./vendor/vega-embed-7.4.0.min.js"
       integrity="sha384-hiU6oY6F3PF7YveRvOwKIAv7+mSYoOwrAFmJrfrlAyNOwvhqFts9SMptMsznvGz8"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
       defer
     ></script>
     <script type="module" src="./app.js"></script>

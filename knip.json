@@ -1,7 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["docs/app.js", "docs/theme-init.js", "scripts/audit-cells/shared-rules.ts"],
-  "ignoreFiles": ["docs/*.d.mts"],
+  "ignoreFiles": ["docs/*.d.mts", "docs/vendor/**"],
+  "ignoreDependencies": ["vega-embed", "vega-interpreter"],
   "ignoreBinaries": ["gitleaks", "actionlint", "zizmor", "frictionless", "cffconvert", "uv"],
   "ignoreExportsUsedInFile": true
 }

@@ -28,7 +28,7 @@ Follow this exact sequence whenever adding or changing a published CSV/JSON tabl
 
 ## 2. Publication-grade Vega-Lite v6 & SVG charts
 
-Every chart in `visualizations/*.vl.json` must pin `$schema: "https://vega.github.io/schema/vega-lite/v6.json"` (matching `vega-lite@6.5.0` CDN with zero console warnings) and meet scientific publication and WCAG AA standards:
+Every chart in `visualizations/*.vl.json` must pin `$schema: "https://vega.github.io/schema/vega-lite/v6.json"` (matching `vega-lite@6.5.0` in `docs/vendor/` with zero console warnings) and meet scientific publication and WCAG AA standards:
 
 1. **Data integrity & schemas:**
    - Declare explicit `data.format.parse` types for every numeric/string column (prevents string sorting like `"84" > "175"`).

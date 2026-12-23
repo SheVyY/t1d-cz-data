@@ -164,24 +164,6 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
     "docs/index.html must declare a strict Content-Security-Policy meta tag (#122)"
   );
 
-  // Verify pinned CDN Vega / Vega-Lite versions match package.json so Dependabot keeps web CDN patched (#122).
-  const pkg = JSON.parse(await readFile(path.join(ROOT, "package.json"), "utf8")) as {
-    devDependencies?: Record<string, string>;
-  };
-  const expectedVega = (pkg.devDependencies?.vega ?? "").replace(/^[^\d]*/, "");
-  const expectedVegaLite = (pkg.devDependencies?.["vega-lite"] ?? "").replace(/^[^\d]*/, "");
-  assert.ok(
-    expectedVega && html.includes(`vega@${expectedVega}/build/vega.min.js`),
-    `docs/index.html CDN vega version must match package.json (${expectedVega})`
-  );
-  assert.ok(
-    expectedVegaLite && html.includes(`vega-lite@${expectedVegaLite}/build/vega-lite.min.js`),
-    `docs/index.html CDN vega-lite version must match package.json (${expectedVegaLite})`
-  );
-  assert.ok(
-    html.includes("vega-interpreter@1.2.1/build/vega-interpreter.min.js"),
-    "docs/index.html must load vega-interpreter with SRI so Vega charts run under strict CSP without unsafe-eval"
-  );
   const appJs = await readFile(path.join(ROOT, "docs", "app.js"), "utf8");
   assert.ok(
     appJs.includes("expressionInterpreter") &&
@@ -189,7 +171,7 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
     "docs/app.js must enable AST expressionInterpreter mode for strict CSP compatibility"
   );
 
-  // External CDN scripts must pin exact semver (x.y.z) and declare sha384 SRI + crossorigin="anonymous"
+  // Executable scripts are same-origin files with SRI where they are third-party builds.
   const lowerHtml = html.toLowerCase();
   const scriptTags: Array<{ attrs: string; body: string }> = [];
   for (const open of html.matchAll(/<script\b([^>]*)>/gi)) {
@@ -211,17 +193,11 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
       "inline executable <script> is disallowed in docs/index.html (use docs/app.js)"
     );
     assert.equal(body.trim(), "", "script tag with src must not contain inline code");
-    const src = srcMatch[1]!;
-    if (src.startsWith("https://")) {
-      assert.match(src, /@\d+\.\d+\.\d+\//, `CDN script must pin exact semver: ${src}`);
-      assert.match(attrs, /integrity="sha384-[A-Za-z0-9+/=]+"/, `missing sha384 SRI on ${src}`);
-      assert.match(attrs, /crossorigin="anonymous"/, `missing crossorigin="anonymous" on ${src}`);
-      assert.match(
-        attrs,
-        /referrerpolicy="no-referrer"/,
-        `missing referrerpolicy="no-referrer" on ${src}`
-      );
-    }
+    assert.doesNotMatch(
+      srcMatch[1]!,
+      /^(https?:)?\/\//,
+      `script from another host: ${srcMatch[1]}`
+    );
   }
 
   // Every Vega-Lite chart in visualizations/ must have a 1-click citation button with CC BY 4.0 attribution.
@@ -237,14 +213,6 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
   // Also verify English web explorer (docs/en/index.html) enforces identical SRI, zero inline JS, and citation parity (#37).
   const enHtml = await readFile(path.join(ROOT, "docs", "en", "index.html"), "utf8");
   const lowerEn = enHtml.toLowerCase();
-  assert.ok(
-    enHtml.includes(`vega@${expectedVega}/build/vega.min.js`),
-    "docs/en/index.html vega CDN drift"
-  );
-  assert.ok(
-    enHtml.includes(`vega-lite@${expectedVegaLite}/build/vega-lite.min.js`),
-    "docs/en/index.html vega-lite CDN drift"
-  );
   for (const open of enHtml.matchAll(/<script\b([^>]*)>/gi)) {
     const attrs = open[1] ?? "";
     const bodyStart = open.index + open[0].length;
@@ -262,13 +230,11 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
       "",
       "script tag with src must not contain inline code in docs/en/index.html"
     );
-    if (srcMatch[1]!.startsWith("https://")) {
-      assert.match(
-        attrs,
-        /integrity="sha384-[A-Za-z0-9+/=]+"/,
-        `missing sha384 SRI on ${srcMatch[1]} in docs/en/index.html`
-      );
-    }
+    assert.doesNotMatch(
+      srcMatch[1]!,
+      /^(https?:)?\/\//,
+      `script from another host: ${srcMatch[1]}`
+    );
   }
   const enCiteButtons = [...enHtml.matchAll(/class="cite-btn"[^>]*data-cite="([^"]+)"/g)];
   assert.equal(

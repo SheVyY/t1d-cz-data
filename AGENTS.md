@@ -26,6 +26,7 @@ pnpm lint:actions      # actionlint (+ shellcheck) and zizmor over workflows, ac
 pnpm check:datapackage # frictionless validate data/datapackage.json against the Data Package standard (optional locally; mandatory in CI)
 pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, 2 Excel workbooks (20/51 sheets) & SHA256SUMS after schema/data edits
 pnpm render:charts     # regenerate 60 WCAG-accessible SVG charts (30 CS + 30 EN) & visualizations/en/*.vl.json from visualizations/*.vl.json
+pnpm vendor:charts     # after a Vega version change: copy libraries to docs/vendor/ and rewrite SRI
 pnpm probe:sources     # lightweight HEAD + VZP version check (~10 KB, ~5s) against provenance.json
 pnpm verify:sources    # live content truth check of cited Czech laws (e-sbirka.cz JSON API), GDPR & external fact pages
 pnpm ops:cz            # data refresh, NZIP facts and data PR from a Czech network: ÚZIS answers nothing else (--dry-run, --full)

@@ -21,6 +21,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Změněno
 
+- **Knihovny grafů z vlastního webu (Issue #61):** Vega, Vega-Lite a Vega-Embed se už nenačítají z `cdn.jsdelivr.net`, ale z `docs/vendor/`. Živé grafy fungují i v sítích, které CDN blokují, a adresa návštěvníka nejde ke třetí straně. Licence jsou v `docs/vendor/LICENSES.txt`.
 - **Kratší a přesnější README (česky i anglicky):** ukázka pro DuckDB čte data přímo z webu a funguje bez stažení repozitáře. Citace uvádějí stav dat místo verze 1.0.0, která ještě nevyšla. Seznam 48 tabulek nahradil přehled okruhů s odkazy na katalog, dlouhé odstavce jsou rozdělené a anglická verze má část o přístupnosti.
 - **Příprava na odznak OpenSSF:** `SECURITY.md` říká, že se projekt připravuje na základní úroveň odznaku OpenSSF Best Practices a že zatím přihlášený není.
 - **Projekt patří všem, kdo přispívají:** v `LICENSE` je nově „Sebastian Hozák and t1d-cz-data contributors“ a úvod části „O projektu“ v obou README neříká, že projekt vznikl pro vlastní potřebu. Licence (MIT pro kód, CC BY 4.0 pro data) se nemění.
