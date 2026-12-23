@@ -12,6 +12,27 @@ import {
 } from "./sdc-rules-helpers.ts";
 
 export const AGE_BAND_CLASSIFICATION: Readonly<Record<string, TableClass>> = {
+  "t1d-ndr-device-persistence": own(NDR, {
+    subsets: [["without_device", "followed_patients"]],
+    splits: [
+      {
+        name: "sexes add up to all",
+        groupBy: ["device", "start_years", "years_since_start", "age_band"],
+        parts: SEXES,
+        total: ALL_SEXES,
+        columns: same(["followed_patients", "without_device"]),
+        minLines: 3 * 3 * 4 * 2,
+      },
+      {
+        name: "age bands add up to all",
+        groupBy: ["device", "start_years", "years_since_start", "sex"],
+        parts: { age_band: ["0-19", "20-39", "40+"] },
+        total: { where: { age_band: ["all"] } },
+        columns: same(["followed_patients", "without_device"]),
+        minLines: 3 * 3 * 3 * 2,
+      },
+    ],
+  }),
   "t1d-ndr-mortality-smr": own(NDR, {
     subsets: [["observed_deaths", "patients"]],
     splits: [

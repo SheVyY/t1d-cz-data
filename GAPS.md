@@ -24,6 +24,7 @@ Při průzkumu veřejných katalogů byly ověřeny i následující sady, jejic
 - **ÚZIS Rodičky (`NR-12-16`, `rodicky-cesko.csv.gz`):** sloupec `komplikace_teh_diabetes` je binární (`bool`) a neodlišuje T1D od gestačního diabetu (pro 4znakové rozlišení `O24.0` vs. `O24.4` slouží `NR-04-40` v tabulce `t1d-pregnancy-hospitalizations-o24`).
 - **ÚZIS Lázeňská péče (`NR-04-90`, `lazenska-pece-pacienti.csv`):** indikační skupina je vedena jen římskou číslicí (`XXIV` u dětí a dorostu, `IV` u dospělých), takže neoddělí dětský diabetes (`XXIV/1`) od dětské obezity (`XXIV/2`).
 - **ÚZIS `NR-02-PKZ` (kapacity zdravotníků) a `NR-32-PRAC` (pracovní neschopnost):** složky na `datanzis.uzis.gov.cz` dosud neobsahují publikované CSV soubory.
+- **ÚZIS `NR-04-21` (návštěvy podle okresu a odbornosti):** soubor má jen širší skupiny diagnóz. Skupina `25` má v roce 2025 u diabetologů (odbornost `103`) přes 2 miliony návštěv, takže nejde o samotnou `E10`. Dojíždění lidí s 1. typem z ní zjistit nelze.
 
 ## 2. Srovnání metodiky: otevřený ÚZIS NDR (`NR-18-01`) vs. klinický dětský registr ČENDA
 

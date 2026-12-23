@@ -3957,6 +3957,161 @@
       ]
     },
     {
+      "@id": "https://data.sjednickou.cz/data/dcat/t1d-ndr-device-persistence.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "t1d-ndr-device-persistence",
+      "dct:title": [
+        {
+          "@language": "en",
+          "@value": "UZIS NDR NR-18-01: People Without a Reimbursed Pump or Sensor 1 to 3 Years After the First One, by Age and Sex (Start 2013–2022)"
+        },
+        {
+          "@language": "cs",
+          "@value": "ÚZIS NDR NR-18-01: Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě, podle věku a pohlaví (začátek 2013–2022)"
+        }
+      ],
+      "dct:description": [
+        {
+          "@language": "en",
+          "@value": "Share of the strict insulin-only NDR cohort with no reimbursement of the same device 1, 2 and 3 calendar years after the first reimbursed insulin pump or glucose sensor (CGM or FGM), by age in the first year (0-19, 20-39, 40+) and sex, with 95% Wilson intervals. A year without reimbursement is a gap, not proof of stopping, because some people return; protected under < 5 SDC. (Open data derived from UZIS CR.)"
+        },
+        {
+          "@language": "cs",
+          "@value": "Kolik lidí z přísné kohorty jen na inzulinu nemělo 1, 2 a 3 kalendářní roky po první hrazené inzulinové pumpě nebo senzoru (CGM či FGM) v daném roce vykázanou žádnou úhradu téhož zařízení. Členění podle věku v roce první úhrady (0–19, 20–39, 40+) a pohlaví, s 95% Wilsonovým intervalem. Registr zná jen to, zda pojišťovna v kalendářním roce zařízení nebo příslušenství zaplatila. ROK BEZ ÚHRADY NENÍ DŮKAZ UKONČENÍ: část lidí má v dalším roce úhradu znovu, někdo si zařízení platí sám nebo používá zásoby. Důvod registr neuvádí. První úhrada je první rok s příznakem od roku 2010; u pump se proto počítá až začátek od roku 2013, u senzorů od roku 2019, protože dřív byly hrazené jen výjimečně. CGM a FGM se počítají jako jeden senzor, přechod mezi nimi není mezera. Do jmenovatele followed_patients patří jen lidé se známým věkem a pohlavím, v roce první úhrady jen na inzulinu, s celou historií podle přísné kohorty a se záznamem v registru ve všech třech následujících letech. Zemřelí a lidé, kteří z registru zmizeli, v tabulce nejsou, takže jmenovatel je pro všechny tři roky stejný. Období u pump nesrovnávejte jako důkaz účinku jedné příčiny: mezi nimi se změnila zařízení i podmínky úhrady. Ve věku 40+ kohorta zahrnuje i část lidí s diabetem 2. typu. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4 lidí bez zařízení i se zařízením a buňky, ze kterých by šly dopočítat."
+        }
+      ],
+      "dct:modified": "2026-12-15",
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CZE"
+      },
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2013-01-01",
+        "dcat:endDate": "2025-12-31"
+      },
+      "dct:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC"
+      },
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-ndr-device-persistence"
+      },
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "healthdcatap:healthCategory": [
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/PHDR"
+        }
+      ],
+      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:populationCoverage": [
+        {
+          "@language": "en",
+          "@value": "All-age residents of the Czech Republic (~10.9M inhabitants covered by universal statutory health insurance)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Obyvatelé České republiky všech věkových skupin (~10,9 mil. pojištěnců ve veřejném zdravotním pojištění)."
+        }
+      ],
+      "healthdcatap:codingSystem": [
+        "WHO ATC",
+        "Czech VZP PZT Group 05"
+      ],
+      "healthdcatap:hasCodingSystem": [
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ATC"
+        }
+      ],
+      "dct:conformsTo": [
+        {
+          "@id": "https://atcddd.fhi.no/atc_ddd_index/",
+          "dct:title": "WHO ATC Classification"
+        },
+        {
+          "@id": "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky",
+          "dct:title": "Czech VZP PZT Group 05"
+        }
+      ],
+      "healthdcatap:numberOfRecords": 108,
+      "healthdcatap:minTypicalAge": 0,
+      "dpv:hasPersonalData": {
+        "@id": "dpv:NonPersonalData",
+        "dct:description": "Anonymous aggregate health statistics with < 5 primary, complementary, and secondary statistical disclosure control (no directly identifiable personal data; see LEGAL.md)."
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.csv"
+          },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": 6154,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "0f9c0c5272b11ccf46c07ba099b1101b80e10bca50b2bf3a41fd6208710aea00"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-device-persistence.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-ndr-device-persistence.parquet"
+          },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": 5664,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "66d1a68869e8e11cccbe3c254083138706646443aebf44283b92a3e81ae61876"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.json"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.json"
+          },
+          "dcat:mediaType": "application/json",
+          "dcat:byteSize": 39256,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "b9804aa573e49a723af8ab524777882205f6e2d0aea22e1e5943906671d6d1a4"
+          }
+        }
+      ]
+    },
+    {
       "@id": "https://data.sjednickou.cz/data/dcat/t1d-ndr-strict-insulin-only.jsonld",
       "@type": "dcat:Dataset",
       "dct:identifier": "t1d-ndr-strict-insulin-only",

@@ -195,6 +195,12 @@ export function buildClinicalCaveats(
     );
   }
 
+  if (dataset === "t1d-ndr-device-persistence") {
+    caveats.push(
+      "A YEAR WITHOUT REIMBURSEMENT IS NOT PROOF OF STOPPING: without_device counts people whose insurer paid for no pump (or no CGM/FGM sensor) in that calendar year; some return in a later year and the register gives no reason. Only people with a register record in all three following years are counted, so deaths and departures are left out. Do not read the two pump periods as the effect of one cause. Ages 40+ also include some type 2 diabetes."
+    );
+  }
+
   if (dataset === "t1d-devices-monthly") {
     caveats.push(
       "TWO DISTINCT MONTHLY SCOPES (DO NOT SUM TOGETHER): source_scope='all_diagnoses_nr0430' covers all 7 insurers and all diagnoses across Group 05 (2021-2025; person_months is null), while source_scope='e10_nr0468' covers explicit E10 pumps and CGM only (2025-2026; person_months counts monthly insured-person sums, not annual unique people)."

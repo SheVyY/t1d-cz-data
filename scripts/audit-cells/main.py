@@ -45,6 +45,7 @@ EXEMPT = {
         "age_from": "part of the row key, matched with every compared cell",
         "entry_age": "part of the row key, matched with every compared cell",
     },
+    "t1d-ndr-device-persistence": {"years_since_start": "part of the row key, matched with every compared cell"},
     "t1d-ndr-transition": {"age": "part of the row key, matched with every compared cell"},
 }
 

@@ -464,6 +464,7 @@ export {
   HospE10SubcodeRowSchema,
   HospPregnancyO24RowSchema,
   InsulinProductAgeRowSchema,
+  NdrDevicePersistenceRowSchema,
   NdrStrictInsulinOnlyRowSchema,
   NdrTransitionCohortRowSchema,
   SpecialtyPatientRowSchema,

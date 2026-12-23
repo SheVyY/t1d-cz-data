@@ -1,4 +1,4 @@
-// Dataset schemas: NDR adjunct therapy, mortality SMR and the strict insulin-only cohort.
+// Dataset schemas: NDR adjunct therapy, device persistence, mortality SMR and the strict insulin-only cohort.
 // Part of DATASET_SCHEMAS in schemas.ts; file order there is the published table order.
 import type { DatasetSpec } from "./schema-types.ts";
 
@@ -215,6 +215,92 @@ export const NDR_THERAPY_SCHEMAS: readonly DatasetSpec[] = [
         unit: "ratio",
         missingSemantics: "sdc_under_5",
         descriptionCs: "Horní mez 95% Byarova Poissonova intervalu spolehlivosti pro SMR",
+      },
+    ],
+  },
+  {
+    name: "t1d-ndr-device-persistence",
+    excelSheetName: "1.19 Roky bez úhrady",
+    titleCs:
+      "ÚZIS NDR NR-18-01: Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě, podle věku a pohlaví (začátek 2013–2022)",
+    titleEn:
+      "UZIS NDR NR-18-01: People Without a Reimbursed Pump or Sensor 1 to 3 Years After the First One, by Age and Sex (Start 2013–2022)",
+    descriptionCs:
+      "Kolik lidí z přísné kohorty jen na inzulinu nemělo 1, 2 a 3 kalendářní roky po první hrazené inzulinové pumpě nebo senzoru (CGM či FGM) v daném roce vykázanou žádnou úhradu téhož zařízení. Členění podle věku v roce první úhrady (0–19, 20–39, 40+) a pohlaví, s 95% Wilsonovým intervalem.",
+    descriptionEn:
+      "Share of the strict insulin-only NDR cohort with no reimbursement of the same device 1, 2 and 3 calendar years after the first reimbursed insulin pump or glucose sensor (CGM or FGM), by age in the first year (0-19, 20-39, 40+) and sex, with 95% Wilson intervals. A year without reimbursement is a gap, not proof of stopping, because some people return; protected under < 5 SDC.",
+    methodologyNoteCs:
+      "Registr zná jen to, zda pojišťovna v kalendářním roce zařízení nebo příslušenství zaplatila. ROK BEZ ÚHRADY NENÍ DŮKAZ UKONČENÍ: část lidí má v dalším roce úhradu znovu, někdo si zařízení platí sám nebo používá zásoby. Důvod registr neuvádí. První úhrada je první rok s příznakem od roku 2010; u pump se proto počítá až začátek od roku 2013, u senzorů od roku 2019, protože dřív byly hrazené jen výjimečně. CGM a FGM se počítají jako jeden senzor, přechod mezi nimi není mezera. Do jmenovatele followed_patients patří jen lidé se známým věkem a pohlavím, v roce první úhrady jen na inzulinu, s celou historií podle přísné kohorty a se záznamem v registru ve všech třech následujících letech. Zemřelí a lidé, kteří z registru zmizeli, v tabulce nejsou, takže jmenovatel je pro všechny tři roky stejný. Období u pump nesrovnávejte jako důkaz účinku jedné příčiny: mezi nimi se změnila zařízení i podmínky úhrady. Ve věku 40+ kohorta zahrnuje i část lidí s diabetem 2. typu. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4 lidí bez zařízení i se zařízením a buňky, ze kterých by šly dopočítat.",
+    sourceIds: ["uzis-nr-18-01"],
+    primaryKey: ["device", "start_years", "years_since_start", "age_band", "sex"],
+    fields: [
+      {
+        name: "device",
+        type: "string",
+        descriptionCs: "Zařízení (pump = inzulinová pumpa nebo sety, sensor = CGM nebo FGM)",
+      },
+      {
+        name: "start_years",
+        type: "string",
+        descriptionCs: "Roky první úhrady zařízení (např. 2019-2022)",
+      },
+      {
+        name: "years_since_start",
+        type: "integer",
+        unit: "years",
+        descriptionCs: "Kolikátý kalendářní rok po roce první úhrady (1, 2 nebo 3)",
+      },
+      {
+        name: "age_band",
+        type: "string",
+        descriptionCs: "Věkové pásmo v roce první úhrady, věk k 31. 12. (all, 0-19, 20-39, 40+)",
+      },
+      { name: "sex", type: "string", descriptionCs: "Pohlaví (all, male, female)" },
+      {
+        name: "suppression_flag",
+        type: "string",
+        descriptionCs: "Příznak ochrany malých buněk (< 5 SDC: none, partial)",
+      },
+      {
+        name: "followed_patients",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs:
+          "Lidé s první úhradou v daných letech, kteří mají záznam v registru ve všech třech následujících letech",
+      },
+      {
+        name: "without_device",
+        type: "integer",
+        nullable: true,
+        unit: "unique_patients",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Z nich lidé bez úhrady téhož zařízení v daném roce",
+      },
+      {
+        name: "pct_without_device",
+        type: "number",
+        nullable: true,
+        unit: "%",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Podíl lidí bez úhrady zařízení (%, jmenovatel followed_patients)",
+      },
+      {
+        name: "pct_without_device_ci_low",
+        type: "number",
+        nullable: true,
+        unit: "%",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Dolní mez 95% Wilsonova intervalu podílu (%)",
+      },
+      {
+        name: "pct_without_device_ci_high",
+        type: "number",
+        nullable: true,
+        unit: "%",
+        missingSemantics: "sdc_under_5",
+        descriptionCs: "Horní mez 95% Wilsonova intervalu podílu (%)",
       },
     ],
   },

@@ -326,6 +326,11 @@
   ],
   "withoutChart": [
     {
+      "resource": "t1d-ndr-device-persistence",
+      "status": "planned",
+      "reason": "Podíl lidí bez úhrady po 1, 2 a 3 letech podle věku. Graf musí ukázat, že rok bez úhrady není ukončení."
+    },
+    {
       "resource": "vzp-diabetes-devices",
       "status": "page",
       "page": "pomucky.html",

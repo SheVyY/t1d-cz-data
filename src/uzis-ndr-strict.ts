@@ -146,6 +146,15 @@ export class StrictInsulinOnlyAccumulator {
     }
   }
 
+  /** Whether the whole history of the person fits the strict rule; valid once all rows are read. */
+  hasStrictHistory(pid: number): boolean {
+    return isStrictHistory(
+      this.firstYear[pid] ?? 0,
+      this.firstInsulinYear[pid] ?? 0,
+      this.everNonInsulin[pid] === 1
+    );
+  }
+
   /** Suppressed rows of `t1d-ndr-strict-insulin-only`. */
   finalize(): NdrStrictInsulinOnlyRow[] {
     return finalizeStrictInsulinOnlyRows(this.rawRows());
@@ -160,12 +169,7 @@ export class StrictInsulinOnlyAccumulator {
       for (let pid = 1; pid < codes.length; pid++) {
         const code = codes[pid]!;
         if (code === 0) continue;
-        const strictHistory = isStrictHistory(
-          this.firstYear[pid]!,
-          this.firstInsulinYear[pid]!,
-          this.everNonInsulin[pid] === 1
-        );
-        if (strictHistory) strict[code - 1] = strict[code - 1]! + 1;
+        if (this.hasStrictHistory(pid)) strict[code - 1] = strict[code - 1]! + 1;
       }
       const insulinOnly = this.insulinOnly.get(year) ?? new Int32Array(STRATA);
       const allDm = this.allDm.get(year)!;

@@ -102,6 +102,7 @@ export type BuildExportPayload = {
     onsetByAge: TableRow[];
     strictInsulinOnly: TableRow[];
     adjunctTherapy: TableRow[];
+    devicePersistence: TableRow[];
     youthOnsetByYear: TableRow[];
     trendsBySex: TableRow[];
     byRegionSex: TableRow[];

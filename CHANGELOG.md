@@ -8,6 +8,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **Kdo je po 1 až 3 letech bez hrazené pumpy nebo senzoru (Issue #3):** tabulka `t1d-ndr-device-persistence` z `NR-18-01` podle věku a pohlaví. Rok bez úhrady neznamená ukončení, tabulka i její popis to říkají výslovně.
 - **Dva nové grafy (Issue #61):** poměr úmrtnosti (SMR) podle věku a pohlaví za rok 2025 s 95% intervaly a hospitalizace `E10` podle věku a typu přijetí za rok 2024. Čísla ve specifikacích i v textech obou stránek přepočítávají z tabulek `tests/web/mortality-smr-facts.test.ts` a `tests/web/hospitalizations-by-age-facts.test.ts`.
 - **Nezávislý přepočet každého čísla:** `pnpm audit:cells` přepočítá všech 48 tabulek ze surových souborů v Pythonu a DuckDB. Sloupec nebo zdrojový řádek, který nikdo nekontroluje, je chyba. `--self-test` pokazí hodnotu v každém sloupci a ověří, že to kontrola pozná. `pnpm ops:cz` bez ní datové PR neotevře.
 - **Obnova dat z české sítě se nezastaví na textech:** nový číselník VZP, nové čtvrtletí nebo změna počtu pracovišť už běh `pnpm ops:cz` nezastaví. Rozdíl v ručně psaných číslech otevře koncept PR. Běh pozná i upravený commit člověka, při výpadku jiného zdroje použije ověřené soubory a do veřejných úkolů nepíše cestu k domovské složce. Tlačítko `force_refresh` na GitHubu zmizelo, bez ÚZIS nic nepřepočítalo.

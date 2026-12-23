@@ -100,6 +100,8 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
   facility_type: "Official healthcare facility type from UZIS NRPZS (ZZ_druh_nazev).",
   female_cases:
     "Hospitalization episodes among women (pohlavi = 2; empty when suppressed under < 5 SDC).",
+  followed_patients:
+    "People first reimbursed in the given years who have a register record in all three following years (empty when suppressed under < 5 SDC).",
   form: "Dispensed rescue glucagon formulation from SUKL DLP: injection or nasal.",
   group_code: "Main VZP CR medical device group code (05 = diabetes devices).",
   has_registered_paediatric_specialty:
@@ -266,6 +268,12 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
   pct_sglt2: "Share of the baseline insulin-only cohort receiving an add-on SGLT2 inhibitor (%).",
   pct_surgery:
     "Share of hospitalization episodes involving a surgical procedure (%; null when suppressed or when total_cases is zero).",
+  pct_without_device:
+    "Share of followed people with no reimbursement of the same device in that year (%, denominator followed_patients; empty when suppressed under < 5 SDC).",
+  pct_without_device_ci_high:
+    "Upper bound of the 95% Wilson interval of the share without the device (%).",
+  pct_without_device_ci_low:
+    "Lower bound of the 95% Wilson interval of the share without the device (%).",
   pediatric_unit_days:
     "Intensive-care bed days spent in pediatric ICU, neonatal ICU, and pediatric ARO units combined (empty when suppressed under < 5 SDC).",
   period: "Calendar quarter formatted as YYYY-Q# (for example 2026-Q2).",
@@ -364,6 +372,7 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
   specialty_name_en: "English display name of the contracted medical specialty.",
   standard_days:
     "Inpatient bed days spent on standard (non-ICU) hospital wards (empty when suppressed under < 5 SDC).",
+  start_years: "Calendar years of the first reimbursed device (for example 2019-2022).",
   street:
     "Street name and building number of the registered care site from UZIS NRPZS (ZZ_ulice + ZZ_cislo_domovni_orientacni).",
   subcode_label_cs: "Czech description of the 4-character ICD-10 diagnosis subcode.",
@@ -459,8 +468,11 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
     "Patients receiving an add-on SGLT2 inhibitor (A10BK*, A10BD15/16/20/23, or pre-2017 A10BX09/11/12; empty when suppressed under < 5 SDC).",
   with_surgery_cases:
     "Hospitalization episodes involving a surgical procedure (operace > 0; note 2020 to 2021 coding break when diabetic foot syndrome U69.74 became eligible as a primary diagnosis under Czech DRG Coding Rules v03 rule 4.22.2.4).",
+  without_device:
+    "Followed people with no reimbursement of the same device in that calendar year (empty when suppressed under < 5 SDC).",
   year: "Calendar year.",
   year_month: "Calendar month formatted as YYYY-MM.",
+  years_since_start: "Calendar years since the year of the first reimbursed device (1, 2 or 3).",
   young_adult_20_39_cases:
     "Acute hospitalization episodes for patients aged 20 to 39 years (empty when suppressed under < 5 SDC).",
   young_adult_20_39_mean_intensive_days:

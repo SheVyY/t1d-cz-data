@@ -1,0 +1,241 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-ndr-device-persistence.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": [
+    {
+      "@value": "ÚZIS NDR NR-18-01: Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě, podle věku a pohlaví (začátek 2013–2022)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NDR NR-18-01: People Without a Reimbursed Pump or Sensor 1 to 3 Years After the First One, by Age and Sex (Start 2013–2022)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Kolik lidí z přísné kohorty jen na inzulinu nemělo 1, 2 a 3 kalendářní roky po první hrazené inzulinové pumpě nebo senzoru (CGM či FGM) v daném roce vykázanou žádnou úhradu téhož zařízení. Členění podle věku v roce první úhrady (0–19, 20–39, 40+) a pohlaví, s 95% Wilsonovým intervalem. Registr zná jen to, zda pojišťovna v kalendářním roce zařízení nebo příslušenství zaplatila. ROK BEZ ÚHRADY NENÍ DŮKAZ UKONČENÍ: část lidí má v dalším roce úhradu znovu, někdo si zařízení platí sám nebo používá zásoby. Důvod registr neuvádí. První úhrada je první rok s příznakem od roku 2010; u pump se proto počítá až začátek od roku 2013, u senzorů od roku 2019, protože dřív byly hrazené jen výjimečně. CGM a FGM se počítají jako jeden senzor, přechod mezi nimi není mezera. Do jmenovatele followed_patients patří jen lidé se známým věkem a pohlavím, v roce první úhrady jen na inzulinu, s celou historií podle přísné kohorty a se záznamem v registru ve všech třech následujících letech. Zemřelí a lidé, kteří z registru zmizeli, v tabulce nejsou, takže jmenovatel je pro všechny tři roky stejný. Období u pump nesrovnávejte jako důkaz účinku jedné příčiny: mezi nimi se změnila zařízení i podmínky úhrady. Ve věku 40+ kohorta zahrnuje i část lidí s diabetem 2. typu. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4 lidí bez zařízení i se zařízením a buňky, ze kterých by šly dopočítat.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Share of the strict insulin-only NDR cohort with no reimbursement of the same device 1, 2 and 3 calendar years after the first reimbursed insulin pump or glucose sensor (CGM or FGM), by age in the first year (0-19, 20-39, 40+) and sex, with 95% Wilson intervals. A year without reimbursement is a gap, not proof of stopping, because some people return; protected under < 5 SDC.",
+      "@language": "en"
+    }
+  ],
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "dc:rights": "Primární data ÚZIS NR-18-01 (Benešová K. a kol., ISSN 2695-0340) (v NKOD pod CC BY 4.0) i přidaná kompilace a schémata pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-15T14:14:31.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "device",
+      "start_years",
+      "years_since_start",
+      "age_band",
+      "sex"
+    ],
+    "columns": [
+      {
+        "name": "device",
+        "titles": "device",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Zařízení (pump = inzulinová pumpa nebo sety, sensor = CGM nebo FGM)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Device: pump (insulin pump or its supplies) or sensor (CGM or FGM).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "start_years",
+        "titles": "start_years",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Roky první úhrady zařízení (např. 2019-2022)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar years of the first reimbursed device (for example 2019-2022).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "years_since_start",
+        "titles": "years_since_start",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Kolikátý kalendářní rok po roce první úhrady (1, 2 nebo 3)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar years since the year of the first reimbursed device (1, 2 or 3).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "age_band",
+        "titles": "age_band",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Věkové pásmo v roce první úhrady, věk k 31. 12. (all, 0-19, 20-39, 40+)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Age band on December 31 of the first reimbursed year: all, 0-19, 20-39, or 40+.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "sex",
+        "titles": "sex",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Pohlaví (all, male, female)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Sex stratum: all, male, or female.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "suppression_flag",
+        "titles": "suppression_flag",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Příznak ochrany malých buněk (< 5 SDC: none, partial)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Small-cell statistical disclosure control (< 5 SDC) flag: none or partial (count and share without the device suppressed).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "followed_patients",
+        "titles": "followed_patients",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Lidé s první úhradou v daných letech, kteří mají záznam v registru ve všech třech následujících letech",
+            "@language": "cs"
+          },
+          {
+            "@value": "People first reimbursed in the given years who have a register record in all three following years (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "without_device",
+        "titles": "without_device",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Z nich lidé bez úhrady téhož zařízení v daném roce",
+            "@language": "cs"
+          },
+          {
+            "@value": "Followed people with no reimbursement of the same device in that calendar year (empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "pct_without_device",
+        "titles": "pct_without_device",
+        "datatype": "number",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Podíl lidí bez úhrady zařízení (%, jmenovatel followed_patients)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of followed people with no reimbursement of the same device in that year (%, denominator followed_patients; empty when suppressed under < 5 SDC).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "pct_without_device_ci_low",
+        "titles": "pct_without_device_ci_low",
+        "datatype": "number",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Dolní mez 95% Wilsonova intervalu podílu (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Lower bound of the 95% Wilson interval of the share without the device (%).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "pct_without_device_ci_high",
+        "titles": "pct_without_device_ci_high",
+        "datatype": "number",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Horní mez 95% Wilsonova intervalu podílu (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Upper bound of the 95% Wilson interval of the share without the device (%).",
+            "@language": "en"
+          }
+        ]
+      }
+    ]
+  }
+}

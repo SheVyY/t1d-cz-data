@@ -173,6 +173,12 @@ export const DATASET_COLUMN_EN: Readonly<Record<string, Readonly<Record<string, 
       "Number of prior calendar years of medication history in UZIS NR-18-01 before year Y (>= 5 from 2015 onwards).",
     year: "Observed calendar year (2015 to 2025).",
   },
+  "t1d-ndr-device-persistence": {
+    age_band: "Age band on December 31 of the first reimbursed year: all, 0-19, 20-39, or 40+.",
+    device: "Device: pump (insulin pump or its supplies) or sensor (CGM or FGM).",
+    suppression_flag:
+      "Small-cell statistical disclosure control (< 5 SDC) flag: none or partial (count and share without the device suppressed).",
+  },
   "t1d-ndr-strict-insulin-only": {
     age_band: "Age band on December 31: all, 0-19, 20-39, 40-59, or 60+.",
     patients:

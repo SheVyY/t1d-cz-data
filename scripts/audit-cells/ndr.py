@@ -1,5 +1,7 @@
 """National Diabetes Register (NR-18-01): all cohort, age, onset, transition and therapy tables."""
 
+from stats import wilson
+
 ATC = "regexp_matches(atc,'(^|,) *({})')"
 # WHO classes, with the codes used before 2017 and the fixed combinations.
 # A10BD combinations hold metformin except these; the pipeline treats only 09 so, the others do not
@@ -172,7 +174,33 @@ def therapy_and_transition(a):
       join b on b.ea=m.ea and b.sex=s.sex group by all""")
 
 
+def persistence(a):
+    """People without a reimbursed device 1 to 3 years after the first one, all three years observed."""
+    name = "t1d-ndr-device-persistence"
+    last = a.con.execute("select max(y)-3 from n").fetchone()[0]
+    parts = []
+    for device, flag, since, until in (("pump", "pump", 2013, 2018), ("pump", "pump", 2019, last),
+                                       ("sensor", "cgm or fgm", 2019, last)):
+        parts.append(f"""select '{device}' device,'{since}-{until}' start_years,k years_since_start,n.sx,n.a0,n.a1,
+          not ({flag.replace('cgm', 'z.cgm').replace('fgm', 'z.fgm').replace('pump', 'z.pump')}) gone
+          from (select pid,min(y) y from n where pid>0 and ({flag}) group by pid) f join n using(pid,y)
+          join hist using(pid) cross join (values (1),(2),(3)) t(k) join n z on z.pid=n.pid and z.y=n.y+k
+          where n.io and n.sx in(1,2) and n.a1 is not null and fi-fy<=1 and fo is null and n.y between {since} and {until}
+          and (select count(distinct o.y) from n o where o.pid=n.pid and o.y between n.y+1 and n.y+3)=3""")
+    a.con.execute("create or replace temp table starts as " + " union all ".join(parts))
+    a.query(name, ["device", "start_years", "years_since_start", "age_band", "sex"], f"""select device,start_years,
+      years_since_start,age_band,sex,count(*) followed_patients,count(*) filter(gone) without_device,
+      100.0*count(*) filter(gone)/count(*) pct_without_device
+      from starts n join {bands(a, name)} {IN_BAND} {SEX} group by all""")
+    for i, r in enumerate(a.rows(name)):
+        if r["without_device"] is None:
+            continue
+        for end, value in zip(("low", "high"), wilson(r["without_device"], r["followed_patients"])):
+            a.cell(name, f"pct_without_device_ci_{end}", i, r[f"pct_without_device_ci_{end}"], value)
+
+
 def run(a):
     prevalence(a)
     onset(a)
     therapy_and_transition(a)
+    persistence(a)

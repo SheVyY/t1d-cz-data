@@ -2,13 +2,13 @@
   "generatedAt": "2026-12-15T14:14:31.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
-    "datasetsCount": 48,
+    "datasetsCount": 49,
     "excelOverviewSheets": 20,
     "excelOverviewKb": 284,
-    "excelFullSheets": 51,
+    "excelFullSheets": 52,
     "chartsCount": 30,
     "svgCount": 60,
-    "sha256FilesCount": 255,
+    "sha256FilesCount": 260,
     "uzisOpenDatasets": 14,
     "uzisRegisters": 5,
     "sourceRowsByCounter": {
@@ -325,6 +325,21 @@
       "sourceIds": [
         "uzis-nr-18-01",
         "csu-oby04bcr"
+      ]
+    },
+    {
+      "name": "t1d-ndr-device-persistence",
+      "section": "1",
+      "excelSheetName": "1.19 Roky bez úhrady",
+      "titleCs": "ÚZIS NDR NR-18-01: Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě, podle věku a pohlaví (začátek 2013–2022)",
+      "titleEn": "UZIS NDR NR-18-01: People Without a Reimbursed Pump or Sensor 1 to 3 Years After the First One, by Age and Sex (Start 2013–2022)",
+      "descriptionEn": "Share of the strict insulin-only NDR cohort with no reimbursement of the same device 1, 2 and 3 calendar years after the first reimbursed insulin pump or glucose sensor (CGM or FGM), by age in the first year (0-19, 20-39, 40+) and sex, with 95% Wilson intervals. A year without reimbursement is a gap, not proof of stopping, because some people return; protected under < 5 SDC.",
+      "rowCount": 108,
+      "timeRange": "aktuální stav",
+      "timeRangeEn": "current snapshot",
+      "sdcModeCs": "Vlastní agregace (< 5 SDC)",
+      "sourceIds": [
+        "uzis-nr-18-01"
       ]
     },
     {
