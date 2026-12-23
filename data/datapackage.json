@@ -3,8 +3,8 @@
   "name": "t1d-cz-data",
   "title": "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
   "title_en": "Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR, and SUKL)",
-  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (47 ze 48 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
-  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (47 of the 48 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
+  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (48 ze 49 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (48 of the 49 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
   "version": "1.0.0",
   "created": "2026-12-15T14:14:31.000Z",
   "snapshot_date": "2026-12-15",
@@ -4289,6 +4289,150 @@
             "type": "number",
             "description": "Horní mez 95% Byarova Poissonova intervalu spolehlivosti pro SMR",
             "description_en": "Upper bound of the 95% Byar Poisson confidence interval for SMR."
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d-ndr-device-persistence",
+      "type": "table",
+      "path": "processed/t1d-ndr-device-persistence.csv",
+      "title": "ÚZIS NDR NR-18-01: Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě, podle věku a pohlaví (začátek 2013–2022)",
+      "title_en": "UZIS NDR NR-18-01: People Without a Reimbursed Pump or Sensor 1 to 3 Years After the First One, by Age and Sex (Start 2013–2022)",
+      "description": "Kolik lidí z přísné kohorty jen na inzulinu nemělo 1, 2 a 3 kalendářní roky po první hrazené inzulinové pumpě nebo senzoru (CGM či FGM) v daném roce vykázanou žádnou úhradu téhož zařízení. Členění podle věku v roce první úhrady (0–19, 20–39, 40+) a pohlaví, s 95% Wilsonovým intervalem. Registr zná jen to, zda pojišťovna v kalendářním roce zařízení nebo příslušenství zaplatila. ROK BEZ ÚHRADY NENÍ DŮKAZ UKONČENÍ: část lidí má v dalším roce úhradu znovu, někdo si zařízení platí sám nebo používá zásoby. Důvod registr neuvádí. První úhrada je první rok s příznakem od roku 2010; u pump se proto počítá až začátek od roku 2013, u senzorů od roku 2019, protože dřív byly hrazené jen výjimečně. CGM a FGM se počítají jako jeden senzor, přechod mezi nimi není mezera. Do jmenovatele followed_patients patří jen lidé se známým věkem a pohlavím, v roce první úhrady jen na inzulinu, s celou historií podle přísné kohorty a se záznamem v registru ve všech třech následujících letech. Zemřelí a lidé, kteří z registru zmizeli, v tabulce nejsou, takže jmenovatel je pro všechny tři roky stejný. Období u pump nesrovnávejte jako důkaz účinku jedné příčiny: mezi nimi se změnila zařízení i podmínky úhrady. Ve věku 40+ kohorta zahrnuje i část lidí s diabetem 2. typu. OCHRANA SOUKROMÍ (< 5 SDC): skrývá počty 1–4 lidí bez zařízení i se zařízením a buňky, ze kterých by šly dopočítat.",
+      "description_en": "Share of the strict insulin-only NDR cohort with no reimbursement of the same device 1, 2 and 3 calendar years after the first reimbursed insulin pump or glucose sensor (CGM or FGM), by age in the first year (0-19, 20-39, 40+) and sex, with 95% Wilson intervals. A year without reimbursement is a gap, not proof of stopping, because some people return; protected under < 5 SDC.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 6154,
+      "rowCount": 108,
+      "hash": "sha256:0f9c0c5272b11ccf46c07ba099b1101b80e10bca50b2bf3a41fd6208710aea00",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "CC BY 4.0 (includes UZIS NR-18-01 by Benešová K. et al., ISSN 2695-0340; see data/LICENSE.md)",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ÚZIS NDR NR-18-01: Národní diabetologický registr (Epidemiologie diabetes mellitus, 2010–2025) (Benešová K. a kol., Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), ISSN 2695-0340, CC BY 4.0)",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-ndr-device-persistence.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-device-persistence.parquet",
+          "bytes": 5664,
+          "hash": "sha256:66d1a68869e8e11cccbe3c254083138706646443aebf44283b92a3e81ae61876"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-ndr-device-persistence.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.json",
+          "bytes": 39256,
+          "hash": "sha256:b9804aa573e49a723af8ab524777882205f6e2d0aea22e1e5943906671d6d1a4"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "device",
+          "start_years",
+          "years_since_start",
+          "age_band",
+          "sex"
+        ],
+        "fields": [
+          {
+            "name": "device",
+            "type": "string",
+            "description": "Zařízení (pump = inzulinová pumpa nebo sety, sensor = CGM nebo FGM)",
+            "description_en": "Device: pump (insulin pump or its supplies) or sensor (CGM or FGM).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "start_years",
+            "type": "string",
+            "description": "Roky první úhrady zařízení (např. 2019-2022)",
+            "description_en": "Calendar years of the first reimbursed device (for example 2019-2022).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "years_since_start",
+            "type": "integer",
+            "description": "Kolikátý kalendářní rok po roce první úhrady (1, 2 nebo 3)",
+            "description_en": "Calendar years since the year of the first reimbursed device (1, 2 or 3).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "age_band",
+            "type": "string",
+            "description": "Věkové pásmo v roce první úhrady, věk k 31. 12. (all, 0-19, 20-39, 40+)",
+            "description_en": "Age band on December 31 of the first reimbursed year: all, 0-19, 20-39, or 40+.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "Pohlaví (all, male, female)",
+            "description_en": "Sex stratum: all, male, or female.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "suppression_flag",
+            "type": "string",
+            "description": "Příznak ochrany malých buněk (< 5 SDC: none, partial)",
+            "description_en": "Small-cell statistical disclosure control (< 5 SDC) flag: none or partial (count and share without the device suppressed).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "followed_patients",
+            "type": "integer",
+            "description": "Lidé s první úhradou v daných letech, kteří mají záznam v registru ve všech třech následujících letech",
+            "description_en": "People first reimbursed in the given years who have a register record in all three following years (empty when suppressed under < 5 SDC)."
+          },
+          {
+            "name": "without_device",
+            "type": "integer",
+            "description": "Z nich lidé bez úhrady téhož zařízení v daném roce",
+            "description_en": "Followed people with no reimbursement of the same device in that calendar year (empty when suppressed under < 5 SDC)."
+          },
+          {
+            "name": "pct_without_device",
+            "type": "number",
+            "description": "Podíl lidí bez úhrady zařízení (%, jmenovatel followed_patients)",
+            "description_en": "Share of followed people with no reimbursement of the same device in that year (%, denominator followed_patients; empty when suppressed under < 5 SDC)."
+          },
+          {
+            "name": "pct_without_device_ci_low",
+            "type": "number",
+            "description": "Dolní mez 95% Wilsonova intervalu podílu (%)",
+            "description_en": "Lower bound of the 95% Wilson interval of the share without the device (%)."
+          },
+          {
+            "name": "pct_without_device_ci_high",
+            "type": "number",
+            "description": "Horní mez 95% Wilsonova intervalu podílu (%)",
+            "description_en": "Upper bound of the 95% Wilson interval of the share without the device (%)."
           }
         ]
       }

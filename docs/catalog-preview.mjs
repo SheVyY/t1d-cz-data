@@ -489,6 +489,10 @@ const TABLE_KEYWORDS = new Map([
   ],
   ["t1d-ndr-strict-insulin-only", "prisna kohorta strict insulin only odhad estimate t1d"],
   ["t1d-ndr-adjunct-therapy", "pridatna adjunct metformin sglt2 glp1 ozempic non insulin"],
+  [
+    "t1d-ndr-device-persistence",
+    "pumpa senzor ukonceni preruseni prestali vydrz persistence discontinuation stop pump sensor cgm fgm",
+  ],
   ["t1d-ndr-mortality-smr", "umrtnost umrti mortality deaths smr"],
   [
     "t1d-clinics-by-region",

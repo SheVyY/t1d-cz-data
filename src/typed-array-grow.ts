@@ -17,3 +17,10 @@ export function grownU16(arr: Uint16Array, pid: number, step = GROW_STEP): Uint1
   next.set(arr);
   return next;
 }
+
+/** Same as `grownU8` for 32-bit slots (one bit per calendar year). */
+export function grownU32(arr: Uint32Array, pid: number, step = GROW_STEP): Uint32Array {
+  const next = new Uint32Array(Math.ceil((pid + 1) / step) * step);
+  next.set(arr);
+  return next;
+}

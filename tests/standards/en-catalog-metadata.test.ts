@@ -23,8 +23,8 @@ function stripCodeIdentifiers(text: string): string {
   return text.replace(/\b[a-z0-9]+_[a-z0-9_]+\b/g, "");
 }
 
-test("all 48 DATASET_SCHEMAS carry clean US English titleEn and descriptionEn", () => {
-  assert.equal(DATASET_SCHEMAS.length, 48);
+test("all 49 DATASET_SCHEMAS carry clean US English titleEn and descriptionEn", () => {
+  assert.equal(DATASET_SCHEMAS.length, 49);
   for (const spec of DATASET_SCHEMAS) {
     assert.ok(spec.titleEn.trim().length > 10, spec.name + ": missing titleEn");
     assert.ok(spec.descriptionEn.trim().length > 40, spec.name + ": missing descriptionEn");

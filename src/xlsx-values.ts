@@ -82,6 +82,7 @@ export const EXCEL_VALUE_LABELS_CS: Record<string, Record<string, string>> = {
     paediatrics: "Dětské lékařství",
     other: "Ostatní",
   },
+  persistence_device: { pump: "Pumpa", sensor: "Senzor" },
   devices_monthly_scope: {
     all_diagnoses_nr0430: "Všechny diagnózy",
     e10_nr0468: "Jen diagnóza E10",
@@ -96,6 +97,7 @@ export const EXCEL_VALUE_LABELS_CS: Record<string, Record<string, string>> = {
 const FIELD_VOCABULARY: Record<string, string> = {
   category: "device_category",
   device_category: "device_category",
+  device: "persistence_device",
   insulin_group: "insulin_group",
   product_class: "insulin_product_class",
   cohort: "ndr_cohort",

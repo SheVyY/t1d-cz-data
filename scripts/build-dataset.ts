@@ -24,6 +24,7 @@ import {
   InsulinProductAgeRowSchema,
   NdrAgeSexTechRowSchema,
   NdrDistrictRowSchema,
+  NdrDevicePersistenceRowSchema,
   NdrStrictInsulinOnlyRowSchema,
   NdrTransitionCohortRowSchema,
   NdrTransitionRowSchema,
@@ -152,6 +153,7 @@ async function main() {
     for (const r of ndr.byAgeSexTech) NdrAgeSexTechRowSchema.parse(r);
     for (const r of ndr.youthOnsetByYear) NdrYouthOnsetRowSchema.parse(r);
     for (const r of ndr.strictInsulinOnly) NdrStrictInsulinOnlyRowSchema.parse(r);
+    for (const r of ndr.devicePersistence) NdrDevicePersistenceRowSchema.parse(r);
     assertSexSplitContracts(ndr);
     const a = ndr.sexAudit;
     // Why fail: a small count the older tables already fix needs a fix there, not a note in a log.

@@ -319,6 +319,11 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
         ndr.adjunctTherapy,
       ],
       [
+        "t1d-ndr-device-persistence",
+        "Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě podle věku a pohlaví (NR-18-01, přísná kohorta jen na inzulinu). Rok bez úhrady není důkaz ukončení, část lidí se k zařízení vrací. Ochrana malých buněk (< 5).",
+        ndr.devicePersistence,
+      ],
+      [
         "t1d-ndr-trends-by-sex",
         "Tabulka t1d-ndr-trends rozdělená na ženy a muže (NR-18-01, 2010–2025). Řádky sex = all se shodují s t1d-ndr-trends; skryté jsou malé buňky (< 5), jejich doplňky a vše, co by šlo dopočítat z jiných tabulek NDR.",
         ndr.trendsBySex,

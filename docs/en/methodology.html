@@ -88,7 +88,7 @@
         "@type": "DataCatalog",
         "@id": "https://data.sjednickou.cz/docs/en/methodology.html#catalog",
         "name": "t1d-cz-data: Czech Type 1 Diabetes Open Data Catalog",
-        "description": "Catalog of 48 processed open datasets on type 1 diabetes (ICD-10 E10) in Czechia from official UZIS CR, CZSO, VZP CR, and SUKL registers, exposed via DCAT-AP-CZ, HealthDCAT-AP, and Frictionless Data Package.",
+        "description": "Catalog of 49 processed open datasets on type 1 diabetes (ICD-10 E10) in Czechia from official UZIS CR, CZSO, VZP CR, and SUKL registers, exposed via DCAT-AP-CZ, HealthDCAT-AP, and Frictionless Data Package.",
         "url": "https://data.sjednickou.cz/docs/en/methodology.html",
         "inLanguage": ["en", "cs"],
         "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -746,6 +746,31 @@
                 "@type": "DataDownload",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.json"
+              }
+            ]
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://data.sjednickou.cz/data/dcat/t1d-ndr-device-persistence.jsonld",
+            "identifier": "t1d-ndr-device-persistence",
+            "name": "UZIS NDR NR-18-01: People Without a Reimbursed Pump or Sensor 1 to 3 Years After the First One, by Age and Sex (Start 2013–2022)",
+            "url": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-ndr-device-persistence",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/vnd.apache.parquet",
+                "contentUrl": "https://data.sjednickou.cz/data/parquet/t1d-ndr-device-persistence.parquet"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.json"
               }
             ]
           },
@@ -1467,7 +1492,7 @@
           <button type="button" class="btn-secondary" data-cite-modal-open>Cite dataset</button>
         </div>
         <nav class="subpage-jump-nav" aria-label="Methodology page sections">
-          <a href="#katalog-dat">48 tables</a>
+          <a href="#katalog-dat">49 tables</a>
           <a href="#github-archive">GitHub archive</a>
           <a href="#pravidla">Rules</a>
           <a href="#press">Press</a>
@@ -1482,9 +1507,9 @@
     <main id="main" class="wrap">
       <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
         <div id="data-catalog" class="catalog-head">
-          <h2 id="katalog-heading">Interactive catalog of all 48 tables</h2>
+          <h2 id="katalog-heading">Interactive catalog of all 49 tables</h2>
           <p class="section-intro">
-            Search all 48 published tables across 6 topic groups, preview the first rows in your
+            Search all 49 published tables across 6 topic groups, preview the first rows in your
             browser, open tables in Datasette Lite or DuckDB, and copy starter code (SQL, Python, R,
             curl) with APA 7 and BibTeX citations.
           </p>
@@ -1492,7 +1517,7 @@
         <div
           class="filter-bar catalog-filter-bar"
           role="search"
-          aria-label="Search all 48 published tables"
+          aria-label="Search all 49 published tables"
         >
           <label class="sr-only" for="catalog-search">Search tables by title or identifier</label>
           <input
@@ -2222,7 +2247,7 @@
       <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
         <h2 id="pro-analytiky-heading">Downloads, open-data standards &amp; SQL quickstart</h2>
         <p class="section-intro">
-          All 48 processed tables (from 118.63M source rows) ship in Excel, UTF-8 CSV, JSON, and
+          All 49 processed tables (from 118.63M source rows) ship in Excel, UTF-8 CSV, JSON, and
           Apache Parquet. Starter scripts for
           <a href="../../examples/duckdb_queries.sql"><code>DuckDB</code></a
           >, <a href="../../examples/analyze_python.py"><code>Python</code></a
@@ -2242,7 +2267,7 @@
             Excel Overview (20 sheets)
           </a>
           <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download>
-            Full Excel Workbook (51 sheets)
+            Full Excel Workbook (52 sheets)
           </a>
           <a
             class="dl-link"
@@ -2333,7 +2358,7 @@ ORDER BY age;</code></pre>
                 <div>
                   <strong>Open standards (Parquet, DCAT)</strong>
                   <p>
-                    48 tables published as CSV, JSON, Apache Parquet, and Excel (20 / 51 sheets),
+                    49 tables published as CSV, JSON, Apache Parquet, and Excel (20 / 52 sheets),
                     Frictionless v2, W3C CSVW, NKOD DCAT-AP-CZ, and 30 charts (60 SVGs).
                   </p>
                 </div>

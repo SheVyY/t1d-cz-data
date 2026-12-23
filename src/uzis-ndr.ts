@@ -16,6 +16,11 @@ import {
 import { attachWilsonConfidenceIntervals } from "./stats.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
 import { StrictMortalityAccumulator, type RawStrictMortalityAgeCell } from "./mortality-smr.ts";
+import {
+  DevicePersistenceAccumulator,
+  finalizePersistenceRows,
+  type NdrDevicePersistenceRow,
+} from "./uzis-ndr-persistence.ts";
 import { AdjunctTherapyAccumulator, type NdrAdjunctTherapyRow } from "./uzis-ndr-adjunct.ts";
 import {
   summarizeClosedTransitionCohorts,
@@ -271,6 +276,7 @@ export type NdrAggregate = {
   strictInsulinOnly: NdrStrictInsulinOnlyRow[];
   strictMortalityRaw: RawStrictMortalityAgeCell[];
   adjunctTherapy: NdrAdjunctTherapyRow[];
+  devicePersistence: NdrDevicePersistenceRow[];
   regionEspAgeCounts: Map<string, number[]>;
   trendsBySex: SexSplitTables["trendsBySex"];
   byRegionSex: SexSplitTables["byRegionSex"];
@@ -296,6 +302,7 @@ export function emptyNdrAggregate(): NdrAggregate {
     strictInsulinOnly: [],
     strictMortalityRaw: [],
     adjunctTherapy: [],
+    devicePersistence: [],
     regionEspAgeCounts: new Map<string, number[]>(),
     ...emptySexSplit(),
   };
@@ -330,6 +337,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<NdrAggregate> 
   const strictCohort = new StrictInsulinOnlyAccumulator();
   const strictMortality = new StrictMortalityAccumulator();
   const adjunctCohort = new AdjunctTherapyAccumulator();
+  const persistence = new DevicePersistenceAccumulator();
   // 18-band ESP 2013 age distribution per `(year, region_code)` for direct age standardization (#11).
   const regionEspAgeCounts = new Map<string, number[]>();
   const yearsSet = new Set<number>();
@@ -371,6 +379,7 @@ export async function aggregateUzisNdr(filePath: string): Promise<NdrAggregate> 
 
       const isYouth = ageRange !== null && ageRange.to <= 19;
       const isInsulinOnly = atc.hasInsulin && !atc.hasOralNonInsulin;
+      persistence.add(pid, year, ageRange, sexCode, isInsulinOnly, { pump, sensor: cgm || fgm });
       const isUnder40 = ageRange !== null && ageRange.to <= 39;
 
       const bumpDistrict = (cohort: "youth_0_19_insulin_only" | "insulin_only_all") => {
@@ -543,6 +552,9 @@ export async function aggregateUzisNdr(filePath: string): Promise<NdrAggregate> 
     strictInsulinOnly,
     strictMortalityRaw: strictMortality.rawAgeSexCells(sortedYears),
     adjunctTherapy: adjunctCohort.finalize(sortedYears),
+    devicePersistence: finalizePersistenceRows(
+      persistence.raw(sortedYears, (pid) => strictCohort.hasStrictHistory(pid))
+    ),
     regionEspAgeCounts,
     trendsBySex: sexSplit.trendsBySex,
     byRegionSex: sexSplit.byRegionSex,

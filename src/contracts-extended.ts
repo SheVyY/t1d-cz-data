@@ -263,6 +263,35 @@ export const DevicePrescribingSiteTypeRowSchema = z
   })
   .superRefine(checkPrescribingSuppression);
 
+/** `t1d-ndr-device-persistence`: people without a reimbursed device among those followed. */
+export const NdrDevicePersistenceRowSchema = z
+  .strictObject({
+    device: z.enum(["pump", "sensor"]),
+    start_years: z.string().regex(/^\d{4}-\d{4}$/),
+    years_since_start: z.number().int().min(1).max(3),
+    age_band: z.enum(["all", "0-19", "20-39", "40+"]),
+    sex: z.enum(["all", "male", "female"]),
+    suppression_flag: z.enum(["none", "partial"]),
+    followed_patients: safeNonSmallCount,
+    without_device: safeNonSmallCount,
+    pct_without_device: pctSchema.nullable(),
+    pct_without_device_ci_low: pctSchema.nullable(),
+    pct_without_device_ci_high: pctSchema.nullable(),
+  })
+  .superRefine((row, ctx) => {
+    const issue = (message: string) =>
+      ctx.addIssue({ code: "custom", message: `${row.device}/${row.start_years}: ${message}` });
+    const { followed_patients: all, without_device: part, pct_without_device: share } = row;
+    if (all !== null && part !== null) {
+      const rest = all - part;
+      if (rest < 0 || (rest > 0 && rest < 5)) issue("people with the device must be 0 or >= 5");
+    }
+    const hidden = part === null;
+    const shares = [share, row.pct_without_device_ci_low, row.pct_without_device_ci_high];
+    if (shares.some((v) => (v === null) !== hidden)) issue("share must be hidden with its count");
+    if (hidden !== (row.suppression_flag === "partial")) issue("suppression_flag does not match");
+  });
+
 /**
  * `t1d-ndr-strict-insulin-only`: three nested counts per `(year, age_band, sex)`. Guards the
  * nesting, differences 1-4 between published counts, the share and the opaque suppression flag.

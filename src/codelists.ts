@@ -345,6 +345,26 @@ export function buildCodelistRows(): {
       label_cs: label_cs!,
     })),
     ...[
+      ["all", "Všechny věky (t1d-ndr-device-persistence)"],
+      ["0-19", "Děti a dospívající 0–19 let (t1d-ndr-device-persistence)"],
+      ["20-39", "Dospělí 20–39 let (t1d-ndr-device-persistence)"],
+      ["40+", "Dospělí a senioři 40+ let (t1d-ndr-device-persistence)"],
+    ].map(([code, label_cs]) => ({
+      codelist: "age_band_ndr_persistence",
+      code: code!,
+      label_cs: label_cs!,
+    })),
+    {
+      codelist: "persistence_device",
+      code: "pump",
+      label_cs: "Inzulinová pumpa nebo příslušenství (DM_prostredky_IP)",
+    },
+    {
+      codelist: "persistence_device",
+      code: "sensor",
+      label_cs: "Senzor CGM nebo FGM (DM_prostredky_CGM, DM_prostredky_FGM)",
+    },
+    ...[
       ["all", "Všechny věky (t1d-ndr-mortality-smr)"],
       ["0-39", "Děti a mladí dospělí 0–39 let (t1d-ndr-mortality-smr)"],
       ["40-59", "Dospělí 40–59 let (t1d-ndr-mortality-smr)"],

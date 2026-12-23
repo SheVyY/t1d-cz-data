@@ -100,6 +100,8 @@ export const CODELIST_LABEL_CS: Record<string, string> = {
   nzis_age_group: "Věková skupina NZIS (NRHZS)",
   age_band_ndr: "Věkové pásmo NDR",
   age_band_ndr_strict: "Věkové pásmo NDR (přísná kohorta jen na inzulinu)",
+  age_band_ndr_persistence: "Věkové pásmo NDR v roce první úhrady (0–19, 20–39, 40+)",
+  persistence_device: "Zařízení (pumpa nebo senzor)",
   age_band_ndr_smr: "Věkové pásmo NDR pro SMR (0–39, 40–59, 60+)",
   hospital_type: "Typ zařízení akutní lůžkové péče",
   age_band_hosp: "Věkové pásmo hospitalizací",

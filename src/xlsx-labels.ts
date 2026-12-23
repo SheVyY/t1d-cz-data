@@ -177,6 +177,16 @@ export const FIELD_LABELS_CS: Record<string, string> = {
   pct_sglt2: "S SGLT2 (%)",
   pct_glp1: "S GLP-1 (%)",
 
+  // Years without a reimbursed device
+  device: "Zařízení",
+  start_years: "Roky první úhrady",
+  years_since_start: "Rok po první úhradě",
+  followed_patients: "Sledovaní lidé",
+  without_device: "Bez úhrady zařízení",
+  pct_without_device: "Bez úhrady (%)",
+  pct_without_device_ci_low: "Bez úhrady, dolní mez (%)",
+  pct_without_device_ci_high: "Bez úhrady, horní mez (%)",
+
   // Mortality and the strict cohort
   prior_history_years: "Let historie v registru",
   observed_deaths: "Zemřelí",

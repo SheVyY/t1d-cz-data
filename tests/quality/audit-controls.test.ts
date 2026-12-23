@@ -49,7 +49,7 @@ const DIRECT_CODELIST = Object.fromEntries(
     "age_group_code:nzis_age_group product_class:insulin_product_class atc:insulin_atc7 " +
     "specialty_group:e10_specialty_group document_type:document_type " +
     "facility_kind:clinic_facility_kind approval_flag:vzp_approval_flag " +
-    "pack_type:vzp_pack_type unit:vzp_unit hospital_type:hospital_type"
+    "pack_type:vzp_pack_type unit:vzp_unit hospital_type:hospital_type device:persistence_device"
   )
     .split(" ")
     .map((pair) => pair.split(":") as [string, string])
@@ -81,6 +81,7 @@ test("1. codelists.csv covers 100% of observed codified values across published 
     "t1d-ndr-mortality-smr": "age_band_ndr_smr",
     "t1d-ndr-strict-insulin-only": "age_band_ndr_strict",
     "t1d-ndr-adjunct-therapy": "age_band_ndr_strict",
+    "t1d-ndr-device-persistence": "age_band_ndr_persistence",
   };
   const one = (name: string, kind: "codes" | "labels" = "codes"): ColRule => ({
     allowed: use(name, kind),

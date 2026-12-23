@@ -49,6 +49,7 @@ export function buildSqliteTableMap(
     "t1d-ndr-onset-by-age": ndr.onsetByAge,
     "t1d-ndr-strict-insulin-only": ndr.strictInsulinOnly,
     "t1d-ndr-adjunct-therapy": ndr.adjunctTherapy,
+    "t1d-ndr-device-persistence": ndr.devicePersistence,
     "t1d-ndr-trends-by-sex": ndr.trendsBySex,
     "t1d-ndr-by-region-sex": ndr.byRegionSex,
     "t1d-ndr-onset-adoption-by-sex": ndr.youthOnsetBySex,
