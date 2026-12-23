@@ -21,6 +21,7 @@
     "diff:vzp": "node scripts/diff-vzp.ts",
     "export:standards": "node scripts/export-standards.ts",
     "render:charts": "node scripts/render-charts.ts",
+    "vendor:charts": "node scripts/vendor-charts.ts",
     "render:og": "node scripts/render-og.ts",
     "sync:docs": "node scripts/sync-docs.ts",
     "refresh": "node scripts/fetch-sources.ts && node scripts/build-dataset.ts && node scripts/generate-report.ts && node scripts/diff-vzp.ts && node scripts/export-standards.ts && node scripts/render-charts.ts && node scripts/sync-docs.ts && node scripts/render-og.ts && prettier --write . --log-level warn",
@@ -47,7 +48,7 @@
     "hyparquet-writer": "^0.18.9",
     "read-excel-file": "^9.3.28",
     "undici": "^8.14.1",
-    "write-excel-file": "^4.1.17",
+    "write-excel-file": "^4.1.21",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -57,6 +58,8 @@
     "prettier": "^3.10.3",
     "typescript": "^7.0.2",
     "vega": "^6.4.2",
+    "vega-embed": "7.4.0",
+    "vega-interpreter": "1.2.1",
     "vega-lite": "^6.5.0"
   }
 }

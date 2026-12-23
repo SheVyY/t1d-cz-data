@@ -1,0 +1,242 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "E10 hospitalizations by age and admission type (2024)",
+    "subtitle": [
+      "ÚZIS ČR, NRHOSP (NR-05-01) · Principal diagnosis E10 · Episodes, not people · CC BY 4.0",
+      "Number after each bar = share of emergency admissions · Counts, not risk by age"
+    ],
+    "anchor": "start"
+  },
+  "description": "Hospital episodes with principal diagnosis E10 in Czechia by age and admission type in 2024 (ÚZIS NRHOSP NR-05-01). In total 3,673 episodes, of which 1,725 emergency (47.0%), 1,325 planned and 623 other including transfers. The most episodes, 585, are at ages 10–14. The share of emergency admissions ranges from 35.6% at ages 10–14 to 65.7% at ages 20–24. Episode counts are neither numbers of people nor risk by age.",
+  "width": "container",
+  "height": 460,
+  "data": {
+    "url": "../../data/processed/t1d-hospitalizations-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "age_from": "number",
+        "total_cases": "number",
+        "urgent_cases": "number",
+        "planned_cases": "number",
+        "other_admission_cases": "number",
+        "urgent_share_pct": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.total_cases)"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year"
+    },
+    {
+      "calculate": "replace(datum.age_band, '-', '–')",
+      "as": "vek"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "fold": ["urgent_cases", "planned_cases", "other_admission_cases"],
+          "as": ["pole", "pripady"]
+        },
+        {
+          "calculate": "datum.pole === 'urgent_cases' ? 'Emergency' : datum.pole === 'planned_cases' ? 'Planned' : 'Other incl. transfers'",
+          "as": "prijeti"
+        },
+        {
+          "calculate": "datum.pole === 'urgent_cases' ? 0 : datum.pole === 'planned_cases' ? 1 : 2",
+          "as": "poradi"
+        }
+      ],
+      "mark": {
+        "type": "bar"
+      },
+      "encoding": {
+        "y": {
+          "field": "vek",
+          "type": "nominal",
+          "title": "Age band",
+          "sort": {
+            "field": "age_from",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelPadding": 6
+          }
+        },
+        "x": {
+          "field": "pripady",
+          "type": "quantitative",
+          "stack": "zero",
+          "title": "Number of episodes",
+          "scale": {
+            "domain": [0, 660]
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "order": {
+          "field": "poradi",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "prijeti",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Emergency", "Planned", "Other incl. transfers"],
+            "range": ["#b45309", "#0072b2", "#a8adb4"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 240
+          }
+        },
+        "tooltip": [
+          {
+            "field": "vek",
+            "type": "nominal",
+            "title": "Age band"
+          },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Episodes total",
+            "format": ",.0f"
+          },
+          {
+            "field": "urgent_cases",
+            "type": "quantitative",
+            "title": "Of which emergency",
+            "format": ",.0f"
+          },
+          {
+            "field": "planned_cases",
+            "type": "quantitative",
+            "title": "Of which planned",
+            "format": ",.0f"
+          },
+          {
+            "field": "other_admission_cases",
+            "type": "quantitative",
+            "title": "Of which other incl. transfers",
+            "format": ",.0f"
+          },
+          {
+            "field": "urgent_share_pct",
+            "type": "quantitative",
+            "title": "Emergency share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "datum.urgent_share_pct / 100",
+          "as": "share"
+        },
+        {
+          "calculate": "format(datum.share * 100, '.0f') + '%'",
+          "as": "podil_lbl"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 5,
+        "fontSize": 11,
+        "color": "#334155"
+      },
+      "encoding": {
+        "y": {
+          "field": "vek",
+          "type": "nominal",
+          "title": "Age band",
+          "sort": {
+            "field": "age_from",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelPadding": 6
+          }
+        },
+        "x": {
+          "field": "total_cases",
+          "type": "quantitative",
+          "scale": {
+            "domain": [0, 660]
+          }
+        },
+        "text": {
+          "field": "podil_lbl",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "vek",
+            "type": "nominal",
+            "title": "Age band"
+          },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Episodes total",
+            "format": ",.0f"
+          },
+          {
+            "field": "urgent_cases",
+            "type": "quantitative",
+            "title": "Of which emergency",
+            "format": ",.0f"
+          },
+          {
+            "field": "planned_cases",
+            "type": "quantitative",
+            "title": "Of which planned",
+            "format": ",.0f"
+          },
+          {
+            "field": "other_admission_cases",
+            "type": "quantitative",
+            "title": "Of which other incl. transfers",
+            "format": ",.0f"
+          },
+          {
+            "field": "urgent_share_pct",
+            "type": "quantitative",
+            "title": "Emergency share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}

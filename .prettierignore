@@ -9,4 +9,5 @@ data/datapackage.json
 data/catalog.dcat.jsonld
 data/SHA256SUMS
 docs/catalog-previews.json
+docs/vendor/
 visualizations/svg/

@@ -41,6 +41,8 @@ test("documentation, web UI, skills, and source code contain zero em-dashes, hyp
     .filter((e) => e.isFile() && e.name.endsWith(".md"))
     .map((e) => path.join(ROOT, e.name));
 
+  // Third-party licence texts in docs/vendor/ are reproduced verbatim, so our wording rules skip them.
+  const vendored = path.join(ROOT, "docs", "vendor") + path.sep;
   const targets = [
     ...rootMarkdown,
     ...(await collectFiles(
@@ -58,7 +60,7 @@ test("documentation, web UI, skills, and source code contain zero em-dashes, hyp
     path.join(ROOT, "data", "datapackage.json"),
     path.join(ROOT, "data", "catalog.dcat.jsonld"),
     ...(await collectFiles(path.join(ROOT, "data", "dcat"), new Set([".jsonld"]))),
-  ];
+  ].filter((file) => !file.startsWith(vendored));
 
   assert.ok(targets.length >= 25, `expected >= 25 audited files, got ${targets.length}`);
 

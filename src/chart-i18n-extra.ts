@@ -117,9 +117,37 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
     description:
       "Mean length of acute hospital stays with principal diagnosis E10 in Czechia by age (2011–2025, ÚZIS NRHZS NR-04-09), computed as bed days per episode. In total it fell from 9.9 days in 2011 to 4.7 days in 2025, and the number of episodes from 11,062 to 3,494. Ages 0–19 from 5.9 to 4.3 days, ages 20–39 from 6.0 to 4.3 days, ages 40–59 from 9.6 to 5.1 days and ages 60+ from 11.9 to 6.0 days.",
   },
+  "29-mortality-smr-by-age-2025.vl.json": {
+    text: "Mortality ratio (SMR) in type 1 diabetes by age (estimate, 2025)",
+    subtitle: [
+      "ÚZIS ČR, NDR (NR-18-01) + ČSÚ (OBY04BCR), strict cohort, n = 34,294 · CC BY 4.0",
+      "Deaths from all causes · 1 = same as people of the same age in all of Czechia",
+      "Line = 95% confidence interval · ages 60+ include some people with another type",
+    ],
+    description:
+      "All-cause standardized mortality ratio (SMR) of the strict insulin-only cohort (type 1 diabetes estimate from therapy history, ÚZIS NDR NR-18-01) against the Czech Statistical Office life tables in 2025, with 95% confidence intervals. A value of 1 means the same mortality as people of the same age and sex in all of Czechia. Overall 1.60 (1.48–1.72), that is 706 deaths against 442 expected. Women and men by age: 0–39 years 3.67 (1.34–7.99) and 2.35 (1.25–4.01), 40–59 years 4.92 (3.43–6.85) and 2.83 (2.19–3.58), 60+ years 1.42 (1.25–1.60) and 1.47 (1.31–1.64).",
+  },
+  "30-hospitalizations-by-age.vl.json": {
+    text: "E10 hospitalizations by age and admission type (2024)",
+    subtitle: [
+      "ÚZIS ČR, NRHOSP (NR-05-01) · Principal diagnosis E10 · Episodes, not people · CC BY 4.0",
+      "Number after each bar = share of emergency admissions · Counts, not risk by age",
+    ],
+    description:
+      "Hospital episodes with principal diagnosis E10 in Czechia by age and admission type in 2024 (ÚZIS NRHOSP NR-05-01). In total 3,673 episodes, of which 1,725 emergency (47.0%), 1,325 planned and 623 other including transfers. The most episodes, 585, are at ages 10–14. The share of emergency admissions ranges from 35.6% at ages 10–14 to 65.7% at ages 20–24. Episode counts are neither numbers of people nor risk by age.",
+  },
 };
 
 export const EXTRA_PHRASE_EN: Record<string, string> = {
+  // Chart 29
+  "0–39 let": "Ages 0–39",
+  "Poměr úmrtnosti (1 = stejně jako v celé ČR)": "Mortality ratio (1 = same as all of Czechia)",
+  "Poměr úmrtnosti (SMR)": "Mortality ratio (SMR)",
+  "95% interval od": "95% interval from",
+  "95% interval do": "95% interval to",
+  "Počet úmrtí": "Deaths",
+  "Očekávaná úmrtí": "Expected deaths",
+
   // Chart 17
   "13022 Cílená kontrola": "13022 Targeted visit",
   "13051 Cílená edukace": "13051 Individual education",
@@ -267,4 +295,11 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   // Chart 28
   "Průměrně dní na hospitalizaci": "Mean days per episode",
   "Počet hospitalizací": "Number of episodes",
+
+  // Chart 30
+  Neodkladná: "Emergency",
+  Plánovaná: "Planned",
+  "Ostatní vč. překladů": "Other incl. transfers",
+  "Z toho ostatních vč. překladů": "Of which other incl. transfers",
+  "Podíl neodkladných (%)": "Emergency share (%)",
 };

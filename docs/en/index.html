@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <title>t1d-cz-data: Open Data on Type 1 Diabetes in Czechia</title>
     <link rel="canonical" href="https://data.sjednickou.cz/docs/en/" />
@@ -67,7 +67,7 @@
     />
     <meta
       name="twitter:description"
-      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 28 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
+      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 30 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
     <meta
@@ -150,31 +150,23 @@
       }
     </script>
     <script
-      src="https://cdn.jsdelivr.net/npm/vega@6.4.2/build/vega.min.js"
+      src="../vendor/vega-6.4.2.min.js"
       integrity="sha384-0WD539jWvNZawBTWFMW3mp2MPRoW4WZaTU76MB80Q58cvQvBYLCe5Fe+qelH1jRD"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
       defer
     ></script>
     <script
-      src="https://cdn.jsdelivr.net/npm/vega-interpreter@1.2.1/build/vega-interpreter.min.js"
+      src="../vendor/vega-interpreter-1.2.1.min.js"
       integrity="sha384-4378an+z4dV5Q/Q5N11pn5Ciqbz3pQNJgStRyHWBwVQEIkV3q4vQEyda7OkUJoMQ"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
       defer
     ></script>
     <script
-      src="https://cdn.jsdelivr.net/npm/vega-lite@6.5.0/build/vega-lite.min.js"
+      src="../vendor/vega-lite-6.5.0.min.js"
       integrity="sha384-pV2l7nzmyxZh02knvUH7N8zvtyCYsYiGt+SsE/emG/dFiBI6G0YJZFZ2FzEX72P3"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
       defer
     ></script>
     <script
-      src="https://cdn.jsdelivr.net/npm/vega-embed@7.4.0/build/vega-embed.min.js"
+      src="../vendor/vega-embed-7.4.0.min.js"
       integrity="sha384-hiU6oY6F3PF7YveRvOwKIAv7+mSYoOwrAFmJrfrlAyNOwvhqFts9SMptMsznvGz8"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
       defer
     ></script>
     <script type="module" src="../app.js"></script>
@@ -303,7 +295,7 @@
           <p class="lead">
             How many people in Czechia live with type 1 diabetes, how many children have a
             reimbursed sensor and how much do people pay towards their devices? Answers from public
-            registers: 28 charts, 48 tables, a copay calculator and all 77 districts.
+            registers: 30 charts, 48 tables, a copay calculator and all 77 districts.
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Explore charts ↓</a>
@@ -485,7 +477,7 @@
               using the keyboard arrow keys.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 28 charts ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 30 charts ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Four-step overview briefing">
           <button
@@ -824,7 +816,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          All (28)
+          All (30)
         </button>
         <button
           type="button"
@@ -835,7 +827,7 @@
           tabindex="-1"
           data-chart-group="ndr"
         >
-          Sensors, Pumps &amp; Age (11)
+          Sensors, Pumps &amp; Age (12)
         </button>
         <button
           type="button"
@@ -857,7 +849,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizations &amp; DKA (7)
+          Hospitalizations &amp; DKA (8)
         </button>
         <button
           type="button"
@@ -2739,6 +2731,180 @@
           </article>
         </section>
 
+        <section id="sekce-umrtnost" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Mortality ratio (SMR) in type 1 diabetes by age (estimate, 2025)</h2>
+            <p class="chart-deck">
+              In 2025, 706 of the 34,294 people in the type 1 diabetes estimate died of any cause.
+              Among women and men of the same age in all of Czechia, 442 would be expected. The
+              ratio of the two (SMR) is 1.60, where 1 would mean the same mortality.
+            </p>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Whole estimate (2025)</span
+                ><span class="chart-stat-val">1.60</span
+                ><span class="chart-stat-label">95% interval 1.48–1.72</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Ages 0–39</span
+                ><span class="chart-stat-val">19 of 14,130</span
+                ><span class="chart-stat-label">people died, 7.2 expected</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Ages 40–59</span
+                ><span class="chart-stat-val">103 of 9,779</span
+                ><span class="chart-stat-label">people died, 31.2 expected</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: Mortality ratio in type 1 diabetes"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-29-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-29"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: Mortality ratio in type 1 diabetes"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-29-table" hidden></div>
+              <div class="chart-mount" id="vis-29">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/29-mortality-smr-by-age-2025.svg"
+                  width="768"
+                  height="482"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Mortality ratio (SMR) with 95% intervals for women and men in 3 age bands in 2025. It is closest to 1 at ages 60+, and the intervals are widest under 40."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                and ČSÚ OBY04BCR (2025)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/29-mortality-smr-by-age-2025.csv"
+                  download
+                  aria-label="Data for this chart (CSV): Mortality ratio in type 1 diabetes"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-29"
+                  data-png-name="29-mortality-smr-by-age-2025.png"
+                  aria-label="Download PNG: Mortality ratio in type 1 diabetes"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/29-mortality-smr-by-age-2025.svg"
+                  download
+                  aria-label="Download SVG: Mortality ratio in type 1 diabetes"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/29-mortality-smr-by-age-2025.vl.json"
+                  aria-label="Vega-Lite spec: Mortality ratio in type 1 diabetes"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/t1d-ndr-mortality-smr.csv"
+                  aria-label="CSV data: Mortality ratio in type 1 diabetes"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/t1d-ndr-mortality-smr.parquet"
+                  aria-label="Parquet data: Mortality ratio in type 1 diabetes"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: Mortality ratio in type 1 diabetes"
+                  data-cite="Chart: Mortality ratio (SMR) in type 1 diabetes by age (estimate, 2025), t1d-cz-data (derived from UZIS CR NR-18-01 and CZSO OBY04BCR, strict insulin-only cohort, n = 34,294), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>What the ratio means and where it can be wrong</summary>
+              <div class="method-note-body">
+                <p>
+                  <strong>What SMR is:</strong> the number of actual deaths divided by the number
+                  that would match the mortality of people of the same age and sex in all of Czechia
+                  (<a href="./methodology.html">Czech Statistical Office life tables</a>). It
+                  describes the whole group, not the risk of one person.
+                </p>
+                <p>
+                  <strong>Small counts:</strong> deaths under 40 are few, so the intervals are wide.
+                  The high ratio there also comes from the very low mortality of young people in the
+                  whole population.
+                </p>
+                <p>
+                  <strong>Causes:</strong> deaths from all causes are counted. The data do not say
+                  how many are related to diabetes.
+                </p>
+                <p>
+                  <strong>Bias in both directions:</strong> people not treated in the year they died
+                  are missing, which lowers the ratio. People who died can no longer leave the
+                  estimate because of a later different drug, which raises it, most of all in the
+                  first years. So the chart shows only the latest year. Do not read the yearly table
+                  as a trend.
+                </p>
+                <p>
+                  <strong>Ages 60+:</strong> this band includes people with another type of diabetes
+                  who started on insulin directly. The bands 0–39 and 40–59 fit type 1 diabetes
+                  better.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
         <section
           id="sekce-pomucky"
           class="chart-section"
@@ -3687,6 +3853,179 @@
                   The Czechia value also includes episodes with no region recorded, so it differs
                   from the regional average.
                 </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-hosp-vek" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>E10 hospitalizations by age and admission type (2024)</h2>
+            <div class="chart-deck">
+              <p>
+                In 2024 there were 3,673 hospital episodes with principal diagnosis E10, 1,725 of
+                them emergency (47.0%). The share of emergency admissions was highest at ages 20–24
+                (65.7%) and lowest at ages 10–14 (35.6%). Ages 10–14 also had the most episodes
+                overall (585).
+              </p>
+              <p>
+                The number after each bar is the share of emergency admissions. These are counts of
+                episodes, not people: one person can be admitted more than once. Age bands also
+                differ in how many people have diabetes, so the chart does not show risk by age.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Czechia overall (2024)</span
+                ><span class="chart-stat-val">3,673</span
+                ><span class="chart-stat-label">episodes with principal diagnosis E10</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Emergency admissions (2024)</span
+                ><span class="chart-stat-val">47.0%</span
+                ><span class="chart-stat-label">1,725 of 3,673 episodes</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Emergency share by age (2024)</span
+                ><span class="chart-stat-val">35.6–65.7%</span
+                ><span class="chart-stat-label">from ages 10–14 to ages 20–24</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: E10 hospitalizations by age"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-30-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-30"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: E10 hospitalizations by age"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-30-table" hidden></div>
+              <div class="chart-mount" id="vis-30">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/30-hospitalizations-by-age.svg"
+                  width="768"
+                  height="673"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Stacked bars: E10 hospitalizations by 5-year age band in 2024, emergency, planned and other admissions. Most episodes are at ages 10–14, and the emergency share is highest at ages 20–24."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/2521-hospitalizacni-pripady-dlouhodoba-casova-rada-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHOSP NR-05-01</a
+                >
+                (2024, CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/30-hospitalizations-by-age.csv"
+                  download
+                  aria-label="Data for this chart (CSV): E10 hospitalizations by age"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-30"
+                  data-png-name="30-hospitalizations-by-age.png"
+                  aria-label="Download PNG: E10 hospitalizations by age"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/30-hospitalizations-by-age.svg"
+                  download
+                  aria-label="Download SVG: E10 hospitalizations by age"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/30-hospitalizations-by-age.vl.json"
+                  aria-label="Vega-Lite spec: E10 hospitalizations by age"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/t1d-hospitalizations-by-age.csv"
+                  aria-label="CSV data: E10 hospitalizations by age"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/t1d-hospitalizations-by-age.parquet"
+                  aria-label="Parquet data: E10 hospitalizations by age"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: E10 hospitalizations by age"
+                  data-cite="Chart E10 hospitalizations by age and admission type in Czechia (2024) from t1d-cz-data (processed from ÚZIS NRHOSP NR-05-01 open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Method: admission types, age bands and limits</summary>
+              <div class="method-note-body">
+                <p>
+                  Processed from the
+                  <a href="./methodology.html#nrhosp"><code>NR-05-01</code></a> dataset of the
+                  National Registry of Hospitalized Patients. It counts only episodes with principal
+                  diagnosis <code>E10</code>; stays where diabetes is a secondary diagnosis are not
+                  in the data. The year is the year of discharge.
+                </p>
+                <p>
+                  The source separates emergency, planned and other admissions. Other includes
+                  transfers, and a transfer to another hospital makes 2 episodes. So not every
+                  non-emergency admission is planned. The registry gives no reason for admission.
+                </p>
+                <p>
+                  Bands span 5 years; the last one (80+) covers everyone older. In older bands
+                  <code>E10</code> can also include some people with type 2 diabetes, and coding has
+                  changed over time.
+                </p>
+                <p>ÚZIS may slightly revise the latest published year in a later release.</p>
               </div>
             </details>
           </article>
