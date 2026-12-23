@@ -1,0 +1,242 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Hospitalizace E10 podle věku a typu přijetí (2024)",
+    "subtitle": [
+      "ÚZIS ČR, NRHOSP (NR-05-01) · Hlavní diagnóza E10 · Případy, ne osoby · CC BY 4.0",
+      "Číslo za pruhem = podíl neodkladných přijetí · Počty, ne riziko podle věku"
+    ],
+    "anchor": "start"
+  },
+  "description": "Hospitalizační případy s hlavní diagnózou E10 v ČR podle věku a typu přijetí v roce 2024 (ÚZIS NRHOSP NR-05-01). Celkem 3 673 případů, z toho 1 725 neodkladných (47,0 %), 1 325 plánovaných a 623 ostatních včetně překladů. Nejvíc případů, 585, je ve věku 10–14 let. Podíl neodkladných přijetí je od 35,6 % ve věku 10–14 let po 65,7 % ve věku 20–24 let. Počty případů nejsou počty osob ani riziko podle věku.",
+  "width": "container",
+  "height": 460,
+  "data": {
+    "url": "../data/processed/t1d-hospitalizations-by-age.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "age_from": "number",
+        "total_cases": "number",
+        "urgent_cases": "number",
+        "planned_cases": "number",
+        "other_admission_cases": "number",
+        "urgent_share_pct": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.total_cases)"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year"
+    },
+    {
+      "calculate": "replace(datum.age_band, '-', '–')",
+      "as": "vek"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "fold": ["urgent_cases", "planned_cases", "other_admission_cases"],
+          "as": ["pole", "pripady"]
+        },
+        {
+          "calculate": "datum.pole === 'urgent_cases' ? 'Neodkladná' : datum.pole === 'planned_cases' ? 'Plánovaná' : 'Ostatní vč. překladů'",
+          "as": "prijeti"
+        },
+        {
+          "calculate": "datum.pole === 'urgent_cases' ? 0 : datum.pole === 'planned_cases' ? 1 : 2",
+          "as": "poradi"
+        }
+      ],
+      "mark": {
+        "type": "bar"
+      },
+      "encoding": {
+        "y": {
+          "field": "vek",
+          "type": "nominal",
+          "title": "Věk",
+          "sort": {
+            "field": "age_from",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelPadding": 6
+          }
+        },
+        "x": {
+          "field": "pripady",
+          "type": "quantitative",
+          "stack": "zero",
+          "title": "Počet hospitalizací",
+          "scale": {
+            "domain": [0, 660]
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "order": {
+          "field": "poradi",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "prijeti",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Neodkladná", "Plánovaná", "Ostatní vč. překladů"],
+            "range": ["#b45309", "#0072b2", "#a8adb4"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 240
+          }
+        },
+        "tooltip": [
+          {
+            "field": "vek",
+            "type": "nominal",
+            "title": "Věk"
+          },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Případů celkem",
+            "format": ",.0f"
+          },
+          {
+            "field": "urgent_cases",
+            "type": "quantitative",
+            "title": "Z toho neodkladných",
+            "format": ",.0f"
+          },
+          {
+            "field": "planned_cases",
+            "type": "quantitative",
+            "title": "Z toho plánovaných",
+            "format": ",.0f"
+          },
+          {
+            "field": "other_admission_cases",
+            "type": "quantitative",
+            "title": "Z toho ostatních vč. překladů",
+            "format": ",.0f"
+          },
+          {
+            "field": "urgent_share_pct",
+            "type": "quantitative",
+            "title": "Podíl neodkladných (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "datum.urgent_share_pct / 100",
+          "as": "share"
+        },
+        {
+          "calculate": "format(datum.share * 100, '.0f') + ' %'",
+          "as": "podil_lbl"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 5,
+        "fontSize": 11,
+        "color": "#334155"
+      },
+      "encoding": {
+        "y": {
+          "field": "vek",
+          "type": "nominal",
+          "title": "Věk",
+          "sort": {
+            "field": "age_from",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelPadding": 6
+          }
+        },
+        "x": {
+          "field": "total_cases",
+          "type": "quantitative",
+          "scale": {
+            "domain": [0, 660]
+          }
+        },
+        "text": {
+          "field": "podil_lbl",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "vek",
+            "type": "nominal",
+            "title": "Věk"
+          },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Případů celkem",
+            "format": ",.0f"
+          },
+          {
+            "field": "urgent_cases",
+            "type": "quantitative",
+            "title": "Z toho neodkladných",
+            "format": ",.0f"
+          },
+          {
+            "field": "planned_cases",
+            "type": "quantitative",
+            "title": "Z toho plánovaných",
+            "format": ",.0f"
+          },
+          {
+            "field": "other_admission_cases",
+            "type": "quantitative",
+            "title": "Z toho ostatních vč. překladů",
+            "format": ",.0f"
+          },
+          {
+            "field": "urgent_share_pct",
+            "type": "quantitative",
+            "title": "Podíl neodkladných (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}

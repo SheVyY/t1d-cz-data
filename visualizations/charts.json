@@ -204,6 +204,16 @@
       "svgWidth": 560
     },
     {
+      "file": "30-hospitalizations-by-age",
+      "topic": "hospitalizace",
+      "name": "Hospitalizace E10 podle věku a typu přijetí",
+      "form": "Skládané pruhy po 5letých věkových pásmech",
+      "why": "Neodkladná, plánovaná a ostatní přijetí v každém pásmu, za pruhem podíl neodkladných.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
       "file": "12-dka-and-complications-16y",
       "topic": "hospitalizace",
       "name": "16 let 4znakových akutních hospitalizací E10: DKA (E10.1), kóma (E10.0) a komplikace",
@@ -354,11 +364,6 @@
       "resource": "sukl-glucagon-dispensing-by-region",
       "status": "planned",
       "reason": "Kraje seřazené podle vydaných balení glukagonu na obyvatele, jen roky se všemi 12 měsíci."
-    },
-    {
-      "resource": "t1d-hospitalizations-by-age",
-      "status": "planned",
-      "reason": "Sloupce podle 5letých věkových pásem s podílem akutních příjmů."
     },
     {
       "resource": "t1d-device-prescribing-by-region",

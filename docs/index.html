@@ -67,7 +67,7 @@
     />
     <meta
       name="twitter:description"
-      content="Otevřená data o diabetu 1. typu v ČR ze 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 29 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
+      content="Otevřená data o diabetu 1. typu v ČR ze 14 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 30 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta
@@ -302,7 +302,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí má hrazený senzor a kolik se
-            doplácí za pomůcky? Odpovědi z veřejných registrů: 29 grafů, 48 tabulek, kalkulačka
+            doplácí za pomůcky? Odpovědi z veřejných registrů: 30 grafů, 48 tabulek, kalkulačka
             doplatků a všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -486,7 +486,7 @@
               klávesnici.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 29 grafů ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 30 grafů ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Čtyři kroky úvodního přehledu">
           <button
@@ -819,7 +819,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          Vše (29)
+          Vše (30)
         </button>
         <button
           type="button"
@@ -852,7 +852,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizace, DKA a prevence (7)
+          Hospitalizace, DKA a prevence (8)
         </button>
         <button
           type="button"
@@ -3887,6 +3887,179 @@
                   Poměr není věkově standardizovaný a mezi roky se mění i s kódováním. Hodnota za
                   celou ČR zahrnuje i případy bez uvedeného kraje, proto se liší od průměru krajů.
                 </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-hosp-vek" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>Hospitalizace E10 podle věku a typu přijetí (2024)</h2>
+            <div class="chart-deck">
+              <p>
+                V roce 2024 bylo s hlavní diagnózou E10 3 673 hospitalizací, z toho 1 725
+                neodkladných (47,0 %). Nejvyšší podíl neodkladných přijetí byl ve věku 20–24 let
+                (65,7 %), nejnižší ve věku 10–14 let (35,6 %). V pásmu 10–14 let bylo hospitalizací
+                celkově nejvíc (585).
+              </p>
+              <p>
+                Číslo za pruhem je podíl neodkladných přijetí. Jde o počty případů, ne o osoby:
+                jeden člověk může být v nemocnici vícekrát. Pásma se liší i počtem lidí s diabetem,
+                takže graf neukazuje riziko podle věku.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Celá ČR (2024)</span
+                ><span class="chart-stat-val">3 673</span
+                ><span class="chart-stat-label">hospitalizací s hlavní diagnózou E10</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Neodkladná přijetí (2024)</span
+                ><span class="chart-stat-val">47,0 %</span
+                ><span class="chart-stat-label">1 725 z 3 673 případů</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Podíl neodkladných podle věku (2024)</span
+                ><span class="chart-stat-val">35,6–65,7 %</span
+                ><span class="chart-stat-label">od pásma 10–14 po 20–24 let</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="Zobrazení: hospitalizace E10 podle věku"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Graf
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-30-table"
+                  >
+                    Tabulka
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-30"
+                  aria-haspopup="dialog"
+                  aria-label="Zvětšit graf: hospitalizace E10 podle věku"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Zvětšit</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-30-table" hidden></div>
+              <div class="chart-mount" id="vis-30">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/30-hospitalizations-by-age.svg"
+                  width="722"
+                  height="673"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Skládané pruhy: hospitalizace E10 podle 5letých věkových pásem v roce 2024, neodkladná, plánovaná a ostatní přijetí. Nejvíc případů je ve věku 10–14 let, podíl neodkladných je nejvyšší ve věku 20–24 let."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Zdroj:
+                <a
+                  href="https://www.nzip.cz/data/2521-hospitalizacni-pripady-dlouhodoba-casova-rada-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHOSP NR-05-01</a
+                >
+                (2024, CC BY 4.0)
+              </span>
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/30-hospitalizations-by-age.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): hospitalizace E10 podle věku"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-30"
+                  data-png-name="30-hospitalizations-by-age.png"
+                  aria-label="Stáhnout PNG: hospitalizace E10 podle věku"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/30-hospitalizations-by-age.svg"
+                  download
+                  aria-label="Stáhnout SVG: hospitalizace E10 podle věku"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/30-hospitalizations-by-age.vl.json"
+                  aria-label="Specifikace Vega-Lite: hospitalizace E10 podle věku"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/t1d-hospitalizations-by-age.csv"
+                  aria-label="CSV data: hospitalizace E10 podle věku"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/t1d-hospitalizations-by-age.parquet"
+                  aria-label="Parquet data: hospitalizace E10 podle věku"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: hospitalizace E10 podle věku"
+                  data-cite="Graf Hospitalizace E10 podle věku a typu přijetí v ČR (2024) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS NRHOSP NR-05-01), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika: typy přijetí, věková pásma a omezení</summary>
+              <div class="method-note-body">
+                <p>
+                  Zpracováno ze sady
+                  <a href="./metodika.html#nrhosp"><code>NR-05-01</code></a> Národního registru
+                  hospitalizovaných. Počítá jen případy s hlavní diagnózou <code>E10</code>,
+                  hospitalizace s diabetem jako vedlejší diagnózou v datech nejsou. Rok je rok
+                  propuštění.
+                </p>
+                <p>
+                  Zdroj rozlišuje přijetí neodkladné, plánované a ostatní. Ostatní zahrnují i
+                  překlady a překlad do jiné nemocnice tvoří 2 případy. Co není neodkladné, proto
+                  není vždy plánované. Důvod přijetí registr neuvádí.
+                </p>
+                <p>
+                  Pásma jsou pětiletá, poslední (80+) zahrnuje všechny starší. Ve starších pásmech
+                  může <code>E10</code> zahrnovat i část lidí s diabetem 2. typu a kódování se v
+                  čase měnilo.
+                </p>
+                <p>Poslední zveřejněný rok může ÚZIS v dalším vydání mírně upravit.</p>
               </div>
             </details>
           </article>

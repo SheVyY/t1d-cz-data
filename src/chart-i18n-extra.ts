@@ -127,6 +127,15 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
     description:
       "All-cause standardized mortality ratio (SMR) of the strict insulin-only cohort (type 1 diabetes estimate from therapy history, ÚZIS NDR NR-18-01) against the Czech Statistical Office life tables in 2025, with 95% confidence intervals. A value of 1 means the same mortality as people of the same age and sex in all of Czechia. Overall 1.60 (1.48–1.72), that is 706 deaths against 442 expected. Women and men by age: 0–39 years 3.67 (1.34–7.99) and 2.35 (1.25–4.01), 40–59 years 4.92 (3.43–6.85) and 2.83 (2.19–3.58), 60+ years 1.42 (1.25–1.60) and 1.47 (1.31–1.64).",
   },
+  "30-hospitalizations-by-age.vl.json": {
+    text: "E10 hospitalizations by age and admission type (2024)",
+    subtitle: [
+      "ÚZIS ČR, NRHOSP (NR-05-01) · Principal diagnosis E10 · Episodes, not people · CC BY 4.0",
+      "Number after each bar = share of emergency admissions · Counts, not risk by age",
+    ],
+    description:
+      "Hospital episodes with principal diagnosis E10 in Czechia by age and admission type in 2024 (ÚZIS NRHOSP NR-05-01). In total 3,673 episodes, of which 1,725 emergency (47.0%), 1,325 planned and 623 other including transfers. The most episodes, 585, are at ages 10–14. The share of emergency admissions ranges from 35.6% at ages 10–14 to 65.7% at ages 20–24. Episode counts are neither numbers of people nor risk by age.",
+  },
 };
 
 export const EXTRA_PHRASE_EN: Record<string, string> = {
@@ -286,4 +295,11 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   // Chart 28
   "Průměrně dní na hospitalizaci": "Mean days per episode",
   "Počet hospitalizací": "Number of episodes",
+
+  // Chart 30
+  Neodkladná: "Emergency",
+  Plánovaná: "Planned",
+  "Ostatní vč. překladů": "Other incl. transfers",
+  "Z toho ostatních vč. překladů": "Of which other incl. transfers",
+  "Podíl neodkladných (%)": "Emergency share (%)",
 };
