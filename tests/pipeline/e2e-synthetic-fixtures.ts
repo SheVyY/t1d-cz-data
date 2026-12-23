@@ -4,6 +4,7 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 import writeXlsxFile, { type Row } from "write-excel-file/node";
 import { sha256File } from "../../src/safe-fetch.ts";
+import { deathsCsv } from "./csu-deaths-fixture.ts";
 import { writeHospitalCareFixtures } from "./hospital-care-e2e-fixture.ts";
 import { writeSuklFixtures } from "./sukl-e2e-fixture.ts";
 
@@ -320,6 +321,12 @@ export async function createSyntheticRawFixtures(tmpRoot: string) {
   }
   await writeFile(path.join(rawDir, "csu-oby04bcr.csv"), `${lifeLines.join("\n")}\n`);
 
+  // 7d3. Synthetic CSU DataStat OBY04PRIC05 (deaths by underlying cause)
+  await writeFile(
+    path.join(rawDir, "csu-oby04pric05.csv"),
+    deathsCsv([2021, 2022, 2023, 2024, 2025], { E10: 1, E11: 2, E12: 0, E13: 0, E14: 1 })
+  );
+
   // 7e. Synthetic UZIS NR-04-78 (procedures by specialty for E10)
   const nr78Lines = [
     '"rok","kod","diagnoza","odbornost","body","KC","mnozstvi","pocet_pacientu","pocet_kontaktu"',
@@ -470,6 +477,12 @@ export async function createSyntheticRawFixtures(tmpRoot: string) {
     "csu-oby04bcr": {
       file: "csu-oby04bcr.csv",
       url: "https://data.csu.gov.cz/opendata/sady/OBY04BCR/distribuce/csv",
+      publisher: "ČSÚ",
+      license: "Volný přístup",
+    },
+    "csu-oby04pric05": {
+      file: "csu-oby04pric05.csv",
+      url: "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv",
       publisher: "ČSÚ",
       license: "Volný přístup",
     },

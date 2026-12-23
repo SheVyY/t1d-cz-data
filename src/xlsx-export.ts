@@ -104,6 +104,7 @@ export const CODELIST_LABEL_CS: Record<string, string> = {
   age_band_hosp_commuting: "Věkové pásmo dojíždění do nemocnice (0–19, 20+)",
   persistence_device: "Zařízení (pumpa nebo senzor)",
   age_band_ndr_smr: "Věkové pásmo NDR pro SMR (0–39, 40–59, 60+)",
+  age_band_deaths: "Věkové pásmo při úmrtí (0–39, 40–59, 60+)",
   hospital_type: "Typ zařízení akutní lůžkové péče",
   age_band_hosp: "Věkové pásmo hospitalizací",
   region_nuts3: "Kraj ČR (NUTS-3)",

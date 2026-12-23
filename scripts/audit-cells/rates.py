@@ -163,6 +163,21 @@ def derived(a):
             a.cell(table, "hosp_per_1000_ndr", key, r["hosp_per_1000_ndr"], 1000 * r["total_cases"] / base[key])
 
 
+def causes(a):
+    """Added up from the regions and both sexes, not read from the national totals the pipeline uses."""
+    a.query("t1d-deaths-underlying-cause", ["death_years", "age_band", "sex"], """
+      with c as (select CasR::int y,POHL2 sx,try_cast(VEK5C[4:6] as int) age,PRICSMRTE='E10' e10,Hodnota::double::int n from causes
+        where IndicatorType='5393C' and length(Uz02A)=5 and POHL2 in('1','2') and VEK5C<>'VEKC'),
+      p as (select max(y)-5*i last from c cross join range(100) r(i) group by i having max(y)-5*i-4>=min(y)),
+      g as (select (last-4)||'-'||last death_years,age,sx,e10,n from c join p on y between last-4 and last),
+      t as (select death_years,'all' age_band,case sx when '1' then 'male' else 'female' end sex,e10,n from g
+        union all select death_years,'all','all',e10,n from g
+        union all select death_years,case when age<40 then '0-39' when age<60 then '40-59' else '60+' end,'all',e10,n from g)
+      select death_years,age_band,sex,sum(n)::int deaths_e10_e14,coalesce(sum(n) filter(e10),0)::int deaths_e10,
+        coalesce(sum(n) filter(not e10),0)::int deaths_e11_e14,100.0*coalesce(sum(n) filter(e10),0)/sum(n) pct_e10
+      from t group by all""")
+
+
 def run(a):
     pop = population(a.con)
     intervals(a)
@@ -170,4 +185,5 @@ def run(a):
     district(a, pop)
     onset(a, pop)
     mortality(a)
+    causes(a)
     derived(a)

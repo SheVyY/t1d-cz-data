@@ -74,6 +74,9 @@ export function buildSqliteTableMap(
     ...(p.mortalitySmr && p.mortalitySmr.length > 0
       ? { "t1d-ndr-mortality-smr": p.mortalitySmr }
       : {}),
+    ...(p.deathsByCause && p.deathsByCause.length > 0
+      ? { "t1d-deaths-underlying-cause": p.deathsByCause }
+      : {}),
     ...(p.intensiveCare && p.intensiveCare.length > 0
       ? { "t1d-hospitalizations-intensive-care": p.intensiveCare }
       : {}),
@@ -154,6 +157,17 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
         note: "Standardizovaný poměr celkové úmrtnosti (SMR = O/E) přísné kohorty jen na inzulinu v NR-18-01 vůči úmrtnostním tabulkám ČSÚ OBY04BCR (qx, 2015–2025, prior_history_years >= 5, 95% Byar CI, < 5 SDC). Pozorovaná úmrtí z rok_umrti === rok jsou o 4,3–7,0 % nižší než NR-18-02; vymezení kohorty za celé období zvyšuje SMR v prvních letech, roky proto nesrovnávejte jako trend.",
       },
       p.mortalitySmr
+    );
+  }
+  if (p.deathsByCause && p.deathsByCause.length > 0) {
+    await write(
+      "t1d-deaths-underlying-cause",
+      {
+        generatedAt,
+        source: srcUrl("csu-oby04pric05"),
+        note: "Úmrtí v Česku s prvotní příčinou smrti E10 a E11–E14 v pětiletých obdobích podle věku a pohlaví (ČSÚ OBY04PRIC05, 2001–2025). Období nesrovnávejte jako trend: kódování příčin smrti se měnilo. Většina lidí s diabetem 1. typu má jinou prvotní příčinu smrti a v tabulce není.",
+      },
+      p.deathsByCause
     );
   }
   if (p.intensiveCare && p.intensiveCare.length > 0) {

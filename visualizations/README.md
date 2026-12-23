@@ -65,7 +65,7 @@ Grafy jsou seřazené podle témat ve stejném pořadí jako na webu. Číslo je
 | 16  | Kdo předepisuje senzory a pumpy: podíl osoboměsíců podle typu pracoviště (2025)                | **Skládaný pruh do 100 %.** Části celku u senzorů a pump, součet je vždy 100 %.                             | [`t1d-device-prescribing-by-site-type.csv`](../data/processed/t1d-device-prescribing-by-site-type.csv) | [CZ](./svg/16-device-prescribers-by-site-type.svg) · [EN](./svg/en/16-device-prescribers-by-site-type.svg) · [Vega-Lite](./16-device-prescribers-by-site-type.vl.json)          |
 | 22  | Garantované sítě ČDS ve 14 krajích: centra, podiatrie, edukace, psychologie a nutriční terapie | **Barevná matice (kraj × síť).** 14 krajů a 5 sítí najednou, barva ukazuje pokrytí.                         | [`t1d-cds-networks-by-region.csv`](../data/processed/t1d-cds-networks-by-region.csv)                   | [CZ](./svg/22-cds-specialized-networks-by-region.svg) · [EN](./svg/en/22-cds-specialized-networks-by-region.svg) · [Vega-Lite](./22-cds-specialized-networks-by-region.vl.json) |
 
-### Datové sady bez grafu (22)
+### Datové sady bez grafu (23)
 
 Každá datová sada má graf, nebo je tady s důvodem. Hlídá to `tests/web/chart-coverage.test.ts`, takže nová sada nezůstane bez grafu omylem.
 
@@ -79,7 +79,7 @@ Každá datová sada má graf, nebo je tady s důvodem. Hlídá to `tests/web/ch
 | [`t1d-clinics-by-district.csv`](../data/processed/t1d-clinics-by-district.csv)         | [okresy.html](https://data.sjednickou.cz/docs/okresy.html)   | Počet pracovišť je sloupec v tabulce okresů vedle senzorů a pump.                                         |
 | [`t1d-district-rates.csv`](../data/processed/t1d-district-rates.csv)                   | [okresy.html](https://data.sjednickou.cz/docs/okresy.html)   | Míry na 100 000 obyvatel doplňují tabulku okresů, samostatný graf by ji jen opakoval.                     |
 
-#### Graf se chystá (17)
+#### Graf se chystá (18)
 
 | Datová sada                                                                                                      | Co má graf ukázat                                                                                                                                     |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -100,6 +100,7 @@ Každá datová sada má graf, nebo je tady s důvodem. Hlídá to `tests/web/ch
 | [`t1d-ndr-onset-rates-by-age-sex.csv`](../data/processed/t1d-ndr-onset-rates-by-age-sex.csv)                     | Malé grafy podle pohlaví: nové případy na 100 000 obyvatel podle věku, s intervalem spolehlivosti.                                                    |
 | [`t1d-diabetes-types-overview.csv`](../data/processed/t1d-diabetes-types-overview.csv)                           | Pár čísel nebo prostá tabulka: kolik pacientů a hospitalizací připadá na každý typ diabetu.                                                           |
 | [`t1d-clinics-sites.csv`](../data/processed/t1d-clinics-sites.csv)                                               | Mapa diabetologických pracovišť, aby šlo najít to nejbližší.                                                                                          |
+| [`t1d-deaths-underlying-cause.csv`](../data/processed/t1d-deaths-underlying-cause.csv)                           | Dva sloupce na období, E10 a E11–E14, s větou o změně kódování přímo v grafu, aby se pokles E10 nečetl jako trend.                                    |
 
 <!-- AUTO:CHARTS:END -->
 

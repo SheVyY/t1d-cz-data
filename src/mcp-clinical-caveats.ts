@@ -174,6 +174,12 @@ export function buildClinicalCaveats(
     );
   }
 
+  if (dataset === "t1d-deaths-underlying-cause") {
+    caveats.push(
+      "UNDERLYING CAUSE OF DEATH ONLY, NOT A TREND: each death has one underlying cause, and most people with type 1 diabetes die of another cause (for example heart disease), so deaths_e10 is NOT the number of people with T1D who died. The fall in E10 and the rise in E11-E14 between periods largely reflect changed coding of causes of death (ICD-10 updates and automated coding; the Czech Statistical Office warns that some diagnoses are not comparable before and after 2011). Do NOT present it as falling T1D mortality. E10 at ages 60+ includes some insulin-treated type 2 diabetes; ages 0-39 are the cleanest T1D signal. For all-cause mortality use t1d-ndr-mortality-smr. The table does not say how many deaths were caused by hypoglycemia or DKA."
+    );
+  }
+
   if (dataset === "t1d-ndr-mortality-smr") {
     caveats.push(
       "ALL-CAUSE SMR WITH TWO OPPOSING BIASES: observed_deaths counts NR-18-01 deaths with a death-year register record (rok_umrti === rok, 4.3-7.0% below official NR-18-02 mortality), which pulls SMR down. Strict-cohort membership is defined over the whole 2010-2025 window, so patients who die can no longer be excluded for a later non-insulin drug while survivors can, which pushes SMR up, most in early years. Do NOT read the yearly series as a mortality trend. Unlike primary-cause E10 death certificates (NR-06-34), SMR includes cardiovascular and all other causes of death. Ages 60+ in the strict cohort still include some legacy insulin-treated T2D; ages 0-39 and 40-59 provide the cleanest T1D mortality signal."
@@ -497,9 +503,9 @@ export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
       "nr-06-34",
     ],
     what_is_missing:
-      "t1d-cz-data does NOT yet publish cause-of-death statistics (NR-06-34); NDR deaths_in_year is all-cause mortality only. Do NOT invent cause-specific death counts.",
+      "t1d-cz-data does NOT publish how many deaths were caused by hypoglycemia, DKA or another complication; it only has counts with underlying cause E10 and E11-E14. NDR deaths_in_year is all-cause mortality. Do NOT invent cause-specific death counts.",
     what_is_available_instead:
-      "All-cause annual deaths within NDR cohorts (deaths_in_year in t1d-ndr-trends).",
+      "Deaths with underlying cause E10 and E11-E14 by 5-year period (t1d-deaths-underlying-cause) and all-cause annual deaths within NDR cohorts (deaths_in_year in t1d-ndr-trends).",
   },
   {
     id: "forecasts_and_projections",

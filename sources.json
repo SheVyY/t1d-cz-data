@@ -280,6 +280,17 @@
       "t1dFilter": "roční pravděpodobnost úmrtí qx (IndicatorType=5500UT) pro jednoleté věky 0–84 let a Px-vážený průměr 85+ (9379UT) podle pohlaví v ČR (2010–2025) pro výpočet SMR přísné kohorty NDR"
     },
     {
+      "id": "csu-oby04pric05",
+      "name": "ČSÚ DataStat OBY04PRIC05: Zemřelí na nemoci endokrinní, výživy a přeměny látek podle pohlaví, věku a krajů (2001–2025)",
+      "publisher": "Český statistický úřad (ČSÚ)",
+      "license": "Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138)",
+      "format": "csv",
+      "cadence": "ročně",
+      "fetchPolicy": "yearly",
+      "url": "https://data.csu.gov.cz/opendata/sady/OBY04PRIC05/distribuce/csv",
+      "t1dFilter": "počet zemřelých (IndicatorType=5393C) s prvotní příčinou smrti E10 a E11–E14 (PRICSMRTE) za celou ČR podle věku a pohlaví; kraje jen pro kontrolu součtu"
+    },
+    {
       "id": "vzp-pzt-poukaz",
       "name": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05)",
       "publisher": "Všeobecná zdravotní pojišťovna ČR (VZP ČR)",

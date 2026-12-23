@@ -497,6 +497,10 @@ const TABLE_KEYWORDS = new Map([
     "t1d-ndr-device-persistence",
     "pumpa senzor ukonceni preruseni prestali vydrz persistence discontinuation stop pump sensor cgm fgm",
   ],
+  [
+    "t1d-deaths-underlying-cause",
+    "umrti smrt pricina priciny zemreli mortality deaths cause of death e11",
+  ],
   ["t1d-ndr-mortality-smr", "umrtnost umrti mortality deaths smr"],
   [
     "t1d-clinics-by-region",

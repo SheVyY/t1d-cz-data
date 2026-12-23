@@ -222,6 +222,12 @@ const CODELIST_LABELS_EN: Readonly<Record<string, Readonly<Record<string, string
     pump: "Insulin pump or its supplies (DM_prostredky_IP)",
     sensor: "CGM or FGM sensor (DM_prostredky_CGM, DM_prostredky_FGM)",
   },
+  age_band_deaths: {
+    all: "All ages (t1d-deaths-underlying-cause)",
+    "0-39": "Children and young adults aged 0-39 (t1d-deaths-underlying-cause)",
+    "40-59": "Adults aged 40-59 (t1d-deaths-underlying-cause)",
+    "60+": "Older adults aged 60+ (t1d-deaths-underlying-cause)",
+  },
   age_band_ndr_smr: {
     all: "All ages (t1d-ndr-mortality-smr)",
     "0-39": "Children and young adults aged 0-39 (t1d-ndr-mortality-smr)",

@@ -77,7 +77,7 @@ export function healthCategoriesForDataset(spec: DatasetSpec): string[] {
     codes = ["HRAD", "NRPE"];
   } else if (n.startsWith("sukl-")) {
     codes = ["HRAD", "RMMD"];
-  } else if (n === "t1d-ndr-mortality-smr") {
+  } else if (n === "t1d-ndr-mortality-smr" || n === "t1d-deaths-underlying-cause") {
     codes = ["PHDR", "MRMR"];
   } else if (n === "t1d-diabetes-types-overview") {
     codes = ["PHDR", "HRAD"];
@@ -292,6 +292,7 @@ export function codingStandardsForDataset(spec: DatasetSpec): {
     n === "t1d-patients-by-specialty" ||
     n.startsWith("t1d-device-prescribing-") ||
     n === "t1d-regional-rates-esp2013" ||
+    n === "t1d-deaths-underlying-cause" ||
     fieldNames.has("icd10") ||
     fieldNames.has("icd10_code");
   const hasAtc =

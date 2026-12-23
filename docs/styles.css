@@ -1445,6 +1445,7 @@ h3 {
 .catalog-tabs:empty::before {
   appearance: none;
   flex: 0 0 auto;
+  min-width: 44px;
   min-height: 44px;
   background: transparent;
   border: 0;

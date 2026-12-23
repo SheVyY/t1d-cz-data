@@ -475,6 +475,8 @@ export {
   IntensiveCareRowSchema,
 } from "./contracts-hospital-care.ts";
 
+export { DeathsByCauseRowSchema } from "./contracts-deaths.ts";
+
 export type HeaderRequirement = string | readonly string[];
 
 // Fails immediately on line 1 if an upstream register renames or drops any required CSV column.
