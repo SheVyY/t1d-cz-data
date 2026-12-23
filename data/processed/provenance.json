@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:14:31.000Z",
+  "generatedAt": "2026-12-17T14:55:39.000Z",
   "pipelineVersion": "1.0.0",
   "nodeVersion": "v26.14.0",
   "license": "CC BY 4.0 (kód MIT, primární zdroje ÚZIS ČR a VZP ČR)",
@@ -175,6 +175,9 @@
       2024,
       2025
     ],
+    "uzisIntensiveCareRowsScanned": 1511707,
+    "uzisHospitalStayRowsScanned": 5506243,
+    "uzisHospitalCommutingRowsScanned": 13670740,
     "suklEreceptRowsScanned": 34333823,
     "suklEreceptRelevantRows": 375627,
     "suklEreceptYears": [
@@ -743,6 +746,20 @@
       "lastModified": "Tue, 15 Dec 2026 14:14:31 GMT",
       "etag": "\"954db3-662acc6eab557\"",
       "fetchedAt": "2026-12-23T09:56:12.449Z"
+    },
+    "uzis-nr-04-38": {
+      "sourceId": "uzis-nr-04-38",
+      "name": "ÚZIS NRHZS NR-04-38: Migrace za akutní lůžkovou péčí podle kraje bydliště a kraje nemocnice (2010–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
+      "filename": "uzis-nr-04-38.csv.gz",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/Otevrena-data-NR-04-38-migrace-luzkova-pece.csv.gz",
+      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/Otevrena-data-NR-04-38-migrace-luzkova-pece.csv.gz",
+      "bytes": 68625367,
+      "sha256": "86cc0b235eaf0e2ac8faad1a4efd3de1fa2646c358c15d4c5d0c3a286f31857c",
+      "lastModified": "Thu, 17 Dec 2026 14:55:39 GMT",
+      "etag": "\"41723d7-662d595ad90c0\"",
+      "fetchedAt": "2026-12-23T11:58:43.896Z"
     }
   }
 }

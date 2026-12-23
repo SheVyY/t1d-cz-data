@@ -96,7 +96,10 @@ class Audit:
             seen.add(key)
             rec = raw.get(key, {})
             for f in fields:
-                self.cell(table, f, key, row[f], rec.get(f), (tol or {}).get(f))
+                if isinstance(rec.get(f), str) or isinstance(row[f], str):
+                    self.same(table, f, key, row[f], rec.get(f))
+                else:
+                    self.cell(table, f, key, row[f], rec.get(f), (tol or {}).get(f))
         missing = [k for k, rec in raw.items() if k not in seen and not (left_out and left_out(rec))]
         if missing:
             self.fail(table, "(rows)", missing[0], f"{len(missing)} raw group(s) not published")

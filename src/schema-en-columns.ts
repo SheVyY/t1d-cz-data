@@ -79,6 +79,7 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
     "All-cause deaths in the calendar year among patients recorded in NDR during that year (lower than total UZIS NR-18-02 mortality, which also counts patients treated only in the prior year; empty when suppressed under < 5 SDC).",
   device_category:
     "Medical device category from codelist device_category: insulin_pump, pump_consumables, cgm_sensor, or cgm_transmitter_receiver.",
+  discharge_years: "Five consecutive calendar years of hospital discharge (for example 2021-2025).",
   distinct_procedure_codes:
     "Count of distinct Czech SZV healthcare procedure codes billed under primary diagnosis E10 in the specialty.",
   distributor: "Czech notifier or distributor identifier (OHL) from the VZP CR catalog.",
@@ -201,6 +202,7 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
     "Children and adolescents from the entry-year cohort observed in NDR in the following year Y+1 (conditional Y+1 share denominator; empty when suppressed or not yet observable).",
   other_admission_cases:
     "Other hospitalization admission types including transfers (druh_prijeti = 3; empty when suppressed under < 5 SDC).",
+  other_region_cases: "Acute hospitalization episodes in a hospital in another region.",
   out_of_district_dispensing_pct:
     "Share of packages dispensed by a pharmacy or dispensary outside the patient's district of residence (%; empty when suppressed under < 5 SDC).",
   out_of_district_prescribed_packages:
@@ -213,6 +215,8 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
     "Unique patients receiving a full diabetologist examination (SZV procedure 13021, NR-04-77; empty when suppressed under < 5 SDC).",
   outpatient_diab_patients_13022:
     "Unique patients receiving a targeted diabetologist examination (SZV procedure 13022, NR-04-77; empty when suppressed under < 5 SDC).",
+  own_region_cases:
+    "Acute hospitalization episodes in a hospital in the patient's region of residence.",
   pack_size:
     "Number of measurement units per package in the VZP CR catalog (MJD, for example 5 sensors, 10 infusion sets, 50 test strips).",
   pack_type: "VZP CR package type code (TBAL: bal, ks, set, sys).",
@@ -244,6 +248,8 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
   pct_glp1:
     "Share of the baseline insulin-only cohort receiving an add-on GLP-1 RA or dual GIP/GLP-1 agonist (%).",
   pct_metformin: "Share of the baseline insulin-only cohort receiving add-on metformin (%).",
+  pct_other_region:
+    "Share of acute hospitalization episodes in another region (%, denominator total_cases).",
   pct_pump:
     "Share of patients with a reimbursed insulin pump or pump consumables (%, denominator patients; empty when suppressed under < 5 SDC).",
   pct_pump_and_cgm:
@@ -268,6 +274,8 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
   pct_sglt2: "Share of the baseline insulin-only cohort receiving an add-on SGLT2 inhibitor (%).",
   pct_surgery:
     "Share of hospitalization episodes involving a surgical procedure (%; null when suppressed or when total_cases is zero).",
+  pct_top_other_region:
+    "Share of the most common other region among all episodes of the region's residents (%; empty in the national row).",
   pct_without_device:
     "Share of followed people with no reimbursement of the same device in that year (%, denominator followed_patients; empty when suppressed under < 5 SDC).",
   pct_without_device_ci_high:
@@ -389,6 +397,11 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
     "Name of the top destination district for out-of-district prescriptions (empty when none or suppressed under < 5 SDC).",
   top_dest_share_pct:
     "Share of all district packages prescribed in the top out-of-district destination district (%; empty when none or suppressed under < 5 SDC).",
+  top_other_region_cases: "Episodes in the most common other region (empty in the national row).",
+  top_other_region_code:
+    "NUTS-3 code of the other region with the most episodes (empty in the national row).",
+  top_other_region_name:
+    "Name of the other region with the most episodes (empty in the national row).",
   top_procedure_code:
     "Czech SZV procedure code with the highest count of unique patients in the specialty.",
   total_bed_days:

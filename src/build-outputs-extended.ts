@@ -80,6 +80,9 @@ export function buildSqliteTableMap(
     ...(p.hospitalStay && p.hospitalStay.length > 0
       ? { "t1d-hospitalizations-length-of-stay": p.hospitalStay }
       : {}),
+    ...(p.hospitalCommuting && p.hospitalCommuting.length > 0
+      ? { "t1d-hospitalizations-commuting-by-region": p.hospitalCommuting }
+      : {}),
     ...(devicesMonthly.length > 0 ? { "t1d-devices-monthly": devicesMonthly } : {}),
     ...(p.specialtyProcs && p.specialtyProcs.rows.length > 0
       ? { "t1d-procedures-by-specialty": p.specialtyProcs.rows }
@@ -175,6 +178,17 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
         note: "Akutní hospitalizace s hlavní diagnózou E10 a ošetřovací dny na standardním lůžku a JIP (ÚZIS NRHZS NR-04-09, 2010–2025) podle typu zařízení (všechna, fakultní nemocnice, ostatní) a 4 věkových pásem, s průměrnou délkou pobytu (< 5 SDC). Počty se liší od NR-05-01 jiným pokrytím; dny JIP se shodují s NR-23-01.",
       },
       p.hospitalStay
+    );
+  }
+  if (p.hospitalCommuting && p.hospitalCommuting.length > 0) {
+    await write(
+      "t1d-hospitalizations-commuting-by-region",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-38"),
+        note: "Akutní hospitalizace s hlavní diagnózou E10 podle kraje bydliště a kraje nemocnice (ÚZIS NRHZS NR-04-38) ve třech pětiletých obdobích, pro všechny věky, 0–19 let a 20 a více let. Počítají se případy, ne lidé. Případy bez uvedeného bydliště v tabulce nejsou. Nemocnice v jiném kraji může být nejbližší a nic neříká o kvalitě péče.",
+      },
+      p.hospitalCommuting
     );
   }
   if (p.specialtyProcs && p.specialtyProcs.rows.length > 0) {

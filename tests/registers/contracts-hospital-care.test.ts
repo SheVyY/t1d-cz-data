@@ -1,7 +1,8 @@
-// Unit tests for the NR-23-01 and NR-04-09 row schemas and their cross-field checks.
+// Unit tests for the NR-23-01, NR-04-09 and NR-04-38 row schemas and their cross-field checks.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  HospitalCommutingRowSchema,
   HospitalStayRowSchema,
   IntensiveCareRowSchema,
 } from "../../src/contracts-hospital-care.ts";
@@ -89,4 +90,30 @@ test("HospitalStayRowSchema rejects standard plus ICU days that miss the total",
 test("HospitalStayRowSchema rejects an unknown hospital type and small cells", () => {
   assert.throws(() => HospitalStayRowSchema.parse({ ...stay, hospital_type: "private" }));
   assert.throws(() => HospitalStayRowSchema.parse({ ...stay, acute_cases: 2 }));
+});
+
+test("HospitalCommutingRowSchema rejects sums that do not close and counts of 1 to 4", () => {
+  const row = {
+    discharge_years: "2021-2025",
+    region_code: "CZ020",
+    region_name: "Středočeský kraj",
+    age_band: "0-19",
+    total_cases: 100,
+    own_region_cases: 40,
+    other_region_cases: 60,
+    pct_other_region: 60,
+    top_other_region_code: "CZ010",
+    top_other_region_name: "Hlavní město Praha",
+    top_other_region_cases: 50,
+    pct_top_other_region: 50,
+  };
+  assert.doesNotThrow(() => HospitalCommutingRowSchema.parse(row));
+  for (const bad of [
+    { own_region_cases: 41 },
+    { own_region_cases: 97, other_region_cases: 3, top_other_region_cases: null },
+    { top_other_region_cases: 61 },
+    { top_other_region_code: "CZ020" },
+  ]) {
+    assert.throws(() => HospitalCommutingRowSchema.parse({ ...row, ...bad }), JSON.stringify(bad));
+  }
 });

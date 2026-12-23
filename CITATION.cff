@@ -226,6 +226,11 @@ references:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/"
   - type: data
+    title: "Migrace za akutní lůžkovou péčí podle kraje bydliště a kraje nemocnice (NR-04-38)"
+    authors:
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/"
+  - type: data
     title: "Poukazy zdravotnických prostředků podle okresu předepsání, výdeje a bydliště (NR-04-46)"
     authors:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"

@@ -2,25 +2,25 @@
 
 # Type 1 Diabetes in Czechia: Open Data
 
-An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czechia**, compiled from four public authorities (**ÚZIS ČR**, **CZSO**, **VZP ČR**, and **SÚKL**) into **49 processed tables** (1994-2026; **260 checksummed output files**). No patient-level personal data is published, and every figure traces back to its primary file via `SHA-256`.
+An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czechia**, compiled from four public authorities (**ÚZIS ČR**, **CZSO**, **VZP ČR**, and **SÚKL**) into **50 processed tables** (1994-2026; **265 checksummed output files**). No patient-level personal data is published, and every figure traces back to its primary file via `SHA-256`.
 
 | Estimated T1D in Czechia    | Youth 0–19 with sensor      | Published scope                | Source volume                                             |
 | --------------------------- | --------------------------- | ------------------------------ | --------------------------------------------------------- |
-| **~35,000 people**          | **98.6%** _(2025)_          | **49 tables · 30 charts**      | **118.63 million source rows**                            |
-| Strict NDR cohort: `34,294` | Pump: `55.7%` (`n = 5,193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (14 open datasets from 5 registers), CZSO, VZP, SÚKL |
+| **~35,000 people**          | **98.6%** _(2025)_          | **50 tables · 30 charts**      | **139.31 million source rows**                            |
+| Strict NDR cohort: `34,294` | Pump: `55.7%` (`n = 5,193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (15 open datasets from 5 registers), CZSO, VZP, SÚKL |
 
 _Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
 
-[Web explorer](https://data.sjednickou.cz/docs/en/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [49 tables](./data/CATALOG.md) · [AI](#ai-assistants) · [Methodology](./METHODOLOGY.md) · [Citation](#license-and-citation)
+[Web explorer](https://data.sjednickou.cz/docs/en/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [50 tables](./data/CATALOG.md) · [AI](#ai-assistants) · [Methodology](./METHODOLOGY.md) · [Citation](#license-and-citation)
 
 ## Start by role
 
 | Role                                 | Where to start                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Journalist, clinician, or reader** | **[Web explorer (EN)](https://data.sjednickou.cz/docs/en/)** ([what insurance covers](https://data.sjednickou.cz/docs/en/devices.html#coverage), [devices & annual caps](https://data.sjednickou.cz/docs/en/devices.html), [77 districts](https://data.sjednickou.cz/docs/en/districts.html)) · **[Excel overview (20 sheets, ~284 KB)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** and [full workbook (52 sheets)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx) · one-page guides ([clinicians](./docs/en/for-clinicians.md), [journalists](./docs/en/for-journalists.md)) · [overview report (CZ)](./reports/cz-t1d-overview.md) and [monthly VZP diff](./reports/vzp-monthly-diff.md) |
-| **Data analyst or researcher**       | All **49 tables** in typed Apache Parquet, CSV, and JSON with no Node.js required: [catalog (`data/CATALOG.md`)](./data/CATALOG.md) · [`data/` guide](./data/README.md) · [DuckDB, Python, and R starter scripts (`examples/`)](./examples/README.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Journalist, clinician, or reader** | **[Web explorer (EN)](https://data.sjednickou.cz/docs/en/)** ([what insurance covers](https://data.sjednickou.cz/docs/en/devices.html#coverage), [devices & annual caps](https://data.sjednickou.cz/docs/en/devices.html), [77 districts](https://data.sjednickou.cz/docs/en/districts.html)) · **[Excel overview (20 sheets, ~284 KB)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** and [full workbook (53 sheets)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx) · one-page guides ([clinicians](./docs/en/for-clinicians.md), [journalists](./docs/en/for-journalists.md)) · [overview report (CZ)](./reports/cz-t1d-overview.md) and [monthly VZP diff](./reports/vzp-monthly-diff.md) |
+| **Data analyst or researcher**       | All **50 tables** in typed Apache Parquet, CSV, and JSON with no Node.js required: [catalog (`data/CATALOG.md`)](./data/CATALOG.md) · [`data/` guide](./data/README.md) · [DuckDB, Python, and R starter scripts (`examples/`)](./examples/README.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | **AI assistant or developer**        | [`docs/llms.txt`](./docs/llms.txt) ([AI assistants](#ai-assistants)) · machine-readable [DCAT-AP-CZ](./data/catalog.dcat.jsonld) and [Frictionless v2](./data/datapackage.json) catalogs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Health project or data reuser**    | [`data/SHA256SUMS`](./data/SHA256SUMS) checksums (260 files) and the [stable consumer contract (`v1.x`)](./CONTRIBUTING.en.md#stable-contract-for-data-reusers) pinning file, cohort, and field names                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Health project or data reuser**    | [`data/SHA256SUMS`](./data/SHA256SUMS) checksums (265 files) and the [stable consumer contract (`v1.x`)](./CONTRIBUTING.en.md#stable-contract-for-data-reusers) pinning file, cohort, and field names                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 Run your first **DuckDB** query directly against the published Parquet file (no repository download, no Node.js):
 
@@ -180,18 +180,18 @@ All **30 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)
 
 ## AI assistants
 
-Language models get a machine-readable summary, **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), published at `https://data.sjednickou.cz/llms.txt`): all 49 tables, verified headline counts, methodology rules, and direct links to Parquet, JSON, DCAT, and `SHA256SUMS`.
+Language models get a machine-readable summary, **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), published at `https://data.sjednickou.cz/llms.txt`): all 50 tables, verified headline counts, methodology rules, and direct links to Parquet, JSON, DCAT, and `SHA256SUMS`.
 
 A public MCP server for AI assistants will follow if there is interest. Say so in [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
 
-## Repository map, 49 tables, and documentation
+## Repository map, 50 tables, and documentation
 
 | Folder                                                                                      | Contents                                                                                                                                                                                                | Audience                          |
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| [`data/excel/`](./data/README.md)                                                           | 2 ready-to-open Excel workbooks with column glossary: **Overview (20 sheets)** + **Full (52 sheets)**; the overview opens with a printable “Co hradí pojišťovna” (what insurance covers) sheet in Czech | Clinicians, journalists, families |
+| [`data/excel/`](./data/README.md)                                                           | 2 ready-to-open Excel workbooks with column glossary: **Overview (20 sheets)** + **Full (53 sheets)**; the overview opens with a printable “Co hradí pojišťovna” (what insurance covers) sheet in Czech | Clinicians, journalists, families |
 | [`reports/`](./reports/README.md)                                                           | Generated Markdown summaries (`cz-t1d-overview.md` + monthly VZP diff)                                                                                                                                  | Readers & media                   |
 | [`visualizations/`](./visualizations/README.md)                                             | All 30 publication-ready `.svg` charts and Vega-Lite specs                                                                                                                                              | Articles, talks, reports          |
-| [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md)                   | 49 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                                                                                                                      | Data analysts & researchers       |
+| [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md)                   | 50 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                                                                                                                      | Data analysts & researchers       |
 | [`docs/`](./docs/README.md)                                                                 | 4-page static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt)                                                                                           | Web contributors & AI agents      |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Node 26 streaming pipeline and domain-organized automated test suite                                                                                                                                    | Software developers               |
 
@@ -200,7 +200,7 @@ _CSV tip:_ prefer Apache Parquet (`data/parquet/`) to preserve column types and 
 **Documentation:** [`docs/en/for-clinicians.md`](./docs/en/for-clinicians.md) (clinician orientation) · [`docs/en/for-journalists.md`](./docs/en/for-journalists.md) (journalist sheet) · [`GLOSSARY.en.md`](./GLOSSARY.en.md) (glossary) · [`DATA_CARD.en.md`](./DATA_CARD.en.md) (intended vs. prohibited uses, `< 5` SDC) · [`METHODOLOGY.md`](./METHODOLOGY.md) (Czech, deduplication & cohorts) · [`SOURCES.md`](./SOURCES.md) (Czech, register map) · [`GAPS.md`](./GAPS.md) (Czech, missing indicators & cross-validation) · [`LEGAL.en.md`](./LEGAL.en.md) (Acts [372/2011](https://e-sbirka.gov.cz/sb/2011/372), [110/2019](https://e-sbirka.gov.cz/sb/2019/110), [106/1999](https://e-sbirka.gov.cz/sb/1999/106), [48/1997](https://e-sbirka.gov.cz/sb/1997/48), [288/2025](https://e-sbirka.gov.cz/sb/2025/288) Sb., [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)) · [`DATA_CHANGELOG.md`](./DATA_CHANGELOG.md) · [`CHANGELOG.md`](./CHANGELOG.md) · [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md) · [`SECURITY.md`](./SECURITY.md).
 
 <details>
-<summary><strong>What the 49 tables cover, open-data standards, and local Node 26 setup</strong></summary>
+<summary><strong>What the 50 tables cover, open-data standards, and local Node 26 setup</strong></summary>
 
 ### Published datasets (`data/processed/`, `data/parquet/`, `data/excel/`)
 
@@ -224,7 +224,7 @@ _CSV tip:_ prefer Apache Parquet (`data/parquet/`) to preserve column types and 
 - **Frictionless Data Package v2:** [`data/datapackage.json`](./data/datapackage.json)
 - **Czech National Open Data Catalog (`NKOD`) / `DIA` (`DCAT-AP-CZ 2026-09-23`):** [`data/catalog.dcat.jsonld`](./data/catalog.dcat.jsonld) + `data/dcat/*.jsonld`
 - **W3C `CSVW`, codebook, and codelists:** `data/processed/*.csv-metadata.json`, [`codebook.csv`](./data/processed/codebook.csv), [`codelists.csv`](./data/processed/codelists.csv)
-- **Output checksums:** [`data/SHA256SUMS`](./data/SHA256SUMS) (260 files verified by `(cd data && shasum -a 256 -c SHA256SUMS)`)
+- **Output checksums:** [`data/SHA256SUMS`](./data/SHA256SUMS) (265 files verified by `(cd data && shasum -a 256 -c SHA256SUMS)`)
 
 ### Local pipeline (Node 26 LTS)
 
@@ -311,7 +311,7 @@ _For academic publications, also cite the primary ÚZIS ČR, CZSO, VZP ČR, or S
   title        = {{t1d-cz-data}: Open Data on Type 1 Diabetes in Czechia},
   year         = {2026},
   howpublished = {Data portal: \url{https://data.sjednickou.cz/}, repository: \url{https://github.com/SheVyY/t1d-cz-data}},
-  note         = {Snapshot: December 2026; derived from official public registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
+  note         = {Snapshot: December 2026; derived from official public registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 
 @dataset{hozak_t1d_cz_data_2026_biblatex,
@@ -321,7 +321,7 @@ _For academic publications, also cite the primary ÚZIS ČR, CZSO, VZP ČR, or S
   date         = {2026},
   publisher    = {GitHub},
   url          = {https://data.sjednickou.cz/},
-  note         = {Source repository: https://github.com/SheVyY/t1d-cz-data. Derived from official open registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
+  note         = {Source repository: https://github.com/SheVyY/t1d-cz-data. Derived from official open registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 ```
 

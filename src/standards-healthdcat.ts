@@ -90,6 +90,7 @@ export function healthCategoriesForDataset(spec: DatasetSpec): string[] {
     n === "t1d-patients-by-specialty" ||
     n === "t1d-hospitalizations-e10-subcodes" ||
     n === "t1d-hospitalizations-length-of-stay" ||
+    n === "t1d-hospitalizations-commuting-by-region" ||
     n === "t1d-pregnancy-hospitalizations-o24"
   ) {
     codes = ["HRAD"];

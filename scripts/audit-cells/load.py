@@ -15,6 +15,7 @@ TABLES = [
     ("h0440", "uzis-nr-04-40.csv.gz", "regexp_matches(zdg,'^(E10|O24)')"),
     ("h2301", "uzis-nr-23-01.csv.gz", "ZDG like 'E10%'"),
     ("h0409", "uzis-nr-04-09.csv.gz", "zdg like 'E10%'"),
+    ("h0438", "uzis-nr-04-38.csv.gz", "diagnoza like 'E10%'"),
     ("p77", "uzis-nr-04-77.csv.gz", f"regexp_matches(diagnoza,{DIABETES})"),
     ("p78", "uzis-nr-04-78.csv.gz", "diagnoza='E10'"),
     ("s79", "uzis-nr-04-79.csv", "diagnoza='E10'"),

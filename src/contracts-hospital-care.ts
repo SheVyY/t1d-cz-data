@@ -1,4 +1,5 @@
-// Zod contracts for NRIP intensive care (NR-23-01) and NRHZS length of stay (NR-04-09) tables.
+// Zod contracts for NRIP intensive care (NR-23-01), NRHZS length of stay (NR-04-09) and commuting
+// for hospital care (NR-04-38).
 // Day columns use the < 5 count rule too: a day total of 1 to 4 bounds the cases behind it.
 import { z } from "zod";
 import { safeNonSmallCount, SuppressionFlagSchema } from "./contracts-shared.ts";
@@ -68,5 +69,42 @@ export const HospitalStayRowSchema = z
         code: "custom",
         message: `${row.year}/${row.hospital_type}: standard_days + icu_days must equal total_bed_days`,
       });
+    }
+  });
+
+const visibleCount = z.number().int().min(5);
+const share = z.number().min(0).max(100);
+
+/** No column is ever hidden here; only the national row has no most common other region. */
+export const HospitalCommutingRowSchema = z
+  .strictObject({
+    discharge_years: z.string().regex(/^20\d{2}-20\d{2}$/),
+    region_code: z.string().regex(/^CZ(0\d{2})?$/),
+    region_name: z.string().min(1),
+    age_band: z.enum(["all", "0-19", "20+"]),
+    total_cases: visibleCount,
+    own_region_cases: visibleCount.or(z.literal(0)),
+    other_region_cases: visibleCount.or(z.literal(0)),
+    pct_other_region: share,
+    top_other_region_code: z
+      .string()
+      .regex(/^CZ0\d{2}$/)
+      .nullable(),
+    top_other_region_name: z.string().min(1).nullable(),
+    top_other_region_cases: visibleCount.nullable(),
+    pct_top_other_region: share.nullable(),
+  })
+  .superRefine((row, ctx) => {
+    const key = `${row.discharge_years}/${row.region_code}/${row.age_band}`;
+    const issue = (message: string) =>
+      ctx.addIssue({ code: "custom", message: `${key}: ${message}` });
+    if (row.own_region_cases + row.other_region_cases !== row.total_cases) {
+      issue("own_region_cases + other_region_cases must equal total_cases");
+    }
+    if ((row.top_other_region_cases ?? 0) > row.other_region_cases) {
+      issue("top_other_region_cases cannot exceed other_region_cases");
+    }
+    if (row.top_other_region_code === row.region_code) {
+      issue("top_other_region_code must be another region");
     }
   });

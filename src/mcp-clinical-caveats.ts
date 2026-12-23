@@ -189,6 +189,12 @@ export function buildClinicalCaveats(
     );
   }
 
+  if (dataset === "t1d-hospitalizations-commuting-by-region") {
+    caveats.push(
+      "EPISODES, NOT PEOPLE, AND NOT A QUALITY MEASURE: counts acute E10 hospitalization episodes (NRHZS NR-04-38) by region of residence and region of the hospital in 5-year periods; one person can have several. A hospital in another region is often the nearest one (above all in Central Bohemia around Prague), so never rank regions or hospitals by this share. The adult share also moves with a coding change that removed many E10 episodes over age 60. Episodes with no stated residence are left out."
+    );
+  }
+
   if (dataset === "t1d-ndr-adjunct-therapy") {
     caveats.push(
       "ADJUNCT THERAPY & T1D/T2D BOUNDARY: Tracks insulin-treated patients who initially started on pure insulin monotherapy (within 1 year of first NR-18-01 record, zero non-insulin drugs in/before first insulin year). Drug classes overlap (a patient can take metformin + SGLT2i in the same year) and include pre-2017 WHO ATC codes (A10BX04/07/10/09/11/12) and fixed combinations (A10BD*, A10AE5*). Because NR-18-01 lacks a clinical T1D/T2D split, ages 40-59 and 60+ also include insulin-initiated T2D; ages 0-19 and 20-39 provide the cleanest T1D adjunct-therapy signal."

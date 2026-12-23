@@ -88,12 +88,12 @@
         "@type": "DataCatalog",
         "@id": "https://data.sjednickou.cz/docs/en/methodology.html#catalog",
         "name": "t1d-cz-data: Czech Type 1 Diabetes Open Data Catalog",
-        "description": "Catalog of 49 processed open datasets on type 1 diabetes (ICD-10 E10) in Czechia from official UZIS CR, CZSO, VZP CR, and SUKL registers, exposed via DCAT-AP-CZ, HealthDCAT-AP, and Frictionless Data Package.",
+        "description": "Catalog of 50 processed open datasets on type 1 diabetes (ICD-10 E10) in Czechia from official UZIS CR, CZSO, VZP CR, and SUKL registers, exposed via DCAT-AP-CZ, HealthDCAT-AP, and Frictionless Data Package.",
         "url": "https://data.sjednickou.cz/docs/en/methodology.html",
         "inLanguage": ["en", "cs"],
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
-        "dateModified": "2026-12-15",
+        "dateModified": "2026-12-17",
         "spatialCoverage": {
           "@type": "Place",
           "name": "Czech Republic"
@@ -1026,6 +1026,31 @@
           },
           {
             "@type": "Dataset",
+            "@id": "https://data.sjednickou.cz/data/dcat/t1d-hospitalizations-commuting-by-region.jsonld",
+            "identifier": "t1d-hospitalizations-commuting-by-region",
+            "name": "UZIS NRHZS NR-04-38: Acute E10 Hospitalizations Outside the Region of Residence by Age (2011–2025)",
+            "url": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-hospitalizations-commuting-by-region",
+            "license": "https://data.gov.cz/podmínky-užití/volný-přístup/",
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/vnd.apache.parquet",
+                "contentUrl": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-commuting-by-region.parquet"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.json"
+              }
+            ]
+          },
+          {
+            "@type": "Dataset",
             "@id": "https://data.sjednickou.cz/data/dcat/t1d-pregnancy-hospitalizations-o24.jsonld",
             "identifier": "t1d-pregnancy-hospitalizations-o24",
             "name": "UZIS NRHZS NR-04-40: Acute Pregnancy Diabetes Hospitalizations by 4-Character Subcode O24.0–O24.9 (2010–2025)",
@@ -1477,7 +1502,7 @@
     <header class="subpage-header">
       <div class="wrap">
         <p class="hero-kicker">
-          <span id="meta-date">Data snapshot: 2026-12-15</span>
+          <span id="meta-date">Data snapshot: 2026-12-17</span>
           · Data license: CC BY 4.0
         </p>
         <div class="subpage-head-row">
@@ -1492,7 +1517,7 @@
           <button type="button" class="btn-secondary" data-cite-modal-open>Cite dataset</button>
         </div>
         <nav class="subpage-jump-nav" aria-label="Methodology page sections">
-          <a href="#katalog-dat">49 tables</a>
+          <a href="#katalog-dat">50 tables</a>
           <a href="#github-archive">GitHub archive</a>
           <a href="#pravidla">Rules</a>
           <a href="#press">Press</a>
@@ -1507,9 +1532,9 @@
     <main id="main" class="wrap">
       <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
         <div id="data-catalog" class="catalog-head">
-          <h2 id="katalog-heading">Interactive catalog of all 49 tables</h2>
+          <h2 id="katalog-heading">Interactive catalog of all 50 tables</h2>
           <p class="section-intro">
-            Search all 49 published tables across 6 topic groups, preview the first rows in your
+            Search all 50 published tables across 6 topic groups, preview the first rows in your
             browser, open tables in Datasette Lite or DuckDB, and copy starter code (SQL, Python, R,
             curl) with APA 7 and BibTeX citations.
           </p>
@@ -1517,7 +1542,7 @@
         <div
           class="filter-bar catalog-filter-bar"
           role="search"
-          aria-label="Search all 49 published tables"
+          aria-label="Search all 50 published tables"
         >
           <label class="sr-only" for="catalog-search">Search tables by title or identifier</label>
           <input
@@ -2247,7 +2272,7 @@
       <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
         <h2 id="pro-analytiky-heading">Downloads, open-data standards &amp; SQL quickstart</h2>
         <p class="section-intro">
-          All 49 processed tables (from 118.63M source rows) ship in Excel, UTF-8 CSV, JSON, and
+          All 50 processed tables (from 139.31M source rows) ship in Excel, UTF-8 CSV, JSON, and
           Apache Parquet. Starter scripts for
           <a href="../../examples/duckdb_queries.sql"><code>DuckDB</code></a
           >, <a href="../../examples/analyze_python.py"><code>Python</code></a
@@ -2267,7 +2292,7 @@
             Excel Overview (20 sheets)
           </a>
           <a class="dl-link" href="../../data/excel/t1d-cz-data.xlsx" download>
-            Full Excel Workbook (52 sheets)
+            Full Excel Workbook (53 sheets)
           </a>
           <a
             class="dl-link"
@@ -2335,7 +2360,7 @@ ORDER BY age;</code></pre>
                 <div>
                   <strong>Public Czech registers</strong>
                   <p>
-                    14 open datasets from 5 registers at ÚZIS ČR (NDR, NRHZS, NRHOSP, NRIP, NRPZS),
+                    15 open datasets from 5 registers at ÚZIS ČR (NDR, NRHZS, NRHOSP, NRIP, NRPZS),
                     CZSO (<code>OBY02D</code>, <code>OBY04BCR</code>), SÚKL (<code>eRecept</code>,
                     <code>DLP</code>), and monthly VZP ČR Group 05 catalogs over an allowlisted
                     HTTPS fetcher.
@@ -2358,7 +2383,7 @@ ORDER BY age;</code></pre>
                 <div>
                   <strong>Open standards (Parquet, DCAT)</strong>
                   <p>
-                    49 tables published as CSV, JSON, Apache Parquet, and Excel (20 / 52 sheets),
+                    50 tables published as CSV, JSON, Apache Parquet, and Excel (20 / 53 sheets),
                     Frictionless v2, W3C CSVW, NKOD DCAT-AP-CZ, and 30 charts (60 SVGs).
                   </p>
                 </div>

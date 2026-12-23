@@ -50,7 +50,7 @@
     />
     <meta
       property="og:description"
-      content="49 processed tables from 118.63M public register rows (ÚZIS ČR, CZSO, VZP ČR, SÚKL, 1994–2026): 98.6% CGM/FGM in youth 0–19, 4-character E10.1 DKA series, 7-insurer device reimbursements (2.68B CZK), live 2026 VZP copay explorer & 77 Czech districts. CC BY 4.0."
+      content="50 processed tables from 139.31M public register rows (ÚZIS ČR, CZSO, VZP ČR, SÚKL, 1994–2026): 98.6% CGM/FGM in youth 0–19, 4-character E10.1 DKA series, 7-insurer device reimbursements (2.68B CZK), live 2026 VZP copay explorer & 77 Czech districts. CC BY 4.0."
     />
     <meta property="og:url" content="https://data.sjednickou.cz/docs/en/" />
     <meta property="og:image" content="https://data.sjednickou.cz/docs/en/og.png" />
@@ -87,7 +87,7 @@
         "@type": "Dataset",
         "name": "t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)",
         "alternateName": "Otevřená data o diabetu 1. typu v České republice (ÚZIS ČR + ČSÚ + VZP ČR + SÚKL)",
-        "description": "Reproducible, anonymized open public-health datasets on type 1 diabetes (ICD-10 E10) in Czechia from 14 official datasets across 5 UZIS CR registers (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), CZSO DataStat OBY02D and OBY04BCR, SUKL eRecept/DLP, and the VZP CR Group 05 reimbursement catalog. No direct patient PII.",
+        "description": "Reproducible, anonymized open public-health datasets on type 1 diabetes (ICD-10 E10) in Czechia from 15 official datasets across 5 UZIS CR registers (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/38/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), CZSO DataStat OBY02D and OBY04BCR, SUKL eRecept/DLP, and the VZP CR Group 05 reimbursement catalog. No direct patient PII.",
         "url": "https://github.com/SheVyY/t1d-cz-data",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
@@ -110,6 +110,7 @@
           "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-77/Otevrena-data-NR-04-77-vykony-diagnoza.csv.gz",
           "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-78/Otevrena-data-NR-04-78-vykony-diagnoza-odbornost.csv.gz",
           "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-79/Otevrena-data-NR-04-79-diagnozy-odbornost.csv",
+          "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/Otevrena-data-NR-04-38-migrace-luzkova-pece.csv.gz",
           "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-46/Otevrena-data-NR-04-46-poukazy-zdravotnicke-prostredky-okres-predepsani-vydej-bydliste.csv.gz",
           "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz",
           "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/Otevrena-data-NR-04-40-hospitalizacni-pripady-akutni-pece-dg4znaky.csv.gz",
@@ -132,7 +133,7 @@
           },
           {
             "@type": "DataDownload",
-            "name": "Full Excel Workbook (52 sheets)",
+            "name": "Full Excel Workbook (53 sheets)",
             "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "contentUrl": "https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx"
           },
@@ -289,13 +290,13 @@
         <div class="hero-main">
           <p class="hero-kicker">
             Czech Republic (pop. 10.9M, universal public insurance) ·
-            <span id="meta-date">Data snapshot: 2026-12-15</span> · CC BY 4.0
+            <span id="meta-date">Data snapshot: 2026-12-17</span> · CC BY 4.0
           </p>
           <h1>Open Data on Type 1 Diabetes in Czechia</h1>
           <p class="lead">
             How many people in Czechia live with type 1 diabetes, how many children have a
             reimbursed sensor and how much do people pay towards their devices? Answers from public
-            registers: 30 charts, 49 tables, a copay calculator and all 77 districts.
+            registers: 30 charts, 50 tables, a copay calculator and all 77 districts.
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Explore charts ↓</a>
@@ -440,10 +441,10 @@
                   >, <span class="router-note">main tables for a quick read</span></span
                 >
                 <span class="router-dl"
-                  ><a href="../../data/excel/t1d-cz-data.xlsx" download>Full Excel (52 sheets)</a>,
+                  ><a href="../../data/excel/t1d-cz-data.xlsx" download>Full Excel (53 sheets)</a>,
                   <span class="router-note">every table, for your own analysis</span></span
                 >
-                <a href="./methodology.html#data-catalog">Catalog of 49 tables (CSV, Parquet)</a>
+                <a href="./methodology.html#data-catalog">Catalog of 50 tables (CSV, Parquet)</a>
               </span>
             </li>
           </ul>

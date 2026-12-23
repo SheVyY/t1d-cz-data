@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:14:31.000Z",
+  "generatedAt": "2026-12-17T14:55:39.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "note": "Věkové rozdělení prvního záznamu v NDR (5letá pásma 0–59 let, okno 2015–2024 po 5letém vstupním filtračním období 2010–2014) s oddělením trvale čistě inzulinových pacientů (Y0 + Y+1) pro odfiltrování přechodného GDM, s ochranou < 5 SDC.",
   "rows": [

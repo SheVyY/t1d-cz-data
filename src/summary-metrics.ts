@@ -259,6 +259,19 @@ function minMaxYears(rows: Array<Record<string, unknown>>): [number | null, numb
   return Number.isFinite(min) ? [min, max] : [null, null];
 }
 
+/** Years covered by tables that publish periods ("2021-2025") instead of single years. */
+function minMaxPeriods(rows: Array<Record<string, unknown>>): [number | null, number | null] {
+  const years: Array<{ year: number }> = [];
+  for (const r of rows) {
+    const period = r.window ?? r.start_years ?? r.discharge_years;
+    const m = /^(\d{4})-(\d{4})$/.exec(typeof period === "string" ? period.trim() : "");
+    // People first seen in 2024 and followed for 1 year are looked up in 2025.
+    if (m)
+      years.push({ year: Number(m[1]) }, { year: Number(m[2]) + Number(r.years_since_start ?? 0) });
+  }
+  return minMaxYears(years);
+}
+
 /**
  * Collects deterministic repository inventory, latest register years, headline KPIs, and
  * schema-driven catalog rows directly from `data/processed/`, `data/SHA256SUMS`, and `visualizations/`.
@@ -305,14 +318,8 @@ export async function collectSummaryMetrics(rootDir: string): Promise<SummaryMet
     } else if (spec.name === "vzp-diabetes-devices") {
       timeRange = "měsíčně (aktuální)";
     } else {
-      const windows = new Set(
-        rows
-          .map((r) => (typeof r.window === "string" ? r.window.trim() : ""))
-          .filter((w) => /^\d{4}-\d{4}$/.test(w))
-      );
-      if (windows.size === 1) {
-        timeRange = [...windows][0]!.replace("-", "–");
-      }
+      const [from, to] = minMaxPeriods(rows);
+      if (from !== null) timeRange = `${from}–${to}`;
     }
     datasets.push({
       name: spec.name,

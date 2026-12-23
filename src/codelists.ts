@@ -354,6 +354,15 @@ export function buildCodelistRows(): {
       code: code!,
       label_cs: label_cs!,
     })),
+    ...[
+      ["all", "Všechny věky (t1d-hospitalizations-commuting-by-region)"],
+      ["0-19", "Děti a dospívající 0–19 let (t1d-hospitalizations-commuting-by-region)"],
+      ["20+", "Dospělí 20 a více let (t1d-hospitalizations-commuting-by-region)"],
+    ].map(([code, label_cs]) => ({
+      codelist: "age_band_hosp_commuting",
+      code: code!,
+      label_cs: label_cs!,
+    })),
     {
       codelist: "persistence_device",
       code: "pump",

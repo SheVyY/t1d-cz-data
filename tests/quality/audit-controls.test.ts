@@ -49,7 +49,8 @@ const DIRECT_CODELIST = Object.fromEntries(
     "age_group_code:nzis_age_group product_class:insulin_product_class atc:insulin_atc7 " +
     "specialty_group:e10_specialty_group document_type:document_type " +
     "facility_kind:clinic_facility_kind approval_flag:vzp_approval_flag " +
-    "pack_type:vzp_pack_type unit:vzp_unit hospital_type:hospital_type device:persistence_device"
+    "pack_type:vzp_pack_type unit:vzp_unit hospital_type:hospital_type device:persistence_device " +
+    "top_other_region_code:region_nuts3"
   )
     .split(" ")
     .map((pair) => pair.split(":") as [string, string])
@@ -82,6 +83,7 @@ test("1. codelists.csv covers 100% of observed codified values across published 
     "t1d-ndr-strict-insulin-only": "age_band_ndr_strict",
     "t1d-ndr-adjunct-therapy": "age_band_ndr_strict",
     "t1d-ndr-device-persistence": "age_band_ndr_persistence",
+    "t1d-hospitalizations-commuting-by-region": "age_band_hosp_commuting",
   };
   const one = (name: string, kind: "codes" | "labels" = "codes"): ColRule => ({
     allowed: use(name, kind),
@@ -94,7 +96,7 @@ test("1. codelists.csv covers 100% of observed codified values across published 
       const extra =
         ds === "t1d-device-prescribing-by-region"
           ? [...use("prescriber_region_extra")]
-          : ds.startsWith("sukl-")
+          : ds.startsWith("sukl-") || ds === "t1d-hospitalizations-commuting-by-region"
             ? ["CZ"]
             : [];
       return { allowed: extra.length > 0 ? new Set([...base, ...extra]) : base };

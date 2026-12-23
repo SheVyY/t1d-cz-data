@@ -414,6 +414,10 @@ const TABLE_KEYWORDS = new Map([
     "delka pobytu length stay los osetrovaci dny bed days hospitalizace hospitalization nemocnice inpatient",
   ],
   [
+    "t1d-hospitalizations-commuting-by-region",
+    "dojizdeni nemocnice kraj bydliste jiny commuting region hospital hospitalizace hospitalization inpatient deti",
+  ],
+  [
     "t1d-pregnancy-hospitalizations-o24",
     "tehotenstvi tehotenska pregnancy pregnant gestacni gestational porod delivery o24 hospitalizace hospitalization",
   ],

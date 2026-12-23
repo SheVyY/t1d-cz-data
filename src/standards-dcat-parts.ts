@@ -94,6 +94,7 @@ export function dcatFrequency(name: string, sourceIds: string[]): string {
         id === "uzis-nr-04-30" ||
         id === "uzis-nr-23-01" ||
         id === "uzis-nr-04-09" ||
+        id === "uzis-nr-04-38" ||
         id === "uzis-nr-04-78" ||
         id === "uzis-nr-04-79" ||
         id === "uzis-nr-04-46"
@@ -149,6 +150,12 @@ export function dcatTemporal(
   ) {
     return {
       začátek: temporalStartOverride ?? "2010-01-01",
+      konec: temporalEndOverride ?? "2025-12-31",
+    };
+  }
+  if (name === "t1d-hospitalizations-commuting-by-region") {
+    return {
+      začátek: temporalStartOverride ?? "2011-01-01",
       konec: temporalEndOverride ?? "2025-12-31",
     };
   }

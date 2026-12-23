@@ -213,6 +213,11 @@ const CODELIST_LABELS_EN: Readonly<Record<string, Readonly<Record<string, string
     "20-39": "Adults aged 20-39 (t1d-ndr-device-persistence)",
     "40+": "Adults aged 40+ (t1d-ndr-device-persistence)",
   },
+  age_band_hosp_commuting: {
+    all: "All ages (t1d-hospitalizations-commuting-by-region)",
+    "0-19": "Children and adolescents aged 0-19 (t1d-hospitalizations-commuting-by-region)",
+    "20+": "Adults aged 20+ (t1d-hospitalizations-commuting-by-region)",
+  },
   persistence_device: {
     pump: "Insulin pump or its supplies (DM_prostredky_IP)",
     sensor: "CGM or FGM sensor (DM_prostredky_CGM, DM_prostredky_FGM)",
