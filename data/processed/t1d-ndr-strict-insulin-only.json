@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:32:34.000Z",
+  "generatedAt": "2026-12-15T14:14:31.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "note": "Přísná kohorta jen na inzulinu (odhad diabetu 1. typu z historie léčby): v daném roce jen inzulin, v žádném roce souboru neinzulinové antidiabetikum a inzulin nejpozději rok po prvním záznamu. Starší roky se s každým vydáním přepočítávají; roky blízko roku 2010 jsou nadsazené. Ochrana malých buněk (< 5).",
   "rows": [

@@ -61,7 +61,7 @@
       "@id": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip"
     },
     {
-      "@id": "https://opendata.sukl.gov.cz/soubory/SOD20261127/DLP20261127.zip"
+      "@id": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
     }
   ],
   "dc:publisher": {
@@ -75,7 +75,7 @@
   },
   "dc:rights": "Otevřená data SÚKL (podmínky užití: https://opendata.sukl.gov.cz/podminky-uziti-otevrenych-dat, bez osobních údajů pacientů ani lékařů); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
   "dc:modified": {
-    "@value": "2026-12-09T18:32:34.000Z",
+    "@value": "2026-12-15T14:14:31.000Z",
     "@type": "xsd:dateTime"
   },
   "tableSchema": {

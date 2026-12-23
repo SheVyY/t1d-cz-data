@@ -5,7 +5,7 @@
 - Portal: https://data.sjednickou.cz
 - GitHub: https://github.com/SheVyY/t1d-cz-data
 - Press & data contact: data@sjednickou.cz
-- Latest snapshot date: 2026-12-09
+- Latest snapshot date: 2026-12-15
 - Inventory: 48 datasets, 118.63M scanned source rows, 28 charts (56 SVGs), 255 SHA-256 verified files.
 
 ## Verified headline figures (do not mix denominators)
@@ -46,7 +46,7 @@
   author  = {Hozák, Sebastian},
   title   = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},
   year    = {2026},
-  date    = {2026-12-09},
+  date    = {2026-12-15},
   version = {1.0.0},
   url     = {https://data.sjednickou.cz/},
   note    = {Derived from official UZIS CR, CZSO, VZP CR, and SUKL open registers; CC BY 4.0}
