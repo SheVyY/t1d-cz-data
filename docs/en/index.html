@@ -67,7 +67,7 @@
     />
     <meta
       name="twitter:description"
-      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 30 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
+      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 33 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
     <meta
@@ -298,7 +298,7 @@
           <p class="lead">
             How many people in Czechia live with type 1 diabetes, how many children have a
             reimbursed sensor and how much do people pay towards their devices? Answers from public
-            registers: 30 charts, 52 tables, a copay calculator and all 77 districts.
+            registers: 33 charts, 52 tables, a copay calculator and all 77 districts.
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Explore charts ↓</a>
@@ -480,7 +480,7 @@
               using the keyboard arrow keys.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 30 charts ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 33 charts ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Four-step overview briefing">
           <button
@@ -819,7 +819,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          All (30)
+          All (33)
         </button>
         <button
           type="button"
@@ -830,7 +830,7 @@
           tabindex="-1"
           data-chart-group="ndr"
         >
-          Sensors, Pumps &amp; Age (12)
+          Sensors, Pumps &amp; Age (13)
         </button>
         <button
           type="button"
@@ -841,7 +841,7 @@
           tabindex="-1"
           data-chart-group="pomucky"
         >
-          Spend &amp; Devices (4)
+          Spend &amp; Devices (5)
         </button>
         <button
           type="button"
@@ -852,7 +852,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizations &amp; DKA (8)
+          Hospitalizations &amp; DKA (9)
         </button>
         <button
           type="button"
@@ -2066,6 +2066,175 @@
                   children newly entering Czech public health insurance that year; the register
                   records neither reason nor nationality, so this cannot be verified from the data.
                   Details in <code>t1d-ndr-onset-adoption.csv</code>.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-bez-uhrady" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>People without a reimbursed pump or sensor 1 to 3 years after the first</h2>
+            <div class="chart-deck">
+              <p>
+                In year 3 after the first reimbursement, 4.5% of people had no reimbursed pump and
+                4.5% had no reimbursed sensor. The share is lowest at ages 0–19: 2.6% for both pumps
+                and sensors.
+              </p>
+              <p>
+                A year without reimbursement does not prove that a person stopped using the device.
+                Some people are reimbursed again later, and the registry gives no reason.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">No reimbursed pump, year 3</span
+                ><span class="chart-stat-val">4.5%</span
+                ><span class="chart-stat-label">76 of 1,674 people</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">No reimbursed sensor, year 3</span
+                ><span class="chart-stat-val">4.5%</span
+                ><span class="chart-stat-label">690 of 15,326 people</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Ages 0–19, year 3</span
+                ><span class="chart-stat-val">2.6%</span
+                ><span class="chart-stat-label">for both pumps and sensors</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: people without a reimbursed pump or sensor"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-33-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-33"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: people without a reimbursed pump or sensor"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-33-table" hidden></div>
+              <div class="chart-mount" id="vis-33">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/33-device-persistence-by-age.svg"
+                  width="833"
+                  height="713"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Dots with confidence intervals in two panels: share of people without a reimbursed pump and without a reimbursed sensor in years 1, 2 and 3 after the first reimbursement, by age. In year 3 for pumps 2.6%, 6.6% and 9.9%, for sensors 2.6%, 5.9% and 4.4%."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2019–2025, CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/33-device-persistence-by-age.csv"
+                  download
+                  aria-label="Data for this chart (CSV): people without a reimbursed pump or sensor"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-33"
+                  data-png-name="33-device-persistence-by-age.png"
+                  aria-label="Download PNG: people without a reimbursed pump or sensor"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/33-device-persistence-by-age.svg"
+                  download
+                  aria-label="Download SVG: people without a reimbursed pump or sensor"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/33-device-persistence-by-age.vl.json"
+                  aria-label="Vega-Lite spec: people without a reimbursed pump or sensor"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/t1d-ndr-device-persistence.csv"
+                  aria-label="CSV data: people without a reimbursed pump or sensor"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/t1d-ndr-device-persistence.parquet"
+                  aria-label="Parquet data: people without a reimbursed pump or sensor"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: people without a reimbursed pump or sensor"
+                  data-cite="Chart People without a reimbursed pump or sensor 1 to 3 years after the first from t1d-cz-data (processed from ÚZIS NDR NR-18-01 open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Method: who is followed and what a year without reimbursement means</summary>
+              <div class="method-note-body">
+                <p>
+                  Processed from the
+                  <a href="./methodology.html#ndr"><code>NR-18-01</code></a> dataset for people in
+                  the strict insulin-only cohort whose first reimbursement was in 2019–2022. The
+                  following years are calendar years.
+                </p>
+                <p>
+                  Only people with a registry record in all three following years are followed.
+                  People who died or disappeared from the registry are not in the share. Switching
+                  between sensor types does not count as a gap.
+                </p>
+                <p>
+                  The 40+ band also includes some people with type 2 diabetes. For pumps it has only
+                  191 people, so the interval is wide. The table also has the older 2013–2018 period
+                  and a split by women and men.
                 </p>
               </div>
             </details>
@@ -3532,6 +3701,175 @@
           </article>
         </section>
 
+        <section id="sekce-uhrady-inzulinu" class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Spending on insulin, all types of diabetes (2021–2025)</h2>
+            <div class="chart-deck">
+              <p>
+                In 2025 Czech health insurers paid CZK 2.94 billion for insulin, compared with CZK
+                2.95 billion in 2021. Long-acting insulins make up the largest part (CZK 1.09
+                billion in 2025), followed by rapid-acting mealtime insulins (CZK 0.91 billion).
+              </p>
+              <p>
+                This covers everyone with diabetes who uses insulin, including type 2. The source
+                has no diagnosis, so the amounts cannot be divided by the number of people with type
+                1.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">All insulins (2025)</span
+                ><span class="chart-stat-val">CZK 2.94B</span
+                ><span class="chart-stat-label">CZK 2.95B in 2021</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Packages (2025)</span
+                ><span class="chart-stat-val">2.48M</span
+                ><span class="chart-stat-label">2.42M in 2021</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">GLP-1 combinations (2025)</span
+                ><span class="chart-stat-val">CZK 0.67B</span
+                ><span class="chart-stat-label">used in type 2</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: spending on insulin by group"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-31-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-31"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: spending on insulin by group"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-31-table" hidden></div>
+              <div class="chart-mount" id="vis-31">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/31-insulin-spend-5y.svg"
+                  width="824"
+                  height="579"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Stacked columns: annual spending of all insurers on insulin from 2021 to 2025 by insulin group. In total CZK 2.95 billion in 2021 and CZK 2.94 billion in 2025, with long-acting insulins the largest part."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-28</a
+                >
+                (2021–2025, CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/31-insulin-spend-5y.csv"
+                  download
+                  aria-label="Data for this chart (CSV): spending on insulin by group"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-31"
+                  data-png-name="31-insulin-spend-5y.png"
+                  aria-label="Download PNG: spending on insulin by group"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/31-insulin-spend-5y.svg"
+                  download
+                  aria-label="Download SVG: spending on insulin by group"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/31-insulin-spend-5y.vl.json"
+                  aria-label="Vega-Lite spec: spending on insulin by group"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/t1d-insulins-by-insurer.csv"
+                  aria-label="CSV data: spending on insulin by group"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/t1d-insulins-by-insurer.parquet"
+                  aria-label="Parquet data: spending on insulin by group"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: spending on insulin by group"
+                  data-cite="Chart Spending on insulin, all types of diabetes (2021–2025) from t1d-cz-data (processed from ÚZIS NRHZS NR-04-28 open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Method: insulin groups, prices and limits</summary>
+              <div class="method-note-body">
+                <p>
+                  Processed from the
+                  <a href="./methodology.html#nrhzs"><code>NR-04-28</code></a> dataset: spending of
+                  all 7 insurers on ATC <code>A10A</code> medicines. Glucagon is in the table as
+                  well, but not in the chart.
+                </p>
+                <p>
+                  Amounts are in current prices, not adjusted for inflation. The dataset description
+                  does not state VAT or whether manufacturer discounts are reflected. The data give
+                  no reason for the 2023 drop in long-acting insulins.
+                </p>
+                <p>
+                  The split by insurer is in the downloadable table. Insurers differ in the number
+                  and age of the people they cover, so the chart does not compare them.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
         <section id="sekce-hospitalizace" class="chart-section" data-chart-group="hospitalizace">
           <article class="chart-article">
             <h2>31 years of primary ICD-10 E10 hospitalizations (1994–2024)</h2>
@@ -3855,6 +4193,175 @@
                   The ratio is not age-standardized and shifts between years with coding changes.
                   The Czechia value also includes episodes with no region recorded, so it differs
                   from the regional average.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-mimo-kraj" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>E10 hospitalizations outside the home region (2021–2025)</h2>
+            <div class="chart-deck">
+              <p>
+                Of hospital episodes at ages 0–19, 23.0% took place in a region other than the home
+                region, and 16.9% at ages 20 and over. In Central Bohemia it was 75.9% and 40.8%,
+                and most of them were in Prague.
+              </p>
+              <p>
+                The chart is not a ranking of regions. A hospital in another region may be the
+                nearest one, and the source gives neither distance nor the reason why a person was
+                there.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Ages 0–19, Czechia overall</span
+                ><span class="chart-stat-val">23.0%</span
+                ><span class="chart-stat-label">1,841 of 8,014 episodes</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Ages 20+, Czechia overall</span
+                ><span class="chart-stat-val">16.9%</span
+                ><span class="chart-stat-label">1,634 of 9,688 episodes</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Children from Central Bohemia in Prague</span
+                ><span class="chart-stat-val">72.0%</span
+                ><span class="chart-stat-label">936 of 1,300 episodes</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: E10 hospitalizations outside the home region"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-32-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-32"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: E10 hospitalizations outside the home region"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-32-table" hidden></div>
+              <div class="chart-mount" id="vis-32">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/32-hospitalizations-outside-region.svg"
+                  width="763"
+                  height="668"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Two dots per region: share of E10 hospital episodes in another region at ages 0–19 and 20 and over in 2021 to 2025. Czechia overall 23.0% and 16.9%, Central Bohemia 75.9% and 40.8%."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Source:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-38</a
+                >
+                (2021–2025, CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/32-hospitalizations-outside-region.csv"
+                  download
+                  aria-label="Data for this chart (CSV): E10 hospitalizations outside the home region"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-32"
+                  data-png-name="32-hospitalizations-outside-region.png"
+                  aria-label="Download PNG: E10 hospitalizations outside the home region"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/32-hospitalizations-outside-region.svg"
+                  download
+                  aria-label="Download SVG: E10 hospitalizations outside the home region"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/32-hospitalizations-outside-region.vl.json"
+                  aria-label="Vega-Lite spec: E10 hospitalizations outside the home region"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/t1d-hospitalizations-commuting-by-region.csv"
+                  aria-label="CSV data: E10 hospitalizations outside the home region"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/t1d-hospitalizations-commuting-by-region.parquet"
+                  aria-label="Parquet data: E10 hospitalizations outside the home region"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: E10 hospitalizations outside the home region"
+                  data-cite="Chart E10 hospitalizations outside the home region (2021–2025) from t1d-cz-data (processed from ÚZIS NRHZS NR-04-38 open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Method: what is counted and what the share does not say</summary>
+              <div class="method-note-body">
+                <p>
+                  Processed from the
+                  <a href="./methodology.html#nrhzs"><code>NR-04-38</code></a> dataset. It counts
+                  acute hospital stays with principal diagnosis <code>E10</code>, as episodes, not
+                  people. The year is the year of discharge.
+                </p>
+                <p>
+                  Five years are added together because one region has few episodes in a single
+                  year. Episodes with no home region recorded are not in the chart.
+                </p>
+                <p>
+                  The table also has 2011–2015 and 2016–2020. The adult share is affected by a
+                  change in coding between periods: some <code>E10</code> episodes in older people
+                  are now recorded as <code>E11</code>. The share does not measure quality of care.
                 </p>
               </div>
             </details>

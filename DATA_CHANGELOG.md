@@ -6,7 +6,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 ## Aktuální datový snímek (automaticky aktualizováno: 2026-12-17, otisk `001f5dbe`)
 
-- **Rozsah dat:** **52 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **143,10 mil. vstupních řádků**, **55 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 20 listů), **30 vektorových SVG grafů** (30 CZ + 30 EN) a **275 souborů** v `data/SHA256SUMS`.
+- **Rozsah dat:** **52 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **143,10 mil. vstupních řádků**, **55 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 20 listů), **33 vektorových SVG grafů** (33 CZ + 33 EN) a **275 souborů** v `data/SHA256SUMS`.
 - **Časové pokrytí registrů:** NDR `NR-18-01` 2010–2025, ČSÚ `OBY02D` 2010–2025, NRHOSP `NR-05-01` 1994–2024, 4znakové akutní `NR-04-40` 2010–2025, úhrady 7 pojišťoven `NR-04-30` 2021–2025, pomůcky `NR-04-82` 2024–2026.
 - **Poslední měsíční změna VZP sk. 05:** `v1151 → v1152` (+7 / -1 / ~1) (detail v [`reports/vzp-monthly-diff.md`](./reports/vzp-monthly-diff.md) a [`data/processed/vzp-reimbursement-changelog.csv`](./data/processed/vzp-reimbursement-changelog.csv)).
 
@@ -18,7 +18,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 | Datum      | VZP sk. 05       | Tabulek | Vstupních řádků | Otisk zdrojů | Výstupy                      |
 | ---------- | ---------------- | ------: | --------------: | ------------ | ---------------------------- |
-| 2026-12-17 | v1152 (+7/-1/~1) |      52 |     143,10 mil. | `001f5dbe`   | 30 grafů, 275 SHA256 souborů |
+| 2026-12-17 | v1152 (+7/-1/~1) |      52 |     143,10 mil. | `001f5dbe`   | 33 grafů, 275 SHA256 souborů |
 | 2026-12-17 | v1152 (+7/-1/~1) |      51 |     140,66 mil. | `215d1961`   | 30 grafů, 270 SHA256 souborů |
 | 2026-12-17 | v1152 (+7/-1/~1) |      50 |     139,31 mil. | `08c1ecdb`   | 30 grafů, 265 SHA256 souborů |
 | 2026-12-15 | v1152 (+7/-1/~1) |      49 |     118,63 mil. | `a1fc2029`   | 30 grafů, 260 SHA256 souborů |

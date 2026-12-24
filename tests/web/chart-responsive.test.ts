@@ -292,6 +292,14 @@ test("white map labels get a dark halo layer underneath on phones", () => {
   assert.equal(desk.vconcat[0].width, 580);
 });
 
+test("stacked panels with short row labels use the width that long names would need", () => {
+  const panel = { mark: "point", encoding: { y: { type: "nominal" } } };
+  const wide = { usermeta: { shortRowLabels: true }, vconcat: [panel, panel] };
+  assert.equal(adaptChartSpecForViewport(wide, 320).vconcat[0].width, 320 - 84);
+  assert.equal(adaptChartSpecForViewport(wide, 800).vconcat[1].width, 800 - 84);
+  assert.equal(adaptChartSpecForViewport({ vconcat: [panel] }, 800).vconcat[0].width, 580);
+});
+
 test("map labels that switch ink with the fill get the switched ink as halo", () => {
   const cond = { test: "contrast(scale('c', datum.v), '#ffffff') >= 4.5", value: "#ffffff" };
   const spec = {

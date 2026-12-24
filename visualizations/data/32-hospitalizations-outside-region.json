@@ -1,0 +1,42 @@
+{
+  "columns": [
+    "Kraj bydliště",
+    "Věkové pásmo",
+    "Hospitalizace v jiném kraji (%)",
+    "Případů v jiném kraji",
+    "Případů celkem"
+  ],
+  "numeric": [false, false, true, true, true],
+  "rows": [
+    ["Česká republika", "0–19 let", "23,0", "1 841", "8 014"],
+    ["Česká republika", "20 a více let", "16,9", "1 634", "9 688"],
+    ["Hlavní město Praha", "0–19 let", "3,5", "33", "937"],
+    ["Hlavní město Praha", "20 a více let", "12,3", "121", "980"],
+    ["Středočeský kraj", "0–19 let", "75,9", "987", "1 300"],
+    ["Středočeský kraj", "20 a více let", "40,8", "462", "1 133"],
+    ["Jihočeský kraj", "0–19 let", "15,3", "73", "477"],
+    ["Jihočeský kraj", "20 a více let", "15,9", "83", "521"],
+    ["Plzeňský kraj", "0–19 let", "10,3", "41", "400"],
+    ["Plzeňský kraj", "20 a více let", "10,8", "67", "622"],
+    ["Karlovarský kraj", "0–19 let", "20,2", "46", "228"],
+    ["Karlovarský kraj", "20 a více let", "25,3", "41", "162"],
+    ["Ústecký kraj", "0–19 let", "14,7", "89", "604"],
+    ["Ústecký kraj", "20 a více let", "16,6", "148", "892"],
+    ["Liberecký kraj", "0–19 let", "34,5", "133", "385"],
+    ["Liberecký kraj", "20 a více let", "21,3", "63", "296"],
+    ["Královéhradecký kraj", "0–19 let", "16,3", "58", "356"],
+    ["Královéhradecký kraj", "20 a více let", "15,1", "85", "564"],
+    ["Pardubický kraj", "0–19 let", "24,6", "81", "329"],
+    ["Pardubický kraj", "20 a více let", "31,7", "146", "460"],
+    ["Kraj Vysočina", "0–19 let", "21,9", "75", "342"],
+    ["Kraj Vysočina", "20 a více let", "16,0", "73", "457"],
+    ["Jihomoravský kraj", "0–19 let", "6,2", "60", "969"],
+    ["Jihomoravský kraj", "20 a více let", "10,5", "113", "1 074"],
+    ["Olomoucký kraj", "0–19 let", "4,0", "21", "527"],
+    ["Olomoucký kraj", "20 a více let", "4,9", "43", "871"],
+    ["Zlínský kraj", "0–19 let", "26,4", "90", "341"],
+    ["Zlínský kraj", "20 a více let", "11,2", "55", "493"],
+    ["Moravskoslezský kraj", "0–19 let", "6,6", "54", "819"],
+    ["Moravskoslezský kraj", "20 a více let", "11,5", "134", "1 163"]
+  ]
+}

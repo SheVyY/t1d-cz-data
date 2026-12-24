@@ -23,6 +23,7 @@ export const PARITY_TESTS: readonly string[] = [
   "tests/web/chart-text-parity.test.ts",
   "tests/web/docs-facts.test.ts",
   "tests/web/hospitalizations-by-age-facts.test.ts",
+  "tests/web/charts-31-33-facts.test.ts",
   "tests/web/hospitalizations-by-region-facts.test.ts",
   "tests/web/hospitalizations-intensive-care-facts.test.ts",
   "tests/web/hospitalizations-length-of-stay-facts.test.ts",

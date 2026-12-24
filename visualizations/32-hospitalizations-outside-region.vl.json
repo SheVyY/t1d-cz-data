@@ -1,0 +1,190 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Hospitalizace E10 mimo kraj bydliště: děti a dospělí (2021–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-38) · Hlavní diagnóza E10 · Případy, ne osoby · CC BY 4.0",
+      "Kraje v pevném pořadí, ne podle výsledku · Nemocnice v jiném kraji může být nejbližší"
+    ],
+    "anchor": "start"
+  },
+  "description": "Podíl akutních hospitalizací s hlavní diagnózou E10 v jiném kraji, než kde pacient bydlí, podle kraje bydliště a věku (2021–2025, ÚZIS NRHZS NR-04-38). Za celou ČR 23,0 % ve věku 0–19 let (1 841 z 8 014 případů) a 16,9 % ve věku 20 a více let (1 634 z 9 688). Ve Středočeském kraji 75,9 % a 40,8 %, většina z nich v Praze. Kraje jsou v pevném pořadí a podíl neměří kvalitu péče.",
+  "width": "container",
+  "height": 430,
+  "data": {
+    "url": "../data/processed/t1d-hospitalizations-commuting-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "total_cases": "number",
+        "own_region_cases": "number",
+        "other_region_cases": "number",
+        "pct_other_region": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(slice(datum.discharge_years, 5))",
+      "as": "konec"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "konec",
+          "as": "posledni"
+        }
+      ]
+    },
+    {
+      "filter": "datum.konec == datum.posledni && datum.age_band !== 'all'"
+    },
+    {
+      "calculate": "datum.age_band === '0-19' ? '0–19 let' : '20 a více let'",
+      "as": "vek"
+    },
+    {
+      "calculate": "datum.other_region_cases / datum.total_cases * 100",
+      "as": "podil"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.2,
+        "color": "#838d98"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "region_code",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelLimit": 180
+          }
+        },
+        "x": {
+          "field": "podil",
+          "type": "quantitative",
+          "title": "Hospitalizace v jiném kraji (%)",
+          "scale": {
+            "domain": [0, 80]
+          },
+          "axis": {
+            "values": [0, 20, 40, 60, 80]
+          }
+        },
+        "detail": {
+          "field": "region_code",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "opacity": 1,
+        "stroke": "#faf9f6",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "region_code",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelLimit": 180
+          }
+        },
+        "x": {
+          "field": "podil",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "vek",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0–19 let", "20 a více let"],
+            "range": ["#0072b2", "#b45309"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 280
+          }
+        },
+        "shape": {
+          "field": "vek",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["0–19 let", "20 a více let"],
+            "range": ["circle", "square"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 280
+          }
+        },
+        "tooltip": [
+          {
+            "field": "region_name",
+            "type": "nominal",
+            "title": "Kraj bydliště"
+          },
+          {
+            "field": "vek",
+            "type": "nominal",
+            "title": "Věkové pásmo"
+          },
+          {
+            "field": "podil",
+            "type": "quantitative",
+            "title": "Hospitalizace v jiném kraji (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "other_region_cases",
+            "type": "quantitative",
+            "title": "Případů v jiném kraji",
+            "format": ",.0f"
+          },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Případů celkem",
+            "format": ",.0f"
+          }
+        ],
+        "size": {
+          "condition": {
+            "test": "datum.age_band === '0-19'",
+            "value": 190
+          },
+          "value": 60
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}

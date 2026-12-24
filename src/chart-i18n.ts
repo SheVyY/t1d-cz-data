@@ -20,6 +20,7 @@ export const CZ_REGION_NAMES_EN: Record<string, string> = {
   "Olomoucký kraj": "Olomouc",
   "Zlínský kraj": "Zlín",
   "Moravskoslezský kraj": "Moravian-Silesian",
+  "Česká republika": "Czechia overall",
 };
 
 interface ChartHeaderEn {
@@ -419,6 +420,10 @@ const CALC_REPLACEMENTS: Array<[string, string]> = [
     "format(datum.total_czk / 1000000000, '.2f') + (datum.year == datum.last_year ? 'B CZK' : 'B')",
   ],
   ["replace(format(datum.value, '.1f'), '.', ',') + ' mld.'", "format(datum.value, '.1f') + 'B'"],
+  [
+    "replace(format(datum.total_czk / 1000000000, '.2f'), '.', ',') + ' mld.'",
+    "format(datum.total_czk / 1000000000, '.2f') + 'B'",
+  ],
   ["replace(format(datum.podil, '.1f'), '.', ',') + ' %'", "format(datum.podil, '.1f') + '%'"],
   [
     "replace(format(datum.pct_any_sensor, '.1f'), '.', ',') + ' %'",
@@ -586,13 +591,14 @@ export function translateVegaLiteSpecToEn(
   };
   enSpec.description = header.description;
 
-  // Map Czech region names to English on regional charts (02, 05, 14, 22 & 26).
+  // Map Czech region names to English on regional charts (02, 05, 14, 22, 26 & 32).
   if (
     fileName === "02-ndr-regional-equity-2025.vl.json" ||
     fileName === "05-clinics-by-region.vl.json" ||
     fileName === "14-cz-map-youth-prevalence.vl.json" ||
     fileName === "22-cds-specialized-networks-by-region.vl.json" ||
-    fileName === "26-hospitalizations-by-region.vl.json"
+    fileName === "26-hospitalizations-by-region.vl.json" ||
+    fileName === "32-hospitalizations-outside-region.vl.json"
   ) {
     enSpec = rewriteRegionFieldToEn(enSpec) as Record<string, unknown>;
     const regionTransform = { calculate: buildRegionTranslateExpr(), as: "region_name_en" };

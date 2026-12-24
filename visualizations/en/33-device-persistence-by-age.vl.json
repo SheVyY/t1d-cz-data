@@ -1,0 +1,398 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Share of people without a reimbursed pump or sensor 1 to 3 years after the first",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01), strict insulin-only cohort, start 2019–2022 · CC BY 4.0",
+      "Line = 95% confidence interval · A year without reimbursement is not proof of stopping"
+    ],
+    "anchor": "start"
+  },
+  "description": "Share of people in the strict insulin-only cohort with no reimbursement of the same device in the 1st, 2nd and 3rd calendar year after the first one, by age (start 2019–2022, ÚZIS NDR NR-18-01), with 95% confidence intervals. In year 3 for pumps 2.6% at ages 0–19, 6.6% at ages 20–39 and 9.9% at ages 40+, for sensors 2.6%, 5.9% and 4.4%. A year without reimbursement is not proof of stopping.",
+  "data": {
+    "url": "../../data/processed/t1d-ndr-device-persistence.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "years_since_start": "number",
+        "followed_patients": "number",
+        "without_device": "number",
+        "pct_without_device": "number",
+        "pct_without_device_ci_low": "number",
+        "pct_without_device_ci_high": "number"
+      }
+    }
+  },
+  "spacing": 24,
+  "vconcat": [
+    {
+      "title": {
+        "text": "Insulin pump",
+        "anchor": "start",
+        "fontSize": 12
+      },
+      "width": "container",
+      "height": 190,
+      "transform": [
+        {
+          "filter": "datum.device === 'pump' && datum.start_years === '2019-2022' && datum.sex === 'all' && datum.age_band !== 'all' && isValid(datum.pct_without_device)"
+        },
+        {
+          "calculate": "datum.age_band === '0-19' ? 'Ages 0–19' : datum.age_band === '20-39' ? 'Ages 20–39' : 'Ages 40+'",
+          "as": "vek"
+        },
+        {
+          "calculate": "datum.years_since_start === 1 ? 'Year 1' : datum.years_since_start === 2 ? 'Year 2' : 'Year 3'",
+          "as": "rok_po"
+        },
+        {
+          "calculate": "datum.without_device / datum.followed_patients * 100",
+          "as": "podil"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "y": {
+              "field": "rok_po",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Year 1", "Year 2", "Year 3"]
+              }
+            },
+            "yOffset": {
+              "field": "vek",
+              "type": "nominal",
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "paddingOuter": 0.6
+              }
+            },
+            "color": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "range": ["#0072b2", "#b45309", "#009e73"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "x": {
+              "field": "pct_without_device_ci_low",
+              "type": "quantitative",
+              "title": null,
+              "scale": {
+                "domain": [0, 16]
+              },
+              "axis": {
+                "values": [0, 4, 8, 12, 16]
+              }
+            },
+            "x2": {
+              "field": "pct_without_device_ci_high"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 80,
+            "opacity": 1
+          },
+          "encoding": {
+            "y": {
+              "field": "rok_po",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Year 1", "Year 2", "Year 3"]
+              }
+            },
+            "yOffset": {
+              "field": "vek",
+              "type": "nominal",
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "paddingOuter": 0.6
+              }
+            },
+            "color": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "range": ["#0072b2", "#b45309", "#009e73"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "x": {
+              "field": "podil",
+              "type": "quantitative"
+            },
+            "shape": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "range": ["circle", "square", "diamond"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "tooltip": [
+              {
+                "field": "rok_po",
+                "type": "nominal",
+                "title": "Calendar year after the first reimbursement"
+              },
+              {
+                "field": "vek",
+                "type": "nominal",
+                "title": "Age band"
+              },
+              {
+                "field": "podil",
+                "type": "quantitative",
+                "title": "Not reimbursed (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "pct_without_device_ci_low",
+                "type": "quantitative",
+                "title": "95% interval from",
+                "format": ".1f"
+              },
+              {
+                "field": "pct_without_device_ci_high",
+                "type": "quantitative",
+                "title": "95% interval to",
+                "format": ".1f"
+              },
+              {
+                "field": "without_device",
+                "type": "quantitative",
+                "title": "People not reimbursed",
+                "format": ",.0f"
+              },
+              {
+                "field": "followed_patients",
+                "type": "quantitative",
+                "title": "People followed",
+                "format": ",.0f"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "text": "Sensor (CGM or FGM)",
+        "anchor": "start",
+        "fontSize": 12
+      },
+      "width": "container",
+      "height": 190,
+      "transform": [
+        {
+          "filter": "datum.device === 'sensor' && datum.start_years === '2019-2022' && datum.sex === 'all' && datum.age_band !== 'all' && isValid(datum.pct_without_device)"
+        },
+        {
+          "calculate": "datum.age_band === '0-19' ? 'Ages 0–19' : datum.age_band === '20-39' ? 'Ages 20–39' : 'Ages 40+'",
+          "as": "vek"
+        },
+        {
+          "calculate": "datum.years_since_start === 1 ? 'Year 1' : datum.years_since_start === 2 ? 'Year 2' : 'Year 3'",
+          "as": "rok_po"
+        },
+        {
+          "calculate": "datum.without_device / datum.followed_patients * 100",
+          "as": "podil"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "y": {
+              "field": "rok_po",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Year 1", "Year 2", "Year 3"]
+              }
+            },
+            "yOffset": {
+              "field": "vek",
+              "type": "nominal",
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "paddingOuter": 0.6
+              }
+            },
+            "color": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "range": ["#0072b2", "#b45309", "#009e73"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "x": {
+              "field": "pct_without_device_ci_low",
+              "type": "quantitative",
+              "title": "Not reimbursed that year (%)",
+              "scale": {
+                "domain": [0, 16]
+              },
+              "axis": {
+                "values": [0, 4, 8, 12, 16]
+              }
+            },
+            "x2": {
+              "field": "pct_without_device_ci_high"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 80,
+            "opacity": 1
+          },
+          "encoding": {
+            "y": {
+              "field": "rok_po",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Year 1", "Year 2", "Year 3"]
+              }
+            },
+            "yOffset": {
+              "field": "vek",
+              "type": "nominal",
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "paddingOuter": 0.6
+              }
+            },
+            "color": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "range": ["#0072b2", "#b45309", "#009e73"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "x": {
+              "field": "podil",
+              "type": "quantitative"
+            },
+            "shape": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["Ages 0–19", "Ages 20–39", "Ages 40+"],
+                "range": ["circle", "square", "diamond"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "tooltip": [
+              {
+                "field": "rok_po",
+                "type": "nominal",
+                "title": "Calendar year after the first reimbursement"
+              },
+              {
+                "field": "vek",
+                "type": "nominal",
+                "title": "Age band"
+              },
+              {
+                "field": "podil",
+                "type": "quantitative",
+                "title": "Not reimbursed (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "pct_without_device_ci_low",
+                "type": "quantitative",
+                "title": "95% interval from",
+                "format": ".1f"
+              },
+              {
+                "field": "pct_without_device_ci_high",
+                "type": "quantitative",
+                "title": "95% interval to",
+                "format": ".1f"
+              },
+              {
+                "field": "without_device",
+                "type": "quantitative",
+                "title": "People not reimbursed",
+                "format": ",.0f"
+              },
+              {
+                "field": "followed_patients",
+                "type": "quantitative",
+                "title": "People followed",
+                "format": ",.0f"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  },
+  "usermeta": {
+    "shortRowLabels": true
+  }
+}

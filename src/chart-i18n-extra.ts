@@ -136,6 +136,33 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
     description:
       "Hospital episodes with principal diagnosis E10 in Czechia by age and admission type in 2024 (ÚZIS NRHOSP NR-05-01). In total 3,673 episodes, of which 1,725 emergency (47.0%), 1,325 planned and 623 other including transfers. The most episodes, 585, are at ages 10–14. The share of emergency admissions ranges from 35.6% at ages 10–14 to 65.7% at ages 20–24. Episode counts are neither numbers of people nor risk by age.",
   },
+  "31-insulin-spend-5y.vl.json": {
+    text: "Spending of 7 insurers on insulin, all diabetes types (2021–2025)",
+    subtitle: [
+      "ÚZIS ČR, NRHZS (NR-04-28) · Current prices, not adjusted for inflation · CC BY 4.0",
+      "No diagnosis in the source: types 1 and 2 cannot be separated · Glucagon not included",
+    ],
+    description:
+      "Annual spending of all 7 Czech health insurers on insulins (ATC A10A) by insulin group (2021–2025, ÚZIS NRHZS NR-04-28), in current prices and for all types of diabetes together. In total CZK 2.95 billion in 2021 and CZK 2.94 billion in 2025. Long-acting insulins fell from 1.24 to 1.09 billion, rapid-acting rose from 0.86 to 0.91 billion, combinations with GLP-1 from 0.57 to 0.67 billion, premixed and intermediate fell from 0.27 to 0.26 billion.",
+  },
+  "32-hospitalizations-outside-region.vl.json": {
+    text: "E10 hospitalizations outside the home region: children and adults (2021–2025)",
+    subtitle: [
+      "ÚZIS ČR, NRHZS (NR-04-38) · Principal diagnosis E10 · Episodes, not people · CC BY 4.0",
+      "Regions in a fixed order · The nearest hospital may be in another region",
+    ],
+    description:
+      "Share of acute hospital episodes with principal diagnosis E10 in a region other than the patient's home region, by home region and age (2021–2025, ÚZIS NRHZS NR-04-38). Czechia overall 23.0% at ages 0–19 (1,841 of 8,014 episodes) and 16.9% at ages 20+ (1,634 of 9,688). In Central Bohemia 75.9% and 40.8%, most of them in Prague. Regions are in a fixed order and the share does not measure quality of care.",
+  },
+  "33-device-persistence-by-age.vl.json": {
+    text: "Share of people without a reimbursed pump or sensor 1 to 3 years after the first",
+    subtitle: [
+      "ÚZIS ČR, NDR (NR-18-01), strict insulin-only cohort, start 2019–2022 · CC BY 4.0",
+      "Line = 95% confidence interval · A year without reimbursement is not proof of stopping",
+    ],
+    description:
+      "Share of people in the strict insulin-only cohort with no reimbursement of the same device in the 1st, 2nd and 3rd calendar year after the first one, by age (start 2019–2022, ÚZIS NDR NR-18-01), with 95% confidence intervals. In year 3 for pumps 2.6% at ages 0–19, 6.6% at ages 20–39 and 9.9% at ages 40+, for sensors 2.6%, 5.9% and 4.4%. A year without reimbursement is not proof of stopping.",
+  },
 };
 
 export const EXTRA_PHRASE_EN: Record<string, string> = {
@@ -302,4 +329,31 @@ export const EXTRA_PHRASE_EN: Record<string, string> = {
   "Ostatní vč. překladů": "Other incl. transfers",
   "Z toho ostatních vč. překladů": "Of which other incl. transfers",
   "Podíl neodkladných (%)": "Emergency share (%)",
+
+  // Chart 31
+  "Dlouhodobé (bazální)": "Long-acting (basal)",
+  "Rychlé (k jídlu)": "Rapid-acting (mealtime)",
+  "Kombinace s GLP-1 (2. typ)": "GLP-1 combinations (type 2)",
+  "Premixované a střednědobé": "Premixed and intermediate",
+  "Skupina inzulinu": "Insulin group",
+  "Počet balení": "Packages",
+
+  // Chart 32
+  "20 a více let": "Ages 20+",
+  "Hospitalizace v jiném kraji (%)": "Episodes in another region (%)",
+  "Kraj bydliště": "Region of residence",
+  "Případů v jiném kraji": "Episodes in another region",
+
+  // Chart 33
+  "40+ let": "Ages 40+",
+  "1. rok": "Year 1",
+  "2. rok": "Year 2",
+  "3. rok": "Year 3",
+  "Inzulinová pumpa": "Insulin pump",
+  "Senzor (CGM nebo FGM)": "Sensor (CGM or FGM)",
+  "Bez úhrady v daném roce (%)": "Not reimbursed that year (%)",
+  "Bez úhrady (%)": "Not reimbursed (%)",
+  "Kalendářní rok po první úhradě": "Calendar year after the first reimbursement",
+  "Lidí bez úhrady": "People not reimbursed",
+  "Sledovaných lidí": "People followed",
 };

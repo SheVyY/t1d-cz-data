@@ -94,6 +94,16 @@
       "svgWidth": 620
     },
     {
+      "file": "33-device-persistence-by-age",
+      "topic": "ndr",
+      "name": "Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě, podle věku",
+      "form": "Body s intervalem spolehlivosti ve dvou panelech",
+      "why": "Pumpa a senzor na stejné ose, interval ukazuje nejistotu u malých skupin.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
       "file": "10-onset-age-distribution",
       "topic": "ndr",
       "name": "Věk při prvním záznamu v NDR čistě na inzulinu: děti i mladí dospělí (2015–2024)",
@@ -184,6 +194,16 @@
       "svgWidth": 560
     },
     {
+      "file": "31-insulin-spend-5y",
+      "topic": "pomucky",
+      "name": "Roční úhrady 7 pojišťoven za inzuliny, všechny typy diabetu (2021–2025, mld. Kč)",
+      "form": "Skládané sloupce",
+      "why": "Skladba podle skupiny inzulinu a součet za rok. Pojišťovny se mezi sebou nesrovnávají.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
       "file": "04-hospitalizations-e10-30y",
       "topic": "hospitalizace",
       "name": "31 let hospitalizací s hlavní diagnózou E10 (1994–2024)",
@@ -199,6 +219,16 @@
       "name": "Hospitalizace E10 na 1 000 pacientů čistě na inzulinu podle krajů",
       "form": "Seřazené pruhy s referenční čarou",
       "why": "Kraje od nejvyššího poměru, přerušovaná čára ukazuje hodnotu za celou ČR.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "32-hospitalizations-outside-region",
+      "topic": "hospitalizace",
+      "name": "Hospitalizace E10 mimo kraj bydliště: děti a dospělí (2021–2025)",
+      "form": "Bodový srovnávací graf (dva body spojené úsečkou)",
+      "why": "Děti a dospělí na jednom řádku, kraje v pevném pořadí, aby graf nebyl žebříček.",
       "featured": false,
       "status": "web",
       "svgWidth": 560
@@ -326,11 +356,6 @@
   ],
   "withoutChart": [
     {
-      "resource": "t1d-ndr-device-persistence",
-      "status": "planned",
-      "reason": "Podíl lidí bez úhrady po 1, 2 a 3 letech podle věku. Graf musí ukázat, že rok bez úhrady není ukončení."
-    },
-    {
       "resource": "vzp-diabetes-devices",
       "status": "page",
       "page": "pomucky.html",
@@ -379,16 +404,6 @@
       "resource": "t1d-devices-quarterly",
       "status": "planned",
       "reason": "Vývoj po čtvrtletích: pacienti se senzorem, pumpou a zásobníky podle věku."
-    },
-    {
-      "resource": "t1d-hospitalizations-commuting-by-region",
-      "status": "planned",
-      "reason": "Podíl hospitalizací mimo kraj bydliště ve třech obdobích, děti a dospělí zvlášť, kraje v pevném pořadí."
-    },
-    {
-      "resource": "t1d-insulins-by-insurer",
-      "status": "planned",
-      "reason": "Vývoj celkové úhrady po letech podle skupiny inzulinu, s větou, že jde o všechny typy diabetu. Pojišťovny se mezi sebou nesrovnávají."
     },
     {
       "resource": "t1d-devices-monthly",

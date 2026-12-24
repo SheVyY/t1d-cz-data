@@ -1,0 +1,205 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Spending of 7 insurers on insulin, all diabetes types (2021–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-28) · Current prices, not adjusted for inflation · CC BY 4.0",
+      "No diagnosis in the source: types 1 and 2 cannot be separated · Glucagon not included"
+    ],
+    "anchor": "start"
+  },
+  "description": "Annual spending of all 7 Czech health insurers on insulins (ATC A10A) by insulin group (2021–2025, ÚZIS NRHZS NR-04-28), in current prices and for all types of diabetes together. In total CZK 2.95 billion in 2021 and CZK 2.94 billion in 2025. Long-acting insulins fell from 1.24 to 1.09 billion, rapid-acting rose from 0.86 to 0.91 billion, combinations with GLP-1 from 0.57 to 0.67 billion, premixed and intermediate fell from 0.27 to 0.26 billion.",
+  "width": "container",
+  "height": 330,
+  "data": {
+    "url": "../../data/processed/t1d-insulins-by-insurer.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "packages": "number",
+        "reimbursement_czk": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.insulin_group !== 'glucagon'"
+    },
+    {
+      "calculate": "datum.insulin_group === 'long_basal' ? 'Long-acting (basal)' : datum.insulin_group === 'fast_bolus' ? 'Rapid-acting (mealtime)' : datum.insulin_group === 'basal_glp1_combo' ? 'GLP-1 combinations (type 2)' : 'Premixed and intermediate'",
+      "as": "skupina"
+    },
+    {
+      "calculate": "datum.insulin_group === 'long_basal' ? 1 : datum.insulin_group === 'fast_bolus' ? 2 : datum.insulin_group === 'basal_glp1_combo' ? 3 : 4",
+      "as": "poradi"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "reimbursement_czk",
+              "as": "czk"
+            },
+            {
+              "op": "sum",
+              "field": "packages",
+              "as": "baleni"
+            }
+          ],
+          "groupby": ["year", "skupina", "poradi"]
+        },
+        {
+          "calculate": "datum.czk / 1000000000",
+          "as": "czk_bln"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "width": {
+          "band": 0.58
+        },
+        "stroke": "#faf9f6",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 6
+          }
+        },
+        "y": {
+          "field": "czk_bln",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [0, 3.5]
+          },
+          "axis": {
+            "values": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5],
+            "labelExpr": "format(datum.value, '.1f') + 'B'"
+          }
+        },
+        "order": {
+          "field": "poradi",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "skupina",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Long-acting (basal)",
+              "Rapid-acting (mealtime)",
+              "GLP-1 combinations (type 2)",
+              "Premixed and intermediate"
+            ],
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 280,
+            "columns": 2
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "skupina",
+            "type": "nominal",
+            "title": "Insulin group"
+          },
+          {
+            "field": "czk_bln",
+            "type": "quantitative",
+            "title": "Annual reimbursement (B CZK)",
+            "format": ".2f"
+          },
+          {
+            "field": "baleni",
+            "type": "quantitative",
+            "title": "Packages",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "reimbursement_czk",
+              "as": "total_czk"
+            }
+          ],
+          "groupby": ["year"]
+        },
+        {
+          "calculate": "datum.total_czk / 1000000000",
+          "as": "total_bln"
+        },
+        {
+          "calculate": "format(datum.total_czk / 1000000000, '.2f') + 'B'",
+          "as": "total_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -10,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal"
+        },
+        "y": {
+          "field": "total_bln",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "total_label",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "total_bln",
+            "type": "quantitative",
+            "title": "Total for year (B CZK)",
+            "format": ".2f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}
