@@ -51,6 +51,14 @@ test("codelists & codebook helpers infer units, missing semantics, and DIA codel
     inferUnit("t1d-procedures-e10", czkField),
     "CZK (no VAT: health services are VAT-exempt)"
   );
+  // Medicines had another VAT rate than devices, and NR-04-28 does not say which one is included.
+  const insulinCzk = DATASET_SCHEMAS.find((s) => s.name === "t1d-insulins-by-insurer")!.fields.find(
+    (f) => f.name === "reimbursement_czk"
+  )!;
+  assert.equal(
+    inferUnit("t1d-insulins-by-insurer", insulinCzk),
+    "CZK (VAT not stated by the source)"
+  );
   for (const dataset of [
     "t1d-devices-by-insurer",
     "t1d-device-prescribing-by-region",

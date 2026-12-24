@@ -128,6 +128,19 @@
       "t1dFilter": "hlavní třímístná diagnóza ZDG = E10: hospitalizační případy (pocet_hosp) a ošetřovací dny na standardním lůžku (sum_OD_standard) a na JIP (sum_OD_JIP) podle typu zařízení (typ_ICZ)"
     },
     {
+      "id": "uzis-nr-04-28",
+      "name": "ÚZIS NRHZS NR-04-28: Hromadně vyráběné léčivé přípravky podle kódu SÚKL, měsíce a zdravotní pojišťovny (2021–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
+      "licenseUrl": "https://data.gov.cz/podmínky-užití/volný-přístup/",
+      "format": "csv.gz",
+      "cadence": "ročně",
+      "fetchPolicy": "yearly",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna.csv.gz",
+      "metadataUrl": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna.csv-metadata.json",
+      "t1dFilter": "ATC A10A* a H04AA01: roční balení (mnozstvi) a úhrada v Kč (uhrada_ZP) po všech 7 zdravotních pojišťovnách; zdroj nemá diagnózu, čísla platí pro všechny typy diabetu"
+    },
+    {
       "id": "uzis-nr-04-30",
       "name": "ÚZIS NRHZS NR-04-30: Zdravotnické prostředky podle kódu, měsíce a zdravotní pojišťovny (2021–2025)",
       "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",

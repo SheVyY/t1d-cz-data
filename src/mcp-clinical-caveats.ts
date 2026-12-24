@@ -162,7 +162,11 @@ export function buildClinicalCaveats(
     );
   }
 
-  if (dataset.startsWith("t1d-insulins-")) {
+  if (dataset === "t1d-insulins-by-insurer") {
+    caveats.push(
+      "ALL DIABETES TYPES, NO DIAGNOSIS: NR-04-28 has no ICD-10 code, so packages and CZK cover type 1, type 2 and other diabetes together, and T1D cannot be separated. Never divide them by the number of T1D patients. Insurers differ in size and age of insured people, so differences between insurers say nothing about access to insulin. Packages differ in insulin content, and amounts are at current prices."
+    );
+  } else if (dataset.startsWith("t1d-insulins-")) {
     caveats.push(
       "ALL DIABETES TYPES & eRecept DIAGNOSIS BIAS: UZIS NR-04-80 doklad 10 omits ICD-10 diagnosis on ~84.5% of insulin records; all-insured views (*_by-age, *_products-by-age) include both T1D and T2D users, while explicit E10 rows are a lower bound."
     );
@@ -425,7 +429,7 @@ export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
     what_is_missing:
       "UZIS open registers do NOT break down unique T1D patients by individual health insurer (111 vs 201-213) and do NOT publish RL approval durations or denial rates.",
     what_is_available_instead:
-      "Annual CZK spending and package counts for Group 05 devices across all 7 Czech insurers (t1d-devices-by-insurer) and statutory RL flags (approval_flag in vzp-diabetes-devices).",
+      "Annual CZK spending and package counts for Group 05 devices across all 7 Czech insurers (t1d-devices-by-insurer), the same for insulins of all diabetes types without diagnosis (t1d-insulins-by-insurer), and statutory RL flags (approval_flag in vzp-diabetes-devices).",
   },
   {
     id: "prevention_funds",

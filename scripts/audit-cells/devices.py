@@ -1,4 +1,4 @@
-"""Devices and insulins (NR-04-30/46/68/80/82): people, packages, money, prescribers, commuting."""
+"""Devices and insulins (NR-04-28/30/46/68/80/82): people, packages, money, prescribers, commuting."""
 import re
 import unicodedata
 
@@ -53,6 +53,16 @@ def spending(a):
       100*reimbursement_czk/sum(reimbursement_czk) over(partition by year,category) insurer_share_of_category_czk_pct,
       (select max(mesic::int) from d30 where rok::int=year) max_month
       from (select rok::int as year,pojistovna insurer_code,category,{sums} {base} group by all)""",
+            tol={"packages": 0.0051, "reimbursement_czk": 0.0051})
+    a.query("t1d-insulins-by-insurer", ["year", "insurer_code", "insulin_group"], """select *,
+      100*reimbursement_czk/sum(reimbursement_czk) over(partition by year,insulin_group) insurer_share_of_group_czk_pct,
+      (select max(mesic::int) from i28 where rok::int=year) max_month
+      from (select rok::int as year,pojistovna insurer_code,
+        case when ATC like 'H04%' then 'glucagon' when ATC like 'A10AE5%' then 'basal_glp1_combo'
+          when ATC like 'A10AB%' then 'fast_bolus' when ATC like 'A10AC%' then 'intermediate'
+          when ATC like 'A10AD%' then 'premix' when ATC like 'A10AE%' then 'long_basal' end insulin_group,
+        sum(mnozstvi::decimal(18,3))::double packages,sum(uhrada_ZP::decimal(18,2))::double reimbursement_czk
+        from i28 group by all)""",
             tol={"packages": 0.0051, "reimbursement_czk": 0.0051})
     a.query("t1d-devices-monthly", ["year", "month", "category"],
             f"select rok::int as year,mesic::int as month,category,{sums} {base} group by all",

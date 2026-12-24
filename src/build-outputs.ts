@@ -53,6 +53,13 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
                 uzisDevicesInsurerMaxMonthByYear: devicesByInsurer.maxMonthByYear,
               }
             : {}),
+          ...(p.insulinsByInsurer && p.insulinsByInsurer.rowsScanned > 0
+            ? {
+                uzisInsulinsInsurerRowsScanned: p.insulinsByInsurer.rowsScanned,
+                uzisInsulinsInsurerMatchedRows: p.insulinsByInsurer.rowsMatched,
+                uzisInsulinsInsurerMaxMonthByYear: p.insulinsByInsurer.maxMonthByYear,
+              }
+            : {}),
           uzisInsulinsRowsScanned: insulins.rowsScanned,
           uzisInsulinsMatchedRows: insulins.insulinRowsMatched,
           uzisInsulinsMaxQuarterByYear: insulins.maxQuarterByYear,

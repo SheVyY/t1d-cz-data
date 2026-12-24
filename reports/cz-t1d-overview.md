@@ -2,7 +2,7 @@
 
 Vygenerováno automaticky: **2026-12-17** · Licence zpracování: **CC BY 4.0** (primární zdroje: ÚZIS ČR, ČSÚ, VZP ČR a SÚKL) · [Pro lékaře](../docs/pro-lekare.md) · [Metodika](../METHODOLOGY.md).
 
-Nezávislé komunitní zpracování z 140,66 mil. vstupních řádků veřejných dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL (51 tabulek, 1994–2026) bez záruky úplnosti a bezchybnosti; interpretace zatím neprošly formální odbornou recenzí klinického diabetologa ani epidemiologa a neslouží jako lékařská ani právní rada. Připomínky a opravy vítány v [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues).
+Nezávislé komunitní zpracování z 143,10 mil. vstupních řádků veřejných dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL (52 tabulek, 1994–2026) bez záruky úplnosti a bezchybnosti; interpretace zatím neprošly formální odbornou recenzí klinického diabetologa ani epidemiologa a neslouží jako lékařská ani právní rada. Připomínky a opravy vítány v [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues).
 
 > **Metodická zásada ÚZIS (NRHZS):** Počty unikátních pacientů se nikdy nesčítají napříč různými kódy, podkódy `E100`–`E109`, léky, odbornostmi ani doklady. Na eReceptech (`doklad 10`, `NR-04-80`) diagnóza chybí zhruba u 84,5 % pacientů, zatímco na poukazech sk. 05 (`doklad 13`, `NR-04-82`) je vyplněna v 99,999 % záznamů; proto uvádíme odděleně celostátní věkové pohledy a explicitní řezy `E10`. Pouze šest tabulek agregovaných přímo v ÚZIS z `NR-04-82` a `NR-04-80` zachovává původní detail ÚZIS včetně malých buněk `1–4`; tabulky výkonů a odborností (`NR-04-77`, `NR-04-78`, `NR-04-79`), všechny vlastní agregace (`NR-18-01`, `NR-05-01`, `NR-04-40`, `NR-04-46`, `NR-04-68`, SÚKL) a přehled typů diabetu buňky `1–4` skrývají (`< 5` SDC), zatímco `NR-04-30` uvádí koruny a balení. Viz `METHODOLOGY.md`.
 
@@ -724,3 +724,4 @@ Poznámka: data za rok **2026** jsou zatím předběžná (uzavřeno po Q2).
 | `sukl-dlp`                | Tue, 15 Dec 2026 14:14:31 GMT | `04b118143a4b645d` |
 | `uzis-nr-04-38`           | Thu, 17 Dec 2026 14:55:39 GMT | `86cc0b235eaf0e2a` |
 | `csu-oby04pric05`         | Fri, 09 Oct 2026 04:02:50 GMT | `a5a31584f43e746b` |
+| `uzis-nr-04-28`           | Wed, 18 Nov 2026 06:57:50 GMT | `36aae130c9090dad` |

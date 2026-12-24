@@ -5,6 +5,7 @@ import { gzipSync } from "node:zlib";
 import writeXlsxFile, { type Row } from "write-excel-file/node";
 import { sha256File } from "../../src/safe-fetch.ts";
 import { deathsCsv } from "./csu-deaths-fixture.ts";
+import { insulinInsurersCsv } from "./insulin-insurers-fixture.ts";
 import { writeHospitalCareFixtures } from "./hospital-care-e2e-fixture.ts";
 import { writeSuklFixtures } from "./sukl-e2e-fixture.ts";
 
@@ -259,6 +260,9 @@ export async function createSyntheticRawFixtures(tmpRoot: string) {
   }
   await writeFile(path.join(rawDir, "uzis-nr-04-30.csv.gz"), gzipSync(nr30Lines.join("\n")));
 
+  // 7c2. Synthetic UZIS NR-04-28 (insulins by insurer; every month needs all 7 insurers)
+  await writeFile(path.join(rawDir, "uzis-nr-04-28.csv.gz"), gzipSync(insulinInsurersCsv([2025])));
+
   // 7d. Synthetic CSU DataStat OBY02D (mid-year July 1 population across 18 ESP bands for CZ010, CZ064, CZ0642)
   const csuBands = [
     "400001600005000",
@@ -431,6 +435,12 @@ export async function createSyntheticRawFixtures(tmpRoot: string) {
       url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-40/test.csv.gz",
       publisher: "ÚZIS ČR",
       license: "CC BY 4.0",
+    },
+    "uzis-nr-04-28": {
+      file: "uzis-nr-04-28.csv.gz",
+      url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/test.csv.gz",
+      publisher: "ÚZIS ČR",
+      license: "Volný přístup",
     },
     "uzis-nr-04-30": {
       file: "uzis-nr-04-30.csv.gz",

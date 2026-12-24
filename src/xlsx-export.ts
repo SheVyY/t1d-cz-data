@@ -50,6 +50,7 @@ export const MISSING_SEMANTICS_CS: Record<string, string> = {
 
 export const UNIT_CS: Record<string, string> = {
   "CZK (incl. 12% VAT)": "Kč (s 12 % DPH)",
+  "CZK (VAT not stated by the source)": "Kč (zdroj neuvádí DPH)",
   "CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)":
     "Kč včetně DPH platné v daném roce (15 % do roku 2023, 12 % od roku 2024)",
   "CZK (no VAT: health services are VAT-exempt)":

@@ -128,6 +128,7 @@ function perSourceMillions(m: SummaryMetrics): string[] {
 export const REGISTER_ROW_COUNTERS: Readonly<Record<string, string>> = {
   "NR-04-38": "uzisHospitalCommutingRowsScanned",
   "NR-04-30": "uzisDevicesInsurerRowsScanned",
+  "NR-04-28": "uzisInsulinsInsurerRowsScanned",
   "NR-04-40": "uzisHosp4CharRowsScanned",
   "NR-05-01": "uzisHospRowsScanned",
 };

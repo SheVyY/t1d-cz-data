@@ -3,8 +3,8 @@
   "name": "t1d-cz-data",
   "title": "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
   "title_en": "Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR, and SUKL)",
-  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (50 ze 51 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
-  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (50 of the 51 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
+  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (51 ze 52 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (51 of the 52 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
   "version": "1.0.0",
   "created": "2026-12-17T14:55:39.000Z",
   "snapshot_date": "2026-12-17",
@@ -73,6 +73,10 @@
     {
       "title": "ÚZIS NRHZS NR-04-09: Hospitalizační případy akutní lůžkové péče dle typu zařízení (2010–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
       "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-09/Otevrena-data-NR-04-09-hospitalizacni-pripady-akutni-pece-typ-zz.csv.gz"
+    },
+    {
+      "title": "ÚZIS NRHZS NR-04-28: Hromadně vyráběné léčivé přípravky podle kódu SÚKL, měsíce a zdravotní pojišťovny (2021–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna.csv.gz"
     },
     {
       "title": "ÚZIS NRHZS NR-04-30: Zdravotnické prostředky podle kódu, měsíce a zdravotní pojišťovny (2021–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), CC BY 4.0)",
@@ -2384,6 +2388,145 @@
             "type": "string",
             "description": "Webová adresa poskytovatele z NRPZS (neověřovaná, převzatá z registru)",
             "description_en": "Provider website URL from UZIS NRPZS (unverified as recorded in the register; personal physician domains stripped)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d-insulins-by-insurer",
+      "type": "table",
+      "path": "processed/t1d-insulins-by-insurer.csv",
+      "title": "ÚZIS NR-04-28: Úhrady (Kč) a balení inzulinů a glukagonu podle 7 zdravotních pojišťoven, všechny typy diabetu (2021–2025)",
+      "title_en": "UZIS NR-04-28: Insulin & Glucagon Reimbursements (CZK) and Packages by 7 Health Insurers, All Diabetes Types (2021–2025)",
+      "description": "Kolik balení inzulinů (ATC A10A) a glukagonu (H04AA01) uhradila každá ze 7 zdravotních pojišťoven a kolik za ně zaplatila v Kč, po letech a skupinách inzulinu. Zdroj nemá diagnózu, proto čísla platí pro všechny typy diabetu dohromady, nejen pro 1. typ. Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-28, volný přístup. VŠECHNY TYPY DIABETU: sestava nemá diagnózu, inzulin lidí s 1. a 2. typem v ní nejde oddělit, proto částky nedělte počtem lidí s diabetem 1. typu. Fixní kombinace inzulinu a GLP-1 (basal_glp1_combo) jsou určené pro 2. typ a mají vlastní skupinu, aby šly odečíst. POJIŠŤOVNY nesrovnávejte podle částek: liší se počtem a věkem pojištěnců a tabulka neříká nic o dostupnosti inzulinu. Balení obsahují různé množství inzulinu. Úhrady (uhrada_ZP) jsou v běžných cenách daného roku; popis sady neuvádí DPH ani to, jestli jsou v nich promítnuté slevy výrobců. Balení i úhrady LZE sčítat napříč skupinami i pojišťovnami. Sestavení dat se zastaví, když v některém měsíci chybí některá pojišťovna nebo přibude neznámá skupina inzulinu.",
+      "description_en": "Annual packages and reimbursements in CZK of insulins (ATC A10A) and glucagon (H04AA01) for each of the 7 Czech statutory health insurers, by insulin group, from UZIS CR NRHZS (NR-04-28, 2021 to 2025). The source has no diagnosis, so the numbers cover all types of diabetes together and type 1 cannot be separated. Packages and CZK are additive.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 12187,
+      "rowCount": 210,
+      "hash": "sha256:0f16aaa02685b8cfe72c529bf8607f7e639eda721850b4ada5773445c21f27bd",
+      "licenses": [
+        {
+          "name": "cz-volny-pristup",
+          "title": "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+          "path": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ÚZIS NRHZS NR-04-28: Hromadně vyráběné léčivé přípravky podle kódu SÚKL, měsíce a zdravotní pojišťovny (2021–2025) (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna.csv.gz"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-insulins-by-insurer.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-by-insurer.parquet",
+          "bytes": 6837,
+          "hash": "sha256:53b2070d1168645471de98413c700b81bd51250690b675dc78dc32ed560c6b10"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-insulins-by-insurer.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-insurer.json",
+          "bytes": 61599,
+          "hash": "sha256:dcd9e68a60e11719093653fb35a2344fda20ae78a51d03136be3ce958fe49e97"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "year",
+          "insurer_code",
+          "insulin_group"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Kalendářní rok vydání nebo podání léku",
+            "description_en": "Calendar year in which the medicine was dispensed or administered.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "max_month",
+            "type": "integer",
+            "description": "Nejvyšší uzavřený měsíc v daném roce (1–12)",
+            "description_en": "Highest closed calendar month included in the reference year (1 to 12).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "provisional",
+            "type": "boolean",
+            "description": "True, pokud rok nemá uzavřeno všech 12 měsíců",
+            "description_en": "True when the year does not have all 12 months yet.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "insurer_code",
+            "type": "string",
+            "description": "Trojmístný kód české zdravotní pojišťovny (111, 201, 205, 207, 209, 211, 213)",
+            "description_en": "Three-digit code of the Czech statutory health insurer (111, 201, 205, 207, 209, 211, 213).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "insurer_name",
+            "type": "string",
+            "description": "Zkrácený název zdravotní pojišťovny (VZP ČR, VoZP, ČPZP, OZP, ZPŠ, ZPMV ČR, RBP)",
+            "description_en": "Short name of the Czech statutory health insurer (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "insulin_group",
+            "type": "string",
+            "description": "Skupina inzulinu / glukagonu podle ATC",
+            "description_en": "Insulin or glucagon group by ATC code (labels in the insulin_group codelist).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "packages",
+            "type": "number",
+            "description": "Počet uhrazených balení za rok (lze sčítat)",
+            "description_en": "Packages dispensed or administered in the year (additive across groups and insurers).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "reimbursement_czk",
+            "type": "number",
+            "description": "Úhrada zdravotní pojišťovny v Kč za rok v běžných cenách (lze sčítat)",
+            "description_en": "Total reimbursement by the insurer in CZK for the year at current prices (uhrada_ZP; additive across groups and insurers).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "insurer_share_of_group_czk_pct",
+            "type": "number",
+            "description": "Podíl pojišťovny na celostátní roční úhradě dané skupiny (%)",
+            "description_en": "Share of the insurer in the national annual reimbursement of the insulin group (%).",
+            "constraints": {
+              "required": true
+            }
           }
         ]
       }

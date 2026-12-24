@@ -74,6 +74,9 @@ export function buildSqliteTableMap(
     ...(p.mortalitySmr && p.mortalitySmr.length > 0
       ? { "t1d-ndr-mortality-smr": p.mortalitySmr }
       : {}),
+    ...(p.insulinsByInsurer && p.insulinsByInsurer.rows.length > 0
+      ? { "t1d-insulins-by-insurer": p.insulinsByInsurer.rows }
+      : {}),
     ...(p.deathsByCause && p.deathsByCause.length > 0
       ? { "t1d-deaths-underlying-cause": p.deathsByCause }
       : {}),
@@ -157,6 +160,18 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
         note: "Standardizovaný poměr celkové úmrtnosti (SMR = O/E) přísné kohorty jen na inzulinu v NR-18-01 vůči úmrtnostním tabulkám ČSÚ OBY04BCR (qx, 2015–2025, prior_history_years >= 5, 95% Byar CI, < 5 SDC). Pozorovaná úmrtí z rok_umrti === rok jsou o 4,3–7,0 % nižší než NR-18-02; vymezení kohorty za celé období zvyšuje SMR v prvních letech, roky proto nesrovnávejte jako trend.",
       },
       p.mortalitySmr
+    );
+  }
+  if (p.insulinsByInsurer && p.insulinsByInsurer.rows.length > 0) {
+    await write(
+      "t1d-insulins-by-insurer",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-04-28"),
+        note: "Roční balení a úhrady inzulinů (A10A) a glukagonu (H04AA01) v Kč podle 7 zdravotních pojišťoven (ÚZIS NRHZS NR-04-28). Zdroj nemá diagnózu: čísla platí pro všechny typy diabetu dohromady, nejen pro 1. typ. Balení i úhrady lze sčítat.",
+        maxMonthByYear: p.insulinsByInsurer.maxMonthByYear,
+      },
+      p.insulinsByInsurer.rows
     );
   }
   if (p.deathsByCause && p.deathsByCause.length > 0) {

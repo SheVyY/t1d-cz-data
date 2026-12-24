@@ -463,6 +463,7 @@ export {
   DistrictClinicSummarySchema,
   HospE10SubcodeRowSchema,
   HospPregnancyO24RowSchema,
+  InsulinInsurerRowSchema,
   InsulinProductAgeRowSchema,
   NdrDevicePersistenceRowSchema,
   NdrStrictInsulinOnlyRowSchema,

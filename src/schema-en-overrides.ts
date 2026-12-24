@@ -67,6 +67,15 @@ export const DATASET_COLUMN_EN: Readonly<Record<string, Readonly<Record<string, 
     unique_patients_name_year:
       "Unique patients in the calendar year for the medicinal product name, document type, and diagnosis (never sum across rows).",
   },
+  "t1d-insulins-by-insurer": {
+    insulin_group: "Insulin or glucagon group by ATC code (labels in the insulin_group codelist).",
+    packages:
+      "Packages dispensed or administered in the year (additive across groups and insurers).",
+    provisional: "True when the year does not have all 12 months yet.",
+    reimbursement_czk:
+      "Total reimbursement by the insurer in CZK for the year at current prices (uhrada_ZP; additive across groups and insurers).",
+    year: "Calendar year in which the medicine was dispensed or administered.",
+  },
   "t1d-insulins-by-age": {
     unique_patients_atc_year:
       "Unique patients in the calendar year for the WHO ATC group and 10-year age group (never sum across ATC groups).",

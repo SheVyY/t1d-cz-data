@@ -1,0 +1,207 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-insulins-by-insurer.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": [
+    {
+      "@value": "ÚZIS NR-04-28: Úhrady (Kč) a balení inzulinů a glukagonu podle 7 zdravotních pojišťoven, všechny typy diabetu (2021–2025)",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NR-04-28: Insulin & Glucagon Reimbursements (CZK) and Packages by 7 Health Insurers, All Diabetes Types (2021–2025)",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Kolik balení inzulinů (ATC A10A) a glukagonu (H04AA01) uhradila každá ze 7 zdravotních pojišťoven a kolik za ně zaplatila v Kč, po letech a skupinách inzulinu. Zdroj nemá diagnózu, proto čísla platí pro všechny typy diabetu dohromady, nejen pro 1. typ. Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-28, volný přístup. VŠECHNY TYPY DIABETU: sestava nemá diagnózu, inzulin lidí s 1. a 2. typem v ní nejde oddělit, proto částky nedělte počtem lidí s diabetem 1. typu. Fixní kombinace inzulinu a GLP-1 (basal_glp1_combo) jsou určené pro 2. typ a mají vlastní skupinu, aby šly odečíst. POJIŠŤOVNY nesrovnávejte podle částek: liší se počtem a věkem pojištěnců a tabulka neříká nic o dostupnosti inzulinu. Balení obsahují různé množství inzulinu. Úhrady (uhrada_ZP) jsou v běžných cenách daného roku; popis sady neuvádí DPH ani to, jestli jsou v nich promítnuté slevy výrobců. Balení i úhrady LZE sčítat napříč skupinami i pojišťovnami. Sestavení dat se zastaví, když v některém měsíci chybí některá pojišťovna nebo přibude neznámá skupina inzulinu.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Annual packages and reimbursements in CZK of insulins (ATC A10A) and glucagon (H04AA01) for each of the 7 Czech statutory health insurers, by insulin group, from UZIS CR NRHZS (NR-04-28, 2021 to 2025). The source has no diagnosis, so the numbers cover all types of diabetes together and type 1 cannot be separated. Packages and CZK are additive.",
+      "@language": "en"
+    }
+  ],
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna.csv.gz"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2026-12-17T14:55:39.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "year",
+      "insurer_code",
+      "insulin_group"
+    ],
+    "columns": [
+      {
+        "name": "year",
+        "titles": "year",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Kalendářní rok vydání nebo podání léku",
+            "@language": "cs"
+          },
+          {
+            "@value": "Calendar year in which the medicine was dispensed or administered.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "max_month",
+        "titles": "max_month",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Nejvyšší uzavřený měsíc v daném roce (1–12)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Highest closed calendar month included in the reference year (1 to 12).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "provisional",
+        "titles": "provisional",
+        "datatype": "boolean",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "True, pokud rok nemá uzavřeno všech 12 měsíců",
+            "@language": "cs"
+          },
+          {
+            "@value": "True when the year does not have all 12 months yet.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "insurer_code",
+        "titles": "insurer_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Trojmístný kód české zdravotní pojišťovny (111, 201, 205, 207, 209, 211, 213)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Three-digit code of the Czech statutory health insurer (111, 201, 205, 207, 209, 211, 213).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "insurer_name",
+        "titles": "insurer_name",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Zkrácený název zdravotní pojišťovny (VZP ČR, VoZP, ČPZP, OZP, ZPŠ, ZPMV ČR, RBP)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Short name of the Czech statutory health insurer (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "insulin_group",
+        "titles": "insulin_group",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Skupina inzulinu / glukagonu podle ATC",
+            "@language": "cs"
+          },
+          {
+            "@value": "Insulin or glucagon group by ATC code (labels in the insulin_group codelist).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "packages",
+        "titles": "packages",
+        "datatype": "number",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Počet uhrazených balení za rok (lze sčítat)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Packages dispensed or administered in the year (additive across groups and insurers).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "reimbursement_czk",
+        "titles": "reimbursement_czk",
+        "datatype": "number",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Úhrada zdravotní pojišťovny v Kč za rok v běžných cenách (lze sčítat)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total reimbursement by the insurer in CZK for the year at current prices (uhrada_ZP; additive across groups and insurers).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "insurer_share_of_group_czk_pct",
+        "titles": "insurer_share_of_group_czk_pct",
+        "datatype": "number",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Podíl pojišťovny na celostátní roční úhradě dané skupiny (%)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Share of the insurer in the national annual reimbursement of the insulin group (%).",
+            "@language": "en"
+          }
+        ]
+      }
+    ]
+  }
+}

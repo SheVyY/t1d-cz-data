@@ -8,6 +8,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **Úhrady inzulinů podle pojišťovny (Issue #7):** tabulka `t1d-insulins-by-insurer` z `NR-04-28` ukazuje balení a úhrady inzulinů a glukagonu u 7 pojišťoven v letech 2021–2025. Zdroj nemá diagnózu, čísla platí pro všechny typy diabetu dohromady, a tabulka i její popis to říkají výslovně.
 - **Ověřené zdroje nákladů (Issue #7):** `GAPS.md` popisuje, co jde a nejde zjistit z `NR-04-28`, `NR-04-23`, `NR-04-56` a CZ-DRG. Žádná z těchto sad nedává spolehlivé náklady jen pro diabetes 1. typu.
 - **Ověřené limity záchranky a dodávek léků (Issue #10):** `GAPS.md` vysvětluje, proč z `NR-04-22` nejde spočítat výjezdy k dětem s 1. typem a proč soubory SÚKL `DIS-13` a `LEK-13` neodhalí tiché výpadky inzulinu. Tabulky z nich proto nevznikly.
 - **Diabetes jako příčina smrti (Issue #10):** tabulka `t1d-deaths-underlying-cause` z ČSÚ `OBY04PRIC05` ukazuje úmrtí s prvotní příčinou `E10` a `E11–E14` v pěti obdobích od roku 2001. Kódování příčin smrti se měnilo, takže období nejsou trend, a tabulka i její popis to říkají výslovně.
@@ -27,6 +28,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Změněno
 
+- **Téma tabulek v katalogu HealthDCAT-AP:** 10 tabulek, které zahrnují všechny typy diabetu, mělo v katalogu téma „diabetes 1. typu“. Nově mají `Diabetes Mellitus (all types)`. Čísla v tabulkách se nezměnila.
 - **Knihovny grafů z vlastního webu (Issue #61):** Vega, Vega-Lite a Vega-Embed se už nenačítají z `cdn.jsdelivr.net`, ale z `docs/vendor/`. Živé grafy fungují i v sítích, které CDN blokují, a adresa návštěvníka nejde ke třetí straně. Licence jsou v `docs/vendor/LICENSES.txt`.
 - **Kratší a přesnější README (česky i anglicky):** ukázka pro DuckDB čte data přímo z webu a funguje bez stažení repozitáře. Citace uvádějí stav dat místo verze 1.0.0, která ještě nevyšla. Seznam 48 tabulek nahradil přehled okruhů s odkazy na katalog, dlouhé odstavce jsou rozdělené a anglická verze má část o přístupnosti.
 - **Příprava na odznak OpenSSF:** `SECURITY.md` říká, že se projekt připravuje na základní úroveň odznaku OpenSSF Best Practices a že zatím přihlášený není.

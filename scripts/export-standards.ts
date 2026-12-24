@@ -243,11 +243,13 @@ async function main() {
   const coverage = prov.coverage as {
     uzisDevicesMaxQuarterByYear?: Record<string, number>;
     uzisInsulinsMaxQuarterByYear?: Record<string, number>;
+    uzisInsulinsInsurerMaxMonthByYear?: Record<string, number>;
     uzisPrescribingMonthsByYear?: Record<string, number>;
     suklEreceptMonthsByYear?: Record<string, number>;
   };
   const devicesTemporalEnd = latestQuarterEnd(coverage.uzisDevicesMaxQuarterByYear);
   const insulinsTemporalEnd = latestQuarterEnd(coverage.uzisInsulinsMaxQuarterByYear);
+  const insulinsInsurerTemporalEnd = latestMonthEnd(coverage.uzisInsulinsInsurerMaxMonthByYear);
   const prescribingTemporalEnd = latestMonthEnd(coverage.uzisPrescribingMonthsByYear);
   const suklTemporalEnd = latestMonthEnd(coverage.suklEreceptMonthsByYear);
   const isoDateFromSource = (sourceId: string): string | undefined => {
@@ -273,15 +275,17 @@ async function main() {
     entry.temporalEnd =
       entry.spec.name.startsWith("t1d-devices-") && entry.spec.name !== "t1d-devices-by-insurer"
         ? devicesTemporalEnd
-        : entry.spec.name.startsWith("t1d-insulins-")
-          ? insulinsTemporalEnd
-          : entry.spec.name.startsWith("t1d-device-prescribing-")
-            ? prescribingTemporalEnd
-            : entry.spec.name.startsWith("sukl-")
-              ? suklTemporalEnd
-              : entry.maxYear
-                ? `${entry.maxYear}-12-31`
-                : snapshotDate;
+        : entry.spec.name === "t1d-insulins-by-insurer"
+          ? insulinsInsurerTemporalEnd
+          : entry.spec.name.startsWith("t1d-insulins-")
+            ? insulinsTemporalEnd
+            : entry.spec.name.startsWith("t1d-device-prescribing-")
+              ? prescribingTemporalEnd
+              : entry.spec.name.startsWith("sukl-")
+                ? suklTemporalEnd
+                : entry.maxYear
+                  ? `${entry.maxYear}-12-31`
+                  : snapshotDate;
     const dsDoc = buildDcatApCzDataset(entry, prov.generatedAt);
     await writeFile(
       path.join(DCAT_DIR, `${entry.spec.name}.jsonld`),

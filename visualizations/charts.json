@@ -386,6 +386,11 @@
       "reason": "Podíl hospitalizací mimo kraj bydliště ve třech obdobích, děti a dospělí zvlášť, kraje v pevném pořadí."
     },
     {
+      "resource": "t1d-insulins-by-insurer",
+      "status": "planned",
+      "reason": "Vývoj celkové úhrady po letech podle skupiny inzulinu, s větou, že jde o všechny typy diabetu. Pojišťovny se mezi sebou nesrovnávají."
+    },
+    {
       "resource": "t1d-devices-monthly",
       "status": "planned",
       "reason": "Vývoj po měsících: vydaná balení a úhrady pomůcek podle kategorie."

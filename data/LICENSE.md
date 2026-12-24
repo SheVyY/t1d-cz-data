@@ -22,7 +22,7 @@ Při převzetí nebo citování dat prosím uveďte zpracování i primární zd
    - ÚZIS ČR (otevřená data, volný přístup dle § 3a odst. 5 a § 4b zák. č. 106/1999 Sb.,
      https://data.gov.cz/podmínky-užití/volný-přístup/):
      Národní registr hrazených zdravotních služeb (NRHZS NR-04-82, NR-04-80, NR-04-79, NR-04-78,
-     NR-04-77, NR-04-68, NR-04-46, NR-04-38; autorské kolektivy v NKOD: Vysoudil M. a kol., Kyseľová A. a kol.)
+     NR-04-77, NR-04-68, NR-04-46, NR-04-38, NR-04-28; autorské kolektivy v NKOD: Vysoudil M. a kol., Kyseľová A. a kol.)
      a Národní registr
      poskytovatelů zdravotních služeb (NRPZS NR-01-06; Zelinková H. a kol.)
      (https://datanzis.uzis.gov.cz/).

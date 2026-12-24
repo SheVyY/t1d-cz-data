@@ -109,7 +109,7 @@ test("tables without person counts carry no person or case count column", () => 
       `${table} is classified as "${cls.why}" but publishes a person or case count`
     );
   }
-  assert.equal(checked, 7);
+  assert.equal(checked, 8);
 });
 
 test("the six ÚZIS pass-through tables are the only ones that publish counts of 1 to 4", () => {
