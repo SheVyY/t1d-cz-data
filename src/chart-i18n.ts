@@ -421,8 +421,8 @@ const CALC_REPLACEMENTS: Array<[string, string]> = [
   ],
   ["replace(format(datum.value, '.1f'), '.', ',') + ' mld.'", "format(datum.value, '.1f') + 'B'"],
   [
-    "replace(format(datum.total_czk / 1000000000, '.2f'), '.', ',') + ' mld.'",
-    "format(datum.total_czk / 1000000000, '.2f') + 'B'",
+    "replace(format(datum.total_czk / 1000000000, '.2f'), '.', ',')",
+    "format(datum.total_czk / 1000000000, '.2f')",
   ],
   ["replace(format(datum.podil, '.1f'), '.', ',') + ' %'", "format(datum.podil, '.1f') + '%'"],
   [

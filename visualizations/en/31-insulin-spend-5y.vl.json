@@ -156,7 +156,7 @@
           "as": "total_bln"
         },
         {
-          "calculate": "format(datum.total_czk / 1000000000, '.2f') + 'B'",
+          "calculate": "format(datum.total_czk / 1000000000, '.2f')",
           "as": "total_label"
         }
       ],
