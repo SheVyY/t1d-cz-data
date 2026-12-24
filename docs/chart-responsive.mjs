@@ -489,8 +489,10 @@ export function adaptChartSpecForViewport(spec, mountWidth, { isDark = false } =
           next.height = Math.max(166, Math.round(mapW * 0.6));
         }
       } else if (hasNominalY(next)) {
-        const reservedY = isCompact ? yLabelLimit + 56 : 210;
-        next.width = Math.max(110, Math.min(580, safeW - reservedY));
+        // Rows named in a word or two (usermeta.shortRowLabels) leave the space for long names to the plot.
+        const short = clone.usermeta?.shortRowLabels === true;
+        const reservedY = short ? 84 : isCompact ? yLabelLimit + 56 : 210;
+        next.width = Math.max(110, Math.min(short ? 820 : 580, safeW - reservedY));
       } else {
         // Reserve full space for Y-axis title, ticks, and right padding so viewBox fits at 1:1 scale.
         const reservedY = isCompact ? 86 : 74;

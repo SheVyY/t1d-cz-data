@@ -6,7 +6,7 @@ Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Če
 
 | Odhad T1D v ČR               | Mládež 0–19 se senzorem       | Rozsah publikace               | Zdrojová data                              |
 | ---------------------------- | ----------------------------- | ------------------------------ | ------------------------------------------ |
-| **~35 000 osob**             | **98,6 %** _(2025)_           | **52 tabulek · 30 grafů**      | **143,10 mil. vstupních řádků**            |
+| **~35 000 osob**             | **98,6 %** _(2025)_           | **52 tabulek · 33 grafů**      | **143,10 mil. vstupních řádků**            |
 | Přísná kohorta NDR: `34 294` | Pumpa: `55,7 %` (`n = 5 193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (16 sad z 5 registrů), ČSÚ, VZP, SÚKL |
 
 _Stav dat: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL · Data a grafy: [CC BY 4.0](./data/LICENSE.md) · Kód: [MIT](./LICENSE)_
@@ -176,7 +176,7 @@ U dětí 0–19 let při prvním výskytu v `NR-18-01` (po vstupním filtrační
 
 </details>
 
-Všech **30 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`visualizations/README.md`](./visualizations/README.md) a interaktivně na [webovém portálu](https://data.sjednickou.cz/) s exportem PNG na jedno kliknutí.
+Všech **33 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`visualizations/README.md`](./visualizations/README.md) a interaktivně na [webovém portálu](https://data.sjednickou.cz/) s exportem PNG na jedno kliknutí.
 
 ## AI asistenti
 
@@ -190,7 +190,7 @@ Veřejný MCP server pro AI asistenty vznikne, pokud o něj bude zájem. Stačí
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | [`data/excel/`](./data/README.md)                                                           | 2 hotové Excel sešity se slovníčkem sloupců: **Přehled (20 listů)** a **Komplet (55 listů)**; přehled začíná listem „Co hradí pojišťovna“ k tisku | Lékaři, novináři, rodiny  |
 | [`reports/`](./reports/README.md)                                                           | Textový souhrn (`cz-t1d-overview.md`) a měsíční změny VZP                                                                                         | Čtenáři bez programování  |
-| [`visualizations/`](./visualizations/README.md)                                             | Všech 30 vektorových grafů `.svg` a specifikací Vega-Lite                                                                                         | Články, prezentace, tisk  |
+| [`visualizations/`](./visualizations/README.md)                                             | Všech 33 vektorových grafů `.svg` a specifikací Vega-Lite                                                                                         | Články, prezentace, tisk  |
 | [`data/parquet/`](./data/README.md) a [`examples/`](./examples/README.md)                   | 52 tabulek v Apache Parquet / CSV + skripty pro DuckDB, Python a R                                                                                | Datoví analytici a výzkum |
 | [`docs/`](./docs/README.md)                                                                 | Zdrojové soubory 4stránkového [webového portálu](https://data.sjednickou.cz/) a [`llms.txt`](./docs/llms.txt)                                     | Úpravy webu a AI agenti   |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Streamovací zpracování v Node 26 a sada automatických testů rozdělená podle oblastí                                                               | Vývojáři                  |
@@ -238,7 +238,7 @@ pnpm verify:sources    # živé obsahové ověření citovaných českých záko
 pnpm refresh           # šetrné stažení změněných zdrojů, sestavení SQLite/CSV/Parquet/Excel/DCAT/SVG + reporty
 pnpm diff:vzp          # porovnání aktuální a předchozí měsíční verze číselníku VZP (skupina 05)
 pnpm export:standards  # přegenerování Frictionless, CSVW, DCAT-AP-CZ, Parquet, Excel a SHA256SUMS
-pnpm render:charts     # přegenerování 30 přístupných SVG grafů z Vega-Lite specifikací
+pnpm render:charts     # přegenerování 33 přístupných SVG grafů z Vega-Lite specifikací
 ```
 
 </details>
@@ -288,7 +288,7 @@ Přispět jde už teď, a bez peněz: oprava, připomínka, kontrola výpočtu n
 
 ## Přístupnost
 
-Webový přehled [`data.sjednickou.cz`](https://data.sjednickou.cz/) cílí na WCAG 2.2 AA (kontrast v obou motivech, klávesnicová navigace, textové alternativy a tabulky v CSV/Excelu ke každému z 30 grafů; interaktivní grafy Vega-Lite mají jako záložní vrstvu statické SVG a přímé stažení dat). Narazíte-li na bariéru přístupnosti, napište prosím na `data@sjednickou.cz` nebo otevřete [Issue](https://github.com/SheVyY/t1d-cz-data/issues).
+Webový přehled [`data.sjednickou.cz`](https://data.sjednickou.cz/) cílí na WCAG 2.2 AA (kontrast v obou motivech, klávesnicová navigace, textové alternativy a tabulky v CSV/Excelu ke každému z 33 grafů; interaktivní grafy Vega-Lite mají jako záložní vrstvu statické SVG a přímé stažení dat). Narazíte-li na bariéru přístupnosti, napište prosím na `data@sjednickou.cz` nebo otevřete [Issue](https://github.com/SheVyY/t1d-cz-data/issues).
 
 ## Licence a citace
 

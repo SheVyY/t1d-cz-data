@@ -1,0 +1,34 @@
+{
+  "columns": [
+    "Část grafu",
+    "Kalendářní rok po první úhradě",
+    "Věkové pásmo",
+    "Bez úhrady (%)",
+    "95% interval od",
+    "95% interval do",
+    "Lidí bez úhrady",
+    "Sledovaných lidí"
+  ],
+  "numeric": [false, false, false, true, true, true, true, true],
+  "rows": [
+    ["Inzulinová pumpa", "1. rok", "0–19 let", "1,3", "0,7", "2,1", "13", "1 028"],
+    ["Inzulinová pumpa", "1. rok", "20–39 let", "4,2", "2,7", "6,4", "19", "455"],
+    ["Inzulinová pumpa", "1. rok", "40+ let", "8,9", "5,6", "13,8", "17", "191"],
+    ["Inzulinová pumpa", "2. rok", "0–19 let", "2,1", "1,4", "3,2", "22", "1 028"],
+    ["Inzulinová pumpa", "2. rok", "20–39 let", "5,9", "4,1", "8,5", "27", "455"],
+    ["Inzulinová pumpa", "2. rok", "40+ let", "8,9", "5,6", "13,8", "17", "191"],
+    ["Inzulinová pumpa", "3. rok", "0–19 let", "2,6", "1,8", "3,8", "27", "1 028"],
+    ["Inzulinová pumpa", "3. rok", "20–39 let", "6,6", "4,7", "9,3", "30", "455"],
+    ["Inzulinová pumpa", "3. rok", "40+ let", "9,9", "6,5", "15,0", "19", "191"],
+    ["Senzor (CGM nebo FGM)", "1. rok", "0–19 let", "2,9", "2,4", "3,5", "104", "3 589"],
+    ["Senzor (CGM nebo FGM)", "1. rok", "20–39 let", "6,4", "5,8", "7,1", "330", "5 130"],
+    ["Senzor (CGM nebo FGM)", "1. rok", "40+ let", "4,6", "4,1", "5,1", "301", "6 607"],
+    ["Senzor (CGM nebo FGM)", "2. rok", "0–19 let", "3,0", "2,5", "3,6", "108", "3 589"],
+    ["Senzor (CGM nebo FGM)", "2. rok", "20–39 let", "6,9", "6,2", "7,6", "354", "5 130"],
+    ["Senzor (CGM nebo FGM)", "2. rok", "40+ let", "4,7", "4,2", "5,2", "311", "6 607"],
+    ["Senzor (CGM nebo FGM)", "3. rok", "0–19 let", "2,6", "2,1", "3,2", "93", "3 589"],
+    ["Senzor (CGM nebo FGM)", "3. rok", "20–39 let", "5,9", "5,3", "6,6", "305", "5 130"],
+    ["Senzor (CGM nebo FGM)", "3. rok", "40+ let", "4,4", "4,0", "4,9", "292", "6 607"]
+  ],
+  "panels": true
+}

@@ -1,0 +1,37 @@
+{
+  "columns": [
+    "Year",
+    "Insulin group",
+    "Annual reimbursement (B CZK)",
+    "Packages",
+    "Total for year (B CZK)"
+  ],
+  "numeric": [true, false, true, true, true],
+  "rows": [
+    ["2021", "GLP-1 combinations (type 2)", "0.57", "204,080", ""],
+    ["2021", "Rapid-acting (mealtime)", "0.86", "1,028,385", ""],
+    ["2021", "Premixed and intermediate", "0.27", "292,667", ""],
+    ["2021", "Long-acting (basal)", "1.24", "892,110", ""],
+    ["2022", "GLP-1 combinations (type 2)", "0.60", "215,471", ""],
+    ["2022", "Rapid-acting (mealtime)", "0.87", "1,034,874", ""],
+    ["2022", "Premixed and intermediate", "0.27", "279,058", ""],
+    ["2022", "Long-acting (basal)", "1.23", "908,613", ""],
+    ["2023", "GLP-1 combinations (type 2)", "0.64", "230,408", ""],
+    ["2023", "Rapid-acting (mealtime)", "0.88", "1,038,957", ""],
+    ["2023", "Premixed and intermediate", "0.26", "265,882", ""],
+    ["2023", "Long-acting (basal)", "1.04", "914,496", ""],
+    ["2024", "GLP-1 combinations (type 2)", "0.68", "237,922", ""],
+    ["2024", "Rapid-acting (mealtime)", "0.91", "1,053,615", ""],
+    ["2024", "Premixed and intermediate", "0.26", "253,620", ""],
+    ["2024", "Long-acting (basal)", "1.08", "927,614", ""],
+    ["2025", "GLP-1 combinations (type 2)", "0.67", "235,471", ""],
+    ["2025", "Rapid-acting (mealtime)", "0.91", "1,071,815", ""],
+    ["2025", "Premixed and intermediate", "0.26", "236,646", ""],
+    ["2025", "Long-acting (basal)", "1.09", "936,292", ""],
+    ["2021", "", "", "", "2.95"],
+    ["2022", "", "", "", "2.97"],
+    ["2023", "", "", "", "2.83"],
+    ["2024", "", "", "", "2.93"],
+    ["2025", "", "", "", "2.94"]
+  ]
+}

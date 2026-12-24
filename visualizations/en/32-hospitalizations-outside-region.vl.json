@@ -1,0 +1,194 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "E10 hospitalizations outside the home region: children and adults (2021–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-38) · Principal diagnosis E10 · Episodes, not people · CC BY 4.0",
+      "Regions in a fixed order · The nearest hospital may be in another region"
+    ],
+    "anchor": "start"
+  },
+  "description": "Share of acute hospital episodes with principal diagnosis E10 in a region other than the patient's home region, by home region and age (2021–2025, ÚZIS NRHZS NR-04-38). Czechia overall 23.0% at ages 0–19 (1,841 of 8,014 episodes) and 16.9% at ages 20+ (1,634 of 9,688). In Central Bohemia 75.9% and 40.8%, most of them in Prague. Regions are in a fixed order and the share does not measure quality of care.",
+  "width": "container",
+  "height": 430,
+  "data": {
+    "url": "../../data/processed/t1d-hospitalizations-commuting-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "total_cases": "number",
+        "own_region_cases": "number",
+        "other_region_cases": "number",
+        "pct_other_region": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.region_name === 'Hlavní město Praha' ? 'Prague' : datum.region_name === 'Středočeský kraj' ? 'Central Bohemia' : datum.region_name === 'Jihočeský kraj' ? 'South Bohemia' : datum.region_name === 'Plzeňský kraj' ? 'Plzeň' : datum.region_name === 'Karlovarský kraj' ? 'Karlovy Vary' : datum.region_name === 'Ústecký kraj' ? 'Ústí nad Labem' : datum.region_name === 'Liberecký kraj' ? 'Liberec' : datum.region_name === 'Královéhradecký kraj' ? 'Hradec Králové' : datum.region_name === 'Pardubický kraj' ? 'Pardubice' : datum.region_name === 'Kraj Vysočina' ? 'Vysočina' : datum.region_name === 'Jihomoravský kraj' ? 'South Moravia' : datum.region_name === 'Olomoucký kraj' ? 'Olomouc' : datum.region_name === 'Zlínský kraj' ? 'Zlín' : datum.region_name === 'Moravskoslezský kraj' ? 'Moravian-Silesian' : datum.region_name === 'Česká republika' ? 'Czechia overall' : datum.region_name",
+      "as": "region_name_en"
+    },
+    {
+      "calculate": "toNumber(slice(datum.discharge_years, 5))",
+      "as": "konec"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "konec",
+          "as": "posledni"
+        }
+      ]
+    },
+    {
+      "filter": "datum.konec == datum.posledni && datum.age_band !== 'all'"
+    },
+    {
+      "calculate": "datum.age_band === '0-19' ? 'Ages 0–19' : 'Ages 20+'",
+      "as": "vek"
+    },
+    {
+      "calculate": "datum.other_region_cases / datum.total_cases * 100",
+      "as": "podil"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.2,
+        "color": "#838d98"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name_en",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "region_code",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelLimit": 180
+          }
+        },
+        "x": {
+          "field": "podil",
+          "type": "quantitative",
+          "title": "Episodes in another region (%)",
+          "scale": {
+            "domain": [0, 80]
+          },
+          "axis": {
+            "values": [0, 20, 40, 60, 80]
+          }
+        },
+        "detail": {
+          "field": "region_code",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "opacity": 1,
+        "stroke": "#faf9f6",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name_en",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "region_code",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "labelLimit": 180
+          }
+        },
+        "x": {
+          "field": "podil",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "vek",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Ages 0–19", "Ages 20+"],
+            "range": ["#0072b2", "#b45309"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 280
+          }
+        },
+        "shape": {
+          "field": "vek",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": ["Ages 0–19", "Ages 20+"],
+            "range": ["circle", "square"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 280
+          }
+        },
+        "tooltip": [
+          {
+            "field": "region_name_en",
+            "type": "nominal",
+            "title": "Region of residence"
+          },
+          {
+            "field": "vek",
+            "type": "nominal",
+            "title": "Age band"
+          },
+          {
+            "field": "podil",
+            "type": "quantitative",
+            "title": "Episodes in another region (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "other_region_cases",
+            "type": "quantitative",
+            "title": "Episodes in another region",
+            "format": ",.0f"
+          },
+          {
+            "field": "total_cases",
+            "type": "quantitative",
+            "title": "Episodes total",
+            "format": ",.0f"
+          }
+        ],
+        "size": {
+          "condition": {
+            "test": "datum.age_band === '0-19'",
+            "value": 190
+          },
+          "value": 60
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}

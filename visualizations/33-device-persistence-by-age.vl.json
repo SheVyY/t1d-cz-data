@@ -1,0 +1,398 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Podíl lidí bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě",
+    "subtitle": [
+      "ÚZIS ČR, NDR (NR-18-01), přísná kohorta jen na inzulinu, začátek 2019–2022 · CC BY 4.0",
+      "Čára = 95% interval spolehlivosti · Rok bez úhrady není důkaz ukončení"
+    ],
+    "anchor": "start"
+  },
+  "description": "Podíl lidí z přísné kohorty jen na inzulinu, kteří v 1., 2. a 3. kalendářním roce po první úhradě neměli vykázanou úhradu téhož zařízení, podle věku (začátek 2019–2022, ÚZIS NDR NR-18-01), s 95% intervalem spolehlivosti. Ve 3. roce u pumpy 2,6 % ve věku 0–19 let, 6,6 % ve věku 20–39 let a 9,9 % ve věku 40+ let, u senzoru 2,6 %, 5,9 % a 4,4 %. Rok bez úhrady není důkaz ukončení.",
+  "data": {
+    "url": "../data/processed/t1d-ndr-device-persistence.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "years_since_start": "number",
+        "followed_patients": "number",
+        "without_device": "number",
+        "pct_without_device": "number",
+        "pct_without_device_ci_low": "number",
+        "pct_without_device_ci_high": "number"
+      }
+    }
+  },
+  "spacing": 24,
+  "vconcat": [
+    {
+      "title": {
+        "text": "Inzulinová pumpa",
+        "anchor": "start",
+        "fontSize": 12
+      },
+      "width": "container",
+      "height": 190,
+      "transform": [
+        {
+          "filter": "datum.device === 'pump' && datum.start_years === '2019-2022' && datum.sex === 'all' && datum.age_band !== 'all' && isValid(datum.pct_without_device)"
+        },
+        {
+          "calculate": "datum.age_band === '0-19' ? '0–19 let' : datum.age_band === '20-39' ? '20–39 let' : '40+ let'",
+          "as": "vek"
+        },
+        {
+          "calculate": "datum.years_since_start === 1 ? '1. rok' : datum.years_since_start === 2 ? '2. rok' : '3. rok'",
+          "as": "rok_po"
+        },
+        {
+          "calculate": "datum.without_device / datum.followed_patients * 100",
+          "as": "podil"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "y": {
+              "field": "rok_po",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["1. rok", "2. rok", "3. rok"]
+              }
+            },
+            "yOffset": {
+              "field": "vek",
+              "type": "nominal",
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "paddingOuter": 0.6
+              }
+            },
+            "color": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "range": ["#0072b2", "#b45309", "#009e73"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "x": {
+              "field": "pct_without_device_ci_low",
+              "type": "quantitative",
+              "title": null,
+              "scale": {
+                "domain": [0, 16]
+              },
+              "axis": {
+                "values": [0, 4, 8, 12, 16]
+              }
+            },
+            "x2": {
+              "field": "pct_without_device_ci_high"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 80,
+            "opacity": 1
+          },
+          "encoding": {
+            "y": {
+              "field": "rok_po",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["1. rok", "2. rok", "3. rok"]
+              }
+            },
+            "yOffset": {
+              "field": "vek",
+              "type": "nominal",
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "paddingOuter": 0.6
+              }
+            },
+            "color": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "range": ["#0072b2", "#b45309", "#009e73"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "x": {
+              "field": "podil",
+              "type": "quantitative"
+            },
+            "shape": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "range": ["circle", "square", "diamond"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "tooltip": [
+              {
+                "field": "rok_po",
+                "type": "nominal",
+                "title": "Kalendářní rok po první úhradě"
+              },
+              {
+                "field": "vek",
+                "type": "nominal",
+                "title": "Věkové pásmo"
+              },
+              {
+                "field": "podil",
+                "type": "quantitative",
+                "title": "Bez úhrady (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "pct_without_device_ci_low",
+                "type": "quantitative",
+                "title": "95% interval od",
+                "format": ".1f"
+              },
+              {
+                "field": "pct_without_device_ci_high",
+                "type": "quantitative",
+                "title": "95% interval do",
+                "format": ".1f"
+              },
+              {
+                "field": "without_device",
+                "type": "quantitative",
+                "title": "Lidí bez úhrady",
+                "format": ",.0f"
+              },
+              {
+                "field": "followed_patients",
+                "type": "quantitative",
+                "title": "Sledovaných lidí",
+                "format": ",.0f"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "text": "Senzor (CGM nebo FGM)",
+        "anchor": "start",
+        "fontSize": 12
+      },
+      "width": "container",
+      "height": 190,
+      "transform": [
+        {
+          "filter": "datum.device === 'sensor' && datum.start_years === '2019-2022' && datum.sex === 'all' && datum.age_band !== 'all' && isValid(datum.pct_without_device)"
+        },
+        {
+          "calculate": "datum.age_band === '0-19' ? '0–19 let' : datum.age_band === '20-39' ? '20–39 let' : '40+ let'",
+          "as": "vek"
+        },
+        {
+          "calculate": "datum.years_since_start === 1 ? '1. rok' : datum.years_since_start === 2 ? '2. rok' : '3. rok'",
+          "as": "rok_po"
+        },
+        {
+          "calculate": "datum.without_device / datum.followed_patients * 100",
+          "as": "podil"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 2.4
+          },
+          "encoding": {
+            "y": {
+              "field": "rok_po",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["1. rok", "2. rok", "3. rok"]
+              }
+            },
+            "yOffset": {
+              "field": "vek",
+              "type": "nominal",
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "paddingOuter": 0.6
+              }
+            },
+            "color": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "range": ["#0072b2", "#b45309", "#009e73"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "x": {
+              "field": "pct_without_device_ci_low",
+              "type": "quantitative",
+              "title": "Bez úhrady v daném roce (%)",
+              "scale": {
+                "domain": [0, 16]
+              },
+              "axis": {
+                "values": [0, 4, 8, 12, 16]
+              }
+            },
+            "x2": {
+              "field": "pct_without_device_ci_high"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 80,
+            "opacity": 1
+          },
+          "encoding": {
+            "y": {
+              "field": "rok_po",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["1. rok", "2. rok", "3. rok"]
+              }
+            },
+            "yOffset": {
+              "field": "vek",
+              "type": "nominal",
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "paddingOuter": 0.6
+              }
+            },
+            "color": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "range": ["#0072b2", "#b45309", "#009e73"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "x": {
+              "field": "podil",
+              "type": "quantitative"
+            },
+            "shape": {
+              "field": "vek",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": ["0–19 let", "20–39 let", "40+ let"],
+                "range": ["circle", "square", "diamond"]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "labelLimit": 280
+              }
+            },
+            "tooltip": [
+              {
+                "field": "rok_po",
+                "type": "nominal",
+                "title": "Kalendářní rok po první úhradě"
+              },
+              {
+                "field": "vek",
+                "type": "nominal",
+                "title": "Věkové pásmo"
+              },
+              {
+                "field": "podil",
+                "type": "quantitative",
+                "title": "Bez úhrady (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "pct_without_device_ci_low",
+                "type": "quantitative",
+                "title": "95% interval od",
+                "format": ".1f"
+              },
+              {
+                "field": "pct_without_device_ci_high",
+                "type": "quantitative",
+                "title": "95% interval do",
+                "format": ".1f"
+              },
+              {
+                "field": "without_device",
+                "type": "quantitative",
+                "title": "Lidí bez úhrady",
+                "format": ",.0f"
+              },
+              {
+                "field": "followed_patients",
+                "type": "quantitative",
+                "title": "Sledovaných lidí",
+                "format": ",.0f"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  },
+  "usermeta": {
+    "shortRowLabels": true
+  }
+}

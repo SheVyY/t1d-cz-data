@@ -1,0 +1,205 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Úhrady 7 pojišťoven za inzuliny, všechny typy diabetu (2021–2025)",
+    "subtitle": [
+      "ÚZIS ČR, NRHZS (NR-04-28) · Běžné ceny, bez očištění o inflaci · CC BY 4.0",
+      "Zdroj nemá diagnózu: 1. a 2. typ nejde oddělit · Glukagon není započtený"
+    ],
+    "anchor": "start"
+  },
+  "description": "Roční úhrady všech 7 zdravotních pojišťoven za inzuliny (ATC A10A) v ČR podle skupiny inzulinu (2021–2025, ÚZIS NRHZS NR-04-28), v běžných cenách a pro všechny typy diabetu dohromady. Celkem 2,95 mld. Kč v roce 2021 a 2,94 mld. Kč v roce 2025. Dlouhodobé inzuliny klesly z 1,24 na 1,09 mld. Kč, rychlé vzrostly z 0,86 na 0,91 mld. Kč, kombinace s GLP-1 z 0,57 na 0,67 mld. Kč, premixované a střednědobé klesly z 0,27 na 0,26 mld. Kč.",
+  "width": "container",
+  "height": 330,
+  "data": {
+    "url": "../data/processed/t1d-insulins-by-insurer.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "packages": "number",
+        "reimbursement_czk": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.insulin_group !== 'glucagon'"
+    },
+    {
+      "calculate": "datum.insulin_group === 'long_basal' ? 'Dlouhodobé (bazální)' : datum.insulin_group === 'fast_bolus' ? 'Rychlé (k jídlu)' : datum.insulin_group === 'basal_glp1_combo' ? 'Kombinace s GLP-1 (2. typ)' : 'Premixované a střednědobé'",
+      "as": "skupina"
+    },
+    {
+      "calculate": "datum.insulin_group === 'long_basal' ? 1 : datum.insulin_group === 'fast_bolus' ? 2 : datum.insulin_group === 'basal_glp1_combo' ? 3 : 4",
+      "as": "poradi"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "reimbursement_czk",
+              "as": "czk"
+            },
+            {
+              "op": "sum",
+              "field": "packages",
+              "as": "baleni"
+            }
+          ],
+          "groupby": ["year", "skupina", "poradi"]
+        },
+        {
+          "calculate": "datum.czk / 1000000000",
+          "as": "czk_bln"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "width": {
+          "band": 0.58
+        },
+        "stroke": "#faf9f6",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 6
+          }
+        },
+        "y": {
+          "field": "czk_bln",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [0, 3.5]
+          },
+          "axis": {
+            "values": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5],
+            "labelExpr": "replace(format(datum.value, '.1f'), '.', ',') + ' mld.'"
+          }
+        },
+        "order": {
+          "field": "poradi",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "skupina",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Dlouhodobé (bazální)",
+              "Rychlé (k jídlu)",
+              "Kombinace s GLP-1 (2. typ)",
+              "Premixované a střednědobé"
+            ],
+            "range": ["#0072b2", "#b45309", "#009e73", "#6d28d9"]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelLimit": 280,
+            "columns": 2
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Rok"
+          },
+          {
+            "field": "skupina",
+            "type": "nominal",
+            "title": "Skupina inzulinu"
+          },
+          {
+            "field": "czk_bln",
+            "type": "quantitative",
+            "title": "Roční úhrada (mld. Kč)",
+            "format": ".2f"
+          },
+          {
+            "field": "baleni",
+            "type": "quantitative",
+            "title": "Počet balení",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "reimbursement_czk",
+              "as": "total_czk"
+            }
+          ],
+          "groupby": ["year"]
+        },
+        {
+          "calculate": "datum.total_czk / 1000000000",
+          "as": "total_bln"
+        },
+        {
+          "calculate": "replace(format(datum.total_czk / 1000000000, '.2f'), '.', ',')",
+          "as": "total_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -10,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#111827"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal"
+        },
+        "y": {
+          "field": "total_bln",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "total_label",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Rok"
+          },
+          {
+            "field": "total_bln",
+            "type": "quantitative",
+            "title": "Celkem za rok (mld. Kč)",
+            "format": ".2f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}

@@ -67,7 +67,7 @@
     />
     <meta
       name="twitter:description"
-      content="Otevřená data o diabetu 1. typu v ČR ze 16 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 30 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
+      content="Otevřená data o diabetu 1. typu v ČR ze 16 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 33 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta
@@ -297,7 +297,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí má hrazený senzor a kolik se
-            doplácí za pomůcky? Odpovědi z veřejných registrů: 30 grafů, 52 tabulek, kalkulačka
+            doplácí za pomůcky? Odpovědi z veřejných registrů: 33 grafů, 52 tabulek, kalkulačka
             doplatků a všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -481,7 +481,7 @@
               klávesnici.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 30 grafů ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 33 grafů ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Čtyři kroky úvodního přehledu">
           <button
@@ -814,7 +814,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          Vše (30)
+          Vše (33)
         </button>
         <button
           type="button"
@@ -825,7 +825,7 @@
           tabindex="-1"
           data-chart-group="ndr"
         >
-          Senzory, pumpy a věk (12)
+          Senzory, pumpy a věk (13)
         </button>
         <button
           type="button"
@@ -836,7 +836,7 @@
           tabindex="-1"
           data-chart-group="pomucky"
         >
-          Úhrady a pomůcky (4)
+          Úhrady a pomůcky (5)
         </button>
         <button
           type="button"
@@ -847,7 +847,7 @@
           tabindex="-1"
           data-chart-group="hospitalizace"
         >
-          Hospitalizace, DKA a prevence (8)
+          Hospitalizace, DKA a prevence (9)
         </button>
         <button
           type="button"
@@ -2069,6 +2069,173 @@
                   pravděpodobně zahrnuje i děti, které v tom roce nově vstoupily do českého
                   veřejného zdravotního pojištění. Registr důvod ani státní příslušnost neuvádí, z
                   dat to ověřit nejde. Detail v <code>t1d-ndr-onset-adoption.csv</code>.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-bez-uhrady" class="chart-section" data-chart-group="ndr">
+          <article class="chart-article">
+            <h2>Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě</h2>
+            <div class="chart-deck">
+              <p>
+                Ve 3. roce po první úhradě nemělo hrazenou pumpu 4,5 % lidí a hrazený senzor také
+                4,5 %. Nejnižší je podíl u dětí a mladých do 19 let: 2,6 % u pumpy i u senzoru.
+              </p>
+              <p>
+                Rok bez úhrady není důkaz, že člověk přestal zařízení používat. Část lidí má úhradu
+                znovu později a důvod registr neuvádí.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Bez hrazené pumpy, 3. rok</span
+                ><span class="chart-stat-val">4,5 %</span
+                ><span class="chart-stat-label">76 z 1 674 lidí</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Bez hrazeného senzoru, 3. rok</span
+                ><span class="chart-stat-val">4,5 %</span
+                ><span class="chart-stat-label">690 z 15 326 lidí</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Do 19 let, 3. rok</span
+                ><span class="chart-stat-val">2,6 %</span
+                ><span class="chart-stat-label">u pumpy i u senzoru</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="Zobrazení: lidé bez hrazené pumpy nebo senzoru"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Graf
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-33-table"
+                  >
+                    Tabulka
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-33"
+                  aria-haspopup="dialog"
+                  aria-label="Zvětšit graf: lidé bez hrazené pumpy nebo senzoru"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Zvětšit</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-33-table" hidden></div>
+              <div class="chart-mount" id="vis-33">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/33-device-persistence-by-age.svg"
+                  width="686"
+                  height="713"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Body s intervalem spolehlivosti ve dvou panelech: podíl lidí bez hrazené pumpy a bez hrazeného senzoru v 1., 2. a 3. roce po první úhradě podle věku. Ve 3. roce u pumpy 2,6 %, 6,6 % a 9,9 %, u senzoru 2,6 %, 5,9 % a 4,4 %."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Zdroj:
+                <a
+                  href="https://www.nzip.cz/data/1768-diabetes-mellitus-epidemiologie-otevrena-data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NDR NR-18-01</a
+                >
+                (2019–2025, CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/33-device-persistence-by-age.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): lidé bez hrazené pumpy nebo senzoru"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-33"
+                  data-png-name="33-device-persistence-by-age.png"
+                  aria-label="Stáhnout PNG: lidé bez hrazené pumpy nebo senzoru"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/33-device-persistence-by-age.svg"
+                  download
+                  aria-label="Stáhnout SVG: lidé bez hrazené pumpy nebo senzoru"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/33-device-persistence-by-age.vl.json"
+                  aria-label="Specifikace Vega-Lite: lidé bez hrazené pumpy nebo senzoru"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/t1d-ndr-device-persistence.csv"
+                  aria-label="CSV data: lidé bez hrazené pumpy nebo senzoru"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/t1d-ndr-device-persistence.parquet"
+                  aria-label="Parquet data: lidé bez hrazené pumpy nebo senzoru"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: lidé bez hrazené pumpy nebo senzoru"
+                  data-cite="Graf Lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS NDR NR-18-01), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika: koho sledujeme a co znamená rok bez úhrady</summary>
+              <div class="method-note-body">
+                <p>
+                  Zpracováno ze sady <a href="./metodika.html#ndr"><code>NR-18-01</code></a> pro
+                  lidi z přísné kohorty jen na inzulinu, kteří měli první úhradu v letech 2019–2022.
+                  Další roky jsou kalendářní.
+                </p>
+                <p>
+                  Sledují se jen lidé se záznamem v registru ve všech třech dalších letech. Zemřelí
+                  a lidé, kteří z registru zmizeli, v podílu nejsou. Přechod mezi typy senzorů se
+                  jako mezera nepočítá.
+                </p>
+                <p>
+                  Pásmo 40+ zahrnuje i část lidí s diabetem 2. typu. U pumpy v něm je jen 191 lidí,
+                  proto je interval široký. Tabulka má i starší období 2013–2018 a rozdělení na ženy
+                  a muže.
                 </p>
               </div>
             </details>
@@ -3557,6 +3724,173 @@
           </article>
         </section>
 
+        <section id="sekce-uhrady-inzulinu" class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Úhrady za inzuliny, všechny typy diabetu (2021–2025)</h2>
+            <div class="chart-deck">
+              <p>
+                V roce 2025 zaplatily zdravotní pojišťovny za inzuliny 2,94 mld. Kč, v roce 2021 to
+                bylo 2,95 mld. Kč. Největší část tvoří dlouhodobé inzuliny (1,09 mld. Kč v roce
+                2025) a rychlé inzuliny k jídlu (0,91 mld. Kč).
+              </p>
+              <p>
+                Jde o všechny lidi s diabetem, kteří inzulin používají, tedy i s 2. typem. Zdroj
+                nemá diagnózu, proto částky nejde dělit počtem lidí s 1. typem.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Inzuliny celkem (2025)</span
+                ><span class="chart-stat-val">2,94 mld. Kč</span
+                ><span class="chart-stat-label">2,95 mld. Kč v roce 2021</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Počet balení (2025)</span
+                ><span class="chart-stat-val">2,48 mil.</span
+                ><span class="chart-stat-label">2,42 mil. v roce 2021</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Kombinace s GLP-1 (2025)</span
+                ><span class="chart-stat-val">0,67 mld. Kč</span
+                ><span class="chart-stat-label">používají se u 2. typu</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="Zobrazení: úhrady za inzuliny podle skupiny"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Graf
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-31-table"
+                  >
+                    Tabulka
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-31"
+                  aria-haspopup="dialog"
+                  aria-label="Zvětšit graf: úhrady za inzuliny podle skupiny"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Zvětšit</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-31-table" hidden></div>
+              <div class="chart-mount" id="vis-31">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/31-insulin-spend-5y.svg"
+                  width="704"
+                  height="579"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Skládané sloupce: roční úhrady všech pojišťoven za inzuliny v letech 2021 až 2025 podle skupiny inzulinu. Celkem 2,95 mld. Kč v roce 2021 a 2,94 mld. Kč v roce 2025, největší část tvoří dlouhodobé inzuliny."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Zdroj:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-28</a
+                >
+                (2021–2025, CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/31-insulin-spend-5y.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): úhrady za inzuliny podle skupiny"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-31"
+                  data-png-name="31-insulin-spend-5y.png"
+                  aria-label="Stáhnout PNG: úhrady za inzuliny podle skupiny"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/31-insulin-spend-5y.svg"
+                  download
+                  aria-label="Stáhnout SVG: úhrady za inzuliny podle skupiny"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/31-insulin-spend-5y.vl.json"
+                  aria-label="Specifikace Vega-Lite: úhrady za inzuliny podle skupiny"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/t1d-insulins-by-insurer.csv"
+                  aria-label="CSV data: úhrady za inzuliny podle skupiny"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/t1d-insulins-by-insurer.parquet"
+                  aria-label="Parquet data: úhrady za inzuliny podle skupiny"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: úhrady za inzuliny podle skupiny"
+                  data-cite="Graf Úhrady za inzuliny, všechny typy diabetu (2021–2025) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS NRHZS NR-04-28), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika: skupiny inzulinů, ceny a omezení</summary>
+              <div class="method-note-body">
+                <p>
+                  Zpracováno ze sady <a href="./metodika.html#nrhzs"><code>NR-04-28</code></a
+                  >, úhrady všech 7 pojišťoven za léky ATC <code>A10A</code>. Glukagon je v tabulce
+                  také, v grafu ne.
+                </p>
+                <p>
+                  Částky jsou v běžných cenách, bez očištění o inflaci. Popis sady neuvádí DPH ani
+                  to, jestli jsou v úhradách promítnuté slevy výrobců. Důvod poklesu u dlouhodobých
+                  inzulinů v roce 2023 data neuvádějí.
+                </p>
+                <p>
+                  Rozdělení podle pojišťoven je v tabulce ke stažení. Pojišťovny se liší počtem i
+                  věkem pojištěnců, proto je graf mezi sebou nesrovnává.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
         <section id="sekce-hospitalizace" class="chart-section" data-chart-group="hospitalizace">
           <article class="chart-article">
             <h2>31 let hospitalizací s hlavní diagnózou E10 (1994–2024)</h2>
@@ -3881,6 +4215,173 @@
                 <p>
                   Poměr není věkově standardizovaný a mezi roky se mění i s kódováním. Hodnota za
                   celou ČR zahrnuje i případy bez uvedeného kraje, proto se liší od průměru krajů.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-mimo-kraj" class="chart-section" data-chart-group="hospitalizace">
+          <article class="chart-article">
+            <h2>Hospitalizace E10 mimo kraj bydliště (2021–2025)</h2>
+            <div class="chart-deck">
+              <p>
+                V jiném kraji, než kde bydlí, proběhlo 23,0 % hospitalizací dětí a mladých do 19 let
+                a 16,9 % hospitalizací starších. Ve Středočeském kraji je to 75,9 % a 40,8 % a
+                většina z nich byla v Praze.
+              </p>
+              <p>
+                Graf není žebříček krajů. Nemocnice v jiném kraji může být nejbližší a zdroj neuvádí
+                vzdálenost ani důvod, proč tam člověk byl.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">0–19 let, celá ČR</span
+                ><span class="chart-stat-val">23,0 %</span
+                ><span class="chart-stat-label">1 841 z 8 014 případů</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">20 a více let, celá ČR</span
+                ><span class="chart-stat-val">16,9 %</span
+                ><span class="chart-stat-label">1 634 z 9 688 případů</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Děti ze Středočeského kraje v Praze</span
+                ><span class="chart-stat-val">72,0 %</span
+                ><span class="chart-stat-label">936 z 1 300 případů</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="Zobrazení: hospitalizace E10 mimo kraj bydliště"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Graf
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-32-table"
+                  >
+                    Tabulka
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-32"
+                  aria-haspopup="dialog"
+                  aria-label="Zvětšit graf: hospitalizace E10 mimo kraj bydliště"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Zvětšit</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-32-table" hidden></div>
+              <div class="chart-mount" id="vis-32">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/32-hospitalizations-outside-region.svg"
+                  width="824"
+                  height="668"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Dva body na kraj: podíl hospitalizací E10 v jiném kraji u lidí do 19 let a starších v letech 2021 až 2025. Celá ČR 23,0 % a 16,9 %, Středočeský kraj 75,9 % a 40,8 %."
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span>
+                Zdroj:
+                <a
+                  href="https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-38/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ÚZIS NRHZS NR-04-38</a
+                >
+                (2021–2025, CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/32-hospitalizations-outside-region.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): hospitalizace E10 mimo kraj bydliště"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-32"
+                  data-png-name="32-hospitalizations-outside-region.png"
+                  aria-label="Stáhnout PNG: hospitalizace E10 mimo kraj bydliště"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/32-hospitalizations-outside-region.svg"
+                  download
+                  aria-label="Stáhnout SVG: hospitalizace E10 mimo kraj bydliště"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/32-hospitalizations-outside-region.vl.json"
+                  aria-label="Specifikace Vega-Lite: hospitalizace E10 mimo kraj bydliště"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/t1d-hospitalizations-commuting-by-region.csv"
+                  aria-label="CSV data: hospitalizace E10 mimo kraj bydliště"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/t1d-hospitalizations-commuting-by-region.parquet"
+                  aria-label="Parquet data: hospitalizace E10 mimo kraj bydliště"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: hospitalizace E10 mimo kraj bydliště"
+                  data-cite="Graf Hospitalizace E10 mimo kraj bydliště (2021–2025) ze sady t1d-cz-data (zpracováno z otevřených dat ÚZIS NRHZS NR-04-38), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika: co se počítá a co podíl neříká</summary>
+              <div class="method-note-body">
+                <p>
+                  Zpracováno ze sady <a href="./metodika.html#nrhzs"><code>NR-04-38</code></a
+                  >. Počítají se akutní hospitalizace s hlavní diagnózou <code>E10</code>, případy,
+                  ne lidé. Rok je rok propuštění.
+                </p>
+                <p>
+                  Pět let je sečteno dohromady, protože počty jednoho kraje za jeden rok jsou malé.
+                  Případy bez uvedeného kraje bydliště v grafu nejsou.
+                </p>
+                <p>
+                  Tabulka má i období 2011–2015 a 2016–2020. Podíl u dospělých mezi obdobími
+                  ovlivňuje změna kódování: část případů <code>E10</code> u starších lidí se dnes
+                  vykazuje jako <code>E11</code>. Podíl neměří kvalitu péče.
                 </p>
               </div>
             </details>
