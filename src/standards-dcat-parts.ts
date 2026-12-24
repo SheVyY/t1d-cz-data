@@ -95,6 +95,7 @@ export function dcatFrequency(name: string, sourceIds: string[]): string {
         id === "uzis-nr-04-30" ||
         id === "uzis-nr-23-01" ||
         id === "uzis-nr-04-09" ||
+        id === "uzis-nr-04-28" ||
         id === "uzis-nr-04-38" ||
         id === "uzis-nr-04-78" ||
         id === "uzis-nr-04-79" ||
@@ -224,7 +225,7 @@ export function dcatTemporal(
       konec: temporalEndOverride ?? "2025-12-31",
     };
   }
-  if (name === "t1d-devices-monthly") {
+  if (name === "t1d-devices-monthly" || name === "t1d-insulins-by-insurer") {
     return { začátek: temporalStartOverride ?? "2021-01-01", konec: temporalEndOverride ?? today };
   }
   if (name.startsWith("t1d-devices-") || name.startsWith("t1d-insulins-")) {

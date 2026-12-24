@@ -226,6 +226,11 @@ references:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
     url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/"
   - type: data
+    title: "Hromadně vyráběné léčivé přípravky (ATC aktuální) – kód SÚKL, měsíc, pojišťovna (NR-04-28)"
+    authors:
+      - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"
+    url: "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/"
+  - type: data
     title: "Migrace za akutní lůžkovou péčí podle kraje bydliště a kraje nemocnice (NR-04-38)"
     authors:
       - name: "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)"

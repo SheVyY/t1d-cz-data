@@ -10,6 +10,7 @@ import { buildDevicePrescribing } from "../src/device-prescribing-tables.ts";
 import { loadAndBuildMortalitySmr } from "../src/mortality-smr.ts";
 import { loadHospitalCareTables } from "../src/hospital-care-build.ts";
 import { loadDeathsByCause } from "../src/csu-deaths.ts";
+import { loadInsulinsByInsurer } from "../src/uzis-insulin-insurers.ts";
 import { loadCsuMidYearPopulation } from "../src/csu-population.ts";
 import { aggregateCdsNetworksFromNrpzs, writeCdsNetworksOutput } from "../src/cds-networks.ts";
 import { aggregateUzisClinics } from "../src/clinics.ts";
@@ -234,6 +235,7 @@ async function main() {
     for (const r of devicesByInsurer.rows) DeviceInsurerRowSchema.parse(r);
   }
   console.log(`  ok (${devicesByInsurer.rowsScanned.toLocaleString("cs-CZ")} řádků)`);
+  const insulinsByInsurer = await loadInsulinsByInsurer(RAW_DIR);
 
   const diabetesTypesOverview = mergeDiabetesTypeOverview(
     procs.diabetesTypesMap,
@@ -380,6 +382,7 @@ async function main() {
     vzpDevices,
     devices,
     devicesByInsurer,
+    insulinsByInsurer,
     insulins,
     clinics: { ...clinics, byRegionEnriched: clinicsByRegionEnriched },
     ndr,

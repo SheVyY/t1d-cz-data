@@ -214,6 +214,28 @@ export const DeviceInsurerRowSchema = z.strictObject({
   insurer_share_of_category_czk_pct: pctSchema,
 });
 
+export const InsulinInsurerRowSchema = DeviceInsurerRowSchema.pick({
+  year: true,
+  max_month: true,
+  provisional: true,
+  insurer_code: true,
+  insurer_name: true,
+  packages: true,
+  reimbursement_czk: true,
+}).extend({
+  // `other_insulin` is left out on purpose: a new ATC group must stop the build and get a name.
+  insulin_group: z.enum([
+    "fast_bolus",
+    "intermediate",
+    "premix",
+    "long_basal",
+    "basal_glp1_combo",
+    "inhaled",
+    "glucagon",
+  ]),
+  insurer_share_of_group_czk_pct: pctSchema,
+});
+
 // NR-04-68 prescribing rows: strict objects, so a prescriber identifier (IČP, IČZ, IČO) or a site
 // name can never slip into the published tables; a published row always rests on >= 3 providers, hence >= 3 sites.
 const prescribingRowBase = {

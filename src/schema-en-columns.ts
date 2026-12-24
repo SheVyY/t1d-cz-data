@@ -153,6 +153,8 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
     "Three-digit code of the Czech statutory health insurer (111, 201, 205, 207, 209, 211, 213).",
   insurer_name:
     "Short name of the Czech statutory health insurer (VZP CR, VoZP, CPZP, OZP, ZPS, ZPMV CR, RBP).",
+  insurer_share_of_group_czk_pct:
+    "Share of the insurer in the national annual reimbursement of the insulin group (%).",
   insurer_share_of_category_czk_pct:
     "Insurer share of national annual reimbursement in the given medical device category (%).",
   intensive_cases:

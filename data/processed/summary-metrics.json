@@ -2,14 +2,14 @@
   "generatedAt": "2026-12-17T14:55:39.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
-    "datasetsCount": 51,
+    "datasetsCount": 52,
     "excelOverviewSheets": 20,
     "excelOverviewKb": 284,
-    "excelFullSheets": 54,
+    "excelFullSheets": 55,
     "chartsCount": 30,
     "svgCount": 60,
-    "sha256FilesCount": 270,
-    "uzisOpenDatasets": 15,
+    "sha256FilesCount": 275,
+    "uzisOpenDatasets": 16,
     "uzisRegisters": 5,
     "sourceRowsByCounter": {
       "csuDeathsRowsScanned": 1342440,
@@ -23,6 +23,7 @@
       "uzisHospRowsScanned": 11277805,
       "uzisHospitalCommutingRowsScanned": 13670740,
       "uzisHospitalStayRowsScanned": 5506243,
+      "uzisInsulinsInsurerRowsScanned": 2444678,
       "uzisInsulinsRowsScanned": 11666188,
       "uzisIntensiveCareRowsScanned": 1511707,
       "uzisNdrRowsScanned": 16027845,
@@ -31,9 +32,9 @@
       "uzisSpecialtyPatientsRowsScanned": 1457101,
       "uzisSpecialtyProcRowsScanned": 9376447
     },
-    "totalSourceRows": 140656434,
-    "totalSourceRowsMillionsCs": "140,66 mil.",
-    "totalSourceRowsMillionsEn": "140.66M"
+    "totalSourceRows": 143101112,
+    "totalSourceRowsMillionsCs": "143,10 mil.",
+    "totalSourceRowsMillionsEn": "143.10M"
   },
   "latestYears": {
     "ndrFirstYear": 2010,
@@ -719,6 +720,21 @@
       "sourceIds": [
         "uzis-nr-04-80",
         "uzis-nr-04-80-2024"
+      ]
+    },
+    {
+      "name": "t1d-insulins-by-insurer",
+      "section": "4",
+      "excelSheetName": "4.4 Úhrady inzulinů",
+      "titleCs": "ÚZIS NR-04-28: Úhrady (Kč) a balení inzulinů a glukagonu podle 7 zdravotních pojišťoven, všechny typy diabetu (2021–2025)",
+      "titleEn": "UZIS NR-04-28: Insulin & Glucagon Reimbursements (CZK) and Packages by 7 Health Insurers, All Diabetes Types (2021–2025)",
+      "descriptionEn": "Annual packages and reimbursements in CZK of insulins (ATC A10A) and glucagon (H04AA01) for each of the 7 Czech statutory health insurers, by insulin group, from UZIS CR NRHZS (NR-04-28, 2021 to 2025). The source has no diagnosis, so the numbers cover all types of diabetes together and type 1 cannot be separated. Packages and CZK are additive.",
+      "rowCount": 210,
+      "timeRange": "2021–2025",
+      "timeRangeEn": "2021–2025",
+      "sdcModeCs": "Agregováno v ÚZIS NR-04 (balení a Kč)",
+      "sourceIds": [
+        "uzis-nr-04-28"
       ]
     },
     {

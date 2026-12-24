@@ -579,7 +579,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HRAD"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",
@@ -736,7 +736,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HRAD"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",
@@ -896,7 +896,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/NRPE"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",
@@ -1059,7 +1059,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/NRPE"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",
@@ -1383,7 +1383,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HRAD"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",
@@ -1536,7 +1536,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HRAD"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",
@@ -2077,6 +2077,159 @@
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
             "spdx:checksumValue": "6758940389fdbdf5c142354a243ccc18343d1dd27db9a7b8e04a954a813d2836"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://data.sjednickou.cz/data/dcat/t1d-insulins-by-insurer.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "t1d-insulins-by-insurer",
+      "dct:title": [
+        {
+          "@language": "en",
+          "@value": "UZIS NR-04-28: Insulin & Glucagon Reimbursements (CZK) and Packages by 7 Health Insurers, All Diabetes Types (2021–2025)"
+        },
+        {
+          "@language": "cs",
+          "@value": "ÚZIS NR-04-28: Úhrady (Kč) a balení inzulinů a glukagonu podle 7 zdravotních pojišťoven, všechny typy diabetu (2021–2025)"
+        }
+      ],
+      "dct:description": [
+        {
+          "@language": "en",
+          "@value": "Annual packages and reimbursements in CZK of insulins (ATC A10A) and glucagon (H04AA01) for each of the 7 Czech statutory health insurers, by insulin group, from UZIS CR NRHZS (NR-04-28, 2021 to 2025). The source has no diagnosis, so the numbers cover all types of diabetes together and type 1 cannot be separated. Packages and CZK are additive. (Open data derived from UZIS CR.)"
+        },
+        {
+          "@language": "cs",
+          "@value": "Kolik balení inzulinů (ATC A10A) a glukagonu (H04AA01) uhradila každá ze 7 zdravotních pojišťoven a kolik za ně zaplatila v Kč, po letech a skupinách inzulinu. Zdroj nemá diagnózu, proto čísla platí pro všechny typy diabetu dohromady, nejen pro 1. typ. Zdroj je Národní registr hrazených zdravotních služeb (NRHZS) ÚZIS, sestava NR-04-28, volný přístup. VŠECHNY TYPY DIABETU: sestava nemá diagnózu, inzulin lidí s 1. a 2. typem v ní nejde oddělit, proto částky nedělte počtem lidí s diabetem 1. typu. Fixní kombinace inzulinu a GLP-1 (basal_glp1_combo) jsou určené pro 2. typ a mají vlastní skupinu, aby šly odečíst. POJIŠŤOVNY nesrovnávejte podle částek: liší se počtem a věkem pojištěnců a tabulka neříká nic o dostupnosti inzulinu. Balení obsahují různé množství inzulinu. Úhrady (uhrada_ZP) jsou v běžných cenách daného roku; popis sady neuvádí DPH ani to, jestli jsou v nich promítnuté slevy výrobců. Balení i úhrady LZE sčítat napříč skupinami i pojišťovnami. Sestavení dat se zastaví, když v některém měsíci chybí některá pojišťovna nebo přibude neznámá skupina inzulinu."
+        }
+      ],
+      "dct:modified": "2026-12-17",
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CZE"
+      },
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/ANNUAL"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2021-01-01",
+        "dcat:endDate": "2025-12-31"
+      },
+      "dct:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC"
+      },
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-insulins-by-insurer"
+      },
+      "dct:license": {
+        "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "healthdcatap:healthCategory": [
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/HRAD"
+        },
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/NRPE"
+        }
+      ],
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
+      "healthdcatap:populationCoverage": [
+        {
+          "@language": "en",
+          "@value": "All-age residents of the Czech Republic (~10.9M inhabitants covered by universal statutory health insurance)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Obyvatelé České republiky všech věkových skupin (~10,9 mil. pojištěnců ve veřejném zdravotním pojištění)."
+        }
+      ],
+      "healthdcatap:codingSystem": [
+        "WHO ATC"
+      ],
+      "healthdcatap:hasCodingSystem": [
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/coding-system/ATC"
+        }
+      ],
+      "dct:conformsTo": [
+        {
+          "@id": "https://atcddd.fhi.no/atc_ddd_index/",
+          "dct:title": "WHO ATC Classification"
+        }
+      ],
+      "healthdcatap:numberOfRecords": 210,
+      "healthdcatap:minTypicalAge": 0,
+      "dpv:hasPersonalData": {
+        "@id": "dpv:NonPersonalData",
+        "dct:description": "Anonymous aggregate health statistics with < 5 primary, complementary, and secondary statistical disclosure control (no directly identifiable personal data; see LEGAL.md)."
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna.csv.gz"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-insurer.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-insurer.csv"
+          },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": 12187,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "0f16aaa02685b8cfe72c529bf8607f7e639eda721850b4ada5773445c21f27bd"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-insulins-by-insurer.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-insulins-by-insurer.parquet"
+          },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": 6837,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "53b2070d1168645471de98413c700b81bd51250690b675dc78dc32ed560c6b10"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-insurer.json"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-insurer.json"
+          },
+          "dcat:mediaType": "application/json",
+          "dcat:byteSize": 61599,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "dcd9e68a60e11719093653fb35a2344fda20ae78a51d03136be3ce958fe49e97"
           }
         }
       ]
@@ -7140,7 +7293,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/NRPE"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",
@@ -7814,7 +7967,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/RMMD"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",
@@ -7999,7 +8152,7 @@
           "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/RMMD"
         }
       ],
-      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:healthTheme": "Diabetes Mellitus (all types)",
       "healthdcatap:populationCoverage": [
         {
           "@language": "en",

@@ -10,6 +10,7 @@ import type { DatasetSpec } from "./schema-types.ts";
 import { VZP_CATALOGUE_SCHEMAS } from "./schemas-vzp-catalogue.ts";
 import { DEVICE_SCHEMAS } from "./schemas-devices.ts";
 import { INSULIN_CLINIC_SCHEMAS } from "./schemas-insulins-clinics.ts";
+import { INSULIN_INSURER_SCHEMAS } from "./schemas-insulin-insurers.ts";
 import { NDR_PREVALENCE_SCHEMAS } from "./schemas-ndr-prevalence.ts";
 import { NDR_COHORT_AGE_SCHEMAS } from "./schemas-ndr-cohort-age.ts";
 import { NDR_ONSET_SCHEMAS } from "./schemas-ndr-onset.ts";
@@ -31,6 +32,7 @@ export const DATASET_SCHEMAS: readonly DatasetSpec[] = [
   ...VZP_CATALOGUE_SCHEMAS,
   ...DEVICE_SCHEMAS,
   ...INSULIN_CLINIC_SCHEMAS,
+  ...INSULIN_INSURER_SCHEMAS,
   ...NDR_PREVALENCE_SCHEMAS,
   ...NDR_COHORT_AGE_SCHEMAS,
   ...NDR_ONSET_SCHEMAS,

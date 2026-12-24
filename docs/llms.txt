@@ -6,7 +6,7 @@
 - GitHub: https://github.com/SheVyY/t1d-cz-data
 - Press & data contact: data@sjednickou.cz
 - Latest snapshot date: 2026-12-17
-- Inventory: 51 datasets, 140.66M scanned source rows, 30 charts (60 SVGs), 270 SHA-256 verified files.
+- Inventory: 52 datasets, 143.10M scanned source rows, 30 charts (60 SVGs), 275 SHA-256 verified files.
 
 ## Verified headline figures (do not mix denominators)
 - Estimated all-age T1D population in Czechia (2025, strict NDR therapy-history cohort without prior oral antidiabetics): 34,294 people (orientational range ~32,000 to 42,000 spanning cited point estimates 33,205 to 38,612 with reserve for adults outside the strict definition, not a statistical interval). Older headline figures around 65,000+ come from broad administrative E10 billing codes that still include older adults with insulin-treated type 2 diabetes.
@@ -31,7 +31,7 @@
 - Provenance & upstream SHA-256: https://data.sjednickou.cz/data/processed/provenance.json
 - Citation metadata (CFF 1.2.0): https://data.sjednickou.cz/CITATION.cff
 - Excel Overview (20 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-prehled.xlsx
-- Full Excel Workbook (54 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-data.xlsx
+- Full Excel Workbook (55 sheets): https://data.sjednickou.cz/data/excel/t1d-cz-data.xlsx
 
 ## Quickstart
 - Query Apache Parquet directly over HTTPS with DuckDB: `duckdb -c "SELECT year, patients, pct_any_sensor, pct_pump FROM read_parquet('https://data.sjednickou.cz/data/parquet/t1d-ndr-trends.parquet') WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"`
@@ -60,7 +60,7 @@
 - 77 districts explorer (CS/EN): https://data.sjednickou.cz/docs/okresy.html | https://data.sjednickou.cz/docs/en/districts.html
 - Methodology, press & corrections (CS/EN): https://data.sjednickou.cz/docs/metodika.html#pro-media | https://data.sjednickou.cz/docs/en/methodology.html#press
 
-## Published datasets (51 tables)
+## Published datasets (52 tables)
 - t1d-ndr-trends (2010–2025, 80 rows): UZIS NDR NR-18-01: CGM/FGM & Insulin Pump Adoption Trends (2010–2025, 16 Annual Snapshots) | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-trends.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-trends.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-trends.json
 - t1d-ndr-by-region (2010–2025, 960 rows): UZIS NDR NR-18-01: Regional CGM/FGM & Insulin Pump Adoption Across 14 Czech Regions (2010–2025) | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.json
 - t1d-ndr-by-district (2025, 154 rows): UZIS NDR NR-18-01: District-Level (LAU-1) CGM & Pump Adoption with <5 Suppression | CSV: https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-ndr-by-district.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.json
@@ -103,6 +103,7 @@
 - t1d-insulins-products-by-age (2024–2026, 1111 rows): UZIS NR-04-80: Rescue Glucagon (Nasal vs. Injectable) & Insulins by Brand and Age Group (2024–2026) | CSV: https://data.sjednickou.cz/data/processed/t1d-insulins-products-by-age.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-insulins-products-by-age.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-insulins-products-by-age.json
 - t1d-insulins-by-age (2024–2026, 415 rows): UZIS NR-04-80: Insulins (A10A) & Glucagon by ATC and Age Group (2024–2026) | CSV: https://data.sjednickou.cz/data/processed/t1d-insulins-by-age.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-insulins-by-age.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-insulins-by-age.json
 - t1d-insulins-e10 (2024–2026, 944 rows): UZIS NR-04-80: Insulins (A10A) & Glucagon (H04AA01) with Explicit E10 (2024–2026) | CSV: https://data.sjednickou.cz/data/processed/t1d-insulins-e10.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-insulins-e10.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-insulins-e10.json
+- t1d-insulins-by-insurer (2021–2025, 210 rows): UZIS NR-04-28: Insulin & Glucagon Reimbursements (CZK) and Packages by 7 Health Insurers, All Diabetes Types (2021–2025) | CSV: https://data.sjednickou.cz/data/processed/t1d-insulins-by-insurer.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-insulins-by-insurer.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-insulins-by-insurer.json
 - t1d-clinics-by-region (current snapshot, 14 rows): UZIS NRPZS NR-01-06: Adult & Pediatric Diabetology Sites by Czech Region | CSV: https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json
 - t1d-clinics-by-district (current snapshot, 77 rows): UZIS NRPZS NR-01-06: Diabetology Sites Across All 77 Czech Districts (LAU-1) | CSV: https://data.sjednickou.cz/data/processed/t1d-clinics-by-district.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-clinics-by-district.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-clinics-by-district.json
 - t1d-clinics-sites (current snapshot, 593 rows): UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia | CSV: https://data.sjednickou.cz/data/processed/t1d-clinics-sites.csv | Parquet: https://data.sjednickou.cz/data/parquet/t1d-clinics-sites.parquet | JSON: https://data.sjednickou.cz/data/processed/t1d-clinics-sites.json

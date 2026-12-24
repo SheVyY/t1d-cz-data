@@ -72,6 +72,10 @@ test("HealthDCAT-AP helpers classify EHDS categories, age bounds, coding standar
     healthThemeForDataset("t1d-diabetes-types-overview"),
     "Diabetes Mellitus (ICD-10 E10-E14, O24, P70)"
   );
+  for (const name of ["t1d-insulins-by-insurer", "t1d-devices-by-insurer", "t1d-insulins-by-age"]) {
+    assert.equal(healthThemeForDataset(name), "Diabetes Mellitus (all types)");
+  }
+  assert.equal(healthThemeForDataset("t1d-insulins-e10"), "Type 1 Diabetes Mellitus (ICD-10 E10)");
   assert.equal(healthThemeForDataset("t1d-ndr-trends"), "Type 1 Diabetes Mellitus (ICD-10 E10)");
 
   assert.deepEqual(typicalAgeBoundsForDataset("t1d-ndr-pediatric-age-bands"), { min: 0, max: 19 });

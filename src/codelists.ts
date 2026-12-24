@@ -19,6 +19,7 @@ import { SPECIALTY_GROUP_LABELS_CS } from "./uzis-specialty-patients.ts";
 import { AGE_GROUP_LABELS } from "./uzis-stream.ts";
 
 export const CZK_UNIT_CURRENT_VAT = "CZK (incl. 12% VAT)";
+export const CZK_UNIT_VAT_NOT_STATED = "CZK (VAT not stated by the source)";
 export const CZK_UNIT_YEAR_VAT = "CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)";
 export const CZK_UNIT_VAT_EXEMPT = "CZK (no VAT: health services are VAT-exempt)";
 
@@ -30,6 +31,8 @@ export const CZK_UNIT_VAT_EXEMPT = "CZK (no VAT: health services are VAT-exempt)
 export function czkUnit(dataset: string): string {
   if (dataset.startsWith("t1d-procedures-")) return CZK_UNIT_VAT_EXEMPT;
   if (dataset === "vzp-diabetes-devices") return CZK_UNIT_CURRENT_VAT;
+  // Medicines had another VAT rate than devices until 2023, and NR-04-28 does not mention VAT.
+  if (dataset === "t1d-insulins-by-insurer") return CZK_UNIT_VAT_NOT_STATED;
   return CZK_UNIT_YEAR_VAT;
 }
 

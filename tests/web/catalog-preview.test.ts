@@ -343,6 +343,7 @@ test("matchesCatalogQuery resolves Czech inflections, brand synonyms, English cl
   for (const q of ["pojišťovny", "pojišťovna", "pojišťoven", "insurer"]) {
     const hits = search(q);
     assert.ok(hits.includes("t1d-devices-by-insurer"), `"${q}" must find t1d-devices-by-insurer`);
+    assert.ok(hits.includes("t1d-insulins-by-insurer"), `"${q}" must find t1d-insulins-by-insurer`);
   }
   assert.ok(search("senzory").includes("t1d-ndr-trends"));
   assert.ok(search("pumpy").includes("t1d-ndr-by-district"));

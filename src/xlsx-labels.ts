@@ -63,6 +63,7 @@ export const FIELD_LABELS_CS: Record<string, string> = {
   insurer_name: "Pojišťovna",
   category_label_cs: "Kategorie (česky)",
   packages: "Balení",
+  insurer_share_of_group_czk_pct: "Podíl pojišťovny na úhradách skupiny (%)",
   insurer_share_of_category_czk_pct: "Podíl pojišťovny na úhradách (%)",
   source_scope: "Rozsah řady",
   suppression_flag: "Skryto kvůli soukromí",

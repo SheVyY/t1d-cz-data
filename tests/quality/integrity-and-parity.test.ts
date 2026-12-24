@@ -132,6 +132,7 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2026-09-23 JS
     coverage: Record<
       | "uzisDevicesMaxQuarterByYear"
       | "uzisDevicesInsurerMaxMonthByYear"
+      | "uzisInsulinsInsurerMaxMonthByYear"
       | "uzisPrescribingMonthsByYear",
       Record<string, number>
     >;
@@ -199,6 +200,11 @@ test("Frictionless foreignKeys hold 100% row-by-row and DCAT-AP-CZ 2026-09-23 JS
     } else if (spec.name.startsWith("t1d-devices-")) {
       assert.match(ds.periodicita_aktualizace, /QUARTERLY$/);
       assert.equal(ds.časové_pokrytí.konec, quarterEnd);
+    }
+    if (spec.name === "t1d-insulins-by-insurer") {
+      assert.match(ds.periodicita_aktualizace, /ANNUAL$/);
+      assert.equal(ds.časové_pokrytí.začátek, "2021-01-01");
+      assert.equal(ds.časové_pokrytí.konec, monthEnd(cover.uzisInsulinsInsurerMaxMonthByYear));
     }
     if (spec.name.startsWith("t1d-device-prescribing-")) {
       // A year still in progress must not claim December. These tables come from another register

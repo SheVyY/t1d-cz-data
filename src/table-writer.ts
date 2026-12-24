@@ -70,6 +70,12 @@ export type BuildExportPayload = {
     rows: TableRow[];
     monthlyTotals?: Nr0430MonthlyEntry[];
   };
+  insulinsByInsurer?: {
+    rowsScanned: number;
+    rowsMatched: number;
+    maxMonthByYear: Record<number, number>;
+    rows: TableRow[];
+  };
   insulins: {
     rowsScanned: number;
     insulinRowsMatched: number;

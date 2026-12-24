@@ -22,6 +22,7 @@ TABLES = [
     ("s79b", "uzis-nr-04-79-2020.csv.gz", "zdg='E10'"),
     ("s79c", "uzis-nr-04-79-2010-2019.csv.gz", "zdg='E10'"),
     ("d30", "uzis-nr-04-30.csv.gz", "typ in('5','05')"),
+    ("i28", "uzis-nr-04-28.csv.gz", "ATC like 'A10A%' or ATC like 'H04AA01%'"),
     ("d46", "uzis-nr-04-46.csv.gz", "true"),
     ("d68", "uzis-nr-04-68.csv.gz", "diagnoza_polozky like 'E10%' or diagnoza_dokladu like 'E10%'"),
     ("d82", "uzis-nr-04-82.csv.gz", "true"),

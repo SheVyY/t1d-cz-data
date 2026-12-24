@@ -364,6 +364,11 @@ const TABLE_KEYWORDS = new Map([
   ["t1d-devices-quarterly", DEVICE_BRAND_KEYWORDS + " ctvrtletni quarterly deti pediatric"],
   ["t1d-devices-e10", DEVICE_BRAND_KEYWORDS + " e10"],
   [
+    "t1d-insulins-by-insurer",
+    INSULIN_BRAND_KEYWORDS +
+      " pojistovna pojistovny insurer vzp uhrada uhrady naklady vydaje spending glukagon glucagon",
+  ],
+  [
     "t1d-devices-by-insurer",
     "pojistovna pojistovny pojistoven insurer insurers insurance payer vzp vozp cpzp ozp zpmv rbp zps 111 201 205 207 209 211 213 uhrada uhrady reimbursement spending vydaje naklady pomucky devices cgm senzor pumpa",
   ],

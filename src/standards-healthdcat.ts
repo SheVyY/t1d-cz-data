@@ -53,6 +53,20 @@ const NON_PATIENT_CATALOG_TABLES = new Set([
   "t1d-cds-networks-by-region",
 ]);
 
+// Counts of everyone with diabetes: the source view has no E10 filter, so it is not type 1 only.
+const ALL_DIABETES_TABLES = new Set([
+  "t1d-devices-monthly", // one of its two series is E10 only
+  "t1d-devices-by-age",
+  "t1d-devices-quarterly",
+  "t1d-devices-by-insurer",
+  "t1d-device-commuting-by-district",
+  "t1d-insulins-by-age",
+  "t1d-insulins-products-by-age",
+  "t1d-insulins-by-insurer",
+  "sukl-insulin-dispensing-by-region",
+  "sukl-glucagon-dispensing-by-region",
+]);
+
 const NDR_WITHOUT_VZP_DEVICE_FLAGS = new Set([
   "t1d-ndr-strict-insulin-only",
   "t1d-ndr-mortality-smr",
@@ -70,6 +84,7 @@ export function healthCategoriesForDataset(spec: DatasetSpec): string[] {
     codes = ["NRPE"];
   } else if (
     n === "t1d-devices-by-insurer" ||
+    n === "t1d-insulins-by-insurer" ||
     n === "t1d-devices-monthly" ||
     n === "t1d-device-commuting-by-district" ||
     n.startsWith("t1d-device-prescribing-")
@@ -107,6 +122,7 @@ export function healthThemeForDataset(name: string): string {
   if (name === "t1d-diabetes-types-overview") {
     return "Diabetes Mellitus (ICD-10 E10-E14, O24, P70)";
   }
+  if (ALL_DIABETES_TABLES.has(name)) return "Diabetes Mellitus (all types)";
   return "Type 1 Diabetes Mellitus (ICD-10 E10)";
 }
 

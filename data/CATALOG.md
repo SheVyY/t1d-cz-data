@@ -1,8 +1,8 @@
-# Katalog všech 51 datových sad (`data/CATALOG.md`)
+# Katalog všech 52 datových sad (`data/CATALOG.md`)
 
-Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **51 tabulek**, **54 listů** v kompletním Excelu, **270 souborů** v `SHA256SUMS`, ze **140,66 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
+Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **52 tabulek**, **55 listů** v kompletním Excelu, **275 souborů** v `SHA256SUMS`, ze **143,10 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
 
-- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (20 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (54 listů)
+- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (20 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (55 listů)
 - **Popisy všech sloupců a číselníků:** [`processed/codebook.csv`](./processed/codebook.csv) · [`processed/codelists.csv`](./processed/codelists.csv) · [`processed/summary-metrics.json`](./processed/summary-metrics.json)
 
 ## 1. Epidemiologie, technologie a demografie (NDR + ČSÚ)
@@ -66,6 +66,7 @@ Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data`
 | `4.1 Glukagon a inzuliny` | `t1d-insulins-products-by-age` | 2024–2026 | 1 111 | Agregováno v ÚZIS NR-04 (včetně buněk 1–4) | [CSV](./processed/t1d-insulins-products-by-age.csv) · [Parquet](./parquet/t1d-insulins-products-by-age.parquet) · [CSVW](./processed/t1d-insulins-products-by-age.csv-metadata.json) |
 | `4.2 Inzuliny podle věku` | `t1d-insulins-by-age`          | 2024–2026 |   415 | Agregováno v ÚZIS NR-04 (včetně buněk 1–4) | [CSV](./processed/t1d-insulins-by-age.csv) · [Parquet](./parquet/t1d-insulins-by-age.parquet) · [CSVW](./processed/t1d-insulins-by-age.csv-metadata.json)                            |
 | `4.3 Inzuliny s dg. E10`  | `t1d-insulins-e10`             | 2024–2026 |   944 | Agregováno v ÚZIS NR-04 (včetně buněk 1–4) | [CSV](./processed/t1d-insulins-e10.csv) · [Parquet](./parquet/t1d-insulins-e10.parquet) · [CSVW](./processed/t1d-insulins-e10.csv-metadata.json)                                     |
+| `4.4 Úhrady inzulinů`     | `t1d-insulins-by-insurer`      | 2021–2025 |   210 | Agregováno v ÚZIS NR-04 (balení a Kč)      | [CSV](./processed/t1d-insulins-by-insurer.csv) · [Parquet](./parquet/t1d-insulins-by-insurer.parquet) · [CSVW](./processed/t1d-insulins-by-insurer.csv-metadata.json)                |
 
 ## 5. Diabetologická pracoviště, sítě ČDS a preskripce (NRPZS + NR-04-46 / NR-04-68)
 

@@ -159,7 +159,7 @@ jobs:
               <meta property="og:title" content="Diabetes 1. typu v Česku: otevřená data (ÚZIS, ČSÚ, VZP a SÚKL)" />
               <meta
                 property="og:description"
-                content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR z 5 veřejných registrů ÚZIS ČR (15 sad), demografie ČSÚ, katalogu VZP ČR a výdeje SÚKL: grafy, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a všech 77 okresů. CC BY 4.0."
+                content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR z 5 veřejných registrů ÚZIS ČR (16 sad), demografie ČSÚ, katalogu VZP ČR a výdeje SÚKL: grafy, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a všech 77 okresů. CC BY 4.0."
               />
               <meta property="og:url" content="https://data.sjednickou.cz/docs/" />
               <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
@@ -173,7 +173,7 @@ jobs:
               <meta name="twitter:title" content="Diabetes 1. typu v Česku: otevřená data (ÚZIS, ČSÚ, VZP a SÚKL)" />
               <meta
                 name="twitter:description"
-                content="Otevřená data o diabetu 1. typu v ČR z 5 registrů ÚZIS ČR (15 sad), ČSÚ, VZP ČR a SÚKL: 30 grafů, úhrady 7 pojišťoven, kalkulačka pomůcek 2026 a 77 okresů. CC BY 4.0."
+                content="Otevřená data o diabetu 1. typu v ČR z 5 registrů ÚZIS ČR (16 sad), ČSÚ, VZP ČR a SÚKL: 30 grafů, úhrady 7 pojišťoven, kalkulačka pomůcek 2026 a 77 okresů. CC BY 4.0."
               />
               <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
               <meta
@@ -220,7 +220,7 @@ jobs:
               />
               <meta
                 property="og:description"
-                content="Open Czech type 1 diabetes data from 15 official datasets across 5 UZIS CR registers, CZSO demographics, VZP CR catalog, and SUKL dispensing: 30 charts, 7-insurer spending, 2026 device copay explorer, and 77 districts. CC BY 4.0."
+                content="Open Czech type 1 diabetes data from 16 official datasets across 5 UZIS CR registers, CZSO demographics, VZP CR catalog, and SUKL dispensing: 30 charts, 7-insurer spending, 2026 device copay explorer, and 77 districts. CC BY 4.0."
               />
               <meta property="og:url" content="https://data.sjednickou.cz/docs/en/" />
               <meta property="og:image" content="https://data.sjednickou.cz/docs/en/og.png" />
@@ -237,7 +237,7 @@ jobs:
               />
               <meta
                 name="twitter:description"
-                content="Open Czech type 1 diabetes data from 15 official datasets across 5 UZIS CR registers, CZSO, VZP CR, and SUKL: 30 charts, 7-insurer spending, 2026 device calculator, and 77 districts. CC BY 4.0."
+                content="Open Czech type 1 diabetes data from 16 official datasets across 5 UZIS CR registers, CZSO, VZP CR, and SUKL: 30 charts, 7-insurer spending, 2026 device calculator, and 77 districts. CC BY 4.0."
               />
               <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
               <meta

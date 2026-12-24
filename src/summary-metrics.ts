@@ -147,7 +147,8 @@ function classifySdcModeCs(spec: DatasetSpec): string {
   if (spec.name.startsWith("t1d-procedures-") || spec.name === "t1d-patients-by-specialty") {
     return "Agregováno v ÚZIS NR-04 (< 5 SDC)";
   }
-  if (spec.name === "t1d-devices-by-insurer") return "Agregováno v ÚZIS NR-04 (balení a Kč)";
+  if (spec.name === "t1d-devices-by-insurer" || spec.name === "t1d-insulins-by-insurer")
+    return "Agregováno v ÚZIS NR-04 (balení a Kč)";
   if (spec.name.startsWith("vzp-")) return "Katalog VZP (bez os. údajů)";
   // The six pass-through tables are the only ones that republish ÚZIS cells of 1–4.
   if (spec.name.startsWith("t1d-devices-") || spec.name.startsWith("t1d-insulins-")) {

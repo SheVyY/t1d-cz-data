@@ -28,6 +28,15 @@
       "2024": 12,
       "2025": 12
     },
+    "uzisInsulinsInsurerRowsScanned": 2444678,
+    "uzisInsulinsInsurerMatchedRows": 21399,
+    "uzisInsulinsInsurerMaxMonthByYear": {
+      "2021": 12,
+      "2022": 12,
+      "2023": 12,
+      "2024": 12,
+      "2025": 12
+    },
     "uzisInsulinsRowsScanned": 11666188,
     "uzisInsulinsMatchedRows": 52151,
     "uzisInsulinsMaxQuarterByYear": {
@@ -775,6 +784,20 @@
       "lastModified": "Fri, 09 Oct 2026 04:02:50 GMT",
       "etag": "\"6ac8676a-d453452\"",
       "fetchedAt": "2026-12-23T19:57:58.068Z"
+    },
+    "uzis-nr-04-28": {
+      "sourceId": "uzis-nr-04-28",
+      "name": "ÚZIS NRHZS NR-04-28: Hromadně vyráběné léčivé přípravky podle kódu SÚKL, měsíce a zdravotní pojišťovny (2021–2025)",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
+      "filename": "uzis-nr-04-28.csv.gz",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna.csv.gz",
+      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna.csv.gz",
+      "bytes": 42137301,
+      "sha256": "36aae130c9090dad78d9ef0d5d4a19247abb12ca57830e9707d77d25af787141",
+      "lastModified": "Wed, 18 Nov 2026 06:57:50 GMT",
+      "etag": "\"282f6d5-66087877ccd93\"",
+      "fetchedAt": "2026-12-23T23:53:01.784Z"
     }
   }
 }

@@ -32,6 +32,7 @@ export const OTHER_UNITS = new Set([
   "month (1-12)",
   "CZK",
   "CZK (incl. 12% VAT)",
+  "CZK (VAT not stated by the source)",
   "CZK (incl. VAT of the year: 15% until 2023, 12% from 2024)",
   "CZK (no VAT: health services are VAT-exempt)",
   "SZV_points",
@@ -204,6 +205,7 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
     "built here from NR-04-30 (all diagnoses, no person counts) and NR-04-68 (E10 person-months)",
     {}
   ),
+  "t1d-insulins-by-insurer": noPeople("packages and CZK by insurer (NR-04-28), no people"),
   "t1d-devices-by-insurer": noPeople("packages and CZK by insurer (NR-04-30), no people"),
   // The national share column is checked in tests/commuting-sdc.test.ts: the net has no rule for
   // percentages.

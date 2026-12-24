@@ -65,7 +65,7 @@ Grafy jsou seřazené podle témat ve stejném pořadí jako na webu. Číslo je
 | 16  | Kdo předepisuje senzory a pumpy: podíl osoboměsíců podle typu pracoviště (2025)                | **Skládaný pruh do 100 %.** Části celku u senzorů a pump, součet je vždy 100 %.                             | [`t1d-device-prescribing-by-site-type.csv`](../data/processed/t1d-device-prescribing-by-site-type.csv) | [CZ](./svg/16-device-prescribers-by-site-type.svg) · [EN](./svg/en/16-device-prescribers-by-site-type.svg) · [Vega-Lite](./16-device-prescribers-by-site-type.vl.json)          |
 | 22  | Garantované sítě ČDS ve 14 krajích: centra, podiatrie, edukace, psychologie a nutriční terapie | **Barevná matice (kraj × síť).** 14 krajů a 5 sítí najednou, barva ukazuje pokrytí.                         | [`t1d-cds-networks-by-region.csv`](../data/processed/t1d-cds-networks-by-region.csv)                   | [CZ](./svg/22-cds-specialized-networks-by-region.svg) · [EN](./svg/en/22-cds-specialized-networks-by-region.svg) · [Vega-Lite](./22-cds-specialized-networks-by-region.vl.json) |
 
-### Datové sady bez grafu (23)
+### Datové sady bez grafu (24)
 
 Každá datová sada má graf, nebo je tady s důvodem. Hlídá to `tests/web/chart-coverage.test.ts`, takže nová sada nezůstane bez grafu omylem.
 
@@ -79,7 +79,7 @@ Každá datová sada má graf, nebo je tady s důvodem. Hlídá to `tests/web/ch
 | [`t1d-clinics-by-district.csv`](../data/processed/t1d-clinics-by-district.csv)         | [okresy.html](https://data.sjednickou.cz/docs/okresy.html)   | Počet pracovišť je sloupec v tabulce okresů vedle senzorů a pump.                                         |
 | [`t1d-district-rates.csv`](../data/processed/t1d-district-rates.csv)                   | [okresy.html](https://data.sjednickou.cz/docs/okresy.html)   | Míry na 100 000 obyvatel doplňují tabulku okresů, samostatný graf by ji jen opakoval.                     |
 
-#### Graf se chystá (18)
+#### Graf se chystá (19)
 
 | Datová sada                                                                                                      | Co má graf ukázat                                                                                                                                     |
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -89,6 +89,7 @@ Každá datová sada má graf, nebo je tady s důvodem. Hlídá to `tests/web/ch
 | [`t1d-device-prescribing-by-region.csv`](../data/processed/t1d-device-prescribing-by-region.csv)                 | Kraje seřazené podle předepsaných pump a senzorů na obyvatele. Kraj je místo předepisujícího, ne bydliště pacienta.                                   |
 | [`t1d-devices-quarterly.csv`](../data/processed/t1d-devices-quarterly.csv)                                       | Vývoj po čtvrtletích: pacienti se senzorem, pumpou a zásobníky podle věku.                                                                            |
 | [`t1d-hospitalizations-commuting-by-region.csv`](../data/processed/t1d-hospitalizations-commuting-by-region.csv) | Podíl hospitalizací mimo kraj bydliště ve třech obdobích, děti a dospělí zvlášť, kraje v pevném pořadí.                                               |
+| [`t1d-insulins-by-insurer.csv`](../data/processed/t1d-insulins-by-insurer.csv)                                   | Vývoj celkové úhrady po letech podle skupiny inzulinu, s větou, že jde o všechny typy diabetu. Pojišťovny se mezi sebou nesrovnávají.                 |
 | [`t1d-devices-monthly.csv`](../data/processed/t1d-devices-monthly.csv)                                           | Vývoj po měsících: vydaná balení a úhrady pomůcek podle kategorie.                                                                                    |
 | [`t1d-devices-e10.csv`](../data/processed/t1d-devices-e10.csv)                                                   | Vývoj po letech: pacienti s pomůckami vykázanými přímo s diagnózou E10, podle kategorie.                                                              |
 | [`t1d-insulins-e10.csv`](../data/processed/t1d-insulins-e10.csv)                                                 | Vývoj po letech: pacienti s inzulinem a glukagonem vykázanými s diagnózou E10, podle skupiny inzulinu.                                                |
