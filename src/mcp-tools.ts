@@ -1,27 +1,26 @@
 // Catalog, NDR epidemiological trends, joined district care, generic multi-table query,
 // and top-level MCP tool/resource dispatcher. Zero Node-only imports (Edge-safe).
-import { formatTimeRangeEn, renderLlmsTxt, type LlmsSummaryInput } from "./llms-txt.ts";
-import {
-  buildClinicalCaveats,
-  findKnownDataGaps,
-  renderDataGapsMarkdown,
-} from "./mcp-clinical-caveats.ts";
-import { filterByDistrict, isNationwideQuery, matchesWordOrStem, norm } from "./mcp-geo.ts";
+import { renderLlmsTxt, type LlmsSummaryInput } from "./llms-txt.ts";
+import { toolGetMethodology } from "./mcp-methodology.ts";
+import { answerProof } from "./mcp-provenance.ts";
+import { toolListDatasets } from "./mcp-catalog.ts";
+import { buildClinicalCaveats } from "./mcp-clinical-caveats.ts";
+import { renderDataGapsMarkdown } from "./mcp-data-gaps.ts";
+import { filterByDistrict, isNationwideQuery, pragueDistrictHint } from "./mcp-geo.ts";
+import { closestPlaces } from "./mcp-municipality.ts";
 import {
   assertAllowedKeys,
   clip,
   errorResult,
-  extractDataGeneratedAt,
   loadAllowedJson,
   loadStrictLatest,
-  MCP_LICENSE,
+  McpInputError,
   okResult,
   optBool,
   optEnum,
   optInt,
   optString,
   paginate,
-  portalUrl,
   resolveRegionOrError,
   SCHEMA_BY_NAME,
   schemaNote,
@@ -36,150 +35,11 @@ import {
   toolGetVzpChangelog,
   toolSearchVzpDevices,
 } from "./mcp-market-tools.ts";
-import {
-  DISTRICT_COHORTS,
-  MCP_SERVER_INSTRUCTIONS,
-  SEX_VALUES,
-  TREND_COHORTS,
-} from "./mcp-tool-defs.ts";
+import { MCP_SERVER_INSTRUCTIONS } from "./mcp-instructions.ts";
+import { DISTRICT_COHORTS, SEX_VALUES, TREND_COHORTS } from "./mcp-tool-defs.ts";
+import { STRICT_ESTIMATE_RANGE } from "./t1d-estimate.ts";
 
 export type { McpDataLoader, McpResourceReadResult, McpToolResult };
-
-/** Maps common Czech/English inflected stems to canonical search tokens in dataset metadata. */
-const CATALOG_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
-  okresy: ["okres", "district"],
-  okresu: ["okres", "district"],
-  kraje: ["kraj", "region"],
-  kraju: ["kraj", "region"],
-  deti: ["det", "pediatric", "paediatric", "youth"],
-  children: ["youth", "pediatric", "paediatric", "det"],
-  pediatric: ["pediatric", "paediatric", "youth"],
-  paediatric: ["pediatric", "paediatric", "youth"],
-  pumpa: ["pump"],
-  pumpy: ["pump"],
-  senzor: ["sensor", "cgm", "senzor"],
-  senzory: ["sensor", "cgm", "senzor"],
-  pojistovny: ["insurer", "pojistovn"],
-  pojistovna: ["insurer", "pojistovn"],
-  spending: ["insurer", "czk", "uhrad"],
-  cost: ["insurer", "czk", "uhrad", "copay"],
-  doplatek: ["copay", "doplat", "vzp"],
-  doplatky: ["copay", "doplat", "vzp"],
-  doctor: ["clinic", "practi", "specialty", "pracovist"],
-  doctors: ["clinic", "practi", "specialty", "pracovist"],
-  lekar: ["clinic", "specialty", "pracovist", "odbornost"],
-  inzulin: ["insulin", "inzulin"],
-};
-
-async function toolListDatasets(
-  args: Record<string, unknown>,
-  loader: McpDataLoader
-): Promise<McpToolResult> {
-  assertAllowedKeys("t1d_list_datasets", args, ["query", "section", "include_details"]);
-  const query = optString(args, "query");
-  const section = optEnum(args, "section", ["1", "2", "3", "4", "5", "6"] as const);
-  const includeDetailsArg =
-    args["include_details"] === undefined ? undefined : optBool(args, "include_details", false);
-  const metrics = await loadAllowedJson<LlmsSummaryInput>(loader, "summary-metrics.json");
-  const qNorm = query ? norm(query) : null;
-  const qTokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
-
-  const matched = metrics.datasets.filter((ds) => {
-    if (section && ds.section !== section) return false;
-    if (qTokens.length === 0) return true;
-    const spec = SCHEMA_BY_NAME.get(ds.name);
-    const haystack = norm(
-      `${ds.name} ${ds.titleCs} ${ds.titleEn} ${spec?.descriptionCs ?? ""} ${spec?.methodologyNoteCs ?? ""}`
-    );
-    return qTokens.every((tok) => {
-      const alts = CATALOG_SYNONYMS[tok] ?? [tok];
-      return alts.some((alt) => matchesWordOrStem(haystack, alt));
-    });
-  });
-
-  const knownGaps = qNorm ? findKnownDataGaps(qNorm) : [];
-  if (matched.length === 0 && knownGaps.length > 0) {
-    return okResult(
-      `Not available in Czech public registers for query="${clip(query ?? "")}". Do NOT estimate or invent figures from memory.`,
-      {
-        dataset: "GAPS.md",
-        license: MCP_LICENSE,
-        source_url: portalUrl("docs/metodika.html#chybejici"),
-        data_generated_at: extractDataGeneratedAt(metrics),
-        available_in_public_registers: false,
-        do_not_fabricate: true,
-        caveats: [
-          "ZERO-FABRICATION: This metric is not published in Czech public open registers (t1d-cz-data). State explicitly that the data is unavailable; never guess from memory.",
-        ],
-        known_data_gaps: knownGaps.map((g) => ({
-          id: g.id,
-          topic: g.topic,
-          what_is_missing: g.what_is_missing,
-          what_is_available_instead: g.what_is_available_instead,
-        })),
-        total_matched: 0,
-        datasets: [],
-      }
-    );
-  }
-
-  if (matched.length === 0) {
-    return errorResult(
-      `No datasets matched query="${clip(query ?? "")}" section="${section ?? ""}". Omit filters to list all ${metrics.datasets.length} datasets or read t1d://data-gaps; never invent missing statistics.`
-    );
-  }
-
-  const includeDetails = includeDetailsArg ?? matched.length <= 8;
-  const datasets = matched.map((ds) => {
-    const spec = SCHEMA_BY_NAME.get(ds.name);
-    return {
-      name: ds.name,
-      section: ds.section,
-      title_en: ds.titleEn,
-      row_count: ds.rowCount,
-      time_range: formatTimeRangeEn(ds.timeRange),
-      sdc_mode: ds.sdcModeCs,
-      ...(includeDetails
-        ? {
-            title_cs: ds.titleCs,
-            columns: spec ? spec.fields.map((f) => f.name) : [],
-            methodology_note_cs: schemaNote(ds.name),
-            json_url: portalUrl(`data/processed/${ds.name}.json`),
-            csv_url: portalUrl(`data/processed/${ds.name}.csv`),
-            parquet_url: portalUrl(`data/parquet/${ds.name}.parquet`),
-          }
-        : {}),
-    };
-  });
-
-  return okResult(
-    `Matched ${datasets.length} of ${metrics.datasets.length} published Czech T1D datasets.`,
-    {
-      dataset: "summary-metrics",
-      license: MCP_LICENSE,
-      source_url: portalUrl("data/CATALOG.md"),
-      // One pattern instead of a URL per entry keeps the full listing under the 16 KB guard.
-      parquet_url_pattern: portalUrl("data/parquet/{name}.parquet"),
-      data_generated_at: extractDataGeneratedAt(metrics),
-      caveats: [
-        "Pass include_details=true or query a specific table via t1d_query_dataset to read full methodological caveats before citing counts.",
-        "Never sum unique patients across rows in UZIS NRHZS tables (NR-04-82, NR-04-80, NR-04-77).",
-      ],
-      ...(knownGaps.length > 0
-        ? {
-            known_data_gaps: knownGaps.map((g) => ({
-              id: g.id,
-              topic: g.topic,
-              what_is_missing: g.what_is_missing,
-              what_is_available_instead: g.what_is_available_instead,
-            })),
-          }
-        : {}),
-      total_matched: datasets.length,
-      datasets,
-    }
-  );
-}
 
 async function toolGetTrends(
   args: Record<string, unknown>,
@@ -229,7 +89,7 @@ async function toolGetTrends(
   }
 
   const latestPublishedYear = cohortYears[cohortYears.length - 1];
-  const strictLatest = includeStrict ? await loadStrictLatest(loader) : null;
+  const strictLatest = includeStrict ? await loadStrictLatest(loader, sex) : null;
   const spec = SCHEMA_BY_NAME.get(dataset);
   const cols = spec ? spec.fields.map((f) => f.name) : [];
   const caveats = buildClinicalCaveats(dataset, schemaNote(dataset), rows, cols);
@@ -240,16 +100,27 @@ async function toolGetTrends(
   }
   return okResult(`Returned ${rows.length} annual NDR rows for cohort=${cohort}, sex=${sex}.`, {
     dataset,
-    license: MCP_LICENSE,
-    source_url: portalUrl(
-      sex === "all" ? "docs/index.html#sekce-trendy" : "docs/index.html#zeny-muzi"
-    ),
-    data_generated_at: extractDataGeneratedAt(doc),
+    ...(await answerProof(loader, {
+      tables: strictLatest ? [dataset, "t1d-ndr-strict-insulin-only"] : [dataset],
+      page: sex === "all" ? "docs/index.html#sekce-trendy" : "docs/index.html#zeny-muzi",
+      docs: [doc],
+    })),
     caveats,
     cohort,
     sex,
-    available_years: [cohortYears[0], cohortYears[cohortYears.length - 1]],
-    strict_all_age_latest: strictLatest,
+    available_years: cohortYears,
+    strict_all_age_latest: strictLatest
+      ? {
+          ...strictLatest,
+          // The published range is for everyone, so it must not stand next to one sex.
+          ...(sex === "all"
+            ? {
+                orientational_low: STRICT_ESTIMATE_RANGE.low,
+                orientational_high: STRICT_ESTIMATE_RANGE.high,
+              }
+            : {}),
+        }
+      : null,
     rows,
   });
 }
@@ -339,8 +210,13 @@ async function toolGetDistrictCare(
     : inRegion;
 
   if (matched.length === 0) {
+    const close = closestPlaces(
+      district ?? "",
+      inRegion.map((r) => r.district_name)
+    );
+    const hint = close.length > 0 ? ` Closest districts: ${close.join(", ")}.` : "";
     return errorResult(
-      `No Czech district matched district="${clip(district ?? "")}"${region ? ` within region="${clip(region)}"` : ""}. Use a Czech or English district name (e.g. "Prague", "Karlovy Vary", "Brno-venkov") or LAU-1 code (e.g. "CZ0643").`
+      `No Czech district matched district="${clip(district ?? "")}"${region ? ` within region="${clip(region)}"` : ""}.${hint} Use a Czech or English district name (e.g. "Prague", "Karlovy Vary", "Brno-venkov") or LAU-1 code (e.g. "CZ0643").${pragueDistrictHint(district ?? "")}`
     );
   }
 
@@ -374,6 +250,7 @@ async function toolGetDistrictCare(
             total_sites: clinic["total_sites"],
             adult_diabetology_sites: clinic["adult_diabetology_sites"],
             paediatric_diabetology_sites: clinic["paediatric_diabetology_sites"],
+            both_diabetology_sites: clinic["both_diabetology_sites"],
           }
         : null,
       commuting_latest_year: latestCommuteYear,
@@ -385,12 +262,19 @@ async function toolGetDistrictCare(
     `Returned ${slice.length} of ${matched.length} matched Czech districts (cohort=${cohort}, offset=${offset}).`,
     {
       dataset: "t1d-ndr-by-district + t1d-clinics-by-district + t1d-device-commuting-by-district",
-      license: MCP_LICENSE,
-      source_url: portalUrl("docs/okresy.html"),
-      data_generated_at: extractDataGeneratedAt(ndrDoc, clinicsDoc, commutingDoc),
+      ...(await answerProof(loader, {
+        tables: [
+          "t1d-ndr-by-district",
+          "t1d-clinics-by-district",
+          "t1d-device-commuting-by-district",
+        ],
+        page: "docs/okresy.html",
+        docs: [ndrDoc, clinicsDoc, commutingDoc],
+      })),
       caveats: [
         "IMPORTANT ON NULL (SDC < 5): A null count does NOT mean fewer than 5 patients have the device; complementary suppression also hides high-adoption cells when total - count is 1-4 (e.g. nearly all children have a sensor). Never claim a null means < 5 or 0; state only that it is suppressed for privacy.",
         "MIXED DENOMINATORS WARNING: device_commuting (UZIS NR-04-46) counts dispensed device PACKAGES across ALL ages and diagnoses including T2D (not only the selected NDR cohort or unique patients). Sum of 77 districts in NDR excludes CZ099 unknown-residence patients.",
+        "CLINIC COUNTS: total_sites = adult + paediatric - both_diabetology_sites, because one site can have both specialties. Private practices are included, so t1d_find_clinics (institutions only) lists fewer.",
         "NRPZS VS CENDA: paediatric_diabetology_sites=0 reflects standalone NRPZS specialty registration only (28 sites nationally); regional hospitals in the CENDA pediatric network often file under general paediatrics or adult diabetology.",
         ...(cohort === "insulin_only_all"
           ? [
@@ -399,8 +283,6 @@ async function toolGetDistrictCare(
           : []),
         "INSULIN-ONLY REGISTER PROXY: NDR cohorts identify patients on insulin-only therapy in insurance claims, not laboratory-confirmed (autoantibody/C-peptide) type 1 diabetes; do not describe them as laboratory-confirmed T1D.",
         "Do not rank districts as better or worse: small denominators have wide 95% Wilson score CIs and regional hub cities serve surrounding districts (ecological fallacy).",
-        schemaNote("t1d-ndr-by-district"),
-        "Statistical open data only: never rank districts or clinics as best/worst and never provide medical diagnosis, insulin dosing advice, or product/clinic recommendations.",
       ].filter(Boolean),
       cohort,
       ...page.meta,
@@ -438,6 +320,8 @@ export async function executeMcpTool(
         return await toolGetSuklDispensing(args, loader);
       case "t1d_find_clinics":
         return await toolFindClinics(args, loader);
+      case "t1d_get_methodology":
+        return await toolGetMethodology(args, loader);
       case "t1d_query_dataset":
         return await toolQueryDataset(args, loader);
       default:
@@ -446,8 +330,11 @@ export async function executeMcpTool(
         );
     }
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return errorResult(msg);
+    if (err instanceof McpInputError) return errorResult(err.message);
+    // Anything else is our failure: the reader must not see internals or take it for "no data".
+    return errorResult(
+      "The data could not be loaded right now. Try again in a minute. Do NOT read this as zero or as missing data, and do NOT estimate the figures."
+    );
   }
 }
 

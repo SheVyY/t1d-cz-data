@@ -1,19 +1,14 @@
 // VZP reimbursement, SUKL pharmacy dispensing, and NRPZS clinic MCP tool handlers.
-import {
-  isRegionCityAlias,
-  norm,
-  normalizeVzpQuery,
-  tokenMatchText,
-  VZP_CATEGORY_PRIORITY,
-  VZP_CATEGORY_SYNONYMS,
-} from "./mcp-geo.ts";
+import { dataGapById, gapNotices } from "./mcp-data-gaps.ts";
+import { deviceRuleCaveats } from "./mcp-device-rules.ts";
+import { searchDevices, type DeviceRow } from "./mcp-device-search.ts";
+import { isRegionCityAlias } from "./mcp-geo.ts";
 import {
   assertAllowedKeys,
   clip,
   errorResult,
-  extractDataGeneratedAt,
   loadAllowedJson,
-  MCP_LICENSE,
+  loadTable,
   okResult,
   optBool,
   optEnum,
@@ -21,13 +16,14 @@ import {
   optString,
   optVzpCode,
   paginate,
-  portalUrl,
   resolveRegionOrError,
   sanitizeSuppressionFlag,
   schemaNote,
+  withoutEmpty,
   type McpDataLoader,
   type McpToolResult,
 } from "./mcp-helpers.ts";
+import { answerProof } from "./mcp-provenance.ts";
 import {
   CHANGELOG_CHANGE_TYPES,
   SUKL_CONTAINERS,
@@ -57,98 +53,42 @@ export async function toolSearchVzpDevices(
   const limit = optInt(args, "limit", 1, 50) ?? 20;
   const offset = optInt(args, "offset", 0, 1000) ?? 0;
 
-  const doc = await loadAllowedJson<{
-    rows: Array<
-      Record<string, unknown> & {
-        vzp_code: string;
-        category: string;
-        reimbursement_czk: number | null;
-      }
-    >;
-  }>(loader, "vzp-diabetes-devices.json");
-
-  const qNorm = rawQuery ? normalizeVzpQuery(rawQuery) : null;
-  const mappedCategory = !category && qNorm ? VZP_CATEGORY_SYNONYMS[qNorm] : undefined;
-  const effectiveCategory = category ?? mappedCategory;
-  // Signal codes (0142942 etc.) always carry reimbursement_czk = 0 by statutory design;
-  // do not hide them under default active_only=true unless the caller explicitly passed active_only.
-  const isExactSevenDigitQuery = Boolean(qNorm && /^\d{7}$/.test(qNorm));
-  const enforcePositiveReimb =
-    activeOnly &&
-    !vzpCode &&
-    !((effectiveCategory === "cgm_signal_code" || isExactSevenDigitQuery) && !activeOnlyExplicit);
-
-  const isCodeQuery = Boolean(qNorm && (/^\d{4,7}$/.test(qNorm) || /^05\./.test(qNorm)));
-  const useTextSearch = Boolean(qNorm && !mappedCategory);
-  const qTokens = useTextSearch && qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
-  const qCompact = useTextSearch && qNorm ? qNorm.replace(/[^a-z0-9+]/g, "") : "";
-  const isYpsoQuery = qCompact === "ypsopump";
-
-  const scored: Array<{ row: (typeof doc.rows)[number]; score: number }> = [];
-  for (const r of doc.rows) {
-    if (vzpCode && r.vzp_code !== vzpCode) continue;
-    if (effectiveCategory && r.category !== effectiveCategory) continue;
-    // Exclude non-diabetes infusion pumps (CADD/immunoglobulins) from general queries unless requested.
-    if (
-      !effectiveCategory &&
-      !vzpCode &&
-      !isExactSevenDigitQuery &&
-      r.category === "non_diabetes_infusion"
-    ) {
-      continue;
-    }
-    if (
-      enforcePositiveReimb &&
-      !(typeof r.reimbursement_czk === "number" && r.reimbursement_czk > 0)
-    ) {
-      continue;
-    }
-    let nameHit = false;
-    if (useTextSearch && qNorm) {
-      if (isCodeQuery) {
-        if (
-          r.vzp_code !== qNorm &&
-          !norm(String(r["reimbursement_group"] ?? "")).startsWith(qNorm)
-        ) {
-          continue;
-        }
-        nameHit = true;
-      } else {
-        // Keep vzp_code and reimbursement_group OUT of free-text haystack so digits in "Libre 2" or
-        // "Guardian 4" never falsely match code "5008431" or group "05.02.05.01".
-        const nameNorm = norm(String(r["name"] ?? ""));
-        const hay = norm(
-          `${String(r["name"] ?? "")} ${String(r["supplement"] ?? "")} ${String(r["manufacturer_name"] ?? "")} ${String(r["distributor"] ?? "")}`
-        );
-        const hayCompact = hay.replace(/[^a-z0-9+]/g, "");
-        const tokenMatch = qTokens.every((tok) => tokenMatchText(hay, tok));
-        const compactMatch = qCompact.length >= 4 && hayCompact.includes(qCompact);
-        // Include Ypsomed's mylife Loop-CamAPS FX pump (5015109) when patients search "YpsoPump".
-        const ypsoAliasMatch =
-          isYpsoQuery &&
-          r.category === "insulin_pump" &&
-          norm(String(r["manufacturer_name"] ?? "")).includes("ypsomed");
-        if (!tokenMatch && !compactMatch && !ypsoAliasMatch) continue;
-        nameHit =
-          qTokens.every((tok) => tokenMatchText(nameNorm, tok)) ||
-          (qCompact.length >= 4 && nameNorm.replace(/[^a-z0-9+]/g, "").includes(qCompact));
-      }
-    }
-    const catPriority = VZP_CATEGORY_PRIORITY[r.category] ?? 99;
-    // Prefer matching category > name match over supplement-only match > newer VZP code first (G7 before G6).
-    const score = (effectiveCategory === r.category ? 0 : catPriority * 10) + (nameHit ? 0 : 3);
-    scored.push({ row: r, score });
-  }
-
-  scored.sort((a, b) => {
-    if (a.score !== b.score) return a.score - b.score;
-    return b.row.vzp_code.localeCompare(a.row.vzp_code);
+  const doc = await loadAllowedJson<{ rows: DeviceRow[] }>(loader, "vzp-diabetes-devices.json");
+  const { matched, medicine, notes } = searchDevices(doc.rows, {
+    vzpCode,
+    category,
+    query: rawQuery,
+    activeOnly,
+    activeOnlyExplicit,
   });
-  const matched = scored.map((s) => s.row);
 
   if (matched.length === 0 && vzpCode) {
     return errorResult(
       `No VZP Group 05 device found with vzp_code="${vzpCode}". Check the 7-digit code or search by brand/name with query.`
+    );
+  }
+
+  if (medicine) {
+    const gap = dataGapById("pharmacy_drug_copays");
+    return okResult(
+      `"${clip(medicine)}" is a medicine, so it is not in this device codebook. Co-pays of medicines are not published here. Do NOT estimate or invent them.`,
+      {
+        dataset: "vzp-diabetes-devices",
+        ...(await answerProof(loader, {
+          tables: ["vzp-diabetes-devices"],
+          page: "docs/pomucky.html",
+          docs: [doc],
+        })),
+        available_in_public_registers: false,
+        do_not_fabricate: true,
+        caveats: [
+          "This tool holds devices only (pumps, sensors, meters, strips, pens, needles, sets). For dispensed packages of insulin and glucagon use t1d_get_sukl_dispensing.",
+          ...notes,
+        ],
+        known_data_gaps: gap ? gapNotices([gap]) : [],
+        ...paginate([], 0, limit, "", 1000).meta,
+        devices: [],
+      }
     );
   }
 
@@ -159,44 +99,49 @@ export async function toolSearchVzpDevices(
     "Pass offset=next_offset or narrow by category, query, or vzp_code.",
     1000
   );
-  const devices = page.slice.map((r) => ({
-    vzp_code: r.vzp_code,
-    category: r.category,
-    reimbursement_group: r["reimbursement_group"],
-    name: r["name"],
-    supplement: r["supplement"],
-    manufacturer_name: r["manufacturer_name"],
-    pack_size: r["pack_size"],
-    unit: r["unit"],
-    reimbursement_czk: r.reimbursement_czk,
-    max_copay_czk: r["max_copay_czk"],
-    unit_reimbursement_czk: r["unit_reimbursement_czk"],
-    unit_max_copay_czk: r["unit_max_copay_czk"],
-    max_price_czk: r["max_price_czk"],
-    reimbursement_tier2_czk: r["reimbursement_tier2_czk"],
-    annual_uhs_limit_czk: r["annual_uhs_limit_czk"],
-    period_months: r["period_months"],
-    quantity_limit: r["quantity_limit"],
-    prescription_limit: r["prescription_limit"],
-    approval_flag: r["approval_flag"],
-    effective_date: r["effective_date"],
-  }));
+  const devices = page.slice.map((r) =>
+    withoutEmpty({
+      vzp_code: r.vzp_code,
+      category: r.category,
+      reimbursement_group: r["reimbursement_group"],
+      name: r["name"],
+      supplement: r["supplement"],
+      manufacturer_name: r["manufacturer_name"],
+      pack_size: r["pack_size"],
+      unit: r["unit"],
+      reimbursement_czk: r.reimbursement_czk,
+      max_copay_czk: r["max_copay_czk"],
+      unit_reimbursement_czk: r["unit_reimbursement_czk"],
+      unit_max_copay_czk: r["unit_max_copay_czk"],
+      max_price_czk: r["max_price_czk"],
+      reimbursement_tier2_czk: r["reimbursement_tier2_czk"],
+      annual_uhs_limit_czk: r["annual_uhs_limit_czk"],
+      period_months: r["period_months"],
+      quantity_limit: r["quantity_limit"],
+      prescription_limit: r["prescription_limit"],
+      prescription_limit_tier2: r["prescription_limit_tier2"],
+      approval_flag: r["approval_flag"],
+      effective_date: r["effective_date"],
+    })
+  );
 
-  const hasNonDiabetes = devices.some((d) => d.category === "non_diabetes_infusion");
+  const hasNonDiabetes = page.slice.some((d) => d.category === "non_diabetes_infusion");
   return okResult(`Returned ${devices.length} of ${matched.length} VZP Group 05 devices.`, {
     dataset: "vzp-diabetes-devices",
-    license: MCP_LICENSE,
-    source_url: portalUrl("docs/pomucky.html"),
-    data_generated_at: extractDataGeneratedAt(doc),
+    ...(await answerProof(loader, {
+      tables: ["vzp-diabetes-devices"],
+      page: "docs/pomucky.html",
+      docs: [doc],
+    })),
     caveats: [
+      ...(notes.length > 0 ? [`HOW THE QUERY WAS READ: ${notes.join(" ")}`] : []),
       ...(hasNonDiabetes ? [schemaNote("vzp-diabetes-devices")] : []),
-      "REIMBURSEMENT RULES: annual_uhs_limit_czk (incl. 12% VAT, Act No. 288/2025 Sb.) is a SHARED annual cap across sensors, transmitters, and receivers; max_copay_czk=0 per pack does not guarantee 0 CZK/year if annual usage exceeds the cap. approval_flag='Z' requires reviewing physician (RL); for adult rtCGM first prescription, RL approval is tracked via cgm_signal_code (e.g. 0142942) rather than on sensor rows. prescription_limit='DIA' means diabetologist.",
-      "Informational catalog extracted from public VZP PZT Group 05; never medical or dosing advice. Confirm current reimbursement with your insurer or diabetologist.",
+      ...deviceRuleCaveats(page.slice),
+      "REIMBURSEMENT RULES: annual_uhs_limit_czk (incl. 12% VAT, Act No. 288/2025 Sb.) is a SHARED annual cap across sensors, transmitters, and receivers; max_copay_czk=0 per pack does not guarantee 0 CZK/year if annual usage exceeds the cap. approval_flag='Z' requires reviewing physician (RL); for adult rtCGM first prescription, RL approval is tracked via cgm_signal_code (e.g. 0142942) rather than on sensor rows. prescription_limit='DIA' means diabetologist. A field left out of a row is empty in the VZP list.",
+      "Extract of the public VZP PZT Group 05 catalog. The insurer confirms the current reimbursement.",
       ...(matched.length === 0
         ? [
-            enforcePositiveReimb
-              ? "0 matching active items in Czech VZP Group 05: products outside VZP Group 05 (e.g. Omnipod) return total_matched=0, or the item may appear under a different codebook name; try active_only=false or a broader keyword."
-              : "0 matching items (active or inactive) in Czech VZP Group 05: products outside VZP Group 05 (e.g. Omnipod) return total_matched=0, or the item may appear under a different codebook name.",
+            `0 matching ${activeOnly ? "active items" : "items (active or inactive)"} in Czech VZP Group 05. No text match is not proof that a product is not reimbursed: products outside VZP Group 05 (e.g. Omnipod) return total_matched=0, or the item may appear under a different codebook name; try the manufacturer or the category alone${activeOnly ? ", or active_only=false" : ""}.`,
           ]
         : []),
     ].filter(Boolean),
@@ -249,6 +194,11 @@ export async function toolGetVzpChangelog(
     );
   }
 
+  // Changes of the oldest edition are unknown, so silence about it would read as "nothing changed".
+  const uncompared = (doc.editions ?? [])
+    .filter((e) => e["compared"] === false)
+    .map((e) => `${String(e["version"])} (${String(e["effective_date"])})`);
+
   const matched = doc.rows.filter((r) => {
     if (edition !== undefined && r.current_version !== edition) return false;
     if (category && r.category !== category) return false;
@@ -268,12 +218,17 @@ export async function toolGetVzpChangelog(
     `Returned ${page.slice.length} of ${matched.length} VZP reimbursement changelog entries.`,
     {
       dataset: "vzp-reimbursement-changelog",
-      license: MCP_LICENSE,
-      source_url: portalUrl("docs/pomucky.html#vzp-historie"),
-      data_generated_at: extractDataGeneratedAt(doc),
+      ...(await answerProof(loader, {
+        tables: ["vzp-reimbursement-changelog"],
+        page: "docs/pomucky.html#vzp-historie",
+        docs: [doc],
+      })),
       caveats: [
         schemaNote("vzp-reimbursement-changelog"),
         "Check editions[] for the exact VZP codebook release dates compared; effective_date on removed/changed rows reflects the item's original VZP catalog effective date rather than the changelog edition date.",
+        uncompared.length > 0
+          ? `NOT COMPARED: Edition ${uncompared.join(", ")} is only the starting point. Changes it brought against older editions are not listed here, so never say that nothing changed then.`
+          : "",
       ].filter(Boolean),
       editions: doc.editions ?? [],
       ...page.meta,
@@ -320,12 +275,9 @@ export async function toolGetSuklDispensing(
   const limit = optInt(args, "limit", 1, 150) ?? 40;
   const offset = optInt(args, "offset", 0, 5000) ?? 0;
 
-  const file =
-    kind === "insulin"
-      ? "sukl-insulin-dispensing-by-region.json"
-      : "sukl-glucagon-dispensing-by-region.json";
-  const dataset = file.replace(/\.json$/, "");
-  const doc = await loadAllowedJson<{
+  const dataset =
+    kind === "insulin" ? "sukl-insulin-dispensing-by-region" : "sukl-glucagon-dispensing-by-region";
+  const doc = await loadTable<{
     monthsByYear?: Record<string, number>;
     rows: Array<
       Record<string, unknown> & {
@@ -339,7 +291,7 @@ export async function toolGetSuklDispensing(
         region_name: string;
       }
     >;
-  }>(loader, file);
+  }>(loader, dataset, year, { defaultToLatestCompleteYear: true });
 
   const regionsByCode = new Map<string, string>();
   for (const r of doc.rows) {
@@ -418,14 +370,36 @@ export async function toolGetSuklDispensing(
   });
   const provisional =
     (typeof monthsCovered === "number" && monthsCovered < 12) || hasProvisionalRows;
+  // Without a total the reader adds up one page of rows and takes it for the whole year.
+  const known = matched.filter((r) => typeof r["packages"] === "number");
+  const groups = Map.groupBy(matched, (r) => r.insulin_group ?? r.form);
+  const totals =
+    targetYear === undefined
+      ? {}
+      : {
+          matched_packages_total: sumOfKnown(matched),
+          matched_rows_suppressed: matched.length - known.length,
+          ...(matched.length > groups.size
+            ? {
+                packages_by_group: [...groups].map(([group, groupRows]) => ({
+                  group,
+                  packages: sumOfKnown(groupRows),
+                  rows_suppressed: groupRows.filter((r) => r["packages"] === null).length,
+                })),
+              }
+            : {}),
+        };
 
   return okResult(
     `Returned ${rows.length} of ${matched.length} SUKL ${kind} dispensing rows for ${resolvedRegion} (${resolvedRegionName}).`,
     {
       dataset,
-      license: MCP_LICENSE,
-      source_url: portalUrl(`data/processed/${file}`),
-      data_generated_at: extractDataGeneratedAt(doc),
+      ...(await answerProof(loader, {
+        tables: [dataset],
+        page: `data/processed/${dataset}.csv`,
+        docs: [doc],
+        rows,
+      })),
       caveats: [
         ...(mappedFromCityAlias
           ? [
@@ -438,6 +412,11 @@ export async function toolGetSuklDispensing(
             ]
           : []),
         "Counts represent pharmacy-dispensed packages (not unique patients, all diabetes types including T2D) attributed to the region of the dispensing health facility (mostly a pharmacy). For brand-level patient counts (Fiasp, Baqsimi, GlucaGen), query 't1d-insulins-products-by-age' via t1d_query_dataset.",
+        ...(targetYear !== undefined
+          ? [
+              "Totals (matched_packages_total, packages_by_group) add up all matched rows, not only this page; cells hidden for privacy (matched_rows_suppressed) are not in them. A null total means that every matched cell is hidden, not that nothing was dispensed.",
+            ]
+          : []),
         "SUPPRESSED CELLS (SDC < 5): Null packages are suppressed for small-cell privacy; never substitute 0 or infer them by subtracting regions from CZ.",
         schemaNote(dataset),
       ].filter(Boolean),
@@ -448,8 +427,16 @@ export async function toolGetSuklDispensing(
       ...(typeof monthsCovered === "number" ? { months_covered: monthsCovered } : {}),
       provisional,
       ...(doc.monthsByYear ? { months_by_year: doc.monthsByYear } : {}),
+      ...totals,
       ...page.meta,
       rows,
     }
   );
+}
+
+/** Null when every cell is hidden: a zero would claim that nothing was dispensed. */
+function sumOfKnown(rows: ReadonlyArray<Record<string, unknown>>): number | null {
+  const known = rows.map((r) => r["packages"]).filter((p) => typeof p === "number");
+  if (known.length === 0 && rows.length > 0) return null;
+  return known.reduce((sum, p) => sum + p, 0);
 }

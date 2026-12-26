@@ -1,17 +1,24 @@
 name = "t1d-cz-data-mcp"
 main = "index.ts"
 compatibility_date = "2026-12-01"
-# Set workers_dev = false and configure a Cloudflare WAF rate-limit rule when attaching
-# the production custom domain mcp.data.sjednickou.cz.
-workers_dev = true
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "mcp.data.sjednickou.cz", custom_domain = true }]
 
-# Not deployed: the public server ships only if people ask for it (#17), and only on the
-# Workers Free plan. Before that, the 2-4 MB tables (t1d-devices-e10.json,
-# sukl-insulin-dispensing-by-region.json) need smaller per-year files, because one cold
-# JSON.parse of them can exceed the Free 10 ms CPU limit.
+# Workers Free plan only: past 100,000 requests a day it stops answering instead of costing money.
+
+# Questions are never stored, not even in the logs of the hosting.
+[observability]
+enabled = false
 
 [vars]
 DATA_BASE_URL = "https://data.sjednickou.cz"
 
-# Attach custom domain after data.sjednickou.cz is live (flip workers_dev = false + add WAF rate limit):
-# routes = [{ pattern = "mcp.data.sjednickou.cz", custom_domain = true }]
+# Per visitor and Cloudflare location. Shared addresses of AI apps need some room.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1701"
+
+  [ratelimits.simple]
+  limit = 120
+  period = 60

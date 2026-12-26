@@ -1,7 +1,7 @@
 // Domain-specific clinical, epidemiological, and biostatistical guardrails emitted alongside MCP
 // tool outputs so LLMs and specialists never misinterpret register artifacts, provisional years,
 // overlapping patient counts, or suppressed < 5 cells. Zero Node dependencies (Edge-safe).
-import { matchesWordOrStem } from "./mcp-geo.ts";
+import { ADMINISTRATIVE_E10_WORDING, STRICT_ESTIMATE_RANGE } from "./t1d-estimate.ts";
 
 /** String columns carrying discrete codes/enums that MUST match strictly by equality (never substring). */
 const EXACT_STRING_COLUMNS: ReadonlySet<string> = new Set([
@@ -15,7 +15,9 @@ const EXACT_STRING_COLUMNS: ReadonlySet<string> = new Set([
   "cohort",
   "cohort_id",
   "container",
+  "death_years",
   "device_category",
+  "discharge_years",
   "document_type",
   "facility_kind",
   "form",
@@ -28,6 +30,7 @@ const EXACT_STRING_COLUMNS: ReadonlySet<string> = new Set([
   "sex",
   "site_type",
   "specialty_group",
+  "start_years",
   "suppression_flag",
   "unit",
   "window",
@@ -277,6 +280,12 @@ export function buildClinicalCaveats(
     );
   }
 
+  if (columns.some((c) => /^(?:with|pct)_fgm/.test(c))) {
+    caveats.push(
+      "WHAT 'FGM' MEANS HERE: The FGM columns follow reimbursement group 05.02.04.02, which today also holds basic sensors without flash scanning (e.g. Dexcom ONE+, Accu-Chek SmartGuide). Call it 'basic sensors (FGM group)', not 'people who scan a FreeStyle Libre'. The CGM columns are group 05.02.05.01."
+    );
+  }
+
   if (dataset === "t1d-procedures-e10") {
     caveats.push(
       "VZP PLUS SELECTION BIAS & BILLING SCOPE: HbA1c bands (13111-13114) and AI retinopathy codes (13117-13119) come from the voluntary VZP PLUS bonus program (selection-biased subset, not representative even of all VZP). Point-billed outpatient procedures have total_czk=null by design; code 09543 covers adults 18+ only."
@@ -303,13 +312,13 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-ndr-strict-insulin-only") {
     caveats.push(
-      "LOOKBACK ARTIFACT: The decline from 63,222 (2010, prior_history_years=0) to 34,294 (2025, prior_history_years=15) is a therapy-history lookback artifact, NOT falling T1D prevalence. Use only the latest year as the strict cross-sectional T1D estimate (orientational span ~32k-42k covering cited estimates 33.2k-38.6k with reserve for adults outside the strict definition, not a statistical CI; excludes ~17.2% of pump users with prior oral antidiabetics/GLP-1)."
+      `LOOKBACK ARTIFACT: The decline from 63,222 (2010, prior_history_years=0) to 34,294 (2025, prior_history_years=15) is a therapy-history lookback artifact, NOT falling T1D prevalence. Use only the latest year as the strict cross-sectional T1D estimate (${STRICT_ESTIMATE_RANGE.wordingEn}; excludes ~17.2% of pump users with prior oral antidiabetics/GLP-1).`
     );
   }
 
   if (dataset.startsWith("t1d-ndr-trends")) {
     caveats.push(
-      "NDR TRENDS SCOPE: Annual period prevalence (>= 1 reimbursed voucher/year != continuous 365-day wear); 2019 marks a major CGM/FGM reimbursement expansion; with_cgm + with_fgm can exceed with_any_sensor; deaths_in_year is all-cause mortality only. youth_0_19 includes non-insulin coding artifacts (prefer youth_0_19_insulin_only); insulin_only_all includes 60+ T2D (Simpson paradox risk). Strict 2025 all-age T1D estimate is 34,294 vs. administrative E10 50.7k-66.4k."
+      `NDR TRENDS SCOPE: Annual period prevalence (>= 1 reimbursed voucher/year != continuous 365-day wear); 2019 marks a major CGM/FGM reimbursement expansion; with_cgm + with_fgm can exceed with_any_sensor; deaths_in_year is all-cause mortality only. youth_0_19 includes non-insulin coding artifacts (prefer youth_0_19_insulin_only); insulin_only_all includes 60+ T2D (Simpson paradox risk). Strict 2025 all-age T1D estimate is 34,294 vs. ${ADMINISTRATIVE_E10_WORDING}.`
     );
   }
 
@@ -328,258 +337,6 @@ export function buildClinicalCaveats(
   }
 
   if (methodologyNoteCs) caveats.push(methodologyNoteCs);
-  caveats.push(
-    "Statistical open data only: never provide medical diagnosis, insulin dosing advice, or product/clinic recommendations."
-  );
 
   return caveats;
-}
-
-export type KnownDataGap = {
-  id: string;
-  topic: string;
-  keywords: readonly string[];
-  what_is_missing: string;
-  what_is_available_instead: string;
-};
-
-/**
- * Authoritative catalog of metrics NOT published in Czech public open registers (grounded in GAPS.md).
- * Returned explicitly so LLMs state honestly what is unavailable instead of hallucinating from memory.
- */
-export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
-  {
-    id: "hba1c_tir",
-    topic: "Nationwide laboratory HbA1c and Time in Range (TIR)",
-    keywords: [
-      "hba1c",
-      "glykovany",
-      "dlouhy cukr",
-      "tir",
-      "time in range",
-      "cas v cili",
-      "kompenzace",
-      "diapanther",
-    ],
-    what_is_missing:
-      "Czech public open registers (UZIS NDR/NRHZS) do NOT publish nationwide laboratory HbA1c values or CGM Time in Range (TIR). Do NOT estimate or invent average HbA1c or TIR figures.",
-    what_is_available_instead:
-      "Only voluntary VZP PLUS bonus-program HbA1c billing bands (codes 13111-13114 in t1d-procedures-e10, selection-biased subset not representative even of all VZP) and process indicators (CGM/pump adoption, DKA hospitalizations).",
-  },
-  {
-    id: "waiting_times_capacity",
-    topic: "Clinic waiting times, doctor FTE, and free patient capacity",
-    keywords: [
-      "waiting",
-      "wait time",
-      "cekaci",
-      "kapacita",
-      "volna mista",
-      "uvazek",
-      "fte",
-      "novi pacienti",
-      "starnuti",
-    ],
-    what_is_missing:
-      "UZIS NRPZS (NR-01-06) lists registered care sites only; it does NOT contain waiting times, doctor FTE, open capacity for new patients, or physician age.",
-    what_is_available_instead:
-      "Site counts by region/district (t1d-clinics-by-district), institutional site addresses (t1d-clinics-sites), and out-of-district device commuting shares (t1d-device-commuting-by-district).",
-  },
-  {
-    id: "aid_algorithms",
-    topic:
-      "Specific AID / closed-loop algorithm shares (AndroidAPS, CamAPS FX, Control-IQ, SmartGuard)",
-    keywords: [
-      "androidaps",
-      "aaps",
-      "camaps",
-      "control-iq",
-      "smartguard",
-      "algoritmus",
-      "closed loop",
-      "smycka",
-    ],
-    what_is_missing:
-      "Czech public registers do NOT track which AID algorithm or DIY loop software a patient runs, nor whether a pump and CGM are actively paired.",
-    what_is_available_instead:
-      "with_pump_and_cgm in NDR tables as an approximate proxy with bidirectional bias (overcounts unconnected pump+rtCGM pairs and excludes any pump pairings with FGM-classified 05.02.04.02 sensors such as community open-source loops like AAPS; approved commercial loops in Czechia use 05.02.05.01 sensors such as FreeStyle Libre 3 Plus or Dexcom).",
-  },
-  {
-    id: "dka_at_onset",
-    topic: "DKA specifically at first diagnosis (manifestation) vs. recurrent DKA",
-    keywords: ["manifestace", "prvni zachyt dka", "dka at onset", "onset dka", "new-onset dka"],
-    what_is_missing:
-      "UZIS NR-04-40 publishes 4-char acute DKA hospitalizations (E10.1) without patient-level ID linkage to NDR, so first-onset DKA cannot be separated from recurrent DKA.",
-    what_is_available_instead:
-      "Total acute E10.1 DKA hospitalizations by age band (t1d-hospitalizations-e10-subcodes) and new insulin-only NDR entrants (t1d-ndr-onset-adoption).",
-  },
-  {
-    id: "insurer_patients_and_rl",
-    topic: "Unique patients per health insurer and reviewing physician (RL) approval wait times",
-    keywords: [
-      "revizni lekar",
-      "schvalovani",
-      "approval time",
-      "pacienti podle pojistovny",
-      "pocet pacientu u vzp",
-      "vzp vs ozp",
-      "insurer patients",
-      "rl speed",
-    ],
-    what_is_missing:
-      "UZIS open registers do NOT break down unique T1D patients by individual health insurer (111 vs 201-213) and do NOT publish RL approval durations or denial rates.",
-    what_is_available_instead:
-      "Annual CZK spending and package counts for Group 05 devices across all 7 Czech insurers (t1d-devices-by-insurer), the same for insulins of all diabetes types without diagnosis (t1d-insulins-by-insurer), and statutory RL flags (approval_flag in vzp-diabetes-devices).",
-  },
-  {
-    id: "prevention_funds",
-    topic: "Health insurer prevention-fund grants (fondy prevence)",
-    keywords: [
-      "fond prevence",
-      "fondy prevence",
-      "fondu prevence",
-      "prispevky pojistoven",
-      "prevention fund",
-    ],
-    what_is_missing:
-      "Prevention-fund grants are NOT exposed as a live queryable MCP table in this snapshot (rules change every January and must be confirmed directly with each insurer). Do NOT cite outdated grant amounts from memory.",
-    what_is_available_instead:
-      "A manually verified reference snapshot exists in the repository at data/prevention-funds/2026.json; statutory device caps are in vzp-diabetes-devices.",
-  },
-  {
-    id: "pharmacy_drug_copays",
-    topic:
-      "Pharmacy co-pays for prescription drugs (insulins, Baqsimi, GlucaGen) and retail street prices",
-    keywords: [
-      "doplatek v lekarne",
-      "cena v lekarne",
-      "street price",
-      "scau",
-      "doplatek za inzulin",
-      "doplatek baqsimi",
-    ],
-    what_is_missing:
-      "Prescription-drug co-pays (SUKL SCAU for insulins/Baqsimi/GlucaGen) and non-reimbursed retail pharmacy prices are NOT published in t1d-cz-data.",
-    what_is_available_instead:
-      "Statutory medical-device reimbursement ceilings and max co-pays (pumps, CGM/FGM sensors, strips, meters, pens) in vzp-diabetes-devices (t1d_search_vzp_devices).",
-  },
-  {
-    id: "international_comparison",
-    topic: "International comparisons (Czechia vs. Germany, EU, UK, USA, DPV, SWEET, IDF)",
-    keywords: [
-      "nemecko",
-      "germany",
-      "svedsko",
-      "sweden",
-      "slovensko",
-      "slovakia",
-      "polsko",
-      "poland",
-      "rakousko",
-      "austria",
-      "evropa",
-      "europe",
-      "uk",
-      "usa",
-      "npda",
-      "zahranic",
-      "international",
-      "dpv",
-      "sweet",
-      "idf",
-      "porovnani cr",
-    ],
-    what_is_missing:
-      "t1d-cz-data covers Czech public registers exclusively and does NOT publish harmonized international datasets (Germany DPV, Sweden NDR, UK NPDA, USA). Do NOT invent international comparison figures.",
-    what_is_available_instead:
-      "Czech national, regional (ESP 2013 age-standardized), and 77-district indicators ready for manual comparison against external national reports.",
-  },
-  {
-    id: "cause_of_death",
-    topic: "Cause-specific T1D mortality (hypoglycemia / DKA deaths)",
-    keywords: [
-      "pricina umrti",
-      "priciny umrti",
-      "cause of death",
-      "mortality cause",
-      "umrti na hypo",
-      "umrti na dka",
-      "nr-06-34",
-    ],
-    what_is_missing:
-      "t1d-cz-data does NOT publish how many deaths were caused by hypoglycemia, DKA or another complication; it only has counts with underlying cause E10 and E11-E14. NDR deaths_in_year is all-cause mortality. Do NOT invent cause-specific death counts.",
-    what_is_available_instead:
-      "Deaths with underlying cause E10 and E11-E14 by 5-year period (t1d-deaths-underlying-cause) and all-cause annual deaths within NDR cohorts (deaths_in_year in t1d-ndr-trends).",
-  },
-  {
-    id: "forecasts_and_projections",
-    topic: "Future forecasts and unpublished-year projections (e.g. 2027+)",
-    keywords: [
-      "forecast",
-      "projection",
-      "predikce",
-      "prognoza",
-      "odhad 2027",
-      "2027",
-      "2028",
-      "2030",
-    ],
-    what_is_missing:
-      "t1d-cz-data publishes strictly retrospective official Czech register snapshots and does NOT publish forecasts or future-year projections. Do NOT extrapolate or invent numbers for unpublished years.",
-    what_is_available_instead:
-      "Historical multi-year series (e.g. NDR 2010-2025, NRHZS 2010-2025/2026 provisional, NRHOSP 1994-2024) via t1d_get_trends and t1d_query_dataset.",
-  },
-  {
-    id: "clinical_dosing_and_recommendations",
-    topic: "Individual insulin dosing, glycemic targets, and best product/clinic recommendations",
-    keywords: [
-      "davkovani",
-      "dosing",
-      "units per kg",
-      "jednotek",
-      "jednotky",
-      "glycemic target",
-      "cilova glykemie",
-      "nejlepsi pumpa",
-      "nejlepsi senzor",
-      "best pump",
-      "best sensor",
-    ],
-    what_is_missing:
-      "Individual insulin dosing, clinical targets, and 'best' pump/sensor/clinic rankings are NOT medical data in public registers and this server strictly forbids medical advice or brand rankings.",
-    what_is_available_instead:
-      "Neutral VZP reimbursement terms (t1d_search_vzp_devices) and official institutional clinic directories (t1d_find_clinics).",
-  },
-];
-
-/** Matches a normalized search query against documented Czech public-register data gaps. */
-export function findKnownDataGaps(normalizedQuery: string): KnownDataGap[] {
-  if (!normalizedQuery) return [];
-  return KNOWN_DATA_GAPS.filter((gap) =>
-    gap.keywords.some(
-      (kw) =>
-        matchesWordOrStem(normalizedQuery, kw) ||
-        (normalizedQuery.length >= 4 && matchesWordOrStem(kw, normalizedQuery))
-    )
-  );
-}
-
-/** Renders the t1d://data-gaps MCP resource directly from KNOWN_DATA_GAPS. */
-export function renderDataGapsMarkdown(): string {
-  const lines = [
-    "# Known Data Gaps in Czech Public T1D Registers (t1d-cz-data / GAPS.md)",
-    "",
-    "> ZERO-FABRICATION RULE: None of the metrics below are published in t1d-cz-data or Czech open registers. When asked about them, state explicitly that the data is not available rather than estimating from memory.",
-    "",
-  ];
-  for (const gap of KNOWN_DATA_GAPS) {
-    lines.push(
-      `## ${gap.topic}`,
-      `- Missing: ${gap.what_is_missing}`,
-      `- Available instead: ${gap.what_is_available_instead}`,
-      ""
-    );
-  }
-  lines.push("Full documentation: https://data.sjednickou.cz/GAPS.md");
-  return `${lines.join("\n")}\n`;
 }

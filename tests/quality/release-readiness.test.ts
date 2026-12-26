@@ -13,8 +13,14 @@ test("docs/robots.txt, all 8 HTML web pages, and pages.yml agree on search index
     readFile(path.join(ROOT, ".github", "workflows", "pages.yml"), "utf8"),
   ]);
 
-  const blocked = /^\s*Disallow:\s*\/\s*$/m.test(robotsRaw);
-  const allowed = /^\s*Allow:\s*\/\s*$/m.test(robotsRaw);
+  // Search engines fall under "*"; AI assistants have their own group and may read either way.
+  const everyone = robotsRaw.split(/^User-agent: \*$/m)[1] ?? "";
+  const blocked = /^\s*Disallow:\s*\/\s*$/m.test(everyone);
+  const allowed = /^\s*Allow:\s*\/\s*$/m.test(everyone);
+  assert.ok(
+    !/^User-agent: (Googlebot|Bingbot|Applebot|SeznamBot)/im.test(robotsRaw),
+    "search engine crawlers must not be named in the AI group"
+  );
   assert.ok(blocked !== allowed, "docs/robots.txt must declare either Disallow: / or Allow: /");
   assert.ok(
     pagesWorkflow.includes("cp docs/robots.txt _site/robots.txt"),

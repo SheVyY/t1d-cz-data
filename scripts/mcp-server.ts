@@ -5,9 +5,10 @@
 import { readFile, stat } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import readline from "node:readline";
 import { fileURLToPath } from "node:url";
-import { handleMcpHttpRequest, handleMcpJsonRpc, MCP_MAX_BODY_BYTES } from "../src/mcp-protocol.ts";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { handleMcpHttpRequest, MCP_MAX_BODY_BYTES } from "../src/mcp-protocol.ts";
+import { createT1dMcpServer } from "../src/mcp-server-factory.ts";
 import { MCP_ALLOWED_FILES } from "../src/mcp-tool-defs.ts";
 import type { McpDataLoader } from "../src/mcp-tools.ts";
 
@@ -32,32 +33,12 @@ function createDiskLoader(): McpDataLoader {
   };
 }
 
-async function runStdio(loader: McpDataLoader): Promise<void> {
-  // Never write diagnostics to stdout in STDIO mode: stdout is reserved exclusively for JSON-RPC.
-  const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
-  for await (const line of rl) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    if (Buffer.byteLength(trimmed, "utf8") > MCP_MAX_BODY_BYTES) {
-      process.stdout.write(
-        `${JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: `Payload too large (max ${MCP_MAX_BODY_BYTES} bytes).` } })}\n`
-      );
-      continue;
-    }
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(trimmed);
-    } catch {
-      process.stdout.write(
-        `${JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } })}\n`
-      );
-      continue;
-    }
-    const reply = await handleMcpJsonRpc(parsed, loader);
-    if (reply !== null) {
-      process.stdout.write(`${JSON.stringify(reply)}\n`);
-    }
-  }
+function runStdio(loader: McpDataLoader): void {
+  // stdout is reserved for JSON-RPC, so every diagnostic goes to stderr.
+  serveStdio(() => createT1dMcpServer(loader), {
+    maxSubscriptions: 0,
+    onerror: (error) => process.stderr.write(`[t1d-cz-data MCP] ${error.message}\n`),
+  });
 }
 
 function runHttp(loader: McpDataLoader): void {
@@ -154,5 +135,5 @@ const loader = createDiskLoader();
 if (process.argv.includes("--http")) {
   runHttp(loader);
 } else {
-  await runStdio(loader);
+  runStdio(loader);
 }

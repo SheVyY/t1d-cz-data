@@ -2,17 +2,34 @@
 // Separates region vs. district vs. municipality aliases so regional shortcuts (like
 // "Karlovy Vary" -> "karlovarsky" for region) never break district or city lookups.
 
-/** Strips diacritics, lowercases, and trims whitespace (ASCII fast-path avoids NFD cost on codes). */
+/**
+ * Words that ask for a ranking, in normalized form. Czech superlatives all start with "nej"
+ * (nejlepší, nejpřesnější, nejhorší), so one rule covers them whatever quality is named. The
+ * exceptions are words like "nějakou", "nejistota" and "nejprve".
+ */
+export const RANKING_WORD =
+  /^(?:nej(?!ak|asn|ist|spis|prv|driv)[a-z]{4,}|best|worst|top\d*|doporuc\w*|recommend\w*|rated|ranked|ranking|zebric\w*|safest|cheapest|highest|lowest|(?:most|more)|accurate|reliable|better|lepsi|horsi|kvalitn\w*|spolehliv\w*|presn\w*)$/;
+
+/**
+ * Strips diacritics and invisible characters, lowercases, and trims whitespace (ASCII fast-path
+ * avoids NFD cost on codes). A zero-width character inside a word must not hide it from the rules.
+ */
 export function norm(value: string): string {
   const trimmed = value.trim();
-  if (!/[^\x00-\x7f]/.test(trimmed)) return trimmed.toLowerCase();
+  if (!/[^\x20-\x7e]/.test(trimmed)) return trimmed.toLowerCase();
   return trimmed
     .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
+    .replace(/[\t\n\r]+/g, " ")
+    .replace(/[\p{Diacritic}\p{C}]/gu, "")
     .toLowerCase();
 }
 
-const REGION_ALIASES: Readonly<Record<string, string>> = {
+/** Own keys only: a plain object would also answer to "constructor" and other inherited names. */
+function aliasMap(aliases: Record<string, string>): ReadonlyMap<string, string> {
+  return new Map(Object.entries(aliases));
+}
+
+const REGION_ALIASES = aliasMap({
   czechia: "cz",
   "czech republic": "cz",
   "ceska republika": "cz",
@@ -46,6 +63,12 @@ const REGION_ALIASES: Readonly<Record<string, string>> = {
   "vysocina region": "vysocina",
   jihlava: "vysocina",
   "south moravia": "jihomoravsky",
+  "jizni morava": "jihomoravsky",
+  juhomoravsky: "jihomoravsky",
+  "severni morava": "moravskoslezsky",
+  "jizni cechy": "jihocesky",
+  juhocesky: "jihocesky",
+  "stredni cechy": "stredocesky",
   "south moravian": "jihomoravsky",
   "south moravian region": "jihomoravsky",
   brno: "jihomoravsky",
@@ -58,7 +81,10 @@ const REGION_ALIASES: Readonly<Record<string, string>> = {
   "moravian-silesian region": "moravskoslezsky",
   "moravia-silesia": "moravskoslezsky",
   ostrava: "moravskoslezsky",
-};
+  vysocine: "vysocina",
+  vysociny: "vysocina",
+  vysocinu: "vysocina",
+});
 
 /** City/regional-capital aliases in REGION_ALIASES mapped to a broader NUTS-3 region (excludes Prague, which is NUTS-3 CZ010). */
 const CITY_TO_REGION_ALIASES: ReadonlySet<string> = new Set([
@@ -82,10 +108,47 @@ const CITY_TO_REGION_ALIASES: ReadonlySet<string> = new Set([
 
 /** Returns true when rawRegion is a city/capital alias that maps to a broader NUTS-3 region. */
 export function isRegionCityAlias(rawRegion: string): boolean {
-  return CITY_TO_REGION_ALIASES.has(norm(rawRegion));
+  const n = norm(rawRegion);
+  // "Pilsen Region" already names the region, so nothing was mapped.
+  if (/(?:^| )(?:region|kraj[ei]?)(?: |$)/.test(n)) return false;
+  return CITY_TO_REGION_ALIASES.has(baseCityName(stripPlaceWords(n)));
 }
 
-const PLACE_ALIASES: Readonly<Record<string, string>> = {
+/** Czech cases of the regional capitals ("v Brně", "z Prahy"). Other towns get a suggestion instead. */
+const CITY_CASES = aliasMap({
+  praze: "praha",
+  prahy: "praha",
+  prahu: "praha",
+  brne: "brno",
+  brna: "brno",
+  ostrave: "ostrava",
+  ostravy: "ostrava",
+  ostravu: "ostrava",
+  plzni: "plzen",
+  plzne: "plzen",
+  liberci: "liberec",
+  liberce: "liberec",
+  olomouci: "olomouc",
+  olomouce: "olomouc",
+  zline: "zlin",
+  zlina: "zlin",
+  jihlave: "jihlava",
+  jihlavy: "jihlava",
+  pardubicich: "pardubice",
+  pardubic: "pardubice",
+  "hradci kralove": "hradec kralove",
+  "hradce kralove": "hradec kralove",
+  "ceskych budejovicich": "ceske budejovice",
+  "ceskych budejovic": "ceske budejovice",
+  "karlovych varech": "karlovy vary",
+  "karlovych varu": "karlovy vary",
+});
+
+function baseCityName(normalized: string): string {
+  return CITY_CASES.get(normalized) ?? normalized;
+}
+
+const PLACE_ALIASES = aliasMap({
   prague: "praha",
   "prague-west": "praha-zapad",
   "prague west": "praha-zapad",
@@ -108,36 +171,61 @@ const PLACE_ALIASES: Readonly<Record<string, string>> = {
   "czech republic": "cz",
   "ceska republika": "cz",
   cesko: "cz",
-};
+  "brno mesto": "brno-mesto",
+  "brno venkov": "brno-venkov",
+  "praha vychod": "praha-vychod",
+  "praha zapad": "praha-zapad",
+  "plzen mesto": "plzen-mesto",
+  "plzen jih": "plzen-jih",
+  "plzen sever": "plzen-sever",
+  "frydek mistek": "frydek-mistek",
+});
+
+/** Removes words around the name: "v Jihomoravském kraji", "okres Karlovy Vary", "hl. m. Praha". */
+function stripPlaceWords(normalized: string): string {
+  return normalized
+    .replace(/^(?:v|ve|u|z|ze|na|do|in|near) /, "")
+    .replace(/^(?:okres[eu]?|kraj[ei]?|mest[oaeu]|region|district|city of) /, "")
+    .replace(/^(?:hlavni(?:ho|m)? mest[oaeu]|hl\. ?m(?:\.|esto)|hl m) ?/, "")
+    .replace(/ (?:kraj[ei]?|region|okres[eu]?|district)$/, "");
+}
 
 /** Normalizes a region filter (accepts NUTS-3 codes, Czech/English region names, and regional capitals). */
 export function normRegion(value: string): string {
   const n = norm(value);
-  return REGION_ALIASES[n] ?? n;
+  const direct = REGION_ALIASES.get(n);
+  if (direct !== undefined) return direct;
+  const name = baseCityName(stripPlaceWords(n));
+  // "jihomoravskem", "jihomoravskeho" and "jihomoravska" are cases of "jihomoravsky".
+  return REGION_ALIASES.get(name) ?? name.replace(/([sc]k)(?:em|eho|emu|ou|a|e)$/, "$1y");
 }
 
 /** Normalizes a Czech district or municipality name without turning city names like "Karlovy Vary" into adjectives. */
 export function normPlace(value: string): string {
   const raw = norm(value);
-  const direct = PLACE_ALIASES[raw];
+  const direct = PLACE_ALIASES.get(raw);
   if (direct !== undefined) return direct;
-  let n = raw;
-  if (n.startsWith("prague ")) n = `praha ${n.slice("prague ".length)}`;
-  else if (n.startsWith("pilsen ")) n = `plzen ${n.slice("pilsen ".length)}`;
-  return PLACE_ALIASES[n] ?? n;
+  const [first = "", ...rest] = stripPlaceWords(raw).split(" ");
+  const city = first === "prague" ? "praha" : first === "pilsen" ? "plzen" : baseCityName(first);
+  const n = baseCityName([city, ...rest].join(" "));
+  // "praha4", "Praha 4 - Krč" and "Praha 4, Nusle" all mean the city district Praha 4.
+  const cityDistrict = /^praha ?(\d{1,2})(?!\d)/.exec(n);
+  if (cityDistrict) return `praha ${Number(cityDistrict[1])}`;
+  return PLACE_ALIASES.get(n) ?? n;
+}
+
+/** Prague city districts are towns in the clinic list, but one single district everywhere else. */
+export function pragueDistrictHint(value: string): string {
+  const name = /^praha \d+$/.exec(normPlace(value))?.[0];
+  if (!name) return "";
+  const label = `Praha ${name.slice("praha ".length)}`;
+  return ` "${label}" is a city district inside the single district Praha (CZ0100). For clinics there use t1d_find_clinics with municipality="${label}"; for district figures use "Praha".`;
 }
 
 export type SingleRegionResolution =
   | { status: "ok"; code: string; name: string }
   | { status: "none" }
   | { status: "ambiguous"; matches: Array<{ code: string; name: string }> };
-
-function stripRegionDecor(normalizedName: string): string {
-  return normalizedName
-    .replace(/^hlavni mesto\s+/, "")
-    .replace(/^kraj\s+/, "")
-    .replace(/\s+kraj$/, "");
-}
 
 /**
  * Resolves a region query against distinct (region_code, region_name) pairs without silently
@@ -151,12 +239,7 @@ export function resolveSingleRegion(
   const exact: Array<{ code: string; name: string }> = [];
   for (const [code, name] of regions) {
     const nNorm = norm(name);
-    if (
-      norm(code) === rNorm ||
-      nNorm === rNorm ||
-      normRegion(name) === rNorm ||
-      stripRegionDecor(nNorm) === rNorm
-    ) {
+    if (norm(code) === rNorm || nNorm === rNorm || normRegion(name) === rNorm) {
       exact.push({ code, name });
     }
   }
@@ -203,86 +286,18 @@ export function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** Matches a query term cleanly: whole-word boundary for short codes (<= 3 chars like EU/OZP), substring for longer stems. */
+/**
+ * Matches a query term cleanly: whole-word boundary for short codes (<= 3 chars like EU/OZP),
+ * substring for longer stems. A number at the end never continues ("Praha 1" is not "Praha 10").
+ */
 export function matchesWordOrStem(normalizedHaystack: string, normalizedToken: string): boolean {
   if (normalizedToken.length <= 3 && /^[a-z0-9]+$/.test(normalizedToken)) {
     return new RegExp(`(^|[^a-z0-9])${escapeRegExp(normalizedToken)}($|[^a-z0-9])`).test(
       normalizedHaystack
     );
   }
+  if (/\d$/.test(normalizedToken)) {
+    return new RegExp(`${escapeRegExp(normalizedToken)}(?!\\d)`).test(normalizedHaystack);
+  }
   return normalizedHaystack.includes(normalizedToken);
-}
-
-/** Maps common Czech/English generic product words directly to VZP categories so "pumpa"/"senzory"/"test strips" never miss items. */
-export const VZP_CATEGORY_SYNONYMS: Readonly<Record<string, string>> = {
-  pumpa: "insulin_pump",
-  pumpy: "insulin_pump",
-  "inzulinova pumpa": "insulin_pump",
-  "insulin pump": "insulin_pump",
-  "insulin pumps": "insulin_pump",
-  senzor: "cgm_sensor",
-  senzory: "cgm_sensor",
-  sensor: "cgm_sensor",
-  sensors: "cgm_sensor",
-  cgm: "cgm_sensor",
-  fgm: "cgm_sensor",
-  vysilac: "cgm_transmitter_receiver",
-  prijimac: "cgm_transmitter_receiver",
-  transmitter: "cgm_transmitter_receiver",
-  glukometr: "glucometer",
-  glukometry: "glucometer",
-  glucometer: "glucometer",
-  meter: "glucometer",
-  prouzek: "test_strips",
-  prouzky: "test_strips",
-  "test strips": "test_strips",
-  strips: "test_strips",
-  kanyla: "pump_consumables",
-  kanyly: "pump_consumables",
-  "infuzni set": "pump_consumables",
-  "infuzni sety": "pump_consumables",
-  "signalni kod": "cgm_signal_code",
-  "signal code": "cgm_signal_code",
-  pero: "pens_needles_lancets",
-  pera: "pens_needles_lancets",
-  jehly: "pens_needles_lancets",
-  lancety: "pens_needles_lancets",
-};
-
-/** Priority order for sorting matched VZP devices so primary pumps/sensors precede consumables. */
-export const VZP_CATEGORY_PRIORITY: Readonly<Record<string, number>> = {
-  insulin_pump: 1,
-  cgm_sensor: 2,
-  cgm_transmitter_receiver: 3,
-  glucometer: 4,
-  cgm_signal_code: 5,
-  test_strips: 6,
-  pens_needles_lancets: 7,
-  pump_consumables: 8,
-  non_diabetes_infusion: 9,
-};
-
-/**
- * Matches a normalized query token against VZP product text with non-digit boundaries on numeric
- * tokens so "2" matches "2Plus" / "2" without leaking into unrelated codes or group numbers.
- */
-export function tokenMatchText(hay: string, tok: string): boolean {
-  if (/^\d+$/.test(tok)) {
-    return new RegExp(`(^|[^0-9])${escapeRegExp(tok)}([^0-9]|$)`).test(hay);
-  }
-  if (tok.length <= 4 && /^[a-z0-9]+$/.test(tok)) {
-    return new RegExp(`(^|[^a-z])${escapeRegExp(tok)}`).test(hay);
-  }
-  return hay.includes(tok);
-}
-
-/** Normalizes common patient typos and brand aliases before matching VZP codebook names. */
-export function normalizeVzpQuery(raw: string): string {
-  return norm(raw)
-    .replace(/\blibra\b/g, "libre")
-    .replace(/\bdexcom\s*7\b/g, "dexcom g7")
-    .replace(/\bdexcom7\b/g, "dexcom g7")
-    .replace(/\bdexcom6\b/g, "dexcom g6")
-    .replace(/\bypso\s+pump\b/g, "ypsopump")
-    .replace(/\btslim\b/g, "t:slim");
 }

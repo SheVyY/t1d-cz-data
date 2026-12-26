@@ -1,4 +1,4 @@
-// Canonical US English column descriptions for all 48 published datasets (ADA/EASD/ISPAD terminology).
+// Canonical US English column descriptions for every published dataset (ADA/EASD/ISPAD terminology).
 // Per-dataset contextual overrides live in schema-en-overrides.ts to keep both modules compact.
 import { DATASET_COLUMN_EN } from "./schema-en-overrides.ts";
 import type { FieldSpec } from "./schema-types.ts";

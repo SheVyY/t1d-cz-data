@@ -5,15 +5,12 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import {
-  handleMcpHttpRequest,
-  handleMcpJsonRpc,
-  MCP_MAX_BODY_BYTES,
-  MCP_PROTOCOL_VERSION,
-} from "../../src/mcp-protocol.ts";
+import { handleMcpHttpRequest, MCP_MAX_BODY_BYTES } from "../../src/mcp-protocol.ts";
 import type { McpDataLoader } from "../../src/mcp-tools.ts";
 import { DATASET_SCHEMAS } from "../../src/schemas.ts";
+import { initializeMessage, postRpc, rpc } from "./mcp-test-client.ts";
 
+const LATEST_SESSION_VERSION = "2025-11-25";
 const ROOT = process.cwd();
 const PROCESSED = path.join(ROOT, "data", "processed");
 
@@ -24,90 +21,76 @@ const diskLoader: McpDataLoader = async (filename: string) => {
 
 test("MCP JSON-RPC 2.0 and Streamable HTTP protocol enforce security, origins, sizes, and errors", async () => {
   // Protocol JSON-RPC checks
-  const init = await handleMcpJsonRpc({ jsonrpc: "2.0", id: 1, method: "initialize" }, diskLoader);
+  const init = await rpc(initializeMessage(LATEST_SESSION_VERSION), diskLoader);
   const initRes = init?.result as Record<string, unknown>;
-  assert.equal(initRes["protocolVersion"], MCP_PROTOCOL_VERSION);
-  const initOld = await handleMcpJsonRpc(
-    { jsonrpc: "2.0", id: 101, method: "initialize", params: { protocolVersion: "2025-03-26" } },
-    diskLoader
-  );
-  assert.equal((initOld?.result as Record<string, unknown>)["protocolVersion"], "2025-03-26");
-  const initFuture = await handleMcpJsonRpc(
-    { jsonrpc: "2.0", id: 102, method: "initialize", params: { protocolVersion: "2099-01-01" } },
-    diskLoader
-  );
-  assert.equal(
-    (initFuture?.result as Record<string, unknown>)["protocolVersion"],
-    MCP_PROTOCOL_VERSION
-  );
+  assert.equal(initRes["protocolVersion"], LATEST_SESSION_VERSION);
+  const initOld = await rpc(initializeMessage("2025-03-26"), diskLoader);
+  assert.equal(initOld?.result?.["protocolVersion"], "2025-03-26");
+  const initFuture = await rpc(initializeMessage("2099-01-01"), diskLoader);
+  assert.equal(initFuture?.result?.["protocolVersion"], LATEST_SESSION_VERSION);
   const instructions = String(initRes["instructions"]);
   assert.ok(instructions.includes("t1d_get_trends"));
-  assert.ok(instructions.includes("t1d://llms.txt"));
+  assert.ok(instructions.includes("t1d_get_methodology"));
   assert.equal(instructions.includes("34,294"), false);
 
   assert.equal(
-    await handleMcpJsonRpc({ jsonrpc: "2.0", method: "notifications/initialized" }, diskLoader),
+    await rpc({ jsonrpc: "2.0", method: "notifications/initialized" }, diskLoader),
     null
   );
-  assert.deepEqual(
-    (await handleMcpJsonRpc({ jsonrpc: "2.0", id: 2, method: "ping" }, diskLoader))?.result,
-    {}
-  );
+  assert.deepEqual((await rpc({ jsonrpc: "2.0", id: 2, method: "ping" }, diskLoader))?.result, {});
 
-  const listed = await handleMcpJsonRpc(
-    { jsonrpc: "2.0", id: 3, method: "tools/list" },
-    diskLoader
-  );
-  assert.equal((listed?.result as { tools: unknown[] }).tools.length, 8);
+  const listed = await rpc({ jsonrpc: "2.0", id: 3, method: "tools/list" }, diskLoader);
+  assert.equal((listed?.result as { tools: unknown[] }).tools.length, 9);
 
-  const resList = await handleMcpJsonRpc(
-    { jsonrpc: "2.0", id: 4, method: "resources/list" },
-    diskLoader
-  );
+  const resList = await rpc({ jsonrpc: "2.0", id: 4, method: "resources/list" }, diskLoader);
   assert.equal((resList?.result as { resources: unknown[] }).resources.length, 4);
 
-  const resRead = await handleMcpJsonRpc(
+  const resRead = await rpc(
     { jsonrpc: "2.0", id: 5, method: "resources/read", params: { uri: "t1d://methodology-rules" } },
     diskLoader
   );
   assert.ok((resRead?.result as { contents: unknown[] }).contents.length === 1);
 
   // Invalid requests & params
-  assert.equal((await handleMcpJsonRpc([], diskLoader))?.error?.code, -32600);
+  const batch = await postRpc([{ jsonrpc: "2.0", id: 1, method: "ping" }], diskLoader);
+  assert.equal(batch.response.status, 400, "a batch would get around the rate limit");
+  assert.match(batch.reply?.error?.message ?? "", /batches are not supported/);
+  const listen = { jsonrpc: "2.0", id: 14, method: "subscriptions/listen" };
+  const refused = await postRpc(listen, diskLoader);
+  assert.equal(refused.response.status, 404, "an open stream would hold the connection");
+  assert.equal(refused.reply?.id, 14);
+  for (const name of ["constructor", "t1d_nope"]) {
+    const call = { jsonrpc: "2.0", id: 13, method: "tools/call", params: { name } };
+    const reply = await rpc(call, diskLoader);
+    assert.equal(reply?.error?.code, -32602);
+    assert.match(reply?.error?.message ?? "", /Unknown tool/);
+  }
+  assert.equal((await rpc([], diskLoader))?.error?.code, -32600);
   assert.equal(
-    (await handleMcpJsonRpc({ jsonrpc: "1.0", id: 1, method: "ping" }, diskLoader))?.error?.code,
+    (await rpc({ jsonrpc: "1.0", id: 1, method: "ping" }, diskLoader))?.error?.code,
     -32600
   );
   assert.equal(
-    (await handleMcpJsonRpc({ jsonrpc: "2.0", id: { bad: 1 }, method: "ping" }, diskLoader))?.error
+    (await rpc({ jsonrpc: "2.0", id: { bad: 1 }, method: "ping" }, diskLoader))?.error?.code,
+    -32600
+  );
+  assert.equal(
+    (await rpc({ jsonrpc: "2.0", id: 6, method: "nope/x" }, diskLoader))?.error?.code,
+    -32601
+  );
+  assert.equal(
+    (await rpc({ jsonrpc: "2.0", id: 7, method: "tools/call", params: [] }, diskLoader))?.error
       ?.code,
     -32600
   );
   assert.equal(
-    (await handleMcpJsonRpc({ jsonrpc: "2.0", id: 6, method: "nope/x" }, diskLoader))?.error?.code,
-    -32601
-  );
-  assert.equal(
-    (
-      await handleMcpJsonRpc(
-        { jsonrpc: "2.0", id: 7, method: "tools/call", params: [] },
-        diskLoader
-      )
-    )?.error?.code,
+    (await rpc({ jsonrpc: "2.0", id: 8, method: "tools/call", params: { name: "" } }, diskLoader))
+      ?.error?.code,
     -32602
   );
   assert.equal(
     (
-      await handleMcpJsonRpc(
-        { jsonrpc: "2.0", id: 8, method: "tools/call", params: { name: "" } },
-        diskLoader
-      )
-    )?.error?.code,
-    -32602
-  );
-  assert.equal(
-    (
-      await handleMcpJsonRpc(
+      await rpc(
         {
           jsonrpc: "2.0",
           id: 9,
@@ -120,17 +103,13 @@ test("MCP JSON-RPC 2.0 and Streamable HTTP protocol enforce security, origins, s
     -32602
   );
   assert.equal(
-    (
-      await handleMcpJsonRpc(
-        { jsonrpc: "2.0", id: 10, method: "resources/read", params: null },
-        diskLoader
-      )
-    )?.error?.code,
-    -32602
+    (await rpc({ jsonrpc: "2.0", id: 10, method: "resources/read", params: null }, diskLoader))
+      ?.error?.code,
+    -32600
   );
   assert.equal(
     (
-      await handleMcpJsonRpc(
+      await rpc(
         { jsonrpc: "2.0", id: 11, method: "resources/read", params: { uri: "" } },
         diskLoader
       )
@@ -139,7 +118,7 @@ test("MCP JSON-RPC 2.0 and Streamable HTTP protocol enforce security, origins, s
   );
   assert.equal(
     (
-      await handleMcpJsonRpc(
+      await rpc(
         { jsonrpc: "2.0", id: 12, method: "resources/read", params: { uri: "t1d://missing" } },
         diskLoader
       )
@@ -303,7 +282,6 @@ test("MCP JSON-RPC 2.0 and Streamable HTTP protocol enforce security, origins, s
     diskLoader
   );
   assert.equal(delRes.status, 405);
-  assert.equal(delRes.headers.get("access-control-expose-headers"), "MCP-Protocol-Version");
   const sdkPost = await handleMcpHttpRequest(
     new Request("http://127.0.0.1/mcp", {
       method: "POST",
@@ -361,7 +339,7 @@ test("MCP JSON-RPC 2.0 and Streamable HTTP protocol enforce security, origins, s
     { allowedOrigins: new Set(["http://127.0.0.1:8787"]) }
   );
   assert.equal(callRes.status, 200);
-  assert.equal(callRes.headers.get("mcp-protocol-version"), MCP_PROTOCOL_VERSION);
+  assert.equal(callRes.headers.get("cache-control"), "no-store");
   assert.equal(((await callRes.json()) as { id: number }).id, 42);
 });
 
@@ -380,22 +358,30 @@ test("live STDIO subprocess completes MCP handshake with zero non-JSON noise on 
   });
 
   const requests = [
-    JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize" }),
+    JSON.stringify(initializeMessage(LATEST_SESSION_VERSION)),
     JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+    "{broken",
     JSON.stringify({
       jsonrpc: "2.0",
       id: 2,
       method: "tools/call",
       params: { name: "t1d_get_district_care", arguments: { district: "Benesov" } },
     }),
-    "{broken",
   ];
-  child.stdin.end(`${requests.join("\n")}\n`);
-
-  const exitCode = await new Promise<number | null>((resolve) => child.on("close", resolve));
+  const closed = new Promise<number | null>((resolve) => child.on("close", resolve));
+  // Closing the input ends the session, so wait for both answers first.
+  const answered = new Promise<void>((resolve) => {
+    child.stdout.on("data", () => {
+      if (stdout.split("\n").length > 2) resolve();
+    });
+  });
+  child.stdin.write(`${requests.join("\n")}\n`);
+  await Promise.race([answered, closed]);
+  child.stdin.end();
+  const exitCode = await closed;
   assert.equal(exitCode, 0, `STDIO process failed: ${stderr}`);
   const lines = stdout.trim().split("\n");
-  assert.equal(lines.length, 3, "notifications/initialized must produce no stdout line");
+  assert.equal(lines.length, 2, "a notification and a broken line must produce no stdout line");
   const parsed = lines.map(
     (line) =>
       JSON.parse(line) as {
@@ -405,7 +391,7 @@ test("live STDIO subprocess completes MCP handshake with zero non-JSON noise on 
       }
   );
   assert.equal(parsed[0]!.id, 1);
-  assert.equal(parsed[0]!.result?.["protocolVersion"], MCP_PROTOCOL_VERSION);
+  assert.equal(parsed[0]!.result?.["protocolVersion"], LATEST_SESSION_VERSION);
   assert.equal(parsed[1]!.id, 2);
   const district = (
     (parsed[1]!.result?.["structuredContent"] as Record<string, unknown>)["districts"] as Array<
@@ -423,7 +409,6 @@ test("live STDIO subprocess completes MCP handshake with zero non-JSON noise on 
     published.with_any_sensor,
     "live STDIO must pass the published cell on, a hidden one as null"
   );
-  assert.equal(parsed[2]!.error?.code, -32700);
 });
 
 test("live Streamable HTTP loopback server answers discovery, tools, and rejects DNS rebinding", async () => {
@@ -452,7 +437,7 @@ test("live Streamable HTTP loopback server answers discovery, tools, and rejects
     assert.equal(getRes.status, 200);
     const info = (await getRes.json()) as { readOnly: boolean; tools: unknown[] };
     assert.equal(info.readOnly, true);
-    assert.equal(info.tools.length, 8);
+    assert.equal(info.tools.length, 9);
 
     const evilRes = await fetch(`http://127.0.0.1:${port}/mcp`, {
       method: "POST",

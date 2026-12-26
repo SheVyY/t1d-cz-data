@@ -8,6 +8,8 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **MCP server připravený k nasazení (Issue #17):** 9 nástrojů pro AI asistenty, jen pro čtení. Každá odpověď má úřední soubor, datum stažení, citaci a poznámky, jak číslo číst. Server hledá a vysvětluje data, neradí s léčbou, dávkami ani výběrem pomůcky a u chybějících údajů to napíše. Umí protokol `2026-07-28` i starší verze a velké tabulky čte po letech. Je to beta.
+- **AI asistenti smějí číst web:** `docs/robots.txt` pouští vyjmenované asistenty, vyhledávače zůstávají vypnuté.
 - **Tři nové grafy (Issue #61):** úhrady za inzuliny po letech, hospitalizace `E10` mimo kraj bydliště u dětí a dospělých a lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě. Každý má českou i anglickou verzi, tabulku a data ke stažení.
 - **Úhrady inzulinů podle pojišťovny (Issue #7):** tabulka `t1d-insulins-by-insurer` z `NR-04-28` ukazuje balení a úhrady inzulinů a glukagonu u 7 pojišťoven v letech 2021–2025. Zdroj nemá diagnózu, čísla platí pro všechny typy diabetu dohromady, a tabulka i její popis to říkají výslovně.
 - **Ověřené zdroje nákladů (Issue #7):** `GAPS.md` popisuje, co jde a nejde zjistit z `NR-04-28`, `NR-04-23`, `NR-04-56` a CZ-DRG. Žádná z těchto sad nedává spolehlivé náklady jen pro diabetes 1. typu.

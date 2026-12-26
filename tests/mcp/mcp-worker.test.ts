@@ -12,14 +12,30 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
     "src/portal-constants.ts",
     "src/llms-txt.ts",
     "src/mcp-tool-defs.ts",
+    "src/mcp-instructions.ts",
+    "src/mcp-output-shapes.ts",
     "src/mcp-clinical-caveats.ts",
     "src/mcp-geo.ts",
     "src/mcp-helpers.ts",
+    "src/mcp-text.ts",
     "src/mcp-market-clinics.ts",
     "src/mcp-market-tools.ts",
     "src/mcp-query-tool.ts",
     "src/mcp-tools.ts",
+    "src/mcp-year-split.ts",
+    "src/mcp-server-factory.ts",
+    "src/mcp-device-search.ts",
+    "src/mcp-device-words.ts",
+    "src/mcp-municipality.ts",
+    "src/mcp-fuzzy.ts",
+    "src/t1d-estimate.ts",
     "src/mcp-protocol.ts",
+    "src/mcp-catalog.ts",
+    "src/mcp-data-gaps.ts",
+    "src/mcp-device-rules.ts",
+    "src/mcp-provenance.ts",
+    "src/mcp-methodology.ts",
+    "src/mcp-methodology-topics.ts",
   ];
   for (const rel of edgeModules) {
     const src = await readFile(path.join(ROOT, rel), "utf8");
@@ -113,16 +129,16 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
       okWorkerBody.result.structuredContent?.data_generated_at,
       (JSON.parse(realSummary) as { generatedAt: string }).generatedAt
     );
-    assert.equal(workerFetches, 1);
+    assert.equal(workerFetches, 2, "the catalogue and the list of official files");
 
-    // 2. createEdgeLoader: in-flight dedupe, bounded LRU eviction, TTL expiry, and allowlist guard
+    // 2. createEdgeLoader: parallel calls, bounded LRU eviction, TTL expiry, and allowlist guard
     let clock = 1_000;
     let loaderFetches = 0;
     globalThis.fetch = (async (input: string | URL | Request) => {
       loaderFetches += 1;
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
       await new Promise((r) => setTimeout(r, 10));
-      return new Response(JSON.stringify({ source: url, n: loaderFetches }), {
+      return new Response(JSON.stringify({ source: url, rows: [loaderFetches] }), {
         status: 200,
         headers: { "Content-Type": "application/json" },
       });
@@ -134,7 +150,7 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
     });
     await assert.rejects(() => edgeLoader("../../etc/passwd"), /Disallowed data file/);
 
-    // 5 concurrent requests for the same file trigger exactly 1 upstream fetch
+    // Parallel callers each do their own fetch, so none depends on another visitor's connection
     const parallel = await Promise.all([
       edgeLoader("summary-metrics.json"),
       edgeLoader("summary-metrics.json"),
@@ -142,8 +158,9 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
       edgeLoader("summary-metrics.json"),
       edgeLoader("summary-metrics.json"),
     ]);
-    assert.equal(loaderFetches, 1);
-    assert.equal((parallel[4] as { n: number }).n, 1);
+    assert.equal(loaderFetches, 5);
+    assert.ok(parallel.every((p) => (p as { source: string }).source.endsWith("metrics.json")));
+    loaderFetches = 1; // the counts below start from one cached file
 
     // Cache hit refreshes LRU and incurs 0 fetches; 2 more files evict the least-recently-used entry
     await edgeLoader("t1d-ndr-trends.json");
@@ -168,24 +185,24 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
     let byteClock = 10_000;
     let byteFetches = 0;
     const payloads = new Map<string, { body: string; headers?: Record<string, string> }>([
-      ["summary-metrics.json", { body: JSON.stringify({ pad: "a".repeat(80) }) }], // ~92 B
-      ["t1d-ndr-trends.json", { body: JSON.stringify({ pad: "b".repeat(80) }) }], // ~92 B
-      ["vzp-diabetes-devices.json", { body: JSON.stringify({ pad: "c".repeat(120) }) }], // ~132 B
+      ["summary-metrics.json", { body: JSON.stringify({ rows: [1], pad: "a".repeat(80) }) }], // ~103 B
+      ["t1d-ndr-trends.json", { body: JSON.stringify({ rows: [1], pad: "b".repeat(80) }) }], // ~103 B
+      ["vzp-diabetes-devices.json", { body: JSON.stringify({ rows: [1], pad: "c".repeat(120) }) }], // ~143 B
       [
         "t1d-clinics-by-region.json",
-        { body: JSON.stringify({ pad: "d".repeat(220) }) }, // ~232 B (> maxRawBytes 200, <= maxFileBytes 300)
+        { body: JSON.stringify({ rows: [1], pad: "d".repeat(220) }) }, // ~243 B (> maxRawBytes 220, <= maxFileBytes 300)
       ],
       [
         "t1d-clinics-by-district.json",
         {
-          body: JSON.stringify({ pad: "e".repeat(10) }),
+          body: JSON.stringify({ rows: [1], pad: "e".repeat(10) }),
           headers: { "Content-Length": "999" },
         },
       ],
       [
         "t1d-devices-e10.json",
         // Multi-byte UTF-8 ("č" = 2 bytes): 180 chars -> > 360 UTF-8 bytes (> maxFileBytes 300)
-        { body: JSON.stringify({ pad: "č".repeat(180) }) },
+        { body: JSON.stringify({ rows: [1], pad: "č".repeat(180) }) },
       ],
     ]);
     globalThis.fetch = (async (input: string | URL | Request) => {
@@ -202,25 +219,25 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
     const byteLoader = workerMod.createEdgeLoader("https://data.sjednickou.cz", {
       ttlMs: 500,
       maxEntries: 10,
-      maxRawBytes: 200,
+      maxRawBytes: 220,
       maxFileBytes: 300,
       now: () => byteClock,
     });
 
-    await byteLoader("summary-metrics.json"); // ~92 B (total ~92)
-    await byteLoader("t1d-ndr-trends.json"); // ~92 B (total ~184 <= 200)
+    await byteLoader("summary-metrics.json"); // ~103 B (total ~103)
+    await byteLoader("t1d-ndr-trends.json"); // ~103 B (total ~206 <= 220)
     assert.equal(byteFetches, 2);
-    // Refresh summary-metrics as MRU, then load 132 B file -> must evict t1d-ndr-trends (~92+132 > 200 -> evicts both? wait: 92+132=224 > 200 so both evicted!)
+    // Refresh summary-metrics as MRU, then load 143 B file -> 103+143 > 220, so both older files are evicted
     await byteLoader("summary-metrics.json");
     assert.equal(byteFetches, 2);
-    await byteLoader("vzp-diabetes-devices.json"); // 132 B evicts LRU entries until total + 132 <= 200
+    await byteLoader("vzp-diabetes-devices.json"); // 143 B evicts LRU entries until total + 143 <= 220
     assert.equal(byteFetches, 3);
     await byteLoader("vzp-diabetes-devices.json"); // still cached
     assert.equal(byteFetches, 3);
-    await byteLoader("t1d-ndr-trends.json"); // was evicted by byte budget -> refetched (92 B, evicts 132 B since 132+92 > 200)
+    await byteLoader("t1d-ndr-trends.json"); // was evicted by byte budget -> refetched (103 B, evicts 143 B since 143+103 > 220)
     assert.equal(byteFetches, 4);
 
-    // Response > maxRawBytes (232 B) but <= maxFileBytes (300 B) parses OK, is not cached, and keeps t1d-ndr-trends cached
+    // Response > maxRawBytes (243 B) but <= maxFileBytes (300 B) parses OK, is not cached, and keeps t1d-ndr-trends cached
     const largeOk = (await byteLoader("t1d-clinics-by-region.json")) as { pad: string };
     assert.equal(largeOk.pad.length, 220);
     assert.equal(byteFetches, 5);
@@ -234,11 +251,29 @@ test("Cloudflare Worker bundle imports zero node:* modules and handles /mcp, /mc
     // Multi-byte UTF-8 body > maxFileBytes rejected before JSON.parse
     await assert.rejects(() => byteLoader("t1d-devices-e10.json"), /exceeds size cap/);
 
+    // An empty or foreign document fails instead of reading as "no patients", and is not kept.
+    for (const body of ["{}", "[]", "null", '{"rows":[]}', '{"datasets":{}}', '{"error":"x"}']) {
+      payloads.set("t1d-devices-e10.json", { body });
+      await assert.rejects(() => byteLoader("t1d-devices-e10.json"), /is empty/, body);
+    }
+
     // Expired entry reclaims its bytes cleanly
     byteClock += 600;
     await byteLoader("t1d-ndr-trends.json");
-    assert.equal(byteFetches, 9);
+    assert.equal(byteFetches, 15);
   } finally {
     globalThis.fetch = origFetch;
   }
+});
+
+test("the rate limit counts a whole IPv6 network as one visitor", async () => {
+  const { rateLimitKey } = await import("../../workers/mcp/index.ts");
+  assert.equal(rateLimitKey("203.0.113.7"), "203.0.113.7");
+  assert.equal(rateLimitKey("::ffff:203.0.113.7"), "203.0.113.7", "one allowance per address");
+  assert.equal(rateLimitKey(null), "unknown");
+  const first = rateLimitKey("2001:db8:12:34:aaaa::1");
+  assert.equal(first, "2001:db8:12:34::/64");
+  assert.equal(rateLimitKey("2001:0DB8:0012:0034:ffff:1:2:3"), first);
+  assert.equal(rateLimitKey("2001:db8::1"), "2001:db8:0:0::/64");
+  assert.notEqual(rateLimitKey("2001:db8:12:35::1"), first);
 });

@@ -1,5 +1,16 @@
-# Soft-launch: search engine indexing stays paused until full public launch.
-# When ready to index data.sjednickou.cz, switch Disallow to Allow + Sitemap
-# and remove <meta name="robots" content="noindex, nofollow" /> from docs/**/*.html.
+# Soft-launch: AI assistants may read the site, search engine indexing stays paused.
+# When ready to index data.sjednickou.cz, replace everything with "User-agent: *", Allow
+# and Sitemap, and remove <meta name="robots" content="noindex, nofollow" /> from docs/**/*.html.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+Disallow:
+
 User-agent: *
 Disallow: /

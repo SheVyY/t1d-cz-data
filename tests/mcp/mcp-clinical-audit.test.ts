@@ -5,8 +5,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
+import { SERVER_PURPOSE } from "../../src/mcp-provenance.ts";
 import { isExactMatchColumn } from "../../src/mcp-clinical-caveats.ts";
-import { ALL_DATASET_NAMES, MCP_SERVER_INSTRUCTIONS } from "../../src/mcp-tool-defs.ts";
+import { MCP_SERVER_INSTRUCTIONS } from "../../src/mcp-instructions.ts";
+import { ALL_DATASET_NAMES } from "../../src/mcp-tool-defs.ts";
 import { executeMcpTool, readMcpResource, type McpDataLoader } from "../../src/mcp-tools.ts";
 import { withHiddenCell } from "./hidden-cell.ts";
 
@@ -15,9 +17,9 @@ const diskLoader: McpDataLoader = async (filename: string) =>
   JSON.parse(await readFile(path.join(PROCESSED, filename), "utf8")) as unknown;
 
 test("MCP server instructions enforce zero medical/dosing advice and zero product/clinic rankings", () => {
-  assert.match(MCP_SERVER_INSTRUCTIONS, /NO MEDICAL OR DOSING ADVICE/);
-  assert.match(MCP_SERVER_INSTRUCTIONS, /NO PRODUCT OR CLINIC RANKING/);
-  assert.match(MCP_SERVER_INSTRUCTIONS, /SDC < 5/);
+  assert.match(MCP_SERVER_INSTRUCTIONS, /no advice on treatment, insulin, doses/);
+  assert.match(MCP_SERVER_INSTRUCTIONS, /no best or worst pump, sensor, insurer, clinic/);
+  assert.match(MCP_SERVER_INSTRUCTIONS, /null count is hidden for privacy/);
   assert.equal(isExactMatchColumn("sex"), true);
   assert.equal(isExactMatchColumn("cohort"), true);
   assert.equal(isExactMatchColumn("region_code"), true);
@@ -129,11 +131,7 @@ test("specialist clinical caveats trigger automatically for provisional years, p
     assert.equal(res.isError, undefined, `Query failed for ${dataset}: ${res.content[0]!.text}`);
     const caveats = (res.structuredContent?.["caveats"] as string[]).join(" | ");
     assert.match(caveats, expectedPattern, `${dataset} missing clinical caveat ${expectedPattern}`);
-    assert.match(
-      caveats,
-      /never provide medical diagnosis/,
-      `${dataset} missing medical-safety boundary`
-    );
+    assert.equal(res.structuredContent?.["purpose"], SERVER_PURPOSE, dataset);
   }
 });
 
@@ -234,7 +232,7 @@ test("specialized tools stay bit-for-bit consistent with t1d_query_dataset and a
 });
 
 test("anti-hallucination layer explicitly refuses unknown Czech register gaps and unpublished years", async () => {
-  assert.match(MCP_SERVER_INSTRUCTIONS, /ZERO-FABRICATION/);
+  assert.match(MCP_SERVER_INSTRUCTIONS, /never estimate or forecast/);
 
   // 1. t1d://data-gaps resource is readable and grounded in GAPS.md
   const gapsRes = await readMcpResource("t1d://data-gaps", diskLoader);
@@ -243,13 +241,7 @@ test("anti-hallucination layer explicitly refuses unknown Czech register gaps an
   assert.match(gapsRes.contents[0]!.text, /GAPS.md/);
 
   // 2. Queries for genuinely unavailable metrics return explicit available_in_public_registers=false + do_not_fabricate=true
-  for (const gapQuery of [
-    "Time in Range",
-    "waiting times",
-    "AndroidAPS",
-    "cause of death",
-    "dosing",
-  ]) {
+  for (const gapQuery of ["Time in Range", "waiting times", "AndroidAPS", "dosing"]) {
     const res = await executeMcpTool("t1d_list_datasets", { query: gapQuery }, diskLoader);
     assert.equal(res.isError, undefined, `${gapQuery} should return authoritative gap notice`);
     assert.equal(res.structuredContent?.["available_in_public_registers"], false);
@@ -263,6 +255,10 @@ test("anti-hallucination layer explicitly refuses unknown Czech register gaps an
   assert.equal(hba1c.isError, undefined);
   assert.ok(Number(hba1c.structuredContent?.["total_matched"]) >= 1);
   assert.ok(Array.isArray(hba1c.structuredContent?.["known_data_gaps"]));
+  // Causes are published only as E10 or E11-E14, so the table comes with the gap, too.
+  const cause = await executeMcpTool("t1d_list_datasets", { query: "cause of death" }, diskLoader);
+  assert.ok(Number(cause.structuredContent?.["total_matched"]) >= 1);
+  assert.ok(Array.isArray(cause.structuredContent?.["known_data_gaps"]));
 
   // Ranges come from the tables, so a new year in the registers does not stop the data refresh.
   const range = async (table: string) => {

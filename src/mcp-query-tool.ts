@@ -1,26 +1,43 @@
 // Schema-validated generic query tool covering all published tables in t1d-cz-data.
 // Zero Node-only imports (Edge-safe).
 import { buildClinicalCaveats, isExactMatchColumn } from "./mcp-clinical-caveats.ts";
+import { czechOrder } from "./mcp-fuzzy.ts";
 import { matchesWordOrStem, norm, normPlace, normRegion } from "./mcp-geo.ts";
 import {
   assertAllowedKeys,
   clip,
   errorResult,
-  extractDataGeneratedAt,
-  loadAllowedJson,
-  MCP_LICENSE,
+  loadTable,
   okResult,
   optEnum,
   optInt,
   optString,
   paginate,
-  portalUrl,
   sanitizeSuppressionFlag,
   SCHEMA_BY_NAME,
   type McpDataLoader,
   type McpToolResult,
 } from "./mcp-helpers.ts";
+import { answerProof } from "./mcp-provenance.ts";
+import { closestPlaces, matchMunicipalities } from "./mcp-municipality.ts";
 import { ALL_DATASET_NAMES } from "./mcp-tool-defs.ts";
+
+/** Columns that hold a range of years such as "2021-2025" instead of one year. */
+const PERIOD_COLUMNS: ReadonlySet<string> = new Set([
+  "death_years",
+  "discharge_years",
+  "start_years",
+  "window",
+]);
+
+function periodWithYear(periods: readonly string[], value: string): string | undefined {
+  if (!/^\d{4}$/.test(value)) return undefined;
+  const year = Number(value);
+  return periods.find((period) => {
+    const range = /^(\d{4})\D(\d{4})$/.exec(period);
+    return range !== null && Number(range[1]) <= year && year <= Number(range[2]);
+  });
+}
 
 export async function toolQueryDataset(
   args: Record<string, unknown>,
@@ -58,12 +75,22 @@ export async function toolQueryDataset(
     for (const [col, val] of Object.entries(rawFilters as Record<string, unknown>)) {
       const field = fieldByName.get(col);
       if (!field) {
+        const periodCol = col === "year" ? validCols.find((c) => PERIOD_COLUMNS.has(c)) : undefined;
+        const hint = periodCol
+          ? ` This table groups several years together, so filter by "${periodCol}" instead.`
+          : "";
         return errorResult(
-          `Unknown filter column "${clip(col, 40)}" for ${dataset}. Available columns: ${validCols.join(", ")}.`
+          `Unknown filter column "${clip(col, 40)}" for ${dataset}.${hint} Available columns: ${validCols.join(", ")}.`
         );
       }
       if (typeof val !== "string" && typeof val !== "number" && typeof val !== "boolean") {
-        return errorResult(`Filter value for "${col}" must be a string, number, or boolean.`);
+        const hint =
+          col === "year"
+            ? " Call the tool once per year, or use t1d_get_trends with from_year and to_year."
+            : " Call the tool once per value.";
+        return errorResult(
+          `Filter value for "${col}" must be one string, number, or boolean.${hint}`
+        );
       }
       if (typeof val === "string" && val.length > 200) {
         return errorResult(`Filter value for "${col}" exceeds maximum length of 200 characters.`);
@@ -72,7 +99,7 @@ export async function toolQueryDataset(
         if (typeof val === "number") {
           if (!Number.isInteger(val)) {
             return errorResult(
-              `Filter "${col}" expects an integer value, got ${JSON.stringify(val)}.`
+              `Filter "${col}" expects an integer value, got "${clip(String(val), 40)}".`
             );
           }
           filters[col] = val;
@@ -80,7 +107,7 @@ export async function toolQueryDataset(
           filters[col] = Number.parseInt(val.trim(), 10);
         } else {
           return errorResult(
-            `Filter "${col}" expects an integer value, got ${JSON.stringify(val)}.`
+            `Filter "${col}" expects an integer value, got "${clip(String(val), 40)}".`
           );
         }
       } else if (field.type === "number") {
@@ -89,7 +116,9 @@ export async function toolQueryDataset(
         } else if (typeof val === "string" && /^-?\d+(\.\d+)?$/.test(val.trim())) {
           filters[col] = Number(val.trim());
         } else {
-          return errorResult(`Filter "${col}" expects a number value, got ${JSON.stringify(val)}.`);
+          return errorResult(
+            `Filter "${col}" expects a number value, got "${clip(String(val), 40)}".`
+          );
         }
       } else if (field.type === "boolean") {
         const lower = typeof val === "string" ? val.trim().toLowerCase() : "";
@@ -99,7 +128,7 @@ export async function toolQueryDataset(
           filters[col] = lower === "true";
         } else {
           return errorResult(
-            `Filter "${col}" expects a boolean (true/false), got ${JSON.stringify(val)}.`
+            `Filter "${col}" expects a boolean (true/false), got "${clip(String(val), 40)}".`
           );
         }
       } else {
@@ -122,9 +151,10 @@ export async function toolQueryDataset(
   const limit = optInt(args, "limit", 1, 100) ?? 20;
   const offset = optInt(args, "offset", 0, 25_000) ?? 0;
 
-  const doc = await loadAllowedJson<
-    Record<string, unknown> & { rows: Array<Record<string, unknown>> }
-  >(loader, `${dataset}.json`);
+  const yearFilter = filters["year"];
+  const doc = await loadTable<
+    Record<string, unknown> & { rows: Array<Record<string, unknown>>; availableYears?: number[] }
+  >(loader, dataset, typeof yearFilter === "number" ? yearFilter : undefined);
 
   const normCache = new Map<string, string>();
   const fastNorm = (value: string): string => {
@@ -141,9 +171,7 @@ export async function toolQueryDataset(
 
   const normalizeForCol = (col: string, value: string): string => {
     if (col === "region_code" || col === "region_name") return normRegion(value);
-    if (col === "district_code" || isDistrictNameCol(col) || col === "municipality") {
-      return normPlace(value);
-    }
+    if (col === "district_code" || isDistrictNameCol(col)) return normPlace(value);
     return fastNorm(value);
   };
 
@@ -154,6 +182,28 @@ export async function toolQueryDataset(
     exact: isExactMatchColumn(col),
     expNorm: typeof expected === "string" ? normalizeForCol(col, expected) : "",
   }));
+
+  // A table read by year holds one year only, so the hint below must not speak for the whole table.
+  const loadedYear = doc.availableYears ? doc.rows[0]?.["year"] : undefined;
+  const readYear = typeof loadedYear === "number" ? ` for year ${loadedYear}` : "";
+
+  // Same town matching as t1d_find_clinics, so both tools answer the same for "Praha 1".
+  const town = filters["municipality"];
+  let towns: ReadonlySet<string> | undefined;
+  if (typeof town === "string") {
+    const match = matchMunicipalities(
+      new Set(doc.rows.map((row) => String(row["municipality"] ?? ""))),
+      town
+    );
+    if (match.names.size === 0) {
+      const close =
+        match.suggestions.length > 0 ? ` Closest names: ${match.suggestions.join(", ")}.` : "";
+      return errorResult(
+        `No rows in ${dataset} have municipality="${clip(town)}".${close} Try district_name or region_name instead.`
+      );
+    }
+    towns = match.names;
+  }
 
   // Validate exact-match enum/code filters so typos return actionable valid values.
   for (const { col, expected, exact, expNorm } of filterEntries) {
@@ -170,17 +220,24 @@ export async function toolQueryDataset(
             .map((v) => String(v))
         ),
       ];
+      const period = PERIOD_COLUMNS.has(col) ? periodWithYear(distinctAll, expected) : undefined;
+      if (period) {
+        return errorResult(
+          `${dataset} has no separate figures for ${clip(expected)}, only for whole periods. Use ${col}="${period}", which contains that year (all periods: ${distinctAll.join(", ")}), and say that the figure covers the whole period.`
+        );
+      }
       const shown = distinctAll.slice(0, 15).join(", ");
       const suffix = distinctAll.length > 15 ? ` ... (${distinctAll.length} total)` : "";
       return errorResult(
-        `No rows in ${dataset} have exact ${col}="${clip(expected)}". Available values for ${col}: ${shown}${suffix}.`
+        `No rows in ${dataset}${readYear} have exact ${col}="${clip(expected)}". Available values for ${col}${readYear}: ${shown}${suffix}.`
       );
     }
   }
 
   // Check year existence BEFORE general filtering so a missing year returns an anti-extrapolation error,
   // while an existing year combined with another filter that yields 0 rows never falsely blames the year.
-  const yearSet = new Set<number>();
+  // A table read by year lists all its years itself, because its rows hold only one.
+  const yearSet = new Set<number>(doc.availableYears);
   if (fieldByName.has("year")) {
     for (const row of doc.rows) {
       const y = row["year"];
@@ -218,7 +275,7 @@ export async function toolQueryDataset(
   // prefer exact match when one exists in the table, otherwise word-boundary/substring match.
   const exactPreferredCols = new Set<string>();
   for (const { col, expected, exact, expNorm } of filterEntries) {
-    if (typeof expected !== "string" || exact) continue;
+    if (typeof expected !== "string" || exact || col === "municipality") continue;
     if (
       doc.rows.some((row) => {
         const a = row[col];
@@ -238,6 +295,7 @@ export async function toolQueryDataset(
     const actual = row[entry.col];
     if (actual === null || actual === undefined) return false;
     if (typeof entry.expected !== "string") return actual === entry.expected;
+    if (entry.col === "municipality" && towns) return towns.has(String(actual));
     const actNorm = normRowCol(entry.col, String(actual));
     if (entry.exact) return actNorm === entry.expNorm;
     if (exactOnly) return isExactMatch(entry.col, actNorm, entry.expNorm);
@@ -247,6 +305,21 @@ export async function toolQueryDataset(
   const matched = doc.rows.filter((row) =>
     filterEntries.every((entry) => matchesEntry(row, entry, exactPreferredCols.has(entry.col)))
   );
+
+  const emptyCaveats: string[] = [];
+  if (matched.length === 0) {
+    const typo = filterEntries.find(
+      (entry) =>
+        typeof entry.expected === "string" &&
+        !entry.exact &&
+        !doc.rows.some((row) => matchesEntry(row, entry, false))
+    );
+    if (typo)
+      return unknownValueError(dataset, typo.col, String(typo.expected), doc.rows, readYear);
+    emptyCaveats.push(
+      "NO ROWS FOR THIS COMBINATION: Each filter value exists, but never together. Zero rows does not mean zero patients; say that the table has no such row."
+    );
+  }
 
   // When exact-match narrowing excluded additional partial matches under the same remaining filters,
   // disclose them explicitly in caveats so callers never miss related variants (e.g. FIASP vs FIASP FLEXTOUCH).
@@ -269,7 +342,7 @@ export async function toolQueryDataset(
       }
     }
     if (excluded.size > 0) {
-      const sorted = [...excluded].sort((a, b) => a.localeCompare(b, "cs"));
+      const sorted = [...excluded].sort((a, b) => czechOrder(a, b));
       const preview = sorted.slice(0, 5).join(", ");
       const more = sorted.length > 5 ? `, and ${sorted.length - 5} more` : "";
       exactNarrowingCaveats.push(
@@ -289,7 +362,7 @@ export async function toolQueryDataset(
       if (aNull) return 1; // NULLS LAST regardless of asc/desc
       if (bNull) return -1;
       if (typeof va === "number" && typeof vb === "number") return (va - vb) * mult;
-      return String(va).localeCompare(String(vb), "cs") * mult;
+      return czechOrder(String(va), String(vb)) * mult;
     });
   }
 
@@ -305,18 +378,42 @@ export async function toolQueryDataset(
   return okResult(`Returned ${safeRows.length} of ${matched.length} rows from ${dataset}.`, {
     dataset,
     title_en: spec.titleEn,
-    license: MCP_LICENSE,
-    source_url: portalUrl(`data/processed/${dataset}.json`),
-    data_generated_at: extractDataGeneratedAt(doc),
+    ...(await answerProof(loader, {
+      tables: [dataset],
+      page: `data/processed/${dataset}.csv`,
+      docs: [doc],
+      rows: safeRows,
+    })),
     columns: validCols,
-    ...(allYears.length > 0
-      ? { available_years: [allYears[0], allYears[allYears.length - 1]] }
-      : {}),
+    ...(allYears.length > 0 ? { available_years: allYears } : {}),
     caveats: [
       ...buildClinicalCaveats(dataset, spec.methodologyNoteCs, safeRows, validCols, doc),
       ...exactNarrowingCaveats,
+      ...emptyCaveats,
     ],
     ...page.meta,
     rows: safeRows,
   });
+}
+
+/** A mistyped name must not read as "nothing there", so it fails and offers the closest values. */
+function unknownValueError(
+  dataset: string,
+  col: string,
+  value: string,
+  rows: ReadonlyArray<Record<string, unknown>>,
+  readYear: string
+): McpToolResult {
+  const known = new Set(
+    rows.map((row) => row[col]).filter((v): v is string => typeof v === "string" && v !== "")
+  );
+  const close = closestPlaces(value, known);
+  const hint = close.length > 0 ? ` Closest values: ${close.map((v) => clip(v)).join(", ")}.` : "";
+  const clinics =
+    dataset === "t1d-clinics-sites" && col === "name"
+      ? " Private practices under a doctor's name are left out of this list on purpose; the public register is at https://nrpzs.uzis.cz."
+      : "";
+  return errorResult(
+    `No rows in ${dataset}${readYear} have ${col} matching "${clip(value)}".${hint}${clinics} This is not a zero count.${readYear ? " Other years were not searched." : ""}`
+  );
 }

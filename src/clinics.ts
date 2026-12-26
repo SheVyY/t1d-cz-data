@@ -201,7 +201,8 @@ export function hasPersonalPhysicianTitle(name: string): boolean {
 /** Strips Czech mobile phone numbers (+420/00420 60x/70x/72x/73x/77x/79x regardless of spacing/separators), retaining institutional landlines only. */
 export function sanitizeInstitutionalPhone(raw: string): string | null {
   const cleaned = raw.replace(/\s+/g, " ").trim();
-  if (!cleaned) return null;
+  // Providers fill the register in themselves, so anything but a phone number is dropped.
+  if (!/^[+\d ,;/().-]+$/.test(cleaned)) return null;
   // Normalize separators per phone token so spaced/dotted/slashed mobiles ("602 12 34 56", "00420.724.555.666") are always caught.
   const mobileDigitsRe = /^(?:(?:00)?420)?(?:60[1-8]|70[2-5]|72\d|73\d|77\d|79\d)\d{6}$/;
   for (const part of cleaned.split(/[,;/|\n]+/)) {
@@ -221,7 +222,11 @@ export function sanitizeInstitutionalWeb(raw: string): string | null {
   const candidate = raw.trim();
   if (!/^(https?:\/\/)?[^\s/$.?#]+\.[^\s]+$/i.test(candidate)) return null;
   if (/mudr/i.test(candidate)) return null;
-  return /^https?:\/\//i.test(candidate) ? candidate : `https://${candidate}`;
+  const address = /^https?:\/\//i.test(candidate) ? candidate : `https://${candidate}`;
+  const url = URL.parse(address);
+  // A plain address only: no login part, query or characters that Markdown reads as a link.
+  if (!url || url.username || url.password || url.search || url.hash) return null;
+  return /^[\w.:/~%-]+$/.test(address) ? address : null;
 }
 
 function cellStr(row: string[], idx: number | undefined): string {
