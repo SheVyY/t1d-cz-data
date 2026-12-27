@@ -5,10 +5,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
+import { SERVER_PURPOSE } from "../../src/mcp-provenance.ts";
 import { buildClinicalCaveats } from "../../src/mcp-clinical-caveats.ts";
 import { isRegionCityAlias, normPlace, resolveSingleRegion } from "../../src/mcp-geo.ts";
-import { handleMcpHttpRequest, handleMcpJsonRpc } from "../../src/mcp-protocol.ts";
+import { handleMcpHttpRequest } from "../../src/mcp-protocol.ts";
 import { executeMcpTool, type McpDataLoader } from "../../src/mcp-tools.ts";
+import { rpc } from "./mcp-test-client.ts";
 
 const PROCESSED = path.join(process.cwd(), "data", "processed");
 const diskLoader: McpDataLoader = async (filename: string) =>
@@ -316,8 +318,7 @@ test("t1d_find_clinics, t1d_get_district_care, and t1d_get_trends enforce guardr
   const paedCaveats = (paed.structuredContent?.["caveats"] as string[]).join(" | ");
   assert.match(paedCaveats, /excluded_natural_person_sites_local/);
   assert.match(paedCaveats, /1 of 28/);
-  assert.match(paedCaveats, /never rank clinics/i);
-  assert.match(paedCaveats, /never provide medical diagnosis/i);
+  assert.equal(paed.structuredContent?.["purpose"], SERVER_PURPOSE);
 
   // t1d_get_district_care includes insulin-only proxy reminder and standard no-medical-advice/no-rankings guardrail.
   const distCare = await executeMcpTool(
@@ -329,8 +330,8 @@ test("t1d_find_clinics, t1d_get_district_care, and t1d_get_trends enforce guardr
   const distCaveats = (distCare.structuredContent?.["caveats"] as string[]).join(" | ");
   assert.match(distCaveats, /INSULIN-ONLY REGISTER PROXY/);
   assert.match(distCaveats, /laboratory-confirmed/);
-  assert.match(distCaveats, /never provide medical diagnosis/i);
-  assert.match(distCaveats, /never rank districts/i);
+  assert.match(distCaveats, /do not rank districts/i);
+  assert.equal(distCare.structuredContent?.["purpose"], SERVER_PURPOSE);
 
   // t1d_get_trends adds clear unpublished-years caveat when to_year exceeds latest published year.
   const futureToYear = await executeMcpTool(
@@ -377,7 +378,7 @@ test("MCP protocol sets X-Content-Type-Options: nosniff on early 403/404 and map
   const failingLoader: McpDataLoader = async () => {
     throw new Error("ECONNREFUSED 10.0.0.42:8080 /internal/secret/summary-metrics.json");
   };
-  const ioErr = await handleMcpJsonRpc(
+  const ioErr = await rpc(
     { jsonrpc: "2.0", id: 91, method: "resources/read", params: { uri: "t1d://catalog" } },
     failingLoader
   );
@@ -386,7 +387,7 @@ test("MCP protocol sets X-Content-Type-Options: nosniff on early 403/404 and map
   assert.ok(!ioErr?.error?.message.includes("/internal/secret"), "must not leak internal path");
 
   // Unknown URI still maps to -32602 Invalid params.
-  const unknownUri = await handleMcpJsonRpc(
+  const unknownUri = await rpc(
     { jsonrpc: "2.0", id: 92, method: "resources/read", params: { uri: "t1d://nope" } },
     failingLoader
   );

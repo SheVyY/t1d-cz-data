@@ -30,6 +30,8 @@ on:
       - ".zenodo.json"
       - "src/pages-fingerprint.ts"
       - "scripts/fingerprint-pages.ts"
+      - "src/mcp-year-split.ts"
+      - "scripts/split-mcp-tables.ts"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -109,6 +111,7 @@ jobs:
           printf '%s\n' 'data.sjednickou.cz' > _site/CNAME
           cp -r docs visualizations data reports examples _site/
           rm -f _site/docs/sitemap.xml
+          node scripts/split-mcp-tables.ts _site/data/processed
           cp README.md README.en.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTING.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md METHODOLOGY.md SOURCES.md GAPS.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md SECURITY.md LICENSE CITATION.cff .zenodo.json _site/
           if [ -f docs/robots.txt ]; then
             cp docs/robots.txt _site/robots.txt

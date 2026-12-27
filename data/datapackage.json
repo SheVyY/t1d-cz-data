@@ -2201,7 +2201,7 @@
       "path": "processed/t1d-clinics-sites.csv",
       "title": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
       "title_en": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
-      "description": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (ALLOWED_FACILITY_TYPES + NOT_A_CLINIC_HARD), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
+      "description": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
       "description_en": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
       "format": "csv",
       "mediatype": "text/csv",
@@ -2228,8 +2228,8 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-clinics-sites.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-sites.parquet",
-          "bytes": 43777,
-          "hash": "sha256:6a7f442b7f07d4dd7350b53714963a57d152ee8c3696d6e1d8fd61c56e31c9b0"
+          "bytes": 43812,
+          "hash": "sha256:e8051ce2d3387a5392fa0e527e8b012cfaaa08958e5f0a8e4b2711dcc7a0c5fe"
         },
         {
           "format": "json",

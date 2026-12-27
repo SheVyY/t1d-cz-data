@@ -1,12 +1,10 @@
 // NRPZS clinic-finder MCP tool, split from mcp-market-tools.ts to keep modules small.
-import { filterByDistrict, isNationwideQuery, norm, normPlace } from "./mcp-geo.ts";
+import { filterByDistrict, isNationwideQuery, pragueDistrictHint } from "./mcp-geo.ts";
 import {
   assertAllowedKeys,
   clip,
   errorResult,
-  extractDataGeneratedAt,
   loadAllowedJson,
-  MCP_LICENSE,
   okResult,
   optBool,
   optInt,
@@ -15,9 +13,12 @@ import {
   portalUrl,
   resolveRegionOrError,
   schemaNote,
+  withoutEmpty,
   type McpDataLoader,
   type McpToolResult,
 } from "./mcp-helpers.ts";
+import { answerProof } from "./mcp-provenance.ts";
+import { closestPlaces, matchMunicipalities } from "./mcp-municipality.ts";
 
 export async function toolFindClinics(
   args: Record<string, unknown>,
@@ -57,6 +58,7 @@ export async function toolFindClinics(
         district_code: string;
         district_name: string;
         total_sites: number;
+        paediatric_diabetology_sites: number;
       }>;
     }>(loader, "t1d-clinics-by-district.json"),
   ]);
@@ -87,8 +89,13 @@ export async function toolFindClinics(
       (r) => r.district_name
     );
     if (matchedDists.length === 0) {
+      const close = closestPlaces(
+        district,
+        districtDoc.rows.map((d) => d.district_name)
+      );
+      const hint = close.length > 0 ? ` Closest districts: ${close.join(", ")}.` : "";
       return errorResult(
-        `Unknown Czech district "${clip(district)}". Use a LAU-1 code (e.g. "CZ0643") or Czech/English district name (e.g. "Prague", "Karlovy Vary", "Brno-venkov").`
+        `Unknown Czech district "${clip(district)}".${hint} Use a LAU-1 code (e.g. "CZ0643") or Czech/English district name (e.g. "Prague", "Karlovy Vary", "Brno-venkov").${pragueDistrictHint(district)}`
       );
     }
     const scopedDists = resolvedRegionCode
@@ -102,28 +109,52 @@ export async function toolFindClinics(
     allowedDistrictCodes = new Set(scopedDists.map((d) => d.district_code));
   }
 
-  const mNorm = municipality ? normPlace(municipality) : null;
+  const towns = municipality
+    ? matchMunicipalities(new Set(doc.rows.map((r) => r.municipality)), municipality)
+    : null;
+  // Zero here would read as "no care in this town", so an unknown name is an error with a way out.
+  if (municipality && towns?.names.size === 0) {
+    const close =
+      towns.suggestions.length > 0 ? ` Closest names here: ${towns.suggestions.join(", ")}.` : "";
+    return errorResult(
+      `No institutional site in this register has municipality="${clip(municipality)}": either there is none, or the name is written differently.${close} Try district or region instead. Private practices under a doctor name are not listed here, find them at nrpzs.uzis.cz.`
+    );
+  }
   const matched = doc.rows.filter((r) => {
     if (resolvedRegionCode && r.region_code !== resolvedRegionCode) return false;
     if (allowedDistrictCodes && !allowedDistrictCodes.has(r.district_code)) return false;
-    if (mNorm && !norm(r.municipality).includes(mNorm)) return false;
+    if (towns && !towns.names.has(r.municipality)) return false;
     if (paediatricOnly && !r.paediatric) return false;
     return true;
   });
 
-  // Compute local excluded private-practice count when scoped to a region or district so
-  // users never misread the national 221 count as belonging to one town/district.
-  let localExcluded: number | null = null;
-  if (!municipality && (resolvedRegionCode || allowedDistrictCodes)) {
-    const inArea = (r: { region_code: string; district_code: string }): boolean =>
-      (!resolvedRegionCode || r.region_code === resolvedRegionCode) &&
-      (!allowedDistrictCodes || allowedDistrictCodes.has(r.district_code));
-    const totalAllScoped = districtDoc.rows
+  // A local count keeps anyone from reading the national number as one town or district.
+  const countExcluded = (
+    inArea: (r: { region_code: string; district_code: string }) => boolean
+  ): number => {
+    const all = districtDoc.rows
       .filter(inArea)
-      .reduce((acc, d) => acc + d.total_sites, 0);
-    const totalInstScoped = doc.rows.filter(inArea).length;
-    localExcluded = Math.max(0, totalAllScoped - totalInstScoped);
-  }
+      .reduce(
+        (sum, d) => sum + (paediatricOnly ? d.paediatric_diabetology_sites : d.total_sites),
+        0
+      );
+    const listed = doc.rows.filter((r) => inArea(r) && (!paediatricOnly || r.paediatric)).length;
+    return Math.max(0, all - listed);
+  };
+  const localExcluded =
+    !municipality && (resolvedRegionCode || allowedDistrictCodes)
+      ? countExcluded(
+          (r) =>
+            (!resolvedRegionCode || r.region_code === resolvedRegionCode) &&
+            (!allowedDistrictCodes || allowedDistrictCodes.has(r.district_code))
+        )
+      : null;
+  // Private practices are published per district only, so a town gets the number of its district.
+  const townDistricts = new Set(towns ? matched.map((r) => r.district_code) : []);
+  const townNote =
+    townDistricts.size > 0 && townDistricts.size <= 3
+      ? `${countExcluded((r) => townDistricts.has(r.district_code))} more private practices are registered in the whole district (${[...townDistricts].map((code) => districtNameByCode.get(code) ?? code).join(", ")}); their towns are not published here.`
+      : "";
 
   const page = paginate(
     matched,
@@ -132,26 +163,35 @@ export async function toolFindClinics(
     "Pass offset=next_offset or filter by district/municipality to inspect remaining sites.",
     1000
   );
-  const clinics = page.slice.map((r) => ({
-    ...r,
-    region_name: regionNameByCode.get(r.region_code) ?? null,
-    district_name: districtNameByCode.get(r.district_code) ?? null,
-  }));
+  const clinics = page.slice.map(({ site_id: _id, lat: _lat, lon: _lon, ...r }) =>
+    withoutEmpty({
+      ...r,
+      registered_for: [r.adult && "diabetology", r.paediatric && "paediatric diabetology"]
+        .filter(Boolean)
+        .join(", "),
+      region_name: regionNameByCode.get(r.region_code) ?? null,
+      district_name: districtNameByCode.get(r.district_code) ?? null,
+    })
+  );
 
   return okResult(
-    `Returned ${clinics.length} of ${matched.length} institutional diabetology care sites.`,
+    `Returned ${clinics.length} of ${matched.length} institutional care sites. Every one is registered with diabetology; a missing phone or web is not in the register.`,
     {
       dataset: "t1d-clinics-sites",
-      license: MCP_LICENSE,
-      source_url: portalUrl("data/processed/t1d-clinics-sites.json"),
+      ...(await answerProof(loader, {
+        tables: ["t1d-clinics-sites"],
+        page: "data/processed/t1d-clinics-sites.csv",
+        docs: [doc, districtDoc],
+      })),
       portal_url: portalUrl("docs/okresy.html"),
-      data_generated_at: extractDataGeneratedAt(doc, districtDoc),
       caveats: [
         `${doc.excludedNaturalPersonSites} private practices nationwide run under a doctor name are intentionally excluded for GDPR privacy${localExcluded !== null ? ` (${localExcluded} in this filtered area)` : ""}; find them in the official state register nrpzs.uzis.cz.`,
+        townNote,
+        "INSTITUTIONS ONLY: this list is shorter than clinics.total_sites in t1d_get_district_care, which also counts private practices.",
         "paediatric=true reflects only standalone NRPZS specialty registration (28 sites nationally, 27 institutional listed here); regional children's centres in the CENDA network (https://www.detskydiabetes.cz) are often registered under general paediatrics or adult diabetology in NRPZS.",
         ...(paediatricOnly
           ? [
-              "Note on excluded_natural_person_sites_local: this aggregate reflects all excluded natural-person diabetology practices in the filtered area across all specialties (not paediatric-only; nationally only 1 of 28 standalone paediatric diabetology sites is a natural-person practice).",
+              "With paediatric_only=true, excluded_natural_person_sites_local counts paediatric practices only (nationally 1 of 28 standalone paediatric sites is a private practice), while excluded_natural_person_sites_national covers all of them.",
             ]
           : []),
         ...(matched.length === 0 && paediatricOnly
@@ -161,11 +201,10 @@ export async function toolFindClinics(
           : []),
         ...(matched.length === 0 && municipality && !paediatricOnly
           ? [
-              `No institutional clinics matched municipality="${clip(municipality)}". Try filtering by district or region instead, or check nrpzs.uzis.cz for private practices.`,
+              `The town exists in this list, but none of its sites fit the other filters. Drop region or district, or check nrpzs.uzis.cz for private practices.`,
             ]
           : []),
         schemaNote("t1d-clinics-sites"),
-        "Statistical open data only: never rank clinics as best/worst and never provide medical diagnosis, insulin dosing advice, or personal clinic recommendations.",
       ].filter(Boolean),
       excluded_natural_person_sites_national: doc.excludedNaturalPersonSites,
       excluded_natural_person_sites_local: localExcluded,

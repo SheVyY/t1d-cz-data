@@ -2,10 +2,21 @@
 import type { StrictAllAgeSnapshot } from "./llms-txt.ts";
 import { resolveSingleRegion } from "./mcp-geo.ts";
 import { MCP_ALLOWED_FILES } from "./mcp-tool-defs.ts";
+import { answerText } from "./mcp-text.ts";
+import {
+  isYearPartPath,
+  latestCompleteYear,
+  MCP_YEAR_SPLIT_TABLES,
+  yearPartPath,
+  type YearSplitHeader,
+} from "./mcp-year-split.ts";
 import { DATA_PORTAL_URL } from "./portal-constants.ts";
 import { DATASET_SCHEMAS } from "./schemas.ts";
 
-export type McpDataLoader = (filename: string) => Promise<unknown>;
+export type McpDataLoader = ((filename: string) => Promise<unknown>) & {
+  /** Set by the Worker: read the largest tables one year at a time (Free plan CPU limit). */
+  readsYearParts?: boolean;
+};
 
 export type McpToolResult = {
   content: Array<{ type: "text"; text: string }>;
@@ -17,6 +28,14 @@ export type McpResourceReadResult = {
   contents: Array<{ uri: string; mimeType: string; text: string }>;
 };
 
+/** A mistake in the call, with a message meant for the caller. Any other error stays internal. */
+export class McpInputError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "McpInputError";
+  }
+}
+
 export const MCP_LICENSE = "CC BY 4.0";
 export const MCP_MAX_STRING_ARG = 200;
 /** Soft structuredContent cap (~22 KB) so no single tool call blows up an LLM context window. */
@@ -27,9 +46,19 @@ export function portalUrl(relPath: string): string {
   return `${DATA_PORTAL_URL}/${relPath.replace(/^\/+/, "")}`;
 }
 
-/** Truncates echoed user input in error messages to prevent response amplification. */
+// Invisible, control and text-direction characters can hide an instruction inside a repeated value,
+// and Markdown signs could turn it into a link or an image in the assistant's window.
+const UNSAFE_ECHO = /[\p{C}\p{Zl}\p{Zp}[\]<>`]+/gu;
+
+/** Repeats the caller's text in a message: short, visible characters only, no Markdown or quotes. */
 export function clip(value: string, max = 64): string {
-  return value.length <= max ? value : `${value.slice(0, max)}...`;
+  const plain = value
+    .slice(0, max * 4)
+    .replace(UNSAFE_ECHO, " ")
+    .replaceAll('"', "'")
+    .replace(/\s+/g, " ")
+    .trim();
+  return plain.length <= max ? plain : `${plain.slice(0, max)}...`;
 }
 
 /** Rejects unexpected tool parameters instead of silently ignoring LLM typos (e.g. year vs from_year). */
@@ -41,8 +70,10 @@ export function assertAllowedKeys(
   const allowedSet = new Set(allowed);
   const unknown = Object.keys(args).filter((k) => !allowedSet.has(k));
   if (unknown.length > 0) {
-    throw new Error(
-      `Unknown parameter(s) for ${toolName}: ${unknown.map((k) => clip(k, 40)).join(", ")}. Allowed parameters: ${allowed.join(", ")}.`
+    const shown = unknown.slice(0, 5).map((k) => clip(k, 40));
+    const more = unknown.length > shown.length ? ` and ${unknown.length - shown.length} more` : "";
+    throw new McpInputError(
+      `Unknown parameter(s) for ${toolName}: ${shown.join(", ")}${more}. Allowed parameters: ${allowed.join(", ")}.`
     );
   }
 }
@@ -50,9 +81,9 @@ export function assertAllowedKeys(
 export function optString(args: Record<string, unknown>, key: string): string | undefined {
   const val = args[key];
   if (val === undefined || val === null) return undefined;
-  if (typeof val !== "string") throw new Error(`Parameter "${key}" must be a string.`);
+  if (typeof val !== "string") throw new McpInputError(`Parameter "${key}" must be a string.`);
   if (val.length > MCP_MAX_STRING_ARG) {
-    throw new Error(
+    throw new McpInputError(
       `Parameter "${key}" exceeds maximum length of ${MCP_MAX_STRING_ARG} characters.`
     );
   }
@@ -70,10 +101,11 @@ export function optVzpCode(args: Record<string, unknown>): string | undefined {
     return undefined;
   }
   const raw = args["vzp_code"];
-  if (typeof raw !== "string") throw new Error(`Parameter "vzp_code" must be a 7-digit string.`);
+  if (typeof raw !== "string")
+    throw new McpInputError(`Parameter "vzp_code" must be a 7-digit string.`);
   const trimmed = raw.trim();
   if (!/^\d{7}$/.test(trimmed)) {
-    throw new Error(
+    throw new McpInputError(
       `Invalid vzp_code "${clip(trimmed, 24)}". Czech VZP codes are 7 digits (e.g. "5020261").`
     );
   }
@@ -89,7 +121,7 @@ export function optInt(
   const val = args[key];
   if (val === undefined || val === null) return undefined;
   if (typeof val !== "number" || !Number.isInteger(val) || val < min || val > max) {
-    throw new Error(`Parameter "${key}" must be an integer between ${min} and ${max}.`);
+    throw new McpInputError(`Parameter "${key}" must be an integer between ${min} and ${max}.`);
   }
   return val;
 }
@@ -97,7 +129,7 @@ export function optInt(
 export function optBool(args: Record<string, unknown>, key: string, fallback: boolean): boolean {
   const val = args[key];
   if (val === undefined || val === null) return fallback;
-  if (typeof val !== "boolean") throw new Error(`Parameter "${key}" must be a boolean.`);
+  if (typeof val !== "boolean") throw new McpInputError(`Parameter "${key}" must be a boolean.`);
   return val;
 }
 
@@ -110,7 +142,9 @@ export function optEnum<T extends string>(
   const raw = optString(args, key);
   if (raw === undefined) return fallback;
   if (!(allowed as readonly string[]).includes(raw)) {
-    throw new Error(`Invalid "${key}": "${clip(raw, 40)}". Allowed values: ${allowed.join(", ")}.`);
+    throw new McpInputError(
+      `Invalid "${key}": "${clip(raw, 40)}". Allowed values: ${allowed.join(", ")}.`
+    );
   }
   return raw as T;
 }
@@ -121,7 +155,7 @@ export function errorResult(message: string): McpToolResult {
 
 export function okResult(summary: string, structured: Record<string, unknown>): McpToolResult {
   return {
-    content: [{ type: "text", text: `${summary}\n${JSON.stringify(structured)}` }],
+    content: [{ type: "text", text: answerText(summary, structured) }],
     structuredContent: structured,
   };
 }
@@ -161,11 +195,49 @@ export function resolveRegionOrError(
 }
 
 /** Enforces the strict processed-JSON allowlist before invoking any storage/HTTP loader. */
+export function isAllowedDataFile(filename: string): boolean {
+  return MCP_ALLOWED_FILES.has(filename) || isYearPartPath(filename);
+}
+
 export async function loadAllowedJson<T>(loader: McpDataLoader, filename: string): Promise<T> {
-  if (!MCP_ALLOWED_FILES.has(filename)) {
+  if (!isAllowedDataFile(filename)) {
     throw new Error(`Disallowed data file requested: "${clip(filename, 60)}".`);
   }
   return (await loader(filename)) as T;
+}
+
+/**
+ * Loads a table, or only one year of it when the loader reads the largest tables in parts.
+ * Without a year it takes the latest complete one if the caller allows it, else it asks for a year.
+ */
+export async function loadTable<T>(
+  loader: McpDataLoader,
+  dataset: string,
+  year: number | undefined,
+  options: { defaultToLatestCompleteYear?: boolean } = {}
+): Promise<T> {
+  if (!loader.readsYearParts || !MCP_YEAR_SPLIT_TABLES.has(dataset)) {
+    return loadAllowedJson<T>(loader, `${dataset}.json`);
+  }
+  const header = await loadAllowedJson<YearSplitHeader>(loader, yearPartPath(dataset, "index"));
+  const years = header.availableYears;
+  const wanted = year ?? (options.defaultToLatestCompleteYear ? latestCompleteYear(header) : year);
+  if (wanted === undefined) {
+    throw new McpInputError(
+      `${dataset} is large, so this server reads it one year at a time. Add a year filter (available years: ${years.join(", ")}).`
+    );
+  }
+  if (!years.includes(wanted)) {
+    throw new McpInputError(
+      `Year ${wanted} is not published in ${dataset} (available years: ${years[0]}-${years.at(-1)}). Do NOT extrapolate, forecast, or invent figures for unpublished years.`
+    );
+  }
+  return loadAllowedJson<T>(loader, yearPartPath(dataset, wanted));
+}
+
+/** Leaves out empty fields of a catalog row. Never for statistics, where null means hidden. */
+export function withoutEmpty(row: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(row).filter(([, v]) => v !== null && v !== ""));
 }
 
 export function schemaNote(datasetName: string): string {
@@ -181,17 +253,19 @@ export function sanitizeSuppressionFlag<T extends Record<string, unknown>>(row: 
 }
 
 export async function loadStrictLatest(
-  loader: McpDataLoader
+  loader: McpDataLoader,
+  sex: "all" | "female" | "male" = "all"
 ): Promise<StrictAllAgeSnapshot | null> {
   const doc = await loadAllowedJson<{
     rows: Array<StrictAllAgeSnapshot & { age_band: string; sex: string }>;
   }>(loader, "t1d-ndr-strict-insulin-only.json");
   const latest = doc.rows
-    .filter((r) => r.age_band === "all" && r.sex === "all")
+    .filter((r) => r.age_band === "all" && r.sex === sex)
     .sort((a, b) => b.year - a.year)[0];
   if (!latest) return null;
   return {
     year: latest.year,
+    sex: latest.sex,
     patients: latest.patients,
     all_dm_patients: latest.all_dm_patients,
     share_of_all_dm_pct: latest.share_of_all_dm_pct,

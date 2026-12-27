@@ -1,5 +1,7 @@
-// Declarative MCP tool definitions, output schemas, read-only annotations, server instructions,
-// and static resources following Anthropic tool-design best practices and MCP 2025-06-18.
+// Declarative MCP tool definitions, read-only annotations and static resources following
+// Anthropic tool-design best practices.
+import { METHODOLOGY_TOPICS } from "./mcp-methodology-topics.ts";
+import { BASE_OUTPUT_PROPS, pagedOutput } from "./mcp-output-shapes.ts";
 import { DATASET_SCHEMAS } from "./schemas.ts";
 
 export type McpToolAnnotations = {
@@ -14,8 +16,8 @@ export type McpToolDefinition = {
   name: string;
   title: string;
   description: string;
-  inputSchema: Record<string, unknown>;
-  outputSchema: Record<string, unknown>;
+  inputSchema: { type: "object" } & Record<string, unknown>;
+  outputSchema: { type: "object" } & Record<string, unknown>;
   annotations: McpToolAnnotations;
 };
 
@@ -64,21 +66,9 @@ const DATASET_COUNT = DATASET_SCHEMAS.length;
 /** Strict filename allowlist derived from DATASET_SCHEMAS (all published tables + summary-metrics). */
 export const MCP_ALLOWED_FILES: ReadonlySet<string> = new Set([
   "summary-metrics.json",
+  "provenance.json",
   ...ALL_DATASET_NAMES.map((name) => `${name}.json`),
 ]);
-
-/** Server-level instructions delivered during MCP initialize so every LLM follows data rules. */
-export const MCP_SERVER_INSTRUCTIONS = [
-  "Read-only access to t1d-cz-data (https://data.sjednickou.cz): Czech open health registers on type 1 diabetes (UZIS CR, VZP CR, SUKL, CZSO; CC BY 4.0).",
-  "0. STRICT ZERO-FABRICATION RULE: Report ONLY numbers explicitly returned by these tools. If a metric, year, subgroup, or cell is missing, suppressed (null), or listed in t1d://data-gaps, state plainly that Czech public registers do not publish it. NEVER estimate, extrapolate, forecast, or fill gaps from memory.",
-  "1. Always state the exact cohort/denominator and reference year. Query the strict all-age T1D therapy-history estimate via t1d_get_trends or t1d://llms.txt; it differs sharply from broad administrative E10 billing, which includes older adults with insulin-treated T2D.",
-  "2. PRIVACY SUPPRESSION (SDC < 5) & NULLS: A null count in an SDC-protected table means suppressed for privacy (primary 1-4 OR complementary/secondary, e.g. when total - count is 1-4 in high-adoption districts). NEVER claim a null means '< 5 patients' or '0'; also distinguish structural nulls (point-billed total_czk, unclosed 2025 NRHOSP, right-censored Y+1). Note: 6 pre-aggregated UZIS NR-04-82/80 pass-through tables retain upstream 1-4 counts.",
-  "3. Never sum unique patients across rows in NRHZS device, insulin, or procedure tables.",
-  "4. Always cite the source_url returned by each tool and credit the primary official Czech register + t1d-cz-data (CC BY 4.0).",
-  "5. When a tool returns isError=true, follow its suggestion instead of treating it as a zero count.",
-  "6. STRICTLY NO MEDICAL OR DOSING ADVICE: Provide statistical register facts and public VZP reimbursement catalog terms only; never give insulin dosing, glycemic targets, diagnosis, or emergency instructions.",
-  "7. NO PRODUCT OR CLINIC RANKING: Never recommend a specific pump, sensor, insulin, insurer, district, or clinic as best.",
-].join("\n");
 
 function readOnlyAnnotations(title: string): McpToolAnnotations {
   return {
@@ -111,53 +101,11 @@ function pageParams(
   };
 }
 
-const BASE_OUTPUT_PROPS = {
-  dataset: { type: "string" },
-  license: { type: "string" },
-  source_url: { type: "string" },
-  data_generated_at: { type: ["string", "null"] },
-  caveats: { type: "array", items: { type: "string" } },
-} as const;
-
-function pagedOutput(
-  itemsKey: string,
-  extraRequired: readonly string[] = [],
-  extraProps: Record<string, unknown> = {}
-): Record<string, unknown> {
-  return {
-    type: "object",
-    required: [
-      "dataset",
-      "license",
-      "source_url",
-      "data_generated_at",
-      "caveats",
-      ...extraRequired,
-      "total_matched",
-      "offset",
-      "returned",
-      "truncated",
-      itemsKey,
-    ],
-    properties: {
-      ...BASE_OUTPUT_PROPS,
-      ...extraProps,
-      total_matched: { type: "integer" },
-      offset: { type: "integer" },
-      returned: { type: "integer" },
-      truncated: { type: "boolean" },
-      next_offset: { type: "integer" },
-      next_hint: { type: "string" },
-      [itemsKey]: { type: "array", items: { type: "object" } },
-    },
-  };
-}
-
 export const MCP_TOOLS: readonly McpToolDefinition[] = [
   {
     name: "t1d_list_datasets",
     title: "List published Czech T1D open datasets",
-    description: `Discover all ${DATASET_COUNT} published tables in t1d-cz-data with row counts, time ranges, SDC mode, and Parquet URLs, and detect documented Czech public-register data gaps (HbA1c/TIR, waiting times, AID algorithms, prevention funds, drug co-pays, international data). Use first when unsure which table covers a question.`,
+    description: `Discover all ${DATASET_COUNT} published tables in t1d-cz-data with row counts, time ranges, SDC mode, and Parquet URLs, and detect documented Czech public-register data gaps (HbA1c/TIR, waiting times, AID algorithms, prevention funds, drug co-pays, international data). The starting point when it is not clear which table covers a question.`,
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -187,6 +135,10 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         "license",
         "source_url",
         "data_generated_at",
+        "official_sources",
+        "cite_as",
+        "purpose",
+        "server_status",
         "caveats",
         "total_matched",
         "datasets",
@@ -207,7 +159,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "t1d_get_trends",
     title: "Get Czech national T1D sensor & pump trends (NDR)",
     description:
-      "Return annual Czech National Diabetes Register (UZIS NR-18-01) trends for CGM/FGM sensors and insulin pumps, optionally split by sex, plus the strict therapy-history all-age T1D estimate (~35k vs. broad administrative E10). Do not call insulin-only register cohorts laboratory-confirmed T1D.",
+      "Return annual Czech National Diabetes Register (UZIS NR-18-01) trends for CGM/FGM sensors and insulin pumps, optionally split by sex, plus the strict all-age T1D estimate from therapy history. Cohorts cover children and youth, everyone on insulin only, and all people with diabetes (all_dm). Insulin-only cohorts are a register proxy, not laboratory-confirmed T1D.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -248,6 +200,10 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         "license",
         "source_url",
         "data_generated_at",
+        "official_sources",
+        "cite_as",
+        "purpose",
+        "server_status",
         "caveats",
         "cohort",
         "sex",
@@ -269,7 +225,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "t1d_get_district_care",
     title: "Get joined Czech district T1D care profile (77 LAU-1 districts)",
     description:
-      "Return a joined per-district bundle combining NDR sensor/pump adoption with 95% Wilson CIs, registered diabetology clinic counts, and out-of-district device prescribing shares. Accepts Czech or English names (e.g. 'Prague', 'Karlovy Vary', 'South Moravia', 'Brno-venkov', 'CZ0643'). Preserve null SDC cells and never rank districts.",
+      "Return a joined per-district bundle combining NDR sensor/pump adoption with 95% Wilson CIs, registered diabetology clinic counts, and out-of-district device prescribing shares. Accepts Czech or English names (e.g. 'Prague', 'Karlovy Vary', 'South Moravia', 'Brno-venkov', 'CZ0643'). A null count is hidden for privacy. Districts are not ranked.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -299,7 +255,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "t1d_search_vzp_devices",
     title: "Search VZP Group 05 Czech diabetes devices & reimbursement",
     description:
-      "Query the official VZP Group 05 reimbursement catalog (pumps, sensors, transmitters, signal codes, strips, meters, pens) sorted with primary devices ahead of consumables and newer generations first. Includes pack_size, unit_reimbursement_czk, and reimbursement_tier2_czk. Informational only; products outside VZP Group 05 (e.g. Omnipod) return total_matched=0.",
+      "Query the official VZP Group 05 reimbursement catalog (pumps, sensors, transmitters, signal codes, strips, meters, pens) sorted with primary devices ahead of consumables and newer generations first. Includes pack_size, unit_reimbursement_czk, and reimbursement_tier2_czk. Informational only; products outside VZP Group 05 (e.g. Omnipod) return total_matched=0. Infusion pumps and sets not used for diabetes stay hidden unless category='non_diabetes_infusion'.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -422,6 +378,9 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
       months_covered: { type: "integer" },
       provisional: { type: "boolean" },
       months_by_year: { type: "object" },
+      matched_packages_total: { type: ["integer", "null"] },
+      packages_by_group: { type: "array", items: { type: "object" } },
+      matched_rows_suppressed: { type: "integer" },
     }),
     annotations: readOnlyAnnotations("Get regional SUKL eRecept dispensing"),
   },
@@ -465,9 +424,56 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     annotations: readOnlyAnnotations("Find institutional Czech diabetology clinics"),
   },
   {
+    name: "t1d_get_methodology",
+    title: "Explain the methodology and original sources",
+    description:
+      "Explain how the figures were made, for readers who need to check or defend them. Pass dataset for one table (what a row means, every column, methodology note, original official files with download date and SHA-256, official methodology PDF), pass topic for one rule, or nothing for all topics with links to the full chapters. Returns explanations and links, no statistics.",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        dataset: {
+          type: "string",
+          enum: [...ALL_DATASET_NAMES],
+          description: "Exact table name from t1d_list_datasets (e.g. 't1d-ndr-trends').",
+        },
+        topic: {
+          type: "string",
+          enum: METHODOLOGY_TOPICS.map((topic) => topic.id),
+          description: "One methodology topic (e.g. 'who_counts_as_type_1').",
+        },
+      },
+    },
+    outputSchema: {
+      type: "object",
+      required: [
+        "dataset",
+        "license",
+        "source_url",
+        "data_generated_at",
+        "official_sources",
+        "cite_as",
+        "purpose",
+        "server_status",
+        "caveats",
+        "topics",
+        "links",
+      ],
+      properties: {
+        ...BASE_OUTPUT_PROPS,
+        topics: { type: "array", items: { type: "object" } },
+        table: { type: "object" },
+        source_files: { type: "array", items: { type: "object" } },
+        how_to_check: { type: "string" },
+        links: { type: "object" },
+      },
+    },
+    annotations: readOnlyAnnotations("Explain the methodology and original sources"),
+  },
+  {
     name: "t1d_query_dataset",
     title: `Query any of the ${DATASET_COUNT} published Czech T1D datasets`,
-    description: `Schema-validated query tool covering all ${DATASET_COUNT} tables in t1d-cz-data (7-insurer spending t1d-devices-by-insurer, DKA hospitalizations t1d-hospitalizations-e10-subcodes, 14-25 transition cohorts, onset age, pediatric age bands, Baqsimi/Fiasp products, CDS networks, specialties). For medical device catalog lookups, prefer t1d_search_vzp_devices; for insulin products, pass year=2025 for the latest full year.`,
+    description: `Schema-validated query tool covering all ${DATASET_COUNT} tables in t1d-cz-data (7-insurer spending t1d-devices-by-insurer, DKA hospitalizations t1d-hospitalizations-e10-subcodes, 14-25 transition cohorts, onset age, pediatric age bands, Baqsimi/Fiasp products, CDS networks, specialties). The device catalog has its own tool, t1d_search_vzp_devices.`,
     inputSchema: {
       type: "object",
       additionalProperties: false,

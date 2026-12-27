@@ -113,11 +113,8 @@ test("parallel audit regressions: Karlovy Vary, VZP clean token search, cgm_sign
   assert.ok(Number(strips.structuredContent?.["total_matched"]) >= 5);
 
   const firstDev = (dex7.structuredContent?.["devices"] as Array<Record<string, unknown>>)[0]!;
-  assert.ok(
-    "pack_size" in firstDev &&
-      "unit_reimbursement_czk" in firstDev &&
-      "reimbursement_tier2_czk" in firstDev
-  );
+  assert.ok("pack_size" in firstDev && "unit_reimbursement_czk" in firstDev);
+  assert.ok(!Object.values(firstDev).includes(null), "empty catalog fields are left out");
 
   // 3. SUKL numeric month sort (1..12), glucagon 2026 provisional + form filter, opaque suppression_flag (no "secondary")
   const insMonths = await executeMcpTool(
@@ -224,8 +221,8 @@ test("parallel audit regressions: Karlovy Vary, VZP clean token search, cgm_sign
     },
     diskLoader
   );
-  assert.equal(zeroWithValidYear.isError, undefined);
-  assert.equal(zeroWithValidYear.structuredContent?.["total_matched"], 0);
+  assert.equal(zeroWithValidYear.isError, true, "an unknown medicine must not read as zero");
+  assert.match(zeroWithValidYear.content[0]!.text, /not a zero count/);
 
   // 5. Catalog search: pojistovny finds t1d-devices-by-insurer, okresy finds districts, OZP != rozpad, EU != neuvedeno
   const poj = await executeMcpTool("t1d_list_datasets", { query: "pojišťovny" }, diskLoader);

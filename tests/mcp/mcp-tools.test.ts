@@ -65,7 +65,7 @@ test("docs/llms.txt matches deterministic generator and carries verified figures
 });
 
 test("MCP tool definitions comply with Anthropic read-only best practices and strict schemas", () => {
-  assert.equal(MCP_TOOLS.length, 8);
+  assert.equal(MCP_TOOLS.length, 9);
   const names = new Set<string>();
   for (const tool of MCP_TOOLS) {
     assert.match(tool.name, /^t1d_[a-z0-9_]+$/);
@@ -88,7 +88,8 @@ test("MCP tool definitions comply with Anthropic read-only best practices and st
     });
   }
   assert.equal(MCP_RESOURCES.length, 4);
-  assert.equal(MCP_ALLOWED_FILES.size, DATASET_SCHEMAS.length + 1);
+  // Two more files: the inventory and the list of official sources.
+  assert.equal(MCP_ALLOWED_FILES.size, DATASET_SCHEMAS.length + 2);
 });
 
 test("t1d_list_datasets filters by section and keyword and rejects unknown params", async () => {
@@ -405,8 +406,8 @@ test("t1d_find_clinics matches region/district names & codes and exposes zero pe
     { municipality: "NeexistujiciObecXYZ" },
     diskLoader
   );
-  assert.equal(none.isError, undefined);
-  assert.equal(none.structuredContent?.["total_matched"], 0);
+  assert.equal(none.isError, true, "an unknown town must not read as a town without care");
+  assert.match(none.content[0]!.text, /nrpzs\.uzis\.cz/);
 
   const p1 = await executeMcpTool(
     "t1d_find_clinics",
@@ -466,7 +467,7 @@ test("MCP error handling guards invalid types, unknown tools, and resources", as
   );
 
   const r1 = await readMcpResource("t1d://methodology-rules", diskLoader);
-  assert.ok(r1.contents[0]!.text.includes("SDC < 5"));
+  assert.ok(r1.contents[0]!.text.includes("hidden for privacy"));
   const r2 = await readMcpResource("t1d://llms.txt", diskLoader);
   assert.equal(
     r2.contents[0]!.text,

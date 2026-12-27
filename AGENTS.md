@@ -34,7 +34,7 @@ pnpm audit:cells       # recomputes every published number in Python and DuckDB 
 pnpm audit:raw         # independent zero-trust recomputation from .local/raw/ (imports zero src/ code) against published JSONs
 pnpm audit:web         # Playwright visual, interactive, 2x PNG export & WCAG 2.1 AA a11y audit across 8 routes x 3 viewports (24 checks) + layout shift (CLS < 0.1 with slow data and fonts, every page x phone/tablet/desktop); `--preset pr` or `--pages/--browsers/--widths/--schemes` run a subset
 pnpm fonts:fit         # after changing docs/fonts/*.woff2: measures the fallback faces from the page text and prints them to paste into docs/styles.css (tests/web/font-fallbacks.test.ts fails until then)
-pnpm mcp:stdio         # local read-only MCP 2025-06-18 STDIO server (Zed, Claude Desktop, Claude Code, Cursor, Gemini CLI)
+pnpm mcp:stdio         # local read-only MCP STDIO server (Zed, Claude Desktop, Claude Code, Cursor, Gemini CLI)
 pnpm mcp:http          # local read-only Streamable HTTP MCP server on http://127.0.0.1:8787/mcp (with Host + Origin DNS-rebinding guard)
 pnpm refresh           # polite fetch -> 52-table SQLite/VZP pipeline -> CSV/JSON/Parquet/Excel/DCAT/SVG + reports (only when ingestion changes)
 ```

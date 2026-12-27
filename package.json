@@ -45,6 +45,8 @@
     "mcp:http": "node scripts/mcp-server.ts --http"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "fastest-levenshtein": "1.0.16",
     "hyparquet-writer": "^0.18.9",
     "read-excel-file": "^9.3.28",
     "undici": "^8.14.1",
