@@ -85,6 +85,7 @@ test("documentation, web UI, skills, and source code contain zero em-dashes, hyp
     "docs/pomucky.html",
     "docs/okresy.html",
     "docs/metodika.html",
+    "docs/mcp.html",
   ]);
 
   const UK_SPELLING_RE =

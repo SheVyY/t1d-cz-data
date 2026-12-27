@@ -43,10 +43,12 @@ const READER_DOCS = [
   "docs/pomucky.html",
   "docs/okresy.html",
   "docs/metodika.html",
+  "docs/mcp.html",
   "docs/en/index.html",
   "docs/en/devices.html",
   "docs/en/districts.html",
   "docs/en/methodology.html",
+  "docs/en/mcp.html",
 ];
 
 test("every legal citation across reader docs is hyperlinked and registered in legal-and-facts.json", async () => {

@@ -27,6 +27,7 @@ import type { BrowserEnv } from "./web-audit/audit-web-snap.ts";
 import { parseAuditOptions, planAudit, siteChecksRun } from "./web-audit/audit-web-options.ts";
 import { runAnchorJumpChecks } from "./web-audit/audit-web-anchors.ts";
 import { runLayoutShiftChecks } from "./web-audit/audit-web-cls.ts";
+import { answerMcpLocally, runMcpChecks } from "./web-audit/audit-web-mcp.ts";
 import { runWave2DeepLinkChecks } from "./web-audit/audit-web-deeplinks.ts";
 import { startStaticServer } from "./web-audit/static-server.ts";
 
@@ -134,6 +135,7 @@ async function auditTargetViewport(
   });
 
   try {
+    if (target.kind === "mcp") await answerMcpLocally(page);
     await page.goto(`${baseUrl}${target.path}`, { waitUntil: "load", timeout: 30000 });
     await waitForTargetReady(page, target, vp, counts, name);
 
@@ -176,6 +178,7 @@ async function auditTargetViewport(
       } else if (vp.interactive === "tablet-desktop") {
         await runDesktopAndTabletChecks(page, target, name, vp.width, counts);
       }
+      if (target.kind === "mcp" && vp.interactive) await runMcpChecks(page, name);
     }
 
     assert.equal(errors.length, 0, `${name}: errors after interactions: ${errors.join("; ")}`);

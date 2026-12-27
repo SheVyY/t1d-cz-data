@@ -25,10 +25,12 @@ const CHECKED_FILES = [
   "docs/pomucky.html",
   "docs/okresy.html",
   "docs/metodika.html",
+  "docs/mcp.html",
   "docs/en/index.html",
   "docs/en/devices.html",
   "docs/en/districts.html",
   "docs/en/methodology.html",
+  "docs/en/mcp.html",
 ];
 
 // Own-repo URLs that only resolve after going public or via GitHub Pages.

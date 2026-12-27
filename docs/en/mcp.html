@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" data-root-prefix="../..">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mcp.data.sjednickou.cz; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>Data for AI Assistants: MCP Server (Beta) · t1d-cz-data</title>
+    <link rel="canonical" href="https://data.sjednickou.cz/docs/en/mcp.html" />
+    <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/mcp.html" />
+    <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/mcp.html" />
+    <link rel="alternate" hreflang="x-default" href="https://data.sjednickou.cz/docs/mcp.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <script src="../theme-init.js"></script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b141a" />
+    <meta
+      name="description"
+      content="An MCP server (beta) that connects Czech open data on type 1 diabetes to Claude, ChatGPT and other assistants. Read-only, no sign-in, with a source in every answer."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:site_name" content="t1d-cz-data" />
+    <meta property="og:title" content="Data for AI Assistants: MCP Server (Beta) · t1d-cz-data" />
+    <meta
+      property="og:description"
+      content="An MCP server (beta) that connects Czech open data on type 1 diabetes to Claude, ChatGPT and other assistants. Read-only, no sign-in, with a source in every answer."
+    />
+    <meta property="og:url" content="https://data.sjednickou.cz/docs/en/mcp.html" />
+    <meta property="og:image" content="https://data.sjednickou.cz/docs/en/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="t1d-cz-data: Data for AI Assistants" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Data for AI Assistants: MCP Server (Beta) · t1d-cz-data" />
+    <meta
+      name="twitter:description"
+      content="An MCP server (beta) that connects Czech open data on type 1 diabetes to Claude, ChatGPT and other assistants. Read-only, no sign-in, with a source in every answer."
+    />
+    <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
+    <meta name="twitter:image:alt" content="t1d-cz-data: Data for AI Assistants" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="module" src="../app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="sr-only" aria-live="polite" id="live-status"></div>
+    <div class="top-bar">
+      <div class="wrap">
+        <nav aria-label="Main navigation">
+          <a class="brand" href="./">t1d-cz-data</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <div class="nav-links nav-primary">
+            <a href="./"
+              ><span class="label-full">Overview &amp; Charts</span
+              ><span class="label-short">Overview</span></a
+            >
+            <a href="./devices.html"
+              ><span class="label-full">Devices &amp; Copays</span
+              ><span class="label-short">Devices</span></a
+            >
+            <a href="./districts.html"
+              ><span class="label-full">District Comparison</span
+              ><span class="label-short">Districts</span></a
+            >
+            <a href="./mcp.html" aria-current="page"
+              ><span class="label-full">Data for AI</span><span class="label-short">For AI</span></a
+            >
+            <a href="./methodology.html"
+              ><span class="label-full">Methodology &amp; Data</span
+              ><span class="label-short">Methodology</span></a
+            >
+          </div>
+          <div class="nav-utils">
+            <a class="nav-lang" href="../mcp.html" lang="cs" hreflang="cs" aria-label="CS, Česky">
+              <svg
+                class="nav-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.25" />
+                <ellipse cx="8" cy="8" rx="2.8" ry="6.25" />
+                <path d="M2 8h12M2.8 5h10.4M2.8 11h10.4" />
+              </svg>
+              <span class="label-full">Česky</span>
+              <span class="label-short">CS</span>
+            </a>
+            <button
+              type="button"
+              class="nav-icon-btn"
+              data-theme-toggle
+              aria-pressed="false"
+              aria-label="Toggle dark or light mode"
+            >
+              <svg
+                class="nav-icon icon-moon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M13.2 10.6A5.6 5.6 0 0 1 5.4 2.8a5.8 5.8 0 1 0 7.8 7.8Z" />
+              </svg>
+              <svg
+                class="nav-icon icon-sun"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                hidden
+              >
+                <circle cx="8" cy="8" r="3" />
+                <path
+                  d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"
+                />
+              </svg>
+            </button>
+            <a
+              class="nav-github"
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Source repository on GitHub"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              <span class="label-full">GitHub</span>
+            </a>
+            <button
+              type="button"
+              class="nav-more-btn"
+              data-mobile-sheet-open
+              aria-haspopup="dialog"
+              aria-controls="mobile-more-sheet"
+              aria-expanded="false"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <circle cx="3.2" cy="8" r="1.25" />
+                <circle cx="8" cy="8" r="1.25" />
+                <circle cx="12.8" cy="8" r="1.25" />
+              </svg>
+              <span>More</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <header class="subpage-header">
+      <div class="wrap">
+        <p class="hero-kicker">
+          <span class="mcp-beta">Beta</span> The server is being tested and refined ·
+          <span id="meta-date">Data snapshot: 2026-12-17</span>
+        </p>
+        <h1>The Data Inside Your AI Assistant</h1>
+        <p class="lead">
+          The MCP server connects these tables to Claude, ChatGPT and other assistants. The
+          assistant no longer has to guess figures from memory: it gets them from Czech registers,
+          with a link to the source.
+        </p>
+        <p class="meta-strip">Read-only · No sign-in · Queries are not stored</p>
+        <nav class="subpage-jump-nav" aria-label="Page sections">
+          <a href="#k-cemu">What it is for</a>
+          <a href="#vyzkouset">Try it</a>
+          <a href="#pripojit">Connect</a>
+          <a href="#nastroje">Tools</a>
+          <a href="#omezeni">Limits and privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section id="k-cemu" aria-labelledby="k-cemu-heading">
+        <h2 id="k-cemu-heading">What it is for, and what it is not</h2>
+        <p class="section-intro">
+          This is not a general chat but a data source for an assistant. It answers only from the
+          tables on this site. When the registers do not hold a figure, it says so, so the assistant
+          does not make one up.
+        </p>
+        <p class="cohort-warning mcp-disclaimer">
+          <strong>Data only, no medical advice.</strong> The server helps you find figures and read
+          them correctly. Discuss treatment, insulin doses, pumps and sensors with your
+          diabetologist. In an emergency in Czechia, call 155 or 112.
+        </p>
+        <div class="mcp-scope-grid">
+          <div>
+            <h3>It answers questions on</h3>
+            <ul>
+              <li>sensors and pumps: how many people have them, by age, region and district</li>
+              <li>devices: reimbursement, copays, limits and their changes in the VZP codebook</li>
+              <li>hospital stays for type 1 diabetes, including ketoacidosis</li>
+              <li>insulin and glucagon dispensed by pharmacies</li>
+              <li>diabetology clinics, including pediatric ones</li>
+              <li>
+                methodology: what a figure means, how it was made and where the original file is
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>It does not answer on</h3>
+            <ul>
+              <li>HbA1c, time in range and waiting times, which public registers do not hold</li>
+              <li>dosing, treatment and the results of a particular person</li>
+              <li>which pump, sensor, clinic or insurer is best</li>
+              <li>copays for insulin and other medicines</li>
+              <li>other diseases and other countries</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="vyzkouset" aria-labelledby="vyzkouset-heading">
+        <h2 id="vyzkouset-heading">See how it works</h2>
+        <p class="section-intro">
+          Choose a question to see the query an assistant sends to the server and what it gets back.
+          No AI runs here: your assistant writes the sentence from these data.
+        </p>
+        <noscript>
+          <p class="cohort-warning">Trying the queries requires JavaScript.</p>
+        </noscript>
+        <div id="mcp-playground" class="mcp-playground">
+          <div class="mcp-rail" data-mcp="rail" role="group" aria-label="Prepared questions"></div>
+          <div class="mcp-main">
+            <p class="mcp-field mcp-picker">
+              <label for="mcp-question">Question</label>
+              <select id="mcp-question" class="filter-select" data-mcp="select"></select>
+            </p>
+            <h3 class="mcp-title" data-mcp="question"></h3>
+            <p class="mcp-note" data-mcp="scope"></p>
+            <p class="mcp-tool" data-mcp="tool"></p>
+            <form class="mcp-fields" data-mcp="form"></form>
+            <p class="mcp-status" data-mcp="status"></p>
+            <div class="mcp-answer" data-mcp="answer"></div>
+            <details class="tech-details">
+              <summary>Exact query and full server response</summary>
+              <div>
+                <p class="mcp-code-head">
+                  Query for a terminal
+                  <button type="button" class="inline-cite-btn" data-copy-from="mcp-request">
+                    Copy
+                  </button>
+                </p>
+                <pre
+                  id="mcp-request"
+                  class="mcp-code"
+                  data-mcp="request"
+                  tabindex="0"
+                  aria-label="Query for a terminal"
+                ></pre>
+                <p class="mcp-code-head">Server response (JSON)</p>
+                <pre
+                  class="mcp-code"
+                  data-mcp="response"
+                  tabindex="0"
+                  aria-label="Server response"
+                ></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="pripojit" aria-labelledby="pripojit-heading">
+        <h2 id="pripojit-heading">Connect your assistant</h2>
+        <p class="section-intro">
+          MCP (Model Context Protocol) is an open way to give an assistant access to data. All it
+          needs is this address:
+        </p>
+        <p class="mcp-address">
+          <code id="mcp-address">https://mcp.data.sjednickou.cz/mcp</code>
+          <button type="button" class="btn-secondary" data-copy-from="mcp-address">
+            Copy address
+          </button>
+        </p>
+        <dl class="mcp-list">
+          <div>
+            <dt>Claude</dt>
+            <dd>
+              Settings, Connectors, Add custom connector, then paste the address.
+              <a
+                href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Claude guide&nbsp;↗</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>Claude Code</dt>
+            <dd>
+              <code id="mcp-claude-code"
+                >claude mcp add --transport http t1d-cz-data
+                https://mcp.data.sjednickou.cz/mcp</code
+              >
+              <button type="button" class="inline-cite-btn" data-copy-from="mcp-claude-code">
+                Copy command
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt>ChatGPT</dt>
+            <dd>
+              Custom servers are added in developer mode; availability depends on your plan.
+              <a
+                href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ChatGPT guide&nbsp;↗</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>Another program</dt>
+            <dd>
+              Streamable HTTP transport, no sign-in and no key. The source code is on
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub&nbsp;↗</a
+              >.
+            </dd>
+          </div>
+        </dl>
+        <p class="section-intro mcp-after-list">
+          Once connected, try: “How many children in Czechia had a sensor in the latest year? Give
+          the source.”
+        </p>
+      </section>
+
+      <section id="nastroje" aria-labelledby="nastroje-heading">
+        <h2 id="nastroje-heading">Server tools</h2>
+        <p class="section-intro">
+          The assistant picks a tool by itself. Every answer includes the official source, the
+          download date and a ready citation.
+        </p>
+        <dl class="mcp-list">
+          <div>
+            <dt>Tables and missing data</dt>
+            <dd>
+              Finds the right table. When the registers do not hold a figure, it says so and offers
+              the closest one. <code>t1d_list_datasets</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Sensor and pump trends in Czechia</dt>
+            <dd>Counts and shares since 2010 by cohort and sex. <code>t1d_get_trends</code></dd>
+          </div>
+          <div>
+            <dt>Care in a district or region</dt>
+            <dd>
+              Share of sensors and pumps with confidence intervals, and the number of clinics.
+              <code>t1d_get_district_care</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Devices, reimbursement and copays</dt>
+            <dd>
+              VZP codebook: prices, limits and prescribing rules.
+              <code>t1d_search_vzp_devices</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Changes in device reimbursement</dt>
+            <dd>
+              What each codebook edition added, removed or changed.
+              <code>t1d_get_vzp_changelog</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Insulin and glucagon dispensing</dt>
+            <dd>
+              Packs dispensed by pharmacies by year, month and product.
+              <code>t1d_get_sukl_dispensing</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Diabetology clinics</dt>
+            <dd>
+              Institutions from the provider register by town, district or region.
+              <code>t1d_find_clinics</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Any table with filters</dt>
+            <dd>
+              Rows of any table, filtered and sorted by column. <code>t1d_query_dataset</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Methodology and origin of figures</dt>
+            <dd>
+              What a figure means, how it was made and which official file it comes from, with a
+              checksum. <code>t1d_get_methodology</code>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="omezeni" aria-labelledby="omezeni-heading">
+        <h2 id="omezeni-heading">Limits and privacy</h2>
+        <ul class="mcp-limits">
+          <li>
+            <strong>Beta:</strong> the server may change or be briefly unavailable. Check a figure
+            against the stated source before you publish it or decide on it.
+          </li>
+          <li>
+            <strong>An assistant can be wrong:</strong> the server sends data and rules for reading
+            them. The assistant writes the sentence.
+          </li>
+          <li>
+            <strong>Hidden values:</strong> small counts are hidden to protect privacy, so an empty
+            field does not mean zero.
+          </li>
+          <li>
+            <strong>Privacy:</strong> the server receives only the query parameters and does not
+            store them. The hosting provider processes your network address, which the server uses
+            to limit queries per minute. Do not enter personal or health details.
+          </li>
+          <li>
+            <strong>Error or idea:</strong> write to
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub Issues&nbsp;↗</a
+            >
+            or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+          </li>
+        </ul>
+        <p class="section-intro mcp-after-list">
+          Calculations are described in the <a href="./methodology.html">methodology</a>, data
+          processing in
+          <a href="./methodology.html#privacy-and-accessibility">privacy and accessibility</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+            <p>
+              Independent open-data publication on Czech type 1 diabetes care with zero commercial
+              sponsorship. Every figure can be recomputed from official ÚZIS ČR, CZSO, VZP ČR, and
+              SÚKL registers.
+            </p>
+            <p class="footer-review-note">
+              Feedback from clinicians and biostatisticians is welcome via
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub Issues&nbsp;↗</a
+              >
+              or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Portal</h3>
+            <ul class="footer-col-list" aria-label="Portal pages">
+              <li><a href="./">Overview &amp; Charts</a></li>
+              <li><a href="./devices.html">Devices &amp; Copays</a></li>
+              <li><a href="./districts.html">District Comparison</a></li>
+              <li><a href="./mcp.html">Data for AI</a></li>
+              <li><a href="./methodology.html">Methodology &amp; Data</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Documentation</h3>
+            <ul class="footer-col-list" aria-label="Documentation and standards">
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Methodology (GitHub)&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Data Card&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.en.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Legal framework&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./methodology.html#glossary">Glossary</a></li>
+              <li>
+                <a href="./methodology.html#privacy-and-accessibility"
+                  >Privacy &amp; accessibility</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Project</h3>
+            <ul class="footer-col-list" aria-label="Citations and related sites">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Cite dataset
+                </button>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >For clinicians&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./methodology.html#press">Press</a></li>
+              <li><a href="../mcp.html" lang="cs" hreflang="cs">Česká verze</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>Sources: ÚZIS ČR, CZSO, VZP ČR, SÚKL · Small-cell suppression &lt;&nbsp;5 SDC</p>
+          <p>
+            Data:
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >CC BY 4.0</a
+            >
+            · Code: MIT · Not medical or reimbursement advice.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <nav class="bottom-nav" data-covers-bottom="true" aria-label="Primary sections">
+      <a href="./">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3.5 15.5h13M5.5 12.5l3.2-3.5 2.8 2.4 4-5.4" />
+        </svg>
+        <span>Overview</span>
+      </a>
+      <a href="./devices.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h12M4 10h12M4 14h12" />
+          <circle cx="7.5" cy="6" r="1.6" fill="var(--page)" />
+          <circle cx="12.5" cy="10" r="1.6" fill="var(--page)" />
+          <circle cx="8.5" cy="14" r="1.6" fill="var(--page)" />
+        </svg>
+        <span>Devices</span>
+      </a>
+      <a href="./districts.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 17s5-4.3 5-8.5a5 5 0 1 0-10 0c0 4.2 5 8.5 5 8.5Z" />
+          <circle cx="10" cy="8.5" r="1.8" />
+        </svg>
+        <span>Districts</span>
+      </a>
+      <a href="./mcp.html" aria-current="page">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 3v4M13 3v4M5.5 7h9v2.5a4.5 4.5 0 0 1-9 0V7ZM10 14v3" />
+        </svg>
+        <span>For AI</span>
+      </a>
+      <a href="./methodology.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5.5 3.5h6l3 3v10h-9v-13Z" />
+          <path d="M11.5 3.5v3h3M7.5 10h5M7.5 13h3.5" />
+        </svg>
+        <span>Data</span>
+      </a>
+    </nav>
+    <a id="back-to-top" class="back-to-top" href="#top" hidden>↑ Top</a>
+  </body>
+</html>

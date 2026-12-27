@@ -444,7 +444,12 @@ test("docs/llms.txt exposes HealthDCAT-AP, per-table CSV/Parquet/JSON URLs, Cita
   const hrefs = new Set(parsedUrls.map((u) => u.href));
   const hosts = new Set(parsedUrls.map((u) => u.host));
   assert.ok(hrefs.has("https://sjednickou.cz/"));
-  assert.deepEqual([...hosts].sort(), ["data.sjednickou.cz", "github.com", "sjednickou.cz"]);
+  assert.deepEqual([...hosts].sort(), [
+    "data.sjednickou.cz",
+    "github.com",
+    "mcp.data.sjednickou.cz",
+    "sjednickou.cz",
+  ]);
   assert.ok(llms.includes("## Citation"));
   assert.ok(llms.includes("https://data.sjednickou.cz/CITATION.cff"));
   assert.ok(llms.includes("@dataset{hozak_t1d_cz_data_"));

@@ -71,10 +71,12 @@ test("all relative internal links in Markdown documentation and docs/index.html 
     "docs/pomucky.html",
     "docs/okresy.html",
     "docs/metodika.html",
+    "docs/mcp.html",
     "docs/en/index.html",
     "docs/en/devices.html",
     "docs/en/districts.html",
     "docs/en/methodology.html",
+    "docs/en/mcp.html",
   ]) {
     const docsHtmlPath = path.join(ROOT, relHtml);
     const html = await readFile(docsHtmlPath, "utf8");
@@ -274,9 +276,11 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
     "docs/pomucky.html",
     "docs/okresy.html",
     "docs/metodika.html",
+    "docs/mcp.html",
     "docs/en/devices.html",
     "docs/en/districts.html",
     "docs/en/methodology.html",
+    "docs/en/mcp.html",
   ]) {
     const subHtml = await readFile(path.join(ROOT, relSub), "utf8");
     const lowerSub = subHtml.toLowerCase();

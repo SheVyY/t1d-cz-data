@@ -1451,6 +1451,9 @@
               ><span class="label-full">District Comparison</span
               ><span class="label-short">Districts</span></a
             >
+            <a href="./mcp.html"
+              ><span class="label-full">Data for AI</span><span class="label-short">For AI</span></a
+            >
             <a href="./methodology.html" aria-current="page"
               ><span class="label-full">Methodology &amp; Data</span
               ><span class="label-short">Methodology</span></a
@@ -2508,6 +2511,11 @@ ORDER BY age;</code></pre>
                     storage is written on passive page loads.
                   </li>
                   <li>
+                    <strong>Data for AI page:</strong> when opened, and with every query, it sends a
+                    request to <code>mcp.data.sjednickou.cz</code>. We do not store queries. The IP
+                    address is used only for a short-term limit on the number of requests.
+                  </li>
+                  <li>
                     <strong>Data-subject rights:</strong> send Art. 15–21 GDPR inquiries to
                     <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>; Czech supervisory
                     authority is the Office for Personal Data Protection (<code>uoou.gov.cz</code>).
@@ -2532,7 +2540,7 @@ ORDER BY age;</code></pre>
                     SVG fallbacks beneath every chart).
                   </li>
                   <li>
-                    <strong>Testing &amp; limitations:</strong> all 8 routes pass automated Chromium
+                    <strong>Testing &amp; limitations:</strong> all pages pass automated Chromium
                     and WebKit audits (<code>320–1440 px</code>, light and dark modes). Manual
                     VoiceOver and NVDA screen-reader walkthroughs are not yet complete; every chart
                     provides direct CSV, Parquet, and Excel downloads for full tabular access.
@@ -2582,6 +2590,7 @@ ORDER BY age;</code></pre>
               <li><a href="./">Overview &amp; Charts</a></li>
               <li><a href="./devices.html">Devices &amp; Copays</a></li>
               <li><a href="./districts.html">District Comparison</a></li>
+              <li><a href="./mcp.html">Data for AI</a></li>
               <li><a href="./methodology.html">Methodology &amp; Data</a></li>
             </ul>
           </div>
@@ -2701,6 +2710,21 @@ ORDER BY age;</code></pre>
           <circle cx="10" cy="8.5" r="1.8" />
         </svg>
         <span>Districts</span>
+      </a>
+      <a href="./mcp.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 3v4M13 3v4M5.5 7h9v2.5a4.5 4.5 0 0 1-9 0V7ZM10 14v3" />
+        </svg>
+        <span>For AI</span>
       </a>
       <a href="./methodology.html" aria-current="page">
         <svg

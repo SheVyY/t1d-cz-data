@@ -3,6 +3,7 @@
 // Pages come from docs/ itself, so a new page is checked without editing this file.
 import assert from "node:assert/strict";
 import { listDocsHtml } from "../../src/meta-date-sync.ts";
+import { answerMcpLocally, type AuditRoute } from "./audit-web-mcp.ts";
 import type { AuditBrowserType, AuditPage } from "./audit-web-snap.ts";
 
 const CLS_LIMIT = 0.1;
@@ -19,7 +20,7 @@ const VIEWPORTS = [
   { label: "1350x940", width: 1350, height: 940, hasTouch: false, isMobile: false },
 ];
 
-type Route = { request: () => { url: () => string }; continue: () => Promise<void> };
+type Route = AuditRoute & { continue: () => Promise<void> };
 type ClsContext = {
   route: (pattern: string, handler: (route: Route) => Promise<void>) => Promise<void>;
   on: (event: "requestfinished" | "requestfailed", listener: (request: unknown) => void) => void;
@@ -130,6 +131,7 @@ async function checkEveryPage(
       })) as unknown as ClsContext;
       try {
         const traffic = await hold(ctx);
+        await answerMcpLocally(ctx);
         await ctx.addInitScript({ content: OBSERVE });
         const page = await ctx.newPage();
         await page.goto(`${baseUrl}/${file}`, { waitUntil: "load", timeout: 30000 });

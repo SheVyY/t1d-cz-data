@@ -71,12 +71,13 @@ test("published metadata (Schema.org JSON-LD, sitemap, CITATION.cff, .zenodo.jso
       "https://data.sjednickou.cz/docs/metodika.html",
       "https://data.sjednickou.cz/docs/en/methodology.html",
     ],
+    ["https://data.sjednickou.cz/docs/mcp.html", "https://data.sjednickou.cz/docs/en/mcp.html"],
   ];
   const urlBlocks = [...sitemapRaw.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]!);
   assert.equal(
     urlBlocks.length,
     routePairs.length * 2,
-    "docs/sitemap.xml must contain 8 URL blocks"
+    "docs/sitemap.xml must contain one URL block per page and language"
   );
   for (const [csUrl, enUrl] of routePairs) {
     for (const locUrl of [csUrl, enUrl]) {

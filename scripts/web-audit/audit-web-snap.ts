@@ -1,9 +1,10 @@
 // Shared browser types and DOM snapshot evaluator for scripts/audit-web.ts (#33).
+import type { AuditRoute } from "./audit-web-mcp.ts";
 
 export type PageTarget = {
   label: string;
   lang: "cs" | "en";
-  kind: "charts" | "devices" | "districts" | "methodology";
+  kind: "charts" | "devices" | "districts" | "methodology" | "mcp";
   path: string;
 };
 
@@ -63,6 +64,7 @@ export type BrowserEnv = {
 
 export type AuditPage = {
   on: (event: string, fn: (arg: unknown) => void) => void;
+  route: (pattern: string, handler: (route: AuditRoute) => Promise<void>) => Promise<void>;
   goto: (url: string, opts: { waitUntil: string; timeout?: number }) => Promise<void>;
   waitForFunction: <A = undefined>(
     fn: (arg: A) => unknown,
@@ -302,6 +304,9 @@ export function collectAuditSnap(page: AuditPage): Promise<AuditSnap> {
       ".chart-actions a",
       ".chart-actions button",
       ".finding-jump",
+      ".mcp-question",
+      ".mcp-playground .filter-select",
+      ".mcp-playground .filter-input",
     ].join(", ");
     const smallTouchTargets = [];
     for (const el of document.querySelectorAll(primarySel)) {

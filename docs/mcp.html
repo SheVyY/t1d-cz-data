@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mcp.data.sjednickou.cz; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>Data pro AI asistenty: MCP server (beta) · t1d-cz-data</title>
+    <link rel="canonical" href="https://data.sjednickou.cz/docs/mcp.html" />
+    <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/mcp.html" />
+    <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/mcp.html" />
+    <link rel="alternate" hreflang="x-default" href="https://data.sjednickou.cz/docs/mcp.html" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script src="./theme-init.js"></script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b141a" />
+    <meta
+      name="description"
+      content="MCP server (beta) připojí česká otevřená data o diabetu 1. typu ke Claude, ChatGPT a dalším asistentům. Jen pro čtení, bez přihlášení, se zdrojem u každé odpovědi."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="t1d-cz-data" />
+    <meta property="og:title" content="Data pro AI asistenty: MCP server (beta) · t1d-cz-data" />
+    <meta
+      property="og:description"
+      content="MCP server (beta) připojí česká otevřená data o diabetu 1. typu ke Claude, ChatGPT a dalším asistentům. Jen pro čtení, bez přihlášení, se zdrojem u každé odpovědi."
+    />
+    <meta property="og:url" content="https://data.sjednickou.cz/docs/mcp.html" />
+    <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="t1d-cz-data: Data pro AI asistenty" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Data pro AI asistenty: MCP server (beta) · t1d-cz-data" />
+    <meta
+      name="twitter:description"
+      content="MCP server (beta) připojí česká otevřená data o diabetu 1. typu ke Claude, ChatGPT a dalším asistentům. Jen pro čtení, bez přihlášení, se zdrojem u každé odpovědi."
+    />
+    <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
+    <meta name="twitter:image:alt" content="t1d-cz-data: Data pro AI asistenty" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Přeskočit na hlavní obsah</a>
+    <div class="sr-only" aria-live="polite" id="live-status"></div>
+    <div class="top-bar">
+      <div class="wrap">
+        <nav aria-label="Hlavní navigace">
+          <a class="brand" href="./">t1d-cz-data</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <div class="nav-links nav-primary">
+            <a href="./"
+              ><span class="label-full">Přehled a grafy</span
+              ><span class="label-short">Přehled</span></a
+            >
+            <a href="./pomucky.html"
+              ><span class="label-full">Pomůcky a doplatky</span
+              ><span class="label-short">Pomůcky</span></a
+            >
+            <a href="./okresy.html"
+              ><span class="label-full">Srovnání okresů</span
+              ><span class="label-short">Okresy</span></a
+            >
+            <a href="./mcp.html" aria-current="page"
+              ><span class="label-full">Data pro AI</span><span class="label-short">Pro AI</span></a
+            >
+            <a href="./metodika.html"
+              ><span class="label-full">Metodika a data</span
+              ><span class="label-short">Metodika</span></a
+            >
+          </div>
+          <div class="nav-utils">
+            <a
+              class="nav-lang"
+              href="./en/mcp.html"
+              lang="en"
+              hreflang="en"
+              aria-label="EN, English"
+            >
+              <svg
+                class="nav-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6.25" />
+                <ellipse cx="8" cy="8" rx="2.8" ry="6.25" />
+                <path d="M2 8h12M2.8 5h10.4M2.8 11h10.4" />
+              </svg>
+              <span class="label-full">English</span>
+              <span class="label-short">EN</span>
+            </a>
+            <button
+              type="button"
+              class="nav-icon-btn"
+              data-theme-toggle
+              aria-pressed="false"
+              aria-label="Přepnout tmavý / světlý režim"
+            >
+              <svg
+                class="nav-icon icon-moon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M13.2 10.6A5.6 5.6 0 0 1 5.4 2.8a5.8 5.8 0 1 0 7.8 7.8Z" />
+              </svg>
+              <svg
+                class="nav-icon icon-sun"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                hidden
+              >
+                <circle cx="8" cy="8" r="3" />
+                <path
+                  d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"
+                />
+              </svg>
+            </button>
+            <a
+              class="nav-github"
+              href="https://github.com/SheVyY/t1d-cz-data"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub: zdrojový repozitář"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              <span class="label-full">GitHub</span>
+            </a>
+            <button
+              type="button"
+              class="nav-more-btn"
+              data-mobile-sheet-open
+              aria-haspopup="dialog"
+              aria-controls="mobile-more-sheet"
+              aria-expanded="false"
+            >
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <circle cx="3.2" cy="8" r="1.25" />
+                <circle cx="8" cy="8" r="1.25" />
+                <circle cx="12.8" cy="8" r="1.25" />
+              </svg>
+              <span>Více</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <header class="subpage-header">
+      <div class="wrap">
+        <p class="hero-kicker">
+          <span class="mcp-beta">Beta</span> Server průběžně testujeme a zpřesňujeme ·
+          <span id="meta-date">Data k: 2026-12-17</span>
+        </p>
+        <h1>Data přímo v AI asistentovi</h1>
+        <p class="lead">
+          MCP server připojí tyto tabulky ke Claude, ChatGPT a dalším asistentům. Asistent pak
+          nemusí čísla odhadovat z paměti: dostane je z českých registrů i s odkazem na zdroj.
+        </p>
+        <p class="meta-strip">Jen pro čtení · Bez přihlášení · Dotazy neukládáme</p>
+        <nav class="subpage-jump-nav" aria-label="Sekce stránky">
+          <a href="#k-cemu">K čemu je</a>
+          <a href="#vyzkouset">Vyzkoušet</a>
+          <a href="#pripojit">Připojit</a>
+          <a href="#nastroje">Nástroje</a>
+          <a href="#omezeni">Omezení a soukromí</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section id="k-cemu" aria-labelledby="k-cemu-heading">
+        <h2 id="k-cemu-heading">K čemu je a k čemu ne</h2>
+        <p class="section-intro">
+          Není to obecný chat, ale zdroj dat pro asistenta. Odpovídá jen z tabulek tohoto webu. Když
+          údaj v registrech není, napíše to, aby si ho asistent nedomýšlel.
+        </p>
+        <p class="cohort-warning mcp-disclaimer">
+          <strong>Jen data, žádné lékařské rady.</strong> Server pomáhá čísla najít a správně číst.
+          Léčbu, dávky inzulinu, pumpu i senzor řešte se svým diabetologem. V&nbsp;nouzi volejte 155
+          nebo 112.
+        </p>
+        <div class="mcp-scope-grid">
+          <div>
+            <h3>Odpoví na</h3>
+            <ul>
+              <li>senzory a pumpy: kolik lidí je má, podle věku, kraje a okresu</li>
+              <li>pomůcky: úhrady, doplatky, limity a jejich změny v číselníku VZP</li>
+              <li>hospitalizace pro diabetes 1. typu včetně ketoacidózy</li>
+              <li>výdej inzulinu a glukagonu v lékárnách</li>
+              <li>diabetologická pracoviště, i dětská</li>
+              <li>metodiku: co číslo znamená, jak vzniklo a kde je původní soubor</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Neodpoví na</h3>
+            <ul>
+              <li>HbA1c, čas v cílovém rozmezí a čekací doby, ve veřejných registrech nejsou</li>
+              <li>dávkování, léčbu a výsledky konkrétního člověka</li>
+              <li>která pumpa, senzor, pracoviště nebo pojišťovna je nejlepší</li>
+              <li>doplatky na inzulin a jiné léky</li>
+              <li>jiné nemoci a jiné země</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="vyzkouset" aria-labelledby="vyzkouset-heading">
+        <h2 id="vyzkouset-heading">Vyzkoušejte, jak pracuje</h2>
+        <p class="section-intro">
+          Vyberte otázku a uvidíte, jaký dotaz asistent serveru pošle a co dostane zpět. Žádná AI tu
+          neběží: větu z těchto dat skládá až váš asistent.
+        </p>
+        <noscript>
+          <p class="cohort-warning">Zkoušení dotazů potřebuje zapnutý JavaScript.</p>
+        </noscript>
+        <div id="mcp-playground" class="mcp-playground">
+          <div class="mcp-rail" data-mcp="rail" role="group" aria-label="Připravené otázky"></div>
+          <div class="mcp-main">
+            <p class="mcp-field mcp-picker">
+              <label for="mcp-question">Otázka</label>
+              <select id="mcp-question" class="filter-select" data-mcp="select"></select>
+            </p>
+            <h3 class="mcp-title" data-mcp="question"></h3>
+            <p class="mcp-note" data-mcp="scope"></p>
+            <p class="mcp-tool" data-mcp="tool"></p>
+            <form class="mcp-fields" data-mcp="form"></form>
+            <p class="mcp-status" data-mcp="status"></p>
+            <div class="mcp-answer" data-mcp="answer"></div>
+            <details class="tech-details">
+              <summary>Přesný dotaz a celá odpověď serveru</summary>
+              <div>
+                <p class="mcp-code-head">
+                  Dotaz pro terminál
+                  <button type="button" class="inline-cite-btn" data-copy-from="mcp-request">
+                    Kopírovat
+                  </button>
+                </p>
+                <pre
+                  id="mcp-request"
+                  class="mcp-code"
+                  data-mcp="request"
+                  tabindex="0"
+                  aria-label="Dotaz pro terminál"
+                ></pre>
+                <p class="mcp-code-head">Odpověď serveru (JSON)</p>
+                <pre
+                  class="mcp-code"
+                  data-mcp="response"
+                  tabindex="0"
+                  aria-label="Odpověď serveru"
+                ></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="pripojit" aria-labelledby="pripojit-heading">
+        <h2 id="pripojit-heading">Připojení k asistentovi</h2>
+        <p class="section-intro">
+          MCP (Model Context Protocol) je otevřený způsob, jak asistentovi zpřístupnit data. Stačí
+          mu dát tuto adresu:
+        </p>
+        <p class="mcp-address">
+          <code id="mcp-address">https://mcp.data.sjednickou.cz/mcp</code>
+          <button type="button" class="btn-secondary" data-copy-from="mcp-address">
+            Kopírovat adresu
+          </button>
+        </p>
+        <dl class="mcp-list">
+          <div>
+            <dt>Claude</dt>
+            <dd>
+              Nastavení, Connectors, Add custom connector a vložit adresu.
+              <a
+                href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Návod Claude&nbsp;↗</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>Claude Code</dt>
+            <dd>
+              <code id="mcp-claude-code"
+                >claude mcp add --transport http t1d-cz-data
+                https://mcp.data.sjednickou.cz/mcp</code
+              >
+              <button type="button" class="inline-cite-btn" data-copy-from="mcp-claude-code">
+                Kopírovat příkaz
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt>ChatGPT</dt>
+            <dd>
+              Vlastní server se přidává ve vývojářském režimu, dostupnost závisí na tarifu.
+              <a
+                href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Návod ChatGPT&nbsp;↗</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>Jiný program</dt>
+            <dd>
+              Přenos Streamable HTTP, bez přihlášení a bez klíče. Zdrojový kód je na
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHubu&nbsp;↗</a
+              >.
+            </dd>
+          </div>
+        </dl>
+        <p class="section-intro mcp-after-list">
+          Po připojení zkuste: „Kolik dětí v Česku mělo v posledním roce senzor? Uveď zdroj.“
+        </p>
+      </section>
+
+      <section id="nastroje" aria-labelledby="nastroje-heading">
+        <h2 id="nastroje-heading">Nástroje serveru</h2>
+        <p class="section-intro">
+          Asistent si nástroj vybírá sám podle otázky. Každá odpověď obsahuje úřední zdroj, datum
+          stažení a hotovou citaci.
+        </p>
+        <dl class="mcp-list">
+          <div>
+            <dt>Seznam tabulek a chybějících dat</dt>
+            <dd>
+              Najde vhodnou tabulku. Když údaj v registrech není, řekne to a nabídne nejbližší
+              dostupný. <code>t1d_list_datasets</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Vývoj senzorů a pump v Česku</dt>
+            <dd>
+              Počty a podíly od roku 2010 podle skupiny a pohlaví. <code>t1d_get_trends</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Péče v okrese nebo kraji</dt>
+            <dd>
+              Podíl senzorů a pump s intervalem spolehlivosti a počet ambulancí.
+              <code>t1d_get_district_care</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Pomůcky, úhrady a doplatky</dt>
+            <dd>
+              Číselník VZP: ceny, limity, podmínky předpisu. <code>t1d_search_vzp_devices</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Změny v úhradách pomůcek</dt>
+            <dd>
+              Co ve vydáních číselníku přibylo, zmizelo nebo se změnilo.
+              <code>t1d_get_vzp_changelog</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Výdej inzulinu a glukagonu</dt>
+            <dd>
+              Balení vydaná v lékárnách podle roku, měsíce a přípravku.
+              <code>t1d_get_sukl_dispensing</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Diabetologická pracoviště</dt>
+            <dd>
+              Instituce z registru poskytovatelů podle obce, okresu nebo kraje.
+              <code>t1d_find_clinics</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Kterákoli tabulka s filtry</dt>
+            <dd>
+              Řádky libovolné tabulky, filtrování a řazení podle sloupců.
+              <code>t1d_query_dataset</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Metodika a původ čísel</dt>
+            <dd>
+              Co číslo znamená, jak vzniklo a z jakého úředního souboru, s kontrolním součtem.
+              <code>t1d_get_methodology</code>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="omezeni" aria-labelledby="omezeni-heading">
+        <h2 id="omezeni-heading">Omezení a soukromí</h2>
+        <ul class="mcp-limits">
+          <li>
+            <strong>Beta:</strong> server se může změnit nebo být krátce nedostupný. Číslo před
+            zveřejněním nebo rozhodnutím ověřte v uvedeném zdroji.
+          </li>
+          <li>
+            <strong>Asistent se může splést:</strong> server posílá data a pravidla, jak je číst.
+            Větu z nich píše asistent.
+          </li>
+          <li>
+            <strong>Skryté hodnoty:</strong> malé počty jsou skryté kvůli soukromí. Prázdné pole
+            proto neznamená nulu.
+          </li>
+          <li>
+            <strong>Soukromí:</strong> server dostane jen parametry dotazu a neukládá je. Síťovou
+            adresu zpracuje poskytovatel hostingu, server podle ní omezuje počet dotazů za minutu.
+            Osobní ani zdravotní údaje do dotazů nepište.
+          </li>
+          <li>
+            <strong>Chyba nebo nápad:</strong> napište do
+            <a
+              href="https://github.com/SheVyY/t1d-cz-data/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub Issues&nbsp;↗</a
+            >
+            nebo na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+          </li>
+        </ul>
+        <p class="section-intro mcp-after-list">
+          Postup výpočtů popisuje <a href="./metodika.html">metodika</a>, zpracování údajů
+          <a href="./metodika.html#soukromi-a-pristupnost">soukromí a přístupnost</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
+            <p>
+              Nezávislá otevřená analýza péče o diabetes 1. typu v ČR bez komerčního sponzorství.
+              Každé číslo lze reprodukovat ze zdrojových sad ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
+            </p>
+            <p class="footer-review-note">
+              Připomínky lékařů a statistiků přijímáme přes
+              <a
+                href="https://github.com/SheVyY/t1d-cz-data/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub Issues&nbsp;↗</a
+              >
+              nebo na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Portál</h3>
+            <ul class="footer-col-list" aria-label="Stránky portálu">
+              <li><a href="./">Přehled a grafy</a></li>
+              <li><a href="./pomucky.html">Pomůcky a doplatky</a></li>
+              <li><a href="./okresy.html">Srovnání okresů</a></li>
+              <li><a href="./mcp.html">Data pro AI</a></li>
+              <li><a href="./metodika.html">Metodika a data</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Dokumentace</h3>
+            <ul class="footer-col-list" aria-label="Dokumentace a standardy">
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Metodika (GitHub)&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Datová karta&nbsp;↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Právní rámec&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
+              <li>
+                <a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Projekt</h3>
+            <ul class="footer-col-list" aria-label="Citace a související odkazy">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Citovat data
+                </button>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Pro lékaře&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./metodika.html#pro-media">Pro média</a></li>
+              <li><a href="./en/mcp.html" lang="en" hreflang="en">English version</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>Zdroje: ÚZIS ČR, ČSÚ, VZP ČR, SÚKL · Ochrana malých buněk &lt;&nbsp;5 SDC</p>
+          <p>
+            Data:
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/deed.cs"
+              target="_blank"
+              rel="noopener noreferrer"
+              >CC BY 4.0</a
+            >
+            · Kód: MIT · Nenahrazuje lékařskou ani právní radu.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <nav class="bottom-nav" data-covers-bottom="true" aria-label="Hlavní sekce">
+      <a href="./">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3.5 15.5h13M5.5 12.5l3.2-3.5 2.8 2.4 4-5.4" />
+        </svg>
+        <span>Přehled</span>
+      </a>
+      <a href="./pomucky.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h12M4 10h12M4 14h12" />
+          <circle cx="7.5" cy="6" r="1.6" fill="var(--page)" />
+          <circle cx="12.5" cy="10" r="1.6" fill="var(--page)" />
+          <circle cx="8.5" cy="14" r="1.6" fill="var(--page)" />
+        </svg>
+        <span>Pomůcky</span>
+      </a>
+      <a href="./okresy.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 17s5-4.3 5-8.5a5 5 0 1 0-10 0c0 4.2 5 8.5 5 8.5Z" />
+          <circle cx="10" cy="8.5" r="1.8" />
+        </svg>
+        <span>Okresy</span>
+      </a>
+      <a href="./mcp.html" aria-current="page">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 3v4M13 3v4M5.5 7h9v2.5a4.5 4.5 0 0 1-9 0V7ZM10 14v3" />
+        </svg>
+        <span>Pro AI</span>
+      </a>
+      <a href="./metodika.html">
+        <svg
+          class="bottom-nav-icon"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5.5 3.5h6l3 3v10h-9v-13Z" />
+          <path d="M11.5 3.5v3h3M7.5 10h5M7.5 13h3.5" />
+        </svg>
+        <span>Data</span>
+      </a>
+    </nav>
+    <a id="back-to-top" class="back-to-top" href="#top" hidden>↑ Nahoru</a>
+  </body>
+</html>

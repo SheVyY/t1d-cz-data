@@ -10,10 +10,12 @@ export const AUDIT_TARGETS: PageTarget[] = [
   { label: "cs/pomucky", lang: "cs", kind: "devices", path: "/docs/pomucky.html" },
   { label: "cs/okresy", lang: "cs", kind: "districts", path: "/docs/okresy.html" },
   { label: "cs/metodika", lang: "cs", kind: "methodology", path: "/docs/metodika.html" },
+  { label: "cs/mcp", lang: "cs", kind: "mcp", path: "/docs/mcp.html" },
   { label: "en/index", lang: "en", kind: "charts", path: "/docs/en/index.html" },
   { label: "en/devices", lang: "en", kind: "devices", path: "/docs/en/devices.html" },
   { label: "en/districts", lang: "en", kind: "districts", path: "/docs/en/districts.html" },
   { label: "en/methodology", lang: "en", kind: "methodology", path: "/docs/en/methodology.html" },
+  { label: "en/mcp", lang: "en", kind: "mcp", path: "/docs/en/mcp.html" },
 ];
 
 export interface DarkCase {
