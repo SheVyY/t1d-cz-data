@@ -3,11 +3,20 @@
 import path from "node:path";
 import { loadOptionalSource } from "./raw-files.ts";
 import { buildAtcIndex, loadDlp, unmatchedLookalikes } from "./sukl-dlp.ts";
-import { buildSuklDispensingTables, type SuklDispensingResult } from "./sukl-dispensing-sdc.ts";
+import type { CsuAreaPop } from "./csu-population.ts";
+import {
+  buildSuklDispensingTables,
+  type GlucagonDispensingRow,
+  type InsulinDispensingRow,
+  type SuklDispensingResult,
+} from "./sukl-dispensing-sdc.ts";
 import { aggregateEreceptFile, emptyAggregate } from "./sukl-erecept.ts";
+import { withPopulation, type WithPopulation } from "./sukl-population.ts";
 import { SUKL_DLP_ID } from "./sukl-sources.ts";
 
-export type SuklBuild = SuklDispensingResult & {
+export type SuklBuild = Pick<SuklDispensingResult, "hidden"> & {
+  insulin: WithPopulation<InsulinDispensingRow>[];
+  glucagon: WithPopulation<GlucagonDispensingRow>[];
   rowsScanned: number;
   relevantRows: number;
   negativeRows: number;
@@ -46,6 +55,7 @@ export function suklYearFiles(rawDir: string, manifestKeys: readonly string[]): 
 export async function buildSukl(
   rawDir: string,
   manifestKeys: readonly string[],
+  population: ReadonlyMap<string, CsuAreaPop>,
   log: (message: string) => void = console.log
 ): Promise<SuklBuild> {
   const files = suklYearFiles(rawDir, manifestKeys);
@@ -69,7 +79,9 @@ export async function buildSukl(
   }
   const years = [...agg.monthsByYear.keys()].sort((a, b) => a - b);
   return {
-    ...tables,
+    hidden: tables.hidden,
+    insulin: withPopulation(tables.insulin, population),
+    glucagon: withPopulation(tables.glucagon, population),
     rowsScanned: agg.rowsScanned,
     relevantRows: agg.relevantRows,
     negativeRows: agg.negativeRows,
@@ -84,12 +96,13 @@ export async function buildSukl(
 /** Optional like the other sources: without the SÚKL zips the two tables stay empty. */
 export async function loadSukl(
   rawDir: string,
-  manifestKeys: readonly string[]
+  manifestKeys: readonly string[],
+  population: ReadonlyMap<string, CsuAreaPop>
 ): Promise<SuklBuild> {
   const sukl = await loadOptionalSource(
     path.join(rawDir, `${SUKL_DLP_ID}.zip`),
     "SÚKL",
-    () => buildSukl(rawDir, manifestKeys),
+    () => buildSukl(rawDir, manifestKeys, population),
     EMPTY_SUKL
   );
   if (sukl.rowsScanned > 0) {

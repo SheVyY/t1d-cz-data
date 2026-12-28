@@ -6,8 +6,8 @@
     "excelOverviewSheets": 20,
     "excelOverviewKb": 284,
     "excelFullSheets": 55,
-    "chartsCount": 33,
-    "svgCount": 66,
+    "chartsCount": 35,
+    "svgCount": 70,
     "sha256FilesCount": 275,
     "uzisOpenDatasets": 16,
     "uzisRegisters": 5,
@@ -873,7 +873,8 @@
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "sukl-erecept-vydej",
-        "sukl-dlp"
+        "sukl-dlp",
+        "csu-oby02d"
       ]
     },
     {
@@ -889,7 +890,8 @@
       "sdcModeCs": "Vlastní agregace (< 5 SDC)",
       "sourceIds": [
         "sukl-erecept-vydej",
-        "sukl-dlp"
+        "sukl-dlp",
+        "csu-oby02d"
       ]
     }
   ]

@@ -2,6 +2,7 @@
   "generatedAt": "2026-12-17T14:55:39.000Z",
   "source": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
   "sources": [
+    "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2018.zip",
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2019.zip",
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2020.zip",
@@ -13,7 +14,7 @@
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
     "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
   ],
-  "note": "Glukagon (ATC H04AA) podle kraje, roku a formy; months_covered ukazuje neúplný rok. Zdroj: SÚKL, otevřená data eRecept a číselník DLP. Počet vydaných balení, ne počet lidí. Součty 1 až 4 balení jsou skryté, včetně doplňkové ochrany.",
+  "note": "Glukagon (ATC H04AA) podle kraje, roku a formy; months_covered ukazuje neúplný rok. Zdroj: SÚKL, otevřená data eRecept a číselník DLP. Počet vydaných balení, ne počet lidí. Součty 1 až 4 balení jsou skryté, včetně doplňkové ochrany. Počet obyvatel (pop_total): ČSÚ OBY02D, střední stav k 1. 7. stejného roku.",
   "monthsByYear": {
     "2018": 12,
     "2019": 12,
@@ -33,7 +34,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 5001,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10626430
     },
     {
       "year": 2018,
@@ -42,7 +44,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1205,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1301135
     },
     {
       "year": 2018,
@@ -51,7 +54,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 336,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1360998
     },
     {
       "year": 2018,
@@ -60,7 +64,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 190,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 640909
     },
     {
       "year": 2018,
@@ -69,7 +74,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 292,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 582601
     },
     {
       "year": 2018,
@@ -78,7 +84,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 42,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 295285
     },
     {
       "year": 2018,
@@ -87,7 +94,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 273,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 820580
     },
     {
       "year": 2018,
@@ -96,7 +104,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 102,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 441608
     },
     {
       "year": 2018,
@@ -105,7 +114,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 342,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 550688
     },
     {
       "year": 2018,
@@ -114,7 +124,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 238,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 519125
     },
     {
       "year": 2018,
@@ -123,7 +134,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 179,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 509019
     },
     {
       "year": 2018,
@@ -132,7 +144,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 675,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1184729
     },
     {
       "year": 2018,
@@ -141,7 +154,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 333,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 632547
     },
     {
       "year": 2018,
@@ -150,7 +164,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 315,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 582860
     },
     {
       "year": 2018,
@@ -159,7 +174,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 479,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1204346
     },
     {
       "year": 2019,
@@ -168,7 +184,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 6506,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10669324
     },
     {
       "year": 2019,
@@ -177,7 +194,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1739,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1315311
     },
     {
       "year": 2019,
@@ -186,7 +204,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 376,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1377505
     },
     {
       "year": 2019,
@@ -195,7 +214,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 256,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 643145
     },
     {
       "year": 2019,
@@ -204,7 +224,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 276,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 587531
     },
     {
       "year": 2019,
@@ -213,7 +234,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 78,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 294807
     },
     {
       "year": 2019,
@@ -222,7 +244,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 379,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 820537
     },
     {
       "year": 2019,
@@ -231,7 +254,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 145,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 442947
     },
     {
       "year": 2019,
@@ -240,7 +264,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 491,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 551208
     },
     {
       "year": 2019,
@@ -249,7 +274,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 295,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 521146
     },
     {
       "year": 2019,
@@ -258,7 +284,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 252,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 509370
     },
     {
       "year": 2019,
@@ -267,7 +294,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 818,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1189530
     },
     {
       "year": 2019,
@@ -276,7 +304,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 362,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 632141
     },
     {
       "year": 2019,
@@ -285,7 +314,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 433,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 582710
     },
     {
       "year": 2019,
@@ -294,7 +324,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 606,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1201436
     },
     {
       "year": 2020,
@@ -303,7 +334,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 5669,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10700155
     },
     {
       "year": 2020,
@@ -312,7 +344,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1312,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1327272
     },
     {
       "year": 2020,
@@ -321,7 +354,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 420,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1392407
     },
     {
       "year": 2020,
@@ -330,7 +364,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 233,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 643759
     },
     {
       "year": 2020,
@@ -339,7 +374,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 225,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 590889
     },
     {
       "year": 2020,
@@ -348,7 +384,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 60,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 294187
     },
     {
       "year": 2020,
@@ -357,7 +394,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 328,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 819476
     },
     {
       "year": 2020,
@@ -366,7 +404,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 122,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 443161
     },
     {
       "year": 2020,
@@ -375,7 +414,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 343,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 551605
     },
     {
       "year": 2020,
@@ -384,7 +424,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 291,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 523350
     },
     {
       "year": 2020,
@@ -393,7 +434,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 227,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 509855
     },
     {
       "year": 2020,
@@ -402,7 +444,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 674,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1193984
     },
     {
       "year": 2020,
@@ -411,7 +454,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 384,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 631767
     },
     {
       "year": 2020,
@@ -420,7 +464,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 520,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 581374
     },
     {
       "year": 2020,
@@ -429,7 +474,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 530,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1197069
     },
     {
       "year": 2020,
@@ -438,7 +484,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 69,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10700155
     },
     {
       "year": 2020,
@@ -447,7 +494,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 25,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1327272
     },
     {
       "year": 2020,
@@ -456,7 +504,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 5,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1392407
     },
     {
       "year": 2020,
@@ -465,7 +514,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 643759
     },
     {
       "year": 2020,
@@ -474,7 +524,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 0,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 590889
     },
     {
       "year": 2020,
@@ -483,7 +534,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 0,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 294187
     },
     {
       "year": 2020,
@@ -492,7 +544,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 8,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 819476
     },
     {
       "year": 2020,
@@ -501,7 +554,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 443161
     },
     {
       "year": 2020,
@@ -510,7 +564,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 551605
     },
     {
       "year": 2020,
@@ -519,7 +574,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 523350
     },
     {
       "year": 2020,
@@ -528,7 +584,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 5,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 509855
     },
     {
       "year": 2020,
@@ -537,7 +594,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 1193984
     },
     {
       "year": 2020,
@@ -546,7 +604,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 631767
     },
     {
       "year": 2020,
@@ -555,7 +614,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 6,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 581374
     },
     {
       "year": 2020,
@@ -564,7 +624,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 8,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1197069
     },
     {
       "year": 2021,
@@ -573,7 +634,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 5535,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10500850
     },
     {
       "year": 2021,
@@ -582,7 +644,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1436,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1267173
     },
     {
       "year": 2021,
@@ -591,7 +654,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 364,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1380006
     },
     {
       "year": 2021,
@@ -600,7 +664,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 225,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 636286
     },
     {
       "year": 2021,
@@ -609,7 +674,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 237,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 577190
     },
     {
       "year": 2021,
@@ -618,7 +684,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 58,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 283677
     },
     {
       "year": 2021,
@@ -627,7 +694,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 308,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 799495
     },
     {
       "year": 2021,
@@ -636,7 +704,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 150,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 437131
     },
     {
       "year": 2021,
@@ -645,7 +714,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 332,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 542892
     },
     {
       "year": 2021,
@@ -654,7 +724,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 270,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 513894
     },
     {
       "year": 2021,
@@ -663,7 +734,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 207,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 503738
     },
     {
       "year": 2021,
@@ -672,7 +744,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 650,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1182488
     },
     {
       "year": 2021,
@@ -681,7 +754,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 401,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 623686
     },
     {
       "year": 2021,
@@ -690,7 +764,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 389,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 573014
     },
     {
       "year": 2021,
@@ -699,7 +774,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 508,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1180180
     },
     {
       "year": 2021,
@@ -708,7 +784,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 276,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10500850
     },
     {
       "year": 2021,
@@ -717,7 +794,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 70,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1267173
     },
     {
       "year": 2021,
@@ -726,7 +804,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 34,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1380006
     },
     {
       "year": 2021,
@@ -735,7 +814,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 6,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 636286
     },
     {
       "year": 2021,
@@ -744,7 +824,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 577190
     },
     {
       "year": 2021,
@@ -753,7 +834,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 6,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 283677
     },
     {
       "year": 2021,
@@ -762,7 +844,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 19,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 799495
     },
     {
       "year": 2021,
@@ -771,7 +854,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 18,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 437131
     },
     {
       "year": 2021,
@@ -780,7 +864,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 29,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 542892
     },
     {
       "year": 2021,
@@ -789,7 +874,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 20,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 513894
     },
     {
       "year": 2021,
@@ -798,7 +884,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 503738
     },
     {
       "year": 2021,
@@ -807,7 +894,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 17,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1182488
     },
     {
       "year": 2021,
@@ -816,7 +904,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 15,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 623686
     },
     {
       "year": 2021,
@@ -825,7 +914,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 16,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 573014
     },
     {
       "year": 2021,
@@ -834,7 +924,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 19,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1180180
     },
     {
       "year": 2022,
@@ -843,7 +934,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 6641,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10759525
     },
     {
       "year": 2022,
@@ -852,7 +944,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1617,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1338530
     },
     {
       "year": 2022,
@@ -861,7 +954,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 382,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1427394
     },
     {
       "year": 2022,
@@ -870,7 +964,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 364,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 649455
     },
     {
       "year": 2022,
@@ -879,7 +974,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 292,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 598258
     },
     {
       "year": 2022,
@@ -888,7 +984,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 73,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 291398
     },
     {
       "year": 2022,
@@ -897,7 +994,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 345,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 810107
     },
     {
       "year": 2022,
@@ -906,7 +1004,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 177,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 446850
     },
     {
       "year": 2022,
@@ -915,7 +1014,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 421,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 552724
     },
     {
       "year": 2022,
@@ -924,7 +1024,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 301,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 525863
     },
     {
       "year": 2022,
@@ -933,7 +1034,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 223,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 512701
     },
     {
       "year": 2022,
@@ -942,7 +1044,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 884,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1209381
     },
     {
       "year": 2022,
@@ -951,7 +1054,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 469,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 629823
     },
     {
       "year": 2022,
@@ -960,7 +1064,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 465,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 579265
     },
     {
       "year": 2022,
@@ -969,7 +1074,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 628,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1187776
     },
     {
       "year": 2022,
@@ -978,7 +1084,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 274,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10759525
     },
     {
       "year": 2022,
@@ -987,7 +1094,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 89,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1338530
     },
     {
       "year": 2022,
@@ -996,7 +1104,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 27,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1427394
     },
     {
       "year": 2022,
@@ -1005,7 +1114,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 12,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 649455
     },
     {
       "year": 2022,
@@ -1014,7 +1124,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 598258
     },
     {
       "year": 2022,
@@ -1023,7 +1134,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 291398
     },
     {
       "year": 2022,
@@ -1032,7 +1144,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 23,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 810107
     },
     {
       "year": 2022,
@@ -1041,7 +1154,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 446850
     },
     {
       "year": 2022,
@@ -1050,7 +1164,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 24,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 552724
     },
     {
       "year": 2022,
@@ -1059,7 +1174,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 20,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 525863
     },
     {
       "year": 2022,
@@ -1068,7 +1184,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 7,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 512701
     },
     {
       "year": 2022,
@@ -1077,7 +1194,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 16,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1209381
     },
     {
       "year": 2022,
@@ -1086,7 +1204,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 8,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 629823
     },
     {
       "year": 2022,
@@ -1095,7 +1214,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 15,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 579265
     },
     {
       "year": 2022,
@@ -1104,7 +1224,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 23,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1187776
     },
     {
       "year": 2023,
@@ -1113,7 +1234,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 5890,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10878042
     },
     {
       "year": 2023,
@@ -1122,7 +1244,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1472,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1374334
     },
     {
       "year": 2023,
@@ -1131,7 +1254,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 384,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1450379
     },
     {
       "year": 2023,
@@ -1140,7 +1264,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 342,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 654078
     },
     {
       "year": 2023,
@@ -1149,7 +1274,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 274,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 610148
     },
     {
       "year": 2023,
@@ -1158,7 +1284,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 59,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 294964
     },
     {
       "year": 2023,
@@ -1167,7 +1294,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 272,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 812776
     },
     {
       "year": 2023,
@@ -1176,7 +1304,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 195,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 450450
     },
     {
       "year": 2023,
@@ -1185,7 +1314,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 423,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 556633
     },
     {
       "year": 2023,
@@ -1194,7 +1324,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 269,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 530238
     },
     {
       "year": 2023,
@@ -1203,7 +1334,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 176,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 517019
     },
     {
       "year": 2023,
@@ -1212,7 +1344,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 747,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1223124
     },
     {
       "year": 2023,
@@ -1221,7 +1354,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 359,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 632790
     },
     {
       "year": 2023,
@@ -1230,7 +1364,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 434,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 580966
     },
     {
       "year": 2023,
@@ -1239,7 +1374,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 484,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1190143
     },
     {
       "year": 2023,
@@ -1248,7 +1384,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 345,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10878042
     },
     {
       "year": 2023,
@@ -1257,7 +1394,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 97,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1374334
     },
     {
       "year": 2023,
@@ -1266,7 +1404,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 43,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1450379
     },
     {
       "year": 2023,
@@ -1275,7 +1414,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 13,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 654078
     },
     {
       "year": 2023,
@@ -1284,7 +1424,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 610148
     },
     {
       "year": 2023,
@@ -1293,7 +1434,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 294964
     },
     {
       "year": 2023,
@@ -1302,7 +1444,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 21,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 812776
     },
     {
       "year": 2023,
@@ -1311,7 +1454,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 7,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 450450
     },
     {
       "year": 2023,
@@ -1320,7 +1464,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 26,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 556633
     },
     {
       "year": 2023,
@@ -1329,7 +1474,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 14,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 530238
     },
     {
       "year": 2023,
@@ -1338,7 +1484,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 13,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 517019
     },
     {
       "year": 2023,
@@ -1347,7 +1494,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 42,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1223124
     },
     {
       "year": 2023,
@@ -1356,7 +1504,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 12,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 632790
     },
     {
       "year": 2023,
@@ -1365,7 +1514,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 16,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 580966
     },
     {
       "year": 2023,
@@ -1374,7 +1524,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 33,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1190143
     },
     {
       "year": 2024,
@@ -1383,7 +1534,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 6326,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10886531
     },
     {
       "year": 2024,
@@ -1392,7 +1544,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1630,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1387354
     },
     {
       "year": 2024,
@@ -1401,7 +1554,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 329,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1459625
     },
     {
       "year": 2024,
@@ -1410,7 +1564,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 372,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 653120
     },
     {
       "year": 2024,
@@ -1419,7 +1574,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 230,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 611601
     },
     {
       "year": 2024,
@@ -1428,7 +1584,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 70,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 293279
     },
     {
       "year": 2024,
@@ -1437,7 +1594,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 307,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 809061
     },
     {
       "year": 2024,
@@ -1446,7 +1604,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 207,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 449377
     },
     {
       "year": 2024,
@@ -1455,7 +1614,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 453,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 555467
     },
     {
       "year": 2024,
@@ -1464,7 +1624,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 313,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 529503
     },
     {
       "year": 2024,
@@ -1473,7 +1634,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 206,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 516973
     },
     {
       "year": 2024,
@@ -1482,7 +1644,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 836,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1225888
     },
     {
       "year": 2024,
@@ -1491,7 +1654,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 416,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 631453
     },
     {
       "year": 2024,
@@ -1500,7 +1664,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 386,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 579168
     },
     {
       "year": 2024,
@@ -1509,7 +1674,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 571,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1184662
     },
     {
       "year": 2024,
@@ -1518,7 +1684,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 250,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10886531
     },
     {
       "year": 2024,
@@ -1527,7 +1694,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 76,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1387354
     },
     {
       "year": 2024,
@@ -1536,7 +1704,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 23,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1459625
     },
     {
       "year": 2024,
@@ -1545,7 +1714,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 17,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 653120
     },
     {
       "year": 2024,
@@ -1554,7 +1724,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 7,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 611601
     },
     {
       "year": 2024,
@@ -1563,7 +1734,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 293279
     },
     {
       "year": 2024,
@@ -1572,7 +1744,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 12,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 809061
     },
     {
       "year": 2024,
@@ -1581,7 +1754,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 12,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 449377
     },
     {
       "year": 2024,
@@ -1590,7 +1764,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 12,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 555467
     },
     {
       "year": 2024,
@@ -1599,7 +1774,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 13,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 529503
     },
     {
       "year": 2024,
@@ -1608,7 +1784,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 516973
     },
     {
       "year": 2024,
@@ -1617,7 +1794,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 32,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1225888
     },
     {
       "year": 2024,
@@ -1626,7 +1804,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 10,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 631453
     },
     {
       "year": 2024,
@@ -1635,7 +1814,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 11,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 579168
     },
     {
       "year": 2024,
@@ -1644,7 +1824,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 19,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1184662
     },
     {
       "year": 2025,
@@ -1653,7 +1834,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 6105,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10891162
     },
     {
       "year": 2025,
@@ -1662,7 +1844,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1634,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1398674
     },
     {
       "year": 2025,
@@ -1671,7 +1854,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 358,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1469457
     },
     {
       "year": 2025,
@@ -1680,7 +1864,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 327,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 652249
     },
     {
       "year": 2025,
@@ -1689,7 +1874,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 199,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 611537
     },
     {
       "year": 2025,
@@ -1698,7 +1884,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 55,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 291942
     },
     {
       "year": 2025,
@@ -1707,7 +1894,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 287,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 806231
     },
     {
       "year": 2025,
@@ -1716,7 +1904,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 139,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 448050
     },
     {
       "year": 2025,
@@ -1725,7 +1914,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 448,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 554161
     },
     {
       "year": 2025,
@@ -1734,7 +1924,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 282,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 529871
     },
     {
       "year": 2025,
@@ -1743,7 +1934,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 180,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 515719
     },
     {
       "year": 2025,
@@ -1752,7 +1944,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 869,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1227149
     },
     {
       "year": 2025,
@@ -1761,7 +1954,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 410,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 630218
     },
     {
       "year": 2025,
@@ -1770,7 +1964,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 379,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 577656
     },
     {
       "year": 2025,
@@ -1779,7 +1974,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 538,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1178248
     },
     {
       "year": 2025,
@@ -1788,7 +1984,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 324,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 10891162
     },
     {
       "year": 2025,
@@ -1797,7 +1994,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 116,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1398674
     },
     {
       "year": 2025,
@@ -1806,7 +2004,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 30,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1469457
     },
     {
       "year": 2025,
@@ -1815,7 +2014,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 15,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 652249
     },
     {
       "year": 2025,
@@ -1824,7 +2024,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 611537
     },
     {
       "year": 2025,
@@ -1833,7 +2034,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 6,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 291942
     },
     {
       "year": 2025,
@@ -1842,7 +2044,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 22,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 806231
     },
     {
       "year": 2025,
@@ -1851,7 +2054,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 12,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 448050
     },
     {
       "year": 2025,
@@ -1860,7 +2064,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 13,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 554161
     },
     {
       "year": 2025,
@@ -1869,7 +2074,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 14,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 529871
     },
     {
       "year": 2025,
@@ -1878,7 +2084,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": 515719
     },
     {
       "year": 2025,
@@ -1887,7 +2094,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 34,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1227149
     },
     {
       "year": 2025,
@@ -1896,7 +2104,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 17,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 630218
     },
     {
       "year": 2025,
@@ -1905,7 +2114,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 15,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 577656
     },
     {
       "year": 2025,
@@ -1914,7 +2124,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 20,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": 1178248
     },
     {
       "year": 2026,
@@ -1923,7 +2134,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 6400,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -1932,7 +2144,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 1693,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -1941,7 +2154,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 395,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -1950,7 +2164,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 333,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -1959,7 +2174,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": 236,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -1968,7 +2184,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": 68,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -1977,7 +2194,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 335,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -1986,7 +2204,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 161,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -1995,7 +2214,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 448,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2004,7 +2224,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 278,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2013,7 +2234,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 230,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2022,7 +2244,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 937,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2031,7 +2254,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 395,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2040,7 +2264,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 395,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2049,7 +2274,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 496,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2058,7 +2284,8 @@
       "region_code": "CZ",
       "region_name": "Česko",
       "packages": 377,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2067,7 +2294,8 @@
       "region_code": "CZ010",
       "region_name": "Hlavní město Praha",
       "packages": 135,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2076,7 +2304,8 @@
       "region_code": "CZ020",
       "region_name": "Středočeský kraj",
       "packages": 29,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2085,7 +2314,8 @@
       "region_code": "CZ031",
       "region_name": "Jihočeský kraj",
       "packages": 15,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2094,7 +2324,8 @@
       "region_code": "CZ032",
       "region_name": "Plzeňský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2103,7 +2334,8 @@
       "region_code": "CZ041",
       "region_name": "Karlovarský kraj",
       "packages": null,
-      "suppression_flag": "primary"
+      "suppression_flag": "primary",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2112,7 +2344,8 @@
       "region_code": "CZ042",
       "region_name": "Ústecký kraj",
       "packages": 22,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2121,7 +2354,8 @@
       "region_code": "CZ051",
       "region_name": "Liberecký kraj",
       "packages": 15,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2130,7 +2364,8 @@
       "region_code": "CZ052",
       "region_name": "Královéhradecký kraj",
       "packages": 23,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2139,7 +2374,8 @@
       "region_code": "CZ053",
       "region_name": "Pardubický kraj",
       "packages": 15,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2148,7 +2384,8 @@
       "region_code": "CZ063",
       "region_name": "Kraj Vysočina",
       "packages": 9,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2157,7 +2394,8 @@
       "region_code": "CZ064",
       "region_name": "Jihomoravský kraj",
       "packages": 49,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2166,7 +2404,8 @@
       "region_code": "CZ071",
       "region_name": "Olomoucký kraj",
       "packages": 20,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2175,7 +2414,8 @@
       "region_code": "CZ072",
       "region_name": "Zlínský kraj",
       "packages": 12,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     },
     {
       "year": 2026,
@@ -2184,7 +2424,8 @@
       "region_code": "CZ080",
       "region_name": "Moravskoslezský kraj",
       "packages": 24,
-      "suppression_flag": "none"
+      "suppression_flag": "none",
+      "pop_total": null
     }
   ]
 }

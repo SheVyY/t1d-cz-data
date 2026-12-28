@@ -56,6 +56,14 @@ def run(a, raw):
             from {rows} where g<>'glucagon' group by all""", tol=tol)
     a.query("sukl-glucagon-dispensing-by-region", ["year", "form", "region_code"],
             f"""select y as year,ct form,rr region_code,sum(q)::double packages from {rows} where g='glucagon' group by all""", tol=tol)
+    # Mid-year population of the same year, empty for a year ČSÚ has not published. Checked row by row,
+    # because a published row with zero packages has no row in the raw file.
+    pop = {(y, r): n for y, r, n in a.con.execute("""select CasRB::int,UZ01234596D,Hodnota::int from oby
+      where IndicatorType='9379' and POHL2='0' and VEK5C='VEKC' and coalesce(Hodnota,'')<>''""").fetchall()}
+    for table in ("sukl-insulin-dispensing-by-region", "sukl-glucagon-dispensing-by-region"):
+        for r in a.rows(table):
+            key = (r["year"], r["region_code"])
+            a.same(table, "pop_total", key, r["pop_total"], pop.get(key))
     months = dict(a.con.execute("select ROK::int,count(distinct MESIC) from er group by 1").fetchall())
     for r in a.rows("sukl-glucagon-dispensing-by-region"):
         a.cell("sukl-glucagon-dispensing-by-region", "months_covered", r["year"], r["months_covered"], months[r["year"]])

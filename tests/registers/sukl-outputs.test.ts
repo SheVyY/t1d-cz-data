@@ -30,5 +30,10 @@ test("writeSuklTables writes both tables with yearly sources, nothing when absen
     written.map((w) => w.name),
     ["sukl-insulin-dispensing-by-region", "sukl-glucagon-dispensing-by-region"]
   );
-  assert.equal((written[0]!.meta.sources as string[]).length, 3);
+  assert.deepEqual(written[0]!.meta.sources, [
+    "https://x/csu-oby02d",
+    "https://x/sukl-dlp",
+    "https://x/sukl-erecept-vydej-2025",
+    "https://x/sukl-erecept-vydej-2026",
+  ]);
 });

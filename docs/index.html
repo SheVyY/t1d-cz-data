@@ -67,7 +67,7 @@
     />
     <meta
       name="twitter:description"
-      content="Otevřená data o diabetu 1. typu v ČR ze 16 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 33 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
+      content="Otevřená data o diabetu 1. typu v ČR ze 16 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL: 35 grafů včetně mapy ESP 2013, úhrady 7 pojišťoven, filtr pomůcek a doplatků 2026 a přehled 77 okresů pod licencí CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta
@@ -297,7 +297,7 @@
           <h1>Otevřená data o diabetu 1. typu v České republice</h1>
           <p class="lead">
             Kolik lidí v Česku žije s diabetem 1. typu, kolik dětí má hrazený senzor a kolik se
-            doplácí za pomůcky? Odpovědi z veřejných registrů: 33 grafů, 52 tabulek, kalkulačka
+            doplácí za pomůcky? Odpovědi z veřejných registrů: 35 grafů, 52 tabulek, kalkulačka
             doplatků a všech 77 okresů.
           </p>
           <div class="cta-row">
@@ -481,7 +481,7 @@
               klávesnici.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 33 grafů ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Přejít na všech 35 grafů ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Čtyři kroky úvodního přehledu">
           <button
@@ -814,7 +814,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          Vše (33)
+          Vše (35)
         </button>
         <button
           type="button"
@@ -836,7 +836,7 @@
           tabindex="-1"
           data-chart-group="pomucky"
         >
-          Úhrady a pomůcky (5)
+          Úhrady a pomůcky (7)
         </button>
         <button
           type="button"
@@ -3885,6 +3885,362 @@
                 <p>
                   Rozdělení podle pojišťoven je v tabulce ke stažení. Pojišťovny se liší počtem i
                   věkem pojištěnců, proto je graf mezi sebou nesrovnává.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-vydej-inzulinu" class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Vydaný inzulin podle kraje výdeje, všechny typy diabetu (2025)</h2>
+            <div class="chart-deck">
+              <p>
+                V roce 2025 se v Česku na elektronický recept vydalo 2,49 mil. balení inzulinu, tedy
+                228,7 balení na 1 000 obyvatel. Nejvíc jich na obyvatele připadá na Moravskoslezský
+                kraj (264,4), nejméně na Středočeský (170,6).
+              </p>
+              <p>
+                Kraj je místo výdeje, ne bydliště. Kdo bydlí ve Středočeském kraji a vyzvedne si
+                inzulin v Praze, počítá se do Prahy. Graf proto není žebříček krajů.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Celá ČR (2025)</span
+                ><span class="chart-stat-val">228,7</span
+                ><span class="chart-stat-label">balení na 1 000 obyvatel</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Praha a Středočeský kraj dohromady</span
+                ><span class="chart-stat-val">200,4</span
+                ><span class="chart-stat-label">balení na 1 000 obyvatel</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Vydaná balení (2025)</span
+                ><span class="chart-stat-val">2,49 mil.</span
+                ><span class="chart-stat-label">všechny typy diabetu</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="Zobrazení: vydaný inzulin podle kraje výdeje"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Graf
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-34-table"
+                  >
+                    Tabulka
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-34"
+                  aria-haspopup="dialog"
+                  aria-label="Zvětšit graf: vydaný inzulin podle kraje výdeje"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Zvětšit</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-34-table" hidden></div>
+              <div class="chart-mount" id="vis-34">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/34-insulin-dispensing-by-region.svg"
+                  width="789"
+                  height="585"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Seřazené pruhy: vydaná balení inzulinu na 1 000 obyvatel podle kraje výdeje v roce 2025, od 170,6 ve Středočeském kraji po 264,4 v Moravskoslezském, celá ČR 228,7"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span
+                >Zdroj:
+                <a
+                  href="https://opendata.sukl.gov.cz/katalog-otevrenych-dat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >SÚKL eRecept</a
+                >
+                a
+                <a
+                  href="https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ČSÚ OBY02D</a
+                >
+                (2025, zpracování CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/34-insulin-dispensing-by-region.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): vydaný inzulin podle kraje výdeje"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-34"
+                  data-png-name="34-insulin-dispensing-by-region.png"
+                  aria-label="Stáhnout PNG: vydaný inzulin podle kraje výdeje"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/34-insulin-dispensing-by-region.svg"
+                  download
+                  aria-label="Stáhnout SVG: vydaný inzulin podle kraje výdeje"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/34-insulin-dispensing-by-region.vl.json"
+                  aria-label="Specifikace Vega-Lite: vydaný inzulin podle kraje výdeje"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/sukl-insulin-dispensing-by-region.csv"
+                  aria-label="CSV data: vydaný inzulin podle kraje výdeje"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/sukl-insulin-dispensing-by-region.parquet"
+                  aria-label="Parquet data: vydaný inzulin podle kraje výdeje"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: vydaný inzulin podle kraje výdeje"
+                  data-cite="Graf Vydaný inzulin podle kraje výdeje, všechny typy diabetu (2025) ze sady t1d-cz-data (zpracováno z otevřených dat SÚKL eRecept a ČSÚ OBY02D), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika: co se počítá a co z grafu nejde vyčíst</summary>
+              <div class="method-note-body">
+                <p>
+                  Zpracováno z <a href="./metodika.html#puvod">otevřených dat</a> SÚKL (<code
+                    >eRecept</code
+                  >
+                  a číselník <code>DLP</code>) a z počtu obyvatel ČSÚ <code>OBY02D</code> k 1. 7.
+                  stejného roku. Počítají se léky ATC <code>A10A</code> vydané na elektronický
+                  recept.
+                </p>
+                <p>
+                  Zdroj nemá diagnózu, proto jsou v číslech všichni lidé s inzulinem, nejen s 1.
+                  typem. Hodnoty nejsou přepočtené na věk obyvatel. Balení různých inzulinů obsahují
+                  různé množství, graf tedy neměří spotřebu v jednotkách.
+                </p>
+                <p>
+                  Kraje dávají dohromady o 156 balení méně než celá ČR. Malé počty jsou totiž skryté
+                  kvůli soukromí. Graf ukazuje poslední rok se všemi 12 měsíci, data po měsících a
+                  podle typu inzulinu jsou v tabulce ke stažení.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-vydej-glukagonu" class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Vydaný glukagon podle kraje výdeje (2025)</h2>
+            <div class="chart-deck">
+              <p>
+                Glukagon je záchranný lék při těžké hypoglykemii. V roce 2025 se ho v Česku na
+                elektronický recept vydalo 6 429 balení, tedy 59,0 na 100 000 obyvatel. V Praze to
+                bylo 125,1, v Karlovarském kraji 20,9.
+              </p>
+              <p>
+                Kraj je místo výdeje, ne bydliště. Data neříkají, kdo lék dostal ani proč se kraje
+                liší. Počet balení není počet těžkých hypoglykemií.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Celá ČR (2025)</span
+                ><span class="chart-stat-val">59,0</span
+                ><span class="chart-stat-label">balení na 100 000 obyvatel</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Praha (2025)</span
+                ><span class="chart-stat-val">125,1</span
+                ><span class="chart-stat-label">1 750 vydaných balení</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Nosní sprej, celá ČR (2025)</span
+                ><span class="chart-stat-val">324 balení</span
+                ><span class="chart-stat-label">z 6 429, ostatní jsou injekce</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="Zobrazení: vydaný glukagon podle kraje výdeje"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Graf
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-35-table"
+                  >
+                    Tabulka
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-35"
+                  aria-haspopup="dialog"
+                  aria-label="Zvětšit graf: vydaný glukagon podle kraje výdeje"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Zvětšit</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-35-table" hidden></div>
+              <div class="chart-mount" id="vis-35">
+                <img
+                  class="chart-fallback"
+                  src="../visualizations/svg/35-glucagon-dispensing-by-region.svg"
+                  width="789"
+                  height="601"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Seřazené pruhy: vydaná balení glukagonu na 100 000 obyvatel podle kraje výdeje v roce 2025, od 20,9 v Karlovarském kraji po 125,1 v Praze, celá ČR 59,0"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span
+                >Zdroj:
+                <a
+                  href="https://opendata.sukl.gov.cz/katalog-otevrenych-dat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >SÚKL eRecept</a
+                >
+                a
+                <a
+                  href="https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ČSÚ OBY02D</a
+                >
+                (2025, zpracování CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../visualizations/data/35-glucagon-dispensing-by-region.csv"
+                  download
+                  aria-label="Data k tomuto grafu (CSV): vydaný glukagon podle kraje výdeje"
+                  >Data k tomuto grafu (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-35"
+                  data-png-name="35-glucagon-dispensing-by-region.png"
+                  aria-label="Stáhnout PNG: vydaný glukagon podle kraje výdeje"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../visualizations/svg/35-glucagon-dispensing-by-region.svg"
+                  download
+                  aria-label="Stáhnout SVG: vydaný glukagon podle kraje výdeje"
+                  >SVG</a
+                >
+                <a
+                  href="../visualizations/35-glucagon-dispensing-by-region.vl.json"
+                  aria-label="Specifikace Vega-Lite: vydaný glukagon podle kraje výdeje"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../data/processed/sukl-glucagon-dispensing-by-region.csv"
+                  aria-label="CSV data: vydaný glukagon podle kraje výdeje"
+                  >CSV</a
+                >
+                <a
+                  href="../data/parquet/sukl-glucagon-dispensing-by-region.parquet"
+                  aria-label="Parquet data: vydaný glukagon podle kraje výdeje"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Citovat graf: vydaný glukagon podle kraje výdeje"
+                  data-cite="Graf Vydaný glukagon podle kraje výdeje (2025) ze sady t1d-cz-data (zpracováno z otevřených dat SÚKL eRecept a ČSÚ OBY02D), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Citovat
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Metodika: injekce, nosní sprej a skryté počty</summary>
+              <div class="method-note-body">
+                <p>
+                  Zpracováno z <a href="./metodika.html#puvod">otevřených dat</a> SÚKL (<code
+                    >eRecept</code
+                  >
+                  a číselník <code>DLP</code>) a z počtu obyvatel ČSÚ <code>OBY02D</code> k 1. 7.
+                  stejného roku. Počítají se léky ATC <code>H04AA</code> vydané na elektronický
+                  recept, tedy injekce i nosní sprej.
+                </p>
+                <p>
+                  V Plzeňském kraji a na Vysočině je počet nosních sprejů skrytý kvůli soukromí.
+                  Pruh tam ukazuje jen injekce a skutečná hodnota je o něco vyšší. V grafu jsou tyto
+                  kraje označené hvězdičkou.
+                </p>
+                <p>
+                  V menších krajích jde o desítky až stovky balení za rok, proto se jejich hodnota
+                  může mezi roky znatelně měnit. Zdroj nemá diagnózu ani typ diabetu. Graf ukazuje
+                  poslední rok se všemi 12 měsíci.
                 </p>
               </div>
             </details>

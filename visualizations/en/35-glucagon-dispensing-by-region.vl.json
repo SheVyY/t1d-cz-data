@@ -1,0 +1,285 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Glucagon packages dispensed per 100,000 inhabitants by region of dispensing (2025)",
+    "subtitle": [
+      "SÚKL eRecept (ATC H04AA), injection and nasal spray, and CZSO (OBY02D) · Packages, not people · CC BY 4.0",
+      "Region = where it was dispensed, not residence · * without nasal spray, count hidden for privacy"
+    ],
+    "anchor": "start"
+  },
+  "description": "Glucagon packages (ATC H04AA, injection and nasal spray) dispensed on electronic prescriptions in 2025 per 100,000 inhabitants, by region of dispensing: from 20.9 in Karlovy Vary to 125.1 in Prague, Czechia overall 59.0 (6,429 packages). These are packages, not people and not severe hypoglycemia episodes. The region is where the package was dispensed, not where the person lives. In Plzeň and Vysočina the number of nasal sprays is hidden for privacy.",
+  "width": "container",
+  "height": 380,
+  "data": {
+    "url": "../../data/processed/sukl-glucagon-dispensing-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "months_covered": "number",
+        "region_code": "string",
+        "packages": "number",
+        "pop_total": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.region_name === 'Hlavní město Praha' ? 'Prague' : datum.region_name === 'Středočeský kraj' ? 'Central Bohemia' : datum.region_name === 'Jihočeský kraj' ? 'South Bohemia' : datum.region_name === 'Plzeňský kraj' ? 'Plzeň' : datum.region_name === 'Karlovarský kraj' ? 'Karlovy Vary' : datum.region_name === 'Ústecký kraj' ? 'Ústí nad Labem' : datum.region_name === 'Liberecký kraj' ? 'Liberec' : datum.region_name === 'Královéhradecký kraj' ? 'Hradec Králové' : datum.region_name === 'Pardubický kraj' ? 'Pardubice' : datum.region_name === 'Kraj Vysočina' ? 'Vysočina' : datum.region_name === 'Jihomoravský kraj' ? 'South Moravia' : datum.region_name === 'Olomoucký kraj' ? 'Olomouc' : datum.region_name === 'Zlínský kraj' ? 'Zlín' : datum.region_name === 'Moravskoslezský kraj' ? 'Moravian-Silesian' : datum.region_name === 'Česká republika' ? 'Czechia overall' : datum.region_name === 'Česko' ? 'Czechia' : datum.region_name",
+      "as": "region_name_en"
+    },
+    {
+      "filter": "isValid(datum.pop_total)"
+    },
+    {
+      "filter": "datum.months_covered == 12"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year"
+    },
+    {
+      "calculate": "datum.form === 'injection' ? datum.packages : null",
+      "as": "injection"
+    },
+    {
+      "calculate": "datum.form === 'nasal' ? datum.packages : null",
+      "as": "nasal"
+    },
+    {
+      "calculate": "isValid(datum.packages) ? 0 : 1",
+      "as": "hidden"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "packages",
+          "as": "total_packages"
+        },
+        {
+          "op": "max",
+          "field": "pop_total",
+          "as": "pop_total"
+        },
+        {
+          "op": "max",
+          "field": "injection",
+          "as": "injection"
+        },
+        {
+          "op": "max",
+          "field": "nasal",
+          "as": "nasal"
+        },
+        {
+          "op": "max",
+          "field": "hidden",
+          "as": "hidden"
+        }
+      ],
+      "groupby": ["year", "region_code", "region_name_en"]
+    },
+    {
+      "calculate": "isValid(datum.nasal) && isFinite(datum.nasal) ? format(datum.nasal, ',.0f') : 'suppressed (privacy)'",
+      "as": "nasal_label"
+    },
+    {
+      "calculate": "datum.total_packages * 100000 / datum.pop_total",
+      "as": "rate"
+    },
+    {
+      "calculate": "datum.region_name_en + (datum.hidden ? ' *' : '')",
+      "as": "region_label"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.region_code !== 'CZ'"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 3,
+        "color": "#0072b2"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_label",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "rate",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "labelLimit": 220
+          }
+        },
+        "x": {
+          "field": "rate",
+          "type": "quantitative",
+          "title": "Packages dispensed per 100,000 inhabitants",
+          "axis": {
+            "tickCount": 7
+          },
+          "scale": {
+            "zero": true
+          }
+        },
+        "tooltip": [
+          {
+            "field": "region_label",
+            "type": "nominal",
+            "title": "Region of dispensing"
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "rate",
+            "type": "quantitative",
+            "title": "Packages per 100,000 inhabitants",
+            "format": ".1f"
+          },
+          {
+            "field": "total_packages",
+            "type": "quantitative",
+            "title": "Packages dispensed",
+            "format": ","
+          },
+          {
+            "field": "injection",
+            "type": "quantitative",
+            "title": "Of which injection",
+            "format": ","
+          },
+          {
+            "field": "nasal_label",
+            "type": "nominal",
+            "title": "Of which nasal spray"
+          },
+          {
+            "field": "pop_total",
+            "type": "quantitative",
+            "title": "Population on July 1",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.region_code === 'CZ'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [5, 4],
+        "strokeWidth": 1.6,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "region_label",
+            "type": "nominal",
+            "title": "Region of dispensing"
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "rate",
+            "type": "quantitative",
+            "title": "Packages per 100,000 inhabitants",
+            "format": ".1f"
+          },
+          {
+            "field": "total_packages",
+            "type": "quantitative",
+            "title": "Packages dispensed",
+            "format": ","
+          },
+          {
+            "field": "injection",
+            "type": "quantitative",
+            "title": "Of which injection",
+            "format": ","
+          },
+          {
+            "field": "nasal_label",
+            "type": "nominal",
+            "title": "Of which nasal spray"
+          },
+          {
+            "field": "pop_total",
+            "type": "quantitative",
+            "title": "Population on July 1",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.region_code === 'CZ'"
+        },
+        {
+          "calculate": "'Czechia: ' + format(datum.rate, '.1f')",
+          "as": "cz_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "cz_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}

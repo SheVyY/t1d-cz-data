@@ -83,8 +83,8 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
       ? spec.title.subtitle.join(" ")
       : (spec.title?.subtitle ?? "");
     assert.ok(
-      /ÚZIS|VZP/.test(subtitleStr),
-      `${file}: subtitle must attribute official source (ÚZIS/VZP)`
+      /ÚZIS|VZP|SÚKL/.test(subtitleStr),
+      `${file}: subtitle must attribute official source (ÚZIS/VZP/SÚKL)`
     );
     assert.ok(
       /CC BY 4\.0/.test(subtitleStr),

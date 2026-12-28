@@ -211,7 +211,7 @@ test("CSVW, Frictionless datapackage, and DCAT-AP-CZ builders produce valid stru
   );
   assert.match(String(suklDcat["periodicita_aktualizace"]), /MONTHLY$/);
   assert.equal((suklDcat["časové_pokrytí"] as { konec: string }).konec, "2026-10-31");
-  assert.match((suklDcat["popis"] as { en: string }).en, /derived from SUKL/);
+  assert.match((suklDcat["popis"] as { en: string }).en, /derived from CZSO and SUKL/);
 
   // Frictionless resource licenses distinguish CC BY multi-source, SUKL terms, and free access.
   const multiPkg = buildFrictionlessPackage(
@@ -518,7 +518,11 @@ test("every published CSV matches its canonical schema 1:1 and has CSVW + Parque
         `${suklName}: latest SUKL end date`
       );
       assert.match(suklDcat.periodicita_aktualizace, /MONTHLY$/, `${suklName}: MONTHLY cadence`);
-      assert.match(suklDcat.popis.en, /derived from SUKL/, `${suklName}: SUKL publisher in EN`);
+      assert.match(
+        suklDcat.popis.en,
+        /derived from CZSO and SUKL/,
+        `${suklName}: SUKL publisher in EN`
+      );
     }
     const espDcat = JSON.parse(
       await readFile(

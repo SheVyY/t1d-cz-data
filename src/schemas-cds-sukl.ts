@@ -104,7 +104,7 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
       "Monthly community pharmacy eRecept dispensing volumes (packages, not unique patients) of insulins (WHO ATC A10A) across all 14 Czech NUTS-3 regions and Czechia nationwide by WHO ATC insulin group and container type (pen, cartridge, vial, other) from SUKL (State Institute for Drug Control) eRecept and DLP (2018 onwards). Covers all insulin users across diabetes types; partial current years cannot be summed directly against full 12-month years; protected under < 5 packages SDC.",
     methodologyNoteCs:
       "Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí. Inzulin používají lidé se všemi typy diabetu, proto tabulka popisuje všechny uživatele inzulinu. Množství může být zlomek balení; sčítá se přesně a zaokrouhluje se až při zveřejnění. Kraj určuje okres výdeje (ČSÚ kód okresu); řádky bez okresu jsou jen v celostátním součtu. Přípravek se zařazuje podle ATC z číselníku DLP; kódy, které v aktuálním DLP chybí, se zařadí podle shodného názvu, jen když se ATC všech shodných názvů shoduje. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku. Publikují se jen kombinace, které mají v měsíci celostátně nenulový součet.",
-    sourceIds: ["sukl-erecept-vydej", "sukl-dlp"],
+    sourceIds: ["sukl-erecept-vydej", "sukl-dlp", "csu-oby02d"],
     primaryKey: ["year", "month", "insulin_group", "container", "region_code"],
     fields: [
       {
@@ -156,6 +156,15 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
         descriptionCs:
           "Jednotný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",
       },
+      {
+        name: "pop_total",
+        type: "integer",
+        nullable: true,
+        unit: "inhabitants",
+        missingSemantics: "upstream_missing",
+        descriptionCs:
+          "Střední stav obyvatel kraje nebo Česka k 1. 7. roku výdeje (ČSÚ OBY02D), pro přepočet balení na obyvatele; prázdné = ČSÚ údaj za tento rok ještě nevydal",
+      },
     ],
   },
   {
@@ -169,7 +178,7 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
       "Annual community pharmacy eRecept dispensing volumes (packages, not unique patients or severe hypoglycemia episodes) of rescue glucagon (WHO ATC H04AA) across all 14 Czech NUTS-3 regions and Czechia nationwide split by formulation (injection vs. nasal) from SUKL eRecept and DLP (2018 onwards). Includes months_covered to flag provisional partial years and applies < 5 packages primary and complementary SDC.",
     methodologyNoteCs:
       "Míra je počet vydaných balení (součet MNOZSTVI), ne počet lidí ani počet případů těžké hypoglykemie. Glukagon se předepisuje i mimo diabetes. Kraj určuje okres výdeje; řádky bez okresu jsou jen v celostátním součtu. Forma nasal znamená cestu podání NAS v číselníku DLP, vše ostatní je injection. Rok s months_covered pod 12 je neúplný, takže ho neporovnávejte s celým rokem. OCHRANA MALÝCH BUNĚK: skryje se každý součet 1 až 4 balení a doplňkově další buňky, aby se skryté hodnoty nedaly dopočítat z celostátního řádku.",
-    sourceIds: ["sukl-erecept-vydej", "sukl-dlp"],
+    sourceIds: ["sukl-erecept-vydej", "sukl-dlp", "csu-oby02d"],
     primaryKey: ["year", "form", "region_code"],
     fields: [
       {
@@ -210,6 +219,15 @@ export const CDS_SUKL_SCHEMAS: readonly DatasetSpec[] = [
         type: "string",
         descriptionCs:
           "Jednotný příznak ochrany soukromí: none nebo primary (skryto pod < 5 balení včetně doplňkového potlačení, primární a doplňkové buňky se veřejně nerozlišují)",
+      },
+      {
+        name: "pop_total",
+        type: "integer",
+        nullable: true,
+        unit: "inhabitants",
+        missingSemantics: "upstream_missing",
+        descriptionCs:
+          "Střední stav obyvatel kraje nebo Česka k 1. 7. roku výdeje (ČSÚ OBY02D), pro přepočet balení na obyvatele; prázdné = ČSÚ údaj za tento rok ještě nevydal",
       },
     ],
   },

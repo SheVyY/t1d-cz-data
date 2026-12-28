@@ -1,0 +1,238 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Insulin packages dispensed per 1,000 inhabitants by region of dispensing (2025)",
+    "subtitle": [
+      "SÚKL eRecept (ATC A10A) and CZSO (OBY02D) · Packages, not people · All types of diabetes · CC BY 4.0",
+      "Region = where it was dispensed, not residence · Not adjusted for age"
+    ],
+    "anchor": "start"
+  },
+  "description": "Insulin packages (ATC A10A) dispensed on electronic prescriptions in 2025 per 1,000 inhabitants, by region of dispensing: from 170.6 in Central Bohemia to 264.4 in the Moravian-Silesian region, Czechia overall 228.7 (2,490,835 packages). This covers all types of diabetes and counts packages, not people. The region is where the package was dispensed, not where the person lives, and values are not adjusted for age. Regional totals leave out small counts hidden for privacy.",
+  "width": "container",
+  "height": 380,
+  "data": {
+    "url": "../../data/processed/sukl-insulin-dispensing-by-region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "month": "number",
+        "region_code": "string",
+        "packages": "number",
+        "pop_total": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.region_name === 'Hlavní město Praha' ? 'Prague' : datum.region_name === 'Středočeský kraj' ? 'Central Bohemia' : datum.region_name === 'Jihočeský kraj' ? 'South Bohemia' : datum.region_name === 'Plzeňský kraj' ? 'Plzeň' : datum.region_name === 'Karlovarský kraj' ? 'Karlovy Vary' : datum.region_name === 'Ústecký kraj' ? 'Ústí nad Labem' : datum.region_name === 'Liberecký kraj' ? 'Liberec' : datum.region_name === 'Královéhradecký kraj' ? 'Hradec Králové' : datum.region_name === 'Pardubický kraj' ? 'Pardubice' : datum.region_name === 'Kraj Vysočina' ? 'Vysočina' : datum.region_name === 'Jihomoravský kraj' ? 'South Moravia' : datum.region_name === 'Olomoucký kraj' ? 'Olomouc' : datum.region_name === 'Zlínský kraj' ? 'Zlín' : datum.region_name === 'Moravskoslezský kraj' ? 'Moravian-Silesian' : datum.region_name === 'Česká republika' ? 'Czechia overall' : datum.region_name === 'Česko' ? 'Czechia' : datum.region_name",
+      "as": "region_name_en"
+    },
+    {
+      "filter": "isValid(datum.pop_total)"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "distinct",
+          "field": "month",
+          "as": "months_covered"
+        }
+      ],
+      "groupby": ["year"]
+    },
+    {
+      "filter": "datum.months_covered == 12"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "latest_year"
+        }
+      ]
+    },
+    {
+      "filter": "datum.year == datum.latest_year"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "packages",
+          "as": "total_packages"
+        },
+        {
+          "op": "max",
+          "field": "pop_total",
+          "as": "pop_total"
+        }
+      ],
+      "groupby": ["year", "region_code", "region_name_en"]
+    },
+    {
+      "calculate": "datum.total_packages * 1000 / datum.pop_total",
+      "as": "rate"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.region_code !== 'CZ'"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 3,
+        "color": "#0072b2"
+      },
+      "encoding": {
+        "y": {
+          "field": "region_name_en",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "rate",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "labelLimit": 220
+          }
+        },
+        "x": {
+          "field": "rate",
+          "type": "quantitative",
+          "title": "Packages dispensed per 1,000 inhabitants",
+          "axis": {
+            "tickCount": 7
+          },
+          "scale": {
+            "zero": true
+          }
+        },
+        "tooltip": [
+          {
+            "field": "region_name_en",
+            "type": "nominal",
+            "title": "Region of dispensing"
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "rate",
+            "type": "quantitative",
+            "title": "Packages per 1,000 inhabitants",
+            "format": ".1f"
+          },
+          {
+            "field": "total_packages",
+            "type": "quantitative",
+            "title": "Packages dispensed",
+            "format": ","
+          },
+          {
+            "field": "pop_total",
+            "type": "quantitative",
+            "title": "Population on July 1",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.region_code === 'CZ'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [5, 4],
+        "strokeWidth": 1.6,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "region_name_en",
+            "type": "nominal",
+            "title": "Region of dispensing"
+          },
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "rate",
+            "type": "quantitative",
+            "title": "Packages per 1,000 inhabitants",
+            "format": ".1f"
+          },
+          {
+            "field": "total_packages",
+            "type": "quantitative",
+            "title": "Packages dispensed",
+            "format": ","
+          },
+          {
+            "field": "pop_total",
+            "type": "quantitative",
+            "title": "Population on July 1",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.region_code === 'CZ'"
+        },
+        {
+          "calculate": "'Czechia: ' + format(datum.rate, '.1f')",
+          "as": "cz_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1e293b"
+      },
+      "encoding": {
+        "x": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "cz_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "transparent",
+    "view": {
+      "stroke": null
+    }
+  }
+}
