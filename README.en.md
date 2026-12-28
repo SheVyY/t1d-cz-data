@@ -182,7 +182,7 @@ All **33 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)
 
 Language models get a machine-readable summary, **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), published at `https://data.sjednickou.cz/llms.txt`): all 52 tables, verified headline counts, methodology rules, and direct links to Parquet, JSON, DCAT, and `SHA256SUMS`.
 
-AI assistants (Claude, ChatGPT and others) read these tables through the MCP server at `https://mcp.data.sjednickou.cz/mcp`. It is a beta, read-only, needs no sign-in and gives no treatment advice. [Try the queries on the site](https://data.sjednickou.cz/docs/en/mcp.html).
+AI assistants (Claude, ChatGPT and others) read these tables through the MCP server at `https://mcp.data.sjednickou.cz/mcp`. It is a beta, read-only, needs no sign-in and gives no treatment advice. [How to connect it](https://data.sjednickou.cz/docs/en/mcp.html).
 
 ## Repository map, 52 tables, and documentation
 

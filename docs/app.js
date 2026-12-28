@@ -67,7 +67,7 @@ import {
   translateProvenanceField,
   translateRegionName,
 } from "./explorer-logic.mjs";
-import { initMcpPlayground } from "./mcp-playground.mjs";
+import { initCopyButtons } from "./copy-buttons.mjs";
 import { initMobileText } from "./mobile-text.mjs";
 import { initMobileShell, isDarkTheme, onThemeChange, openPickerSheet } from "./mobile-shell.mjs";
 import {
@@ -3237,4 +3237,4 @@ catalogExplorer = initCatalogExplorer({
   announceStatus,
 });
 
-initMcpPlayground({ isEn: IS_EN, announceStatus });
+initCopyButtons({ isEn: IS_EN, announceStatus });

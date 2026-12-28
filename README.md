@@ -182,7 +182,7 @@ Všech **33 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`vi
 
 Pro jazykové modely je připravený strojový souhrn **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), publikovaný na `https://data.sjednickou.cz/llms.txt`): všech 52 tabulek, ověřená hlavní čísla, metodická pravidla a přímé odkazy na Parquet, JSON, DCAT a `SHA256SUMS`.
 
-AI asistenti (Claude, ChatGPT a další) čtou tyto tabulky přes MCP server `https://mcp.data.sjednickou.cz/mcp`. Je v beta verzi, jen pro čtení, bez přihlášení a neradí s léčbou. Dotazy si můžete [vyzkoušet na webu](https://data.sjednickou.cz/docs/mcp.html).
+AI asistenti (Claude, ChatGPT a další) čtou tyto tabulky přes MCP server `https://mcp.data.sjednickou.cz/mcp`. Je v beta verzi, jen pro čtení, bez přihlášení a neradí s léčbou. [Jak ho připojit](https://data.sjednickou.cz/docs/mcp.html).
 
 ## Repozitář, 52 tabulek a dokumentace
 

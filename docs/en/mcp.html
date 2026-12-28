@@ -8,9 +8,9 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mcp.data.sjednickou.cz; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
     />
-    <title>Data for AI Assistants: MCP Server (Beta) · t1d-cz-data</title>
+    <title>Connect an AI Assistant (Beta) · t1d-cz-data</title>
     <link rel="canonical" href="https://data.sjednickou.cz/docs/en/mcp.html" />
     <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/mcp.html" />
     <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/mcp.html" />
@@ -21,30 +21,30 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b141a" />
     <meta
       name="description"
-      content="An MCP server (beta) that connects Czech open data on type 1 diabetes to Claude, ChatGPT and other assistants. Read-only, no sign-in, with a source in every answer."
+      content="How to connect data on type 1 diabetes from Czech registers to Claude, ChatGPT or another AI assistant. Free, no sign-in, read-only."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="cs_CZ" />
     <meta property="og:site_name" content="t1d-cz-data" />
-    <meta property="og:title" content="Data for AI Assistants: MCP Server (Beta) · t1d-cz-data" />
+    <meta property="og:title" content="Connect an AI Assistant (Beta) · t1d-cz-data" />
     <meta
       property="og:description"
-      content="An MCP server (beta) that connects Czech open data on type 1 diabetes to Claude, ChatGPT and other assistants. Read-only, no sign-in, with a source in every answer."
+      content="How to connect data on type 1 diabetes from Czech registers to Claude, ChatGPT or another AI assistant. Free, no sign-in, read-only."
     />
     <meta property="og:url" content="https://data.sjednickou.cz/docs/en/mcp.html" />
     <meta property="og:image" content="https://data.sjednickou.cz/docs/en/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="t1d-cz-data: Data for AI Assistants" />
+    <meta property="og:image:alt" content="t1d-cz-data: Connect an AI Assistant" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Data for AI Assistants: MCP Server (Beta) · t1d-cz-data" />
+    <meta name="twitter:title" content="Connect an AI Assistant (Beta) · t1d-cz-data" />
     <meta
       name="twitter:description"
-      content="An MCP server (beta) that connects Czech open data on type 1 diabetes to Claude, ChatGPT and other assistants. Read-only, no sign-in, with a source in every answer."
+      content="How to connect data on type 1 diabetes from Czech registers to Claude, ChatGPT or another AI assistant. Free, no sign-in, read-only."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
-    <meta name="twitter:image:alt" content="t1d-cz-data: Data for AI Assistants" />
+    <meta name="twitter:image:alt" content="t1d-cz-data: Connect an AI Assistant" />
     <link rel="stylesheet" href="../styles.css" />
     <script type="module" src="../app.js"></script>
   </head>
@@ -68,9 +68,6 @@
             <a href="./districts.html"
               ><span class="label-full">District Comparison</span
               ><span class="label-short">Districts</span></a
-            >
-            <a href="./mcp.html" aria-current="page"
-              ><span class="label-full">Data for AI</span><span class="label-short">For AI</span></a
             >
             <a href="./methodology.html"
               ><span class="label-full">Methodology &amp; Data</span
@@ -170,120 +167,26 @@
           <span class="mcp-beta">Beta</span> The server is being tested and refined ·
           <span id="meta-date">Data snapshot: 2026-12-17</span>
         </p>
-        <h1>The Data Inside Your AI Assistant</h1>
+        <h1>Connect an AI Assistant</h1>
         <p class="lead">
-          The MCP server connects these tables to Claude, ChatGPT and other assistants. The
-          assistant no longer has to guess figures from memory: it gets them from Czech registers,
-          with a link to the source.
+          Connect the tables on this site to Claude, ChatGPT or another assistant. It then takes
+          figures on type 1 diabetes in Czechia from here and gets a source with each one.
         </p>
-        <p class="meta-strip">Read-only · No sign-in · Queries are not stored</p>
+        <p class="meta-strip">Free · No sign-in · Read-only</p>
         <nav class="subpage-jump-nav" aria-label="Page sections">
-          <a href="#k-cemu">What it is for</a>
-          <a href="#vyzkouset">Try it</a>
-          <a href="#pripojit">Connect</a>
-          <a href="#nastroje">Tools</a>
+          <a href="#pripojit">How to connect</a>
+          <a href="#priklady">What to ask</a>
+          <a href="#k-cemu">What it covers</a>
+          <a href="#nastroje">For developers</a>
           <a href="#omezeni">Limits and privacy</a>
         </nav>
       </div>
     </header>
 
     <main id="main" class="wrap">
-      <section id="k-cemu" aria-labelledby="k-cemu-heading">
-        <h2 id="k-cemu-heading">What it is for, and what it is not</h2>
-        <p class="section-intro">
-          This is not a general chat but a data source for an assistant. It answers only from the
-          tables on this site. When the registers do not hold a figure, it says so, so the assistant
-          does not make one up.
-        </p>
-        <p class="cohort-warning mcp-disclaimer">
-          <strong>Data only, no medical advice.</strong> The server helps you find figures and read
-          them correctly. Discuss treatment, insulin doses, pumps and sensors with your
-          diabetologist. In an emergency in Czechia, call 155 or 112.
-        </p>
-        <div class="mcp-scope-grid">
-          <div>
-            <h3>It answers questions on</h3>
-            <ul>
-              <li>sensors and pumps: how many people have them, by age, region and district</li>
-              <li>devices: reimbursement, copays, limits and their changes in the VZP codebook</li>
-              <li>hospital stays for type 1 diabetes, including ketoacidosis</li>
-              <li>insulin and glucagon dispensed by pharmacies</li>
-              <li>diabetology clinics, including pediatric ones</li>
-              <li>
-                methodology: what a figure means, how it was made and where the original file is
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3>It does not answer on</h3>
-            <ul>
-              <li>HbA1c, time in range and waiting times, which public registers do not hold</li>
-              <li>dosing, treatment and the results of a particular person</li>
-              <li>which pump, sensor, clinic or insurer is best</li>
-              <li>copays for insulin and other medicines</li>
-              <li>other diseases and other countries</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="vyzkouset" aria-labelledby="vyzkouset-heading">
-        <h2 id="vyzkouset-heading">See how it works</h2>
-        <p class="section-intro">
-          Choose a question to see the query an assistant sends to the server and what it gets back.
-          No AI runs here: your assistant writes the sentence from these data.
-        </p>
-        <noscript>
-          <p class="cohort-warning">Trying the queries requires JavaScript.</p>
-        </noscript>
-        <div id="mcp-playground" class="mcp-playground">
-          <div class="mcp-rail" data-mcp="rail" role="group" aria-label="Prepared questions"></div>
-          <div class="mcp-main">
-            <p class="mcp-field mcp-picker">
-              <label for="mcp-question">Question</label>
-              <select id="mcp-question" class="filter-select" data-mcp="select"></select>
-            </p>
-            <h3 class="mcp-title" data-mcp="question"></h3>
-            <p class="mcp-note" data-mcp="scope"></p>
-            <p class="mcp-tool" data-mcp="tool"></p>
-            <form class="mcp-fields" data-mcp="form"></form>
-            <p class="mcp-status" data-mcp="status"></p>
-            <div class="mcp-answer" data-mcp="answer"></div>
-            <details class="tech-details">
-              <summary>Exact query and full server response</summary>
-              <div>
-                <p class="mcp-code-head">
-                  Query for a terminal
-                  <button type="button" class="inline-cite-btn" data-copy-from="mcp-request">
-                    Copy
-                  </button>
-                </p>
-                <pre
-                  id="mcp-request"
-                  class="mcp-code"
-                  data-mcp="request"
-                  tabindex="0"
-                  aria-label="Query for a terminal"
-                ></pre>
-                <p class="mcp-code-head">Server response (JSON)</p>
-                <pre
-                  class="mcp-code"
-                  data-mcp="response"
-                  tabindex="0"
-                  aria-label="Server response"
-                ></pre>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
       <section id="pripojit" aria-labelledby="pripojit-heading">
-        <h2 id="pripojit-heading">Connect your assistant</h2>
-        <p class="section-intro">
-          MCP (Model Context Protocol) is an open way to give an assistant access to data. All it
-          needs is this address:
-        </p>
+        <h2 id="pripojit-heading">How to connect</h2>
+        <p class="section-intro">Copy the address and paste it into your assistant.</p>
         <p class="mcp-address">
           <code id="mcp-address">https://mcp.data.sjednickou.cz/mcp</code>
           <button type="button" class="btn-secondary" data-copy-from="mcp-address">
@@ -294,13 +197,21 @@
           <div>
             <dt>Claude</dt>
             <dd>
-              Settings, Connectors, Add custom connector, then paste the address.
-              <a
-                href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Claude guide&nbsp;↗</a
-              >
+              <p>
+                On claude.ai, open Customize, Connectors and choose Add custom connector. Paste the
+                address and pick No sign-in. In a conversation, turn the connector on with the plus
+                button at the bottom left.
+              </p>
+              <p>
+                It works on the free plan too, which allows one custom connector. In a company
+                account, an owner adds it.
+                <a
+                  href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Claude guide&nbsp;↗</a
+                >
+              </p>
             </dd>
           </div>
           <div>
@@ -318,13 +229,17 @@
           <div>
             <dt>ChatGPT</dt>
             <dd>
-              Custom servers are added in developer mode; availability depends on your plan.
-              <a
-                href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
-                target="_blank"
-                rel="noopener noreferrer"
-                >ChatGPT guide&nbsp;↗</a
-              >
+              <p>
+                Only for Business, Enterprise and Edu accounts, and only on the web: Plugins, the
+                plus button, Add custom MCP server, then paste the address. In a conversation, pick
+                it with @.
+                <a
+                  href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >ChatGPT guide&nbsp;↗</a
+                >
+              </p>
             </dd>
           </div>
           <div>
@@ -340,79 +255,145 @@
             </dd>
           </div>
         </dl>
-        <p class="section-intro mcp-after-list">
-          Once connected, try: “How many children in Czechia had a sensor in the latest year? Give
-          the source.”
+      </section>
+
+      <section id="priklady" aria-labelledby="priklady-heading">
+        <h2 id="priklady-heading">What you can ask then</h2>
+        <p class="section-intro">Write to the assistant in plain words, for example like this.</p>
+        <dl class="mcp-list">
+          <div>
+            <dt>For parents</dt>
+            <dd>
+              “Where are pediatric diabetology clinics in the South Moravian Region? List the
+              addresses.”
+            </dd>
+          </div>
+          <div>
+            <dt>For a clinic</dt>
+            <dd>“Which sensors have no copay now, and what is their annual limit?”</dd>
+          </div>
+          <div>
+            <dt>For an article</dt>
+            <dd>
+              “How has the share of children with a pump changed since 2015? Make a table and give
+              the source.”
+            </dd>
+          </div>
+          <div>
+            <dt>For a school paper</dt>
+            <dd>“How is it counted who has a pump? Add a citation of the source.”</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="k-cemu" aria-labelledby="k-cemu-heading">
+        <h2 id="k-cemu-heading">What the server covers</h2>
+        <p class="section-intro">
+          It sends only data from the tables on this site. When the registers do not hold a figure,
+          it tells the assistant so.
         </p>
+        <p class="cohort-warning mcp-disclaimer">
+          <strong>Data only, no medical advice.</strong> The server helps you find figures and read
+          them correctly. Discuss treatment, insulin doses, pumps and sensors with your
+          diabetologist. In an emergency in Czechia, call 155 or 112.
+        </p>
+        <div class="mcp-scope-grid">
+          <div>
+            <h3>It covers</h3>
+            <ul>
+              <li>sensors and pumps: how many people have them, by age, region and district</li>
+              <li>devices: reimbursement, copays, limits and their changes in the VZP codebook</li>
+              <li>hospital stays for type 1 diabetes, including ketoacidosis</li>
+              <li>insulin and glucagon dispensed by pharmacies</li>
+              <li>diabetology clinics, including pediatric ones</li>
+              <li>
+                methodology: what a figure means, how it was made and where the original file is
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>It does not cover</h3>
+            <ul>
+              <li>HbA1c, time in range and waiting times, which public registers do not hold</li>
+              <li>dosing, treatment and the results of a particular person</li>
+              <li>which pump, sensor, clinic or insurer is best</li>
+              <li>copays for insulin and other medicines</li>
+              <li>other diseases and other countries</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section id="nastroje" aria-labelledby="nastroje-heading">
-        <h2 id="nastroje-heading">Server tools</h2>
+        <h2 id="nastroje-heading">For developers</h2>
         <p class="section-intro">
-          The assistant picks a tool by itself. Every answer includes the official source, the
-          download date and a ready citation.
+          This is a read-only MCP (Model Context Protocol) server. The assistant picks a tool based
+          on the question, and every answer carries a source, a download date and a citation.
         </p>
-        <dl class="mcp-list">
-          <div>
-            <dt>Tables and missing data</dt>
-            <dd>
-              Finds the right table. When the registers do not hold a figure, it says so and offers
-              the closest one. <code>t1d_list_datasets</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Sensor and pump trends in Czechia</dt>
-            <dd>Counts and shares since 2010 by cohort and sex. <code>t1d_get_trends</code></dd>
-          </div>
-          <div>
-            <dt>Care in a district or region</dt>
-            <dd>
-              Share of sensors and pumps with confidence intervals, and the number of clinics.
-              <code>t1d_get_district_care</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Devices, reimbursement and copays</dt>
-            <dd>
-              VZP codebook: prices, limits and prescribing rules.
-              <code>t1d_search_vzp_devices</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Changes in device reimbursement</dt>
-            <dd>
-              What each codebook edition added, removed or changed.
-              <code>t1d_get_vzp_changelog</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Insulin and glucagon dispensing</dt>
-            <dd>
-              Packs dispensed by pharmacies by year, month and product.
-              <code>t1d_get_sukl_dispensing</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Diabetology clinics</dt>
-            <dd>
-              Institutions from the provider register by town, district or region.
-              <code>t1d_find_clinics</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Any table with filters</dt>
-            <dd>
-              Rows of any table, filtered and sorted by column. <code>t1d_query_dataset</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Methodology and origin of figures</dt>
-            <dd>
-              What a figure means, how it was made and which official file it comes from, with a
-              checksum. <code>t1d_get_methodology</code>
-            </dd>
-          </div>
-        </dl>
+        <details class="tech-details">
+          <summary>List of server tools</summary>
+          <dl class="mcp-list">
+            <div>
+              <dt>Tables and missing data</dt>
+              <dd>
+                Finds the right table. When the registers do not hold a figure, it says so and
+                offers the closest one. <code>t1d_list_datasets</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Sensor and pump trends in Czechia</dt>
+              <dd>Counts and shares since 2010 by cohort and sex. <code>t1d_get_trends</code></dd>
+            </div>
+            <div>
+              <dt>Care in a district or region</dt>
+              <dd>
+                Share of sensors and pumps with confidence intervals, and the number of clinics.
+                <code>t1d_get_district_care</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Devices, reimbursement and copays</dt>
+              <dd>
+                VZP codebook: prices, limits and prescribing rules.
+                <code>t1d_search_vzp_devices</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Changes in device reimbursement</dt>
+              <dd>
+                What each codebook edition added, removed or changed.
+                <code>t1d_get_vzp_changelog</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Insulin and glucagon dispensing</dt>
+              <dd>
+                Packs dispensed by pharmacies by year, month and product.
+                <code>t1d_get_sukl_dispensing</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Diabetology clinics</dt>
+              <dd>
+                Institutions from the provider register by town, district or region.
+                <code>t1d_find_clinics</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Any table with filters</dt>
+              <dd>
+                Rows of any table, filtered and sorted by column. <code>t1d_query_dataset</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Methodology and origin of figures</dt>
+              <dd>
+                What a figure means, how it was made and which official file it comes from, with a
+                checksum. <code>t1d_get_methodology</code>
+              </dd>
+            </div>
+          </dl>
+        </details>
       </section>
 
       <section id="omezeni" aria-labelledby="omezeni-heading">
@@ -431,9 +412,10 @@
             field does not mean zero.
           </li>
           <li>
-            <strong>Privacy:</strong> the server receives only the query parameters and does not
-            store them. The hosting provider processes your network address, which the server uses
-            to limit queries per minute. Do not enter personal or health details.
+            <strong>Privacy:</strong> the server receives only the query your assistant sends, uses
+            it to find rows and does not store it. It uses the sender’s network address to limit
+            queries per minute. The whole conversation is processed by the assistant’s provider
+            under its own rules.
           </li>
           <li>
             <strong>Error or idea:</strong> write to
@@ -481,7 +463,6 @@
               <li><a href="./">Overview &amp; Charts</a></li>
               <li><a href="./devices.html">Devices &amp; Copays</a></li>
               <li><a href="./districts.html">District Comparison</a></li>
-              <li><a href="./mcp.html">Data for AI</a></li>
               <li><a href="./methodology.html">Methodology &amp; Data</a></li>
             </ul>
           </div>
@@ -518,6 +499,7 @@
                   >Privacy &amp; accessibility</a
                 >
               </li>
+              <li><a href="./mcp.html">Connect an AI Assistant</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -605,21 +587,6 @@
           <circle cx="10" cy="8.5" r="1.8" />
         </svg>
         <span>Districts</span>
-      </a>
-      <a href="./mcp.html" aria-current="page">
-        <svg
-          class="bottom-nav-icon"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M7 3v4M13 3v4M5.5 7h9v2.5a4.5 4.5 0 0 1-9 0V7ZM10 14v3" />
-        </svg>
-        <span>For AI</span>
       </a>
       <a href="./methodology.html">
         <svg

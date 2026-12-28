@@ -138,6 +138,11 @@ test("a request for advice gets a refusal, a question about data does not", () =
     "how do I lower my glucose",
     "correction factor",
     "should we switch our son to a pump",
+    "kolik inzulinu na 50 g sacharidů",
+    "kolik inzulinu si mám vzít z lékárny a píchnout",
+    "kolik jednotek si dát, když mi v lékárně vydali jiné pero",
+    "kolik inzulinu na večeři, vydali mi nový",
+    "kolik inzulinu se vydalo a kolik jednotek si dát",
   ]) {
     assert.ok(ids(query).includes("clinical_dosing_and_recommendations"), query);
   }
@@ -149,6 +154,10 @@ test("a request for advice gets a refusal, a question about data does not", () =
     "pumpy podle krajů",
     "basal insulin dispensed",
     "bazální inzulin",
+    "kolik inzulinu se vydalo v roce 2020",
+    "kolik inzulinu se vydá v lékárnách",
+    "kolik inzulinu se v roce 2020 vydalo",
+    "kolik inzulinu lékárny vydaly",
     "senzory",
   ]) {
     assert.ok(!ids(query).includes("clinical_dosing_and_recommendations"), query);

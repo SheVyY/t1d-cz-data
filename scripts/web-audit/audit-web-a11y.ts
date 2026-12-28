@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { waitForMcpAnswer } from "./audit-web-mcp.ts";
 import type {
   AuditCounts,
   AuditPage,
@@ -167,10 +166,8 @@ export async function waitForTargetReady(
     );
     return;
   }
-  if (target.kind === "mcp") {
-    await waitForMcpAnswer(page);
-    return;
-  }
+  // Plain HTML with nothing loaded later.
+  if (target.kind === "mcp") return;
   if (target.kind === "devices") {
     const needCards = vp.width < 768;
     await page.waitForFunction(

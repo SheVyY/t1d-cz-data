@@ -8,9 +8,9 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mcp.data.sjednickou.cz; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'"
     />
-    <title>Data pro AI asistenty: MCP server (beta) · t1d-cz-data</title>
+    <title>Připojení k AI asistentovi (beta) · t1d-cz-data</title>
     <link rel="canonical" href="https://data.sjednickou.cz/docs/mcp.html" />
     <link rel="alternate" hreflang="cs" href="https://data.sjednickou.cz/docs/mcp.html" />
     <link rel="alternate" hreflang="en" href="https://data.sjednickou.cz/docs/en/mcp.html" />
@@ -21,30 +21,30 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b141a" />
     <meta
       name="description"
-      content="MCP server (beta) připojí česká otevřená data o diabetu 1. typu ke Claude, ChatGPT a dalším asistentům. Jen pro čtení, bez přihlášení, se zdrojem u každé odpovědi."
+      content="Jak připojit data o diabetu 1. typu z českých registrů ke Claude, ChatGPT nebo jinému AI asistentovi. Zdarma, bez přihlášení a jen pro čtení."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="t1d-cz-data" />
-    <meta property="og:title" content="Data pro AI asistenty: MCP server (beta) · t1d-cz-data" />
+    <meta property="og:title" content="Připojení k AI asistentovi (beta) · t1d-cz-data" />
     <meta
       property="og:description"
-      content="MCP server (beta) připojí česká otevřená data o diabetu 1. typu ke Claude, ChatGPT a dalším asistentům. Jen pro čtení, bez přihlášení, se zdrojem u každé odpovědi."
+      content="Jak připojit data o diabetu 1. typu z českých registrů ke Claude, ChatGPT nebo jinému AI asistentovi. Zdarma, bez přihlášení a jen pro čtení."
     />
     <meta property="og:url" content="https://data.sjednickou.cz/docs/mcp.html" />
     <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="t1d-cz-data: Data pro AI asistenty" />
+    <meta property="og:image:alt" content="t1d-cz-data: Připojení k AI asistentovi" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Data pro AI asistenty: MCP server (beta) · t1d-cz-data" />
+    <meta name="twitter:title" content="Připojení k AI asistentovi (beta) · t1d-cz-data" />
     <meta
       name="twitter:description"
-      content="MCP server (beta) připojí česká otevřená data o diabetu 1. typu ke Claude, ChatGPT a dalším asistentům. Jen pro čtení, bez přihlášení, se zdrojem u každé odpovědi."
+      content="Jak připojit data o diabetu 1. typu z českých registrů ke Claude, ChatGPT nebo jinému AI asistentovi. Zdarma, bez přihlášení a jen pro čtení."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
-    <meta name="twitter:image:alt" content="t1d-cz-data: Data pro AI asistenty" />
+    <meta name="twitter:image:alt" content="t1d-cz-data: Připojení k AI asistentovi" />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./app.js"></script>
   </head>
@@ -68,9 +68,6 @@
             <a href="./okresy.html"
               ><span class="label-full">Srovnání okresů</span
               ><span class="label-short">Okresy</span></a
-            >
-            <a href="./mcp.html" aria-current="page"
-              ><span class="label-full">Data pro AI</span><span class="label-short">Pro AI</span></a
             >
             <a href="./metodika.html"
               ><span class="label-full">Metodika a data</span
@@ -176,116 +173,26 @@
           <span class="mcp-beta">Beta</span> Server průběžně testujeme a zpřesňujeme ·
           <span id="meta-date">Data k: 2026-12-17</span>
         </p>
-        <h1>Data přímo v AI asistentovi</h1>
+        <h1>Připojení k AI asistentovi</h1>
         <p class="lead">
-          MCP server připojí tyto tabulky ke Claude, ChatGPT a dalším asistentům. Asistent pak
-          nemusí čísla odhadovat z paměti: dostane je z českých registrů i s odkazem na zdroj.
+          Připojte tabulky tohoto webu ke Claude, ChatGPT nebo jinému asistentovi. Čísla o cukrovce
+          1. typu pak bere odsud a ke každému dostane i zdroj.
         </p>
-        <p class="meta-strip">Jen pro čtení · Bez přihlášení · Dotazy neukládáme</p>
+        <p class="meta-strip">Zdarma · Bez přihlášení · Jen pro čtení</p>
         <nav class="subpage-jump-nav" aria-label="Sekce stránky">
-          <a href="#k-cemu">K čemu je</a>
-          <a href="#vyzkouset">Vyzkoušet</a>
-          <a href="#pripojit">Připojit</a>
-          <a href="#nastroje">Nástroje</a>
+          <a href="#pripojit">Jak připojit</a>
+          <a href="#priklady">Na co se ptát</a>
+          <a href="#k-cemu">Co server ví a neví</a>
+          <a href="#nastroje">Pro vývojáře</a>
           <a href="#omezeni">Omezení a soukromí</a>
         </nav>
       </div>
     </header>
 
     <main id="main" class="wrap">
-      <section id="k-cemu" aria-labelledby="k-cemu-heading">
-        <h2 id="k-cemu-heading">K čemu je a k čemu ne</h2>
-        <p class="section-intro">
-          Není to obecný chat, ale zdroj dat pro asistenta. Odpovídá jen z tabulek tohoto webu. Když
-          údaj v registrech není, napíše to, aby si ho asistent nedomýšlel.
-        </p>
-        <p class="cohort-warning mcp-disclaimer">
-          <strong>Jen data, žádné lékařské rady.</strong> Server pomáhá čísla najít a správně číst.
-          Léčbu, dávky inzulinu, pumpu i senzor řešte se svým diabetologem. V&nbsp;nouzi volejte 155
-          nebo 112.
-        </p>
-        <div class="mcp-scope-grid">
-          <div>
-            <h3>Odpoví na</h3>
-            <ul>
-              <li>senzory a pumpy: kolik lidí je má, podle věku, kraje a okresu</li>
-              <li>pomůcky: úhrady, doplatky, limity a jejich změny v číselníku VZP</li>
-              <li>hospitalizace pro diabetes 1. typu včetně ketoacidózy</li>
-              <li>výdej inzulinu a glukagonu v lékárnách</li>
-              <li>diabetologická pracoviště, i dětská</li>
-              <li>metodiku: co číslo znamená, jak vzniklo a kde je původní soubor</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Neodpoví na</h3>
-            <ul>
-              <li>HbA1c, čas v cílovém rozmezí a čekací doby, ve veřejných registrech nejsou</li>
-              <li>dávkování, léčbu a výsledky konkrétního člověka</li>
-              <li>která pumpa, senzor, pracoviště nebo pojišťovna je nejlepší</li>
-              <li>doplatky na inzulin a jiné léky</li>
-              <li>jiné nemoci a jiné země</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="vyzkouset" aria-labelledby="vyzkouset-heading">
-        <h2 id="vyzkouset-heading">Vyzkoušejte, jak pracuje</h2>
-        <p class="section-intro">
-          Vyberte otázku a uvidíte, jaký dotaz asistent serveru pošle a co dostane zpět. Žádná AI tu
-          neběží: větu z těchto dat skládá až váš asistent.
-        </p>
-        <noscript>
-          <p class="cohort-warning">Zkoušení dotazů potřebuje zapnutý JavaScript.</p>
-        </noscript>
-        <div id="mcp-playground" class="mcp-playground">
-          <div class="mcp-rail" data-mcp="rail" role="group" aria-label="Připravené otázky"></div>
-          <div class="mcp-main">
-            <p class="mcp-field mcp-picker">
-              <label for="mcp-question">Otázka</label>
-              <select id="mcp-question" class="filter-select" data-mcp="select"></select>
-            </p>
-            <h3 class="mcp-title" data-mcp="question"></h3>
-            <p class="mcp-note" data-mcp="scope"></p>
-            <p class="mcp-tool" data-mcp="tool"></p>
-            <form class="mcp-fields" data-mcp="form"></form>
-            <p class="mcp-status" data-mcp="status"></p>
-            <div class="mcp-answer" data-mcp="answer"></div>
-            <details class="tech-details">
-              <summary>Přesný dotaz a celá odpověď serveru</summary>
-              <div>
-                <p class="mcp-code-head">
-                  Dotaz pro terminál
-                  <button type="button" class="inline-cite-btn" data-copy-from="mcp-request">
-                    Kopírovat
-                  </button>
-                </p>
-                <pre
-                  id="mcp-request"
-                  class="mcp-code"
-                  data-mcp="request"
-                  tabindex="0"
-                  aria-label="Dotaz pro terminál"
-                ></pre>
-                <p class="mcp-code-head">Odpověď serveru (JSON)</p>
-                <pre
-                  class="mcp-code"
-                  data-mcp="response"
-                  tabindex="0"
-                  aria-label="Odpověď serveru"
-                ></pre>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
       <section id="pripojit" aria-labelledby="pripojit-heading">
-        <h2 id="pripojit-heading">Připojení k asistentovi</h2>
-        <p class="section-intro">
-          MCP (Model Context Protocol) je otevřený způsob, jak asistentovi zpřístupnit data. Stačí
-          mu dát tuto adresu:
-        </p>
+        <h2 id="pripojit-heading">Jak připojit</h2>
+        <p class="section-intro">Zkopírujte adresu a vložte ji do svého asistenta.</p>
         <p class="mcp-address">
           <code id="mcp-address">https://mcp.data.sjednickou.cz/mcp</code>
           <button type="button" class="btn-secondary" data-copy-from="mcp-address">
@@ -296,13 +203,21 @@
           <div>
             <dt>Claude</dt>
             <dd>
-              Nastavení, Connectors, Add custom connector a vložit adresu.
-              <a
-                href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Návod Claude&nbsp;↗</a
-              >
+              <p>
+                Na webu claude.ai otevřete Customize, Connectors a zvolte Add custom connector.
+                Vložte adresu a u přihlášení vyberte No sign-in. V&nbsp;rozhovoru konektor zapnete
+                tlačítkem plus vlevo dole.
+              </p>
+              <p>
+                Funguje i zdarma, tam jde přidat jeden vlastní konektor. Ve firemním účtu ho přidává
+                správce.
+                <a
+                  href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Návod Claude&nbsp;↗</a
+                >
+              </p>
             </dd>
           </div>
           <div>
@@ -320,13 +235,16 @@
           <div>
             <dt>ChatGPT</dt>
             <dd>
-              Vlastní server se přidává ve vývojářském režimu, dostupnost závisí na tarifu.
-              <a
-                href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Návod ChatGPT&nbsp;↗</a
-              >
+              <p>
+                Jen pro účty Business, Enterprise a Edu a jen na webu: Plugins, tlačítko plus, Add
+                custom MCP server a vložit adresu. V&nbsp;rozhovoru ho pak vyberete přes @.
+                <a
+                  href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Návod ChatGPT&nbsp;↗</a
+                >
+              </p>
             </dd>
           </div>
           <div>
@@ -342,80 +260,139 @@
             </dd>
           </div>
         </dl>
-        <p class="section-intro mcp-after-list">
-          Po připojení zkuste: „Kolik dětí v Česku mělo v posledním roce senzor? Uveď zdroj.“
+      </section>
+
+      <section id="priklady" aria-labelledby="priklady-heading">
+        <h2 id="priklady-heading">Na co se pak můžete ptát</h2>
+        <p class="section-intro">Pište asistentovi běžnými slovy, třeba takhle.</p>
+        <dl class="mcp-list">
+          <div>
+            <dt>Pro rodiče</dt>
+            <dd>„Kde je v Jihomoravském kraji dětská diabetologie? Napiš adresy.“</dd>
+          </div>
+          <div>
+            <dt>Do ambulance</dt>
+            <dd>„Které senzory jsou teď bez doplatku a jaký mají roční limit?“</dd>
+          </div>
+          <div>
+            <dt>Do článku</dt>
+            <dd>„Jak se od roku 2015 měnil podíl dětí s pumpou? Udělej tabulku a uveď zdroj.“</dd>
+          </div>
+          <div>
+            <dt>Do školní práce</dt>
+            <dd>„Podle čeho se počítá, kdo má pumpu? Přidej citaci zdroje.“</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="k-cemu" aria-labelledby="k-cemu-heading">
+        <h2 id="k-cemu-heading">Co server ví a co ne</h2>
+        <p class="section-intro">
+          Posílá jen údaje z tabulek tohoto webu. Když údaj v registrech není, asistentovi to
+          napíše.
         </p>
+        <p class="cohort-warning mcp-disclaimer">
+          <strong>Jen data, žádné lékařské rady.</strong> Server pomáhá čísla najít a správně číst.
+          Léčbu, dávky inzulinu, pumpu i senzor řešte se svým diabetologem. V&nbsp;nouzi volejte 155
+          nebo 112.
+        </p>
+        <div class="mcp-scope-grid">
+          <div>
+            <h3>Ví</h3>
+            <ul>
+              <li>senzory a pumpy: kolik lidí je má, podle věku, kraje a okresu</li>
+              <li>pomůcky: úhrady, doplatky, limity a jejich změny v číselníku VZP</li>
+              <li>hospitalizace pro diabetes 1. typu včetně ketoacidózy</li>
+              <li>výdej inzulinu a glukagonu v lékárnách</li>
+              <li>diabetologická pracoviště, i dětská</li>
+              <li>metodiku: co číslo znamená, jak vzniklo a kde je původní soubor</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Neví nebo neřeší</h3>
+            <ul>
+              <li>HbA1c, čas v cílovém rozmezí a čekací doby, ve veřejných registrech nejsou</li>
+              <li>dávkování, léčbu a výsledky konkrétního člověka</li>
+              <li>která pumpa, senzor, pracoviště nebo pojišťovna je nejlepší</li>
+              <li>doplatky na inzulin a jiné léky</li>
+              <li>jiné nemoci a jiné země</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section id="nastroje" aria-labelledby="nastroje-heading">
-        <h2 id="nastroje-heading">Nástroje serveru</h2>
+        <h2 id="nastroje-heading">Pro vývojáře</h2>
         <p class="section-intro">
-          Asistent si nástroj vybírá sám podle otázky. Každá odpověď obsahuje úřední zdroj, datum
-          stažení a hotovou citaci.
+          Je to server MCP (Model Context Protocol), jen pro čtení. Asistent si nástroj vybírá sám
+          podle otázky a s každou odpovědí dostane zdroj, datum stažení a citaci.
         </p>
-        <dl class="mcp-list">
-          <div>
-            <dt>Seznam tabulek a chybějících dat</dt>
-            <dd>
-              Najde vhodnou tabulku. Když údaj v registrech není, řekne to a nabídne nejbližší
-              dostupný. <code>t1d_list_datasets</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Vývoj senzorů a pump v Česku</dt>
-            <dd>
-              Počty a podíly od roku 2010 podle skupiny a pohlaví. <code>t1d_get_trends</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Péče v okrese nebo kraji</dt>
-            <dd>
-              Podíl senzorů a pump s intervalem spolehlivosti a počet ambulancí.
-              <code>t1d_get_district_care</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Pomůcky, úhrady a doplatky</dt>
-            <dd>
-              Číselník VZP: ceny, limity, podmínky předpisu. <code>t1d_search_vzp_devices</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Změny v úhradách pomůcek</dt>
-            <dd>
-              Co ve vydáních číselníku přibylo, zmizelo nebo se změnilo.
-              <code>t1d_get_vzp_changelog</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Výdej inzulinu a glukagonu</dt>
-            <dd>
-              Balení vydaná v lékárnách podle roku, měsíce a přípravku.
-              <code>t1d_get_sukl_dispensing</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Diabetologická pracoviště</dt>
-            <dd>
-              Instituce z registru poskytovatelů podle obce, okresu nebo kraje.
-              <code>t1d_find_clinics</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Kterákoli tabulka s filtry</dt>
-            <dd>
-              Řádky libovolné tabulky, filtrování a řazení podle sloupců.
-              <code>t1d_query_dataset</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Metodika a původ čísel</dt>
-            <dd>
-              Co číslo znamená, jak vzniklo a z jakého úředního souboru, s kontrolním součtem.
-              <code>t1d_get_methodology</code>
-            </dd>
-          </div>
-        </dl>
+        <details class="tech-details">
+          <summary>Seznam nástrojů serveru</summary>
+          <dl class="mcp-list">
+            <div>
+              <dt>Seznam tabulek a chybějících dat</dt>
+              <dd>
+                Najde vhodnou tabulku. Když údaj v registrech není, řekne to a nabídne nejbližší
+                dostupný. <code>t1d_list_datasets</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Vývoj senzorů a pump v Česku</dt>
+              <dd>
+                Počty a podíly od roku 2010 podle skupiny a pohlaví. <code>t1d_get_trends</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Péče v okrese nebo kraji</dt>
+              <dd>
+                Podíl senzorů a pump s intervalem spolehlivosti a počet ambulancí.
+                <code>t1d_get_district_care</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Pomůcky, úhrady a doplatky</dt>
+              <dd>
+                Číselník VZP: ceny, limity, podmínky předpisu. <code>t1d_search_vzp_devices</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Změny v úhradách pomůcek</dt>
+              <dd>
+                Co ve vydáních číselníku přibylo, zmizelo nebo se změnilo.
+                <code>t1d_get_vzp_changelog</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Výdej inzulinu a glukagonu</dt>
+              <dd>
+                Balení vydaná v lékárnách podle roku, měsíce a přípravku.
+                <code>t1d_get_sukl_dispensing</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Diabetologická pracoviště</dt>
+              <dd>
+                Instituce z registru poskytovatelů podle obce, okresu nebo kraje.
+                <code>t1d_find_clinics</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Kterákoli tabulka s filtry</dt>
+              <dd>
+                Řádky libovolné tabulky, filtrování a řazení podle sloupců.
+                <code>t1d_query_dataset</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Metodika a původ čísel</dt>
+              <dd>
+                Co číslo znamená, jak vzniklo a z jakého úředního souboru, s kontrolním součtem.
+                <code>t1d_get_methodology</code>
+              </dd>
+            </div>
+          </dl>
+        </details>
       </section>
 
       <section id="omezeni" aria-labelledby="omezeni-heading">
@@ -434,9 +411,9 @@
             proto neznamená nulu.
           </li>
           <li>
-            <strong>Soukromí:</strong> server dostane jen parametry dotazu a neukládá je. Síťovou
-            adresu zpracuje poskytovatel hostingu, server podle ní omezuje počet dotazů za minutu.
-            Osobní ani zdravotní údaje do dotazů nepište.
+            <strong>Soukromí:</strong> server dostane jen dotaz, který mu pošle asistent, najde
+            podle něj řádky a neukládá ho. Síťovou adresu odesílatele používá k omezení počtu dotazů
+            za minutu. Celý rozhovor zpracovává provozovatel asistenta podle svých pravidel.
           </li>
           <li>
             <strong>Chyba nebo nápad:</strong> napište do
@@ -482,7 +459,6 @@
               <li><a href="./">Přehled a grafy</a></li>
               <li><a href="./pomucky.html">Pomůcky a doplatky</a></li>
               <li><a href="./okresy.html">Srovnání okresů</a></li>
-              <li><a href="./mcp.html">Data pro AI</a></li>
               <li><a href="./metodika.html">Metodika a data</a></li>
             </ul>
           </div>
@@ -517,6 +493,7 @@
               <li>
                 <a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a>
               </li>
+              <li><a href="./mcp.html">Připojení k AI asistentovi</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -604,21 +581,6 @@
           <circle cx="10" cy="8.5" r="1.8" />
         </svg>
         <span>Okresy</span>
-      </a>
-      <a href="./mcp.html" aria-current="page">
-        <svg
-          class="bottom-nav-icon"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M7 3v4M13 3v4M5.5 7h9v2.5a4.5 4.5 0 0 1-9 0V7ZM10 14v3" />
-        </svg>
-        <span>Pro AI</span>
       </a>
       <a href="./metodika.html">
         <svg

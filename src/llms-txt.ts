@@ -152,7 +152,7 @@ export function renderLlmsTxt(
     `- Overview & ${inv.chartsCount} interactive charts (EN): ${DATA_PORTAL_URL}/docs/en/index.html`,
     `- Devices & reimbursement calculator (CS/EN): ${DATA_PORTAL_URL}/docs/pomucky.html | ${DATA_PORTAL_URL}/docs/en/devices.html`,
     `- 77 districts explorer (CS/EN): ${DATA_PORTAL_URL}/docs/okresy.html | ${DATA_PORTAL_URL}/docs/en/districts.html`,
-    `- MCP server: what it answers, live queries, how to connect (CS/EN): ${DATA_PORTAL_URL}/docs/mcp.html | ${DATA_PORTAL_URL}/docs/en/mcp.html`,
+    `- How to connect an AI assistant (CS/EN): ${DATA_PORTAL_URL}/docs/mcp.html | ${DATA_PORTAL_URL}/docs/en/mcp.html`,
     `- Methodology, press & corrections (CS/EN): ${DATA_PORTAL_URL}/docs/metodika.html#pro-media | ${DATA_PORTAL_URL}/docs/en/methodology.html#press`,
     "",
     `## Published datasets (${metrics.datasets.length} tables)`

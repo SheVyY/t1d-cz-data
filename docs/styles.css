@@ -527,7 +527,7 @@ body {
   }
 }
 
-/* Phone (< 768px): minimal single-row top bar + 5-item bottom tab bar */
+/* Phone (< 768px): minimal single-row top bar + 4-item bottom tab bar */
 @media (max-width: 767px) {
   html {
     scroll-padding-top: 3.5rem;
@@ -585,7 +585,7 @@ body {
     bottom: 0;
     z-index: 45;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     background: var(--page);
     border-top: 1px solid var(--rule);
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -7524,7 +7524,7 @@ html[data-theme="dark"] #vg-tooltip-element {
   }
 }
 
-/* MCP page: scope, playground and connection guide. Rail, buttons, tables and folds are shared. */
+/* The page on connecting an AI assistant: address, steps, scope and limits. */
 .mcp-beta {
   display: inline-block;
   margin-right: 4px;
@@ -7536,241 +7536,30 @@ html[data-theme="dark"] #vg-tooltip-element {
   color: var(--accent);
 }
 
+.mcp-disclaimer {
+  margin-bottom: 26px;
+}
+
 .mcp-scope-grid {
   display: grid;
   gap: 24px 48px;
 }
 
 .mcp-scope-grid ul,
-.mcp-limits,
-.mcp-caveats ul {
+.mcp-limits {
   margin: 0;
   padding-left: 20px;
   color: var(--ink-secondary);
 }
 
 .mcp-scope-grid li,
-.mcp-limits li,
-.mcp-caveats li {
+.mcp-limits li {
   max-width: var(--measure);
   margin-bottom: 7px;
 }
 
 .mcp-limits strong {
   color: var(--ink);
-}
-
-.mcp-caveats ul {
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.mcp-playground {
-  border-top: 1px solid var(--rule);
-  padding-top: 16px;
-}
-
-.mcp-disclaimer {
-  margin-bottom: 26px;
-}
-
-.mcp-rail {
-  display: none;
-}
-
-.mcp-question {
-  justify-content: center;
-}
-
-.mcp-main {
-  min-width: 0;
-}
-
-.mcp-title {
-  margin-bottom: 6px;
-}
-
-.mcp-note,
-.mcp-tool,
-.mcp-status {
-  max-width: var(--measure);
-  margin: 0 0 12px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink-secondary);
-}
-
-.mcp-tool {
-  color: var(--ink-muted);
-}
-
-.mcp-fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
-  gap: 14px 16px;
-  align-items: end;
-}
-
-form.mcp-fields {
-  margin: 0 0 16px;
-  padding: 14px 0 18px;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-
-.mcp-field {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-  margin: 0;
-}
-
-.mcp-field.is-wide,
-.mcp-more {
-  grid-column: 1 / -1;
-}
-
-.mcp-field label {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* The parameter name belongs to the exact request, so it stays visible but quiet. */
-.mcp-field label code {
-  margin-left: 6px;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-muted);
-}
-
-.mcp-field .filter-input,
-.mcp-field .filter-select {
-  width: 100%;
-}
-
-.mcp-picker {
-  margin-bottom: 18px;
-}
-
-.mcp-more summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.mcp-more .mcp-fields {
-  padding-top: 6px;
-}
-
-.mcp-fields .btn-primary {
-  justify-self: start;
-  border: 0;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.mcp-status {
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
-}
-
-.mcp-status.is-problem {
-  color: var(--warn-ink);
-}
-
-.mcp-answer {
-  transition: opacity 140ms ease-out;
-}
-
-.mcp-answer[aria-busy="true"] {
-  opacity: 0.55;
-}
-
-.mcp-gap p {
-  margin: 0;
-}
-
-.mcp-gap p + p {
-  margin-top: 6px;
-}
-
-.mcp-table table {
-  margin-top: 0;
-}
-
-.mcp-topic p,
-.mcp-refusal {
-  max-width: var(--measure);
-  margin: 0 0 10px;
-}
-
-.mcp-proof {
-  margin-top: 20px;
-}
-
-.mcp-proof h4 {
-  margin: 0 0 8px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.mcp-proof dl,
-.mcp-list {
-  margin: 0;
-}
-
-.mcp-proof dl > div {
-  display: grid;
-  gap: 2px 16px;
-  padding: 9px 0;
-  border-top: 1px solid var(--rule);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.mcp-proof dt {
-  color: var(--ink-muted);
-}
-
-.mcp-proof dd,
-.mcp-list dd {
-  min-width: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.mcp-answer > .mcp-note {
-  margin: 14px 0 18px;
-}
-
-.mcp-code-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4px 16px;
-  margin: 12px 0 6px;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-
-.mcp-code {
-  max-height: 22rem;
-  margin: 0;
-  padding: 12px 14px;
-  overflow: auto;
-  background: var(--surface-subtle);
-  border-radius: var(--radius-sm);
-  font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 .mcp-address {
@@ -7784,6 +7573,10 @@ form.mcp-fields {
 .mcp-address code {
   font-size: 16px;
   overflow-wrap: anywhere;
+}
+
+.mcp-list {
+  margin: 0;
 }
 
 .mcp-list > div {
@@ -7802,8 +7595,19 @@ form.mcp-fields {
 }
 
 .mcp-list dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
   max-width: var(--measure);
   color: var(--ink-secondary);
+}
+
+.mcp-list dd > p {
+  margin: 0 0 8px;
+}
+
+.mcp-list dd > p:last-child {
+  margin-bottom: 0;
 }
 
 .mcp-after-list {
@@ -7814,31 +7618,7 @@ form.mcp-fields {
   .mcp-scope-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .mcp-playground {
-    display: grid;
-    grid-template-columns: 284px minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-  }
-  .mcp-rail {
-    display: block;
-    border-right: 1px solid var(--rule);
-    padding-right: 12px;
-  }
-  .mcp-picker {
-    display: none;
-  }
-  .mcp-proof dl > div {
-    grid-template-columns: 9.5em minmax(0, 1fr);
-  }
   .mcp-list > div {
     grid-template-columns: 17em minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .mcp-playground {
-    grid-template-columns: 316px minmax(0, 1fr);
-    gap: 36px;
   }
 }
