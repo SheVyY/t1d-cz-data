@@ -47,19 +47,19 @@
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
     "fastest-levenshtein": "1.0.16",
-    "hyparquet-writer": "^0.18.9",
-    "read-excel-file": "^9.3.28",
+    "hyparquet-writer": "^0.18.12",
+    "read-excel-file": "^9.3.32",
     "undici": "^8.14.1",
     "write-excel-file": "^4.1.21",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "hyparquet": "^1.35.1",
-    "knip": "6.56.0",
+    "hyparquet": "^1.35.3",
+    "knip": "6.57.0",
     "prettier": "^3.10.3",
-    "typescript": "^7.0.2",
-    "vega": "^6.4.2",
+    "typescript": "^7.1.2",
+    "vega": "^6.4.3",
     "vega-embed": "7.4.0",
     "vega-interpreter": "1.2.1",
     "vega-lite": "^6.5.0"
