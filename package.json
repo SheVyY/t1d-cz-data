@@ -61,7 +61,7 @@
     "typescript": "^7.0.2",
     "vega": "^6.4.2",
     "vega-embed": "7.4.0",
-    "vega-interpreter": "1.2.1",
+    "vega-interpreter": "2.3.3",
     "vega-lite": "^6.5.0"
   }
 }

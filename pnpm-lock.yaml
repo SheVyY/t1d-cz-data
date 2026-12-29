@@ -210,8 +210,8 @@ importers:
         specifier: 7.4.0
         version: 7.4.0(vega-lite@6.5.0(vega@6.4.2))(vega@6.4.2)
       vega-interpreter:
-        specifier: 1.2.1
-        version: 1.2.1
+        specifier: 2.3.3
+        version: 2.3.3
       vega-lite:
         specifier: ^6.5.0
         version: 6.5.0(vega@6.4.2)
@@ -1085,9 +1085,6 @@ packages:
   vega-hierarchy@5.1.3:
     resolution: {integrity: sha512-bDWDNGuUA4WcOD5CMh9Mahs3CwKxSU3W1XAnDGCpAwfJVoWp7vlVMt1paoTczPFTXtXGxIa3vJu94xWGmI3/og==}
 
-  vega-interpreter@1.2.1:
-    resolution: {integrity: sha512-EMHLGxJ+SWfh1K/fHDRlHEZtLA/2ZNAXItYb5e8CxuAIm/Ha/3DHX/8VlvbTGIciUpuwmcKx4tVhJWlKreQ/Yw==}
-
   vega-interpreter@2.3.3:
     resolution: {integrity: sha512-0WqWQ6ozBXqkIR8QodM1PwOj7VFCF8qnzmYeXNRiX5bUNZKrhlV7BDocpe2HcA3z3g1CnGy7KnljGMFqQvJJRQ==}
 
@@ -1148,9 +1145,6 @@ packages:
 
   vega-typings@2.3.0:
     resolution: {integrity: sha512-CLS2Rd9MUlw1GLzXfNIrs6ubD0gMq/7AtaBUfhlmpAXjxnb15fZ3pJ9cOMmqu5lxdxHYr8eqSNoiIGgpJsiFMQ==}
-
-  vega-util@1.17.4:
-    resolution: {integrity: sha512-+y3ZW7dEqM8Ck+KRsd+jkMfxfE7MrQxUyIpNjkfhIpGEreym+aTn7XUw1DKXqclr8mqTQvbilPo16B3lnBr0wA==}
 
   vega-util@2.1.3:
     resolution: {integrity: sha512-Znj01Gj5XVUw/U7QvwjMhl+XCGs09UF5KDyMXZz9NtjhoKP04anWjcbA7hqoVH+eEigO92KlTi+Yai6Roo1n0A==}
@@ -2004,10 +1998,6 @@ snapshots:
       vega-dataflow: 6.1.3
       vega-util: 2.1.3
 
-  vega-interpreter@1.2.1:
-    dependencies:
-      vega-util: 1.17.4
-
   vega-interpreter@2.3.3:
     dependencies:
       vega-util: 2.1.4
@@ -2121,8 +2111,6 @@ snapshots:
       vega-event-selector: 4.0.0
       vega-expression: 6.2.2
       vega-util: 2.1.3
-
-  vega-util@1.17.4: {}
 
   vega-util@2.1.3: {}
 
