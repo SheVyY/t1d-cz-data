@@ -1,4 +1,4 @@
-// Draws the page's Vega-Lite charts in CSP-safe AST mode (vega-interpreter, zero unsafe-eval) and
+// Draws the page's Vega-Lite charts in CSP-safe AST mode (vega-embed's own interpreter, zero unsafe-eval) and
 // keeps each drawn view, so tabs, zoom and PNG work with the same chart.
 import { PUBLICATION_FONT } from "./chart-palette.mjs";
 import {
@@ -31,21 +31,12 @@ const CZECH_FORMAT_LOCALE = IS_EN
     };
 
 export function createChartEmbedder() {
-  const expressionInterpreter =
-    window.vega && typeof window.vega.expressionInterpreter === "object"
-      ? window.vega.expressionInterpreter
-      : undefined;
   function getEmbedOpts(dark) {
-    return {
-      ...buildVegaEmbedOpts({
-        expressionInterpreter,
-        formatLocale: CZECH_FORMAT_LOCALE,
-        isDark: dark,
-        font: PUBLICATION_FONT,
-      }),
-      ast: Boolean(expressionInterpreter),
-      ...(expressionInterpreter ? { expr: expressionInterpreter } : {}),
-    };
+    return buildVegaEmbedOpts({
+      formatLocale: CZECH_FORMAT_LOCALE,
+      isDark: dark,
+      font: PUBLICATION_FONT,
+    });
   }
   // Long category names wrap onto extra lines on phones (wrapLabel inside labelExpr).
   registerWrapLabel(window.vega);

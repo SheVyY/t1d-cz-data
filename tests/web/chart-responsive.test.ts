@@ -436,7 +436,7 @@ test("stacked panels narrow by the pixels they stick out on a phone or tablet", 
   assert.equal(spec.vconcat[0]!.width, 300);
 });
 
-test("embed options follow the colour scheme and the CSP-safe interpreter", () => {
+test("embed options follow the colour scheme and always use the CSP-safe interpreter", () => {
   const light = buildVegaEmbedOpts({ font: "Inter" });
   assert.equal(
     light.config.title.font,
@@ -444,17 +444,14 @@ test("embed options follow the colour scheme and the CSP-safe interpreter", () =
     "panel titles stay sans like the rest of the chart"
   );
   assert.equal(light.config.title.color, "#111827");
-  assert.equal(light.ast, false);
-  assert.equal("expr" in light, false);
-  const interp = {};
-  const dark = buildVegaEmbedOpts({ isDark: true, expressionInterpreter: interp });
+  assert.equal(light.ast, true, "expressions must never need eval, the CSP forbids it");
+  const dark = buildVegaEmbedOpts({ isDark: true });
   assert.equal(dark.config.axis.labelColor, "#c0ced5");
   assert.equal(dark.config.axis.gridColor, "#253844");
   assert.equal(dark.config.range.category[0], "#3d9ee0");
   assert.equal(light.config.range.category[0], "#0072b2");
   assert.equal("axisQuantitative" in dark.config, false, "solid grid, no dashes");
   assert.equal(dark.ast, true);
-  assert.equal(dark.expr, interp);
 });
 
 test("every drawn chart is one image named by its spec on both pages (#60)", async () => {
