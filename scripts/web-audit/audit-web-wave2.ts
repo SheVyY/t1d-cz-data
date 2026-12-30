@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import { assertOpenDialogContract, closeDialogWithEscapeAndVerifyFocus } from "./audit-web-a11y.ts";
 import type { AuditCounts, AuditPage, BrowserEnv, PageTarget } from "./audit-web-snap.ts";
 
+// Declared here, not imported: page.evaluate callbacks run in the browser and see only its globals.
+declare const document: BrowserEnv["document"];
+
 export async function runWave2MobileChecks(
   page: AuditPage,
   target: PageTarget,
@@ -56,9 +59,7 @@ export async function runWave2MobileChecks(
     await page.fill("#catalog-search", "DKA");
     await page.waitForFunction(
       () => {
-        const n = (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-          "#catalog-list li.catalog-row"
-        ).length;
+        const n = document.querySelectorAll("#catalog-list li.catalog-row").length;
         return n >= 1 && n < 15;
       },
       undefined,
@@ -67,10 +68,7 @@ export async function runWave2MobileChecks(
     await page.click("#catalog-list button[data-catalog-open]");
     await assertOpenDialogContract(page, "catalog-inspector-sheet", vpName);
     await page.waitForFunction(
-      () =>
-        (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-          "#catalog-inspector-sheet .catalog-schema-item"
-        ).length >= 3,
+      () => document.querySelectorAll("#catalog-inspector-sheet .catalog-schema-item").length >= 3,
       undefined,
       { timeout: 10000 }
     );
@@ -88,7 +86,7 @@ export async function runWave2MobileChecks(
     await page.click("#catalog-reset-filters");
     await page.waitForFunction(
       (expected: { rows: number; total: number }) => {
-        const doc = (globalThis as unknown as BrowserEnv).document;
+        const doc = document;
         const rows = doc.querySelectorAll("#catalog-list li.catalog-row").length;
         const more = Number(
           doc
@@ -103,10 +101,7 @@ export async function runWave2MobileChecks(
 
     await page.click("#architektura summary");
     await page.waitForFunction(
-      () =>
-        Boolean(
-          (globalThis as unknown as BrowserEnv).document.getElementById("architektura")?.open
-        ),
+      () => Boolean(document.getElementById("architektura")?.open),
       undefined,
       { timeout: 5000 }
     );
@@ -161,9 +156,7 @@ export async function runWave2TabletDesktopChecks(
     await page.waitForFunction(
       () =>
         /@dataset\{hozak_t1d_cz_data_\d{4}/.test(
-          (globalThis as unknown as BrowserEnv).document.querySelector(
-            "#cite-modal .cite-modal-pre"
-          )?.textContent || ""
+          document.querySelector("#cite-modal .cite-modal-pre")?.textContent || ""
         ),
       undefined,
       { timeout: 5000 }
@@ -196,9 +189,8 @@ export async function runWave2TabletDesktopChecks(
       await page.click('.district-view-btn[data-district-view="detail"]');
       await page.waitForFunction(
         () =>
-          (globalThis as unknown as BrowserEnv).document
-            .getElementById("district-workspace")
-            ?.getAttribute("data-district-view") === "detail",
+          document.getElementById("district-workspace")?.getAttribute("data-district-view") ===
+          "detail",
         undefined,
         { timeout: 5000 }
       );
@@ -239,9 +231,7 @@ export async function runWave2TabletDesktopChecks(
     await page.waitForFunction(
       () =>
         (
-          (globalThis as unknown as BrowserEnv).document.querySelector(
-            "#district-detail-panel .district-detail-name"
-          )?.textContent || ""
+          document.querySelector("#district-detail-panel .district-detail-name")?.textContent || ""
         ).trim() === "Brno-město",
       undefined,
       { timeout: 5000 }
@@ -308,18 +298,14 @@ export async function runWave2TabletDesktopChecks(
     await page.fill("#catalog-search", "sukl");
     await page.waitForFunction(
       (expected: number) =>
-        (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-          "#catalog-rail .catalog-rail-item"
-        ).length === expected,
+        document.querySelectorAll("#catalog-rail .catalog-rail-item").length === expected,
       counts.suklDatasets,
       { timeout: 5000 }
     );
     await page.click("#catalog-reset-filters");
     await page.waitForFunction(
       (expected: number) =>
-        (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-          "#catalog-rail .catalog-rail-item"
-        ).length === expected,
+        document.querySelectorAll("#catalog-rail .catalog-rail-item").length === expected,
       counts.datasets,
       { timeout: 5000 }
     );
