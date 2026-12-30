@@ -573,7 +573,6 @@ body {
   }
   .rex-btn,
   .rex-picker-row,
-  .vzp-compare-btn,
   .chart-zoom-export-link,
   .chart-zoom-export-btn {
     min-height: 44px;
@@ -978,7 +977,6 @@ dialog a:not(.btn-primary):not(.sheet-link-row):hover {
   color: var(--accent);
 }
 
-.inline-cite-btn,
 .footer-cite-btn {
   appearance: none;
   display: inline-flex;
@@ -998,7 +996,6 @@ dialog a:not(.btn-primary):not(.sheet-link-row):hover {
   min-height: 36px;
 }
 
-.inline-cite-btn:hover,
 .footer-cite-btn:hover {
   color: var(--accent-hover);
 }
@@ -1136,7 +1133,6 @@ header.observatory-header > .wrap > .audience-router {
 }
 
 .reading-key-links a,
-.cell-note-link,
 .district-clinic-note-link,
 .chart-stat-link {
   color: inherit;
@@ -1145,7 +1141,6 @@ header.observatory-header > .wrap > .audience-router {
 }
 
 .reading-key-links a:hover,
-.cell-note-link:hover,
 .district-clinic-note-link:hover,
 .chart-stat-link:hover {
   color: var(--accent);

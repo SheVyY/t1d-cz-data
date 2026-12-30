@@ -103,7 +103,6 @@ export function compareNullableNum(
 ): number;
 export function formatVzpLimitOrTerm(s: Partial<VzpDeviceRow>, locale?: "cs" | "en"): string;
 export function districtHiddenLabel(locale?: "cs" | "en"): string;
-export function formatDistrictPct(val: number | null | undefined): string;
 export function formatClinicsCount(total: number | null | undefined, locale?: "cs" | "en"): string;
 export function formatClinicsPaediatric(
   paediatric: number | null | undefined,
@@ -142,10 +141,6 @@ export function filterAndSortVzpRows(
     locale?: "cs" | "en";
   }
 ): { inCategoryCount: number; rows: VzpDeviceRow[] };
-export function mergeDistrictClinics(
-  districtRows: DistrictRow[],
-  clinicDistrictRows: ClinicDistrictRow[]
-): DistrictRow[];
 export function enrichDistrictRows(
   ndrRows: DistrictRow[],
   clinicRows: ClinicDistrictRow[],

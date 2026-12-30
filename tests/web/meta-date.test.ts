@@ -31,12 +31,12 @@ test("every page shows the snapshot date from provenance.json before scripts run
   assert.deepEqual(stale, [], "run `pnpm sync:docs`");
 });
 
-test("app.js writes the same wording as the HTML, so confirming the date changes nothing", async () => {
-  const app = await readFile(path.join(ROOT, "docs/app.js"), "utf8");
+test("source-provenance.mjs writes the same wording as the HTML, so confirming the date changes nothing", async () => {
+  const script = await readFile(path.join(ROOT, "docs/source-provenance.mjs"), "utf8");
   const day = "${prov.generatedAt.slice(0, 10)}";
   for (const lang of ["cs", "en"] as const) {
     const template = "`" + snapshotLabel("2000-01-01", lang).replace("2000-01-01", day) + "`";
-    assert.ok(app.includes(template), `app.js no longer writes ${template}`);
+    assert.ok(script.includes(template), `source-provenance.mjs no longer writes ${template}`);
   }
 });
 

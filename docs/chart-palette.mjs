@@ -2,6 +2,10 @@
 // Specs name only the light hex; dark mode swaps it through darkColorMap(). The rules (colour
 // distance, contrast, colour blindness) are checked in tests/web/chart-palette.test.ts.
 
+/** Fonts written out in full: a downloaded chart leaves the page and its CSS variables behind. */
+export const PUBLICATION_FONT =
+  "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+
 /** Series hues in a fixed order: the first series is blue, the second orange, and so on. */
 export const CATEGORICAL = Object.freeze([
   { name: "blue", light: "#0072b2", dark: "#3d9ee0" },

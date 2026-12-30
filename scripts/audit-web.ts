@@ -30,6 +30,9 @@ import { runLayoutShiftChecks } from "./web-audit/audit-web-cls.ts";
 import { runWave2DeepLinkChecks } from "./web-audit/audit-web-deeplinks.ts";
 import { startStaticServer } from "./web-audit/static-server.ts";
 
+// Declared here, not imported: page.evaluate callbacks run in the browser and see only its globals.
+declare const document: BrowserEnv["document"];
+
 const ROOT = process.cwd();
 
 type PlaywrightModule = {
@@ -144,18 +147,14 @@ async function auditTargetViewport(
       );
       await page.waitForFunction(
         (expected: number) =>
-          (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-            "section.chart-section:not([hidden])"
-          ).length === expected,
+          document.querySelectorAll("section.chart-section:not([hidden])").length === expected,
         expectedNdr,
         { timeout: 8000 }
       );
       await page.click('.chart-tab[data-chart-group="all"]');
       await page.waitForFunction(
         (expected: number) =>
-          (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-            "section.chart-section:not([hidden])"
-          ).length === expected,
+          document.querySelectorAll("section.chart-section:not([hidden])").length === expected,
         counts.charts,
         { timeout: 8000 }
       );

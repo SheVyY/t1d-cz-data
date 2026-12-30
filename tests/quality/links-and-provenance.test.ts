@@ -164,11 +164,11 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
     "docs/index.html must declare a strict Content-Security-Policy meta tag (#122)"
   );
 
-  const appJs = await readFile(path.join(ROOT, "docs", "app.js"), "utf8");
+  const chartEmbedJs = await readFile(path.join(ROOT, "docs", "chart-embed.mjs"), "utf8");
   assert.ok(
-    appJs.includes("expressionInterpreter") &&
-      appJs.includes("ast: Boolean(expressionInterpreter)"),
-    "docs/app.js must enable AST expressionInterpreter mode for strict CSP compatibility"
+    chartEmbedJs.includes("expressionInterpreter") &&
+      chartEmbedJs.includes("ast: Boolean(expressionInterpreter)"),
+    "docs/chart-embed.mjs must enable AST expressionInterpreter mode for strict CSP compatibility"
   );
 
   // Executable scripts are same-origin files with SRI where they are third-party builds.
