@@ -132,13 +132,6 @@ export function districtHiddenLabel(locale = "cs") {
   return locale === "en" ? "hidden, not zero" : "skryto, není nula";
 }
 
-export function formatDistrictPct(val) {
-  if (val !== null && val !== undefined) {
-    return `${Number(val).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`;
-  }
-  return districtHiddenLabel("cs");
-}
-
 const CS_PLURAL = new Intl.PluralRules("cs");
 
 /** "1 ambulance", "3 ambulance", "31 ambulancí" (EN "1 clinic", "31 clinics"). */
@@ -258,22 +251,6 @@ export function filterAndSortVzpRows(allRows, { category, query, zeroOnly, sort,
   });
 
   return { inCategoryCount: inCategory.length, rows: filtered };
-}
-
-export function mergeDistrictClinics(districtRows, clinicDistrictRows) {
-  const byCode = new Map();
-  for (const c of clinicDistrictRows || []) {
-    if (c && c.district_code) byCode.set(c.district_code, c);
-  }
-  return (districtRows || []).map((r) => {
-    const c = byCode.get(r.district_code);
-    return {
-      ...r,
-      clinics_total: c ? Number(c.total_sites ?? 0) : null,
-      clinics_adult: c ? Number(c.adult_diabetology_sites ?? 0) : null,
-      clinics_paediatric: c ? Number(c.paediatric_diabetology_sites ?? 0) : null,
-    };
-  });
 }
 
 export function enrichDistrictRows(ndrRows, clinicRows, commutingRows, rateRows) {

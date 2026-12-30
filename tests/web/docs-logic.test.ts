@@ -16,7 +16,6 @@ import {
   fmtCzk,
   formatCgmDeviceOption,
   formatDaysCount,
-  formatDistrictPct,
   formatExactDistrictPct,
   formatVzpChangelogEntry,
   withEditionDates,
@@ -25,7 +24,6 @@ import {
   getCompatibleTransmittersForSensor,
   inferSensorWearDays,
   isSafeOfficialUrl,
-  mergeDistrictClinics,
   normQuery,
   serializeSafeCsv,
   translateProvenanceField,
@@ -54,12 +52,10 @@ test("isSafeOfficialUrl allows only official Czech public HTTPS hosts without po
   assert.equal(isSafeOfficialUrl("not-a-url"), false);
 });
 
-test("normQuery, fmtCzk, formatDistrictPct, and formatVzpLimitOrTerm handle Czech diacritics and nulls", () => {
+test("normQuery, fmtCzk, and formatVzpLimitOrTerm handle Czech diacritics and nulls", () => {
   assert.equal(normQuery("  Ústecký kraj · 14denní "), "ustecky kraj · 14denni");
   assert.equal(fmtCzk(null), "-");
   assert.match(fmtCzk(53144), /53\s144\sKč/);
-  assert.equal(formatDistrictPct(null), "skryto, není nula");
-  assert.equal(formatDistrictPct(69.8), "69,8 %");
   assert.equal(
     formatVzpLimitOrTerm({ annual_uhs_limit_czk: 53144 }),
     "53\u00a0144\u00a0Kč\u00a0/\u00a0rok"
@@ -274,7 +270,7 @@ test("a VZP change shows when its edition took effect, not the item's own older 
   assert.deepEqual(withEditionDates({}), []);
 });
 
-test("mergeDistrictClinics joins all 77 LAU-1 districts 1:1, filters by region, and serializeSafeCsv neutralizes formulas", async () => {
+test("enrichDistrictRows joins all 77 LAU-1 districts 1:1, filters by region, and serializeSafeCsv neutralizes formulas", async () => {
   const [distJson, clinicsJson] = await Promise.all([
     readFile(path.join(ROOT, "data", "processed", "t1d-ndr-by-district.json"), "utf8").then(
       (t) => JSON.parse(t) as { rows: DistrictRow[] }
@@ -283,7 +279,7 @@ test("mergeDistrictClinics joins all 77 LAU-1 districts 1:1, filters by region, 
       (t) => JSON.parse(t) as { rows: ClinicDistrictRow[] }
     ),
   ]);
-  const merged = mergeDistrictClinics(distJson.rows, clinicsJson.rows);
+  const { rows: merged } = enrichDistrictRows(distJson.rows, clinicsJson.rows, [], []);
   const youth = filterAndSortDistrictRows(merged, {
     cohort: "youth_0_19_insulin_only",
     query: "",

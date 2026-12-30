@@ -1,5 +1,6 @@
 // Draws the page's Vega-Lite charts in CSP-safe AST mode (vega-interpreter, zero unsafe-eval) and
 // keeps each drawn view, so tabs, zoom and PNG work with the same chart.
+import { PUBLICATION_FONT } from "./chart-palette.mjs";
 import {
   adaptChartSpecForViewport,
   growRowsAfterRender,
@@ -14,9 +15,6 @@ import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { resolveSpecForStrictCsp } from "./chart-spec-data.mjs";
 import { isDarkTheme } from "./mobile-shell.mjs";
 import { IS_EN, LOCALE, ROOT_PREFIX } from "./page-env.mjs";
-
-export const PUBLICATION_FONT =
-  "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 const CZECH_FORMAT_LOCALE = IS_EN
   ? {

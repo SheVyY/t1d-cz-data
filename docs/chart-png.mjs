@@ -1,5 +1,5 @@
 // 2x PNG download of a chart with its title, subtitle, source and licence kept in the picture.
-import { PUBLICATION_FONT } from "./chart-embed.mjs";
+import { PUBLICATION_FONT } from "./chart-palette.mjs";
 import { announceStatus, IS_EN } from "./page-env.mjs";
 
 export function initChartPngButtons({ chartViews, chartFullSpecs, embedOpts }) {

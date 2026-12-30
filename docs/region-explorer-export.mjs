@@ -1,9 +1,8 @@
 // Turns a live region-explorer chart into a standalone file (SVG or 2x PNG) that carries its own
 // title, source and licence, so a downloaded image still says what it shows once it leaves the page.
+import { PUBLICATION_FONT } from "./chart-palette.mjs";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
-// Same stack as the publication PNGs of chart-embed.mjs; a standalone SVG has no page CSS variables.
-const PUBLICATION_FONT =
-  "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const PAPER = "#faf9f6";
 const ACCENT = "#0f766e";
 const RULE = "#e4e1d8";
