@@ -1,7 +1,7 @@
 // Turns a live region-explorer chart into a standalone file (SVG or 2x PNG) that carries its own
 // title, source and licence, so a downloaded image still says what it shows once it leaves the page.
 const SVG_NS = "http://www.w3.org/2000/svg";
-// Same stack as the publication PNGs in app.js; a standalone SVG cannot see the page's CSS variables.
+// Same stack as the publication PNGs of chart-embed.mjs; a standalone SVG has no page CSS variables.
 const PUBLICATION_FONT =
   "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const PAPER = "#faf9f6";
@@ -100,18 +100,6 @@ export function composeExportSvg({ chart, chartWidth, chartHeight, title, subtit
 
 export function serializeSvg(svg) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(svg)}`;
-}
-
-export function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  // Safari may still be reading the blob when click() returns.
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // A data: URL (not a blob: URL) keeps Safari from treating the canvas as tainted.

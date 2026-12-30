@@ -5,12 +5,8 @@ import { serializeSafeCsv } from "./explorer-logic.mjs";
 import { isDarkTheme, onThemeChange } from "./mobile-shell.mjs";
 import { replacePageUrl } from "./page-url.mjs";
 import { openRegionPrintProfile } from "./print-profile.mjs";
-import {
-  composeExportSvg,
-  downloadBlob,
-  serializeSvg,
-  svgToPngBlob,
-} from "./region-explorer-export.mjs";
+import { composeExportSvg, serializeSvg, svgToPngBlob } from "./region-explorer-export.mjs";
+import { downloadBlob } from "./browser-actions.mjs";
 import {
   buildCzMapPaths,
   buildLineCsvRows,

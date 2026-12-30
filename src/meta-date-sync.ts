@@ -1,6 +1,7 @@
 // The snapshot date line (`#meta-date`) is written into every page by `pnpm sync:docs`, so it is
-// readable without scripts and app.js only confirms the same text. Replacing a longer placeholder
-// after load shrank the header and moved the whole page (the largest layout shift on the subpages).
+// readable without scripts and source-provenance.mjs only confirms the same text. Replacing a longer
+// placeholder after load shrank the header and moved the whole page (the largest layout shift on
+// the subpages).
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 
@@ -8,7 +9,7 @@ export type PageLang = "cs" | "en";
 
 const META_DATE_RE = /(<span id="meta-date"\s*>)([\s\S]*?)(<\/span\s*>)/;
 
-/** Same wording as app.js writes from provenance.json; both must stay identical. */
+/** Same wording as source-provenance.mjs writes from provenance.json; both must stay identical. */
 export function snapshotLabel(generatedAt: string, lang: PageLang): string {
   const day = generatedAt.slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`Invalid generatedAt: ${generatedAt}`);
