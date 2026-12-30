@@ -21,7 +21,14 @@ import { registerWrapLabel } from "./chart-label-wrap.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
 import { initChartTables } from "./chart-table.mjs";
 import { initChartZoom } from "./chart-zoom.mjs";
+import {
+  parseWearDays,
+  partialPackNote,
+  transmitterLifeNote,
+  wearDaysError,
+} from "./calculator-input.mjs";
 import { clinicsPaediatricNode } from "./clinics-paediatric-link.mjs";
+import { deviceNoticeNode } from "./device-notices.mjs";
 import { renderCgmCopayAnswer, renderCoverageSummary } from "./coverage-view.mjs";
 import {
   buildDeviceShareUrl,
@@ -59,7 +66,6 @@ import {
   getCompatibleTransmittersForSensor,
   inferSensorWearDays,
   isSafeOfficialUrl,
-  normQuery,
   parseDistrictSort,
   resolveCgmSignalCode,
   serializeDistrictSort,
@@ -80,13 +86,16 @@ import {
 import {
   buildCalculatorShareUrl,
   buildDistrictShareUrl,
+  decodeCalculatorInputParams,
   decodeDeviceFilterUrlParams,
   decodeDistrictUrlParams,
+  encodeCalculatorInputParams,
   encodeDeviceFilterUrlParams,
   encodeDistrictUrlParams,
   replacePageUrl,
 } from "./page-url.mjs";
 import { initPrintChrome } from "./print-chrome.mjs";
+import { createOptionMatcher } from "./picker-sheet.mjs";
 import { openDistrictPrintProfile } from "./print-profile.mjs";
 import { initIntroStoryStepper, initRegionExplorer } from "./region-explorer.mjs";
 
@@ -1155,6 +1164,8 @@ function renderVzpRows() {
       subSpan.textContent = displayItem.supplement;
       tdName.appendChild(subSpan);
     }
+    const notice = deviceNoticeNode(s.vzp_code, LOCALE);
+    if (notice) tdName.appendChild(notice);
     const rowActions = document.createElement("div");
     rowActions.className = "vzp-row-actions";
     if (s.category === "cgm_sensor") {
@@ -1452,6 +1463,8 @@ function populateCgmCalculator() {
       opt.value = s.vzp_code;
       opt.textContent = fmt.title;
       opt.setAttribute("data-meta", fmt.meta);
+      // The list filter also finds the maker and VZP's own name, which the option does not show.
+      opt.setAttribute("data-search", `${s.manufacturer_name ?? ""} ${s.name ?? ""}`);
       optgroup.appendChild(opt);
     }
     sensorSelect.appendChild(optgroup);
@@ -1571,21 +1584,56 @@ function populateCgmCalculator() {
     activeIndicationGroup = uhs;
     syncCustomSelect(tierEl);
   };
+  // Wear and transmitter as the fields show them; the address keeps only what differs from the
+  // sensor's defaults, the copied link carries all of it.
+  const readInputs = () => ({
+    wearDays: wearInput ? parseWearDays(wearInput.value) : null,
+    transmitter: txSelect.value,
+    transmitterCount: txSelect.disabled || !txCountEl ? null : Number(txCountEl.value),
+  });
+  const changedInputs = () => {
+    const chosen = sensors.find(({ row: s }) => s.vzp_code === sensorSelect.value)?.row;
+    const compat = getCompatibleTransmittersForSensor(chosen, rawTransmitters);
+    const now = readInputs();
+    const sameTransmitter =
+      now.transmitter === compat.defaultCode && now.transmitterCount === compat.defaultCount;
+    return {
+      wearDays: chosen && now.wearDays === inferSensorWearDays(chosen) ? null : now.wearDays,
+      transmitter: sameTransmitter ? "" : now.transmitter,
+      transmitterCount: sameTransmitter ? null : now.transmitterCount,
+    };
+  };
   const syncCalculatorUrl = () => {
     const code = sensorSelect.value;
     const ind = tierEl ? tierEl.value : "standard";
-    replacePageUrl((params) =>
+    replacePageUrl((params) => {
+      encodeCalculatorInputParams(params, { ...changedInputs(), locale: LOCALE });
       encodeDeviceFilterUrlParams(params, {
         sensor: code,
         indication: ind,
         locale: LOCALE,
         validSensors: validSensorCodes,
-      })
-    );
+      });
+    });
+  };
+  // A link may name the wear and the transmitter; what does not fit the sensor stays at default.
+  const applyLinkedInputs = ({ wearDays, transmitter, transmitterCount }) => {
+    if (!sensorSelect.value) return;
+    if (wearInput && wearDays !== null) wearInput.value = String(wearDays);
+    if (txSelect.disabled || !txCountEl || transmitterCount === null) return;
+    const codes = [...txSelect.options].map((o) => o.value).filter(Boolean);
+    if (transmitterCount === 0) txSelect.value = codes.includes(transmitter) ? transmitter : "";
+    else if (codes.includes(transmitter)) txSelect.value = transmitter;
+    else return;
+    txCountEl.value = String(transmitterCount);
+    txCountEl.disabled = !txSelect.value;
+    syncCustomSelect(txSelect);
+    syncCustomSelect(txCountEl);
   };
   syncCustomSelect(sensorSelect);
   syncCompatibleTransmitters();
   syncDefaultWear();
+  applyLinkedInputs(decodeCalculatorInputParams(window.location.search));
   syncIndicationOptions(urlCalc.indication);
   sensorSelect.addEventListener("change", () => {
     syncCustomSelect(sensorSelect);
@@ -1602,12 +1650,18 @@ function populateCgmCalculator() {
       syncCustomSelect(txCountEl);
     }
     syncCustomSelect(txSelect);
+    syncCalculatorUrl();
     renderCgmCalculator();
   });
-  if (wearInput) wearInput.addEventListener("input", renderCgmCalculator);
+  if (wearInput)
+    wearInput.addEventListener("input", () => {
+      syncCalculatorUrl();
+      renderCgmCalculator();
+    });
   if (txCountEl)
     txCountEl.addEventListener("change", () => {
       syncCustomSelect(txCountEl);
+      syncCalculatorUrl();
       renderCgmCalculator();
     });
   if (tierEl)
@@ -1641,6 +1695,7 @@ function populateCgmCalculator() {
       if (!isValidVzpCode(code)) return;
       const ind = tierEl ? tierEl.value : "standard";
       const urlText = buildCalculatorShareUrl(window.location.href, {
+        ...readInputs(),
         sensor: code,
         indication: ind,
         category: getActiveVzpCategory(),
@@ -1700,8 +1755,9 @@ function copyTextWithFallback(value, { btnEl, baseLabel, statusMsg, promptLabel,
   }
 }
 
-// Before a sensor is chosen the panel shows dashes and one hint, never a stale result.
-function renderCgmCalculatorEmpty(tierWrap) {
+// Without a sensor, or with a wear the year cannot be counted from, the panel shows dashes and one
+// hint, never a stale result.
+function renderCgmCalculatorEmpty(tierWrap, error = "") {
   for (const id of ["calc-out-limit", "calc-out-days", "calc-out-used", "calc-out-cost"]) {
     const el = document.getElementById(id);
     if (el) el.textContent = "–";
@@ -1717,12 +1773,28 @@ function renderCgmCalculatorEmpty(tierWrap) {
   if (shareRow) shareRow.hidden = true;
   const verdictEl = document.getElementById("calc-verdict");
   if (verdictEl) {
-    verdictEl.classList.remove("is-warn");
-    verdictEl.classList.add("is-empty");
-    verdictEl.textContent = IS_EN
-      ? "Choose a sensor to see how many days of the year the limit covers."
-      : "Vyberte senzor a uvidíte, kolik dní z roku pokryje limit.";
+    verdictEl.classList.toggle("is-warn", error !== "");
+    verdictEl.classList.toggle("is-empty", error === "");
+    verdictEl.textContent =
+      error ||
+      (IS_EN
+        ? "Choose a sensor to see how many days of the year the limit covers."
+        : "Vyberte senzor a uvidíte, kolik dní z roku pokryje limit.");
   }
+}
+
+// Under the result: what regulators say about the sensor, then why the amount is what it is.
+function renderCalculatorNotes(sensor, notes) {
+  const box = document.getElementById("calc-notes");
+  if (!box) return;
+  const nodes = notes.filter(Boolean).map((text) => {
+    const p = document.createElement("p");
+    p.className = "calc-result-note";
+    p.textContent = text;
+    return p;
+  });
+  const notice = deviceNoticeNode(sensor?.vzp_code, LOCALE, { open: true });
+  box.replaceChildren(...(notice ? [notice, ...nodes] : nodes));
 }
 
 function renderCgmCalculator() {
@@ -1735,8 +1807,16 @@ function renderCgmCalculator() {
   if (!sensorSelect) return;
 
   const sensor = allVzpRows.find((r) => r.vzp_code === sensorSelect.value);
-  if (!sensor) {
-    renderCgmCalculatorEmpty(tierWrap);
+  const wearDays = parseWearDays(wearInput ? wearInput.value : "");
+  const wearError = sensor && wearDays === null ? wearDaysError(LOCALE) : "";
+  if (wearInput) {
+    wearInput.setAttribute("aria-invalid", wearError ? "true" : "false");
+    if (wearError) wearInput.setAttribute("aria-describedby", "calc-verdict");
+    else wearInput.removeAttribute("aria-describedby");
+  }
+  renderCalculatorNotes(sensor, []);
+  if (!sensor || wearError) {
+    renderCgmCalculatorEmpty(sensor ? null : tierWrap, wearError);
     return;
   }
   const transmitter =
@@ -1756,12 +1836,6 @@ function renderCgmCalculator() {
     locale: LOCALE,
   });
   const tier = signal ? signal.budgetTier : "standard";
-  const rawWear = Number(wearInput ? wearInput.value : "");
-  const wearDays =
-    Number.isFinite(rawWear) && rawWear >= 1 && rawWear <= 30
-      ? Math.round(rawWear)
-      : inferSensorWearDays(sensor);
-
   if (tierWrap) {
     tierWrap.hidden = !signal;
   }
@@ -1773,6 +1847,14 @@ function renderCgmCalculator() {
     indicationTier: tier,
     wearDays,
   });
+  const compat = getCompatibleTransmittersForSensor(
+    sensor,
+    allVzpRows.filter((r) => r.category === "cgm_transmitter_receiver")
+  );
+  renderCalculatorNotes(sensor, [
+    partialPackNote(res, LOCALE),
+    transmitterLifeNote(compat, txCount, LOCALE),
+  ]);
 
   const setText = (id, text) => {
     const el = document.getElementById(id);
@@ -3028,7 +3110,7 @@ function enhanceCustomSelect(selectEl) {
   };
 
   const renderOptions = (filterText = "") => {
-    const q = normQuery(filterText);
+    const found = createOptionMatcher(selectEl, filterText);
     const totalOptions = selectEl.options.length;
     searchWrap.hidden = totalOptions < 10;
     list.replaceChildren();
@@ -3038,7 +3120,7 @@ function enhanceCustomSelect(selectEl) {
       if (opt.hidden) return false;
       const text = (opt.textContent || "").trim();
       const meta = opt.getAttribute("data-meta") || "";
-      if (q && !normQuery(`${text} ${meta} ${opt.value}`).includes(q)) return false;
+      if (!found(opt)) return false;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.id = `${cselectBaseId}-opt-${visibleButtons.length}`;
@@ -3135,7 +3217,6 @@ function enhanceCustomSelect(selectEl) {
         selectEl,
         title: accessibleName,
         isEn: IS_EN,
-        normQuery,
         triggerEl: trigger,
         onSelect: applySelection,
       });

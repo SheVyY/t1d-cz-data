@@ -44,7 +44,13 @@ export function isSafeOfficialUrl(raw) {
 export function fmtCzk(val, locale = "cs") {
   if (val === null || val === undefined || !Number.isFinite(Number(val))) return "-";
   const isEn = locale === "en";
-  return `${Number(val).toLocaleString(isEn ? "en-US" : "cs-CZ", { maximumFractionDigits: 2 })} ${isEn ? "CZK" : "Kč"}`;
+  // Whole amounts stay short; an amount with hellers always has both places ("2 213,40").
+  const cents = Math.round(Number(val) * 100) % 100 !== 0 ? 2 : 0;
+  const text = Number(val).toLocaleString(isEn ? "en-US" : "cs-CZ", {
+    minimumFractionDigits: cents,
+    maximumFractionDigits: cents,
+  });
+  return `${text} ${isEn ? "CZK" : "Kč"}`;
 }
 
 export function normQuery(s) {
@@ -53,6 +59,32 @@ export function normQuery(s) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .trim();
+}
+
+const squash = (text) => text.replace(/[^a-z0-9+]/g, "");
+
+/**
+ * Chooses which of `texts` a search finds, as a predicate over one text. The exact phrase wins;
+ * only when nothing contains it do "libre3" (no space) and then "g7 dexcom" (any word order) count.
+ * A word of one or two characters must start a word, or "g7" would hit the middle of a code.
+ */
+export function createTextMatcher(query, texts) {
+  const q = normQuery(query).replace(/\s+/g, " ");
+  if (!q) return () => true;
+  const words = q.split(" ");
+  const joined = squash(q);
+  const hasWord = (hay, word) =>
+    word.length <= 2
+      ? hay.split(/[^a-z0-9+]+/).some((part) => part.startsWith(word))
+      : hay.includes(word) || (squash(word) !== "" && squash(hay).includes(squash(word)));
+  const ways = [
+    (hay) => hay.includes(q),
+    (hay) => joined !== "" && squash(hay).includes(joined),
+    (hay) => words.every((word) => hasWord(hay, word)),
+  ];
+  const all = Array.from(texts, normQuery);
+  const way = ways.find((matches) => all.some(matches));
+  return way ? (text) => way(normQuery(text)) : () => false;
 }
 
 export function compareNullableNum(a, b, dir) {
@@ -194,21 +226,17 @@ export function formatExactDistrictPct(numerator, denominator, fallbackPct, loca
 }
 
 export function filterAndSortVzpRows(allRows, { category, query, zeroOnly, sort, locale = "cs" }) {
-  const q = normQuery(query);
   const inCategory = allRows.filter(
     (r) => r.category === category && (r.reimbursement_czk ?? 0) > 0
   );
-  const filtered = inCategory.filter((s) => {
-    if (zeroOnly && s.max_copay_czk !== 0) return false;
-    if (q) {
-      const disp = formatVzpTableDisplay(s, locale);
-      const hay = normQuery(
-        `${s.vzp_code ?? ""} ${disp.name} ${disp.supplement} ${s.name ?? ""} ${s.supplement ?? ""} ${s.manufacturer_name ?? ""} ${s.distributor ?? ""} ${s.manufacturer ?? ""} ${s.reimbursement_group ?? ""}`
-      );
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  const searchText = (s) => {
+    const disp = formatVzpTableDisplay(s, locale);
+    return `${s.vzp_code ?? ""} ${disp.name} ${disp.supplement} ${s.name ?? ""} ${s.supplement ?? ""} ${s.manufacturer_name ?? ""} ${s.distributor ?? ""} ${s.manufacturer ?? ""} ${s.reimbursement_group ?? ""}`;
+  };
+  // The copay filter goes first: a hit it hides must not decide how loosely the rest is searched.
+  const offered = inCategory.filter((s) => !(zeroOnly && s.max_copay_czk !== 0));
+  const found = createTextMatcher(query, offered.map(searchText));
+  const filtered = offered.filter((s) => found(searchText(s)));
 
   const { key, dir } = sort;
   const cmpLocale = locale === "en" ? "en" : "cs";
@@ -642,15 +670,6 @@ export function formatVzpChangelogEntry(row, locale = "cs") {
   };
 }
 
-function fmtCzkFixed(val, locale = "cs") {
-  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "-";
-  const isEn = locale === "en";
-  return `${Number(val).toLocaleString(isEn ? "en-US" : "cs-CZ", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} ${isEn ? "CZK" : "Kč"}`;
-}
-
 const KNOWN_CGM_TITLES = {
   5006657: { cs: "Dexcom G6", en: "Dexcom G6" },
   5008665: { cs: "Guardian 3 (Medtronic)", en: "Guardian 3 (Medtronic)" },
@@ -705,7 +724,7 @@ const KNOWN_CGM_TITLES = {
     cs: "Vysílač Guardian Link 3 (MiniMed 6xxG)",
     en: "Guardian Link 3 Transmitter (MiniMed 6xxG)",
   },
-  5011965: { cs: "Vysílač Glunovo i3 (3letý)", en: "Glunovo i3 Transmitter (3-year)" },
+  5011965: { cs: "Vysílač Glunovo i3", en: "Glunovo i3 Transmitter" },
   5013076: {
     cs: "Vysílač Guardian Link 3 BLE (MiniMed 780G)",
     en: "Guardian Link 3 BLE Transmitter (MiniMed 780G)",
@@ -722,7 +741,7 @@ const KNOWN_CGM_TITLES = {
     cs: "Vysílač Medtrum A8 Nano TouchCare (roční)",
     en: "Medtrum A8 Nano Transmitter (annual)",
   },
-  5015991: { cs: "Vysílač Glunovo p3 (3letý)", en: "Glunovo p3 Transmitter (3-year)" },
+  5015991: { cs: "Vysílač Glunovo p3", en: "Glunovo p3 Transmitter" },
   5016090: {
     cs: "Čtečka / přijímač FreeStyle Libre 2",
     en: "FreeStyle Libre 2 Reader / Receiver",
@@ -831,8 +850,9 @@ const SENSOR_TRANSMITTER_COMPAT = {
   5014173: { codes: ["5014174"], required: true, defaultCount: 1 },
   5014467: { codes: ["5014466"], required: true, defaultCount: 1 },
   5018753: { codes: ["5018752"], required: true, defaultCount: 1 },
-  5011964: { codes: ["5011965"], required: true, defaultCount: 1 },
-  5015990: { codes: ["5015991"], required: true, defaultCount: 1 },
+  // The Glunovo i3 manual says the transmitter lasts "at least 1 year", so it can outlast the year.
+  5011964: { codes: ["5011965"], required: true, defaultCount: 1, mayOutlastYear: true },
+  5015990: { codes: ["5015991"], required: true, defaultCount: 1, mayOutlastYear: true },
   // Optional standalone receivers (sensors work directly with a smartphone)
   5016549: { codes: ["5016577"], required: false, defaultCount: 0 },
   5017858: { codes: ["5017859"], required: false, defaultCount: 0 },
@@ -841,7 +861,8 @@ const SENSOR_TRANSMITTER_COMPAT = {
 
 /**
  * Returns only hardware-compatible transmitters/receivers for a given VZP CGM sensor,
- * along with whether a separate transmitter is required and the default annual count.
+ * along with whether a separate transmitter is required, how many a year takes and whether one can
+ * outlast the year.
  */
 export function getCompatibleTransmittersForSensor(sensor, allTransmitters) {
   const code = String(sensor?.vzp_code || "");
@@ -852,14 +873,15 @@ export function getCompatibleTransmittersForSensor(sensor, allTransmitters) {
     return {
       items,
       required: spec.required && items.length > 0,
-      defaultCode: spec.required && items[0] ? String(items[0].vzp_code) : "",
-      defaultCount: spec.required && items[0] ? spec.defaultCount : 0,
+      defaultCode: spec.defaultCount > 0 && items[0] ? String(items[0].vzp_code) : "",
+      defaultCount: items[0] ? spec.defaultCount : 0,
+      mayOutlastYear: spec.mayOutlastYear ?? false,
     };
   }
   // Known all-in-one sensors (Simplera, Libre 3 Plus, SmartGuide, CareSens, Sibionics, Syai, etc.)
   // have no separate VZP transmitter/receiver code.
   if (KNOWN_CGM_TITLES[code]) {
-    return { items: [], required: false, defaultCode: "", defaultCount: 0 };
+    return { items: [], required: false, defaultCode: "", defaultCount: 0, mayOutlastYear: false };
   }
   // Unknown future VZP code: fall back safely to same UHS + manufacturer.
   const uhs = String(sensor?.reimbursement_group || "");
@@ -869,7 +891,7 @@ export function getCompatibleTransmittersForSensor(sensor, allTransmitters) {
       (!uhs || t.reimbursement_group === uhs) &&
       (!mfr || String(t.manufacturer_name || "").toLowerCase() === mfr)
   );
-  return { items, required: false, defaultCode: "", defaultCount: 0 };
+  return { items, required: false, defaultCode: "", defaultCount: 0, mayOutlastYear: false };
 }
 
 /** Czech & English plural helper for days (`1 den` / `2–4 dny` / `5 dní`). */
@@ -912,7 +934,7 @@ export function formatCgmDeviceOption(row, locale = "cs") {
   const packLabel = packSize > 1 ? ` · ${packSize} ${isEn ? "pcs" : "ks"}` : "";
   const isSensor = row?.category === "cgm_sensor";
   const wearDays = isSensor ? inferSensorWearDays(row) : null;
-  const metaParts = [fmtCzkFixed(row?.reimbursement_czk, locale)];
+  const metaParts = [fmtCzk(row?.reimbursement_czk, locale)];
   if (wearDays) metaParts.push(`${wearDays} ${isEn ? "days" : "dní"}`);
   if (code) metaParts.push(code);
 

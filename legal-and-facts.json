@@ -56,12 +56,13 @@
       "eSbirkaPath": "/sb/1997/48",
       "lastVerifiedEffectiveFrom": "2026-11-01",
       "expectedTitlePattern": "48/1997 Sb\\..*veřejném zdravotním pojištění",
-      "requiredSections": ["16", "39t"],
+      "requiredSections": ["16", "16b", "39t"],
       "requiredContentPatterns": [
         "ve výjimečných případech zdravotní služby jinak ze zdravotního pojištění nehrazené",
+        "limit ve výši 5 000 Kč, u dětí mladších 18 let",
         "seznam všech zdravotnických prostředků hrazených na základě předepsání na poukaz"
       ],
-      "claimSummary": "Výjimečná úhrada revizním lékařem (§ 16) a měsíční celostátní Seznam ZP publikovaný SÚKL (§ 39t odst. 1)."
+      "claimSummary": "Výjimečná úhrada revizním lékařem (§ 16), roční limity doplatků na léky (§ 16b) a měsíční celostátní Seznam ZP publikovaný SÚKL (§ 39t odst. 1)."
     },
     {
       "id": "cz-282-2018",
@@ -348,6 +349,16 @@
       "url": "https://www.diab.cz/nutricni-pece-v-diabetologii/",
       "requiredContentPatterns": ["Nutriční péče v diabetologii", "Detail pracoviště"],
       "claimSummary": "Oficiální seznam rozšířených diabetologických ambulancí s nutričním terapeutem (ČDS ČLS JEP a VZP ČR)."
+    },
+    {
+      "id": "sukl-baqsimi-reimbursement",
+      "url": "https://prehledy.sukl.cz/dlp/v1/cau-scau/0238777",
+      "requiredContentPatterns": [
+        "\"uhrada\":486\\.61\\b",
+        "\"indikacniOmezeni\":null",
+        "\"zapocitatelnyDoplatek\":2674\\.94\\b"
+      ],
+      "claimSummary": "Nosní Baqsimi: jedna úhrada 486,61 Kč bez věkového omezení, doplatek až 2 674,94 Kč (seznam SÚKL)."
     },
     {
       "id": "sukl-opendata-terms",

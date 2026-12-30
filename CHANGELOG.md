@@ -45,6 +45,17 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Vysílače Glunovo i3 a p3:** popisek sliboval tříletou výdrž, návod k i3 ale zaručuje nejméně 1 rok. Kalkulačka proto počítá nový vysílač na každý rok (doplatek 3 592,38 Kč) a nově k tomu píše, že kdo má ještě funkční vysílač, vybere 0 ks; doplatek pak vychází 0 Kč.
+- **Dětská diabetologická centra:** šest center ze seznamu ČDS už stránky neoznačují jako fakultní a doplňují seznam Ministerstva zdravotnictví s 19 dětskými centry (status do 31. 12. 2027).
+- **Sdílený odkaz na výpočet:** nese i výdrž senzoru a počet vysílačů, takže otevře stejný výsledek v obou jazycích.
+- **Kalkulačka neopravuje zadání potichu:** výdrž mimo 1 až 30 dní ohlásí a nic nespočítá. Když do celého roku chybí méně dní, než vydrží balení, vysvětlí, proč je tu cena celého balení.
+- **Upozornění úřadů u senzoru Medtrum A8 Nano:** katalog, srovnání i kalkulačka uvádějí, že senzor MD3658 úřady ve Španělsku stáhly z trhu a ve Francii pozastavily, s odkazy na AEMPS a ANSM. Pumpy se opatření netýká.
+- **Úhrada nosního Baqsimi:** web a README tvrdily, že pojišťovna hradí Baqsimi jen dětem od 4 do 18 let. Podle seznamu SÚKL hradí v každém věku stejnou část, 486,61 Kč, a zbytek doplácí pacient.
+- **Původ čísel 38 612 a 53,7 %:** souhrn `OIS-14-41` už není označený jako oficiální souhrn ÚZIS. ÚZIS ho schválil a zveřejnil, zpracovali ho externí žadatelé. Metodika uvádí i jeho druhou verzi (`38 440`).
+- **Hledání pomůcek:** najde i „g7 dexcom“, „abbott libre“ a „libre3“. Částky mají buď dvě desetinná místa, nebo žádné.
+- **Skryté podíly u okresů:** vysvětlení, že skrytý podíl může být blízko 0 % i blízko 100 %, je vidět přímo u tabulky, na telefonu na kartě okresu.
+- **Srovnání krajů:** šestý kraj už potichu nevyřadí první. Stránka napíše, že je vybráno 5 krajů z 5.
+- **Vlastní stránka pro chybnou adresu:** místo anglické stránky GitHubu se ukáže česko-anglická s odkazy zpět.
 - **Počet vstupních řádků a roky v katalogu:** součet vstupních řádků vynechával `NR-23-01` a `NR-04-09`. U tabulek s víceletými obdobími ukazoval katalog „aktuální stav“ místo let, například u `t1d-ndr-device-persistence`.
 - **Zranitelný `minimatch` ve vývojových závislostech:** `write-excel-file` 4.1.21 přináší opravenou verzi 11. Soubory v `data/` vyšly po výměně beze změny.
 - **Počty listů v testech odvozené, ne napevno:** test odkazů v Excelu hledal první datový list jako `sheet3.xml` a test metrik počítal s „+ 2“ pomocnými listy. Po přidání listu „Co hradí pojišťovna“ oba čtou počet z `EXCEL_SUPPORT_SHEET_NAMES`.

@@ -263,6 +263,18 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
     return buildMetricSeries(state.metricId, { ...state.raw, locale });
   }
 
+  const limitNote = document.createElement("p");
+  limitNote.className = "rex-limit-note";
+  limitNote.textContent = isEn
+    ? `${MAX_SELECTED} of ${MAX_SELECTED} regions selected. Remove one to add another.`
+    : `Vybráno ${MAX_SELECTED} krajů z ${MAX_SELECTED}. Další přidáte, až některý odeberete.`;
+
+  // Right above the place that was clicked: the list, or the map and the table.
+  function showLimitNote(beforeEl) {
+    beforeEl.before(limitNote);
+    announceStatus(limitNote.textContent);
+  }
+
   function toggleRegion(code, sourceCheckbox = null) {
     const idx = state.selected.indexOf(code);
     if (idx >= 0) {
@@ -279,13 +291,14 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       if (state.activeProfileRegion === code) {
         state.activeProfileRegion = state.selected[0] || DEFAULT_SELECTED_REGIONS[0];
       }
+    } else if (state.selected.length >= MAX_SELECTED) {
+      // A full selection stays as it is: dropping the first region would change it unasked.
+      if (sourceCheckbox) sourceCheckbox.checked = false;
+      showLimitNote(sourceCheckbox ? pickerList : stageEl);
+      return;
     } else {
       state.activeProfileRegion = code;
-      if (state.selected.length >= MAX_SELECTED) {
-        state.selected = [...state.selected.slice(1), code];
-      } else {
-        state.selected = [...state.selected, code];
-      }
+      state.selected = [...state.selected, code];
     }
     renderAll();
     syncUrl();
@@ -1198,6 +1211,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
   function renderAll() {
     const series = getSeries();
     if (!series) return;
+    limitNote.remove();
     if (!series.years.includes(state.year)) state.year = series.latestYear;
     if (!series.years.includes(state.focusYear)) state.focusYear = series.latestYear;
 
