@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { readdir, readFile, realpath } from "node:fs/promises";
 import path from "node:path";
 
-export const CHART_LIBRARIES = ["vega", "vega-interpreter", "vega-lite", "vega-embed"] as const;
+export const CHART_LIBRARIES = ["vega", "vega-lite", "vega-embed"] as const;
 export const VENDOR_DIR = "docs/vendor";
 export const CHART_PAGES = ["docs/index.html", "docs/en/index.html"] as const;
 

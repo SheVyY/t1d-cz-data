@@ -45,6 +45,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Věta o doplatku za senzory v Excelu:** oba sešity uváděly 0 Kč u 10 z 29 senzorů, web už správně 8 z 29. Sešity jsou vygenerované znovu a test hlídá, že větu mají stejnou jako web.
 - **Vysílače Glunovo i3 a p3:** popisek sliboval tříletou výdrž, návod k i3 ale zaručuje nejméně 1 rok. Kalkulačka proto počítá nový vysílač na každý rok (doplatek 3 592,38 Kč) a nově k tomu píše, že kdo má ještě funkční vysílač, vybere 0 ks; doplatek pak vychází 0 Kč.
 - **Dětská diabetologická centra:** šest center ze seznamu ČDS už stránky neoznačují jako fakultní a doplňují seznam Ministerstva zdravotnictví s 19 dětskými centry (status do 31. 12. 2027).
 - **Sdílený odkaz na výpočet:** nese i výdrž senzoru a počet vysílačů, takže otevře stejný výsledek v obou jazycích.
@@ -70,6 +71,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Údržba (data se nemění)
 
+- **Aktualizace knihoven:** Vega 6.4.3 a Vega-Embed 8, který má interpret výrazů v sobě, takže stránka načítá o jeden skript méně. TypeScript 7.1, čtečky Excelu a Parquetu, akce GitHubu a oprava zranitelnosti v `minimatch` (GHSA-p9q2-3w37-w9wr). Čísla v grafech se nezměnila.
 - **Schémata tabulek po oblastech:** 4 400 řádků `src/schemas.ts` je rozdělených do 15 souborů `src/schemas-<oblast>.ts`, `src/schemas.ts` je spojuje ve stejném pořadí. Výjimka z limitu 580 logických řádků je pryč. `tests/standards/schema-registry.test.ts` hlídá, že žádný soubor nechybí a žádná tabulka se neopakuje.
 - **Menší soubory u hranice limitu:** vyhledávání ambulancí je v `src/mcp-market-clinics.ts`, syntetická data pro end-to-end test v `tests/pipeline/e2e-synthetic-fixtures.ts` a dva testy v samostatných souborech. Kód ani počet testů se nemění.
 - **Sdílené pomocné funkce místo kopií:** zvětšování typovaných polí (`src/typed-array-grow.ts`), test existence souboru (`src/path-exists.ts`), načtení Playwrightu (`src/playwright-loader.ts`), průměr na případ (`meanOrNull` v `src/stats.ts`), kontrola číselné buňky (`requiredNumber` v `src/csv.ts`) a formát ceny v Kč (`formatCzk` v `src/text-format.ts`) jsou každé na jednom místě, s testy v `tests/registers/small-helpers.test.ts`.
