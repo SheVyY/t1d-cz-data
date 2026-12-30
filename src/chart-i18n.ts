@@ -128,7 +128,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       "Never sum across products · Other forms of the same brand (pen vs. vial) are listed separately",
     ],
     description:
-      "Two-panel view of reimbursed insulin analogs and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; adults mostly self-pay).",
+      "Two-panel view of reimbursed insulin analogs and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; insurers pay CZK 486.61, the patient the rest).",
   },
   "12-dka-and-complications-16y.vl.json": {
     text: "Acute hospitalizations by 4-character ICD-10 E10 subcode (2010–2025)",

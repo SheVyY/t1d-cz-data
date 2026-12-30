@@ -61,21 +61,21 @@ test("phrases all-zero, none-zero, mixed and single-amount answers in both langu
   const all: CgmCopaySummary = { total: 3, zero: 3, minPositive: null, max: null };
   assert.equal(
     cgmCopayAnswer(all)?.body,
-    "S běžnou výdrží senzoru vychází doplatek 0\u00a0Kč za rok u všech 3 senzorů."
+    "S běžnou výdrží senzoru a vysílače vychází doplatek 0\u00a0Kč za rok u všech 3 senzorů."
   );
   assert.equal(
     cgmCopayAnswer(all, "en")?.body,
-    "With typical sensor wear, the copay is CZK\u00a00 a year for all 3 sensors."
+    "With typical sensor and transmitter life, the copay is CZK\u00a00 a year for all 3 sensors."
   );
 
   const none: CgmCopaySummary = { total: 2, zero: 0, minPositive: 1012, max: 24722 };
   assert.equal(
     cgmCopayAnswer(none)?.body,
-    "S běžnou výdrží senzoru vychází doplatek 1 012 až 24 722\u00a0Kč za rok (horní odhad)."
+    "S běžnou výdrží senzoru a vysílače vychází doplatek 1 012 až 24 722\u00a0Kč za rok (horní odhad)."
   );
   assert.equal(
     cgmCopayAnswer(none, "en")?.body,
-    "With typical sensor wear, the copay is CZK\u00a01,012 to 24,722 a year (upper estimate)."
+    "With typical sensor and transmitter life, the copay is CZK\u00a01,012 to 24,722 a year (upper estimate)."
   );
 
   const mixed: CgmCopaySummary = { total: 29, zero: 8, minPositive: 1012, max: 24722 };

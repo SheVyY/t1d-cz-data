@@ -80,6 +80,7 @@ export const ALLOWED_VERIFIER_HOSTS: ReadonlySet<string> = new Set([
   "www.diab.cz",
   "sukl.gov.cz",
   "opendata.sukl.gov.cz",
+  "prehledy.sukl.cz",
   // Insurer prevention fund pages (data/prevention-funds/), re-read monthly because offers change.
   "www.vozp.cz",
   "www.cpzp.cz",

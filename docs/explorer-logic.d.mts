@@ -92,6 +92,10 @@ export type SortState = { key: string; dir: "asc" | "desc" };
 export function isSafeOfficialUrl(raw: string): boolean;
 export function fmtCzk(val: number | null | undefined, locale?: "cs" | "en"): string;
 export function normQuery(s: unknown): string;
+export function createTextMatcher(
+  query: string | null | undefined,
+  texts: Iterable<string>
+): (text: string) => boolean;
 export function compareNullableNum(
   a: number | null | undefined,
   b: number | null | undefined,
@@ -248,6 +252,7 @@ export function getCompatibleTransmittersForSensor(
   required: boolean;
   defaultCode: string;
   defaultCount: number;
+  mayOutlastYear: boolean;
 };
 export function formatDaysCount(days: number, locale?: "cs" | "en"): string;
 export const CZ_REGION_NAMES_EN: Record<string, string>;

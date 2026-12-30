@@ -2,6 +2,7 @@
 // Purely factual VZP PZT & Act No. 288/2025 Sb. data: strictly insurer-neutral, brand-neutral, zero rankings.
 // Strict CSP-safe DOM APIs only (createElement, textContent, replaceChildren).
 import { COVERAGE_CATEGORY_LABELS } from "./coverage-logic.mjs";
+import { deviceNoticeNode } from "./device-notices.mjs";
 import {
   fmtCzk,
   formatVzpChangelogEntry,
@@ -567,6 +568,8 @@ export function renderDeviceCompareTray({
     const strongName = document.createElement("strong");
     strongName.textContent = display.name;
     nameBlock.appendChild(strongName);
+    const notice = deviceNoticeNode(d.vzp_code, locale);
+    if (notice) nameBlock.appendChild(notice);
     if (d.category === "cgm_sensor" && typeof onSelectForCalc === "function") {
       const calcLink = document.createElement("button");
       calcLink.type = "button";
