@@ -111,6 +111,8 @@ jobs:
           printf '%s\n' 'data.sjednickou.cz' > _site/CNAME
           cp -r docs visualizations data reports examples _site/
           rm -f _site/docs/sitemap.xml
+          # GitHub Pages looks for the page of a missing address only at the root of the site.
+          mv _site/docs/404.html _site/404.html
           node scripts/split-mcp-tables.ts _site/data/processed
           cp README.md README.en.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTING.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md METHODOLOGY.md SOURCES.md GAPS.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md SECURITY.md LICENSE CITATION.cff .zenodo.json _site/
           if [ -f docs/robots.txt ]; then
@@ -259,7 +261,7 @@ jobs:
         run: node scripts/fingerprint-pages.ts _site
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
           # Required so _site/.well-known/security.txt and _site/.zenodo.json are not excluded by tar --exclude=.[^/]*

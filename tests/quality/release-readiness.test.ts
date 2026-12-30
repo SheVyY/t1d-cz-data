@@ -175,3 +175,19 @@ test("the data site carries no promotional or donation links", async () => {
     assert.deepEqual(donate, [], `${path.relative(ROOT, file)} links to a donation page`);
   }
 });
+
+test("a missing address gets the site's own page, with absolute links that exist", async () => {
+  const workflow = await readFile(path.join(ROOT, ".github", "workflows", "pages.yml"), "utf8");
+  assert.ok(
+    workflow.includes("mv _site/docs/404.html _site/404.html"),
+    "GitHub Pages reads 404.html only from the site root"
+  );
+  const html = await readFile(path.join(ROOT, "docs", "404.html"), "utf8");
+  const targets = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]!);
+  assert.ok(targets.includes("/docs/") && targets.includes("/docs/en/"));
+  for (const target of targets) {
+    assert.ok(target.startsWith("/docs/"), `${target}: a relative link breaks on a deeper address`);
+    const file = target.endsWith("/") ? `${target}index.html` : target;
+    await readFile(path.join(ROOT, file));
+  }
+});

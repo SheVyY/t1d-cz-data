@@ -153,13 +153,8 @@
       }
     </script>
     <script
-      src="../vendor/vega-6.4.2.min.js"
-      integrity="sha384-0WD539jWvNZawBTWFMW3mp2MPRoW4WZaTU76MB80Q58cvQvBYLCe5Fe+qelH1jRD"
-      defer
-    ></script>
-    <script
-      src="../vendor/vega-interpreter-1.2.1.min.js"
-      integrity="sha384-4378an+z4dV5Q/Q5N11pn5Ciqbz3pQNJgStRyHWBwVQEIkV3q4vQEyda7OkUJoMQ"
+      src="../vendor/vega-6.4.3.min.js"
+      integrity="sha384-/yjQPSJPwDPzA24VSWHl5qESFghuFj7+I9o74WrfdltHFzDtjE5KfFcr4jQqVE2T"
       defer
     ></script>
     <script
@@ -168,8 +163,8 @@
       defer
     ></script>
     <script
-      src="../vendor/vega-embed-7.4.0.min.js"
-      integrity="sha384-hiU6oY6F3PF7YveRvOwKIAv7+mSYoOwrAFmJrfrlAyNOwvhqFts9SMptMsznvGz8"
+      src="../vendor/vega-embed-8.0.0.min.js"
+      integrity="sha384-I3abRkBEppDY3IL6xeHfKZVfo/w+4BCvJ7V/N3QWSlDG7P8OxSx8rTON4ros0wF0"
       defer
     ></script>
     <script type="module" src="../app.js"></script>
@@ -551,9 +546,9 @@
             <div class="story-copy">
               <h3>Why Czech T1D counts differ nearly twofold across public sources</h3>
               <p>
-                Billing code <code>E10</code> also captures insulin-treated type 2 diabetes: per an
-                official ÚZIS summary, 53.7% of diabetology patients billed under E10 also carry an
-                E11 (type 2) diagnosis.
+                Billing code <code>E10</code> also captures insulin-treated type 2 diabetes: per a
+                summary published by ÚZIS, 53.7% of diabetology patients billed under E10 also carry
+                an E11 (type 2) diagnosis.
               </p>
               <p>
                 Counting only people treated with insulin alone and given no other diabetes medicine
@@ -882,8 +877,8 @@
           <article class="chart-article">
             <h2>66k or 34k? How many people live with type 1 diabetes in Czechia</h2>
             <p class="chart-deck">
-              Figures over 60,000 are widely repeated in Czech media, yet an official ÚZIS summary
-              shows 53.7% of patients billed under <code>E10</code> at diabetology clinics also
+              Figures over 60,000 are widely repeated in Czech media, yet a summary published by
+              ÚZIS shows 53.7% of patients billed under <code>E10</code> at diabetology clinics also
               carry an <code>E11</code> (type 2 diabetes) diagnosis. A strict NDR therapy-history
               estimate (no non-insulin diabetes drugs in any year since 2010) points to 34,294
               people in 2025 (orientational span 32k–42k).
@@ -1492,7 +1487,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/19-ndr-transition-closed-cohort.svg"
                   width="786"
-                  height="647"
+                  height="646"
                   loading="lazy"
                   decoding="async"
                   alt="Closed longitudinal transition cohort followed from age 14 to 21 (2018–2025)"
@@ -1816,7 +1811,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/07-ndr-age-sex-aid-2025.svg"
                   width="708"
-                  height="723"
+                  height="722"
                   loading="lazy"
                   decoding="async"
                   alt="rtCGM, FGM, and Pump + rtCGM AID proxy by age band and sex in 2025"
@@ -2151,7 +2146,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/33-device-persistence-by-age.svg"
                   width="833"
-                  height="713"
+                  height="712"
                   loading="lazy"
                   decoding="async"
                   alt="Dots with confidence intervals in two panels: share of people without a reimbursed pump and without a reimbursed sensor in years 1, 2 and 3 after the first reimbursement, by age. In year 3 for pumps 2.6%, 6.6% and 9.9%, for sensors 2.6%, 5.9% and 4.4%."
@@ -2485,7 +2480,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/18-ndr-pediatric-5y-bands.svg"
                   width="787"
-                  height="727"
+                  height="726"
                   loading="lazy"
                   decoding="async"
                   alt="Pediatric 5-year age bands 0–4, 5–9, 10–14, and 15–19: insulin pumps and rtCGM (2015–2025)"
@@ -3459,7 +3454,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/09-insulin-pumps-by-age.svg"
                   width="799"
-                  height="789"
+                  height="788"
                   loading="lazy"
                   decoding="async"
                   alt="Insulin pump models in ages 10–19 vs. 40–49 (2024–2026)"
@@ -3543,8 +3538,8 @@
             <p class="chart-deck">
               Second-generation basal insulin analogs in public-insurer claims are led by Tresiba
               and Toujeo (claims do not separate T1D from T2D). In reimbursed rescue glucagon,
-              injectable GlucaGen HypoKit outnumbers nasal Baqsimi (out-of-pocket Baqsimi purchases
-              are absent from insurer data).
+              injectable GlucaGen HypoKit outnumbers nasal Baqsimi. Baqsimi prescriptions paid in
+              full by the patient are absent from insurer data.
             </p>
             <ul class="chart-stats">
               <li>
@@ -3673,7 +3668,7 @@
               </span>
             </div>
             <details class="method-note">
-              <summary>Reimbursement scope &amp; out-of-pocket Baqsimi note</summary>
+              <summary>Reimbursement scope and the Baqsimi co-payment</summary>
               <div class="method-note-body">
                 <p>
                   Each bar shows one selected registered SÚKL product name from
@@ -3692,9 +3687,19 @@
                   type 10) and covers public-insurance claims only. Never sum across products.
                 </p>
                 <p>
-                  In Czechia, public SÚKL reimbursement for nasal Baqsimi is limited to ages
-                  <strong>4–18</strong> (SmPC label 4+), so adults 18+ pay out of pocket except rare
-                  <code>§ 16</code> approvals and do not appear in ÚZIS claims.
+                  Insurers pay the same part of the price of nasal Baqsimi at every age:
+                  <strong>CZK 486.61</strong>. The patient pays up to CZK 2,674.94 (<a
+                    href="https://sukl.gov.cz/ceny-a-uhrady-leciv/seznam-cen-a-uhrad-lp/seznam-cen-a-uhrad-lp-k-1-1-2027/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >SÚKL price list, 1 January 2027 ↗</a
+                  >). For children under 18 the co-payment counts towards a yearly limit of CZK
+                  1,000, for most adults towards CZK 5,000 (<a
+                    href="https://e-sbirka.gov.cz/sb/1997/48"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >§ 16b of Act No. 48/1997 Coll.</a
+                  >).
                 </p>
               </div>
             </details>
@@ -5155,7 +5160,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/27-hospitalizations-intensive-care.svg"
                   width="796"
-                  height="627"
+                  height="626"
                   loading="lazy"
                   decoding="async"
                   alt="E10 hospitalizations with a stay in ICU or ARO by 4 age bands (2011–2025): episodes on top, mean days in ICU and ARO below. Youth aged 0–19 have the most episodes, seniors 60+ stay the longest."
@@ -5762,9 +5767,9 @@
               The National Register of Health Care Providers lists 814 diabetology sites (without
               FTE staffing or open-slot capacity), including 28 registered specifically under
               pediatric diabetology. Insulin pumps are initiated by insurer-contracted adult and
-              pediatric Diabetes Centers (reference ČDS network: 20 adult + 6 tertiary pediatric
-              centers; the pediatric ČENDA register tracks 48 sites, including regional pediatric
-              centers contracted to initiate pumps).
+              pediatric Diabetes Centers (reference ČDS network: 20 adult + 6 pediatric centers; the
+              pediatric ČENDA register tracks 48 sites, including regional pediatric centers
+              contracted to initiate pumps).
             </p>
             <ul class="chart-stats" aria-label="Key care-site figures">
               <li>
@@ -5902,19 +5907,29 @@
                 </p>
                 <p>
                   Insulin pumps in Czechia are initiated by insurer-contracted adult and pediatric
-                  Diabetes Centers (the reference
+                  Diabetes Centers. The
                   <a
                     href="https://www.diab.cz/diabetologicka-centra/"
                     target="_blank"
                     rel="noopener noreferrer"
                     >Czech Diabetes Society</a
                   >
-                  list covers 20 adult centers and 6 tertiary pediatric centers; regional pediatric
-                  centers among the 48 clinics in
+                  lists 20 adult centers and 6 pediatric centers. The
+                  <a
+                    href="https://mzd.gov.cz/wp-content/uploads/2023/03/Souhrnny-seznam-CVSP-k-1.-1.-2023.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Ministry of Health list</a
+                  >
+                  has 19 pediatric centers with status until 31 December 2027, 7 of them in its top
+                  tier.
+                </p>
+                <p>
+                  Regional pediatric centers among the 48 clinics in
                   <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
                     >ČENDA</a
                   >
-                  also initiate pumps). District counts are on the
+                  also initiate pumps. District counts are on the
                   <a href="./districts.html">District Comparison</a> page.
                 </p>
               </div>
@@ -6758,8 +6773,8 @@
                   are deduplicated.
                 </p>
                 <p>
-                  Alongside the 6 pediatric VSPC centers, pediatric T1D care is also provided across
-                  48 regional pediatric clinics in the ČENDA network.
+                  Alongside the 6 pediatric centers on the ČDS list, pediatric T1D care is also
+                  provided across 48 regional pediatric clinics in the ČENDA network.
                 </p>
               </div>
             </details>

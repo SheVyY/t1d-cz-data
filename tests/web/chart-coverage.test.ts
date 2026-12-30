@@ -51,17 +51,20 @@ test("every dataset has a chart or a reason in charts.json", async () => {
 test("datasets listed without a chart link to files and pages that exist", async () => {
   const catalog = await loadChartCatalog(ROOT);
   const byName = new Map((await packageResources()).map((r) => [r.name, r.path]));
-  const appJs = await readFile(path.join(ROOT, "docs", "app.js"), "utf8");
+  const loaders = ["vzp-load.mjs", "vzp-changelog.mjs", "district-explorer.mjs"];
+  const loaderJs = (
+    await Promise.all(loaders.map((f) => readFile(path.join(ROOT, "docs", f), "utf8")))
+  ).join("\n");
   for (const entry of catalog.withoutChart) {
     // The README links each dataset as ../data/processed/<name>.csv.
     assert.equal(byName.get(entry.resource), `processed/${entry.resource}.csv`, entry.resource);
     if (entry.status !== "page") continue;
     const page = path.join(ROOT, "docs", entry.page);
     await access(page);
-    // The page shows the dataset itself, or app.js loads it for that page.
+    // The page shows the dataset itself, or one of its scripts loads it for that page.
     const html = await readFile(page, "utf8");
     assert.ok(
-      html.includes(entry.resource) || appJs.includes(`/data/processed/${entry.resource}.json`),
+      html.includes(entry.resource) || loaderJs.includes(`/data/processed/${entry.resource}.json`),
       `${entry.resource}: docs/${entry.page} does not use this dataset`
     );
   }

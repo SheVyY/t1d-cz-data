@@ -164,13 +164,6 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
     "docs/index.html must declare a strict Content-Security-Policy meta tag (#122)"
   );
 
-  const appJs = await readFile(path.join(ROOT, "docs", "app.js"), "utf8");
-  assert.ok(
-    appJs.includes("expressionInterpreter") &&
-      appJs.includes("ast: Boolean(expressionInterpreter)"),
-    "docs/app.js must enable AST expressionInterpreter mode for strict CSP compatibility"
-  );
-
   // Executable scripts are same-origin files with SRI where they are third-party builds.
   const lowerHtml = html.toLowerCase();
   const scriptTags: Array<{ attrs: string; body: string }> = [];

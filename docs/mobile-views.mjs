@@ -1,5 +1,8 @@
 // Mobile/tablet (< 960px) vertical list views for VZP catalog, VZP changelog, and SHA-256
 // provenance, plus segmented Catalog/Calculator pane switching up to tablet portrait.
+import { copyOrPrompt } from "./browser-actions.mjs";
+import { deviceNoticeNode } from "./device-notices.mjs";
+
 export { renderDistrictMobileCards } from "./mobile-districts.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -76,6 +79,8 @@ export function renderVzpMobileCards({
       sub.textContent = displayItem.supplement;
       titleWrap.appendChild(sub);
     }
+    const notice = deviceNoticeNode(s.vzp_code, locale);
+    if (notice) titleWrap.appendChild(notice);
 
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
@@ -99,11 +104,7 @@ export function renderVzpMobileCards({
           codeSpan.textContent = s.vzp_code;
         }, 1400);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(s.vzp_code).then(showCopied).catch(showCopied);
-      } else {
-        showCopied();
-      }
+      copyOrPrompt(s.vzp_code, isEn ? "Copy VZP code:" : "Zkopírujte kód VZP:", showCopied);
     });
     head.append(titleWrap, copyBtn);
 

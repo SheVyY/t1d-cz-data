@@ -573,7 +573,6 @@ body {
   }
   .rex-btn,
   .rex-picker-row,
-  .vzp-compare-btn,
   .chart-zoom-export-link,
   .chart-zoom-export-btn {
     min-height: 44px;
@@ -978,7 +977,6 @@ dialog a:not(.btn-primary):not(.sheet-link-row):hover {
   color: var(--accent);
 }
 
-.inline-cite-btn,
 .footer-cite-btn {
   appearance: none;
   display: inline-flex;
@@ -998,7 +996,6 @@ dialog a:not(.btn-primary):not(.sheet-link-row):hover {
   min-height: 36px;
 }
 
-.inline-cite-btn:hover,
 .footer-cite-btn:hover {
   color: var(--accent-hover);
 }
@@ -1136,7 +1133,6 @@ header.observatory-header > .wrap > .audience-router {
 }
 
 .reading-key-links a,
-.cell-note-link,
 .district-clinic-note-link,
 .chart-stat-link {
   color: inherit;
@@ -1145,7 +1141,6 @@ header.observatory-header > .wrap > .audience-router {
 }
 
 .reading-key-links a:hover,
-.cell-note-link:hover,
 .district-clinic-note-link:hover,
 .chart-stat-link:hover {
   color: var(--accent);
@@ -2916,6 +2911,59 @@ details.method-note .method-note-body li {
   font-weight: 500;
 }
 
+.calc-notes:empty {
+  display: none;
+}
+
+.calc-notes {
+  display: grid;
+  gap: 10px;
+  padding: 0 0 14px;
+}
+
+.calc-result-note {
+  margin: 0;
+  max-width: 47.7em;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.calc-field .filter-input[aria-invalid="true"] {
+  border-color: var(--warn-ink);
+}
+
+/* What foreign regulators say about a listed device: open under the calculator's result, folded
+   to its label in the catalog and the comparison. */
+.device-notice {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--warn-ink);
+}
+
+.device-notice > summary {
+  width: fit-content;
+  padding: 4px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.device-notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.device-notice.is-open {
+  margin: 0;
+  padding: 11px 14px;
+  border-top: 1px solid var(--warn-rule);
+  border-bottom: 1px solid var(--warn-rule);
+  background: var(--warn-tint);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
 .calc-results {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3107,6 +3155,27 @@ details.method-note .method-note-body li {
   margin: 0 0 8px;
   font-size: 12.5px;
   color: var(--ink-muted);
+}
+
+.district-hidden-note {
+  margin: 0 0 10px;
+  max-width: 47.7em;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* A phone shows the same note on the cards that hide a share (docs/mobile-districts.mjs). */
+@media (max-width: 767px) {
+  .district-hidden-note {
+    display: none;
+  }
+  .district-card-hidden-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
 }
 
 @media (max-width: 760px) {
@@ -4444,6 +4513,13 @@ footer {
   padding: 8px 10px;
   margin-bottom: 8px;
   font-size: 16px;
+}
+
+.rex-limit-note {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--warn-ink);
 }
 
 .rex-picker-list {
@@ -7522,4 +7598,31 @@ html[data-theme="dark"] #vg-tooltip-element {
     color: var(--ink);
     border-color: var(--rule-strong);
   }
+}
+
+/* The page of a missing address (docs/404.html): one plain column, no navigation bars. */
+.not-found {
+  max-width: 42.4em;
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.not-found-brand {
+  margin: 0 0 40px;
+  font-weight: 600;
+}
+
+.not-found ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found li a {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+.not-found section {
+  margin-top: 40px;
 }

@@ -16,6 +16,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const cellText = (c: unknown) =>
   c && typeof c === "object" && "value" in c ? String((c as { value: unknown }).value) : "";
 
+async function publishedDevices(): Promise<Record<string, unknown>[]> {
+  const file = path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json");
+  return (JSON.parse(await readFile(file, "utf8")) as { rows: Record<string, unknown>[] }).rows;
+}
+
 const rows = [
   {
     category: "glucometer",
@@ -64,11 +69,7 @@ test("built sheet: disclaimer on top, working links, one data row per summary it
 });
 
 test("with CGM sensors in the catalog the copay answer leads and the calculator is linked", async () => {
-  const real = (
-    JSON.parse(
-      await readFile(path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json"), "utf8")
-    ) as { rows: Record<string, unknown>[] }
-  ).rows;
+  const real = await publishedDevices();
   const sheet = buildExcelCoverageSheet(real);
   const answer = cgmCopaySentence(summarizeCgmAnnualCopay(real as never), "cs");
   assert.ok(answer, "the published catalog lists covered CGM sensors");
@@ -90,6 +91,10 @@ test("a catalog without any effective date cannot produce an undated printout", 
 });
 
 test("both published workbooks put the summary right after the cover, with the disclaimer", async () => {
+  const answer = cgmCopaySentence(
+    summarizeCgmAnnualCopay((await publishedDevices()) as never),
+    "cs"
+  );
   for (const rel of ["data/excel/t1d-cz-prehled.xlsx", "data/excel/t1d-cz-data.xlsx"]) {
     const wb = await readXlsxFile(path.join(ROOT, rel));
     assert.deepEqual(
@@ -100,6 +105,7 @@ test("both published workbooks put the summary right after the cover, with the d
     const text = wb[1]!.data.flat().map(String).join("\n");
     assert.match(text, /Neoficiální orientační přehled bez záruky/, `${rel}: disclaimer missing`);
     assert.match(text, /Vše ověřte u své pojišťovny nebo diabetologa\./);
-    assert.match(text, /Senzor CGM hradí pojišťovna .* doplatek/, `${rel}: copay answer missing`);
+    // The exact sentence the site shows: a changed calculation must also reach the download.
+    assert.ok(text.includes(answer!), `${rel}: old copay answer, run scripts/export-standards.ts`);
   }
 });

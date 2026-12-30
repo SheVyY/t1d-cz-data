@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { assertOpenDialogContract } from "./audit-web-a11y.ts";
 import type { AuditBrowserType, AuditCounts, AuditPage, BrowserEnv } from "./audit-web-snap.ts";
 
+// Declared here, not imported: page.evaluate callbacks run in the browser and see only its globals.
+declare const document: BrowserEnv["document"];
+
 /** Verifies URL deep-link hydration, sheet open contracts, and zero overflow/console errors. */
 export async function runWave2DeepLinkChecks(
   browser: Awaited<ReturnType<AuditBrowserType["launch"]>>,
@@ -17,7 +20,7 @@ export async function runWave2DeepLinkChecks(
       assertFn: async (page: AuditPage) => {
         await page.waitForFunction(
           () => {
-            const doc = (globalThis as unknown as BrowserEnv).document;
+            const doc = document;
             return (
               doc.getElementById("district-workspace")?.getAttribute("data-district-view") ===
                 "detail" &&
@@ -51,10 +54,8 @@ export async function runWave2DeepLinkChecks(
         await assertOpenDialogContract(page, "district-inspector-sheet", "deeplink/okres-375x635");
         await page.waitForFunction(
           () =>
-            (
-              (globalThis as unknown as BrowserEnv).document.getElementById("district-sheet-title")
-                ?.textContent || ""
-            ).trim() === "Brno-město",
+            (document.getElementById("district-sheet-title")?.textContent || "").trim() ===
+            "Brno-město",
           undefined,
           { timeout: 10000 }
         );
@@ -67,7 +68,7 @@ export async function runWave2DeepLinkChecks(
       assertFn: async (page: AuditPage) => {
         await page.waitForFunction(
           (code: string) => {
-            const doc = (globalThis as unknown as BrowserEnv).document;
+            const doc = document;
             return (
               doc.getElementById("calc-sensor")?.value === code &&
               (doc.querySelector(".calc-results")?.textContent || "").includes("Kč") &&
@@ -92,7 +93,7 @@ export async function runWave2DeepLinkChecks(
         );
         await page.waitForFunction(
           () => {
-            const doc = (globalThis as unknown as BrowserEnv).document;
+            const doc = document;
             return (
               (doc.getElementById("catalog-inspector-sheet")?.textContent || "").includes(
                 "t1d-ndr-by-district"
@@ -113,7 +114,7 @@ export async function runWave2DeepLinkChecks(
       assertFn: async (page: AuditPage) => {
         // Runs in the browser, so it takes its input as an argument, not from a closure.
         const sectionShown = (want: boolean) => {
-          const doc = (globalThis as unknown as BrowserEnv).document;
+          const doc = document;
           const sec = doc.getElementById("rychlost-zachyt")?.closest("section.chart-section");
           return Boolean(sec) && !(sec as unknown as { hidden: boolean }).hidden === want;
         };
@@ -151,7 +152,7 @@ export async function runWave2DeepLinkChecks(
       assertFn: async (page: AuditPage) => {
         await page.waitForFunction(
           (expected: number) => {
-            const doc = (globalThis as unknown as BrowserEnv).document;
+            const doc = document;
             return (
               doc
                 .querySelector('.catalog-tab[data-catalog-section="3"]')
@@ -171,7 +172,7 @@ export async function runWave2DeepLinkChecks(
       assertFn: async (page: AuditPage) => {
         await page.waitForFunction(
           (expectedTitle: string) => {
-            const doc = (globalThis as unknown as BrowserEnv).document;
+            const doc = document;
             const allTab = doc.querySelector('.catalog-tab[data-catalog-section="all"]');
             const langHref = doc.querySelector(".nav-lang")?.getAttribute("href") || "";
             return (
@@ -185,7 +186,7 @@ export async function runWave2DeepLinkChecks(
         await page.click(".nav-lang");
         await page.waitForFunction(
           (expectedTitle: string) => {
-            const doc = (globalThis as unknown as BrowserEnv).document;
+            const doc = document;
             const allTab = doc.querySelector('.catalog-tab[data-catalog-section="all"]');
             const active = doc.querySelector(
               '#catalog-rail [data-catalog-id="t1d-ndr-by-district"]'

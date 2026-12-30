@@ -1,5 +1,5 @@
 // Breaks long chart labels into lines instead of cutting them with "…".
-// Registered as a Vega expression function so it also works in CSP-safe AST mode (vega-interpreter).
+// Registered as a Vega expression function so it also works in CSP-safe AST mode, without eval.
 
 export const WRAP_LABEL_FN = "wrapLabel";
 // Average glyph width of the UI font at 11px, used to turn a pixel budget into characters.

@@ -1,6 +1,6 @@
 // Hand-checked, dated codelist of the diabetology centres listed by the Czech Diabetes Society (ČDS)
-// at https://www.diab.cz/diabetologicka-centra/ (20 adult + 6 paediatric centres of highly
-// specialised care, conditions in Věstník MZ 8/2019). Each centre is matched to the IČO of the
+// at https://www.diab.cz/diabetologicka-centra/ (20 adult + 6 paediatric centres). The Ministry of
+// Health keeps its own, longer list of paediatric centres. Each centre is matched to the IČO of the
 // provider that runs it in NRPZS (NR-01-06); the IČO stays in code and is never published,
 // because the site-type table only says "a site of a provider that runs a ČDS centre".
 

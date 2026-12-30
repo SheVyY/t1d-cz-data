@@ -13,6 +13,9 @@ import {
 } from "./audit-web-snap.ts";
 import { runWave2MobileChecks, runWave2TabletDesktopChecks } from "./audit-web-wave2.ts";
 
+// Declared here, not imported: page.evaluate callbacks run in the browser and see only its globals.
+declare const document: BrowserEnv["document"];
+
 export {
   assertSnapContract,
   collectAuditSnap,
@@ -109,7 +112,7 @@ export async function runMobileInteractiveChecks(
     await page.click('#vis-25 g.layer_2_marks path[aria-roledescription="bar"]');
     await page.waitForFunction(
       () => {
-        const el = (globalThis as unknown as BrowserEnv).document
+        const el = document
           .querySelector("#vis-25")
           ?.closest(".chart-stage")
           ?.querySelector(".chart-readout");
@@ -122,7 +125,7 @@ export async function runMobileInteractiveChecks(
     await page.waitForFunction(
       () =>
         Boolean(
-          (globalThis as unknown as BrowserEnv).document
+          document
             .querySelector("#vis-25")
             ?.closest(".chart-stage")
             ?.querySelector(".chart-readout")?.hidden
@@ -138,9 +141,8 @@ export async function runMobileInteractiveChecks(
     await page.click("#vzp-cards .vzp-card-calc-btn");
     await page.waitForFunction(
       () =>
-        (globalThis as unknown as BrowserEnv).document
-          .querySelector(".devices-workspace")
-          ?.getAttribute("data-mobile-pane") === "calculator",
+        document.querySelector(".devices-workspace")?.getAttribute("data-mobile-pane") ===
+        "calculator",
       undefined,
       { timeout: 5000 }
     );
@@ -169,7 +171,7 @@ export async function runMobileInteractiveChecks(
     await page.click('input[name="district-cohort"][value="insulin_only_all"]');
     await page.waitForFunction(
       (before: string) => {
-        const doc = (globalThis as unknown as BrowserEnv).document;
+        const doc = document;
         const n = doc.querySelector(".district-card .district-card-n")?.textContent || "";
         return doc.getElementById("district-cohort-warning")?.hidden === false && n !== before;
       },
@@ -182,9 +184,7 @@ export async function runMobileInteractiveChecks(
     assert.equal(checkedCount, 1, `${vpName}: exactly one district cohort must be checked`);
     await page.click('input[name="district-cohort"][value="youth_0_19_insulin_only"]');
     await page.waitForFunction(
-      () =>
-        (globalThis as unknown as BrowserEnv).document.getElementById("district-cohort-warning")
-          ?.hidden === true,
+      () => document.getElementById("district-cohort-warning")?.hidden === true,
       undefined,
       { timeout: 5000 }
     );
@@ -208,7 +208,7 @@ export async function runMobileInteractiveChecks(
     await page.click("#puvod summary");
     await page.waitForFunction(
       () => {
-        const doc = (globalThis as unknown as BrowserEnv).document;
+        const doc = document;
         return (
           Boolean(doc.getElementById("puvod")?.open) &&
           doc.querySelectorAll("#provenance-cards li").length >= 8
@@ -230,11 +230,9 @@ export async function runDesktopAndTabletChecks(
 ): Promise<void> {
   if (target.kind === "charts") {
     await page.click('.story-step-btn[data-step="2"]');
-    await page.waitForFunction(
-      () => !(globalThis as unknown as BrowserEnv).document.getElementById("story-panel-2")?.hidden,
-      undefined,
-      { timeout: 5000 }
-    );
+    await page.waitForFunction(() => !document.getElementById("story-panel-2")?.hidden, undefined, {
+      timeout: 5000,
+    });
     const linePaths = await page.evaluate<number>(
       'document.querySelectorAll("#rex-stage svg.explorer-svg path").length'
     );
@@ -243,9 +241,7 @@ export async function runDesktopAndTabletChecks(
     await page.click('.rex-view-tab[data-view="map"]');
     await page.waitForFunction(
       () =>
-        (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-          "#rex-stage .rex-map-region:not(.rex-map-callout)"
-        ).length === 14,
+        document.querySelectorAll("#rex-stage .rex-map-region:not(.rex-map-callout)").length === 14,
       undefined,
       { timeout: 5000 }
     );
@@ -256,28 +252,20 @@ export async function runDesktopAndTabletChecks(
 
     await page.click('.rex-view-tab[data-view="table"]');
     await page.waitForFunction(
-      () =>
-        (globalThis as unknown as BrowserEnv).document.querySelectorAll("#rex-stage tbody tr")
-          .length === 14,
+      () => document.querySelectorAll("#rex-stage tbody tr").length === 14,
       undefined,
       { timeout: 5000 }
     );
 
     await page.click('.glossary-term[data-glossary-key="esp2013"]');
     await page.waitForFunction(
-      () =>
-        !(globalThis as unknown as BrowserEnv).document.getElementById("rex-glossary-panel")
-          ?.hidden,
+      () => !document.getElementById("rex-glossary-panel")?.hidden,
       undefined,
       { timeout: 5000 }
     );
     await page.click(".rex-glossary-close");
     await page.waitForFunction(
-      () =>
-        Boolean(
-          (globalThis as unknown as BrowserEnv).document.getElementById("rex-glossary-panel")
-            ?.hidden
-        ),
+      () => Boolean(document.getElementById("rex-glossary-panel")?.hidden),
       undefined,
       { timeout: 5000 }
     );
@@ -295,9 +283,7 @@ export async function runDesktopAndTabletChecks(
     await page.fill("#vzp-search", "Dexcom");
     await page.waitForFunction(
       (maxRows: number) => {
-        const n = (globalThis as unknown as BrowserEnv).document.querySelectorAll(
-          "#vzp-cgm-body tr"
-        ).length;
+        const n = document.querySelectorAll("#vzp-cgm-body tr").length;
         return n >= 1 && n < maxRows;
       },
       initialRows,
@@ -307,16 +293,14 @@ export async function runDesktopAndTabletChecks(
     await page.uncheck("#vzp-zero-only");
     await page.fill("#vzp-search", "");
     await page.waitForFunction(
-      (expected: number) =>
-        (globalThis as unknown as BrowserEnv).document.querySelectorAll("#vzp-cgm-body tr")
-          .length === expected,
+      (expected: number) => document.querySelectorAll("#vzp-cgm-body tr").length === expected,
       initialRows,
       { timeout: 5000 }
     );
     await page.click('.vzp-tab[data-vzp-category="insulin_pump"]');
     await page.waitForFunction(
       (expectedPumps: number) => {
-        const doc = (globalThis as unknown as BrowserEnv).document;
+        const doc = document;
         return (
           doc
             .querySelector('.vzp-tab[data-vzp-category="insulin_pump"]')
@@ -331,7 +315,7 @@ export async function runDesktopAndTabletChecks(
       await page.click('.devices-pane-switch [data-devices-pane="calculator"]');
       await page.waitForFunction(
         () => {
-          const doc = (globalThis as unknown as BrowserEnv).document;
+          const doc = document;
           const el = doc.querySelector(".calc-controls");
           if (!el) return false;
           const cols = (globalThis as unknown as BrowserEnv)

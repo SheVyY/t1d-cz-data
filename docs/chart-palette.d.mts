@@ -2,6 +2,7 @@ export interface ColorPair {
   readonly light: string;
   readonly dark: string;
 }
+export const PUBLICATION_FONT: string;
 export const CATEGORICAL: readonly (ColorPair & { readonly name: string })[];
 export const OTHER: ColorPair;
 export const EMPTY: ColorPair;

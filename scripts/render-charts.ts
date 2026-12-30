@@ -21,7 +21,7 @@ import {
   type ChartTable,
   type SceneNode,
 } from "../src/chart-data.ts";
-import { DOMAIN, GRID, paletteConfig } from "../docs/chart-palette.mjs";
+import { DOMAIN, GRID, paletteConfig, PUBLICATION_FONT } from "../docs/chart-palette.mjs";
 
 const ROOT = process.cwd();
 const VIS_DIR = path.join(ROOT, "visualizations");
@@ -31,8 +31,6 @@ const SVG_EN_DIR = path.join(SVG_DIR, "en");
 const DATA_DIR = path.join(VIS_DIR, "data");
 const DATA_EN_DIR = path.join(DATA_DIR, "en");
 
-const PUBLICATION_FONT =
-  "'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const PUBLICATION_SERIF =
   "'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif";
 

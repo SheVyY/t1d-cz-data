@@ -264,7 +264,7 @@ _Metodika ÚZIS: stejný přípravek se může vyskytovat na více řádcích po
 
 ### Záchranný glukagon podle formy podání a věku (2025, `t1d-insulins-products-by-age`)
 
-_Pohled bez zkreslení 84,5 % chybějících diagnóz na eReceptech (`rok_nazev_vek`, `NR-04-80`), ale **pouze za výdeje hrazené ze zdravotního pojištění**. Pozor na 3 zásadní omezení při srovnání nosního (`BAQSIMI`) vs. injekčního (`GLUCAGEN`): (1) u dospělých jde velká část `Baqsimi` na recept „hradí pacient“ mimo data ÚZIS, (2) dle SPC je `Baqsimi` registrován až od 4 let věku (v pásmu 0–9 let má menší cílovou populaci), (3) v pásmech 60+ odráží `GlucaGen` z velké části T2D. Řádky nikdy nesčítejte (pacient může mít oba přípravky v témže roce):_
+_Pohled bez zkreslení 84,5 % chybějících diagnóz na eReceptech (`rok_nazev_vek`, `NR-04-80`), ale **pouze za výdeje hrazené ze zdravotního pojištění**. Pozor na 3 zásadní omezení při srovnání nosního (`BAQSIMI`) vs. injekčního (`GLUCAGEN`): (1) pojišťovna hradí u `Baqsimi` v každém věku jen 486,61 Kč a pacient doplácí až 2 674,94 Kč (seznam SÚKL k 1. 1. 2027), recepty placené celé pacientem v datech nejsou, (2) dle SPC je `Baqsimi` registrován až od 4 let věku (v pásmu 0–9 let má menší cílovou populaci), (3) v pásmech 60+ odráží `GlucaGen` z velké části T2D. Řádky nikdy nesčítejte (pacient může mít oba přípravky v témže roce):_
 
 | Věková skupina | Forma podání         | Přípravek        | Unikátní pacienti |
 | -------------- | -------------------- | ---------------- | ----------------: |

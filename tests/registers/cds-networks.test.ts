@@ -126,12 +126,12 @@ test("CDS_CENTRES adult/paediatric counts match CDS_NETWORK_PAGES, legal-and-fac
 
   assert.ok(methodology.includes(`${total} center`) && methodology.includes(`${adult} dospělých`));
   assert.ok(readmeCs.includes(`${adult} dospělých a ${paediatric} dětských`));
-  assert.ok(readmeEn.includes(`${adult} adult & ${paediatric} tertiary pediatric`));
+  assert.ok(readmeEn.includes(`${adult} adult & ${paediatric} pediatric`));
   assert.ok(
     indexCs.includes(`${adult} dospělých + ${paediatric}`) &&
       indexCs.includes(`${adult} dospělých a ${paediatric}`)
   );
-  assert.ok(indexEn.includes(`${adult} adult + ${paediatric} tertiary pediatric`));
+  assert.ok(indexEn.includes(`${adult} adult + ${paediatric} pediatric`));
   for (const [label, text] of [
     ["METHODOLOGY.md", methodology],
     ["README.md", readmeCs],

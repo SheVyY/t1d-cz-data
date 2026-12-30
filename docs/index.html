@@ -153,13 +153,8 @@
       }
     </script>
     <script
-      src="./vendor/vega-6.4.2.min.js"
-      integrity="sha384-0WD539jWvNZawBTWFMW3mp2MPRoW4WZaTU76MB80Q58cvQvBYLCe5Fe+qelH1jRD"
-      defer
-    ></script>
-    <script
-      src="./vendor/vega-interpreter-1.2.1.min.js"
-      integrity="sha384-4378an+z4dV5Q/Q5N11pn5Ciqbz3pQNJgStRyHWBwVQEIkV3q4vQEyda7OkUJoMQ"
+      src="./vendor/vega-6.4.3.min.js"
+      integrity="sha384-/yjQPSJPwDPzA24VSWHl5qESFghuFj7+I9o74WrfdltHFzDtjE5KfFcr4jQqVE2T"
       defer
     ></script>
     <script
@@ -168,8 +163,8 @@
       defer
     ></script>
     <script
-      src="./vendor/vega-embed-7.4.0.min.js"
-      integrity="sha384-hiU6oY6F3PF7YveRvOwKIAv7+mSYoOwrAFmJrfrlAyNOwvhqFts9SMptMsznvGz8"
+      src="./vendor/vega-embed-8.0.0.min.js"
+      integrity="sha384-I3abRkBEppDY3IL6xeHfKZVfo/w+4BCvJ7V/N3QWSlDG7P8OxSx8rTON4ros0wF0"
       defer
     ></script>
     <script type="module" src="./app.js"></script>
@@ -553,8 +548,8 @@
               <h3>Proč v Česku koluje dvojnásobné číslo lidí s DM1</h3>
               <p>
                 Pod kódem <code>E10</code> se vykazuje i část pacientů s diabetem 2. typu na
-                inzulinu (podle souhrnu ÚZIS má 53,7 % osob pod E10 u diabetologů i diagnózu E11,
-                tedy diabetes 2. typu).
+                inzulinu (podle souhrnu, který zveřejnil ÚZIS, má 53,7 % osob pod E10 u diabetologů
+                i diagnózu E11, tedy diabetes 2. typu).
               </p>
               <p>
                 Když se započítají jen lidé, kteří se léčí výhradně inzulinem a od roku 2010
@@ -877,11 +872,11 @@
           <article class="chart-article">
             <h2>66 tisíc nebo 34 tisíc? Kolik lidí má v Česku skutečně diabetes 1. typu</h2>
             <p class="chart-deck">
-              V médiích a prezentacích často koluje číslo přes 60 tisíc, ale podle souhrnu ÚZIS má
-              53,7 % pacientů pod kódem <code>E10</code> u diabetologů vykázanou i diagnózu
-              <code>E11</code> (diabetes 2. typu). Přísný odhad z lékové historie NDR (bez jiných
-              léků na diabetes od roku 2010) ukazuje 34 294 lidí v roce 2025 (orientační pásmo 32–42
-              tisíc).
+              V médiích a prezentacích často koluje číslo přes 60 tisíc, ale podle souhrnu, který
+              zveřejnil ÚZIS, má 53,7 % pacientů pod kódem <code>E10</code> u diabetologů vykázanou
+              i diagnózu <code>E11</code> (diabetes 2. typu). Přísný odhad z lékové historie NDR
+              (bez jiných léků na diabetes od roku 2010) ukazuje 34 294 lidí v roce 2025 (orientační
+              pásmo 32–42 tisíc).
             </p>
             <ul class="chart-stats">
               <li>
@@ -1820,7 +1815,7 @@
                   class="chart-fallback"
                   src="../visualizations/svg/07-ndr-age-sex-aid-2025.svg"
                   width="715"
-                  height="723"
+                  height="722"
                   loading="lazy"
                   decoding="async"
                   alt="Technologie (rtCGM, FGM, pumpa + rtCGM, odhad AID) podle věkových pásem a pohlaví v roce 2025"
@@ -2153,7 +2148,7 @@
                   class="chart-fallback"
                   src="../visualizations/svg/33-device-persistence-by-age.svg"
                   width="686"
-                  height="713"
+                  height="712"
                   loading="lazy"
                   decoding="async"
                   alt="Body s intervalem spolehlivosti ve dvou panelech: podíl lidí bez hrazené pumpy a bez hrazeného senzoru v 1., 2. a 3. roce po první úhradě podle věku. Ve 3. roce u pumpy 2,6 %, 6,6 % a 9,9 %, u senzoru 2,6 %, 5,9 % a 4,4 %."
@@ -3471,7 +3466,7 @@
                   class="chart-fallback"
                   src="../visualizations/svg/09-insulin-pumps-by-age.svg"
                   width="826"
-                  height="769"
+                  height="768"
                   loading="lazy"
                   decoding="async"
                   alt="Modely inzulinových pump: 10–19 let vs. 40–49 let (2024–2026)"
@@ -3563,8 +3558,8 @@
             <p class="chart-deck">
               Dlouhodobě působícím (bazálním) inzulinovým analogům v datech pojišťoven dominují
               Tresiba a Toujeo (data nerozlišují DM1 a DM2). U záchranného glukagonu vede v
-              hrazených výdejích injekční GlucaGen HypoKit; soukromé nákupy nosního Baqsimi (mimo
-              pojišťovnu) v datech pojišťoven nejsou.
+              hrazených výdejích injekční GlucaGen HypoKit. Recepty na nosní Baqsimi, které pacient
+              zaplatil celé sám, v datech pojišťoven nejsou.
             </p>
             <ul class="chart-stats">
               <li>
@@ -3695,7 +3690,7 @@
               </span>
             </div>
             <details class="method-note">
-              <summary>Metodika vykázaných léků (NR-04-80) a nehrazené výdeje Baqsimi</summary>
+              <summary>Metodika vykázaných léků (NR-04-80) a úhrada Baqsimi</summary>
               <div class="method-note-body">
                 <p>
                   Každý pruh v grafu odpovídá jednomu vybranému registrovanému názvu SÚKL v tabulce
@@ -3715,9 +3710,19 @@
                   <strong>pouze hrazené výdeje</strong>. Hodnoty nikdy nesčítejte napříč přípravky.
                 </p>
                 <p>
-                  Úhrada SÚKL u nosního Baqsimi je v ČR omezena věkem <strong>4–18 let</strong> (dle
-                  SPC od 4 let), takže dospělí 18+ jej kromě výjimek dle <code>§ 16</code> hradí na
-                  recept „hradí pacient“ mimo data ÚZIS.
+                  Na nosní Baqsimi přispívá pojišťovna v každém věku stejně:
+                  <strong>486,61 Kč</strong>, pacient doplácí až 2 674,94 Kč (<a
+                    href="https://sukl.gov.cz/ceny-a-uhrady-leciv/seznam-cen-a-uhrad-lp/seznam-cen-a-uhrad-lp-k-1-1-2027/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >seznam SÚKL k 1. 1. 2027 ↗</a
+                  >). Dětem do 18 let se doplatek počítá do ročního limitu 1 000 Kč, většině
+                  dospělých do limitu 5 000 Kč (<a
+                    href="https://e-sbirka.gov.cz/sb/1997/48"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >§ 16b zákona č. 48/1997 Sb.</a
+                  >).
                 </p>
               </div>
             </details>
@@ -5171,7 +5176,7 @@
                   class="chart-fallback"
                   src="../visualizations/svg/27-hospitalizations-intensive-care.svg"
                   width="759"
-                  height="627"
+                  height="626"
                   loading="lazy"
                   decoding="async"
                   alt="Hospitalizace E10 s pobytem na JIP nebo ARO podle 4 věkových pásem (2011–2025): nahoře počet případů, dole průměrné dny na JIP a ARO. Nejvíc případů mají děti a mladí 0–19 let, nejdéle tam zůstávají senioři 60+."
@@ -5776,8 +5781,8 @@
               Registr poskytovatelů eviduje 814 diabetologických pracovišť (bez údajů o volných
               kapacitách či úvazcích), samostatnou dětskou diabetologii má 28 z nich. Pumpy indikují
               smluvní dospělá a dětská diabetologická centra (referenční síť ČDS: 20 dospělých + 6
-              fakultních dětských center; v dětském registru ČENDA je 48 pracovišť, z nichž řada
-              regionálních dětských center se smlouvou s pojišťovnou pumpy rovněž indikuje).
+              dětských center; v dětském registru ČENDA je 48 pracovišť, z nichž řada regionálních
+              dětských center se smlouvou s pojišťovnou pumpy rovněž indikuje).
             </p>
             <ul class="chart-stats" aria-label="Klíčová čísla sítě pracovišť">
               <li>
@@ -5917,19 +5922,28 @@
                 </p>
                 <p>
                   <strong>Inzulinové pumpy</strong> v ČR indikují smluvní dospělá a dětská
-                  diabetologická centra (referenční
+                  diabetologická centra.
                   <a
                     href="https://www.diab.cz/diabetologicka-centra/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >seznam ČDS</a
+                    >Seznam ČDS</a
                   >
-                  uvádí 20 dospělých a 6 fakultních pediatrických center vysoce specializované péče;
-                  pumpy nasazují i regionální dětská centra v síti
+                  uvádí 20 dospělých a 6 dětských center.
+                  <a
+                    href="https://mzd.gov.cz/wp-content/uploads/2023/03/Souhrnny-seznam-CVSP-k-1.-1.-2023.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Seznam Ministerstva zdravotnictví</a
+                  >
+                  má 19 dětských center se statusem do 31. 12. 2027, z toho 7 pro komplexní péči.
+                </p>
+                <p>
+                  Pumpy nasazují i regionální dětská centra v síti
                   <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
                     >ČENDA</a
                   >
-                  ze 48 zapojených pracovišť). Okresní členění najdete na stránce
+                  (48 zapojených pracovišť). Okresní členění najdete na stránce
                   <a href="./okresy.html">Srovnání okresů</a>.
                 </p>
               </div>
@@ -6169,7 +6183,7 @@
                   class="chart-fallback"
                   src="../visualizations/svg/23-e10-patients-by-specialty.svg"
                   width="727"
-                  height="841"
+                  height="840"
                   loading="lazy"
                   decoding="async"
                   alt="16 let mezioborové péče o hlavní diagnózu E10 podle smluvní odbornosti (2010–2025)"
@@ -6767,8 +6781,8 @@
                   jsou započteny jednou.
                 </p>
                 <p>
-                  U dětské diabetologie působí vedle 6 center VSPC také desítky regionálních
-                  dětských ambulancí sdružených v registru ČENDA.
+                  U dětské diabetologie působí vedle 6 center ze seznamu ČDS také desítky
+                  regionálních dětských ambulancí sdružených v registru ČENDA.
                 </p>
               </div>
             </details>

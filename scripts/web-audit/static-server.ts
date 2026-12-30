@@ -38,8 +38,10 @@ export async function startStaticServer(
       });
       res.end(data);
     } catch {
-      res.writeHead(404);
-      res.end("Not found");
+      // Like GitHub Pages: a missing address gets the site's own page with status 404.
+      const notFound = await readFile(path.join(base, "docs", "404.html")).catch(() => "Not found");
+      res.writeHead(404, { "Content-Type": MIME[".html"] });
+      res.end(notFound);
     }
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));

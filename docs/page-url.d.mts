@@ -52,6 +52,21 @@ export function decodeDeviceFilterUrlParams(
   options?: { validSensors?: ReadonlySet<string> | null }
 ): DeviceFilterUrlState;
 
+export interface CalculatorInputState {
+  wearDays: number | null;
+  transmitter: string;
+  transmitterCount: number | null;
+}
+
+export function decodeCalculatorInputParams(
+  searchOrParams: string | URLSearchParams
+): CalculatorInputState;
+
+export function encodeCalculatorInputParams(
+  params: URLSearchParams,
+  state?: Partial<CalculatorInputState> & { locale?: "cs" | "en" }
+): void;
+
 export function encodeDeviceFilterUrlParams(
   params: URLSearchParams,
   state?: {
@@ -66,7 +81,7 @@ export function encodeDeviceFilterUrlParams(
 
 export function buildCalculatorShareUrl(
   baseHref: string,
-  state?: {
+  state?: Partial<CalculatorInputState> & {
     sensor?: string;
     indication?: string;
     category?: string;

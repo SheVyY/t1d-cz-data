@@ -309,8 +309,9 @@ test("Region Explorer and chart tabs expose required WAI-ARIA tabpanel controls 
     );
   }
   const rexJs = await readFile(path.join(ROOT, "docs", "region-explorer.mjs"), "utf8");
+  const rexTableJs = await readFile(path.join(ROOT, "docs", "region-explorer-table.mjs"), "utf8");
   assert.ok(
-    rexJs.includes('th.setAttribute(\n        "aria-sort"') || rexJs.includes('"aria-sort"')
+    rexTableJs.includes('th.setAttribute(\n      "aria-sort"') || rexTableJs.includes('"aria-sort"')
   );
   assert.ok(rexJs.includes("sourceCheckbox.checked = true"));
 });

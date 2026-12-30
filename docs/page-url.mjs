@@ -3,6 +3,8 @@
 // address change goes through here, re-points those fills at the same document, and keeps
 // CS <-> EN language switcher links carrying the active selection.
 
+import { parseWearDays } from "./calculator-input.mjs";
+
 const PAINT_REF = /^url\((?!#)[^#)]*(#[^)]+)\)$/;
 
 // Allowlist of relative bilingual switch targets breaks DOM taint before writing href.
@@ -28,6 +30,9 @@ const LANG_PARAM_PAIRS = [
   ["kraj", "region"],
   ["senzor", "sensor"],
   ["indikace", "indication"],
+  ["vydrz", "wear"],
+  ["vysilac", "transmitter"],
+  ["ks", "count"],
   ["kategorie", "category"],
   ["kod", "code"],
   ["srovnat", "compare"],
@@ -48,6 +53,7 @@ const SHARED_LANG_PARAMS = new Set([
 // Strict allowlists for shareable filter query parameters (#126).
 const LAU1_CODE_RE = /^CZ0[1-8]\d[0-9A-C]$/;
 const VZP_CODE_RE = /^\d{7}$/;
+const ALLOWED_TRANSMITTER_COUNTS = new Set(["0", "1", "4"]);
 const DEFAULT_DISTRICT_COHORT = "youth_0_19_insulin_only";
 
 const ALLOWED_REGION_CODES = new Set([
@@ -225,6 +231,38 @@ export function decodeDeviceFilterUrlParams(searchOrParams, { validSensors = nul
   return { sensor, indication, category };
 }
 
+/**
+ * Decodes the calculator fields a reader changed: wear in days (1–30), transmitter code and pieces
+ * a year (the choices the page offers). Null or "" means the link does not say.
+ */
+export function decodeCalculatorInputParams(searchOrParams) {
+  const params = toSearchParams(searchOrParams);
+  const read = (keys, isAllowed) => pickAllowed(params, keys, (v) => v.trim(), isAllowed);
+  const count = read(["ks", "count"], (v) => ALLOWED_TRANSMITTER_COUNTS.has(v));
+  return {
+    wearDays: parseWearDays(read(["vydrz", "wear"], (v) => parseWearDays(v) !== null)),
+    transmitter: read(["vysilac", "transmitter"], (v) => VZP_CODE_RE.test(v)),
+    transmitterCount: count === "" ? null : Number(count),
+  };
+}
+
+/** Writes the calculator fields in place; a missing or invalid one is removed from the address. */
+export function encodeCalculatorInputParams(
+  params,
+  { wearDays = null, transmitter = "", transmitterCount = null, locale = "cs" } = {}
+) {
+  const isEn = locale === "en";
+  const write = (csKey, enKey, value) => {
+    params.delete(csKey);
+    params.delete(enKey);
+    if (value) params.set(isEn ? enKey : csKey, value);
+  };
+  const count = String(transmitterCount ?? "");
+  write("vydrz", "wear", String(parseWearDays(wearDays) ?? ""));
+  write("vysilac", "transmitter", VZP_CODE_RE.test(transmitter) ? transmitter : "");
+  write("ks", "count", ALLOWED_TRANSMITTER_COUNTS.has(count) ? count : "");
+}
+
 /** Encodes validated calculator/catalog filter state into URLSearchParams in place. */
 export function encodeDeviceFilterUrlParams(
   params,
@@ -289,10 +327,11 @@ export function encodeDeviceFilterUrlParams(
   }
 }
 
-/** Builds a clean absolute shareable URL for the active CGM calculator sensor and indication. */
+/** Builds a clean absolute shareable URL that opens the CGM calculator with the same result. */
 export function buildCalculatorShareUrl(baseHref, state = {}) {
   const u = new URL(baseHref);
   u.hash = "";
+  encodeCalculatorInputParams(u.searchParams, state);
   encodeDeviceFilterUrlParams(u.searchParams, {
     ...state,
     includeDefaultIndication: Boolean(state?.sensor),
