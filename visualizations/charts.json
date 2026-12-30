@@ -204,6 +204,26 @@
       "svgWidth": 560
     },
     {
+      "file": "34-insulin-dispensing-by-region",
+      "topic": "pomucky",
+      "name": "Vydaná balení inzulinu na 1 000 obyvatel podle kraje výdeje, všechny typy diabetu (2025)",
+      "form": "Seřazené pruhy s referenční čarou",
+      "why": "Srovnání krajů přepočtené na obyvatele, čára ukazuje celou ČR.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
+      "file": "35-glucagon-dispensing-by-region",
+      "topic": "pomucky",
+      "name": "Vydaná balení glukagonu na 100 000 obyvatel podle kraje výdeje (2025)",
+      "form": "Seřazené pruhy s referenční čarou",
+      "why": "Srovnání krajů přepočtené na obyvatele, čára ukazuje celou ČR.",
+      "featured": false,
+      "status": "web",
+      "svgWidth": 560
+    },
+    {
       "file": "04-hospitalizations-e10-30y",
       "topic": "hospitalizace",
       "name": "31 let hospitalizací s hlavní diagnózou E10 (1994–2024)",
@@ -384,16 +404,6 @@
       "status": "page",
       "page": "okresy.html",
       "reason": "Míry na 100 000 obyvatel doplňují tabulku okresů, samostatný graf by ji jen opakoval."
-    },
-    {
-      "resource": "sukl-insulin-dispensing-by-region",
-      "status": "planned",
-      "reason": "Kraje seřazené podle vydaných balení inzulinu na obyvatele za celé roky. Kraj je místo výdeje a počítají se všichni uživatelé inzulinu, nejen 1. typ."
-    },
-    {
-      "resource": "sukl-glucagon-dispensing-by-region",
-      "status": "planned",
-      "reason": "Kraje seřazené podle vydaných balení glukagonu na obyvatele, jen roky se všemi 12 měsíci."
     },
     {
       "resource": "t1d-device-prescribing-by-region",

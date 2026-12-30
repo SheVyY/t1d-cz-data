@@ -67,7 +67,7 @@
     />
     <meta
       name="twitter:description"
-      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 33 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
+      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 35 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
     <meta
@@ -293,7 +293,7 @@
           <p class="lead">
             How many people in Czechia live with type 1 diabetes, how many children have a
             reimbursed sensor and how much do people pay towards their devices? Answers from public
-            registers: 33 charts, 52 tables, a copay calculator and all 77 districts.
+            registers: 35 charts, 52 tables, a copay calculator and all 77 districts.
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Explore charts ↓</a>
@@ -475,7 +475,7 @@
               using the keyboard arrow keys.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 33 charts ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 35 charts ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Four-step overview briefing">
           <button
@@ -814,7 +814,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          All (33)
+          All (35)
         </button>
         <button
           type="button"
@@ -836,7 +836,7 @@
           tabindex="-1"
           data-chart-group="pomucky"
         >
-          Spend &amp; Devices (5)
+          Spend &amp; Devices (7)
         </button>
         <button
           type="button"
@@ -3869,6 +3869,364 @@
                 <p>
                   The split by insurer is in the downloadable table. Insurers differ in the number
                   and age of the people they cover, so the chart does not compare them.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-vydej-inzulinu" class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Insulin dispensed by region, all types of diabetes (2025)</h2>
+            <div class="chart-deck">
+              <p>
+                In 2025, 2.49 million insulin packages were dispensed on electronic prescriptions in
+                Czechia, or 228.7 packages per 1,000 inhabitants. The Moravian-Silesian region had
+                the most per inhabitant (264.4), Central Bohemia the fewest (170.6).
+              </p>
+              <p>
+                The region is where the insulin was dispensed, not where the person lives. Someone
+                who lives in Central Bohemia and collects insulin in Prague counts toward Prague.
+                The chart is therefore not a ranking of regions.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Czechia (2025)</span
+                ><span class="chart-stat-val">228.7</span
+                ><span class="chart-stat-label">packages per 1,000 inhabitants</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Prague and Central Bohemia together</span
+                ><span class="chart-stat-val">200.4</span
+                ><span class="chart-stat-label">packages per 1,000 inhabitants</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Packages dispensed (2025)</span
+                ><span class="chart-stat-val">2.49M</span
+                ><span class="chart-stat-label">all types of diabetes</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: insulin dispensed by region"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-34-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-34"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: insulin dispensed by region"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-34-table" hidden></div>
+              <div class="chart-mount" id="vis-34">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/34-insulin-dispensing-by-region.svg"
+                  width="762"
+                  height="601"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Sorted bars: insulin packages dispensed per 1,000 inhabitants by region of dispensing in 2025, from 170.6 in Central Bohemia to 264.4 in the Moravian-Silesian region, Czechia overall 228.7"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span
+                >Source:
+                <a
+                  href="https://opendata.sukl.gov.cz/katalog-otevrenych-dat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >SÚKL eRecept</a
+                >
+                and
+                <a
+                  href="https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CZSO OBY02D</a
+                >
+                (2025, processed data CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/34-insulin-dispensing-by-region.csv"
+                  download
+                  aria-label="Data for this chart (CSV): insulin dispensed by region"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-34"
+                  data-png-name="34-insulin-dispensing-by-region.png"
+                  aria-label="Download PNG: insulin dispensed by region"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/34-insulin-dispensing-by-region.svg"
+                  download
+                  aria-label="Download SVG: insulin dispensed by region"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/34-insulin-dispensing-by-region.vl.json"
+                  aria-label="Vega-Lite spec: insulin dispensed by region"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/sukl-insulin-dispensing-by-region.csv"
+                  aria-label="CSV data: insulin dispensed by region"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/sukl-insulin-dispensing-by-region.parquet"
+                  aria-label="Parquet data: insulin dispensed by region"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: insulin dispensed by region"
+                  data-cite="Chart Insulin dispensed by region, all types of diabetes (2025) from t1d-cz-data (processed from SÚKL eRecept and CZSO OBY02D open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methods: what is counted and what the chart cannot show</summary>
+              <div class="method-note-body">
+                <p>
+                  Built from SÚKL <a href="./methodology.html#puvod">open data</a> (<code
+                    >eRecept</code
+                  >
+                  and the <code>DLP</code> drug list) and the CZSO <code>OBY02D</code> population on
+                  July 1 of the same year. It counts ATC <code>A10A</code> medicines dispensed on
+                  electronic prescriptions.
+                </p>
+                <p>
+                  The source has no diagnosis, so the figures cover everyone who uses insulin, not
+                  only people with type 1. Values are not adjusted for age. Packages of different
+                  insulins hold different amounts, so the chart does not measure use in units.
+                </p>
+                <p>
+                  The regions add up to 156 packages fewer than Czechia overall. Small counts are
+                  hidden for privacy. The chart shows the latest year with all 12 months. The table
+                  for download has monthly data by type of insulin.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-vydej-glukagonu" class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Glucagon dispensed by region (2025)</h2>
+            <div class="chart-deck">
+              <p>
+                Glucagon is a rescue medicine for severe hypoglycemia. In 2025, 6,429 packages were
+                dispensed on electronic prescriptions in Czechia, or 59.0 per 100,000 inhabitants.
+                Prague had 125.1, the Karlovy Vary region 20.9.
+              </p>
+              <p>
+                The region is where the medicine was dispensed, not where the person lives. The data
+                do not say who received it or why the regions differ. The number of packages is not
+                the number of severe hypoglycemia episodes.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Czechia (2025)</span
+                ><span class="chart-stat-val">59.0</span
+                ><span class="chart-stat-label">packages per 100,000 inhabitants</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Prague (2025)</span
+                ><span class="chart-stat-val">125.1</span
+                ><span class="chart-stat-label">1,750 packages dispensed</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Nasal spray, Czechia (2025)</span
+                ><span class="chart-stat-val">324 packages</span
+                ><span class="chart-stat-label">of 6,429, the rest are injections</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: glucagon dispensed by region"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-35-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-35"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: glucagon dispensed by region"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-35-table" hidden></div>
+              <div class="chart-mount" id="vis-35">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/35-glucagon-dispensing-by-region.svg"
+                  width="762"
+                  height="617"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Sorted bars: glucagon packages dispensed per 100,000 inhabitants by region of dispensing in 2025, from 20.9 in Karlovy Vary to 125.1 in Prague, Czechia overall 59.0"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span
+                >Source:
+                <a
+                  href="https://opendata.sukl.gov.cz/katalog-otevrenych-dat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >SÚKL eRecept</a
+                >
+                and
+                <a
+                  href="https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CZSO OBY02D</a
+                >
+                (2025, processed data CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/35-glucagon-dispensing-by-region.csv"
+                  download
+                  aria-label="Data for this chart (CSV): glucagon dispensed by region"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-35"
+                  data-png-name="35-glucagon-dispensing-by-region.png"
+                  aria-label="Download PNG: glucagon dispensed by region"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/35-glucagon-dispensing-by-region.svg"
+                  download
+                  aria-label="Download SVG: glucagon dispensed by region"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/35-glucagon-dispensing-by-region.vl.json"
+                  aria-label="Vega-Lite spec: glucagon dispensed by region"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/sukl-glucagon-dispensing-by-region.csv"
+                  aria-label="CSV data: glucagon dispensed by region"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/sukl-glucagon-dispensing-by-region.parquet"
+                  aria-label="Parquet data: glucagon dispensed by region"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: glucagon dispensed by region"
+                  data-cite="Chart Glucagon dispensed by region (2025) from t1d-cz-data (processed from SÚKL eRecept and CZSO OBY02D open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methods: injection, nasal spray and hidden counts</summary>
+              <div class="method-note-body">
+                <p>
+                  Built from SÚKL <a href="./methodology.html#puvod">open data</a> (<code
+                    >eRecept</code
+                  >
+                  and the <code>DLP</code> drug list) and the CZSO <code>OBY02D</code> population on
+                  July 1 of the same year. It counts ATC <code>H04AA</code> medicines dispensed on
+                  electronic prescriptions, both injections and nasal spray.
+                </p>
+                <p>
+                  In the Plzeň and Vysočina regions the number of nasal sprays is hidden for
+                  privacy. The bar there shows injections only and the real value is slightly
+                  higher. The chart marks these regions with an asterisk.
+                </p>
+                <p>
+                  Smaller regions dispense tens to hundreds of packages a year, so their value can
+                  change noticeably between years. The source has no diagnosis or type of diabetes.
+                  The chart shows the latest year with all 12 months.
                 </p>
               </div>
             </details>

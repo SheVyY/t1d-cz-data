@@ -26,7 +26,11 @@ export async function writeSuklTables(
   s: SuklBuild
 ): Promise<void> {
   if (s.rowsScanned === 0) return;
-  const sources = [...s.years.map((y) => srcUrl(`${SUKL_ERECEPT_ID}-${y}`)), srcUrl(SUKL_DLP_ID)]
+  const sources = [
+    ...s.years.map((y) => srcUrl(`${SUKL_ERECEPT_ID}-${y}`)),
+    srcUrl(SUKL_DLP_ID),
+    srcUrl("csu-oby02d"),
+  ]
     .filter(Boolean)
     .sort();
   const meta = (note: string) => ({
@@ -37,7 +41,7 @@ export async function writeSuklTables(
     monthsByYear: s.monthsByYear,
   });
   const common =
-    "Zdroj: SÚKL, otevřená data eRecept a číselník DLP. Počet vydaných balení, ne počet lidí. Součty 1 až 4 balení jsou skryté, včetně doplňkové ochrany.";
+    "Zdroj: SÚKL, otevřená data eRecept a číselník DLP. Počet vydaných balení, ne počet lidí. Součty 1 až 4 balení jsou skryté, včetně doplňkové ochrany. Počet obyvatel (pop_total): ČSÚ OBY02D, střední stav k 1. 7. stejného roku.";
   await write(
     "sukl-insulin-dispensing-by-region",
     meta(

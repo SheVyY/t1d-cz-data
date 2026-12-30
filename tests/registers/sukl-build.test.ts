@@ -18,7 +18,7 @@ test("EMPTY_SUKL publishes no rows", () => {
 });
 
 test("without the SÚKL zips loadSukl returns the empty build and no SQLite tables", async () => {
-  const sukl = await loadSukl("/nonexistent-raw-dir", []);
+  const sukl = await loadSukl("/nonexistent-raw-dir", [], new Map());
   assert.equal(sukl.rowsScanned, 0);
   assert.deepEqual(suklSqliteTables(sukl), {});
 });

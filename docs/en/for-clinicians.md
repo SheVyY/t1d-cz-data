@@ -4,7 +4,7 @@ A single-screen orientation sheet to [`t1d-cz-data`](../../README.en.md) for adu
 
 ## 1. Where to look by clinical question
 
-For zero-code spreadsheet work, download the **[Excel overview (`t1d-cz-prehled.xlsx`, 20 sheets)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** (includes a clickable table of contents and column/unit glossary) or the **[full Excel workbook (`t1d-cz-data.xlsx`, 55 sheets)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx)**. All **33 vector SVGs** (Czech and English) ready for talks and manuscripts live in [`visualizations/README.md`](../../visualizations/README.md).
+For zero-code spreadsheet work, download the **[Excel overview (`t1d-cz-prehled.xlsx`, 20 sheets)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** (includes a clickable table of contents and column/unit glossary) or the **[full Excel workbook (`t1d-cz-data.xlsx`, 55 sheets)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx)**. All **35 vector SVGs** (Czech and English) ready for talks and manuscripts live in [`visualizations/README.md`](../../visualizations/README.md).
 
 | Clinical or research question                                                                                                                  | Excel sheet                                                          | Table (`data/processed/`)                                                                                                 | Vector chart (`.svg`)                                                                                                                                                                                                                                                                                                                   |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -27,7 +27,23 @@ For zero-code spreadsheet work, download the **[Excel overview (`t1d-cz-prehled.
 5. **Tubed vs. patch pumps in `NR-04-82` and the 2026 reimbursement break:** tubed pumps (`05.03.03.01`–`.03`) bill once every 48 months whereas patch pumps (`05.03.03.04`) bill annually via `UHR1`/`UHR2` (~4× annual patient turnover; use annual reservoir counts `05.03.05.04`–`.05` to approximate active tubed-pump users). Effective January 1, 2026, [Act No. 288/2025 Sb.](https://e-sbirka.gov.cz/sb/2025/288) expands sensor reimbursement to adults with T2D (`38,959.84 CZK` incl. VAT for rows 11–14 vs. `53,144 CZK` for T1D rows 7–10), creating a structural break between 2025 and 2026.
 6. **Small-district uncertainty and no provider rankings:** 30 of 77 Czech districts have fewer than 50 youth aged 0–19 on insulin only (6 have fewer than 30), producing 95% Wilson CIs for pump shares of ±12 to ±21 percentage points (published in `t1d-ndr-by-district`). Open registers omit staffing FTEs and clinic capacity, so never rank regions or providers from these figures.
 
-## 3. Citing in manuscripts, talks, or theses
+## 3. Children and adolescents in other countries: what can be compared
+
+Foreign figures are citations from national registries and a journal article; they are not part of the dataset. The Czech figure is always for the same year, and for 2024 next to the UK report.
+
+| Country and source                                                                                                                                             | Year                    | Who is counted                                  | Pump  | Sensor               | Czechia 0–19: pump | Czechia 0–19: sensor |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ----------------------------------------------- | ----- | -------------------- | ------------------ | -------------------- |
+| Sweden, [NDR 2025 annual report](https://registercentrum.blob.core.windows.net/ndr/r/-rsrapport-NDR-2025_kompr-ohyRvb7Gt.pdf), figs. 22 and 25                 | 2025                    | type 1, ages 0–17, pediatric clinics            | 88.6% | 99.2%                | 55.7%              | 98.6%                |
+| England, Wales, and Jersey, [NPDA 2024/25](https://www.rcpch.ac.uk/sites/default/files/2026-08/RCPCH_NPDA_Summary%20report%20on%202026%20data_R7.pdf), table 3 | April 2024 – March 2025 | type 1, pediatric diabetes units, known regimen | 69%   | 93% rtCGM and 4% FGM | 47.4%              | 98.2%                |
+| Norway, [Bratke et al., 2024](https://doi.org/10.2337/dc24-0086)                                                                                               | 2022                    | type 1, up to age 18, HbA1c measured            | 91%   | 97%                  | 32.3%              | 94.9%                |
+
+- **Each source counts different people.** Czech figures (`t1d-ndr-trends`, cohort `youth_0_19_insulin_only`) come from reimbursement records of people aged 0–19 treated with insulin only, without a diagnosis code. The foreign registries collect data from pediatric clinics and know the diagnosis. A gap of a few percentage points may therefore not be real.
+- **This is not a country ranking.** The data do not say why the shares differ. Reimbursement rules and device availability are not in the table.
+- **Ketoacidosis at diagnosis.** In Sweden, 30.0% of children and adolescents had it in 2025 (pH below 7.30). In England, Wales, and Jersey it was 28% in 2024/25, and the report itself says the figure is likely an underestimate.
+- **Czech open data do not have this figure.** `E10.1` hospitalizations cover every stay with ketoacidosis, not only those at diagnosis, so they do not belong next to the two numbers above.
+- **New cases.** The [Robert Koch Institute](https://www.gbe.rki.de/DE/Themen/Gesundheitszustand/KoerperlicheErkrankungen/DiabetesMellitus/Typ1DiabetesInzidenzU18/typ1DiabetesInzidenzU18_node.html) estimates 33.2 new cases per 100,000 person-years for Germany (2022, ages 0–17). For Czechia the same year gives 33.1 per 100,000 inhabitants aged 0–19. It counts the first record of insulin-only treatment (`t1d-ndr-onset-rates-by-age-sex`), not a confirmed diagnosis.
+
+## 4. Citing in manuscripts, talks, or theses
 
 For strict reproducibility, always cite both a frozen repository release and the exact primary ÚZIS ČR file modification date recorded in [`data/processed/provenance.json`](../../data/processed/provenance.json) (ÚZIS overwrites live URLs in place).
 
@@ -37,6 +53,6 @@ For strict reproducibility, always cite both a frozen repository release and the
   `Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes in Czechia [dataset]. Version 1.0.0. 2026 [cited YYYY Mon DD]. Available from: https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`
 - **APA 7, ČSN ISO 690, and BibTeX:** see [`README.en.md`](../../README.en.md#license-and-citation) and [`CITATION.cff`](../../CITATION.cff).
 
-## 4. Clinical peer feedback welcome
+## 5. Clinical peer feedback welcome
 
 Calculations, `< 5` privacy suppression, and statutory citations are verified automatically, **but clinical interpretations have not yet undergone formal peer review**. Please flag clinical nuances, coding edge cases, or missing indicators in [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues), [Discussions](https://github.com/SheVyY/t1d-cz-data/discussions), or directly by email at [data@sjednickou.cz](mailto:data@sjednickou.cz) (no GitHub account required).

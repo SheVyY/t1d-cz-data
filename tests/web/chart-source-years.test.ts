@@ -47,16 +47,26 @@ async function csvYearRange(name: string) {
   const raw = await readFile(path.join(ROOT, "data", "processed", name), "utf8");
   const [header, ...lines] = raw.trim().split("\n");
   const cols = splitCsvLine(header!);
-  const [yearAt, provAt, monthsAt] = ["year", "provisional", "months_covered"].map((c) =>
-    cols.indexOf(c)
-  ) as [number, number, number];
+  const [yearAt, provAt, monthsAt, monthAt] = [
+    "year",
+    "provisional",
+    "months_covered",
+    "month",
+  ].map((c) => cols.indexOf(c)) as [number, number, number, number];
   let range: YearRange | null = null;
   if (yearAt !== -1) {
     const rows = lines.map((l) => splitCsvLine(l));
     const years = rows.map((r) => Number(r[yearAt])).filter(Number.isFinite);
+    // A table with one row per month has no months_covered, so its months are counted.
+    const months = Map.groupBy(rows, (r) => r[yearAt]);
+    const allMonths = (r: string[]) =>
+      monthAt === -1 || new Set(months.get(r[yearAt])!.map((m) => m[monthAt])).size === 12;
     const complete = rows
       .filter(
-        (r) => (provAt === -1 || r[provAt] !== "true") && (monthsAt === -1 || r[monthsAt] === "12")
+        (r) =>
+          (provAt === -1 || r[provAt] !== "true") &&
+          (monthsAt === -1 || r[monthsAt] === "12") &&
+          allMonths(r)
       )
       .map((r) => Number(r[yearAt]))
       .filter(Number.isFinite);

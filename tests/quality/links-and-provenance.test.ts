@@ -258,7 +258,7 @@ test("docs/index.html enforces pinned SRI hashes, zero inline executable JS, and
     assert.match(citeText!, /CC BY 4\.0/, "EN citation text must state CC BY 4.0");
     assert.match(
       citeText!,
-      /ÚZIS|UZIS|VZP/,
+      /ÚZIS|UZIS|VZP|SÚKL/,
       "EN citation text must attribute primary Czech source"
     );
   }

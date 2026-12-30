@@ -350,7 +350,7 @@ async function main() {
     );
   }
 
-  const sukl = await loadSukl(RAW_DIR, Object.keys(rawManifest.files));
+  const sukl = await loadSukl(RAW_DIR, Object.keys(rawManifest.files), csu.byYearArea);
 
   const generatedAt = resolveBuildTimestamp(rawManifest, process.env);
   const provenanceSources = { ...rawManifest.files };
