@@ -50,13 +50,13 @@
     "hyparquet-writer": "^0.18.12",
     "read-excel-file": "^9.3.32",
     "undici": "^8.14.1",
-    "write-excel-file": "^4.1.21",
+    "write-excel-file": "^4.1.23",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "hyparquet": "^1.35.3",
-    "knip": "6.57.0",
+    "knip": "6.58.0",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vega": "^6.4.3",
