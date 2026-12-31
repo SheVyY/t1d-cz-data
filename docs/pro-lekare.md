@@ -1,4 +1,4 @@
-# Pro lékaře a výzkumníky: rychlý rozcestník a klinická interpretace
+# Pro lékaře a výzkumníky: rychlý rozcestník a jak data číst
 
 Jednostránkový průvodce daty [`t1d-cz-data`](../README.md) pro diabetology, dětské diabetology, sestry, klinické výzkumníky a studenty medicíny. Všechny výstupy pocházejí ze 143,10 mil. vstupních řádků veřejných registrů ÚZIS ČR (16 sad z 5 registrů), ČSÚ (`OBY02D`), VZP ČR (`PZT` sk. 05) a SÚKL (`eRecept` výdej a `DLP`) bez osobních údajů pacientů.
 
