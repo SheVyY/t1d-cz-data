@@ -25,11 +25,14 @@ const MAX_DETAILED_TABLES = 8;
 // Words of a question that fit every table here, so they never help to choose one.
 const COMMON_WORD = new RegExp(
   `^(?:${[
-    "a|i|v|ve|na|do|k|ke|s|se|z|ze|o|u|pro|podle|je|jsou|ma|maji|mam|jak\\w{0,3}|kter\\w{1,3}|co|kde|kolik|pocet|poctu|pocty|nosi|bere|berou|rok|roce|let|lety",
+    "a|i|v|ve|na|do|k|ke|s|se|z|ze|o|u|pro|podle|je|jsou|ma|maji|mam|jak\\w{0,3}|kter\\w{1,3}|co|kde|kolik|pocet|poctu|pocty|pripad\\w*|cases?|nosi|bere|berou|rok|roce|let|lety",
     "the|of|in|on|by|for|to|and|or|with|is|are|do|does|have|has|how|many|much|what|which|where|number|count|per|year|years",
     "diabet(?!olog)\\w*|cukrovk\\w*|t1d|t1dm|dm1|typ[ue]?|type|1|cesk\\w*|czech\\w*|cr|data|dataset\\w*|tabulk\\w*|tables?|statisti\\w*",
   ].join("|")})$`
 );
+
+// "How many people die": people alone is a fair question, next to a topic it only blurs the choice.
+const PEOPLE_WORD = /^(?:lid[ieé]|osob\w*|pacient\w*|people|persons?|patients?)$/;
 
 /** What people call a topic, and how the table titles and notes call it. */
 const TOPICS: ReadonlyArray<readonly [asked: RegExp, written: readonly string[]]> = [
@@ -40,12 +43,15 @@ const TOPICS: ReadonlyArray<readonly [asked: RegExp, written: readonly string[]]
   ],
   [/^(?:tehot|pregn|gesta|matern|porod|birth)/, ["o24", "pregnan"]],
   [
-    /^(?:naklad|vydaj|spend|cost|expens|utrat|uhrad|platb|reimburs)/,
+    /^(?:naklad|vydaj|spend|cost|expens|utrat|uhrad|platb|stoji$|reimburs)/,
     ["czk", "uhrad", "reimbursement"],
   ],
   [/^(?:pojist|insur)/, ["insurer", "pojistovn"]],
   [/^(?:cen[auy]?$|price|doplat|co-?pay)/, ["copay", "doplat", "vzp-diabetes-devices"]],
-  [/^(?:nov[aeyiou]\w?$|new|diagnos|diagnoz|zachyt|onset|inciden|manifest)/, ["onset", "newly"]],
+  [
+    /^(?:nov[aeyiou]\w?$|new|diagnos|diagnoz|zachyt|onset|inciden|manifest|p[rř]ib[yý]v|p[rř]irust|onemocn)/,
+    ["onset", "newly"],
+  ],
   [
     /^(?:lid[ieé]|osob|pacient|people|person|patient|prevalen)/,
     ["therapy history", "rates per 100,000"],
@@ -66,7 +72,11 @@ const TOPICS: ReadonlyArray<readonly [asked: RegExp, written: readonly string[]]
   [/^in[sz]ulin/, ["insulin", "inzulin"]],
   [/^(?:glu[ck]agon|baqsimi|glucagen)/, ["glucagon", "glukagon"]],
   [/^(?:zen[ay]?$|women|female|muz|men$|male|pohlav|sex|gender)/, ["by sex", "sex", "pohlav"]],
-  [/^(?:umrt|umrel|mortal|death|deaths|died)/, ["mortal", "death", "umrt"]],
+  [
+    /^(?:umr|umir|zemr|smrt|mrtv|mortal|death|die[ds]?$|dying)/,
+    ["mortality", "deaths", "umrti", "umrtnost"],
+  ],
+  [/^(?:prouz|strip)/, ["strip", "prouz", "vzp-diabetes-devices"]],
   [/^(?:hospital|nemocnic)/, ["hospital"]],
   [/^(?:jip|aro|icu|intenziv|intensive)/, ["intensive", "jip"]],
   [/^(?:vek|veku|age|ages)$/, ["age", "vek"]],
@@ -89,7 +99,9 @@ function readQuestion(query: string): AskedWord[] {
     .filter(Boolean);
   const useful = [...new Set(words.filter((word) => !COMMON_WORD.test(word)))];
   // "Kolik lidí má cukrovku" has only common words, but it is a fair question about people.
-  const asked = useful.length > 0 ? useful : words.length > 0 ? ["people"] : [];
+  const topics = useful.filter((word) => !PEOPLE_WORD.test(word));
+  const asked =
+    topics.length > 0 ? topics : useful.length > 0 ? useful : words.length > 0 ? ["people"] : [];
   return asked.map((word) => {
     const written = TOPICS.find(([stem]) => stem.test(word))?.[1] ?? [word];
     return { word, patterns: written.map(wordPattern) };
@@ -104,12 +116,20 @@ function findTables<T extends { name: string; titleCs: string; titleEn: string }
   asked: readonly AskedWord[]
 ): Found<T> {
   if (asked.length === 0) return { tables: [...tables], missing: [] };
-  const scored = tables.map((table) => {
+  const read = tables.map((table) => {
     const text = tableText(table);
     const hits = asked.filter(({ patterns }) => patterns.some((p) => p.test(text.all)));
-    const inTitle = asked.filter(({ patterns }) => patterns.some((p) => p.test(text.title)));
-    return { table, hits, inTitle: inTitle.length };
+    const titled = asked.filter(({ patterns }) => patterns.some((p) => p.test(text.title)));
+    return { table, hits, titled };
   });
+  // In "glucagon children" the rarer word says more about what is asked, so its tables come first.
+  const weight = (word: AskedWord): number =>
+    1 / read.filter((r) => r.titled.includes(word)).length;
+  const scored = read.map((r) => ({
+    ...r,
+    inTitle: r.titled.length,
+    rank: r.titled.reduce((sum, word) => sum + weight(word), 0),
+  }));
   const most = Math.max(0, ...scored.map((s) => s.hits.length));
   if (most === 0) return { tables: [], missing: asked.map((a) => a.word) };
   let best = scored.filter((s) => s.hits.length === most);
@@ -121,7 +141,7 @@ function findTables<T extends { name: string; titleCs: string; titleEn: string }
   }
   const matchedWords = new Set(best.flatMap((s) => s.hits.map((h) => h.word)));
   return {
-    tables: best.sort((a, b) => b.inTitle - a.inTitle).map((s) => s.table),
+    tables: best.sort((a, b) => b.rank - a.rank).map((s) => s.table),
     missing:
       most === asked.length ? [] : asked.map((a) => a.word).filter((w) => !matchedWords.has(w)),
   };

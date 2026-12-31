@@ -15,7 +15,10 @@ import type { McpDataLoader } from "./mcp-tools.ts";
 import { DATA_PORTAL_URL } from "./portal-constants.ts";
 
 const MODERN_VERSION = "2026-07-28";
-export const MCP_MAX_BODY_BYTES = 65_536;
+// A real call is under 2 KB; a larger body would only spend the CPU limit on parsing.
+export const MCP_MAX_BODY_BYTES = 16_384;
+const MAX_NAME_LENGTH = 200;
+const PROTOCOL_VERSION_META_KEY = "io.modelcontextprotocol/protocolVersion";
 
 export type McpHttpOptions = {
   /** Optional strict Origin allowlist (used on localhost to prevent DNS-rebinding attacks). */
@@ -33,6 +36,7 @@ function corsHeaders(origin: string): Record<string, string> {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers":
       "Content-Type, Accept, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Mcp-Session-Id",
+    "Access-Control-Max-Age": "86400",
   };
 }
 
@@ -125,7 +129,20 @@ async function handlePost(
     const reason = "Invalid Request: batches are not supported, send one message per request.";
     return rpcFailure(400, -32_600, reason, headers);
   }
-  const { id, method } = (message ?? {}) as { id?: unknown; method?: unknown };
+  const { id, method, params } = (message ?? {}) as Record<string, unknown>;
+  // The SDK repeats these values in its errors, so an oversized one is refused before it gets there.
+  const { name, uri, _meta } = (params ?? {}) as Record<string, unknown>;
+  const version = (_meta as Record<string, unknown> | undefined)?.[PROTOCOL_VERSION_META_KEY];
+  if (
+    [method, name, uri, version].some((v) => typeof v === "string" && v.length > MAX_NAME_LENGTH)
+  ) {
+    return rpcFailure(
+      400,
+      -32_600,
+      "Invalid Request: a name in this message is too long.",
+      headers
+    );
+  }
   // The SDK always answers this one with a stream that stays open, and there is nothing to announce.
   if (method === "subscriptions/listen") {
     const replyId = typeof id === "string" || typeof id === "number" ? id : null;

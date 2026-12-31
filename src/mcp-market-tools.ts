@@ -136,7 +136,13 @@ export async function toolSearchVzpDevices(
     caveats: [
       ...(notes.length > 0 ? [`HOW THE QUERY WAS READ: ${notes.join(" ")}`] : []),
       ...(hasNonDiabetes ? [schemaNote("vzp-diabetes-devices")] : []),
+      "HOW MANY PEOPLE: this price list has no counts. For people billed for a code, by year and age, use t1d_query_dataset with dataset=t1d-devices-by-age and the filter vzp_code.",
       ...deviceRuleCaveats(page.slice),
+      ...(page.slice.some((d) => d.category === "cgm_sensor")
+        ? [
+            "PRICE PER PIECE, NOT PER DAY: sensors are worn for different numbers of days. The codebook has no column for it and only some names mention it, so never compare sensors by the price of one piece.",
+          ]
+        : []),
       "REIMBURSEMENT RULES: annual_uhs_limit_czk (incl. 12% VAT, Act No. 288/2025 Sb.) is a SHARED annual cap across sensors, transmitters, and receivers; max_copay_czk=0 per pack does not guarantee 0 CZK/year if annual usage exceeds the cap. approval_flag='Z' requires reviewing physician (RL); for adult rtCGM first prescription, RL approval is tracked via cgm_signal_code (e.g. 0142942) rather than on sensor rows. prescription_limit='DIA' means diabetologist. A field left out of a row is empty in the VZP list.",
       "Extract of the public VZP PZT Group 05 catalog. The insurer confirms the current reimbursement.",
       ...(matched.length === 0
@@ -224,9 +230,12 @@ export async function toolGetVzpChangelog(
         docs: [doc],
       })),
       caveats: [
+        matched.length === 0
+          ? "COMPARED, NOTHING FITS: the editions listed as compared=true were checked and no change fits these filters. For them this is a real answer, not missing data."
+          : "",
         schemaNote("vzp-reimbursement-changelog"),
         "Check editions[] for the exact VZP codebook release dates compared; effective_date on removed/changed rows reflects the item's original VZP catalog effective date rather than the changelog edition date.",
-        uncompared.length > 0
+        edition === undefined && uncompared.length > 0
           ? `NOT COMPARED: Edition ${uncompared.join(", ")} is only the starting point. Changes it brought against older editions are not listed here, so never say that nothing changed then.`
           : "",
       ].filter(Boolean),

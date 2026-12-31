@@ -1,0 +1,57 @@
+// The grader decides what counts as a right answer, so its number reading and statistics are tested too.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readNumbers, statesFact, unseenNumbers } from "../../evals/mcp/numbers.ts";
+import { alwaysRight, bootstrap, pairedDifference, rateByTask } from "../../evals/mcp/stats.ts";
+
+const fact = (value: number, tolerance = 0) => ({ value, tolerance });
+
+test("a right number counts in every usual format", () => {
+  const people = fact(5122);
+  for (const text of ["5 122 dětí", "5\u00a0122", "5,122 children", "5.122 Kinder", "**5122**"])
+    assert.ok(statesFact(text, people), text);
+  for (const text of ["98,63 %", "98.6%", "98,6 %"]) assert.ok(statesFact(text, fact(98.63)), text);
+  assert.ok(statesFact("asi 1,2 miliardy Kč", fact(1_204_000_000)));
+});
+
+test("a wrong or merely similar number does not count", () => {
+  assert.ok(!statesFact("5 212 dětí", fact(5122)));
+  assert.ok(!statesFact("v roce 2025 to bylo 97 %", fact(98.63)));
+  assert.ok(!statesFact("51 220", fact(5122)));
+  // "About 100" for 98.63 would hide the difference that the question is about.
+  assert.ok(!statesFact("asi 90", fact(98.63)));
+});
+
+test("a number that no tool returned is reported", () => {
+  const seen = '{"patients":5193,"with_any_sensor":5122,"pct":98.63,"year":2025}';
+  assert.deepEqual(unseenNumbers("V roce 2025 nosilo senzor 5 122 z 5 193 (98,6 %).", seen), []);
+  assert.deepEqual(unseenNumbers("Asi 4 321 dětí.", seen), ["4 321"]);
+});
+
+test("numbers are read together with the word for thousands or millions", () => {
+  assert.ok(readNumbers("34 tis. lidí").some((n) => n.value === 34_000));
+  assert.ok(readNumbers("2,5 milionu").some((n) => n.value === 2_500_000));
+});
+
+const attempts = (id: string, ...passes: boolean[]) => passes.map((pass) => ({ id, pass }));
+
+test("the question is the unit, not the attempt", () => {
+  const list = [...attempts("a", true, true, true), ...attempts("b", true, false, true)];
+  assert.equal(rateByTask(list).get("b"), 2 / 3);
+  assert.equal(alwaysRight(list), 0.5);
+});
+
+test("intervals are repeatable, hold the mean and vanish when nothing varies", () => {
+  const values = [1, 0, 1, 1, 0, 1, 1, 1];
+  const one = bootstrap(values);
+  assert.deepEqual(one, bootstrap(values));
+  assert.ok(one.low < one.mean && one.mean < one.high);
+  assert.deepEqual(bootstrap([1, 1, 1]), { mean: 1, low: 1, high: 1 });
+  assert.throws(() => bootstrap([]));
+});
+
+test("before and after are compared on the same questions only", () => {
+  const before = [...attempts("a", false), ...attempts("b", true), ...attempts("old", true)];
+  const after = [...attempts("a", true), ...attempts("b", true), ...attempts("new", false)];
+  assert.equal(pairedDifference(before, after).mean, 0.5);
+});

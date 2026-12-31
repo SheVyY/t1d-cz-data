@@ -224,7 +224,7 @@ export async function loadTable<T>(
   const wanted = year ?? (options.defaultToLatestCompleteYear ? latestCompleteYear(header) : year);
   if (wanted === undefined) {
     throw new McpInputError(
-      `${dataset} is large, so this server reads it one year at a time. Add a year filter (available years: ${years.join(", ")}).`
+      `${dataset} is large, so this server reads it one year at a time. Add a year filter and call once per year (available years: ${years.join(", ")}).`
     );
   }
   if (!years.includes(wanted)) {

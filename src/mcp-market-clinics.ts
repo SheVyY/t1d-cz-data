@@ -19,6 +19,7 @@ import {
 } from "./mcp-helpers.ts";
 import { answerProof } from "./mcp-provenance.ts";
 import { closestPlaces, matchMunicipalities } from "./mcp-municipality.ts";
+import { nearestSites } from "./mcp-nearest-sites.ts";
 
 export async function toolFindClinics(
   args: Record<string, unknown>,
@@ -120,13 +121,21 @@ export async function toolFindClinics(
       `No institutional site in this register has municipality="${clip(municipality)}": either there is none, or the name is written differently.${close} Try district or region instead. Private practices under a doctor name are not listed here, find them at nrpzs.uzis.cz.`
     );
   }
-  const matched = doc.rows.filter((r) => {
+  const inArea = doc.rows.filter((r) => {
     if (resolvedRegionCode && r.region_code !== resolvedRegionCode) return false;
     if (allowedDistrictCodes && !allowedDistrictCodes.has(r.district_code)) return false;
     if (towns && !towns.names.has(r.municipality)) return false;
-    if (paediatricOnly && !r.paediatric) return false;
     return true;
   });
+  const matched = paediatricOnly ? inArea.filter((r) => r.paediatric) : inArea;
+  // Most districts have no such site, and a family then needs to know where the next one is.
+  const nearest =
+    paediatricOnly && matched.length === 0
+      ? nearestSites(
+          inArea,
+          doc.rows.filter((r) => r.paediatric)
+        )
+      : [];
 
   // A local count keeps anyone from reading the national number as one town or district.
   const countExcluded = (
@@ -187,6 +196,7 @@ export async function toolFindClinics(
       caveats: [
         `${doc.excludedNaturalPersonSites} private practices nationwide run under a doctor name are intentionally excluded for GDPR privacy${localExcluded !== null ? ` (${localExcluded} in this filtered area)` : ""}; find them in the official state register nrpzs.uzis.cz.`,
         townNote,
+        "CALL BEFORE GOING: the register does not say whether a site takes new patients, so tell the user to check by phone.",
         "INSTITUTIONS ONLY: this list is shorter than clinics.total_sites in t1d_get_district_care, which also counts private practices.",
         "paediatric=true reflects only standalone NRPZS specialty registration (28 sites nationally, 27 institutional listed here); regional children's centres in the CENDA network (https://www.detskydiabetes.cz) are often registered under general paediatrics or adult diabetology in NRPZS.",
         ...(paediatricOnly
@@ -196,7 +206,7 @@ export async function toolFindClinics(
           : []),
         ...(matched.length === 0 && paediatricOnly
           ? [
-              "0 standalone paediatric-specialty NRPZS sites matched here. Re-run without paediatric_only=true to see regional hospitals in this area, and check the CENDA pediatric network directory (https://www.detskydiabetes.cz).",
+              `0 standalone paediatric-specialty NRPZS sites matched here.${nearest.length > 0 ? " nearest_paediatric_sites lists the closest ones elsewhere, by straight line from the middle of this area, not by road and not as a recommendation." : ""} Re-run without paediatric_only=true to see regional hospitals in this area, and check the CENDA pediatric network directory (https://www.detskydiabetes.cz).`,
             ]
           : []),
         ...(matched.length === 0 && municipality && !paediatricOnly
@@ -208,6 +218,21 @@ export async function toolFindClinics(
       ].filter(Boolean),
       excluded_natural_person_sites_national: doc.excludedNaturalPersonSites,
       excluded_natural_person_sites_local: localExcluded,
+      ...(nearest.length > 0
+        ? {
+            nearest_paediatric_sites: nearest.map(({ site, km }) =>
+              withoutEmpty({
+                name: site["name"],
+                municipality: site.municipality,
+                district_name: districtNameByCode.get(site.district_code) ?? null,
+                region_name: regionNameByCode.get(site.region_code) ?? null,
+                straight_line_km: km,
+                phone: site["phone"],
+                web: site["web"],
+              })
+            ),
+          }
+        : {}),
       ...page.meta,
       clinics,
     }

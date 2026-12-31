@@ -14,7 +14,7 @@ import { DATA_VERSION } from "./portal-constants.ts";
 export const PROVENANCE_FILE = "provenance.json";
 
 export const SERVER_STATUS =
-  "beta: this server is still being tested and refined. Before you publish or decide anything, check the figures against official_sources.";
+  "beta: this server is tested and improved continuously. Its figures come from the published tables, but the answer is written by the AI model you use, and models differ, so complete accuracy cannot be guaranteed. Before you publish or decide anything, check the figures against official_sources.";
 
 /** Stands in every answer, so the limit holds even in an app that ignores the server instructions. */
 export const SERVER_PURPOSE =

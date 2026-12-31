@@ -80,7 +80,10 @@ test("a missing or unpublished year is explained, never guessed", async () => {
     executeMcpTool("t1d_query_dataset", { dataset: "t1d-devices-e10", filters }, loader);
   const missing = await ask({});
   assert.equal(missing.isError, true);
-  assert.match(missing.content[0]!.text, /Add a year filter \(available years: 20\d\d/);
+  assert.match(
+    missing.content[0]!.text,
+    /Add a year filter and call once per year \(available years: 20\d\d/
+  );
   const future = await ask({ year: 2034 });
   assert.equal(future.isError, true);
   assert.match(future.content[0]!.text, /not published/);
