@@ -8,6 +8,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
+- **Omezení dat přímo v obrázcích grafů:** každý z 35 grafů má česky i anglicky pod nadpisem větu, co neukazuje, například výsledky léčby nebo senzory koupené za vlastní. Věta zůstává ve staženém SVG i PNG, ve zvětšeném grafu a v citaci. Nadpisy a čísla na úvodní stránce říkají, koho se týkají. Hlídá to `tests/web/chart-limit.test.ts`.
 - **MCP server připravený k nasazení (Issue #17):** 9 nástrojů pro AI asistenty, jen pro čtení. Každá odpověď má úřední soubor, datum stažení, citaci a poznámky, jak číslo číst. Server hledá a vysvětluje data, neradí s léčbou, dávkami ani výběrem pomůcky a u chybějících údajů to napíše. Umí protokol `2026-07-28` i starší verze a velké tabulky čte po letech. Je to beta. Odpovědi skutečného asistenta měří `evals/mcp/`, i s výsledky a jejich mezemi.
 - **Srovnání dětí a dospívajících se zahraničím (Issue #3):** průvodce pro lékaře má česky i anglicky tabulku s podílem pump a senzorů ve Švédsku, v Anglii, Walesu a na Jersey a v Norsku vedle českých čísel za stejný rok. Uvádí i rozdíly v tom, koho který registr počítá. Českou stranu přepočítává `tests/quality/foreign-comparison.test.ts`.
 - **AI asistenti smějí číst web:** `docs/robots.txt` pouští vyjmenované asistenty, vyhledávače zůstávají vypnuté.

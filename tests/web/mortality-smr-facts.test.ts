@@ -97,7 +97,7 @@ test("chart 29 numbers on both pages match the table", async () => {
     `V roce ${year} zemřelo z jakékoli příčiny ${int(all.observed_deaths, "cs")} z ${int(all.patients, "cs")} lidí`,
     `v celé ČR by jich bylo ${int(all.expected_deaths, "cs")}.`,
     `(SMR) je ${dec(all.smr, 2, "cs")},`,
-    `Celý odhad (${year}) ${dec(all.smr, 2, "cs")} 95% interval ${ci(all, "cs")}`,
+    `Celý odhad (${year}) ${dec(all.smr, 2, "cs")} úmrtí proti stejně starým lidem v ČR; skupina je odhad (95% interval ${ci(all, "cs")})`,
     `Věk 0–39 let ${died(young, "cs")}`,
     `Věk 40–59 let ${died(middle, "cs")}`,
   ]) {
@@ -107,7 +107,7 @@ test("chart 29 numbers on both pages match the table", async () => {
     `In ${year}, ${int(all.observed_deaths, "en")} of the ${int(all.patients, "en")} people`,
     `in all of Czechia, ${int(all.expected_deaths, "en")} would be expected.`,
     `(SMR) is ${dec(all.smr, 2, "en")},`,
-    `Whole estimate (${year}) ${dec(all.smr, 2, "en")} 95% interval ${ci(all, "en")}`,
+    `Whole estimate (${year}) ${dec(all.smr, 2, "en")} deaths vs. people of the same age in Czechia; the group is an estimate (95% interval ${ci(all, "en")})`,
     `Ages 0–39 ${died(young, "en")}`,
     `Ages 40–59 ${died(middle, "en")}`,
   ]) {

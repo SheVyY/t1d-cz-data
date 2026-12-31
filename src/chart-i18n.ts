@@ -32,28 +32,21 @@ interface ChartHeaderEn {
 
 const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
   "01-ndr-tech-adoption-15y.vl.json": {
-    text: "Youth sensors rose from 11.6% (2015) to 98.6%; pumps topped half",
+    text: "Youth aged 0–19 with a reimbursed sensor: 11.6% in 2015, 98.6% in 2025",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01, 2010–2025) · Insulin-only youth cohort (n = 3,289 to 5,193)",
       "At least 1 reimbursed voucher per calendar year (not 365-day wear) · CC BY 4.0",
+      "Not shown: treatment results (HbA1c, time in range), daily wear or sensors people buy themselves.",
     ],
     description:
       "Share of insulin-only youth aged 0–19 (ATC A10A without A10B, n = 3,289 in 2010 to 5,193 in 2025) in the Czech National Diabetes Register with a reimbursed CGM/FGM sensor (11.6% in 2015 to 98.6% in 2025) or insulin pump (55.7% in 2025).",
-  },
-  "02-ndr-regional-equity-2025.vl.json": {
-    text: "Regional differences in pediatric insulin pump share, ages 0–19 (2025)",
-    subtitle: [
-      "ÚZIS ČR, NDR (NR-18-01) · Insulin-only youth (Czechia n = 5,193) · Bars: 95% Wilson CI",
-      "Karlovy Vary and unknown residence: hidden to protect small groups · Region = patient residence · CC BY 4.0",
-    ],
-    description:
-      "Share of insulin-only youth aged 0–19 using an insulin pump across 13 published Czech regions in 2025 (from 40.0% in South Bohemia to 69.8% in Ústí nad Labem; national weighted average 55.7%, n = 5,193; Karlovy Vary n = 132 and unknown residence n = 10: hidden to protect small groups).",
   },
   "03-cgm-migration-youth.vl.json": {
     text: "CGM sensor generation shift in adolescents aged 10–19 (2024–2026)",
     subtitle: [
       "ÚZIS NR-04-82 + VZP 2024–2026 · All insured (top 8 VZP codes) · CC BY 4.0",
       "2026 is partial (Q1–Q2 only, 6 mo.) · Never sum unique patients across codes",
+      "Not shown: sensor quality or market share. One person can appear under several codes in a year.",
     ],
     description:
       "Unique insured patients aged 10–19 in Czechia (all diagnoses and voucher types, top 8 CGM sensor VZP codes) in 2024, 2025 (12 months), and provisional 2026 (Q1–Q2, 6 months), separating Guardian 4 for MiniMed 780G (5014171) from standalone Guardian 4 (5014173).",
@@ -63,6 +56,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
     subtitle: [
       "ÚZIS ČR, NRHOSP (NR-05-01, 31 years) · Discharged episodes (not unique people) · CC BY 4.0",
       "Emergency and ages 0–19 are overlapping subsets of all E10 · Breaks: 2010 and 2020–2021",
+      "Not shown: the number of people or whether severe cases fell: diagnosis coding changed too.",
     ],
     description:
       "31-year trend of discharged inpatient episodes with primary ICD-10 diagnosis E10 in Czechia (1994–2024): all E10 episodes plus overlapping subsets for emergency admissions and youth aged 0–19. Structural breaks: post-2010 recoding of seniors 60+ to E11, and 2020–2021 COVID-19 + CZ-DRG transition.",
@@ -72,43 +66,48 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
     subtitle: [
       "ÚZIS ČR, NRPZS (NR-01-06) · 786 adult-only, 20 mixed, 8 pediatric-only · CC BY 4.0",
       "0 pediatric = none under that specialty (some under general pediatrics) · No FTE data",
+      "Not shown: the number of doctors, capacity, waiting times or who takes new patients.",
     ],
     description:
       "Registered diabetology care sites across all 14 Czech regions (Dec 2026, n = 814 after excluding GPs, long-term care, labs, and trial sites: 786 adult-only, 20 serving both, and 8 pediatric-only), with direct right-hand labels for total pediatric-specialty sites per region.",
   },
   "06-transition-14-25.vl.json": {
-    text: "Pediatric-to-adult transition by age and sex (ages 14–25)",
+    text: "Reimbursed sensors and pumps in the move to adult care (ages 14–25, women and men)",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01, n = 24,672 patient-years, 2020–2024; 2025 men 20–29: 87.8%)",
       "Women 20–25 incl. GDM · Bottom: next yr without reimbursed sensor (age 16 SDC < 5) · CC BY 4.0",
+      "Not shown: why someone has no reimbursed sensor, or whether they stopped wearing it or pay for it themselves.",
     ],
     description:
       "Two-panel view of pediatric-to-adult transition at ages 14–25 (insulin-only, n = 24,672 patient-years in 2020–2024): top panel shows cross-sectional sensor and pump shares by sex; bottom panel shows the share of sensor users remaining in NDR who have a next year without a reimbursed sensor (self-pay not captured, cause unknown; age 16 suppressed under < 5 SDC).",
   },
   "07-ndr-age-sex-aid-2025.vl.json": {
-    text: "Diabetes technologies and AID proxy (pump + rtCGM) by age and sex (2025)",
+    text: "Reimbursed technologies and AID proxy (pump + rtCGM) by age and sex (2025)",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01, 2025, insulin-only A10A without A10B, n = 68,109) · CC BY 4.0",
       "rtCGM + FGM > 100% (switchers) · Libre 2 Plus under FGM · Women 20–39 incl. GDM, 40+ more T2D",
+      "Not shown: type 1 alone: from age 40 more people have type 2. The register cannot see if pump and sensor are linked.",
     ],
     description:
       "Two-panel comparison of diabetes technology uptake across 6 age bands and sex in 2025 (ÚZIS NDR NR-18-01, insulin-only cohort): top panel shows rtCGM, FGM, and pump + rtCGM (AID proxy); bottom panel compares pump + rtCGM between women and men across all age bands.",
   },
   "08-ndr-onset-speed-13y.vl.json": {
-    text: "First-year sensor and pump uptake at youth onset (ages 0–19, 2013–2025)",
+    text: "Reimbursed sensor and pump in the year of the first record (ages 0–19, 2013–2025)",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01, first insulin-only record ages 0–19, 2010–2012 washout) · CC BY 4.0",
       "Solid: onset year Y0 (all new) · Dashed: next year Y+1 (followed patients; 2025 has no Y+1 yet)",
+      "Not shown: how soon after diagnosis a child got a sensor: the register knows only the year.",
     ],
     description:
       "Speed of CGM/FGM sensor and insulin pump initiation in newly recorded insulin-only youth aged 0–19 (ÚZIS NDR NR-18-01, 2013–2025): onset-year (Y0) sensor uptake rose from 0.0% in 2013 to 95.0% in 2025 (98.5% by Y+1 for 2024), and onset-year pump initiation rose from 1.2% to 25.9% (41.6% by Y+1).",
   },
   "09-insulin-pumps-by-age.vl.json": {
-    text: "Insulin pump issuances by model: ages 10–19 vs. 40–49 (2024–2026)",
+    text: "Reimbursed insulin pump models: ages 10–19 vs. 40–49 (2024–2026)",
     subtitle: [
       "ÚZIS NR-04-82 + VZP 2024–2026 · All insured · CC BY 4.0",
       "Tubed pumps: 1×/48 mo. (new & 4-yr renewals only) · 2026 Q1–Q2 only",
       "*Medtrum A8 Nano: billed annually under 1 code via UHR1/2 (do not compare 1:1)",
+      "Not shown: how many people wear a pump or which is better: only whose pump was reimbursed that year.",
     ],
     description:
       "Unique insured patients in Czechia for the top 5 actively reimbursed insulin pump models in 2024, 2025, and provisional 2026 (Q1–Q2), shown separately for ages 10–19 and 40–49. Never sum across codes or compare 48-month tubed pumps 1:1 with annually billed Medtrum A8 Nano.",
@@ -118,6 +117,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
     subtitle: [
       "ÚZIS NDR (NR-18-01, 5-yr washout 2010–2014, persistent Y0+Y+1, excl. transient GDM) · CC BY 4.0",
       "Avg people/yr · Under 40: 60% youth 0–19, 40% adults 20–39 · 40+: T2D/LADA",
+      "Not shown: age at diagnosis: a record can come later, and from age 40 other types are more common.",
     ],
     description:
       "Average annual count of newly recorded insulin-only patients in Czechia (2015–2024 after a 5-year washout 2010–2014) remaining insulin-only in Y+1 (filtering ~80% of new female Y0 records in ages 20–39, chiefly transient GDM), across 5-year age bands 0–4 to 55–59 by sex.",
@@ -127,6 +127,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
     subtitle: [
       "ÚZIS NR-04-80 (2025, publicly reimbursed fills only, all diagnoses) · 1 SÚKL name per bar · CC BY 4.0",
       "Never sum across products · Other forms of the same brand (pen vs. vial) are listed separately",
+      "Not shown: doses or how many people use insulin in total: each bar is one product name.",
     ],
     description:
       "Two-panel view of reimbursed insulin analogs and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; insurers pay CZK 486.61, the patient the rest).",
@@ -135,40 +136,44 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
     text: "Acute hospitalizations by 4-character ICD-10 E10 subcode (2010–2025)",
     subtitle: [
       "ÚZIS ČR, NRHZS (NR-04-40, Kyseľová A., Menšíková K. et al.) · Acute episodes · CC BY 4.0",
-      "Coma (E10.0) and multiple complications (E10.7) fell steeply; DKA (E10.1) stays ~970/yr",
+      "Coma (E10.0) and multiple complications (E10.7) fell, partly due to recoding; DKA (E10.1) is at about 970 episodes a year",
+      "Not shown: the number of people or whose diabetes was new. Falls may also reflect coding changes.",
     ],
     description:
       "16-year trend of acute inpatient episodes with primary 4-character ICD-10 E10 diagnosis in Czechia (2010–2025, NRHZS NR-04-40): diabetic ketoacidosis E10.1 (971 in 2025, incl. 395 in ages 0–19), uncomplicated E10.9 (1,229), multiple complications E10.7 (2,757 to 280), and coma E10.0 (867 to 118).",
   },
   "13-insurers-device-spend-5y.vl.json": {
-    text: "7-insurer device spend rose 48% over 4 years (2021–2025) to 2.68B CZK",
+    text: "Devices for all diabetes types cost insurers 2.68B CZK: up 48% since 2021, 11% after inflation",
     subtitle: [
       "ÚZIS ČR, NRHZS (NR-04-30, Vysoudil M. et al.) + VZP PZT + CZSO CPI (2025 = 100) · CC BY 4.0",
       "Nominal +48% (sensors +84%); real growth in constant 2025 CZK was +11% (2.42B → 2.68B)",
+      "Not shown: spending on type 1: the data do not separate types. Copays are not included.",
     ],
     description:
       "Five-year trend of annual CZK reimbursements across all 7 Czech public health insurers for Group 05 diabetes devices from NR-04-30 (2021–2025): nominal total grew from 1.81B to 2.68B CZK (+48%), while constant-2025 CZK adjusted by CZSO CPI (2025 = 100) grew +11% (2.42B to 2.68B CZK).",
   },
   "14-cz-map-youth-prevalence.vl.json": {
-    text: "Youth 0–19 prevalence is broadly similar across regions; west-to-east gradient is in older adults",
+    text: "People treated with insulin only per 100,000 inhabitants: youth 0–19 and all ages by region (2025)",
     subtitle: [
       "ÚZIS ČR, NDR (NR-18-01) + CZSO OBY02D (mid-year Jul 1, 2025) · CC BY 4.0",
       "Shared deviation from CZ average · Youth 0–19: 204–251 · ESP 2013 (incl. older insulin-treated T2D): 441–755 / 100k",
+      "Not shown: type 1 alone: the all-ages map includes older people with type 2. The data do not say why regions differ.",
     ],
     description:
       "Two-panel equal-area choropleth map of all 14 Czech NUTS-3 regions in 2025 (CZSO OBY02D + ÚZIS NDR NR-18-01) on a shared symmetric deviation scale (-35% to +35% from national mean): top map shows that insulin-only youth aged 0–19 prevalence is broadly similar across Czech regions (204–251 per 100k, -10% to +11%); bottom map shows a west-to-east gradient in ESP 2013 all-age insulin-only prevalence (441–755 per 100k, -28% to +24%), appearing mainly in older adults (likely mostly insulin-treated T2D).",
   },
   "15-device-commuting-by-district.vl.json": {
-    text: "Prescribed outside home district: CGM & pumps (top 15, 2025)",
+    text: "Reimbursed sensors and pumps prescribed outside the home district (top 15, 2025)",
     subtitle: [
       "ÚZIS ČR, NRHZS (NR-04-46) + VZP PZT · Packages prescribed outside district (%) · CC BY 4.0",
       "Dashed: national share (all 77 districts) · suppressed shares (< 5) are not drawn",
+      "Not shown: why people travel or whether care is missing in their district.",
     ],
     description:
       "Top 15 Czech LAU-1 districts by share of reimbursed CGM/FGM sensor packages prescribed outside the patient's district of residence in 2025 (ÚZIS NR-04-46), paired with the out-of-district share for insulin pumps and national shares from all 77 districts. Suppressed shares (package counts of 1 to 4) are not drawn.",
   },
   "16-device-prescribers-by-site-type.vl.json": {
-    text: "Who prescribes sensors and pumps (2025)",
+    text: "Who prescribes reimbursed sensors and pumps (2025)",
     subtitle: [
       "ÚZIS ČR, NRHZS (NR-04-68), processed by t1d-cz-data · 12 months of 2025 · CC BY 4.0",
       "Share of person-months (one insured person with a prescription in a month counts once)",
@@ -177,6 +182,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       // every refresh, and the transforms drop a bar with one visible segment on their own.
       "Suppressed cells (fewer than 5 people or 3 providers) are not shown; shares are of the",
       "sites shown, and a bar with a single visible site type is left out",
+      "Not shown: quality of care or how many patients each site has.",
     ],
     description:
       "Horizontal 100% stacked bars of the share of person-months with a reimbursed CGM sensor or insulin pump in 2025 by type of prescribing site (provider running a ČDS center, other diabetology, pediatrics, other), for children 0-19 and adults 20+ (ÚZIS NR-04-68). Suppressed cells are not shown and not imputed.",
@@ -384,6 +390,7 @@ const EXACT_PHRASE_EN: Record<string, string> = {
   "CGM/FGM senzory (%)": "CGM/FGM sensors (%)",
   "Průměr ČR CGM: ": "CZ avg CGM: ",
   "Pumpy: ": "Pumps: ",
+  "Hrazená\\npumpa: ": "Reimbursed\\npump: ",
   "skryto (< 5)": "suppressed (< 5)",
   // Tooltip and table text for an empty cell, by reason (charts 08, 12, 18)
   "skryto (ochrana soukromí)": "suppressed (privacy)",

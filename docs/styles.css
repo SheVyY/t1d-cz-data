@@ -1923,6 +1923,15 @@ table {
   color: var(--ink-secondary);
 }
 
+.chart-limit {
+  max-width: 44em;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
 .chart-footer {
   display: flex;
   flex-wrap: wrap;

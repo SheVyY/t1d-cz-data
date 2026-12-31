@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Krajské rozdíly v podílu inzulinových pump u mládeže 0–19 let (2025)",
+    "text": "Podíl mladých 0–19 let s hrazenou inzulinovou pumpou podle kraje bydliště (2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01) · Čistě na inzulinu (ČR n = 5 193) · Úsečky: 95% Wilson CI",
-      "Karlovarský kraj a neznámé bydliště: skryto na ochranu malých skupin · Kraj = bydliště pacienta · CC BY 4.0"
+      "Karlovarský kraj a neznámé bydliště: skryto na ochranu malých skupin · Kraj = bydliště pacienta · CC BY 4.0",
+      "Graf neukazuje, proč se kraje liší, ani kvalitu tamní péče. Nejde o pořadí krajů."
     ],
     "anchor": "start"
   },

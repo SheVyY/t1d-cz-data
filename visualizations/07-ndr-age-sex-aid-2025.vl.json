@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Technologie a odhad AID (pumpa + rtCGM) podle věku a pohlaví (2025)",
+    "text": "Hrazené technologie a odhad AID (pumpa + rtCGM) podle věku a pohlaví (2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, 2025, čistě na inzulinu A10A bez A10B, n = 68 109) · CC BY 4.0",
-      "rtCGM + FGM > 100 % (přechod) · Libre 2 Plus pod FGM · Ženy 20–39 vč. GDM, 40+ přibývá T2D"
+      "rtCGM + FGM > 100 % (přechod) · Libre 2 Plus pod FGM · Ženy 20–39 vč. GDM, 40+ přibývá T2D",
+      "Graf neukazuje jen 1. typ: od 40 let přibývá lidí s 2. typem. Zda je pumpa se senzorem propojená, registr nevidí."
     ],
     "anchor": "start"
   },

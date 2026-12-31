@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Nasazení senzoru a pumpy v roce prvního záznamu (0–19 let, 2013–2025)",
+    "text": "Hrazený senzor a pumpa v roce prvního záznamu (0–19 let, 2013–2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, 1. záznam 0–19 let čistě na inzulinu, filtrační období 2010–2012) · CC BY 4.0",
-      "Plná: Y0 (všichni noví) · Přerušovaná: Y+1 (sledovaní v dalším roce; 2025 bez Y+1)"
+      "Plná: Y0 (všichni noví) · Přerušovaná: Y+1 (sledovaní v dalším roce; 2025 bez Y+1)",
+      "Graf neukazuje, za jak dlouho po diagnóze dítě senzor dostalo: registr zná jen rok."
     ],
     "anchor": "start"
   },

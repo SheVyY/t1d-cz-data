@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Senzory u mládeže 0–19 let vyrostly od roku 2015 z 11,6 % na 98,6 %",
+    "text": "Podíl mladých 0–19 let s hrazeným senzorem: 11,6 % v roce 2015, 98,6 % v roce 2025",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, 2010–2025) · Kohorta čistě na inzulinu (n = 3 289 až 5 193)",
-      "Alespoň 1 hrazený poukaz za rok (ne 365 dní) · CC BY 4.0"
+      "Alespoň 1 hrazený poukaz za rok (ne 365 dní) · CC BY 4.0",
+      "Graf neukazuje výsledky léčby (HbA1c, čas v cílovém rozmezí), každodenní nošení ani senzory koupené za vlastní."
     ],
     "anchor": "start"
   },
@@ -199,7 +200,7 @@
           "as": "serie"
         },
         {
-          "calculate": "(datum.ukazatel === 'pct_any_sensor' ? 'Senzory: ' : 'Pumpy: ') + replace(format(datum.podil, '.1f'), '.', ',') + ' %'",
+          "calculate": "(datum.ukazatel === 'pct_any_sensor' ? 'Hrazený\\nsenzor: ' : 'Hrazená\\npumpa: ') + replace(format(datum.podil, '.1f'), '.', ',') + ' %'",
           "as": "end_label"
         }
       ],
@@ -208,6 +209,8 @@
         "align": "left",
         "baseline": "middle",
         "dx": 9,
+        "dy": -7,
+        "lineBreak": "\n",
         "fontSize": 11.5,
         "fontWeight": 700,
         "clip": false,
