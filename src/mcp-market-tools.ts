@@ -140,6 +140,7 @@ export async function toolSearchVzpDevices(
       ...(hasNonDiabetes ? [schemaNote("vzp-diabetes-devices")] : []),
       "HOW MANY PEOPLE: this price list has no counts. For people billed for a code, by year and age, use t1d_query_dataset with dataset=t1d-devices-by-age and the filter vzp_code.",
       ...deviceRuleCaveats(page.slice),
+      periodInYears(page.slice.map((r) => r["period_months"])),
       ...(page.slice.some((d) => d.category === "cgm_sensor")
         ? [
             "PRICE PER PIECE, NOT PER DAY: sensors are worn for different numbers of days. The codebook has no column for it and only some names mention it, so never compare sensors by the price of one piece.",
@@ -157,6 +158,16 @@ export async function toolSearchVzpDevices(
     ...page.meta,
     devices,
   });
+}
+
+/** Assistants turned 72 months into 4 years, so the conversion comes ready. */
+function periodInYears(values: readonly unknown[]): string {
+  const months = [...new Set(values)]
+    .filter((m): m is number => typeof m === "number" && m > 12 && m % 12 === 0)
+    .sort((a, b) => a - b);
+  return months.length === 0
+    ? ""
+    : `PERIOD IN YEARS (period_months): ${months.map((m) => `${m} months = ${m / 12} years`).join(", ")}.`;
 }
 
 export async function toolGetVzpChangelog(

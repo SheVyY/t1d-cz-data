@@ -332,3 +332,24 @@ test("all 8 tools conform strictly to outputSchema and every dataset queries cle
   ).join(" ");
   assert.match(chgCaveats, /older date of the item itself/);
 });
+
+test("a question about centres gets their real number, not the number of all practices", async () => {
+  const region = await executeMcpTool("t1d_find_clinics", { region: "CZ064" }, diskLoader);
+  assert.match(
+    JSON.stringify(region.structuredContent?.["caveats"]),
+    /Jihomoravský kraj has 2 adult and 1 paediatric/
+  );
+  const nationwide = await executeMcpTool("t1d_find_clinics", {}, diskLoader);
+  const caveats = JSON.stringify(nationwide.structuredContent?.["caveats"]);
+  assert.match(caveats, /ASKED FOR CENTRES/);
+  assert.doesNotMatch(caveats, /Jihomoravský kraj has/);
+});
+
+test("a reimbursement period comes in years too", async () => {
+  const pumps = await executeMcpTool(
+    "t1d_search_vzp_devices",
+    { category: "insulin_pump" },
+    diskLoader
+  );
+  assert.match(JSON.stringify(pumps.structuredContent?.["caveats"]), /48 months = 4 years/);
+});

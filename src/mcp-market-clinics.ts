@@ -21,6 +21,25 @@ import { answerProof } from "./mcp-provenance.ts";
 import { closestPlaces, matchMunicipalities } from "./mcp-municipality.ts";
 import { nearestSites } from "./mcp-nearest-sites.ts";
 
+interface NetworkRow {
+  region_code: string;
+  region_name: string;
+  adult_centres: number;
+  paediatric_centres: number;
+}
+
+/** Asked for "centres", assistants gave the number of all practices, so the real number is here. */
+function centresNote(rows: readonly NetworkRow[]): string {
+  const rule =
+    "ASKED FOR CENTRES? These sites are ordinary practices and hospitals. Centres accredited by the Czech Diabetes Society are far fewer and not marked here";
+  const more = "Table: t1d-cds-networks-by-region.";
+  if (rows.length === 0 || rows.length > 3) return `${rule}. ${more}`;
+  const counts = rows.map(
+    (r) => `${r.region_name} has ${r.adult_centres} adult and ${r.paediatric_centres} paediatric`
+  );
+  return `${rule}: ${counts.join("; ")}. ${more}`;
+}
+
 export async function toolFindClinics(
   args: Record<string, unknown>,
   loader: McpDataLoader
@@ -40,7 +59,7 @@ export async function toolFindClinics(
   const limit = optInt(args, "limit", 1, 50) ?? 20;
   const offset = optInt(args, "offset", 0, 1000) ?? 0;
 
-  const [doc, districtDoc] = await Promise.all([
+  const [doc, districtDoc, networks] = await Promise.all([
     loadAllowedJson<{
       excludedNaturalPersonSites: number;
       rows: Array<
@@ -62,6 +81,7 @@ export async function toolFindClinics(
         paediatric_diabetology_sites: number;
       }>;
     }>(loader, "t1d-clinics-by-district.json"),
+    loadAllowedJson<{ rows: NetworkRow[] }>(loader, "t1d-cds-networks-by-region.json"),
   ]);
 
   const regionNameByCode = new Map(districtDoc.rows.map((r) => [r.region_code, r.region_name]));
@@ -197,7 +217,9 @@ export async function toolFindClinics(
         `${doc.excludedNaturalPersonSites} private practices nationwide run under a doctor name are intentionally excluded for GDPR privacy${localExcluded !== null ? ` (${localExcluded} in this filtered area)` : ""}; find them in the official state register nrpzs.uzis.cz.`,
         townNote,
         "CALL BEFORE GOING: the register does not say whether a site takes new patients, so tell the user to check by phone.",
-        "ACCREDITED CENTRES are not marked here: their numbers by region are in t1d-cds-networks-by-region.",
+        centresNote(
+          networks.rows.filter((r) => inArea.some((site) => site.region_code === r.region_code))
+        ),
         "PLACES, NOT DOCTORS: no registered place in an area does not mean no care there; children are often treated under general paediatrics.",
         "INSTITUTIONS ONLY: this list is shorter than clinics.total_sites in t1d_get_district_care, which also counts private practices.",
         "paediatric=true reflects only standalone NRPZS specialty registration (28 sites nationally, 27 institutional listed here); regional children's centres in the CENDA network (https://www.detskydiabetes.cz) are often registered under general paediatrics or adult diabetology in NRPZS.",
