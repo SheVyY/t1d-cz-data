@@ -2,7 +2,7 @@
 //   pnpm eval:mcp:report .local/evals/before [.local/evals/after]
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { alwaysRight, bootstrap, pairedDifference, rateByTask, type Interval } from "./stats.ts";
+import { alwaysRight, pairedChange, type Interval } from "./stats.ts";
 import type { EvalGrade } from "./task.ts";
 
 const percent = (value: number): string => `${(value * 100).toFixed(1)}`;
@@ -20,8 +20,8 @@ function describe(name: string, grades: EvalGrade[]): void {
   console.log(
     `\n## ${name}: ${new Set(grades.map((g) => g.id)).size} questions, ${grades.length} attempts`
   );
-  console.log(`- Fully right: ${range(bootstrap([...rateByTask(grades).values()]))}`);
-  console.log(`- Right in every attempt: ${percent(alwaysRight(grades))} % of questions`);
+  console.log(`- Questions right in every attempt: ${range(alwaysRight(grades))}`);
+  console.log(`- Attempts right: ${grades.filter((g) => g.pass).length} of ${grades.length}`);
   console.log(
     `- Facts right: ${facts.filter(([judge]) => judge).length} of ${facts.length} (code and judge differ on ${split})`
   );
@@ -56,7 +56,8 @@ describe(path.basename(beforeDir), before);
 if (afterDir) {
   const after = await load(afterDir);
   describe(path.basename(afterDir), after);
+  const change = pairedChange(before, after);
   console.log(
-    `\nChange on the same questions: ${range(pairedDifference(before, after))} (percentage points)`
+    `\nChange on the same questions, right in every attempt: ${percent(change.mean)} points (95% CI ${percent(change.low)} to ${percent(change.high)}); ${change.better} better, ${change.worse} worse, p = ${change.p.toFixed(3)}`
   );
 }

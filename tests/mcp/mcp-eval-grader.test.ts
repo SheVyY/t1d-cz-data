@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { readNumbers, statesFact, unseenNumbers } from "../../evals/mcp/numbers.ts";
 import { EvalTasks, gradedInput } from "../../evals/mcp/task.ts";
-import { alwaysRight, bootstrap, pairedDifference, rateByTask } from "../../evals/mcp/stats.ts";
+import { alwaysRight, pairedChange, rateByTask, wilson } from "../../evals/mcp/stats.ts";
 
 const fact = (value: number, tolerance = 0) => ({ value, tolerance });
 
@@ -41,22 +41,38 @@ const attempts = (id: string, ...passes: boolean[]) => passes.map((pass) => ({ i
 test("the question is the unit, not the attempt", () => {
   const list = [...attempts("a", true, true, true), ...attempts("b", true, false, true)];
   assert.equal(rateByTask(list).get("b"), 2 / 3);
-  assert.equal(alwaysRight(list), 0.5);
+  assert.equal(alwaysRight(list).mean, 0.5);
 });
 
-test("intervals are repeatable, hold the mean and vanish when nothing varies", () => {
-  const values = [1, 0, 1, 1, 0, 1, 1, 1];
-  const one = bootstrap(values);
-  assert.deepEqual(one, bootstrap(values));
-  assert.ok(one.low < one.mean && one.mean < one.high);
-  assert.deepEqual(bootstrap([1, 1, 1]), { mean: 1, low: 1, high: 1 });
-  assert.throws(() => bootstrap([]));
+const near = (value: number, expected: number) =>
+  assert.ok(Math.abs(value - expected) < 0.0006, `${value} is not ${expected}`);
+
+test("an interval of a small set stays wide, also when every question is right", () => {
+  const most = wilson(36, 40);
+  near(most.low, 0.7695);
+  near(most.high, 0.9604);
+  const all = wilson(14, 14);
+  near(all.high, 1);
+  assert.ok(all.low < 0.79);
+  assert.throws(() => wilson(0, 0));
 });
 
 test("before and after are compared on the same questions only", () => {
   const before = [...attempts("a", false), ...attempts("b", true), ...attempts("old", true)];
   const after = [...attempts("a", true), ...attempts("b", true), ...attempts("new", false)];
-  assert.equal(pairedDifference(before, after).mean, 0.5);
+  const change = pairedChange(before, after);
+  assert.deepEqual([change.mean, change.better, change.worse], [0.5, 1, 0]);
+  assert.throws(() => pairedChange(attempts("a", true), attempts("b", true)));
+});
+
+test("a few changed questions are not called an improvement", () => {
+  const set = (wrong: number[]) =>
+    Array.from({ length: 40 }, (_, i) => ({ id: `q${i}`, pass: !wrong.includes(i) }));
+  const change = pairedChange(set([0, 1, 2, 3, 4]), set([5]));
+  assert.deepEqual([change.better, change.worse], [5, 1]);
+  near(change.p, 0.2188);
+  assert.ok(change.low < 0 && change.high > 0);
+  assert.equal(pairedChange(set([]), set([])).p, 1);
 });
 
 test("a saved verdict is void once the answer or a rule changes", async () => {

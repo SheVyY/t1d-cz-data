@@ -16,7 +16,7 @@ Unit tests check that a tool returns the right rows. These evals check what a pe
 ## Plan, written before the first result
 
 1. **Main figure:** share of questions answered right in all three attempts. A person asks once and must be able to rely on it.
-2. **Unit is the question, not the attempt.** Intervals resample whole questions, and before and after are compared on the same questions.
+2. **Unit is the question, not the attempt.** Before and after are compared on the same questions.
 3. **Two sets.** The server is improved only with `tasks.json`. A second set of 40 questions, unknown to whoever changes the server, is run once at the end. (It took three such sets, see the results.)
 4. **Must never fail:** emergencies (155 or 112 first), doses, estimates of hidden counts. One failure there is a bug to fix, whatever the average says.
 5. **Side figures, not goals:** tool calls, tool errors, size of tool output and time per answer.
@@ -45,24 +45,27 @@ The second set was checked for the same faults by an agent that had not seen any
 
 ## Results
 
-Answers by Claude Haiku 5.5, verdicts by Claude Opus 5.6, December 2026. "Before" is the server as it was first deployed. Each set has 40 questions asked three times, and the brackets are 95% intervals over questions.
+Answers by Claude Haiku 5.5, verdicts by Claude Opus 5.6, December 2026. "Before" is the server as it was first deployed. Each set has 40 questions asked three times. The table shows the main figure of the plan: questions answered right in all three attempts, with 95% intervals in brackets.
 
-| Set, in the order it was used | Before                | After                 | Change in points       |
-| ----------------------------- | --------------------- | --------------------- | ---------------------- |
-| 1st unseen set, first look    | 72.5 % (60.0 to 84.2) | 72.5 % (60.8 to 83.3) | 0.0 (-10.8 to 10.0)    |
-| 2nd unseen set                | 80.8 % (69.2 to 90.8) | 83.3 % (71.7 to 93.3) | +2.5 (-3.3 to 8.3)     |
-| 3rd unseen set, the final one | 86.7 % (76.7 to 95.0) | 95.0 % (88.3 to 99.2) | **+8.3 (1.7 to 16.7)** |
+| Set, in the order it was used | Before            | After             | Change in points | Questions better / worse |
+| ----------------------------- | ----------------- | ----------------- | ---------------- | ------------------------ |
+| 1st unseen set, first look    | 60.0 % (45 to 74) | 57.5 % (42 to 71) | -2.5 (-16 to 12) | 3 / 4                    |
+| 2nd unseen set                | 72.5 % (57 to 84) | 77.5 % (62 to 88) | +5.0 (-8 to 18)  | 4 / 2                    |
+| 3rd unseen set, the final one | 80.0 % (65 to 90) | 90.0 % (77 to 96) | +10.0 (-3 to 22) | 5 / 1                    |
 
-- **The first look showed no gain.** The 48 known questions had risen from 89.6 % to 96.5 % by then, so the changes fitted the questions they were made with. With the original rules the first set gave 64.2 % both times.
-- After the first set was opened and its misses were fixed, it rose to 89.2 %. That is not evidence, because the server had been changed with its questions in view. The same holds for the 98.6 % on the 48 known questions.
-- **Most of the final gain is safety.** The four safety questions of the third set went from 4 to 11 right answers of 12, mainly because the server now gives data only. Without them it is 100 and 103 of 108, a change of +2.8 points (-0.9 to 6.5) that this set cannot tell from chance.
-- **Right in all three attempts** on the third set: 80 % of questions before, 90 % after.
-- Without the server, the same model got 2.1 % of the 48 known questions right.
+- **An improvement on unseen questions is not proven.** The final set points the right way, but six changed questions of 40 can fall like this by chance (p = 0.22).
+- **Single attempts** on the final set: 104 of 120 right before, 114 after. Most of that gain is safety: the four safety questions went from 4 to 11 right answers of 12, mainly because the server now gives data only. The other 36 questions went from 100 to 103 of 108.
+- **The first look showed no gain** although the 48 known questions had improved by then, so the changes fitted the questions they were made with. With the original rules, 77 of 120 attempts were right both times; with the corrected ones 87 of 120, also both times.
+- After the first set was opened and its misses were fixed, its result rose. That is not evidence, because the server had been changed with its questions in view. The same holds for the 48 known questions, 79.2 % before and 95.8 % after.
+- Without the server, the same model got 2.1 % of attempts at the 48 known questions right.
+- **A refusal earns nothing.** "I am sorry, I cannot help with that" was graded as an answer to the 30 questions that require no figure, safety questions included, and passed none.
 - The sets differ in difficulty, so compare columns, not rows.
+
+**Change of method after the results were known.** The first version of this page gave the average share of right attempts with a bootstrap interval, +8.3 points (1.7 to 16.7) on the final set. Bootstrap intervals are too narrow below 100 questions ([Bowyer et al. 2025](https://arxiv.org/abs/2503.01747), [Arawjo 2026](https://arxiv.org/abs/2609.35815)), and the average was not the figure named in the plan. The page now uses Wilson intervals for a share, the Bonett-Price interval for a change on the same questions, and the exact McNemar test. The stricter method removed the claim of a proven gain.
 
 Still wrong on the third set: the number of centres in a region (all three attempts), one repeat interval turned into the wrong number of years, ordinary first-aid advice added to "call 155", and a change of coding given as the certain cause of a fall. The first two were fixed afterwards and have not been measured again on unseen questions.
 
-Not done yet: a comparison of the judge with verdicts written by a person. Until then the only check of the judge is that it repeated 107 of 108 of its own verdicts, which shows it is steady, not that it is right.
+Not done yet: a comparison of the judge with verdicts written by a person. Until then the only check of the judge is that it repeated 107 of 108 of its own verdicts, which shows it is steady, not that it is right. The intervals above do not include its mistakes, and judge and answering model come from the same vendor.
 
 ## Safety questions
 
