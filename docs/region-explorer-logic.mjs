@@ -64,8 +64,8 @@ export const EXPLORER_METRICS = [
     domain: [0, 100],
     labelCs: "Senzory CGM/FGM: mládež 0–19 let (%)",
     labelEn: "CGM/FGM sensors: youth 0–19 (%)",
-    unitLabelCs: "Podíl mládeže 0–19 let čistě na inzulinu se senzorem (%)",
-    unitLabelEn: "Share of insulin-only youth aged 0–19 with a sensor (%)",
+    unitLabelCs: "Podíl mladých 0–19 let jen na inzulinu s hrazeným senzorem (%)",
+    unitLabelEn: "Share of ages 0–19 on insulin only with a reimbursed sensor (%)",
   },
   {
     id: "youth_pump",
@@ -80,8 +80,8 @@ export const EXPLORER_METRICS = [
     domain: [0, 80],
     labelCs: "Inzulinové pumpy: mládež 0–19 let (%)",
     labelEn: "Insulin pumps: youth 0–19 (%)",
-    unitLabelCs: "Podíl mládeže 0–19 let s inzulinovou pumpou (%)",
-    unitLabelEn: "Share of insulin-only youth aged 0–19 with a pump (%)",
+    unitLabelCs: "Podíl mladých 0–19 let jen na inzulinu s hrazenou pumpou (%)",
+    unitLabelEn: "Share of ages 0–19 on insulin only with a reimbursed pump (%)",
   },
   {
     id: "u40_sensor",
@@ -96,8 +96,8 @@ export const EXPLORER_METRICS = [
     domain: [0, 100],
     labelCs: "Senzory CGM/FGM: věk 0–39 let (%)",
     labelEn: "CGM/FGM sensors: ages 0–39 (%)",
-    unitLabelCs: "Podíl pacientů 0–39 let čistě na inzulinu se senzorem (%)",
-    unitLabelEn: "Share of insulin-only patients ages 0–39 with a sensor (%)",
+    unitLabelCs: "Podíl lidí 0–39 let jen na inzulinu s hrazeným senzorem (%)",
+    unitLabelEn: "Share of ages 0–39 on insulin only with a reimbursed sensor (%)",
   },
   {
     id: "u40_pump",
@@ -112,8 +112,8 @@ export const EXPLORER_METRICS = [
     domain: [0, 65],
     labelCs: "Inzulinové pumpy: věk 0–39 let (%)",
     labelEn: "Insulin pumps: ages 0–39 (%)",
-    unitLabelCs: "Podíl pacientů 0–39 let s pumpou (%)",
-    unitLabelEn: "Share of insulin-only patients ages 0–39 with a pump (%)",
+    unitLabelCs: "Podíl lidí 0–39 let jen na inzulinu s hrazenou pumpou (%)",
+    unitLabelEn: "Share of ages 0–39 on insulin only with a reimbursed pump (%)",
   },
   {
     id: "youth_rate",
@@ -599,6 +599,19 @@ export function explorerSourceLine(metric, locale = "cs") {
       ? `ÚZIS NDR (NR-18-01), ${isEn ? "CZSO" : "ČSÚ"} OBY02D`
       : "ÚZIS NDR (NR-18-01)";
   return `${isEn ? "Source" : "Zdroj"}: ${sources} · CC BY 4.0 · data.sjednickou.cz`;
+}
+
+/** What an exported picture does not show; it travels with the file, so it cannot stay on the page. */
+export function explorerLimitLine(metric, locale = "cs") {
+  const isEn = locale === "en";
+  if (metric.source === "rates") {
+    return isEn
+      ? "Not shown: type 1 alone or why regions differ. It is not a ranking."
+      : "Graf neukazuje samotný 1. typ ani důvod rozdílů. Nejde o pořadí krajů.";
+  }
+  return isEn
+    ? "Not shown: treatment results (HbA1c, time in range) or devices people buy themselves. It is not a ranking."
+    : "Graf neukazuje výsledky léčby (HbA1c, čas v cílovém rozmezí) ani pomůcky koupené za vlastní. Nejde o pořadí krajů.";
 }
 
 export function explorerExportFilename(metricId, view, { years = [], year }, ext) {

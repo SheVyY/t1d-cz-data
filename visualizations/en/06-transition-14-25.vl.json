@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Pediatric-to-adult transition by age and sex (ages 14–25)",
+    "text": "Reimbursed sensors and pumps in the move to adult care (ages 14–25, women and men)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, n = 24,672 patient-years, 2020–2024; 2025 men 20–29: 87.8%)",
-      "Women 20–25 incl. GDM · Bottom: next yr without reimbursed sensor (age 16 SDC < 5) · CC BY 4.0"
+      "Women 20–25 incl. GDM · Bottom: next yr without reimbursed sensor (age 16 SDC < 5) · CC BY 4.0",
+      "Not shown: why someone has no reimbursed sensor, or whether they stopped wearing it or pay for it themselves."
     ],
     "anchor": "start"
   },

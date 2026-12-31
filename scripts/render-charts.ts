@@ -120,7 +120,9 @@ function splitSubtitleAndFooter(
     const kept: string[] = [];
     for (const p of parts) {
       // Match only publisher attribution lines (never definitional lines like "ČDS center = ...").
-      if (/^(ÚZIS(?:\s+ČR)?|VZP(?:\s+ČR)?|ČDS\s+ČLS\s+JEP|Czech Diabetes Society)\b/i.test(p)) {
+      if (
+        /^(ÚZIS(?:\s+ČR)?|VZP(?:\s+ČR)?|SÚKL|ČDS\s+ČLS\s+JEP|Czech Diabetes Society)\b/i.test(p)
+      ) {
         sourceParts.push(p);
       } else {
         kept.push(p);

@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "7-insurer device spend rose 48% over 4 years (2021–2025) to 2.68B CZK",
+    "text": "Devices for all diabetes types cost insurers 2.68B CZK: up 48% since 2021, 11% after inflation",
     "subtitle": [
       "ÚZIS ČR, NRHZS (NR-04-30, Vysoudil M. et al.) + VZP PZT + CZSO CPI (2025 = 100) · CC BY 4.0",
-      "Nominal +48% (sensors +84%); real growth in constant 2025 CZK was +11% (2.42B → 2.68B)"
+      "Nominal +48% (sensors +84%); real growth in constant 2025 CZK was +11% (2.42B → 2.68B)",
+      "Not shown: spending on type 1: the data do not separate types. Copays are not included."
     ],
     "anchor": "start"
   },

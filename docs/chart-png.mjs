@@ -1,4 +1,5 @@
 // 2x PNG download of a chart with its title, subtitle, source and licence kept in the picture.
+import { wrapLabelLines } from "./chart-label-wrap.mjs";
 import { PUBLICATION_FONT } from "./chart-palette.mjs";
 import { announceStatus, IS_EN } from "./page-env.mjs";
 
@@ -60,16 +61,22 @@ export function initChartPngButtons({ chartViews, chartFullSpecs, embedOpts }) {
             .filter((p) => p && !/^CC BY 4\.0$/i.test(p));
           const kept = [];
           for (const p of parts) {
-            if (/^(ÚZIS|VZP|ČDS|Czech Diabetes Society)/i.test(p)) srcParts.push(p);
+            if (/^(ÚZIS|VZP|SÚKL|ČDS|Czech Diabetes Society)/i.test(p)) srcParts.push(p);
             else kept.push(p);
           }
-          if (kept.length > 0) topSubs.push(kept.join(" · "));
+          if (kept.length > 0) topSubs.push(...[wrapLabelLines(kept.join(" · "), 100)].flat());
         }
         const footerText = `${IS_EN ? "Source: " : "Zdroj: "}${srcParts.join(" · ")} · CC BY 4.0 · data.sjednickou.cz`;
         const exportSpec = {
           ...fullSpec,
           ...(fullSpec.title
-            ? { title: { ...fullSpec.title, subtitle: topSubs.length > 0 ? topSubs : undefined } }
+            ? {
+                title: {
+                  ...fullSpec.title,
+                  text: wrapLabelLines(fullSpec.title.text, 72),
+                  subtitle: topSubs.length > 0 ? topSubs : undefined,
+                },
+              }
             : {}),
           background: "#faf9f6",
           padding: { left: 20, top: 24, right: 24, bottom: 16 },

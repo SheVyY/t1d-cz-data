@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "First-year sensor and pump uptake at youth onset (ages 0–19, 2013–2025)",
+    "text": "Reimbursed sensor and pump in the year of the first record (ages 0–19, 2013–2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, first insulin-only record ages 0–19, 2010–2012 washout) · CC BY 4.0",
-      "Solid: onset year Y0 (all new) · Dashed: next year Y+1 (followed patients; 2025 has no Y+1 yet)"
+      "Solid: onset year Y0 (all new) · Dashed: next year Y+1 (followed patients; 2025 has no Y+1 yet)",
+      "Not shown: how soon after diagnosis a child got a sensor: the register knows only the year."
     ],
     "anchor": "start"
   },

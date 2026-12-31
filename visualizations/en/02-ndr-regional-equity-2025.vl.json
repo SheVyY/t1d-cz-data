@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Regional differences in pediatric insulin pump share, ages 0–19 (2025)",
+    "text": "Youth aged 0–19 with a reimbursed insulin pump, by region of residence (2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01) · Insulin-only youth (Czechia n = 5,193) · Bars: 95% Wilson CI",
-      "Karlovy Vary and unknown residence: hidden to protect small groups · Region = patient residence · CC BY 4.0"
+      "Karlovy Vary and unknown residence: hidden to protect small groups · Region = patient residence · CC BY 4.0",
+      "Not shown: why regions differ or how good the care is. It is not a ranking."
     ],
     "anchor": "start"
   },
