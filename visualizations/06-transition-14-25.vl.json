@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Přechod z dětské do dospělé péče (14–25 let, ženy a muži)",
+    "text": "Hrazené senzory a pumpy při přechodu do dospělé péče (14–25 let, ženy a muži)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, n = 24 672 osoboroků, 2020–2024; 2025 muži 20–29: 87,8 %)",
-      "Ženy 20–25 vč. GDM · Dole: rok bez hrazeného senzoru v y+1 (věk 16 SDC < 5) · CC BY 4.0"
+      "Ženy 20–25 vč. GDM · Dole: rok bez hrazeného senzoru v y+1 (věk 16 SDC < 5) · CC BY 4.0",
+      "Graf neukazuje, proč někdo hrazený senzor nemá, ani zda ho přestal nosit, nebo si ho platí sám."
     ],
     "anchor": "start"
   },

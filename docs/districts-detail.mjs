@@ -228,7 +228,7 @@ export function renderDistrictDetailContent({
       : sdcLabel;
   kpiSensor.appendChild(
     buildIndicatorTrack({
-      label: isEn ? "CGM/FGM sensors" : "Senzory CGM/FGM",
+      label: isEn ? "Reimbursed sensor" : "Hrazený senzor",
       valueText:
         row.pct_any_sensor == null
           ? sdcLabel
@@ -253,7 +253,7 @@ export function renderDistrictDetailContent({
       : sdcLabel;
   kpiPump.appendChild(
     buildIndicatorTrack({
-      label: isEn ? "Insulin pumps" : "Inzulinové pumpy",
+      label: isEn ? "Reimbursed pump" : "Hrazená pumpa",
       valueText:
         row.pct_pump == null
           ? sdcLabel

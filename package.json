@@ -41,6 +41,9 @@
     "check:citation": "cffconvert --validate",
     "validate": "node --test --test-concurrency=2 --experimental-test-coverage --test-coverage-exclude='tests/**' --test-coverage-lines=97 --test-coverage-branches=85 --test-coverage-functions=93 'tests/**/*.test.ts' && tsc --noEmit && tsc -p tsconfig.edge.json && prettier --check . && knip --no-progress",
     "validate:quiet": "node --test --test-concurrency=2 --test-reporter=dot --experimental-test-coverage --test-coverage-exclude='tests/**' --test-coverage-lines=97 --test-coverage-branches=85 --test-coverage-functions=93 'tests/**/*.test.ts' && tsc --noEmit && tsc -p tsconfig.edge.json && prettier --check . && knip --no-progress",
+    "eval:mcp:run": "node evals/mcp/run.ts",
+    "eval:mcp:grade": "node evals/mcp/grade.ts",
+    "eval:mcp:report": "node evals/mcp/report.ts",
     "mcp:stdio": "node scripts/mcp-server.ts --stdio",
     "mcp:http": "node scripts/mcp-server.ts --http"
   },

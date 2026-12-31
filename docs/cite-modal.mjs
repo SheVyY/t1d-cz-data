@@ -59,7 +59,7 @@ function buildFormats(isEn, meta) {
         label: "Press & slides",
         hint: "Short CC BY 4.0 attribution line beneath figures, charts, and media graphics.",
         code: false,
-        text: "Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (data.sjednickou.cz), CC BY 4.0.",
+        text: "Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (data.sjednickou.cz), CC BY 4.0. Registers see insurer-paid care only, not treatment results.",
       },
     ];
   }
@@ -90,7 +90,7 @@ function buildFormats(isEn, meta) {
       label: "Média a prezentace",
       hint: "Krátké uvedení zdroje pod graf, tabulku nebo prezentaci (CC BY 4.0).",
       code: false,
-      text: "Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0.",
+      text: "Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0. Registry vidí jen péči hrazenou pojišťovnou, ne výsledky léčby.",
     },
   ];
 }

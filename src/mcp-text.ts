@@ -5,7 +5,7 @@ type Row = Record<string, unknown>;
 
 /** Written in their own part of the text, or already visible in it. */
 const PLACED_KEYS: ReadonlySet<string> = new Set(
-  "dataset license source_url data_generated_at official_sources more_official_sources sources_note all_sources_url cite_as purpose server_status caveats columns next_hint next_offset truncated offset returned".split(
+  "dataset license source_url data_generated_at official_sources more_official_sources sources_note all_sources_url cite_as who_is_counted purpose server_status caveats columns next_hint next_offset truncated offset returned".split(
     " "
   )
 );
@@ -61,6 +61,7 @@ function sources(structured: Row): string[] {
   const line = (label: string, key: string): string[] =>
     typeof structured[key] === "string" ? [`- ${label}: ${structured[key]}`] : [];
   return [
+    ...line("Who is counted", "who_is_counted"),
     ...line("Cite as", "cite_as"),
     ...line("Data page", "source_url"),
     ...files.map(

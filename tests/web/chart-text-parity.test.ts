@@ -269,7 +269,7 @@ test("both youth counts on the web and in the READMEs match the NDR table and na
     [
       "docs/index.html",
       [
-        `n = ${cs(oneYear)} jen na inzulinu v roce ${year}`,
+        `z ${cs(oneYear)} léčených jen inzulinem, aspoň 1 za rok ${year}`,
         `z toho ${cs(strict)} dětí a mládeže 0–19 let`,
         `Děti (${cs(strict)} v přísné kohortě, ${cs(oneYear)} jen na inzulinu v roce ${year})`,
       ],
@@ -277,7 +277,7 @@ test("both youth counts on the web and in the READMEs match the NDR table and na
     [
       "docs/en/index.html",
       [
-        `n = ${en(oneYear)} insulin-only in ${year}`,
+        `of ${en(oneYear)} on insulin only, at least one in ${year}`,
         `including ${en(strict)} youth aged 0–19`,
         `(${en(strict)} strict; ${en(oneYear)} insulin-only in ${year})`,
       ],

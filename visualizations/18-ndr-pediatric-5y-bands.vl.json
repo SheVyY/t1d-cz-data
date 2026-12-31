@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Dětská 5letá pásma: předškoláci vedou v pumpách (2015–2025)",
+    "text": "Hrazené pumpy a senzory u dětí podle 5letých pásem věku (2015–2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01) · Mládež 0–19 čistě na inzulinu (2025: n = 5 193) · CC BY 4.0",
-      "V roce 2025 mělo pumpu 73,7 % dětí 0–4 let oproti 50,5 % dospívajících 15–19 let"
+      "V roce 2025 mělo hrazenou pumpu 73,7 % dětí 0–4 let oproti 50,5 % dospívajících 15–19 let",
+      "Graf neukazuje vývoj týchž dětí ani výsledky léčby (HbA1c, čas v cílovém rozmezí)."
     ],
     "anchor": "start"
   },

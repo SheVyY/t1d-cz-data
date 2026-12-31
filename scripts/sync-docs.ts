@@ -20,6 +20,7 @@ import {
 import { formatForRepo } from "../src/format-output.ts";
 import { listDocsHtml, pageLang, syncMetaDate } from "../src/meta-date-sync.ts";
 import { readFallbackSizes, syncChartFallbacks } from "../src/chart-fallback-sync.ts";
+import { readChartLimits, syncChartLimits } from "../src/chart-limit-sync.ts";
 import { syncChartViews } from "../src/chart-views-sync.ts";
 import { syncCopayAnswer } from "../src/copay-answer-sync.ts";
 import { buildCatalogPreviewsBundle } from "../src/catalog-previews.ts";
@@ -169,7 +170,8 @@ async function main() {
   // Every page: the snapshot date line follows provenance.json (src/meta-date-sync.ts), the CGM
   // copay sentence follows the VZP catalog (src/copay-answer-sync.ts) and the chart fallback
   // images take the size of their SVG (src/chart-fallback-sync.ts), and every chart gets its
-  // Chart / Table switch (src/chart-views-sync.ts).
+  // Chart / Table switch (src/chart-views-sync.ts) and the sentence on what it does not show
+  // (src/chart-limit-sync.ts).
   const generatedAt = provenance.generatedAt;
   const vzpRows = (
     JSON.parse(
@@ -189,7 +191,8 @@ async function main() {
             : answered;
         const sizes = await readFallbackSizes(cataloged, path.join(ROOT, rel));
         const sized = syncChartFallbacks(cataloged, sizes);
-        const switched = syncChartViews(sized, lang);
+        const limits = await readChartLimits(sized, path.join(ROOT, rel));
+        const switched = syncChartViews(syncChartLimits(sized, limits), lang);
         return switched === prev ? prev : formatForRepo(switched, rel);
       },
       updatedFiles

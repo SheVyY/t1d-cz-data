@@ -467,7 +467,7 @@ test("MCP error handling guards invalid types, unknown tools, and resources", as
   );
 
   const r1 = await readMcpResource("t1d://methodology-rules", diskLoader);
-  assert.ok(r1.contents[0]!.text.includes("hidden for privacy"));
+  assert.ok(r1.contents[0]!.text.includes("hidden to protect privacy"));
   const r2 = await readMcpResource("t1d://llms.txt", diskLoader);
   assert.equal(
     r2.contents[0]!.text,

@@ -4,7 +4,8 @@
     "text": "Clinical specialties caring for primary diagnosis E10 (2025)",
     "subtitle": [
       "ÚZIS ČR, NRHZS (NR-04-78) · Max patients on 1 code per field · CC BY 4.0",
-      "Excl. lab codes 801/818 · Never sum rows (patients visit multiple fields)"
+      "Excl. lab codes 801/818 · Never sum rows (patients visit multiple fields)",
+      "Not shown: all patients of a specialty, only those with its most common procedure. E10 includes some people with type 2."
     ],
     "anchor": "start"
   },

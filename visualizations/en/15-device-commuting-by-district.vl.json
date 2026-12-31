@@ -5,10 +5,11 @@
   },
   "description": "Top 15 Czech LAU-1 districts by share of reimbursed CGM/FGM sensor packages prescribed outside the patient's district of residence in 2025 (ÚZIS NR-04-46), paired with the out-of-district share for insulin pumps and national shares from all 77 districts. Suppressed shares (package counts of 1 to 4) are not drawn.",
   "title": {
-    "text": "Prescribed outside home district: CGM & pumps (top 15, 2025)",
+    "text": "Reimbursed sensors and pumps prescribed outside the home district (top 15, 2025)",
     "subtitle": [
       "ÚZIS ČR, NRHZS (NR-04-46) + VZP PZT · Packages prescribed outside district (%) · CC BY 4.0",
-      "Dashed: national share (all 77 districts) · suppressed shares (< 5) are not drawn"
+      "Dashed: national share (all 77 districts) · suppressed shares (< 5) are not drawn",
+      "Not shown: why people travel or whether care is missing in their district."
     ],
     "anchor": "start"
   },

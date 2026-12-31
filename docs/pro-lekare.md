@@ -48,7 +48,7 @@ Zahraniční čísla jsou citace z národních registrů a odborného článku, 
 Pro přesnou reprodukovatelnost v odborném textu vždy uvádějte také konkrétní primární sadu ÚZIS ČR a její datum poslední změny ze souboru [`data/processed/provenance.json`](../data/processed/provenance.json) (živé soubory na `datanzis.uzis.gov.cz` ÚZIS při aktualizacích přepisuje).
 
 - **Krátký zdroj pod graf v prezentaci (CC BY 4.0):**
-  `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0.`
+  `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0. Registry vidí jen péči hrazenou pojišťovnou, ne výsledky léčby.`
 - **Vancouver / ICMJE:**
   `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`
 - **APA 7, ČSN ISO 690 a BibTeX:** kompletní šablony jsou v [`README.md`](../README.md#licence-a-citace) a strojově v [`CITATION.cff`](../CITATION.cff).

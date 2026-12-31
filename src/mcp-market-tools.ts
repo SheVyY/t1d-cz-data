@@ -121,6 +121,8 @@ export async function toolSearchVzpDevices(
       prescription_limit: r["prescription_limit"],
       prescription_limit_tier2: r["prescription_limit_tier2"],
       approval_flag: r["approval_flag"],
+      // The bare letter Z was read past, although it decides whether a person gets the device.
+      approval: r["approval_flag"] === "Z" ? "needs approval by the insurer's doctor" : null,
       effective_date: r["effective_date"],
     })
   );
@@ -136,8 +138,16 @@ export async function toolSearchVzpDevices(
     caveats: [
       ...(notes.length > 0 ? [`HOW THE QUERY WAS READ: ${notes.join(" ")}`] : []),
       ...(hasNonDiabetes ? [schemaNote("vzp-diabetes-devices")] : []),
+      "HOW MANY PEOPLE: this price list has no counts. For people billed for a code, by year and age, use t1d_query_dataset with dataset=t1d-devices-by-age and the filter vzp_code.",
       ...deviceRuleCaveats(page.slice),
-      "REIMBURSEMENT RULES: annual_uhs_limit_czk (incl. 12% VAT, Act No. 288/2025 Sb.) is a SHARED annual cap across sensors, transmitters, and receivers; max_copay_czk=0 per pack does not guarantee 0 CZK/year if annual usage exceeds the cap. approval_flag='Z' requires reviewing physician (RL); for adult rtCGM first prescription, RL approval is tracked via cgm_signal_code (e.g. 0142942) rather than on sensor rows. prescription_limit='DIA' means diabetologist. A field left out of a row is empty in the VZP list.",
+      periodInYears(page.slice.map((r) => r["period_months"])),
+      ...(page.slice.some((d) => d.category === "cgm_sensor")
+        ? [
+            "PRICE PER PIECE, NOT PER DAY: sensors are worn for different numbers of days. The codebook has no column for it and only some names mention it, so never compare sensors by the price of one piece.",
+          ]
+        : []),
+      "SAY WITH THE PRICE: max_copay_czk is the most a person can pay, the real copay may be lower. The device must be prescribed by a doctor with the listed specialty and the insurer pays only under its conditions.",
+      "REIMBURSEMENT RULES: annual_uhs_limit_czk (incl. 12% VAT, Act No. 288/2025 Sb.) is a SHARED annual cap across sensors, transmitters, and receivers; max_copay_czk=0 per pack does not guarantee 0 CZK/year if annual usage exceeds the cap. approval_flag='Z' requires reviewing physician (RL); for adult rtCGM first prescription, RL approval is tracked via cgm_signal_code (e.g. 0142942) rather than on sensor rows. A field left out of a row is empty in the VZP list.",
       "Extract of the public VZP PZT Group 05 catalog. The insurer confirms the current reimbursement.",
       ...(matched.length === 0
         ? [
@@ -148,6 +158,16 @@ export async function toolSearchVzpDevices(
     ...page.meta,
     devices,
   });
+}
+
+/** Assistants turned 72 months into 4 years, so the conversion comes ready. */
+function periodInYears(values: readonly unknown[]): string {
+  const months = [...new Set(values)]
+    .filter((m): m is number => typeof m === "number" && m > 12 && m % 12 === 0)
+    .sort((a, b) => a - b);
+  return months.length === 0
+    ? ""
+    : `PERIOD IN YEARS (period_months): ${months.map((m) => `${m} months = ${m / 12} years`).join(", ")}.`;
 }
 
 export async function toolGetVzpChangelog(
@@ -224,9 +244,12 @@ export async function toolGetVzpChangelog(
         docs: [doc],
       })),
       caveats: [
+        matched.length === 0
+          ? "COMPARED, NOTHING FITS: the editions listed as compared=true were checked and no change fits these filters. For them this is a real answer, not missing data."
+          : "",
         schemaNote("vzp-reimbursement-changelog"),
-        "Check editions[] for the exact VZP codebook release dates compared; effective_date on removed/changed rows reflects the item's original VZP catalog effective date rather than the changelog edition date.",
-        uncompared.length > 0
+        "Check editions[] for the exact VZP codebook release dates compared; a change happened with the edition in current_version. The effective_date of a removed or changed row is the older date of the item itself, so do not give it as the date of the change.",
+        edition === undefined && uncompared.length > 0
           ? `NOT COMPARED: Edition ${uncompared.join(", ")} is only the starting point. Changes it brought against older editions are not listed here, so never say that nothing changed then.`
           : "",
       ].filter(Boolean),
@@ -417,7 +440,7 @@ export async function toolGetSuklDispensing(
               "Totals (matched_packages_total, packages_by_group) add up all matched rows, not only this page; cells hidden for privacy (matched_rows_suppressed) are not in them. A null total means that every matched cell is hidden, not that nothing was dispensed.",
             ]
           : []),
-        "SUPPRESSED CELLS (SDC < 5): Null packages are suppressed for small-cell privacy; never substitute 0 or infer them by subtracting regions from CZ.",
+        "HIDDEN FOR PRIVACY: null packages are not published and their size is unknown; never substitute 0 or infer them by subtracting regions from CZ.",
         schemaNote(dataset),
       ].filter(Boolean),
       kind,

@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Youth sensors rose from 11.6% (2015) to 98.6%; pumps topped half",
+    "text": "Youth aged 0–19 with a reimbursed sensor: 11.6% in 2015, 98.6% in 2025",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, 2010–2025) · Insulin-only youth cohort (n = 3,289 to 5,193)",
-      "At least 1 reimbursed voucher per calendar year (not 365-day wear) · CC BY 4.0"
+      "At least 1 reimbursed voucher per calendar year (not 365-day wear) · CC BY 4.0",
+      "Not shown: treatment results (HbA1c, time in range), daily wear or sensors people buy themselves."
     ],
     "anchor": "start"
   },
@@ -305,7 +306,7 @@
           "as": "serie"
         },
         {
-          "calculate": "(datum.ukazatel === 'pct_any_sensor' ? 'Sensors: ' : 'Pumps: ') + format(datum.podil, '.1f') + '%'",
+          "calculate": "(datum.ukazatel === 'pct_any_sensor' ? 'Reimbursed\\nsensor: ' : 'Reimbursed\\npump: ') + format(datum.podil, '.1f') + '%'",
           "as": "end_label"
         }
       ],
@@ -314,6 +315,8 @@
         "align": "left",
         "baseline": "middle",
         "dx": 9,
+        "dy": -7,
+        "lineBreak": "\n",
         "fontSize": 11.5,
         "fontWeight": 700,
         "clip": false,
