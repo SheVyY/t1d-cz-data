@@ -15,6 +15,7 @@ import {
   DEFAULT_SELECTED_REGIONS,
   EXPLORER_METRICS,
   explorerExportFilename,
+  explorerLimitLine,
   explorerSourceLine,
   filterRegionsByQuery,
   formatBenchmarkDiff,
@@ -375,6 +376,7 @@ export function initRegionExplorer({ rootPrefix, locale = "cs", announceStatus =
       chartHeight: drawn.height,
       title: isEn ? metric.unitLabelEn : metric.unitLabelCs,
       subtitle,
+      limit: explorerLimitLine(metric, locale),
       source: explorerSourceLine(metric, locale),
     });
   }

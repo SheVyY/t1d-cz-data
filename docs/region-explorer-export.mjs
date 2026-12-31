@@ -38,13 +38,24 @@ function wrapLines(text, maxChars) {
 }
 
 /**
- * Wraps a chart <svg> (with a viewBox) in a paper card: teal top bar, title, subtitle, divider, source.
+ * Wraps a chart <svg> (with a viewBox) in a paper card: teal top bar, title, subtitle, what the
+ * picture does not show, divider, source.
  * Returns { svg, width, height } with explicit pixel size so PNG rasterising is deterministic.
  */
-export function composeExportSvg({ chart, chartWidth, chartHeight, title, subtitle, source }) {
+export function composeExportSvg({
+  chart,
+  chartWidth,
+  chartHeight,
+  title,
+  subtitle,
+  limit,
+  source,
+}) {
   const width = chartWidth + PAD_X * 2;
   const titleLines = wrapLines(title, Math.floor((width - PAD_X * 2) / 9.6));
-  const subLines = subtitle ? wrapLines(subtitle, Math.floor((width - PAD_X * 2) / 6.8)) : [];
+  const subLines = [subtitle, limit].flatMap((line) =>
+    line ? wrapLines(line, Math.floor((width - PAD_X * 2) / 6.8)) : []
+  );
   let y = 6 + 34;
   const head = [];
   for (const line of titleLines) {

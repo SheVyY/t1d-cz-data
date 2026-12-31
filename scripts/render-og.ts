@@ -209,19 +209,19 @@ async function main() {
       lead: `${totalSourceRowsMillionsCs} vstupních řádků (1994–${devicesYear}) ve ${datasetsCount} tabulkách (Parquet, CSV, Excel, DCAT) a ${chartsCount} vektorových grafech.`,
       kpis: [
         {
-          kicker: "Senzory CGM/FGM u mládeže 0–19 let",
+          kicker: "Hrazený senzor, mladí 0–19 let",
           value: `${fmtCs1(latestYouth.pct_any_sensor)}&nbsp;%`,
           tone: "teal",
-          descHtml: `čistě na inzulinu (${latestYear}, n&nbsp;=&nbsp;${fmtIntCs(latestYouth.patients)}; v&nbsp;roce&nbsp;2015: ${fmtCs1(y2015Youth.pct_any_sensor)}&nbsp;%)`,
+          descHtml: `z&nbsp;${fmtIntCs(latestYouth.patients)} léčených jen inzulinem, aspoň 1&nbsp;za&nbsp;rok (${latestYear}; 2015:  ${fmtCs1(y2015Youth.pct_any_sensor)}&nbsp;%)`,
         },
         {
-          kicker: "Dětské inzulinové pumpy v krajích",
+          kicker: "Hrazená pumpa, 0–19 let v krajích",
           value: `${minPump}–${maxPump}&nbsp;%`,
           tone: "orange",
           descHtml:
             suppressedRegions > 0
-              ? `rozpětí napříč ${publishedRegions} zveřejněnými kraji ČR (${latestYear}; ${suppressedRegions} pod &lt;&nbsp;5 SDC)`
-              : `rozpětí napříč všemi ${publishedRegions} kraji ČR (${latestYear})`,
+              ? `z&nbsp;léčených jen inzulinem, ${publishedRegions} ze&nbsp;${publishedRegions + suppressedRegions}&nbsp;krajů (${latestYear}); neměří kvalitu péče`
+              : `z léčených jen inzulinem, všech ${publishedRegions} krajů (${latestYear}); kvalitu péče neměří`,
         },
         {
           kicker: "Okresy, pracoviště a úhrady",
@@ -242,19 +242,19 @@ async function main() {
       lead: `${totalSourceRowsMillionsEn} source rows (1994–${devicesYear}) across ${datasetsCount} tables (Parquet, CSV, Excel, DCAT) and ${chartsCount} vector charts.`,
       kpis: [
         {
-          kicker: "CGM/FGM sensors in youth (0–19)",
+          kicker: "Reimbursed sensor, ages 0–19",
           value: `${fmtEn1(latestYouth.pct_any_sensor)}%`,
           tone: "teal",
-          descHtml: `of insulin-only youth (${latestYear}, n&nbsp;=&nbsp;${fmtIntEn(latestYouth.patients)}; ${fmtEn1(y2015Youth.pct_any_sensor)}% in&nbsp;2015)`,
+          descHtml: `of ${fmtIntEn(latestYouth.patients)} on insulin only, at least 1 a&nbsp;year (${latestYear}; 2015: ${fmtEn1(y2015Youth.pct_any_sensor)}%)`,
         },
         {
-          kicker: "Pediatric insulin pumps by region",
+          kicker: "Reimbursed pump, 0–19 by region",
           value: `${minPump}–${maxPump}%`,
           tone: "orange",
           descHtml:
             suppressedRegions > 0
-              ? `range across ${publishedRegions} published Czech regions (${latestYear}; ${suppressedRegions} under &lt;&nbsp;5 SDC)`
-              : `range across all ${publishedRegions} Czech regions (${latestYear})`,
+              ? `of those on insulin only, ${publishedRegions} of&nbsp;${publishedRegions + suppressedRegions}&nbsp;regions (${latestYear}); not care quality`
+              : `of those on insulin only, all ${publishedRegions} regions (${latestYear}); not a measure of care quality`,
         },
         {
           kicker: "District & reimbursement coverage",

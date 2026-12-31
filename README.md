@@ -4,10 +4,10 @@
 
 Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Česku ze čtyř veřejných institucí (**ÚZIS ČR**, **ČSÚ**, **VZP ČR**, **SÚKL**) v **52 tabulkách** (1994-2026; **275 kontrolovaných souborů**). Bez osobních údajů pacientů, s kryptografickou vazbou na primární zdroje přes `SHA-256`.
 
-| Odhad T1D v ČR               | Mládež 0–19 se senzorem       | Rozsah publikace               | Zdrojová data                              |
-| ---------------------------- | ----------------------------- | ------------------------------ | ------------------------------------------ |
-| **~35 000 osob**             | **98,6 %** _(2025)_           | **52 tabulek · 35 grafů**      | **143,10 mil. vstupních řádků**            |
-| Přísná kohorta NDR: `34 294` | Pumpa: `55,7 %` (`n = 5 193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (16 sad z 5 registrů), ČSÚ, VZP, SÚKL |
+| Odhad T1D v ČR               | Hrazený senzor, 0–19 let jen na inzulinu | Rozsah publikace               | Zdrojová data                              |
+| ---------------------------- | ---------------------------------------- | ------------------------------ | ------------------------------------------ |
+| **~35 000 osob**             | **98,6 %** _(2025)_                      | **52 tabulek · 35 grafů**      | **143,10 mil. vstupních řádků**            |
+| Přísná kohorta NDR: `34 294` | Hrazená pumpa: `55,7 %` (`n = 5 193`)    | CSV, Parquet, JSON, Excel, SVG | ÚZIS (16 sad z 5 registrů), ČSÚ, VZP, SÚKL |
 
 _Stav dat: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL · Data a grafy: [CC BY 4.0](./data/LICENSE.md) · Kód: [MIT](./LICENSE)_
 
@@ -88,7 +88,7 @@ _Jmenovatel:_ Příznak v NDR znamená alespoň jeden hrazený poukaz za kalend�
 
 Předání k dospělému diabetologovi kolem 18.–19. roku ukazuje v datech NDR (čistě inzulinová kohorta `NR-18-01`, průřez 2020–2024 + sledování 2021–2025) rozdíl mezi pohlavími v podílu uživatelů senzoru, kteří v dalším roce zůstávají v registru bez hrazeného senzoru; příčina z dat nevyplývá (senzory koupené za vlastní peníze registr neeviduje). **Pojišťovny přitom úhradu v 18 letech neukončují.**
 
-- **Muži (14–25 let):** v průměru 2020–2024 mělo senzor **95,1 %** čtrnáctiletých a **71,9 %** pětadvacetiletých (v samotném roce 2025 už **87,8 %** mužů ve věku 20–29 let). Nižší podíl u 25letých odráží starší ročníky, které bez senzoru začínaly.
+- **Muži (14–25 let):** v průměru 2020–2024 mělo hrazený senzor **95,1 %** čtrnáctiletých a **71,9 %** pětadvacetiletých (v samotném roce 2025 už **87,8 %** mužů ve věku 20–29 let). Nižší podíl u 25letých odráží starší ročníky, které bez senzoru začínaly.
   - **Rok bez hrazeného senzoru:** podíl uživatelů senzoru zůstávajících v registru, kteří mají následující rok bez hrazeného senzoru, roste u mužů z **0,6 %** ve 14 letech přes **2,6 %** v 18 letech na **4,4 %** ve 25 letech (samoplátci v datech nejsou a příčina z dat nevyplývá).
 - **Ženy (14–25 let):** častěji používají pumpu (**34,2–40,2 %** vs. 26,4–32,2 % u mužů) i senzor (96,0 % ve 14 letech, 76,9 % ve 25 letech) a v 19–25 letech mají nižší podíl roku bez hrazeného senzoru (**1,9–3,2 %**). Vyšší odchod žen z NDR ve 23–25 letech pravděpodobně odráží odeznění těhotenského diabetu po porodu (viz `METHODOLOGY.md`).
 - **Uzavřená kohorta týchž osob (2018–2025):** v `t1d-ndr-transition-cohort` (sledování po `id_pacient` s pevným výchozím jmenovatelem) roste u 14letých z roku 2018 (`cohort_2018_age14`, n = 325) podíl pump z **26,2 %** na **47,4 %** ve 21 letech. Senzory dosahují **93,2 %** ve 20 letech a **89,8 %** ve 21 letech (muži 85,6 %, ženy 94,7 %).
@@ -294,7 +294,7 @@ Webový přehled [`data.sjednickou.cz`](https://data.sjednickou.cz/) cílí na W
 
 Autorská dokumentace, reporty, grafy a přidané klasifikace v `data/*` jsou pod **[CC BY 4.0](./data/LICENSE.md)** (po vydání `v1.0.0` v Issue #19 zrcadlené v archivu Zenodo s trvalým DOI); kód (`src/`, `scripts/`, `tests/`, `examples/`, `docs/`) pod **[MIT](./LICENSE)**. Primární statistiky ÚZIS ČR a úhradové údaje VZP/SÚKL zůstávají veřejnými fakty (podrobnosti v [`LEGAL.md`](./LEGAL.md)). Strojová citace je v [`CITATION.cff`](./CITATION.cff) a [`.zenodo.json`](./.zenodo.json).
 
-- **Krátký zdroj pod graf do médií:** `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0.`
+- **Krátký zdroj pod graf do médií:** `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0. Registry vidí jen péči hrazenou pojišťovnou, ne výsledky léčby.`
 
 <details>
 <summary>Akademické citace (ČSN ISO 690, APA 7, Vancouver, BibTeX)</summary>

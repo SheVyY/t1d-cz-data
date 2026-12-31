@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Uzavřená kohorta přechodu: titíž mladí od 14 do 21 let (2018–2025)",
+    "text": "Hrazené senzory a pumpy u týchž mladých lidí od 14 do 21 let (2018–2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, pevná kohorta n = 325: 151 žen, 174 mužů) · CC BY 4.0",
-      "Sledování stejných osob bez zkreslení nově zachycenými · Stín u obou panelů: 95% Wilson CI"
+      "Sledování stejných osob bez zkreslení nově zachycenými · Stín u obou panelů: 95% Wilson CI",
+      "Graf neukazuje důvody: rok bez úhrady neznamená, že člověk senzor nebo pumpu odložil."
     ],
     "anchor": "start"
   },

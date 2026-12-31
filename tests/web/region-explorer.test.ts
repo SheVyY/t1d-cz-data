@@ -18,6 +18,7 @@ import {
   DEFAULT_METRIC_ID,
   EXPLORER_METRICS,
   explorerExportFilename,
+  explorerLimitLine,
   explorerSourceLine,
   filterRegionsByQuery,
   formatBenchmarkDiff,
@@ -419,4 +420,16 @@ test("explorer export helpers name files, sources and regions plainly", async ()
   assert.equal(rows[0]!.code, "CZ");
   assert.equal(rows[years]!.code, "CZ064");
   assert.ok(rows.slice(years).every((r) => r.code === "CZ064"));
+});
+
+test("every exported region chart says what it does not show", () => {
+  for (const metric of EXPLORER_METRICS) {
+    const cs = explorerLimitLine(metric, "cs");
+    const en = explorerLimitLine(metric, "en");
+    assert.match(cs, /^Graf neukazuje .+ Nejde o pořadí krajů\.$/, metric.id);
+    assert.match(en, /^Not shown: .+ It is not a ranking\.$/, metric.id);
+    // Only the reimbursement metrics come from the register without treatment results.
+    assert.equal(cs.includes("HbA1c"), metric.source !== "rates", metric.id);
+    assert.equal(en.includes("HbA1c"), metric.source !== "rates", metric.id);
+  }
 });

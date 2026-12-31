@@ -134,8 +134,8 @@ export function buildRegionPrintModel({
   const metrics = [
     {
       label: isEn
-        ? "Youth 0–19 CGM/FGM (" + latestYear + ")"
-        : "Senzory CGM/FGM, mládež 0–19 (" + latestYear + ")",
+        ? "Reimbursed sensor, 0–19 on insulin only (" + latestYear + ")"
+        : "Hrazený senzor, 0–19 let jen na inzulinu (" + latestYear + ")",
       value: yCgmVal,
       suppressed: yCgmVal === sdc,
       detail: [
@@ -148,8 +148,8 @@ export function buildRegionPrintModel({
     },
     {
       label: isEn
-        ? "Youth 0–19 insulin pumps (" + latestYear + ")"
-        : "Inzulinové pumpy, mládež 0–19 (" + latestYear + ")",
+        ? "Reimbursed pump, 0–19 on insulin only (" + latestYear + ")"
+        : "Hrazená pumpa, 0–19 let jen na inzulinu (" + latestYear + ")",
       value: yPumpVal,
       suppressed: yPumpVal === sdc,
       detail: [
@@ -292,12 +292,12 @@ export function buildRegionPrintModel({
 
   const caveats = isEn
     ? [
-        "Not a regional ranking: NDR (NR-18-01) reflects patient residence, whereas prescribing counts (NR-04-68) reflect the clinic location. Differences reflect Diabetes Center networks and commuting, not quality of care.",
+        "Not a regional ranking: NDR (NR-18-01) reflects patient residence, whereas prescribing counts (NR-04-68) reflect the clinic location. Both show insurer-paid care only, not HbA1c, time in range or people who pay themselves. Differences may reflect Diabetes Center networks and commuting, not quality of care.",
         "Disclosure control: Suppressed (SDC) marks cells with fewer than 5 patients (or fewer than 3 prescribing providers) and complementary cells. Never interpret suppressed cells as zero.",
         "Privacy & clinics: Registered natural-person private practices are reported strictly as an aggregate count (no individual physician names).",
       ]
     : [
-        "Nejde o žebříček krajů: NDR (NR-18-01) odpovídá bydlišti pacienta, zatímco předepisování pomůcek (NR-04-68) sídlu pracoviště. Rozdíly odrážejí rozložení diabetologických center a dojíždění, neměří kvalitu péče.",
+        "Nejde o žebříček krajů: NDR (NR-18-01) odpovídá bydlišti pacienta, zatímco předepisování pomůcek (NR-04-68) sídlu pracoviště. Obojí ukazuje jen hrazenou péči, ne HbA1c, čas v cílovém rozmezí ani lidi, kteří si pomůcky platí sami. Rozdíly mohou souviset s rozložením diabetologických center a dojížděním, kvalitu péče neměří.",
         "Ochrana důvěrnosti: Skryto (SDC) označuje buňky s méně než 5 osobami (nebo méně než 3 předepisujícími pracovišti) i doplňkové potlačení. Skrytou hodnotu nikdy nelze číst jako nulu.",
         "Soukromí a ambulance: Soukromé praxe fyzických osob jsou uvedeny pouze jako souhrnný počet bez jmen lékařů.",
       ];

@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Diabetes technologies and AID proxy (pump + rtCGM) by age and sex (2025)",
+    "text": "Reimbursed technologies and AID proxy (pump + rtCGM) by age and sex (2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, 2025, insulin-only A10A without A10B, n = 68,109) · CC BY 4.0",
-      "rtCGM + FGM > 100% (switchers) · Libre 2 Plus under FGM · Women 20–39 incl. GDM, 40+ more T2D"
+      "rtCGM + FGM > 100% (switchers) · Libre 2 Plus under FGM · Women 20–39 incl. GDM, 40+ more T2D",
+      "Not shown: type 1 alone: from age 40 more people have type 2. The register cannot see if pump and sensor are linked."
     ],
     "anchor": "start"
   },

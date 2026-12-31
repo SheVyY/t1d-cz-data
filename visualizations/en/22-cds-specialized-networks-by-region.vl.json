@@ -2,10 +2,11 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Matrix of all six guaranteed care networks of the Czech Diabetes Society (ČDS ČLS JEP) across the 14 regions of Czechia matched to NRPZS (NR-01-06): adult Diabetes Centers (21), pediatric VSPC centers (6, 0 in 8 regions), podiatry clinics (45), educational workplaces (46), psychological anchor points (29, 0 in South Bohemia, Karlovy Vary, and Pardubice), and expanded clinics with a nutrition therapist (11, 0 in 8 of 14 regions).",
   "title": {
-    "text": "Guaranteed ČDS care networks across 14 regions: team-care gaps",
+    "text": "Sites in the care networks guaranteed by the ČDS, by region",
     "subtitle": [
       "Czech Diabetes Society (diab.cz) + ÚZIS NRPZS (NR-01-06), verified Dec 9, 2026 · CC BY 4.0",
-      "Sites per region (0 = warm gray cell: no guaranteed ČDS workplace in that region)"
+      "Sites per region (0 = warm gray cell: no guaranteed ČDS workplace in that region)",
+      "Not shown: that care is missing in a region: psychologists and dietitians also work outside these networks."
     ],
     "anchor": "start"
   },
@@ -49,7 +50,7 @@
       "as": "network_label"
     },
     {
-      "calculate": "datum.sites_count == 0 ? '0 (absent in region)' : datum.sites_count <= 2 ? '1–2 sites' : '3+ sites'",
+      "calculate": "datum.sites_count == 0 ? '0 (none in the network)' : datum.sites_count <= 2 ? '1–2 sites' : '3+ sites'",
       "as": "coverage_tier"
     }
   ],
@@ -99,7 +100,7 @@
           "type": "nominal",
           "title": null,
           "scale": {
-            "domain": ["0 (absent in region)", "1–2 sites", "3+ sites"],
+            "domain": ["0 (none in the network)", "1–2 sites", "3+ sites"],
             "range": ["#e7e5e0", "#4293cf", "#003658"]
           },
           "legend": {
