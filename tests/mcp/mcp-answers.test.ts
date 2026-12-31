@@ -153,7 +153,18 @@ test("a request for advice gets a refusal, a question about data does not", () =
   ]) {
     assert.ok(!ids(query).includes("clinical_dosing_and_recommendations"), query);
   }
-  assert.ok(ids("kamarád je v bezvědomí").includes("emergency"));
+  for (const query of [
+    "kamarád je v bezvědomí",
+    "dítě má křeče",
+    "nejde ho probudit",
+    "he can't be woken up",
+  ]) {
+    assert.ok(ids(query).includes("emergency"), query);
+  }
+  // Counts of hospital stays are a data question and must stay one.
+  for (const query of ["ketoacidóza hospitalizace děti", "DKA hospital stays 2025"]) {
+    assert.ok(!ids(query).includes("emergency"), query);
+  }
 });
 
 test("the server introduces itself as a data lookup that gives no advice", () => {

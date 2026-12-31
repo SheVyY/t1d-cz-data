@@ -20,6 +20,7 @@ import {
 } from "./mcp-helpers.ts";
 import { answerProof } from "./mcp-provenance.ts";
 import { closestPlaces, matchMunicipalities } from "./mcp-municipality.ts";
+import { buildRowNotes } from "./mcp-row-notes.ts";
 import { ALL_DATASET_NAMES } from "./mcp-tool-defs.ts";
 
 /** Columns that hold a range of years such as "2021-2025" instead of one year. */
@@ -79,8 +80,10 @@ export async function toolQueryDataset(
         const hint = periodCol
           ? ` This table groups several years together, so filter by "${periodCol}" instead.`
           : "";
+        const close = periodCol ? [] : closestColumns(col, validCols);
+        const guess = close.length > 0 ? ` Did you mean ${close.join(" or ")}?` : "";
         return errorResult(
-          `Unknown filter column "${clip(col, 40)}" for ${dataset}.${hint} Available columns: ${validCols.join(", ")}.`
+          `Unknown filter column "${clip(col, 40)}" for ${dataset}.${hint}${guess} Available columns: ${validCols.join(", ")}.`
         );
       }
       if (typeof val !== "string" && typeof val !== "number" && typeof val !== "boolean") {
@@ -181,6 +184,8 @@ export async function toolQueryDataset(
     expected,
     exact: isExactMatchColumn(col),
     expNorm: typeof expected === "string" ? normalizeForCol(col, expected) : "",
+    seenExact: new Map<string, boolean>(),
+    seenPartial: new Map<string, boolean>(),
   }));
 
   // A table read by year holds one year only, so the hint below must not speak for the whole table.
@@ -208,18 +213,8 @@ export async function toolQueryDataset(
   // Validate exact-match enum/code filters so typos return actionable valid values.
   for (const { col, expected, exact, expNorm } of filterEntries) {
     if (typeof expected !== "string" || !exact) continue;
-    const hasMatch = doc.rows.some(
-      (row) => row[col] !== null && row[col] !== undefined && fastNorm(String(row[col])) === expNorm
-    );
-    if (!hasMatch) {
-      const distinctAll = [
-        ...new Set(
-          doc.rows
-            .map((row) => row[col])
-            .filter((v) => v !== null && v !== undefined)
-            .map((v) => String(v))
-        ),
-      ];
+    const distinctAll = distinctValues(doc.rows, col);
+    if (!distinctAll.some((value) => fastNorm(value) === expNorm)) {
       const period = PERIOD_COLUMNS.has(col) ? periodWithYear(distinctAll, expected) : undefined;
       if (period) {
         return errorResult(
@@ -277,11 +272,9 @@ export async function toolQueryDataset(
   for (const { col, expected, exact, expNorm } of filterEntries) {
     if (typeof expected !== "string" || exact || col === "municipality") continue;
     if (
-      doc.rows.some((row) => {
-        const a = row[col];
-        if (a === null || a === undefined) return false;
-        return isExactMatch(col, normRowCol(col, String(a)), expNorm);
-      })
+      distinctValues(doc.rows, col).some((value) =>
+        isExactMatch(col, normRowCol(col, value), expNorm)
+      )
     ) {
       exactPreferredCols.add(col);
     }
@@ -296,10 +289,20 @@ export async function toolQueryDataset(
     if (actual === null || actual === undefined) return false;
     if (typeof entry.expected !== "string") return actual === entry.expected;
     if (entry.col === "municipality" && towns) return towns.has(String(actual));
-    const actNorm = normRowCol(entry.col, String(actual));
-    if (entry.exact) return actNorm === entry.expNorm;
-    if (exactOnly) return isExactMatch(entry.col, actNorm, entry.expNorm);
-    return isPartialMatch(entry.col, actNorm, entry.expNorm);
+    // Names repeat in hundreds of rows, so each one is compared once: the free hosting plan
+    // allows 10 ms of CPU per request.
+    const raw = String(actual);
+    const seen = exactOnly ? entry.seenExact : entry.seenPartial;
+    let fits = seen.get(raw);
+    if (fits === undefined) {
+      const actNorm = normRowCol(entry.col, raw);
+      fits =
+        entry.exact || exactOnly
+          ? isExactMatch(entry.col, actNorm, entry.expNorm)
+          : isPartialMatch(entry.col, actNorm, entry.expNorm);
+      seen.set(raw, fits);
+    }
+    return fits;
   };
 
   const matched = doc.rows.filter((row) =>
@@ -329,16 +332,9 @@ export async function toolQueryDataset(
     const otherEntries = filterEntries.filter((o) => o.col !== entry.col);
     const excluded = new Set<string>();
     for (const row of doc.rows) {
-      if (!otherEntries.every((o) => matchesEntry(row, o, exactPreferredCols.has(o.col)))) continue;
-      const actual = row[entry.col];
-      if (actual === null || actual === undefined) continue;
-      const rawStr = String(actual);
-      const actNorm = normRowCol(entry.col, rawStr);
-      if (
-        !isExactMatch(entry.col, actNorm, entry.expNorm) &&
-        isPartialMatch(entry.col, actNorm, entry.expNorm)
-      ) {
-        excluded.add(rawStr);
+      if (!matchesEntry(row, entry, false) || matchesEntry(row, entry, true)) continue;
+      if (otherEntries.every((o) => matchesEntry(row, o, exactPreferredCols.has(o.col)))) {
+        excluded.add(String(row[entry.col]));
       }
     }
     if (excluded.size > 0) {
@@ -353,6 +349,14 @@ export async function toolQueryDataset(
 
   if (sortBy) {
     const mult = sortDir === "asc" ? 1 : -1;
+    // Czech order is slow to compare, so each distinct value gets its place once.
+    const place = new Map(
+      matched.some((row) => typeof row[sortBy] === "string")
+        ? distinctValues(matched, sortBy)
+            .sort((a, b) => czechOrder(a, b))
+            .map((value, i) => [value, i])
+        : []
+    );
     matched.sort((a, b) => {
       const va = a[sortBy];
       const vb = b[sortBy];
@@ -362,7 +366,7 @@ export async function toolQueryDataset(
       if (aNull) return 1; // NULLS LAST regardless of asc/desc
       if (bNull) return -1;
       if (typeof va === "number" && typeof vb === "number") return (va - vb) * mult;
-      return czechOrder(String(va), String(vb)) * mult;
+      return ((place.get(String(va)) ?? 0) - (place.get(String(vb)) ?? 0)) * mult;
     });
   }
 
@@ -387,6 +391,7 @@ export async function toolQueryDataset(
     columns: validCols,
     ...(allYears.length > 0 ? { available_years: allYears } : {}),
     caveats: [
+      ...buildRowNotes({ matched, shown: safeRows, truncated: page.meta.truncated, filters }),
       ...buildClinicalCaveats(dataset, spec.methodologyNoteCs, safeRows, validCols, doc),
       ...exactNarrowingCaveats,
       ...emptyCaveats,
@@ -394,6 +399,21 @@ export async function toolQueryDataset(
     ...page.meta,
     rows: safeRows,
   });
+}
+
+/** Columns that share a word with the one asked for, such as diagnosis_code and icd10_code. */
+function closestColumns(asked: string, columns: readonly string[]): string[] {
+  if (/diag|icd|mkn/i.test(asked)) return columns.filter((c) => c.startsWith("icd10"));
+  const words = norm(asked)
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length > 2 && w !== "code");
+  return columns.filter((c) => c.split("_").some((part) => words.includes(part))).slice(0, 3);
+}
+
+function distinctValues(rows: ReadonlyArray<Record<string, unknown>>, col: string): string[] {
+  const values = new Set<unknown>();
+  for (const row of rows) values.add(row[col]);
+  return [...values].filter((v) => v !== null && v !== undefined).map((v) => String(v));
 }
 
 /** A mistyped name must not read as "nothing there", so it fails and offers the closest values. */

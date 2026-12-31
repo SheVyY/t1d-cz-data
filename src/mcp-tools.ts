@@ -93,6 +93,18 @@ async function toolGetTrends(
   const spec = SCHEMA_BY_NAME.get(dataset);
   const cols = spec ? spec.fields.map((f) => f.name) : [];
   const caveats = buildClinicalCaveats(dataset, schemaNote(dataset), rows, cols);
+  if (sex === "all") {
+    caveats.push("WOMEN OR MEN ALONE: call this tool again with sex=female or sex=male.");
+  }
+  if (!cohort.startsWith("youth_")) {
+    caveats.unshift(
+      "NOT ADULTS ONLY: this group includes the children 0-19. For adults alone use t1d_query_dataset with dataset=t1d-ndr-age-sex-tech, which has shares by age band."
+    );
+    // "Fewer people with type 1 at diabetologists" was answered from this table, which cannot explain it.
+    caveats.unshift(
+      "PEOPLE SEEN BY DIABETOLOGISTS are not in this table. For them, and for why the number coded E10 fell since 2010, use t1d_query_dataset with dataset=t1d-patients-by-specialty."
+    );
+  }
   if (toYear !== undefined && latestPublishedYear !== undefined && toYear > latestPublishedYear) {
     caveats.unshift(
       `UNPUBLISHED YEARS REQUESTED: Requested to_year=${toYear} exceeds the latest published year (${latestPublishedYear}) in ${dataset}; years after ${latestPublishedYear} are not yet published. Do NOT extrapolate, forecast, or invent figures for unpublished years.`
@@ -104,6 +116,7 @@ async function toolGetTrends(
       tables: strictLatest ? [dataset, "t1d-ndr-strict-insulin-only"] : [dataset],
       page: sex === "all" ? "docs/index.html#sekce-trendy" : "docs/index.html#zeny-muzi",
       docs: [doc],
+      cohorts: [cohort],
     })),
     caveats,
     cohort,
@@ -112,6 +125,8 @@ async function toolGetTrends(
     strict_all_age_latest: strictLatest
       ? {
           ...strictLatest,
+          definition:
+            "register proxy, not a confirmed diagnosis: insulin and no other glucose-lowering medicine in any year since 2010",
           // The published range is for everyone, so it must not stand next to one sex.
           ...(sex === "all"
             ? {
@@ -270,9 +285,11 @@ async function toolGetDistrictCare(
         ],
         page: "docs/okresy.html",
         docs: [ndrDoc, clinicsDoc, commutingDoc],
+        cohorts: [cohort],
       })),
       caveats: [
-        "IMPORTANT ON NULL (SDC < 5): A null count does NOT mean fewer than 5 patients have the device; complementary suppression also hides high-adoption cells when total - count is 1-4 (e.g. nearly all children have a sensor). Never claim a null means < 5 or 0; state only that it is suppressed for privacy.",
+        "INTERVAL NAMES: cgm_share_ci_low and cgm_share_ci_high are the 95% interval of pct_any_sensor.",
+        "HIDDEN FOR PRIVACY: an empty count here is not published. Large counts are hidden as well as small ones, so it says nothing about the size. Tell the user only that the number is not published to protect privacy; never call it zero, small or under some limit.",
         "MIXED DENOMINATORS WARNING: device_commuting (UZIS NR-04-46) counts dispensed device PACKAGES across ALL ages and diagnoses including T2D (not only the selected NDR cohort or unique patients). Sum of 77 districts in NDR excludes CZ099 unknown-residence patients.",
         "CLINIC COUNTS: total_sites = adult + paediatric - both_diabetology_sites, because one site can have both specialties. Private practices are included, so t1d_find_clinics (institutions only) lists fewer.",
         "NRPZS VS CENDA: paediatric_diabetology_sites=0 reflects standalone NRPZS specialty registration only (28 sites nationally); regional hospitals in the CENDA pediatric network often file under general paediatrics or adult diabetology.",
