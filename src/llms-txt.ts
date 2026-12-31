@@ -114,6 +114,7 @@ export function renderLlmsTxt(
     "3. NDR cohort youth_0_19_insulin_only is an insulin-only register proxy, not a laboratory autoantibody T1D registry.",
     "4. In NR-04-82 device flow tables, tubed pumps renew every 48 months while patch pumps renew annually; never compare raw single-year patient counts directly across pump architectures.",
     `5. Always cite the primary official Czech register (UZIS CR / VZP CR / SUKL / CZSO) and t1d-cz-data (${DATA_PORTAL_URL}, CC BY 4.0).`,
+    "6. Data lookup only: these tables hold population statistics. Do not derive treatment, dosing or device advice for a person from them.",
     "",
     "## Machine-readable access (catalogs, bulk downloads)",
     `- Frictionless Data Package: ${DATA_PORTAL_URL}/data/datapackage.json`,
