@@ -61,8 +61,10 @@ const FROM_COLUMNS: Readonly<Record<string, readonly (readonly [string, number])
 /** What is added up over sexes and regions. */
 const SUMMED = [...GROUPS, ...Object.keys(COLUMNS)];
 
-/** Nested differences the rows bound to 1 to 4 people, named without their values. */
-export function findRangeLeaks(tables: RangeTables): string[] {
+export type RangeModel = { equations: Equation[]; values: CellValues; targets: string[] };
+
+/** The relations of the published rows, and every count that must not be narrowed to 1 to 4. */
+export function buildRangeModel(tables: RangeTables): RangeModel {
   const values: CellValues = new Map();
   const equations: Equation[] = [];
   const unknown = (key: string) => (values.set(key, null), key);
@@ -105,6 +107,8 @@ export function findRangeLeaks(tables: RangeTables): string[] {
   }
 
   const targets: string[] = [];
+  for (const [id, row] of rows)
+    for (const col of Object.keys(COLUMNS)) if (row[col] === null) targets.push(`${id}|${col}`);
   const nested = new Set<string>();
   for (const id of rows.keys()) {
     const [year, region, cohort, sex] = id.split("|");
@@ -162,6 +166,12 @@ export function findRangeLeaks(tables: RangeTables): string[] {
   addSums(rows.keys());
   addSums(nested);
 
+  return { equations, values, targets };
+}
+
+/** Counts the rows bound to 1 to 4 people, named without their values. */
+export function findRangeLeaks(tables: RangeTables): string[] {
+  const { equations, values, targets } = buildRangeModel(tables);
   const bounds = propagateBounds(equations, [], values);
   return targets.filter((key) => {
     const b = bounds.get(key);

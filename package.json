@@ -55,6 +55,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "highs": "1.16.1",
     "hyparquet": "^1.35.3",
     "knip": "6.58.0",
     "prettier": "^3.10.3",

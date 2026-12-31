@@ -4,16 +4,16 @@ Sada automatických testů v nativním `node:test` (Node 26, bez externího test
 
 ## Rozdělení do doménových složek
 
-| Složka       | Co hlídá                                                                                                                      | Rychlé spuštění                         |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `registers/` | Agregátory ÚZIS (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ `OBY02D`, VZP `PZT`, SÚKL eRecept/DLP, statistiky CI a klasifikace           | `node --test tests/registers/*.test.ts` |
-| `sdc/`       | Ochrana soukromí `< 5` SDC, lineární/horní-dolní meze a plná celotabulková síť (`sdc-all-tables.test.ts` + pravidla)          | `node --test tests/sdc/*.test.ts`       |
-| `contracts/` | Zod schémata a stabilní kontrakt `v1.x` pro externí odběratele (`contract-spec*.ts`, `contracts-website.test.ts`)             | `node --test tests/contracts/*.test.ts` |
-| `standards/` | Exporty DCAT-AP-CZ, HealthDCAT-AP, Frictionless v2, CSVW, Apache Parquet, Excel, reporty, formátování a skripty v `examples/` | `node --test tests/standards/*.test.ts` |
-| `mcp/`       | Lokální i Cloudflare Edge MCP server, JSON-RPC / Streamable HTTP protokol, bezpečnost, klinická upozornění a regrese          | `node --test tests/mcp/*.test.ts`       |
-| `pipeline/`  | E2E deterministický build, čistý klon bez `.local/`, HTTPS fetcher, navazování stažení (`Range`), `probe` a CI cron           | `node --test tests/pipeline/*.test.ts`  |
-| `quality/`   | Křížové součty, kontroly auditu, kvalita a čistota dat, odkazy, SLOC limity, acykličnost `src/`, právní a redakční pravidla   | `node --test tests/quality/*.test.ts`   |
-| `web/`       | Statický portál v `docs/`, Vega-Lite v6 specifikace a SVG grafy, logika kalkulačky, krajského průzkumníka a hashování aktiv   | `node --test tests/web/*.test.ts`       |
+| Složka       | Co hlídá                                                                                                                                                                    | Rychlé spuštění                         |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `registers/` | Agregátory ÚZIS (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ `OBY02D`, VZP `PZT`, SÚKL eRecept/DLP, statistiky CI a klasifikace                                                         | `node --test tests/registers/*.test.ts` |
+| `sdc/`       | Ochrana soukromí `< 5` SDC, lineární/horní-dolní meze a plná celotabulková síť (`sdc-all-tables.test.ts` + pravidla) a přesný přepočet mezí řešičem HiGHS (`sdc-lp-net.ts`) | `node --test tests/sdc/*.test.ts`       |
+| `contracts/` | Zod schémata a stabilní kontrakt `v1.x` pro externí odběratele (`contract-spec*.ts`, `contracts-website.test.ts`)                                                           | `node --test tests/contracts/*.test.ts` |
+| `standards/` | Exporty DCAT-AP-CZ, HealthDCAT-AP, Frictionless v2, CSVW, Apache Parquet, Excel, reporty, formátování a skripty v `examples/`                                               | `node --test tests/standards/*.test.ts` |
+| `mcp/`       | Lokální i Cloudflare Edge MCP server, JSON-RPC / Streamable HTTP protokol, bezpečnost, klinická upozornění a regrese                                                        | `node --test tests/mcp/*.test.ts`       |
+| `pipeline/`  | E2E deterministický build, čistý klon bez `.local/`, HTTPS fetcher, navazování stažení (`Range`), `probe` a CI cron                                                         | `node --test tests/pipeline/*.test.ts`  |
+| `quality/`   | Křížové součty, kontroly auditu, kvalita a čistota dat, odkazy, SLOC limity, acykličnost `src/`, právní a redakční pravidla                                                 | `node --test tests/quality/*.test.ts`   |
+| `web/`       | Statický portál v `docs/`, Vega-Lite v6 specifikace a SVG grafy, logika kalkulačky, krajského průzkumníka a hashování aktiv                                                 | `node --test tests/web/*.test.ts`       |
 
 ## Spuštění celé sady a pravidla
 
