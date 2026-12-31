@@ -139,7 +139,7 @@ export function buildClinicalCaveats(
     IMPLICIT_SDC_TABLES.has(dataset) && rows.some((r) => Object.values(r).some((v) => v === null));
   if (hasFlaggedSdc || hasImplicitSdcNull) {
     caveats.push(
-      "SUPPRESSED CELLS PRESENT (SDC < 5): A null count does NOT mean the count itself is < 5; suppression also hides complementary cells (when total - count is 1-4, e.g. nearly all patients have a sensor) and secondary cross-table cells. Never claim a null means < 5 patients or 0; report only that it is suppressed for privacy."
+      "HIDDEN FOR PRIVACY: an empty count here is not published. Large counts are hidden as well as small ones, so it says nothing about the size. Tell the user only that the number is not published to protect privacy; never call it zero, small or under some limit."
     );
   }
 
@@ -169,7 +169,8 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-devices-by-insurer") {
     caveats.push(
-      "ALL DIABETES TYPES (INCLUDES T2D): NR-04-30 Group 05 spending covers all diagnoses including T2D test strips, meters, and part of CGM; never divide total CZK by T1D patient count."
+      "ALL DIABETES TYPES (INCLUDES T2D): NR-04-30 Group 05 spending covers all diagnoses including T2D test strips, meters, and part of CGM; never divide total CZK by T1D patient count.",
+      "PEOPLE BY INSURER ARE NOT PUBLISHED: when asked at which insurer most people have a device, or what share of its members, say this first and give no table of insurers in its place. insurer_share_of_category_czk_pct is a share of money for all types of diabetes and mostly shows how many members an insurer has. Call no insurer first, best or more generous."
     );
   } else if (dataset.startsWith("t1d-devices-")) {
     caveats.push(
@@ -180,6 +181,18 @@ export function buildClinicalCaveats(
   if (/^t1d-devices-(?:e10|by-age|quarterly)$/.test(dataset)) {
     caveats.push(
       "BILLED IN THE PERIOD, NOT EVERYONE WHO HAS ONE: unique_patients counts people whose insurer was billed for that code in the period. Someone who got a pump in an earlier year is missing, so say 'was billed for', not 'has' or 'uses'."
+    );
+  }
+
+  // Questions about one table are often answered by its neighbour, which nobody finds by name.
+  if (dataset === "t1d-ndr-device-persistence") {
+    caveats.push(
+      "BY SINGLE YEAR OF AGE: for people aged 14 to 25, for example around 18 or 19, use t1d-ndr-transition."
+    );
+  }
+  if (dataset === "t1d-pregnancy-hospitalizations-o24") {
+    caveats.push(
+      "HOSPITAL STAYS ONLY: people with diabetes in pregnancy who had pump care billed are in t1d-diabetes-types-overview (icd10_code=O24)."
     );
   }
 
@@ -274,6 +287,11 @@ export function buildClinicalCaveats(
     );
   }
 
+  if (dataset === "t1d-ndr-onset-adoption") {
+    caveats.push(
+      "BY AGE: the first year with a pump or sensor for younger and older children, all years together, is in t1d-ndr-onset-by-age."
+    );
+  }
   if (dataset === "t1d-ndr-onset-by-age" || dataset === "t1d-ndr-onset-rates-by-age-sex") {
     caveats.push(
       "WASHOUT, DENOMINATOR & GDM SCOPE: Uses a 5-year washout (2010-2014) over 2015-2024; rates per 100,000 in t1d-ndr-onset-rates-by-age-sex divide annual counts by CZSO OBY02D July 1 mid-year Czech population for the exact year, 5-year age band, and sex (proxy incidence by therapy, not a lab-confirmed T1D registry). In women aged 20-39, new_patients_y0 is heavily inflated by transient gestational diabetes; use persistent_y0_y1 for chronic insulin-only onset."
@@ -318,7 +336,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-procedures-by-specialty") {
     caveats.push(
-      "SPECIALTY PROCEDURES SCOPE: max_unique_patients_single_code is only a lower bound on total specialty patients; specialty code 302 is pediatric neurology (not pediatric diabetology)."
+      "SPECIALTY PROCEDURES SCOPE: max_unique_patients_single_code counts people with the most frequent procedure of the specialty, not all its patients. For how many people a specialty saw use t1d-patients-by-specialty. The two sets count differently (laboratories and eye care come out higher here), so do not mix them; specialty code 302 is pediatric neurology (not pediatric diabetology)."
     );
   }
 

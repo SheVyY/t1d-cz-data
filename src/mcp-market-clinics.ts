@@ -197,6 +197,8 @@ export async function toolFindClinics(
         `${doc.excludedNaturalPersonSites} private practices nationwide run under a doctor name are intentionally excluded for GDPR privacy${localExcluded !== null ? ` (${localExcluded} in this filtered area)` : ""}; find them in the official state register nrpzs.uzis.cz.`,
         townNote,
         "CALL BEFORE GOING: the register does not say whether a site takes new patients, so tell the user to check by phone.",
+        "ACCREDITED CENTRES are not marked here: their numbers by region are in t1d-cds-networks-by-region.",
+        "PLACES, NOT DOCTORS: no registered place in an area does not mean no care there; children are often treated under general paediatrics.",
         "INSTITUTIONS ONLY: this list is shorter than clinics.total_sites in t1d_get_district_care, which also counts private practices.",
         "paediatric=true reflects only standalone NRPZS specialty registration (28 sites nationally, 27 institutional listed here); regional children's centres in the CENDA network (https://www.detskydiabetes.cz) are often registered under general paediatrics or adult diabetology in NRPZS.",
         ...(paediatricOnly

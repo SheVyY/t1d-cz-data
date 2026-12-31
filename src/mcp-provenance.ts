@@ -9,6 +9,7 @@ import {
   SCHEMA_BY_NAME,
   type McpDataLoader,
 } from "./mcp-helpers.ts";
+import { whoIsCounted } from "./mcp-who-counted.ts";
 import { DATA_VERSION } from "./portal-constants.ts";
 
 export const PROVENANCE_FILE = "provenance.json";
@@ -67,9 +68,15 @@ type ProofInput = {
   page: string;
   docs: readonly unknown[];
   rows?: readonly Record<string, unknown>[];
+  /** Groups of people in the answer, when they are not in `rows`. */
+  cohorts?: readonly string[];
 };
 
 export async function answerProof(loader: McpDataLoader, input: ProofInput) {
+  const counted =
+    input.tables.length > 0
+      ? whoIsCounted(input.tables[0]!, input.cohorts ?? input.rows?.map((row) => row["cohort"]))
+      : null;
   const years = [...new Set((input.rows ?? []).map((row) => row["year"]))].filter(
     (year) => typeof year === "number"
   );
@@ -98,6 +105,7 @@ export async function answerProof(loader: McpDataLoader, input: ProofInput) {
       : { sources_note: "The list of official files could not be read now. See all_sources_url." }),
     all_sources_url: portalUrl(`data/processed/${PROVENANCE_FILE}`),
     cite_as: `${names.length > 0 ? `${names.join(", ")}. Processed by ` : ""}t1d-cz-data (${version}), ${MCP_LICENSE}. ${sourceUrl}`,
+    ...(counted ? { who_is_counted: counted } : {}),
     purpose: SERVER_PURPOSE,
     server_status: SERVER_STATUS,
   };

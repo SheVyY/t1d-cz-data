@@ -59,7 +59,7 @@ export const METHODOLOGY_TOPICS: readonly MethodologyTopic[] = [
   {
     id: "hidden_small_numbers",
     title: "Why some cells are empty: protection of small groups",
-    text: "Counts from 1 to 4 are hidden so that nobody can be recognized. Another cell is hidden as well when the first one could be worked out from a total. An empty cell therefore does not mean zero and does not say 'fewer than 5': the hidden number can also be large, for example when nearly all children in a district have a sensor. A zero is published as zero. A few UZIS sets that are published already summed keep their original small counts; the note of each table says which rule it follows.",
+    text: "Very small counts are hidden so that nobody can be recognized. Other cells, large ones included, are hidden as well when a small one could be worked out from them, for example when nearly all children in a district have a sensor. An empty cell therefore says nothing about the size of the number, and it is not zero. A zero is published as zero. A few UZIS sets that are published already summed keep their original small counts; the note of each table says which rule it follows.",
     chapter: "6. Statistická omezení pro výzkum a závěrečné práce",
     tables: /^(?:t1d-(?!clinics|cds)|sukl)/,
   },

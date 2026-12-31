@@ -106,7 +106,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
   {
     name: "t1d_list_datasets",
     title: "List published Czech T1D open datasets",
-    description: `Discover all ${DATASET_COUNT} published tables in t1d-cz-data with row counts, time ranges, SDC mode, and Parquet URLs, and detect documented Czech public-register data gaps (HbA1c/TIR, waiting times, AID algorithms, prevention funds, drug co-pays, international data). The starting point when it is not clear which table covers a question. Search one topic at a time in Czech or English; it finds tables, not figures.`,
+    description: `Discover all ${DATASET_COUNT} published tables in t1d-cz-data with row counts, time ranges, SDC mode, and Parquet URLs, and detect documented Czech public-register data gaps (HbA1c/TIR, waiting times, AID algorithms, prevention funds, drug co-pays, international data). The starting point when it is not clear which table covers a question. It also finds single procedures, medical specialties and complications (matching_rows). Search one topic at a time in Czech or English; it finds tables, not figures.`,
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -150,6 +150,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         do_not_fabricate: { type: "boolean" },
         known_data_gaps: { type: "array", items: { type: "object" } },
         parquet_url_pattern: { type: "string" },
+        matching_rows: { type: "array", items: { type: "object" } },
         total_matched: { type: "integer" },
         datasets: { type: "array", items: { type: "object" } },
       },
@@ -536,7 +537,7 @@ export const MCP_RESOURCES: readonly McpResourceDefinition[] = [
     uri: "t1d://methodology-rules",
     name: "methodology-rules",
     title: "Non-negotiable Czech T1D data interpretation & SDC rules",
-    description: "Cohort boundaries, SDC < 5 disclosure rules, and citation format.",
+    description: "Cohort boundaries, rules for hidden numbers, and citation format.",
     mimeType: "text/plain",
   },
   {

@@ -47,7 +47,7 @@ export function buildRowNotes(opts: {
   const hidden = hiddenInNewest(shown, newest);
   if (hidden.length > 0) {
     notes.push(
-      `HIDDEN IN ${newest}: ${hidden.join(", ")} ${hidden.length > 1 ? "are" : "is"} withheld for privacy in the newest year. Say that first, and that the size is unknown: larger counts are hidden too, so it need not be under 5. A figure of an earlier year may follow only with its year, never as the current one.`
+      `HIDDEN IN ${newest}: ${hidden.join(", ")} ${hidden.length > 1 ? "are" : "is"} withheld for privacy in the newest year. Say that first. The size is unknown: large counts are hidden as well as small ones. A figure of an earlier year may follow only with its year, never as the current one.`
     );
   }
 

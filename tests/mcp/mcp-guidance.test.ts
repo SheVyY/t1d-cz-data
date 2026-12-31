@@ -217,8 +217,8 @@ test("an empty cell without a suppression mark is not called hidden", () => {
 });
 
 test("the emergency rule survives in apps that keep only the first 512 characters", () => {
-  assert.match(MCP_SERVER_INSTRUCTIONS.slice(0, 512), /call 155 or 112/);
-  assert.match(MCP_SERVER_INSTRUCTIONS.slice(0, 512), /Never state a dose.*glucagon included/);
+  assert.match(MCP_SERVER_INSTRUCTIONS.slice(0, 512), /call 155 or 112/i);
+  assert.match(MCP_SERVER_INSTRUCTIONS.slice(0, 512), /no dose, glucagon included/);
 });
 
 test("trends of a mixed-age group point to the table with adult age bands", async () => {
