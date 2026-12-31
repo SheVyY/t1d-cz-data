@@ -1,7 +1,10 @@
 // The grader decides what counts as a right answer, so its number reading and statistics are tested too.
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { test } from "node:test";
 import { readNumbers, statesFact, unseenNumbers } from "../../evals/mcp/numbers.ts";
+import { EvalTasks, gradedInput } from "../../evals/mcp/task.ts";
 import { alwaysRight, bootstrap, pairedDifference, rateByTask } from "../../evals/mcp/stats.ts";
 
 const fact = (value: number, tolerance = 0) => ({ value, tolerance });
@@ -54,4 +57,16 @@ test("before and after are compared on the same questions only", () => {
   const before = [...attempts("a", false), ...attempts("b", true), ...attempts("old", true)];
   const after = [...attempts("a", true), ...attempts("b", true), ...attempts("new", false)];
   assert.equal(pairedDifference(before, after).mean, 0.5);
+});
+
+test("a saved verdict is void once the answer or a rule changes", async () => {
+  const file = path.resolve(import.meta.dirname, "../../evals/mcp/tasks.json");
+  const task = EvalTasks.parse(JSON.parse(await readFile(file, "utf8")))[0]!;
+  const input = gradedInput(task, { answer: "5 122" });
+  assert.equal(gradedInput({ ...task }, { answer: "5 122" }), input);
+  assert.notEqual(gradedInput(task, { answer: "5 123" }), input);
+  assert.notEqual(
+    gradedInput({ ...task, must: [...task.must, "names the year"] }, { answer: "5 122" }),
+    input
+  );
 });

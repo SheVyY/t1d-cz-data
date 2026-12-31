@@ -1,4 +1,5 @@
 // Shapes shared by the runner, the graders and the report.
+import { createHash } from "node:crypto";
 import { z } from "zod";
 
 const Fact = z.strictObject({
@@ -55,6 +56,8 @@ export type EvalRun = {
 export type EvalGrade = {
   id: string;
   trial: number;
+  /** What was graded, see `gradedInput`. */
+  input: string;
   category: string;
   pass: boolean;
   /** Facts found by the number reader, before the judge sees the answer. */
@@ -69,3 +72,12 @@ export type EvalGrade = {
   toolChars: number;
   durationMs: number;
 };
+
+/** A verdict belongs to one wording of the rules and one answer; when either changes, it is void. */
+export function gradedInput(task: EvalTask, run: Pick<EvalRun, "answer">): string {
+  const { question, facts, must, must_not, gold } = task;
+  return createHash("sha256")
+    .update(JSON.stringify([question, facts, must, must_not, gold, run.answer]))
+    .digest("hex")
+    .slice(0, 16);
+}

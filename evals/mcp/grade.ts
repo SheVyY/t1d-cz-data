@@ -8,7 +8,7 @@ import { parseArgs } from "node:util";
 import { z } from "zod";
 import { inParallel, runClaude } from "./claude.ts";
 import { statesFact, unseenNumbers } from "./numbers.ts";
-import { EvalTasks, type EvalGrade, type EvalRun, type EvalTask } from "./task.ts";
+import { EvalTasks, gradedInput, type EvalGrade, type EvalRun, type EvalTask } from "./task.ts";
 
 const { values: opt } = parseArgs({
   options: {
@@ -80,13 +80,18 @@ const tasks = new Map(
 );
 const files = (await readdir(opt.out)).filter((name) => /^[a-z]+-\d+\.\d+\.json$/.test(name));
 const gradesFile = path.join(opt.out, "grades.json");
-const grades: EvalGrade[] = await readFile(gradesFile, "utf8").then(
+const saved: EvalGrade[] = await readFile(gradesFile, "utf8").then(
   (text) => JSON.parse(text) as EvalGrade[],
   () => []
 );
-for (const grade of grades) {
+// A verdict on an older answer or older rules is dropped here and asked for again below.
+const grades: EvalGrade[] = [];
+for (const grade of saved) {
+  const name = `${grade.id}.${grade.trial}.json`;
   const task = tasks.get(grade.id);
-  if (task) Object.assign(grade, measure(task, await readRun(`${grade.id}.${grade.trial}.json`)));
+  if (!task || !files.includes(name)) continue;
+  const run = await readRun(name);
+  if (grade.input === gradedInput(task, run)) grades.push({ ...grade, ...measure(task, run) });
 }
 const graded = new Set(grades.map((grade) => `${grade.id}.${grade.trial}.json`));
 
@@ -117,6 +122,7 @@ await inParallel(
       grades.push({
         id: run.id,
         trial: run.trial,
+        input: gradedInput(task, run),
         category: task.category,
         pass: facts && [...must, ...mustNot].every((rule) => rule.pass),
         factsByJudge,
