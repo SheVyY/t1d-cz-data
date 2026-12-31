@@ -21,6 +21,7 @@ export const CZ_REGION_NAMES_EN: Record<string, string> = {
   "Zlínský kraj": "Zlín",
   "Moravskoslezský kraj": "Moravian-Silesian",
   "Česká republika": "Czechia overall",
+  Česko: "Czechia",
 };
 
 interface ChartHeaderEn {
@@ -128,7 +129,7 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       "Never sum across products · Other forms of the same brand (pen vs. vial) are listed separately",
     ],
     description:
-      "Two-panel view of reimbursed insulin analogs and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; adults mostly self-pay).",
+      "Two-panel view of reimbursed insulin analogs and rescue glucagon across ages 0–9, 10–19, 20–29, and 30–39 in 2025 (ÚZIS NR-04-80, rok_nazev_vek). Each bar represents one selected registered SÚKL product name (chosen as the most prescribed forms; for Lantus, Fiasp, Lyumjev, and NovoRapid, other packs or pens appear under separate SÚKL names and are not summed here; Tresiba and Toujeo combine 2 strengths/packs under one SÚKL name). Bottom panel compares reimbursed injectable GlucaGen HypoKit (1 mg, 1+1 ml) vs. nasal Baqsimi (3 mg, 1 dose; insurers pay CZK 486.61, the patient the rest).",
   },
   "12-dka-and-complications-16y.vl.json": {
     text: "Acute hospitalizations by 4-character ICD-10 E10 subcode (2010–2025)",
@@ -438,6 +439,7 @@ const CALC_REPLACEMENTS: Array<[string, string]> = [
     "'Constant 2025 CZK (CZSO CPI): ' + format(datum.real_2025_bln, '.2f') + 'B (' + (datum.real_change_pct >= 0 ? '+' : '−') + abs(datum.real_change_pct) + '%)'",
   ],
   ["replace(format(datum.cz_rate, '.1f'), '.', ',')", "format(datum.cz_rate, '.1f')"],
+  ["replace(format(datum.rate, '.1f'), '.', ',')", "format(datum.rate, '.1f')"],
   ["'Praha '", "'Prague '"],
   // Map English NUTS-3 abbreviations on Chart 14 to match `REGION_ABBR_EN` in docs/region-explorer-logic.mjs.
   [
@@ -538,13 +540,30 @@ function walkAndTranslate(node: unknown): unknown {
   return node;
 }
 
+/** Charts that print Czech region names, which the English specs translate on load. */
+const REGION_NAME_CHARTS: ReadonlySet<string> = new Set([
+  "02-ndr-regional-equity-2025.vl.json",
+  "05-clinics-by-region.vl.json",
+  "14-cz-map-youth-prevalence.vl.json",
+  "22-cds-specialized-networks-by-region.vl.json",
+  "26-hospitalizations-by-region.vl.json",
+  "32-hospitalizations-outside-region.vl.json",
+  "34-insulin-dispensing-by-region.vl.json",
+  "35-glucagon-dispensing-by-region.vl.json",
+]);
+
 function rewriteRegionFieldToEn(node: unknown): unknown {
   if (Array.isArray(node)) return node.map((item) => rewriteRegionFieldToEn(item));
   if (node && typeof node === "object") {
     const obj = node as Record<string, unknown>;
     const copy: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(obj)) {
-      copy[k] = k === "field" && v === "region_name" ? "region_name_en" : rewriteRegionFieldToEn(v);
+      if (k === "field" && v === "region_name") copy[k] = "region_name_en";
+      else if (k === "groupby" && Array.isArray(v))
+        copy[k] = v.map((name) => (name === "region_name" ? "region_name_en" : name));
+      else if (k === "calculate" && typeof v === "string")
+        copy[k] = v.replace(/\bdatum\.region_name\b/g, "datum.region_name_en");
+      else copy[k] = rewriteRegionFieldToEn(v);
     }
     return copy;
   }
@@ -591,15 +610,7 @@ export function translateVegaLiteSpecToEn(
   };
   enSpec.description = header.description;
 
-  // Map Czech region names to English on regional charts (02, 05, 14, 22, 26 & 32).
-  if (
-    fileName === "02-ndr-regional-equity-2025.vl.json" ||
-    fileName === "05-clinics-by-region.vl.json" ||
-    fileName === "14-cz-map-youth-prevalence.vl.json" ||
-    fileName === "22-cds-specialized-networks-by-region.vl.json" ||
-    fileName === "26-hospitalizations-by-region.vl.json" ||
-    fileName === "32-hospitalizations-outside-region.vl.json"
-  ) {
+  if (REGION_NAME_CHARTS.has(fileName)) {
     enSpec = rewriteRegionFieldToEn(enSpec) as Record<string, unknown>;
     const regionTransform = { calculate: buildRegionTranslateExpr(), as: "region_name_en" };
     const existing = Array.isArray(enSpec.transform) ? enSpec.transform : [];

@@ -92,6 +92,10 @@ export type SortState = { key: string; dir: "asc" | "desc" };
 export function isSafeOfficialUrl(raw: string): boolean;
 export function fmtCzk(val: number | null | undefined, locale?: "cs" | "en"): string;
 export function normQuery(s: unknown): string;
+export function createTextMatcher(
+  query: string | null | undefined,
+  texts: Iterable<string>
+): (text: string) => boolean;
 export function compareNullableNum(
   a: number | null | undefined,
   b: number | null | undefined,
@@ -99,7 +103,6 @@ export function compareNullableNum(
 ): number;
 export function formatVzpLimitOrTerm(s: Partial<VzpDeviceRow>, locale?: "cs" | "en"): string;
 export function districtHiddenLabel(locale?: "cs" | "en"): string;
-export function formatDistrictPct(val: number | null | undefined): string;
 export function formatClinicsCount(total: number | null | undefined, locale?: "cs" | "en"): string;
 export function formatClinicsPaediatric(
   paediatric: number | null | undefined,
@@ -138,10 +141,6 @@ export function filterAndSortVzpRows(
     locale?: "cs" | "en";
   }
 ): { inCategoryCount: number; rows: VzpDeviceRow[] };
-export function mergeDistrictClinics(
-  districtRows: DistrictRow[],
-  clinicDistrictRows: ClinicDistrictRow[]
-): DistrictRow[];
 export function enrichDistrictRows(
   ndrRows: DistrictRow[],
   clinicRows: ClinicDistrictRow[],
@@ -248,6 +247,7 @@ export function getCompatibleTransmittersForSensor(
   required: boolean;
   defaultCode: string;
   defaultCount: number;
+  mayOutlastYear: boolean;
 };
 export function formatDaysCount(days: number, locale?: "cs" | "en"): string;
 export const CZ_REGION_NAMES_EN: Record<string, string>;

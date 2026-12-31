@@ -1,6 +1,10 @@
 {
   "notUsed": [
     {
+      "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-28/Archiv/Otevrena-data-NR-04-28-hromadne-vyrabene-lecive-pripravky-sukl-atc-aktualni-mesic-pojistovna-2020.csv.gz",
+      "why": "Starší rok, tabulky z tohoto registru ho nepoužívají."
+    },
+    {
       "url": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Archiv/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna-2020.csv.gz",
       "why": "Starší rok, tabulky z tohoto registru ho nepoužívají."
     },

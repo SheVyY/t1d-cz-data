@@ -361,7 +361,7 @@ function growForWrappedRows(node, maxChars) {
   }
 }
 
-export function buildVegaEmbedOpts({ expressionInterpreter, formatLocale, isDark = false, font }) {
+export function buildVegaEmbedOpts({ formatLocale, isDark = false, font }) {
   const tone = (pair) => (isDark ? pair.dark : pair.light);
   const inkOf = (light) => tone(INK.find((pair) => pair.light === light));
   const ink = inkOf("#111827");
@@ -373,8 +373,8 @@ export function buildVegaEmbedOpts({ expressionInterpreter, formatLocale, isDark
   return {
     actions: false,
     renderer: "svg",
-    ast: Boolean(expressionInterpreter),
-    ...(expressionInterpreter ? { expr: expressionInterpreter } : {}),
+    // The page's CSP forbids eval; vega-embed then runs expressions in the interpreter it bundles.
+    ast: true,
     formatLocale,
     config: {
       ...paletteConfig(isDark),

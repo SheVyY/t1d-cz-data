@@ -1,6 +1,5 @@
 export { attachChartTapReadout, fitSvgTextsToViewport } from "./chart-touch.mjs";
 export function buildVegaEmbedOpts(opts: {
-  expressionInterpreter?: unknown;
   formatLocale?: unknown;
   isDark?: boolean;
   font?: string;

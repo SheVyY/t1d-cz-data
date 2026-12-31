@@ -62,10 +62,13 @@
     },
     {
       "@id": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
+    },
+    {
+      "@id": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
     }
   ],
   "dc:publisher": {
-    "schema:name": "t1d-cz-data (z veřejných dat SÚKL)",
+    "schema:name": "t1d-cz-data (z veřejných dat ČSÚ a SÚKL)",
     "schema:url": {
       "@id": "https://github.com/SheVyY/t1d-cz-data"
     }
@@ -193,6 +196,22 @@
           },
           {
             "@value": "Opaque privacy disclosure flag: none or primary (suppressed under < 5 packages primary or complementary SDC).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "pop_total",
+        "titles": "pop_total",
+        "datatype": "integer",
+        "required": false,
+        "dc:description": [
+          {
+            "@value": "Střední stav obyvatel kraje nebo Česka k 1. 7. roku výdeje (ČSÚ OBY02D), pro přepočet balení na obyvatele; prázdné = ČSÚ údaj za tento rok ještě nevydal",
+            "@language": "cs"
+          },
+          {
+            "@value": "Mid-year population of the region or Czechia on July 1 of the dispensing year from CZSO OBY02D, for packages per inhabitant (empty = CZSO has not published the year yet).",
             "@language": "en"
           }
         ]

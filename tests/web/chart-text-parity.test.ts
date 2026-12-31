@@ -187,9 +187,18 @@ test("single-year chart titles (including 07, 16, and 20) match the latest year 
       /(?:provisional\s*===\s*(?:false|'false')|max_quarter\s*===\s*4|months_covered\s*==\s*12)/.test(
         csRaw
       );
-    const years = lines
-      .map((line) => splitCsvLine(line))
+    const rows = lines.map((line) => splitCsvLine(line));
+    // SÚKL tables hold a part of the running year; charts 34 and 35 keep only years with 12 months.
+    const [coveredIdx, monthIdx] = [cols.indexOf("months_covered"), cols.indexOf("month")];
+    const needs12Months = /months_covered\s*==\s*12/.test(csRaw);
+    const monthsOf = Map.groupBy(rows, (row) => row[yearIdx]);
+    const has12Months = (row: string[]) =>
+      coveredIdx >= 0
+        ? row[coveredIdx] === "12"
+        : monthIdx < 0 || new Set(monthsOf.get(row[yearIdx])!.map((r) => r[monthIdx])).size === 12;
+    const years = rows
       .filter((row) => !excludesProvisional || row[provIdx] !== "true")
+      .filter((row) => !needs12Months || has12Months(row))
       .map((row) => Number(row[yearIdx]))
       .filter((y) => Number.isFinite(y));
     assert.ok(years.length > 0, `${file}: expected at least one year row in ${csSpec.data.url}`);

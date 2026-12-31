@@ -6,7 +6,7 @@ An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czech
 
 | Estimated T1D in Czechia    | Youth 0–19 with sensor      | Published scope                | Source volume                                             |
 | --------------------------- | --------------------------- | ------------------------------ | --------------------------------------------------------- |
-| **~35,000 people**          | **98.6%** _(2025)_          | **52 tables · 33 charts**      | **143.10 million source rows**                            |
+| **~35,000 people**          | **98.6%** _(2025)_          | **52 tables · 35 charts**      | **143.10 million source rows**                            |
 | Strict NDR cohort: `34,294` | Pump: `55.7%` (`n = 5,193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (16 open datasets from 5 registers), CZSO, VZP, SÚKL |
 
 _Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
@@ -37,10 +37,10 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 <details>
 <summary>Five methodological caveats to know before citing</summary>
 
-1. **Claims do not equal full clinical reality:** open registers omit `HbA1c`, `TIR`, insurer prevention grants, and self-paid prescriptions (in Czechia, public SÚKL reimbursement for nasal glucagon Baqsimi is restricted to ages **4–18**, so adults 18+ self-pay except rare `§ 16` exceptions).
+1. **Claims do not equal full clinical reality:** open registers omit `HbA1c`, `TIR`, insurer prevention grants, and self-paid prescriptions.
 2. **The National Diabetes Register (`NR-18-01`) does not separate T1D from T2D:** the dataset anchors on insulin-only monotherapy (`ATC A10A` without `A10B` or fixed combinations `A10AE5*`). Ages 0–19 serve as a close T1D proxy, ages 20–39 in women include gestational diabetes (GDM), and ages 40+ increasingly include insulin-only T2D.
 3. **Two views of the pediatric-to-adult transition (ages 14–25):** the cross-section (2020–2024) compares different birth cohorts, while the closed cohort (2018–2025) follows the same people during rapid reimbursement expansion. Both carry distinct biases (the register does not record citizenship or migration reasons), so read them side by side.
-4. **Registered care sites (814 total / 28 with a dedicated pediatric diabetology specialty) are not staffing capacity (FTE):** `NRPZS` registers many of the 48 Czech pediatric T1D centers in the [ČENDA pediatric registry](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (as of 12/2026) under general pediatrics, so 0 in a district does not imply absent pediatric care.
+4. **Registered care sites (814 total / 28 with a dedicated pediatric diabetology specialty) are not staffing capacity (FTE):** `NRPZS` registers many of the 48 Czech pediatric T1D centers in the [ČENDA pediatric registry](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (figure from the registry's undated web page) under general pediatrics, so 0 in a district does not imply absent pediatric care.
 5. **Never sum unique patients across rows** in device, insulin, procedure, or specialty (`t1d-patients-by-specialty`) tables (patients routinely switch sensors, combine basal and bolus insulins, or visit multiple clinical specialties within a year). CZK totals in `t1d-devices-by-insurer` and `t1d-insulins-by-insurer` are additive. Full rules and `< 5` privacy suppression live in [`METHODOLOGY.md`](./METHODOLOGY.md) and [`DATA_CARD.en.md`](./DATA_CARD.en.md).
 
 </details>
@@ -60,7 +60,7 @@ Higher administrative counts under `E10` (`50,666` for code `13022`) also captur
 | Indicator (2025 unless noted)                                          |   Patients | What it measures                                                                                                                                                                                                                                                                                          |
 | ---------------------------------------------------------------------- | ---------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Strict insulin-only cohort (`NR-18-01`, `t1d-ndr-strict-insulin-only`) | **34,294** | Therapy-history T1D estimate (2.96% of 1,156,709 NDR patients): insulin-only in 2025, no `A10B`/`A10AE5*` in any year since 2010, insulin started within 1 year of first record. Misses LADA and T1D with add-on drugs (17.2% of pump users), while slightly overcounting `60+` and single-year 2025 GDM. |
-| Pure `E10` at diabetology clinics (`OIS-14-41`, 2023–2025)             | **38,612** | Official ÚZIS summary (`NZIP 2902`, 759 clinics, specialty `103`): unique patients with `E10` only, each counted once (at their last clinic); **53.7%** of all `E10` patients at clinics also carry `E11`.                                                                                                |
+| Pure `E10` at diabetology clinics (`OIS-14-41`, 2023–2025)             | **38,612** | Summary published by ÚZIS (`NZIP 2902`, 759 clinics, specialty `103`): unique patients with `E10` only, each counted once (at their last clinic); **53.7%** of all `E10` patients at clinics also carry `E11`.                                                                                            |
 | Targeted diabetologist visit (`13022`, `E10`)                          | **50,666** | Stable over 3 years (50,309 in 2023; 50,367 in 2024); covers adults, pediatric clinics billing specialty `103` (beside 2,126 under pediatric `31022`), and insulin-treated T2D coded as `E10`.                                                                                                            |
 | Laboratory HbA1c under `E10` (`81449`)                                 | **52,740** | All ages (down from 64,576 in 2021 alongside `E10`/`E11` coding cleanup and point-of-care `01445`).                                                                                                                                                                                                       |
 | Any adult specialist visit signal (`09543`, `E10`)                     | **66,418** | Strictly age 18+ per VZP rules; upper bound inflated by insulin-treated T2D coded under `E10`.                                                                                                                                                                                                            |
@@ -176,7 +176,7 @@ Tracking insulin-only youth (0–19) at their first-ever record in `NR-18-01` (a
 
 </details>
 
-All **33 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)) and Vega-Lite specs are live on the [web explorer](https://data.sjednickou.cz/docs/en/) with one-click PNG export.
+All **35 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)) and Vega-Lite specs are live on the [web explorer](https://data.sjednickou.cz/docs/en/) with one-click PNG export.
 
 ## AI assistants
 
@@ -190,7 +190,7 @@ AI assistants (Claude, ChatGPT and others) read these tables through the MCP ser
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | [`data/excel/`](./data/README.md)                                                           | 2 ready-to-open Excel workbooks with column glossary: **Overview (20 sheets)** + **Full (55 sheets)**; the overview opens with a printable “Co hradí pojišťovna” (what insurance covers) sheet in Czech | Clinicians, journalists, families |
 | [`reports/`](./reports/README.md)                                                           | Generated Markdown summaries (`cz-t1d-overview.md` + monthly VZP diff)                                                                                                                                  | Readers & media                   |
-| [`visualizations/`](./visualizations/README.md)                                             | All 33 publication-ready `.svg` charts and Vega-Lite specs                                                                                                                                              | Articles, talks, reports          |
+| [`visualizations/`](./visualizations/README.md)                                             | All 35 publication-ready `.svg` charts and Vega-Lite specs                                                                                                                                              | Articles, talks, reports          |
 | [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md)                   | 52 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                                                                                                                      | Data analysts & researchers       |
 | [`docs/`](./docs/README.md)                                                                 | Static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt)                                                                                                  | Web contributors & AI agents      |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Node 26 streaming pipeline and domain-organized automated test suite                                                                                                                                    | Software developers               |
@@ -215,7 +215,7 @@ _CSV tip:_ prefer Apache Parquet (`data/parquet/`) to preserve column types and 
 | Devices and medicines                        | People with `E10`, spending by 7 insurers, insulins and glucagon, pharmacy dispensing by region                                                         |
 | Hospitalizations                             | Series since 1994, ketoacidosis and complications, intensive care, length of stay, pregnancy admissions `O24`                                           |
 | Procedures and specialties                   | Diabetologist visits, laboratory codes, patients across 30 specialties                                                                                  |
-| Care sites                                   | 814 registered sites (806 adult, 28 with a dedicated pediatric specialty, 20 both) and ČDS networks (20 adult & 6 tertiary pediatric centers)           |
+| Care sites                                   | 814 registered sites (806 adult, 28 with a dedicated pediatric specialty, 20 both) and ČDS networks (20 adult & 6 pediatric centers)                    |
 | Travel for devices                           | In 2025, 40.3% of sensor packages and 54.9% of pumps were prescribed outside the patient's home district (share of packages, not people, all diagnoses) |
 | VZP reimbursement                            | Current reimbursement, copayments, and limits for Group 05 devices, with a monthly change history                                                       |
 
@@ -238,7 +238,7 @@ pnpm verify:sources    # live content check of cited Czech laws (e-sbirka.cz API
 pnpm refresh           # polite cadence-aware fetch -> SQLite -> CSV/JSON/Parquet/Excel/DCAT/SVG + reports
 pnpm diff:vzp          # compare current vs. previous monthly VZP Group 05 catalog
 pnpm export:standards  # regenerate Frictionless, CSVW, DCAT-AP-CZ, Parquet, Excel & SHA256SUMS
-pnpm render:charts     # regenerate 33 accessible SVG charts from Vega-Lite specs
+pnpm render:charts     # regenerate 35 accessible SVG charts from Vega-Lite specs
 ```
 
 </details>
@@ -288,7 +288,7 @@ You can contribute right now, without money: a correction, a comment, a checked 
 
 ## Accessibility
 
-The website [`data.sjednickou.cz`](https://data.sjednickou.cz/docs/en/) aims for WCAG 2.2 AA: contrast in both themes, keyboard navigation, and text alternatives and CSV/Excel tables for each of the 33 charts. Interactive Vega-Lite charts fall back to static SVG with a direct data download. If you run into an accessibility barrier, please write to `data@sjednickou.cz` or open an [Issue](https://github.com/SheVyY/t1d-cz-data/issues).
+The website [`data.sjednickou.cz`](https://data.sjednickou.cz/docs/en/) aims for WCAG 2.2 AA: contrast in both themes, keyboard navigation, and text alternatives and CSV/Excel tables for each of the 35 charts. Interactive Vega-Lite charts fall back to static SVG with a direct data download. If you run into an accessibility barrier, please write to `data@sjednickou.cz` or open an [Issue](https://github.com/SheVyY/t1d-cz-data/issues).
 
 ## License and citation
 

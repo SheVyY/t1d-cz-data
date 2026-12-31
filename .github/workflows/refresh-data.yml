@@ -56,6 +56,8 @@ jobs:
         tests/web/docs-facts.test.ts
         tests/web/hospitalizations-by-age-facts.test.ts
         tests/web/charts-31-33-facts.test.ts
+        tests/quality/foreign-comparison.test.ts
+        tests/web/charts-34-35-facts.test.ts
         tests/web/hospitalizations-by-region-facts.test.ts
         tests/web/hospitalizations-intensive-care-facts.test.ts
         tests/web/hospitalizations-length-of-stay-facts.test.ts
@@ -316,7 +318,7 @@ jobs:
       - name: Získat token GitHub App pro spuštění CI na datovém PR (pokud je nastavená)
         id: app_token
         if: vars.REFRESH_APP_CLIENT_ID != ''
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.REFRESH_APP_CLIENT_ID }}
           private-key: ${{ secrets.REFRESH_APP_PRIVATE_KEY }}

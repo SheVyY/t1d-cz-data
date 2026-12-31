@@ -1,10 +1,10 @@
-# Pro lékaře a výzkumníky: rychlý rozcestník a klinická interpretace
+# Pro lékaře a výzkumníky: rychlý rozcestník a jak data číst
 
 Jednostránkový průvodce daty [`t1d-cz-data`](../README.md) pro diabetology, dětské diabetology, sestry, klinické výzkumníky a studenty medicíny. Všechny výstupy pocházejí ze 143,10 mil. vstupních řádků veřejných registrů ÚZIS ČR (16 sad z 5 registrů), ČSÚ (`OBY02D`), VZP ČR (`PZT` sk. 05) a SÚKL (`eRecept` výdej a `DLP`) bez osobních údajů pacientů.
 
 ## 1. Kam sáhnout podle klinické otázky
 
-Pro práci bez programování stáhněte **[Excel přehled (`t1d-cz-prehled.xlsx`, 20 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** (obsahuje klikací obsah i český slovníček sloupců a jednotek) nebo kompletní sešit **[`t1d-cz-data.xlsx` (55 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx)**. Všech **33 vektorových grafů** (`.svg`) připravených do prezentací najdete ve [`visualizations/README.md`](../visualizations/README.md).
+Pro práci bez programování stáhněte **[Excel přehled (`t1d-cz-prehled.xlsx`, 20 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx)** (obsahuje klikací obsah i český slovníček sloupců a jednotek) nebo kompletní sešit **[`t1d-cz-data.xlsx` (55 listů)](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-data.xlsx)**. Všech **35 vektorových grafů** (`.svg`) připravených do prezentací najdete ve [`visualizations/README.md`](../visualizations/README.md).
 
 | Klinická nebo výzkumná otázka                                                                                     | List v Excelu                                                        | Tabulka (`data/processed/`)                                                                                            | Vektorový graf (`.svg`)                                                                                                                                                                                                                                                                                   |
 | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -27,7 +27,23 @@ Pro práci bez programování stáhněte **[Excel přehled (`t1d-cz-prehled.xlsx
 5. **Hadičkové vs. náplasťové pumpy v `NR-04-82` a zlom v roce 2026:** hadičkové pumpy (`05.03.03.01`–`.03`) se vykazují jednou za 48 měsíců, kdežto náplasťové (`05.03.03.04`) každý rok přes `UHR1`/`UHR2` (~4× vyšší roční počet vykázaných osob; pro srovnání aktivních uživatelů hadičkových pump slouží roční zásobníky `05.03.05.04`–`.05`). Od 1. 1. 2026 rozšiřuje [zákon č. 288/2025 Sb.](https://e-sbirka.gov.cz/sb/2025/288) úhradu senzorů i pro dospělé s DM2 (`38 959,84 Kč` s DPH pro ř. 11–14 vs. `53 144 Kč` pro DM1 ř. 7–10), takže roční řady 2026 nepůjdou přímo srovnávat s rokem 2025.
 6. **Nejistota malých okresů a zákaz žebříčků:** 30 ze 77 okresů má méně než 50 dětí a dospívajících 0–19 let čistě na inzulinu (6 okresů méně než 30), takže bodové okresní podíly u pump mají 95% Wilsonovy intervaly široké ±12 až ±21 p. b. (předpočítány v `t1d-ndr-by-district`). Data neobsahují úvazky (`FTE`) ani volnou kapacitu ambulancí a nehodí se k řazení krajů či pracovišť do žebříčků.
 
-## 3. Citace do odborného článku, prezentace nebo závěrečné práce
+## 3. Děti a dospívající v jiných zemích: co jde srovnat
+
+Zahraniční čísla jsou citace z národních registrů a odborného článku, do datové sady nepatří. České číslo je vždy za stejný rok, u britské zprávy za rok 2024.
+
+| Země a zdroj                                                                                                                                              | Rok                      | Koho počítá                                           | Pumpa  | Senzor               | Česko 0–19 let: pumpa | Česko 0–19 let: senzor |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ----------------------------------------------------- | ------ | -------------------- | --------------------- | ---------------------- |
+| Švédsko, [NDR, zpráva za rok 2025](https://registercentrum.blob.core.windows.net/ndr/r/-rsrapport-NDR-2025_kompr-ohyRvb7Gt.pdf), obr. 22 a 25             | 2025                     | 1. typ, 0–17 let, dětské kliniky                      | 88,6 % | 99,2 %               | 55,7 %                | 98,6 %                 |
+| Anglie, Wales a Jersey, [NPDA 2024/25](https://www.rcpch.ac.uk/sites/default/files/2026-08/RCPCH_NPDA_Summary%20report%20on%202026%20data_R7.pdf), tab. 3 | duben 2024 – březen 2025 | 1. typ, dětská diabetologická pracoviště, známá léčba | 69 %   | 93 % rtCGM a 4 % FGM | 47,4 %                | 98,2 %                 |
+| Norsko, [Bratke et al., 2024](https://doi.org/10.2337/dc24-0086)                                                                                          | 2022                     | 1. typ, do 18 let, změřený HbA1c                      | 91 %   | 97 %                 | 32,3 %                | 94,9 %                 |
+
+- **Každý počítá někoho jiného.** Česká čísla (`t1d-ndr-trends`, kohorta `youth_0_19_insulin_only`) vycházejí z úhrad u lidí 0–19 let léčených jen inzulinem, bez kódu diagnózy. Zahraniční registry sbírají údaje od dětských pracovišť a znají diagnózu. Rozdíl pár procentních bodů proto nemusí být skutečný.
+- **Není to žebříček zemí.** Data neříkají, proč se podíly liší. Pravidla úhrad ani dostupnost pomůcek v tabulce nejsou.
+- **Ketoacidóza při zjištění nemoci.** Ve Švédsku ji v roce 2025 mělo 30,0 % dětí a dospívajících (pH pod 7,30). V Anglii, Walesu a na Jersey to bylo v letech 2024/25 28 % a zpráva sama píše, že číslo je spíš podhodnocené.
+- **Česko tento údaj v otevřených datech nemá.** Hospitalizace `E10.1` zahrnují všechny pobyty s ketoacidózou, nejen ty při zjištění nemoci, takže vedle předchozích dvou čísel nepatří.
+- **Nové případy.** [Institut Roberta Kocha](https://www.gbe.rki.de/DE/Themen/Gesundheitszustand/KoerperlicheErkrankungen/DiabetesMellitus/Typ1DiabetesInzidenzU18/typ1DiabetesInzidenzU18_node.html) odhaduje pro Německo 33,2 nového případu na 100 000 osoboroků (2022, 0–17 let). V Česku vychází za stejný rok 33,1 na 100 000 obyvatel ve věku 0–19 let. Počítá se první záznam léčby jen inzulinem (`t1d-ndr-onset-rates-by-age-sex`), ne potvrzená diagnóza.
+
+## 4. Citace do odborného článku, prezentace nebo závěrečné práce
 
 Pro přesnou reprodukovatelnost v odborném textu vždy uvádějte také konkrétní primární sadu ÚZIS ČR a její datum poslední změny ze souboru [`data/processed/provenance.json`](../data/processed/provenance.json) (živé soubory na `datanzis.uzis.gov.cz` ÚZIS při aktualizacích přepisuje).
 
@@ -37,6 +53,6 @@ Pro přesnou reprodukovatelnost v odborném textu vždy uvádějte také konkré
   `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze 1.0.0. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`
 - **APA 7, ČSN ISO 690 a BibTeX:** kompletní šablony jsou v [`README.md`](../README.md#licence-a-citace) a strojově v [`CITATION.cff`](../CITATION.cff).
 
-## 4. Zpětná vazba a odborná recenze
+## 5. Zpětná vazba a odborná recenze
 
 Výpočty, ochrana malých skupin (`< 5` SDC) i citace zákonů procházejí automatickými testy, **klinické interpretace však zatím neprošly formální odbornou recenzí**. Pokud v grafech, kódování výkonů nebo metodických poznámkách narazíte na nepřesnost či chybějící klinický pohled, napište prosím do [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues), do [Diskusí](https://github.com/SheVyY/t1d-cz-data/discussions), nebo bez potřeby účtu na GitHubu přímo e-mailem na [data@sjednickou.cz](mailto:data@sjednickou.cz).

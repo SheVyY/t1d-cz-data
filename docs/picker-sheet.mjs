@@ -1,6 +1,8 @@
 // Native <dialog class="picker-sheet"> searchable bottom sheet for long <select> lists on touch.
 // Never auto-focuses the search input on touch so the iOS virtual keyboard does not cover options.
 
+import { createTextMatcher } from "./explorer-logic.mjs";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 function sheetSvg(paths, className) {
@@ -21,9 +23,19 @@ function sheetSvg(paths, className) {
   return svg;
 }
 
+const optionText = (opt) =>
+  `${opt.textContent || ""} ${opt.getAttribute("data-meta") || ""} ${opt.getAttribute("data-search") || ""} ${opt.value}`;
+
+/** Which options of a long list a typed filter keeps; the desktop list and this sheet share it. */
+export function createOptionMatcher(selectEl, query) {
+  const offered = Array.from(selectEl.options).filter((opt) => !opt.hidden);
+  const found = createTextMatcher(query, offered.map(optionText));
+  return (opt) => found(optionText(opt));
+}
+
 let activePickerDialog = null;
 
-export function openPickerSheet({ selectEl, title, isEn, normQuery, triggerEl, onSelect }) {
+export function openPickerSheet({ selectEl, title, isEn, triggerEl, onSelect }) {
   if (!selectEl) return;
   if (!activePickerDialog) {
     const dlg = document.createElement("dialog");
@@ -77,7 +89,7 @@ export function openPickerSheet({ selectEl, title, isEn, normQuery, triggerEl, o
   list.setAttribute("aria-label", h2.textContent);
 
   const renderList = (rawQuery = "") => {
-    const q = normQuery(rawQuery);
+    const found = createOptionMatcher(selectEl, rawQuery);
     list.replaceChildren();
     let count = 0;
 
@@ -85,7 +97,7 @@ export function openPickerSheet({ selectEl, title, isEn, normQuery, triggerEl, o
       if (opt.hidden) return;
       const text = (opt.textContent || "").trim();
       const meta = opt.getAttribute("data-meta") || "";
-      if (q && !normQuery(`${text} ${meta} ${opt.value}`).includes(q)) return;
+      if (!found(opt)) return;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "cselect-option picker-sheet-option";

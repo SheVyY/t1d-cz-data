@@ -1,5 +1,6 @@
 // Shared metadata, download links, lazy preview, browser tools, 4-language snippets,
 // APA 7 / BibTeX citations, and schema inspector for metodika.html / en/methodology.html.
+import { copyOrPrompt } from "./browser-actions.mjs";
 import {
   buildDatasetteLiteUrl,
   buildDuckDbQuery,
@@ -107,13 +108,7 @@ export function copyText(text, btn, isEn, announceStatus, statusMsg) {
       btn.textContent = orig;
     }, 1600);
   };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, () => {
-      window.prompt(isEn ? "Copy text:" : "Zkopírujte text:", text);
-    });
-  } else {
-    window.prompt(isEn ? "Copy text:" : "Zkopírujte text:", text);
-  }
+  copyOrPrompt(text, isEn ? "Copy text:" : "Zkopírujte text:", done);
 }
 
 async function defaultFetchJson(url) {

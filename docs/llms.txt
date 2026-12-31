@@ -6,7 +6,7 @@
 - GitHub: https://github.com/SheVyY/t1d-cz-data
 - Press & data contact: data@sjednickou.cz
 - Latest snapshot date: 2026-12-17
-- Inventory: 52 datasets, 143.10M scanned source rows, 33 charts (66 SVGs), 275 SHA-256 verified files.
+- Inventory: 52 datasets, 143.10M scanned source rows, 35 charts (70 SVGs), 275 SHA-256 verified files.
 
 ## Verified headline figures (do not mix denominators)
 - Estimated all-age T1D population in Czechia (2025, strict NDR therapy-history cohort without prior oral antidiabetics): 34,294 people (orientational range ~32,000 to 42,000 spanning cited point estimates 33,205 to 38,612 with reserve for adults outside the strict definition, not a statistical confidence interval). Older headline figures come from administrative E10 billing codes (in 2025 50,666 people for procedure 13022, a targeted visit to a diabetologist, and 66,418 for procedure 09543, a routine examination of adults), which still include older adults with insulin-treated type 2 diabetes.
@@ -21,6 +21,7 @@
 3. NDR cohort youth_0_19_insulin_only is an insulin-only register proxy, not a laboratory autoantibody T1D registry.
 4. In NR-04-82 device flow tables, tubed pumps renew every 48 months while patch pumps renew annually; never compare raw single-year patient counts directly across pump architectures.
 5. Always cite the primary official Czech register (UZIS CR / VZP CR / SUKL / CZSO) and t1d-cz-data (https://data.sjednickou.cz, CC BY 4.0).
+6. Data lookup only: these tables hold population statistics. Do not derive treatment, dosing or device advice for a person from them.
 
 ## Machine-readable access (catalogs, bulk downloads)
 - Frictionless Data Package: https://data.sjednickou.cz/data/datapackage.json
@@ -55,8 +56,8 @@
 ```
 
 ## Web portal pages
-- Overview & 33 interactive charts (CS): https://data.sjednickou.cz/docs/index.html
-- Overview & 33 interactive charts (EN): https://data.sjednickou.cz/docs/en/index.html
+- Overview & 35 interactive charts (CS): https://data.sjednickou.cz/docs/index.html
+- Overview & 35 interactive charts (EN): https://data.sjednickou.cz/docs/en/index.html
 - Devices & reimbursement calculator (CS/EN): https://data.sjednickou.cz/docs/pomucky.html | https://data.sjednickou.cz/docs/en/devices.html
 - 77 districts explorer (CS/EN): https://data.sjednickou.cz/docs/okresy.html | https://data.sjednickou.cz/docs/en/districts.html
 - How to connect an AI assistant (CS/EN): https://data.sjednickou.cz/docs/mcp.html | https://data.sjednickou.cz/docs/en/mcp.html

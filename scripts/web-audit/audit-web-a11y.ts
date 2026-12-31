@@ -12,6 +12,9 @@ import type {
   ViewportCase,
 } from "./audit-web-snap.ts";
 
+// Declared here, not imported: page.evaluate callbacks run in the browser and see only its globals.
+declare const document: BrowserEnv["document"];
+
 export type AxeViolation = {
   id: string;
   impact?: string | null;
@@ -97,7 +100,7 @@ export async function waitForChartsMounted(
   try {
     await page.waitForFunction(
       (expected: number) => {
-        const doc = (globalThis as unknown as BrowserEnv).document;
+        const doc = document;
         const mounts = [
           ...doc.querySelectorAll("section.chart-section:not([hidden]) .chart-mount"),
         ];
@@ -155,7 +158,7 @@ export async function waitForTargetReady(
     await waitForChartsMounted(page, expectedFeatured, label);
     await page.waitForFunction(
       () => {
-        const doc = (globalThis as unknown as BrowserEnv).document;
+        const doc = document;
         return Boolean(
           doc.querySelector("#rex-stage svg.explorer-line-svg path") &&
           doc.querySelector(".hero-plate svg path.spark-line-cgm")
@@ -172,7 +175,7 @@ export async function waitForTargetReady(
     const needCards = vp.width < 768;
     await page.waitForFunction(
       (arg: { minRows: number; needCards: boolean }) => {
-        const doc = (globalThis as unknown as BrowserEnv).document;
+        const doc = document;
         const rows = doc.querySelectorAll("#vzp-cgm-body tr").length;
         const ch = doc.querySelectorAll("#vzp-changelog-body tr").length;
         const calc = (doc.getElementById("calc-verdict")?.textContent || "").trim().length > 0;
@@ -189,7 +192,7 @@ export async function waitForTargetReady(
     const needCards = vp.width < 768;
     await page.waitForFunction(
       (arg: { expected: number; needCards: boolean }) => {
-        const doc = (globalThis as unknown as BrowserEnv).document;
+        const doc = document;
         const rows = doc.querySelectorAll("#district-body tr").length;
         const rail = doc.querySelectorAll("#district-rail .district-rail-item").length;
         const cards = arg.needCards
@@ -205,7 +208,7 @@ export async function waitForTargetReady(
   const needSchema = vp.width >= 768;
   await page.waitForFunction(
     (arg: { expected: number; needSchema: boolean }) => {
-      const doc = (globalThis as unknown as BrowserEnv).document;
+      const doc = document;
       const prov = doc.querySelectorAll("#provenance-body tr").length;
       const more = doc.querySelector("#catalog-list [data-catalog-more]");
       const list =
@@ -228,12 +231,9 @@ export async function assertOpenDialogContract(
   dialogId: string,
   vpName: string
 ): Promise<void> {
-  await page.waitForFunction(
-    (id: string) =>
-      Boolean((globalThis as unknown as BrowserEnv).document.getElementById(id)?.open),
-    dialogId,
-    { timeout: 8000 }
-  );
+  await page.waitForFunction((id: string) => Boolean(document.getElementById(id)?.open), dialogId, {
+    timeout: 8000,
+  });
   const state = await page.evaluate<{
     open: boolean;
     htmlOverflowY: string;
@@ -283,11 +283,9 @@ export async function closeDialogWithEscapeAndVerifyFocus(
   vpName: string
 ): Promise<void> {
   await page.keyboard.press("Escape");
-  await page.waitForFunction(
-    (id: string) => !(globalThis as unknown as BrowserEnv).document.getElementById(id)?.open,
-    dialogId,
-    { timeout: 8000 }
-  );
+  await page.waitForFunction((id: string) => !document.getElementById(id)?.open, dialogId, {
+    timeout: 8000,
+  });
   const after = await page.evaluate<{
     htmlOverflowY: string;
     focusReturned: boolean;

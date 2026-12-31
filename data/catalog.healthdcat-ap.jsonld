@@ -7918,7 +7918,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "Monthly community pharmacy eRecept dispensing volumes (packages, not unique patients) of insulins (WHO ATC A10A) across all 14 Czech NUTS-3 regions and Czechia nationwide by WHO ATC insulin group and container type (pen, cartridge, vial, other) from SUKL (State Institute for Drug Control) eRecept and DLP (2018 onwards). Covers all insulin users across diabetes types; partial current years cannot be summed directly against full 12-month years; protected under < 5 packages SDC. (Open data derived from SUKL.)"
+          "@value": "Monthly community pharmacy eRecept dispensing volumes (packages, not unique patients) of insulins (WHO ATC A10A) across all 14 Czech NUTS-3 regions and Czechia nationwide by WHO ATC insulin group and container type (pen, cartridge, vial, other) from SUKL (State Institute for Drug Control) eRecept and DLP (2018 onwards). Covers all insulin users across diabetes types; partial current years cannot be summed directly against full 12-month years; protected under < 5 packages SDC. (Open data derived from CZSO and SUKL.)"
         },
         {
           "@language": "cs",
@@ -8033,6 +8033,9 @@
         },
         {
           "@id": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
+        },
+        {
+          "@id": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
         }
       ],
       "dcat:distribution": [
@@ -8045,11 +8048,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 989906,
+          "dcat:byteSize": 1104795,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "2632214065e8986ae8842c4b07d271effddb1e08c274c6ef5ac4f7dd3cf9b360"
+            "spdx:checksumValue": "170a5665cd9f40d0245fa04f1808a816e311c3db9177d33f56e77c11403cde56"
           }
         },
         {
@@ -8061,11 +8064,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/sukl-insulin-dispensing-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 58112,
+          "dcat:byteSize": 60459,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "dc0acb66da82718a8b9666c42fc94684d552bc8eeee6119cb17e8be4768fabe0"
+            "spdx:checksumValue": "764b2be58310a52c9d86b8bb089f7a03c982160e0fe2b4cfd4e0d86c2154356a"
           }
         },
         {
@@ -8077,11 +8080,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 4183551,
+          "dcat:byteSize": 4646759,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "8149d9ee9cb9efbd509a34370b69992d0e331d48a4c2a867b0bb41c628f90e4b"
+            "spdx:checksumValue": "72b2a63a36280b10ae7f696ee124521f72adbe8eef2f8d09827b64e7f33dbc09"
           }
         }
       ]
@@ -8103,7 +8106,7 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "Annual community pharmacy eRecept dispensing volumes (packages, not unique patients or severe hypoglycemia episodes) of rescue glucagon (WHO ATC H04AA) across all 14 Czech NUTS-3 regions and Czechia nationwide split by formulation (injection vs. nasal) from SUKL eRecept and DLP (2018 onwards). Includes months_covered to flag provisional partial years and applies < 5 packages primary and complementary SDC. (Open data derived from SUKL.)"
+          "@value": "Annual community pharmacy eRecept dispensing volumes (packages, not unique patients or severe hypoglycemia episodes) of rescue glucagon (WHO ATC H04AA) across all 14 Czech NUTS-3 regions and Czechia nationwide split by formulation (injection vs. nasal) from SUKL eRecept and DLP (2018 onwards). Includes months_covered to flag provisional partial years and applies < 5 packages primary and complementary SDC. (Open data derived from CZSO and SUKL.)"
         },
         {
           "@language": "cs",
@@ -8218,6 +8221,9 @@
         },
         {
           "@id": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
+        },
+        {
+          "@id": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
         }
       ],
       "dcat:distribution": [
@@ -8230,11 +8236,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/sukl-glucagon-dispensing-by-region.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 11571,
+          "dcat:byteSize": 13165,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "248e63d1c9f52d5c2c9de18442a82da36ae702a8ce41e1f0816663acc7d2fb7b"
+            "spdx:checksumValue": "a79ffca0cfbc38c9b2b4ee02519c174e6935a94e0e84f40fde0035d8a07b9959"
           }
         },
         {
@@ -8246,11 +8252,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/sukl-glucagon-dispensing-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 4097,
+          "dcat:byteSize": 4774,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "514eb43702072b8ac257c4763eefdde07e945ce57584adea67c26132107a8a1b"
+            "spdx:checksumValue": "b485a47d0a940537536500de1cf476b7b6a28939f6c25dedf18aab33d35fb173"
           }
         },
         {
@@ -8262,11 +8268,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/sukl-glucagon-dispensing-by-region.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 52610,
+          "dcat:byteSize": 59263,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "01670dd301bcb9732fec717632bf8516e2fa02e68bca4823ab2b0a8899bbb49c"
+            "spdx:checksumValue": "d91a64fd0eb48cfdfbb21ffc77a37f35fb67fa261600ce2693cd206a47ddd45a"
           }
         }
       ]

@@ -67,7 +67,7 @@
     />
     <meta
       name="twitter:description"
-      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 33 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
+      content="Reproducible Czech T1D open data from UZIS CR, CZSO, VZP CR, and SUKL: 35 interactive charts, 7-insurer CZK reimbursements, 2026 device copay filter & calculator, and all 77 LAU-1 districts under CC BY 4.0."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
     <meta
@@ -153,13 +153,8 @@
       }
     </script>
     <script
-      src="../vendor/vega-6.4.2.min.js"
-      integrity="sha384-0WD539jWvNZawBTWFMW3mp2MPRoW4WZaTU76MB80Q58cvQvBYLCe5Fe+qelH1jRD"
-      defer
-    ></script>
-    <script
-      src="../vendor/vega-interpreter-1.2.1.min.js"
-      integrity="sha384-4378an+z4dV5Q/Q5N11pn5Ciqbz3pQNJgStRyHWBwVQEIkV3q4vQEyda7OkUJoMQ"
+      src="../vendor/vega-6.4.3.min.js"
+      integrity="sha384-/yjQPSJPwDPzA24VSWHl5qESFghuFj7+I9o74WrfdltHFzDtjE5KfFcr4jQqVE2T"
       defer
     ></script>
     <script
@@ -168,8 +163,8 @@
       defer
     ></script>
     <script
-      src="../vendor/vega-embed-7.4.0.min.js"
-      integrity="sha384-hiU6oY6F3PF7YveRvOwKIAv7+mSYoOwrAFmJrfrlAyNOwvhqFts9SMptMsznvGz8"
+      src="../vendor/vega-embed-8.0.0.min.js"
+      integrity="sha384-I3abRkBEppDY3IL6xeHfKZVfo/w+4BCvJ7V/N3QWSlDG7P8OxSx8rTON4ros0wF0"
       defer
     ></script>
     <script type="module" src="../app.js"></script>
@@ -298,7 +293,7 @@
           <p class="lead">
             How many people in Czechia live with type 1 diabetes, how many children have a
             reimbursed sensor and how much do people pay towards their devices? Answers from public
-            registers: 33 charts, 52 tables, a copay calculator and all 77 districts.
+            registers: 35 charts, 52 tables, a copay calculator and all 77 districts.
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="#grafy">Explore charts ↓</a>
@@ -480,7 +475,7 @@
               using the keyboard arrow keys.
             </p>
           </div>
-          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 33 charts ↓</a>
+          <a class="dl-link" href="#grafy" data-jump-group="all">Jump to all 35 charts ↓</a>
         </div>
         <div class="story-tabs" role="tablist" aria-label="Four-step overview briefing">
           <button
@@ -551,9 +546,9 @@
             <div class="story-copy">
               <h3>Why Czech T1D counts differ nearly twofold across public sources</h3>
               <p>
-                Billing code <code>E10</code> also captures insulin-treated type 2 diabetes: per an
-                official ÚZIS summary, 53.7% of diabetology patients billed under E10 also carry an
-                E11 (type 2) diagnosis.
+                Billing code <code>E10</code> also captures insulin-treated type 2 diabetes: per a
+                summary published by ÚZIS, 53.7% of diabetology patients billed under E10 also carry
+                an E11 (type 2) diagnosis.
               </p>
               <p>
                 Counting only people treated with insulin alone and given no other diabetes medicine
@@ -819,7 +814,7 @@
           tabindex="-1"
           data-chart-group="all"
         >
-          All (33)
+          All (35)
         </button>
         <button
           type="button"
@@ -841,7 +836,7 @@
           tabindex="-1"
           data-chart-group="pomucky"
         >
-          Spend &amp; Devices (5)
+          Spend &amp; Devices (7)
         </button>
         <button
           type="button"
@@ -882,8 +877,8 @@
           <article class="chart-article">
             <h2>66k or 34k? How many people live with type 1 diabetes in Czechia</h2>
             <p class="chart-deck">
-              Figures over 60,000 are widely repeated in Czech media, yet an official ÚZIS summary
-              shows 53.7% of patients billed under <code>E10</code> at diabetology clinics also
+              Figures over 60,000 are widely repeated in Czech media, yet a summary published by
+              ÚZIS shows 53.7% of patients billed under <code>E10</code> at diabetology clinics also
               carry an <code>E11</code> (type 2 diabetes) diagnosis. A strict NDR therapy-history
               estimate (no non-insulin diabetes drugs in any year since 2010) points to 34,294
               people in 2025 (orientational span 32k–42k).
@@ -1492,7 +1487,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/19-ndr-transition-closed-cohort.svg"
                   width="786"
-                  height="647"
+                  height="646"
                   loading="lazy"
                   decoding="async"
                   alt="Closed longitudinal transition cohort followed from age 14 to 21 (2018–2025)"
@@ -1740,8 +1735,8 @@
             <p class="chart-deck">
               In youth (0–19), a majority already use real-time CGM and both a pump and rtCGM in the
               same year (54.4% orientational AID proxy), compared with 38.7% in young adults
-              (20–29). Women use pump + rtCGM more often than men in every age band under 60 (likely
-              in part related to pregnancy planning and pregnancy at ages 20–39).
+              (20–29). Women use pump + rtCGM more often than men in every age band under 60. Open
+              data cannot show how much of the gap at ages 20–39 relates to pregnancy.
             </p>
             <ul class="chart-stats">
               <li>
@@ -1816,7 +1811,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/07-ndr-age-sex-aid-2025.svg"
                   width="708"
-                  height="723"
+                  height="722"
                   loading="lazy"
                   decoding="async"
                   alt="rtCGM, FGM, and Pump + rtCGM AID proxy by age band and sex in 2025"
@@ -2151,7 +2146,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/33-device-persistence-by-age.svg"
                   width="833"
-                  height="713"
+                  height="712"
                   loading="lazy"
                   decoding="async"
                   alt="Dots with confidence intervals in two panels: share of people without a reimbursed pump and without a reimbursed sensor in years 1, 2 and 3 after the first reimbursement, by age. In year 3 for pumps 2.6%, 6.6% and 9.9%, for sensors 2.6%, 5.9% and 4.4%."
@@ -2421,9 +2416,9 @@
           <article class="chart-article">
             <h2>Pediatric 5-year age bands: preschoolers lead in pumps (2015–2025)</h2>
             <p class="chart-deck">
-              In 2015, preschoolers aged 0–4 had half the insulin pump share of teenagers. This
-              timing coincides with the rollout of hybrid closed-loop systems: nearly three-quarters
-              of preschoolers now use a pump compared with half of 15–19-year-olds.
+              In 2015, preschoolers aged 0–4 had half the insulin pump share of teenagers. In 2025,
+              nearly three-quarters of preschoolers use a pump compared with half of
+              15–19-year-olds. These data do not show the cause.
             </p>
             <ul class="chart-stats">
               <li>
@@ -2485,7 +2480,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/18-ndr-pediatric-5y-bands.svg"
                   width="787"
-                  height="727"
+                  height="726"
                   loading="lazy"
                   decoding="async"
                   alt="Pediatric 5-year age bands 0–4, 5–9, 10–14, and 15–19: insulin pumps and rtCGM (2015–2025)"
@@ -3459,7 +3454,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/09-insulin-pumps-by-age.svg"
                   width="799"
-                  height="789"
+                  height="788"
                   loading="lazy"
                   decoding="async"
                   alt="Insulin pump models in ages 10–19 vs. 40–49 (2024–2026)"
@@ -3543,8 +3538,8 @@
             <p class="chart-deck">
               Second-generation basal insulin analogs in public-insurer claims are led by Tresiba
               and Toujeo (claims do not separate T1D from T2D). In reimbursed rescue glucagon,
-              injectable GlucaGen HypoKit outnumbers nasal Baqsimi (out-of-pocket Baqsimi purchases
-              are absent from insurer data).
+              injectable GlucaGen HypoKit outnumbers nasal Baqsimi. Baqsimi prescriptions paid in
+              full by the patient are absent from insurer data.
             </p>
             <ul class="chart-stats">
               <li>
@@ -3673,7 +3668,7 @@
               </span>
             </div>
             <details class="method-note">
-              <summary>Reimbursement scope &amp; out-of-pocket Baqsimi note</summary>
+              <summary>Reimbursement scope and the Baqsimi co-payment</summary>
               <div class="method-note-body">
                 <p>
                   Each bar shows one selected registered SÚKL product name from
@@ -3692,9 +3687,19 @@
                   type 10) and covers public-insurance claims only. Never sum across products.
                 </p>
                 <p>
-                  In Czechia, public SÚKL reimbursement for nasal Baqsimi is limited to ages
-                  <strong>4–18</strong> (SmPC label 4+), so adults 18+ pay out of pocket except rare
-                  <code>§ 16</code> approvals and do not appear in ÚZIS claims.
+                  Insurers pay the same part of the price of nasal Baqsimi at every age:
+                  <strong>CZK 486.61</strong>. The patient pays up to CZK 2,674.94 (<a
+                    href="https://sukl.gov.cz/ceny-a-uhrady-leciv/seznam-cen-a-uhrad-lp/seznam-cen-a-uhrad-lp-k-1-1-2027/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >SÚKL price list, 1 January 2027 ↗</a
+                  >). For children under 18 the co-payment counts towards a yearly limit of CZK
+                  1,000, for most adults towards CZK 5,000 (<a
+                    href="https://e-sbirka.gov.cz/sb/1997/48"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >§ 16b of Act No. 48/1997 Coll.</a
+                  >).
                 </p>
               </div>
             </details>
@@ -3864,6 +3869,364 @@
                 <p>
                   The split by insurer is in the downloadable table. Insurers differ in the number
                   and age of the people they cover, so the chart does not compare them.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-vydej-inzulinu" class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Insulin dispensed by region, all types of diabetes (2025)</h2>
+            <div class="chart-deck">
+              <p>
+                In 2025, 2.49 million insulin packages were dispensed on electronic prescriptions in
+                Czechia, or 228.7 packages per 1,000 inhabitants. The Moravian-Silesian region had
+                the most per inhabitant (264.4), Central Bohemia the fewest (170.6).
+              </p>
+              <p>
+                The region is where the insulin was dispensed, not where the person lives. Someone
+                who lives in Central Bohemia and collects insulin in Prague counts toward Prague.
+                The chart is therefore not a ranking of regions.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Czechia (2025)</span
+                ><span class="chart-stat-val">228.7</span
+                ><span class="chart-stat-label">packages per 1,000 inhabitants</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Prague and Central Bohemia together</span
+                ><span class="chart-stat-val">200.4</span
+                ><span class="chart-stat-label">packages per 1,000 inhabitants</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Packages dispensed (2025)</span
+                ><span class="chart-stat-val">2.49M</span
+                ><span class="chart-stat-label">all types of diabetes</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: insulin dispensed by region"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-34-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-34"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: insulin dispensed by region"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-34-table" hidden></div>
+              <div class="chart-mount" id="vis-34">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/34-insulin-dispensing-by-region.svg"
+                  width="762"
+                  height="601"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Sorted bars: insulin packages dispensed per 1,000 inhabitants by region of dispensing in 2025, from 170.6 in Central Bohemia to 264.4 in the Moravian-Silesian region, Czechia overall 228.7"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span
+                >Source:
+                <a
+                  href="https://opendata.sukl.gov.cz/katalog-otevrenych-dat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >SÚKL eRecept</a
+                >
+                and
+                <a
+                  href="https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CZSO OBY02D</a
+                >
+                (2025, processed data CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/34-insulin-dispensing-by-region.csv"
+                  download
+                  aria-label="Data for this chart (CSV): insulin dispensed by region"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-34"
+                  data-png-name="34-insulin-dispensing-by-region.png"
+                  aria-label="Download PNG: insulin dispensed by region"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/34-insulin-dispensing-by-region.svg"
+                  download
+                  aria-label="Download SVG: insulin dispensed by region"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/34-insulin-dispensing-by-region.vl.json"
+                  aria-label="Vega-Lite spec: insulin dispensed by region"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/sukl-insulin-dispensing-by-region.csv"
+                  aria-label="CSV data: insulin dispensed by region"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/sukl-insulin-dispensing-by-region.parquet"
+                  aria-label="Parquet data: insulin dispensed by region"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: insulin dispensed by region"
+                  data-cite="Chart Insulin dispensed by region, all types of diabetes (2025) from t1d-cz-data (processed from SÚKL eRecept and CZSO OBY02D open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methods: what is counted and what the chart cannot show</summary>
+              <div class="method-note-body">
+                <p>
+                  Built from SÚKL <a href="./methodology.html#puvod">open data</a> (<code
+                    >eRecept</code
+                  >
+                  and the <code>DLP</code> drug list) and the CZSO <code>OBY02D</code> population on
+                  July 1 of the same year. It counts ATC <code>A10A</code> medicines dispensed on
+                  electronic prescriptions.
+                </p>
+                <p>
+                  The source has no diagnosis, so the figures cover everyone who uses insulin, not
+                  only people with type 1. Values are not adjusted for age. Packages of different
+                  insulins hold different amounts, so the chart does not measure use in units.
+                </p>
+                <p>
+                  The regions add up to 156 packages fewer than Czechia overall. Small counts are
+                  hidden for privacy. The chart shows the latest year with all 12 months. The table
+                  for download has monthly data by type of insulin.
+                </p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section id="sekce-vydej-glukagonu" class="chart-section" data-chart-group="pomucky">
+          <article class="chart-article">
+            <h2>Glucagon dispensed by region (2025)</h2>
+            <div class="chart-deck">
+              <p>
+                Glucagon is a rescue medicine for severe hypoglycemia. In 2025, 6,429 packages were
+                dispensed on electronic prescriptions in Czechia, or 59.0 per 100,000 inhabitants.
+                Prague had 125.1, the Karlovy Vary region 20.9.
+              </p>
+              <p>
+                The region is where the medicine was dispensed, not where the person lives. The data
+                do not say who received it or why the regions differ. The number of packages is not
+                the number of severe hypoglycemia episodes.
+              </p>
+            </div>
+            <ul class="chart-stats">
+              <li>
+                <span class="chart-stat-kicker">Czechia (2025)</span
+                ><span class="chart-stat-val">59.0</span
+                ><span class="chart-stat-label">packages per 100,000 inhabitants</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Prague (2025)</span
+                ><span class="chart-stat-val">125.1</span
+                ><span class="chart-stat-label">1,750 packages dispensed</span>
+              </li>
+              <li>
+                <span class="chart-stat-kicker">Nasal spray, Czechia (2025)</span
+                ><span class="chart-stat-val">324 packages</span
+                ><span class="chart-stat-label">of 6,429, the rest are injections</span>
+              </li>
+            </ul>
+            <div class="chart-stage">
+              <div class="chart-views">
+                <div
+                  class="chart-view-switch"
+                  role="group"
+                  aria-label="View: glucagon dispensed by region"
+                >
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="chart"
+                    aria-pressed="true"
+                  >
+                    Chart
+                  </button>
+                  <button
+                    type="button"
+                    class="chart-view-btn"
+                    data-chart-view="table"
+                    aria-pressed="false"
+                    aria-controls="vis-35-table"
+                  >
+                    Table
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="chart-zoom-btn"
+                  data-chart-zoom="vis-35"
+                  aria-haspopup="dialog"
+                  aria-label="Enlarge chart: glucagon dispensed by region"
+                >
+                  <svg
+                    class="chart-zoom-icon"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg
+                  ><span>Enlarge</span>
+                </button>
+              </div>
+              <div class="chart-table" id="vis-35-table" hidden></div>
+              <div class="chart-mount" id="vis-35">
+                <img
+                  class="chart-fallback"
+                  src="../../visualizations/svg/en/35-glucagon-dispensing-by-region.svg"
+                  width="762"
+                  height="617"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Sorted bars: glucagon packages dispensed per 100,000 inhabitants by region of dispensing in 2025, from 20.9 in Karlovy Vary to 125.1 in Prague, Czechia overall 59.0"
+                />
+              </div>
+            </div>
+            <div class="chart-footer">
+              <span
+                >Source:
+                <a
+                  href="https://opendata.sukl.gov.cz/katalog-otevrenych-dat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >SÚKL eRecept</a
+                >
+                and
+                <a
+                  href="https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CZSO OBY02D</a
+                >
+                (2025, processed data CC BY 4.0)</span
+              >
+              <span class="chart-actions">
+                <a
+                  class="chart-data-link"
+                  href="../../visualizations/data/en/35-glucagon-dispensing-by-region.csv"
+                  download
+                  aria-label="Data for this chart (CSV): glucagon dispensed by region"
+                  >Data for this chart (CSV)</a
+                >
+                <button
+                  type="button"
+                  class="png-btn"
+                  data-png-target="vis-35"
+                  data-png-name="35-glucagon-dispensing-by-region.png"
+                  aria-label="Download PNG: glucagon dispensed by region"
+                >
+                  PNG
+                </button>
+                <a
+                  href="../../visualizations/svg/en/35-glucagon-dispensing-by-region.svg"
+                  download
+                  aria-label="Download SVG: glucagon dispensed by region"
+                  >SVG</a
+                >
+                <a
+                  href="../../visualizations/en/35-glucagon-dispensing-by-region.vl.json"
+                  aria-label="Vega-Lite spec: glucagon dispensed by region"
+                  >Vega-Lite</a
+                >
+                <a
+                  href="../../data/processed/sukl-glucagon-dispensing-by-region.csv"
+                  aria-label="CSV data: glucagon dispensed by region"
+                  >CSV</a
+                >
+                <a
+                  href="../../data/parquet/sukl-glucagon-dispensing-by-region.parquet"
+                  aria-label="Parquet data: glucagon dispensed by region"
+                  >Parquet</a
+                >
+                <button
+                  type="button"
+                  class="cite-btn"
+                  aria-label="Cite chart: glucagon dispensed by region"
+                  data-cite="Chart Glucagon dispensed by region (2025) from t1d-cz-data (processed from SÚKL eRecept and CZSO OBY02D open data), CC BY 4.0. https://data.sjednickou.cz/"
+                >
+                  Cite
+                </button>
+              </span>
+            </div>
+            <details class="method-note">
+              <summary>Methods: injection, nasal spray and hidden counts</summary>
+              <div class="method-note-body">
+                <p>
+                  Built from SÚKL <a href="./methodology.html#puvod">open data</a> (<code
+                    >eRecept</code
+                  >
+                  and the <code>DLP</code> drug list) and the CZSO <code>OBY02D</code> population on
+                  July 1 of the same year. It counts ATC <code>H04AA</code> medicines dispensed on
+                  electronic prescriptions, both injections and nasal spray.
+                </p>
+                <p>
+                  In the Plzeň and Vysočina regions the number of nasal sprays is hidden for
+                  privacy. The bar there shows injections only and the real value is slightly
+                  higher. The chart marks these regions with an asterisk.
+                </p>
+                <p>
+                  Smaller regions dispense tens to hundreds of packages a year, so their value can
+                  change noticeably between years. The source has no diagnosis or type of diabetes.
+                  The chart shows the latest year with all 12 months.
                 </p>
               </div>
             </details>
@@ -4797,7 +5160,7 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/27-hospitalizations-intensive-care.svg"
                   width="796"
-                  height="627"
+                  height="626"
                   loading="lazy"
                   decoding="async"
                   alt="E10 hospitalizations with a stay in ICU or ARO by 4 age bands (2011–2025): episodes on top, mean days in ICU and ARO below. Youth aged 0–19 have the most episodes, seniors 60+ stay the longest."
@@ -5404,9 +5767,9 @@
               The National Register of Health Care Providers lists 814 diabetology sites (without
               FTE staffing or open-slot capacity), including 28 registered specifically under
               pediatric diabetology. Insulin pumps are initiated by insurer-contracted adult and
-              pediatric Diabetes Centers (reference ČDS network: 20 adult + 6 tertiary pediatric
-              centers; the pediatric ČENDA register tracks 48 sites, including regional pediatric
-              centers contracted to initiate pumps).
+              pediatric Diabetes Centers (reference ČDS network: 20 adult + 6 pediatric centers; the
+              pediatric ČENDA register tracks 48 sites, including regional pediatric centers
+              contracted to initiate pumps).
             </p>
             <ul class="chart-stats" aria-label="Key care-site figures">
               <li>
@@ -5544,19 +5907,29 @@
                 </p>
                 <p>
                   Insulin pumps in Czechia are initiated by insurer-contracted adult and pediatric
-                  Diabetes Centers (the reference
+                  Diabetes Centers. The
                   <a
                     href="https://www.diab.cz/diabetologicka-centra/"
                     target="_blank"
                     rel="noopener noreferrer"
                     >Czech Diabetes Society</a
                   >
-                  list covers 20 adult centers and 6 tertiary pediatric centers; regional pediatric
-                  centers among the 48 clinics in
+                  lists 20 adult centers and 6 pediatric centers. The
+                  <a
+                    href="https://mzd.gov.cz/wp-content/uploads/2023/03/Souhrnny-seznam-CVSP-k-1.-1.-2023.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Ministry of Health list</a
+                  >
+                  has 19 pediatric centers with status until 31 December 2027, 7 of them in its top
+                  tier.
+                </p>
+                <p>
+                  Regional pediatric centers among the 48 clinics in
                   <a href="https://www.detskydiabetes.cz/" target="_blank" rel="noopener noreferrer"
                     >ČENDA</a
                   >
-                  also initiate pumps). District counts are on the
+                  also initiate pumps. District counts are on the
                   <a href="./districts.html">District Comparison</a> page.
                 </p>
               </div>
@@ -6400,8 +6773,8 @@
                   are deduplicated.
                 </p>
                 <p>
-                  Alongside the 6 pediatric VSPC centers, pediatric T1D care is also provided across
-                  48 regional pediatric clinics in the ČENDA network.
+                  Alongside the 6 pediatric centers on the ČDS list, pediatric T1D care is also
+                  provided across 48 regional pediatric clinics in the ČENDA network.
                 </p>
               </div>
             </details>

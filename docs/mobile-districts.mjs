@@ -139,7 +139,8 @@ export function renderDistrictMobileCards({
 
   if (legendEl) {
     // Marks read the same as on the track: dot = district, band = 95% interval, tick = national average.
-    // Why "hidden, not zero" exists sits in the "how to read" note above, so the legend stays one line.
+    // What "hidden, not zero" can mean stands on the cards that hide a share, why it is hidden in
+    // the "how to read" note above, so the legend stays one line.
     const items = [
       legendItem("is-dot", isEn ? "district" : "okres"),
       legendItem("is-band", "95% interval"),
@@ -244,6 +245,17 @@ export function renderDistrictMobileCards({
         isSuppressed: pumpSuppressed,
       })
     );
+
+    // Said on the card that hides a share: above the list the note would push the first district
+    // off a small phone's first screen.
+    if (sensorSuppressed || pumpSuppressed) {
+      const note = document.createElement("p");
+      note.className = "district-card-hidden-note";
+      note.textContent = isEn
+        ? "A hidden share may be near 0% or near 100%."
+        : "Skrytý podíl může být blízko 0 % i blízko 100 %.";
+      metrics.append(note);
+    }
 
     const foot = document.createElement("div");
     foot.className = "district-card-foot-row";

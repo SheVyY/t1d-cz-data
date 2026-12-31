@@ -364,6 +364,8 @@ export const DATASET_COLUMN_EN: Readonly<Record<string, Readonly<Record<string, 
     month: "Calendar month of community pharmacy dispensing (1 to 12).",
     packages:
       "Dispensed insulin packages summed from SUKL eRecept MNOZSTVI and rounded to whole packages (package count, not unique patients; empty when suppressed under < 5 packages SDC).",
+    pop_total:
+      "Mid-year population of the region or Czechia on July 1 of the dispensing year from CZSO OBY02D, for packages per inhabitant (empty = CZSO has not published the year yet).",
     region_code:
       "Czech NUTS-3 region code of the dispensing pharmacy or facility, or CZ for the nationwide Czechia total.",
     region_name: "Czech NUTS-3 region name of dispensing, or Czechia for the nationwide row.",
@@ -376,6 +378,8 @@ export const DATASET_COLUMN_EN: Readonly<Record<string, Readonly<Record<string, 
       "Number of calendar months included in the SUKL eRecept file for the year (fewer than 12 indicates a provisional partial year).",
     packages:
       "Dispensed rescue glucagon packages summed from SUKL eRecept MNOZSTVI and rounded to whole packages (package count, not unique patients or hypoglycemia events; empty when suppressed under < 5 packages SDC).",
+    pop_total:
+      "Mid-year population of the region or Czechia on July 1 of the dispensing year from CZSO OBY02D, for packages per inhabitant (empty = CZSO has not published the year yet).",
     region_code:
       "Czech NUTS-3 region code of the dispensing pharmacy or facility, or CZ for the nationwide Czechia total.",
     region_name: "Czech NUTS-3 region name of dispensing, or Czechia for the nationwide row.",

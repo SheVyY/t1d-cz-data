@@ -10,7 +10,10 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 - **Stránka Připojení k AI asistentovi (Issue #17):** návod, jak MCP server připojit ke Claude, ChatGPT a jiným programům, příklady otázek, co server ví a neví, seznam nástrojů a omezení. S léčbou neradí. Odkaz je v patičce a v metodice, adresa serveru nově v README a `llms.txt`.
 - **MCP server připravený k nasazení (Issue #17):** 9 nástrojů pro AI asistenty, jen pro čtení. Každá odpověď má úřední soubor, datum stažení, citaci a poznámky, jak číslo číst. Server hledá a vysvětluje data, neradí s léčbou, dávkami ani výběrem pomůcky a u chybějících údajů to napíše. Umí protokol `2026-07-28` i starší verze a velké tabulky čte po letech. Je to beta.
+- **Srovnání dětí a dospívajících se zahraničím (Issue #3):** průvodce pro lékaře má česky i anglicky tabulku s podílem pump a senzorů ve Švédsku, v Anglii, Walesu a na Jersey a v Norsku vedle českých čísel za stejný rok. Uvádí i rozdíly v tom, koho který registr počítá. Českou stranu přepočítává `tests/quality/foreign-comparison.test.ts`.
 - **AI asistenti smějí číst web:** `docs/robots.txt` pouští vyjmenované asistenty, vyhledávače zůstávají vypnuté.
+- **Vydaný inzulin a glukagon podle kraje výdeje (Issue #61):** dva nové grafy s vydanými baleními na obyvatele za rok 2025, česky i anglicky, s tabulkou a daty ke stažení. Kraj je místo výdeje, ne bydliště. Čísla v textech přepočítává `tests/web/charts-34-35-facts.test.ts`.
+- **Počet obyvatel u výdeje ze SÚKL (Issue #61):** tabulky `sukl-insulin-dispensing-by-region` a `sukl-glucagon-dispensing-by-region` mají nový sloupec `pop_total` z ČSÚ `OBY02D` (stav k 1. 7.). Rok, za který ho ČSÚ ještě nevydal, má prázdnou hodnotu. Ostatní sloupce se nezměnily.
 - **Tři nové grafy (Issue #61):** úhrady za inzuliny po letech, hospitalizace `E10` mimo kraj bydliště u dětí a dospělých a lidé bez hrazené pumpy nebo senzoru 1 až 3 roky po první úhradě. Každý má českou i anglickou verzi, tabulku a data ke stažení.
 - **Úhrady inzulinů podle pojišťovny (Issue #7):** tabulka `t1d-insulins-by-insurer` z `NR-04-28` ukazuje balení a úhrady inzulinů a glukagonu u 7 pojišťoven v letech 2021–2025. Zdroj nemá diagnózu, čísla platí pro všechny typy diabetu dohromady, a tabulka i její popis to říkají výslovně.
 - **Ověřené zdroje nákladů (Issue #7):** `GAPS.md` popisuje, co jde a nejde zjistit z `NR-04-28`, `NR-04-23`, `NR-04-56` a CZ-DRG. Žádná z těchto sad nedává spolehlivé náklady jen pro diabetes 1. typu.
@@ -46,6 +49,18 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Věta o doplatku za senzory v Excelu:** oba sešity uváděly 0 Kč u 10 z 29 senzorů, web už správně 8 z 29. Sešity jsou vygenerované znovu a test hlídá, že větu mají stejnou jako web.
+- **Vysílače Glunovo i3 a p3:** popisek sliboval tříletou výdrž, návod k i3 ale zaručuje nejméně 1 rok. Kalkulačka proto počítá nový vysílač na každý rok (doplatek 3 592,38 Kč) a nově k tomu píše, že kdo má ještě funkční vysílač, vybere 0 ks; doplatek pak vychází 0 Kč.
+- **Dětská diabetologická centra:** šest center ze seznamu ČDS už stránky neoznačují jako fakultní a doplňují seznam Ministerstva zdravotnictví s 19 dětskými centry (status do 31. 12. 2027).
+- **Sdílený odkaz na výpočet:** nese i výdrž senzoru a počet vysílačů, takže otevře stejný výsledek v obou jazycích.
+- **Kalkulačka neopravuje zadání potichu:** výdrž mimo 1 až 30 dní ohlásí a nic nespočítá. Když do celého roku chybí méně dní, než vydrží balení, vysvětlí, proč je tu cena celého balení.
+- **Upozornění úřadů u senzoru Medtrum A8 Nano:** katalog, srovnání i kalkulačka uvádějí, že senzor MD3658 úřady ve Španělsku stáhly z trhu a ve Francii pozastavily, s odkazy na AEMPS a ANSM. Pumpy se opatření netýká.
+- **Úhrada nosního Baqsimi:** web a README tvrdily, že pojišťovna hradí Baqsimi jen dětem od 4 do 18 let. Podle seznamu SÚKL hradí v každém věku stejnou část, 486,61 Kč, a zbytek doplácí pacient.
+- **Původ čísel 38 612 a 53,7 %:** souhrn `OIS-14-41` už není označený jako oficiální souhrn ÚZIS. ÚZIS ho schválil a zveřejnil, zpracovali ho externí žadatelé. Metodika uvádí i jeho druhou verzi (`38 440`).
+- **Hledání pomůcek:** najde i „g7 dexcom“, „abbott libre“ a „libre3“. Částky mají buď dvě desetinná místa, nebo žádné.
+- **Skryté podíly u okresů:** vysvětlení, že skrytý podíl může být blízko 0 % i blízko 100 %, je vidět přímo u tabulky, na telefonu na kartě okresu.
+- **Srovnání krajů:** šestý kraj už potichu nevyřadí první. Stránka napíše, že je vybráno 5 krajů z 5.
+- **Vlastní stránka pro chybnou adresu:** místo anglické stránky GitHubu se ukáže česko-anglická s odkazy zpět.
 - **Počet vstupních řádků a roky v katalogu:** součet vstupních řádků vynechával `NR-23-01` a `NR-04-09`. U tabulek s víceletými obdobími ukazoval katalog „aktuální stav“ místo let, například u `t1d-ndr-device-persistence`.
 - **Zranitelný `minimatch` ve vývojových závislostech:** `write-excel-file` 4.1.21 přináší opravenou verzi 11. Soubory v `data/` vyšly po výměně beze změny.
 - **Počty listů v testech odvozené, ne napevno:** test odkazů v Excelu hledal první datový list jako `sheet3.xml` a test metrik počítal s „+ 2“ pomocnými listy. Po přidání listu „Co hradí pojišťovna“ oba čtou počet z `EXCEL_SUPPORT_SHEET_NAMES`.
@@ -60,6 +75,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Údržba (data se nemění)
 
+- **Aktualizace knihoven:** Vega 6.4.3 a Vega-Embed 8, který má interpret výrazů v sobě, takže stránka načítá o jeden skript méně. TypeScript 7.1, čtečky Excelu a Parquetu, akce GitHubu a oprava zranitelnosti v `minimatch` (GHSA-p9q2-3w37-w9wr). Čísla v grafech se nezměnila.
 - **Schémata tabulek po oblastech:** 4 400 řádků `src/schemas.ts` je rozdělených do 15 souborů `src/schemas-<oblast>.ts`, `src/schemas.ts` je spojuje ve stejném pořadí. Výjimka z limitu 580 logických řádků je pryč. `tests/standards/schema-registry.test.ts` hlídá, že žádný soubor nechybí a žádná tabulka se neopakuje.
 - **Menší soubory u hranice limitu:** vyhledávání ambulancí je v `src/mcp-market-clinics.ts`, syntetická data pro end-to-end test v `tests/pipeline/e2e-synthetic-fixtures.ts` a dva testy v samostatných souborech. Kód ani počet testů se nemění.
 - **Sdílené pomocné funkce místo kopií:** zvětšování typovaných polí (`src/typed-array-grow.ts`), test existence souboru (`src/path-exists.ts`), načtení Playwrightu (`src/playwright-loader.ts`), průměr na případ (`meanOrNull` v `src/stats.ts`), kontrola číselné buňky (`requiredNumber` v `src/csv.ts`) a formát ceny v Kč (`formatCzk` v `src/text-format.ts`) jsou každé na jednom místě, s testy v `tests/registers/small-helpers.test.ts`.

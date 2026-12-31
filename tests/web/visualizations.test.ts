@@ -83,8 +83,8 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
       ? spec.title.subtitle.join(" ")
       : (spec.title?.subtitle ?? "");
     assert.ok(
-      /ÚZIS|VZP/.test(subtitleStr),
-      `${file}: subtitle must attribute official source (ÚZIS/VZP)`
+      /ÚZIS|VZP|SÚKL/.test(subtitleStr),
+      `${file}: subtitle must attribute official source (ÚZIS/VZP/SÚKL)`
     );
     assert.ok(
       /CC BY 4\.0/.test(subtitleStr),
@@ -405,7 +405,7 @@ test("all Vega-Lite specs have explicit CSV parse types, color domains, typed to
     }
   }
 
-  // Web mounts: docs/app.js reads the chart list from the page; tests/web/chart-catalog.test.ts
+  // Web mounts: docs/chart-embed.mjs reads the chart list from the page; tests/web/chart-catalog.test.ts
   // checks that every section matches visualizations/charts.json.
   const readmeCs = await readFile(path.join(ROOT, "README.md"), "utf8");
   const readmeEn = await readFile(path.join(ROOT, "README.en.md"), "utf8");

@@ -448,6 +448,7 @@ export const CONTRACT_OTHER: readonly FileContract[] = [
       month: "integer",
       region_code: "string",
       packages: "integer?",
+      pop_total: "integer?",
       ...SUPPRESSION_FLAG,
     },
     requires: [
@@ -486,6 +487,7 @@ export const CONTRACT_OTHER: readonly FileContract[] = [
       months_covered: "integer",
       region_code: "string",
       packages: "integer?",
+      pop_total: "integer?",
       ...SUPPRESSION_FLAG,
     },
     requires: [

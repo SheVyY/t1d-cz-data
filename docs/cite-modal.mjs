@@ -1,6 +1,7 @@
 // Academic and press citation modal (<dialog>) for t1d-cz-data.
 // Provides 1-click copy for APA 7th, Vancouver/ICMJE, BibTeX, and press attribution.
 // Strict CSP, zero innerHTML, full keyboard tab navigation, and focus restoration.
+import { copyOrPrompt } from "./browser-actions.mjs";
 import { makeCloseSvg } from "./sheet-close-icon.mjs";
 
 const PORTAL_URL = "https://data.sjednickou.cz/";
@@ -231,13 +232,7 @@ export function initCitationModal({ isEn = false, announceStatus } = {}) {
           copyBtn.textContent = orig;
         }, 1600);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(item.text).then(done, () => {
-          window.prompt(isEn ? "Copy citation:" : "Zkopírujte citaci:", item.text);
-        });
-      } else {
-        window.prompt(isEn ? "Copy citation:" : "Zkopírujte citaci:", item.text);
-      }
+      copyOrPrompt(item.text, isEn ? "Copy citation:" : "Zkopírujte citaci:", done);
     });
 
     dialog.addEventListener("click", (e) => {

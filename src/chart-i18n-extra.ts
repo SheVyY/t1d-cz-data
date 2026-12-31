@@ -163,9 +163,38 @@ export const EXTRA_CHART_HEADERS_EN: Record<string, ExtraChartHeaderEn> = {
     description:
       "Share of people in the strict insulin-only cohort with no reimbursement of the same device in the 1st, 2nd and 3rd calendar year after the first one, by age (start 2019–2022, ÚZIS NDR NR-18-01), with 95% confidence intervals. In year 3 for pumps 2.6% at ages 0–19, 6.6% at ages 20–39 and 9.9% at ages 40+, for sensors 2.6%, 5.9% and 4.4%. A year without reimbursement is not proof of stopping.",
   },
+  "34-insulin-dispensing-by-region.vl.json": {
+    text: "Insulin packages dispensed per 1,000 inhabitants by region of dispensing (2025)",
+    subtitle: [
+      "SÚKL eRecept (ATC A10A) and CZSO (OBY02D) · Packages, not people · All types of diabetes · CC BY 4.0",
+      "Region = where it was dispensed, not residence · Not adjusted for age",
+    ],
+    description:
+      "Insulin packages (ATC A10A) dispensed on electronic prescriptions in 2025 per 1,000 inhabitants, by region of dispensing: from 170.6 in Central Bohemia to 264.4 in the Moravian-Silesian region, Czechia overall 228.7 (2,490,835 packages). This covers all types of diabetes and counts packages, not people. The region is where the package was dispensed, not where the person lives, and values are not adjusted for age. Regional totals leave out small counts hidden for privacy.",
+  },
+  "35-glucagon-dispensing-by-region.vl.json": {
+    text: "Glucagon packages dispensed per 100,000 inhabitants by region of dispensing (2025)",
+    subtitle: [
+      "SÚKL eRecept (ATC H04AA), injection and nasal spray, and CZSO (OBY02D) · Packages, not people · CC BY 4.0",
+      "Region = where it was dispensed, not residence · * without nasal spray, count hidden for privacy",
+    ],
+    description:
+      "Glucagon packages (ATC H04AA, injection and nasal spray) dispensed on electronic prescriptions in 2025 per 100,000 inhabitants, by region of dispensing: from 20.9 in Karlovy Vary to 125.1 in Prague, Czechia overall 59.0 (6,429 packages). These are packages, not people and not severe hypoglycemia episodes. The region is where the package was dispensed, not where the person lives. In Plzeň and Vysočina the number of nasal sprays is hidden for privacy.",
+  },
 };
 
 export const EXTRA_PHRASE_EN: Record<string, string> = {
+  // Charts 34 and 35
+  "Kraj výdeje": "Region of dispensing",
+  "Vydaná balení": "Packages dispensed",
+  "Vydaná balení na 1 000 obyvatel": "Packages dispensed per 1,000 inhabitants",
+  "Vydaná balení na 100 000 obyvatel": "Packages dispensed per 100,000 inhabitants",
+  "Balení na 1 000 obyvatel": "Packages per 1,000 inhabitants",
+  "Balení na 100 000 obyvatel": "Packages per 100,000 inhabitants",
+  "Z toho injekce": "Of which injection",
+  "Z toho nosní sprej": "Of which nasal spray",
+  "Obyvatel k 1. 7.": "Population on July 1",
+
   // Chart 29
   "0–39 let": "Ages 0–39",
   "Poměr úmrtnosti (1 = stejně jako v celé ČR)": "Mortality ratio (1 = same as all of Czechia)",
