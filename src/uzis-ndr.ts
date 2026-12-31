@@ -45,6 +45,7 @@ import {
 } from "./uzis-ndr-strict.ts";
 import { buildSexSplitTables, emptySexSplit, type SexSplitTables } from "./uzis-ndr-sex.ts";
 import { finalizeTrendRows, NdrRowAccumulator, protectRegionRows } from "./uzis-ndr-rows.ts";
+import { protectSensorRanges } from "./uzis-ndr-sensor-tables.ts";
 import {
   applySecondaryDistrictSuppression,
   applySmallCellSuppression,
@@ -493,6 +494,10 @@ export async function aggregateUzisNdr(filePath: string): Promise<NdrAggregate> 
 
   const byYearCohort: NdrYearRow[] = finalizeTrendRows(rows.trendRaw("all"));
   const byRegionProtected = protectRegionRows(rows.regionRaw("all"));
+  protectSensorRanges(
+    { trends: byYearCohort, regions: byRegionProtected },
+    { trends: rows.trendRaw("all"), regions: rows.regionRaw("all"), latestYear }
+  );
   const byRegionYearCohort: NdrRegionYearRow[] = attachWilsonConfidenceIntervals(byRegionProtected);
 
   const byDistrictProtected = syncDistrictSecondaryWithRegions(

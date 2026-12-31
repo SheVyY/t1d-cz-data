@@ -2677,9 +2677,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 91583,
+      "bytes": 91563,
       "rowCount": 960,
-      "hash": "sha256:6e083e7fb03e61e07fba0962de9dbefad3e9bdd620e54112ebafbfce3535f005",
+      "hash": "sha256:60ff8784e27fbe9bcd6ed5e1f265d90f3cd872ce54b6955efabadfad4a59c062",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -2699,16 +2699,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-ndr-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region.parquet",
-          "bytes": 35172,
-          "hash": "sha256:2162af47fc5148ea5c188d2ba79c6bf1c8205afb721b4b9908d056cde1d8a22e"
+          "bytes": 35145,
+          "hash": "sha256:bf2a2518ac855c9f7edd5d976e4ba212dc422eeddae172a01dfb4a779d0e3217"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-ndr-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.json",
-          "bytes": 460723,
-          "hash": "sha256:5dbfbe93c67cac822d7cb41d3aaf0460d21993d23557f052e67752cc46acf519"
+          "bytes": 460731,
+          "hash": "sha256:b4b12558afc489aa9ecf5490d80f268488b91d60286a8f3ac60433d5f31ce9a1"
         }
       ],
       "schema": {
@@ -4889,9 +4889,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 282182,
+      "bytes": 282107,
       "rowCount": 2880,
-      "hash": "sha256:fe3af59147a5393f2c50197fc2ecdba0f2b281b4f19291d16ddeb60a98210a0c",
+      "hash": "sha256:78eb94ccf2730f3edf88672f49163a489539d7b0b49df09e457f601bda09fc15",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -4911,16 +4911,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-ndr-by-region-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region-sex.parquet",
-          "bytes": 90676,
-          "hash": "sha256:cfbdd802c3f68ac336776ba64365fb52493a75fa95173c2874b116ec5d797bf7"
+          "bytes": 90623,
+          "hash": "sha256:d916b3c0f028e8347adea8ce9f38583614bc0509b140c55eddf0d331f84f7708"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-ndr-by-region-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-region-sex.json",
-          "bytes": 1442741,
-          "hash": "sha256:a3d8cab3fc9b42b3ce038161a6cd358cc31b5d2dd44a4ccc47abf574993b800c"
+          "bytes": 1442774,
+          "hash": "sha256:dd4cddc268740de99732607ac3580732bc8bccd5e1274fc5fb32dd39cd6fa8d9"
         }
       ],
       "schema": {

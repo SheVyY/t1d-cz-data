@@ -48,6 +48,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Ochrana malých počtů v krajských tabulkách NDR:** audit nově zahrnuje překryv lidí s CGM a FGM a rozdíly mezi širší a užší kohortou. V tabulkách `t1d-ndr-by-region` a `t1d-ndr-by-region-sex` je proto u několika ročníků a krajů skryto víc buněk (`null`). Názvy sloupců ani typy se nemění.
 - **Věta o doplatku za senzory v Excelu:** oba sešity uváděly 0 Kč u 10 z 29 senzorů, web už správně 8 z 29. Sešity jsou vygenerované znovu a test hlídá, že větu mají stejnou jako web.
 - **Vysílače Glunovo i3 a p3:** popisek sliboval tříletou výdrž, návod k i3 ale zaručuje nejméně 1 rok. Kalkulačka proto počítá nový vysílač na každý rok (doplatek 3 592,38 Kč) a nově k tomu píše, že kdo má ještě funkční vysílač, vybere 0 ks; doplatek pak vychází 0 Kč.
 - **Dětská diabetologická centra:** šest center ze seznamu ČDS už stránky neoznačují jako fakultní a doplňují seznam Ministerstva zdravotnictví s 19 dětskými centry (status do 31. 12. 2027).

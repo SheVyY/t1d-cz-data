@@ -1,6 +1,8 @@
 // Net rules of the three NDR tables split by sex (#258). Why each split is here: female + male
 // must equal the all-sex row, and the all-sex row must equal the older table, so a hidden female
 // cell is never one subtraction away from two published numbers.
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import {
   ALL_SEXES,
   NDR,
@@ -30,6 +32,14 @@ const MIN_TOTAL = 10;
 const ONSET_YEARS = 13;
 
 /** Classification of the sex-split NDR tables, merged into the net's CLASSIFICATION. */
+/** Years of the pooled window, read from the published table so that it follows new data. */
+function windowYears(): string[] {
+  const file = path.join(process.cwd(), "data", "processed", "t1d-ndr-onset-by-age.json");
+  const { rows } = JSON.parse(readFileSync(file, "utf8")) as { rows: { window: string }[] };
+  const [first, last] = rows[0]!.window.split("-").map(Number) as [number, number];
+  return Array.from({ length: last - first + 1 }, (_, i) => String(first + i));
+}
+
 export const SEX_SPLIT_CLASSIFICATION: Readonly<Record<string, TableClass>> = {
   "t1d-ndr-trends-by-sex": own(NDR, {
     subsets: [
@@ -97,6 +107,22 @@ export const SEX_SPLIT_CLASSIFICATION: Readonly<Record<string, TableClass>> = {
         columns: same(ONSET_COUNTS),
         // The latest year has no follow-up year yet, so its observed_y1 line is empty.
         minLines: ONSET_YEARS * ONSET_COUNTS.length - 1,
+      },
+      {
+        // The pooled table also publishes these counts, by five-year age band.
+        name: "window years add up to the pediatric bands of onset-by-age",
+        groupBy: ["sex"],
+        parts: { year: windowYears() },
+        total: {
+          table: "t1d-ndr-onset-by-age",
+          where: { age_band: ["0-4", "5-9", "10-14", "15-19"] },
+        },
+        columns: {
+          new_patients: "new_patients_y0",
+          with_sensor_y0: "with_sensor_y0",
+          with_pump_y0: "with_pump_y0",
+        },
+        minLines: 3 * 3,
       },
       {
         name: "all-sex rows equal onset adoption",
