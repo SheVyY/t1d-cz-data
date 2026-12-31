@@ -13,6 +13,8 @@ import {
   type Term,
 } from "./linear-audit.ts";
 import type { NdrSexStratum } from "./uzis-ndr-demographics.ts";
+import { closeRangeLeaks, rangeUnits } from "./uzis-ndr-range-protect.ts";
+import { SensorGroupAudit } from "./uzis-ndr-sensor-groups.ts";
 import {
   AUDIT_COLS,
   type AuditPrefix,
@@ -245,6 +247,9 @@ function nestedCohortDifferences(
   return out;
 }
 
+/** Nested cohorts of the trend and region rows, for the sensor group audit. */
+export const NESTED_PAIRS = { T: TREND_NESTED_COHORT_PAIRS, R: REGION_NESTED_COHORT_PAIRS };
+
 /** Hiding units of the new tables: both sexes of one column, or a whole female/male row pair. */
 function buildUnits(book: NdrCellBook): ProtectUnit[] {
   const units: ProtectUnit[] = [];
@@ -288,6 +293,15 @@ export function auditSexSplit(book: NdrCellBook, ctx: RelationContext): SexSplit
   const preExisting = findDeterminedTargets(equations, reveal(before), targets);
   const known = new Set(preExisting.map((t) => t.label));
   const open = targets.filter((t) => !known.has(t.label));
+  const groups = new SensorGroupAudit({
+    book,
+    equations,
+    pairs: NESTED_PAIRS,
+    sexes: SEXES,
+  });
+  const knownRanges = new Set(
+    groups.guardedYears().flatMap((year) => groups.leaks(year, before).map((leak) => leak.label))
+  );
 
   const units = protectWithBounds({
     label: "Sex split audit",
@@ -297,6 +311,13 @@ export function auditSexSplit(book: NdrCellBook, ctx: RelationContext): SexSplit
     targets: open,
     units: buildUnits(book),
   });
+  // Bounds of 1 to 4 that no single cell shows; hiding more only ever tells less.
+  const ranges = closeRangeLeaks(
+    groups,
+    book.published,
+    rangeUnits(book, SPLIT_SEXES),
+    knownRanges
+  );
   const revealed = reveal(book.published);
   let pinnedCells = 0;
   for (const [key, value] of book.published) {
@@ -306,10 +327,10 @@ export function auditSexSplit(book: NdrCellBook, ctx: RelationContext): SexSplit
   return {
     equations: families,
     targets: targets.length,
-    preExisting: [...known].sort(),
+    preExisting: [...new Set([...known, ...knownRanges])].sort(),
     pinnedCells,
-    hiddenUnits: units.length,
-    hiddenCells: units.reduce((acc, unit) => acc + unit.keys.length, 0),
+    hiddenUnits: units.length + ranges.length,
+    hiddenCells: [...units, ...ranges].reduce((acc, unit) => acc + unit.keys.length, 0),
     pairsUnderMin: countPairsUnderMin(book),
     ms: Math.round(performance.now() - started),
   };
