@@ -6,7 +6,8 @@ import { makeCloseSvg } from "./sheet-close-icon.mjs";
 
 const PORTAL_URL = "https://data.sjednickou.cz/";
 const CFF_URL = "https://github.com/SheVyY/t1d-cz-data/blob/main/CITATION.cff";
-// The Zenodo DOI is minted with the first tagged release; until then citations point to the portal.
+// The Zenodo DOI is minted with the first tagged release; until then citations point to the portal
+// and carry the date of the data, never a version number nobody can download.
 // Keep this in step with `doi:` in CITATION.cff (a test checks the two match).
 const DOI = null;
 
@@ -21,7 +22,6 @@ function buildFormats(isEn, meta) {
   }).format(today);
   const snapshotDate = meta.snapshotDate || todayIso;
   const year = snapshotDate.slice(0, 4);
-  const version = meta.version || "1.0.0";
   const doiUrl = DOI ? `https://doi.org/${DOI}` : null;
   // APA: a DOI is stable and needs no access date; a portal URL changes, so it carries one.
   const apaLocator = doiUrl
@@ -38,21 +38,21 @@ function buildFormats(isEn, meta) {
         label: "APA 7th",
         hint: "Scientific and policy publications (also cite the primary ÚZIS ČR, CZSO, VZP ČR, or SÚKL extract from provenance.json).",
         code: false,
-        text: `Hozák, S. (${year}). t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia (Version ${version}, snapshot ${snapshotDate}) [Data set]. ${apaLocator} (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`,
+        text: `Hozák, S. (${year}). t1d-cz-data: Open Data on Type 1 Diabetes (ICD-10 E10) in Czechia (data snapshot ${snapshotDate}) [Data set]. ${apaLocator} (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`,
       },
       {
         id: "vancouver",
         label: "Vancouver",
         hint: "Biomedical journals following ICMJE style (Diabetologia, Diabetes Care, The Lancet).",
         code: false,
-        text: `Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes in Czechia [dataset]. Version ${version}. ${year} [snapshot ${snapshotDate}; cited ${todayIso}]. Available from: ${PORTAL_URL}${vancouverDoi} (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`,
+        text: `Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes in Czechia [dataset]. ${year} [data snapshot ${snapshotDate}; cited ${todayIso}]. Available from: ${PORTAL_URL}${vancouverDoi} (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).`,
       },
       {
         id: "bibtex",
         label: "BibTeX",
         hint: "UTF-8 entry for BibLaTeX, Biber, Zotero, Quarto, and R Markdown (synced from provenance.json).",
         code: true,
-        text: `@dataset{hozak_t1d_cz_data_${year},\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},\n  year      = {${year}},\n  date      = {${snapshotDate}},\n  version   = {${version}},\n  url       = {${PORTAL_URL}},\n  urldate   = {${todayIso}}${bibDoi},\n  note      = {Derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0}\n}`,
+        text: `@dataset{hozak_t1d_cz_data_${year},\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},\n  year      = {${year}},\n  date      = {${snapshotDate}},\n  url       = {${PORTAL_URL}},\n  urldate   = {${todayIso}}${bibDoi},\n  note      = {Derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0}\n}`,
       },
       {
         id: "press",
@@ -69,21 +69,21 @@ function buildFormats(isEn, meta) {
       label: "APA 7",
       hint: "Odborné texty, závěrečné práce a veřejné analýzy (uveďte i primární sadu ÚZIS ČR, ČSÚ, VZP ČR či SÚKL z provenance.json).",
       code: false,
-      text: `Hozák, S. (${year}). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (verze ${version}, stav dat ${snapshotDate}) [datová sada]. ${apaLocator} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
+      text: `Hozák, S. (${year}). t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (stav dat ${snapshotDate}) [datová sada]. ${apaLocator} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
     },
     {
       id: "vancouver",
       label: "Vancouver",
       hint: "Lékařské časopisy dle normy ICMJE (Diabetologia, Diabetes Care, The Lancet, DMEV).",
       code: false,
-      text: `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Verze ${version}. ${year} [stav dat ${snapshotDate}; cit. ${todayIso}]. Dostupné z: ${PORTAL_URL}${vancouverDoi} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
+      text: `Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. ${year} [stav dat ${snapshotDate}; cit. ${todayIso}]. Dostupné z: ${PORTAL_URL}${vancouverDoi} (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).`,
     },
     {
       id: "bibtex",
       label: "BibTeX",
       hint: "Záznam UTF-8 pro BibLaTeX, Biber, Zotero, Quarto a R Markdown (načteno z provenance.json).",
       code: true,
-      text: `@dataset{hozak_t1d_cz_data_${year},\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},\n  year      = {${year}},\n  date      = {${snapshotDate}},\n  version   = {${version}},\n  url       = {${PORTAL_URL}},\n  urldate   = {${todayIso}}${bibDoi},\n  note      = {Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0}\n}`,
+      text: `@dataset{hozak_t1d_cz_data_${year},\n  author    = {Hozák, Sebastian},\n  title     = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku (MKN-10 E10)},\n  year      = {${year}},\n  date      = {${snapshotDate}},\n  url       = {${PORTAL_URL}},\n  urldate   = {${todayIso}}${bibDoi},\n  note      = {Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0}\n}`,
     },
     {
       id: "press",
@@ -99,7 +99,7 @@ export function initCitationModal({ isEn = false, announceStatus } = {}) {
   let dialog = null;
   let opener = null;
   let activeId = "apa";
-  let meta = { snapshotDate: null, version: null };
+  let meta = { snapshotDate: null };
   let formats = buildFormats(isEn, meta);
   let renderActiveRef = null;
 
@@ -270,7 +270,6 @@ export function initCitationModal({ isEn = false, announceStatus } = {}) {
   function setMeta(nextMeta) {
     meta = {
       snapshotDate: nextMeta?.snapshotDate || meta.snapshotDate,
-      version: nextMeta?.version || meta.version,
     };
     formats = buildFormats(isEn, meta);
     if (typeof renderActiveRef === "function") renderActiveRef();

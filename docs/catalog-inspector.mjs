@@ -463,7 +463,6 @@ function buildCitationSection({
   const citations = buildTableCitations(entry, {
     isEn,
     snapshotDate: citationMeta?.snapshotDate || null,
-    version: citationMeta?.version || null,
   });
   if (!citations.apa) return null;
 

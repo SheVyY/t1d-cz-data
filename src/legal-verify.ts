@@ -90,8 +90,11 @@ export const ALLOWED_VERIFIER_HOSTS: ReadonlySet<string> = new Set([
   "www.rbp213.cz",
 ]);
 
-/** 5 MiB response cap against OOM / unexpectedly large upstream payloads. */
-export const MAX_VERIFIER_RESPONSE_BYTES = 5 * 1024 * 1024;
+/**
+ * Response cap against OOM. One page of Decree 134/1998 already has 5.2 MiB and grows with every
+ * amendment, so the cap keeps room above it.
+ */
+export const MAX_VERIFIER_RESPONSE_BYTES = 16 * 1024 * 1024;
 
 /** Relative path for the generated warnings issue body consumed by `verify-sources.yml`. */
 export const VERIFY_WARNINGS_PATH = ".local/verify-warnings.md";

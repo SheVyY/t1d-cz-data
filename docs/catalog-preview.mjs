@@ -99,7 +99,7 @@ export function buildStarterSnippets(datasetName) {
 /** Builds per-table APA 7 and BibTeX citations hydrated from provenance.json metadata. */
 export function buildTableCitations(
   entry,
-  { isEn = false, snapshotDate = null, version = null, accessDate = null } = {}
+  { isEn = false, snapshotDate = null, accessDate = null } = {}
 ) {
   const id = String(entry?.name || "");
   if (!SAFE_DATASET_ID.test(id)) return { apa: "", bibtex: "" };
@@ -116,7 +116,6 @@ export function buildTableCitations(
       ? snapshotDate
       : todayIso;
   const year = effectiveSnapshot.slice(0, 4);
-  const effectiveVersion = version || "1.0.0";
   const title = (isEn ? entry.titleEn || entry.titleCs : entry.titleCs) || id;
   const cleanBibTitle = String(title).replace(/[{}]/g, "");
   const csvUrl = `${PORTAL_BASE}/data/processed/${id}.csv`;
@@ -127,8 +126,8 @@ export function buildTableCitations(
   const bibKey = `hozak_${id.replace(/-/g, "_")}_${year}`;
 
   const apa = isEn
-    ? `Hozák, S. (${year}). t1d-cz-data: ${title} (${id}${timePart}; Version ${effectiveVersion}, snapshot ${effectiveSnapshot}) [Data set]. Retrieved ${todayText}, from ${csvUrl} (CC BY 4.0${srcEn}).`
-    : `Hozák, S. (${year}). t1d-cz-data: ${title} (${id}${timePart}; verze ${effectiveVersion}, stav dat ${effectiveSnapshot}) [datová sada]. Získáno ${todayText} z ${csvUrl} (CC BY 4.0${srcCs}).`;
+    ? `Hozák, S. (${year}). t1d-cz-data: ${title} (${id}${timePart}; data snapshot ${effectiveSnapshot}) [Data set]. Retrieved ${todayText}, from ${csvUrl} (CC BY 4.0${srcEn}).`
+    : `Hozák, S. (${year}). t1d-cz-data: ${title} (${id}${timePart}; stav dat ${effectiveSnapshot}) [datová sada]. Získáno ${todayText} z ${csvUrl} (CC BY 4.0${srcCs}).`;
 
   const timeParen = entry.timeRange ? ` (${entry.timeRange})` : "";
   const bibNote = isEn
@@ -141,7 +140,6 @@ export function buildTableCitations(
     `  title     = {t1d-cz-data: ${cleanBibTitle}},`,
     `  year      = {${year}},`,
     `  date      = {${effectiveSnapshot}},`,
-    `  version   = {${effectiveVersion}},`,
     `  url       = {${csvUrl}},`,
     `  urldate   = {${todayIso}},`,
     `  note      = {${bibNote}}`,

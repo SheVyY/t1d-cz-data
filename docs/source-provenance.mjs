@@ -42,10 +42,9 @@ export function loadProvenance({ onSnapshotDate, onCiteMeta }) {
             : `Data k: ${prov.generatedAt.slice(0, 10)}`;
         }
         fillSourceDates(prov.sources);
-        if (prov.generatedAt || prov.pipelineVersion) {
+        if (prov.generatedAt) {
           const citeMeta = {
-            snapshotDate: prov.generatedAt ? prov.generatedAt.slice(0, 10) : null,
-            version: prov.pipelineVersion || null,
+            snapshotDate: prov.generatedAt.slice(0, 10),
           };
           onCiteMeta(citeMeta);
         }

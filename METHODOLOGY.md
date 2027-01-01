@@ -454,7 +454,7 @@ Každé spuštění zpracování:
 1. Stahuje data pouze přes HTTPS ze seznamu povolených oficiálních domén (`datanzis.uzis.gov.cz`, `data.mzcr.cz`, `data.csu.gov.cz`, `www.vzp.cz`, `media.vzpstatic.cz`, `opendata.sukl.gov.cz`).
 2. Respektuje četnost aktualizací zdrojů: uzavřené archivy (`immutable`) při shodě SHA-256 nevysílají žádný síťový požadavek; živé zdroje drží `TTL`, podmíněné hlavičky (`ETag` / `If-Modified-Since` → `304`), 1,5s prodlevu na doménu a `Retry-After`.
 3. Počítá SHA-256 otisk každého staženého souboru a zapisuje jej spolu s `pipelineVersion` a `nodeVersion` do `data/processed/provenance.json`. Pro bitově deterministické sestavení nad shodnými lokálními vstupy podporuje `scripts/build-dataset.ts` proměnnou prostředí `SOURCE_DATE_EPOCH`.
-4. **Reprodukovatelnost uzavřeného vydání vs. živých URL:** živé soubory na `datanzis.uzis.gov.cz` ÚZIS při nových vydáních přepisuje na téže adrese. Pro přesnou replikaci výsledků v odborném článku nebo diplomové práci proto vždy citujte konkrétní uzavřené vydání repozitáře (GitHub Release tag `v1.0.0` / archiv Zenodo DOI) a kontrolní součty z `data/SHA256SUMS`, nikoliv budoucí běh `pnpm refresh`.
+4. **Reprodukovatelnost uzavřeného vydání vs. živých URL:** živé soubory na `datanzis.uzis.gov.cz` ÚZIS při nových vydáních přepisuje na téže adrese. Pro přesnou replikaci výsledků v odborném článku nebo diplomové práci proto citujte datum stavu dat, konkrétní commit repozitáře (po prvním vydání jeho tag a Zenodo DOI) a kontrolní součty z `data/SHA256SUMS`, nikoliv budoucí běh `pnpm refresh`.
 5. Spouští automatické testy (`pnpm validate`), které brání publikaci poškozených, neúplných, metodicky chybných nebo osobních dat.
 
 ### Roční přechod archivů ÚZIS a limitů ÚHS (kontrolní seznam k 1. 1.)

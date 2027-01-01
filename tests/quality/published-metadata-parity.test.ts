@@ -34,10 +34,7 @@ test("published metadata (Schema.org JSON-LD, sitemap, CITATION.cff, .zenodo.jso
   };
 
   assert.equal(zenodo.version, pkg.version, ".zenodo.json version must match package.json");
-  assert.ok(
-    cffRaw.includes(`version: "${pkg.version}"`),
-    "CITATION.cff version must match package.json"
-  );
+  // The version in CITATION.cff depends on the release state: release-readiness.test.ts checks it.
 
   // Every CC BY 4.0 UZIS source in sources.json must be cited in CITATION.cff and .zenodo.json.
   const ccByUzis = catalog.sources.filter(

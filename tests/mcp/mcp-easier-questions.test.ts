@@ -69,7 +69,7 @@ test("questions about dispensed medicines lead to the pharmacy tables", async ()
 test("an answer carries its citation in English and in Czech", async () => {
   const { data, content } = await call("t1d_get_trends", {});
   assert.match(data.cite_as, /Processed by t1d-cz-data/);
-  assert.match(data.cite_as_cs, /Zpracoval projekt t1d-cz-data \(.+, data z \d{4}-\d{2}-\d{2}\)/);
+  assert.match(data.cite_as_cs, /Zpracoval projekt t1d-cz-data \(data z \d{4}-\d{2}-\d{2}\)/);
   assert.ok(content[0]!.text.includes(data.cite_as_cs));
 });
 

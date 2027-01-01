@@ -52,6 +52,8 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Citace bez verze, která ještě nevyšla (Issue #19):** okno s citací, citace u tabulek, stránka pro lékaře, `docs/llms.txt`, `CITATION.cff` a odpovědi MCP serveru uváděly verzi 1.0.0. Nově uvádějí datum stavu dat. Test hlídá, že žádný z těchto souborů nedatuje verzi dřív, než vyjde.
+- **Ověření vyhlášky č. 134/1998 Sb. (Issue #157):** jedna stránka znění od 1. 7. 2027 přesáhla limit 5 MB a týdenní kontrola končila chybou. Limit je 16 MB. Zákony č. 372/2011 Sb. a č. 89/1995 Sb. i tato vyhláška mají od 1. 1. 2027 nové znění, citované paragrafy se v něm nemění.
 - **Ochrana malých počtů v krajských tabulkách NDR:** audit nově zahrnuje překryv lidí s CGM a FGM a rozdíly mezi širší a užší kohortou. V tabulkách `t1d-ndr-by-region` a `t1d-ndr-by-region-sex` je proto u několika ročníků a krajů skryto víc buněk (`null`). Názvy sloupců ani typy se nemění.
 - **Věta o doplatku za senzory v Excelu:** oba sešity uváděly 0 Kč u 10 z 29 senzorů, web už správně 8 z 29. Sešity jsou vygenerované znovu a test hlídá, že větu mají stejnou jako web.
 - **Vysílače Glunovo i3 a p3:** popisek sliboval tříletou výdrž, návod k i3 ale zaručuje nejméně 1 rok. Kalkulačka proto počítá nový vysílač na každý rok (doplatek 3 592,38 Kč) a nově k tomu píše, že kdo má ještě funkční vysílač, vybere 0 ks; doplatek pak vychází 0 Kč.
@@ -94,9 +96,9 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 - **Odkazy na issues a zrušenou stránku (Issue #32):** odkazy u hlídače výpadků SÚKL a u ESP 2013 vedou na správná issues, komentář ke kódům věku v `src/uzis-stream.ts` už neodkazuje na zrušenou stránku.
 - **Kontrast grafu 05 (Issue #32):** šedá řada má tmavší odstín `#64748b`, který je proti pozadí lépe čitelný.
 
-## [1.0.0] - 2026-12-08
+## [1.0.0] - zatím nevydáno
 
-První veřejné vydání `t1d-cz-data` (42 tabulek z 12 sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR skupina 05 a výdeje SÚKL eRecept/DLP; 50 vektorových grafů CS/EN, NKOD DCAT-AP-CZ, Parquet, 2 Excel sešity, `llms.txt`, read-only MCP server).
+Stav k 8. 12. 2026 připravený pro první vydání `t1d-cz-data` (42 tabulek z 12 sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR skupina 05 a výdeje SÚKL eRecept/DLP; 50 vektorových grafů CS/EN, NKOD DCAT-AP-CZ, Parquet, 2 Excel sešity, `llms.txt`, read-only MCP server).
 
 ### Změněno (schéma / ochrana soukromí)
 

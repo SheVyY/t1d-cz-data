@@ -33,7 +33,7 @@ export function initCatalogExplorer({ rootPrefix = "..", isEn = false, announceS
   let sheetDialog = null;
   let sheetOpener = null;
   let activeSheetEntry = null;
-  let citationMeta = { snapshotDate: null, version: null };
+  let citationMeta = { snapshotDate: null };
   const previewCache = new Map();
   const previewPending = new Map();
   const viewStates = new Map();
@@ -514,7 +514,6 @@ export function initCatalogExplorer({ rootPrefix = "..", isEn = false, announceS
   const setMeta = (nextMeta) => {
     citationMeta = {
       snapshotDate: nextMeta?.snapshotDate || citationMeta.snapshotDate,
-      version: nextMeta?.version || citationMeta.version,
     };
     if (sheetDialog && sheetDialog.open && activeSheetEntry) {
       openMobileInspector(activeSheetEntry, sheetOpener);
