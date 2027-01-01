@@ -116,7 +116,7 @@ test("an unknown column is answered with the one that was probably meant", async
   const o24 = "t1d-pregnancy-hospitalizations-o24";
   assert.match(await guess(o24, "diagnosis_code"), /Did you mean icd10/);
   assert.match(
-    await guess("t1d-ndr-by-region", "region"),
+    await guess("t1d-ndr-by-region", "region_id"),
     /Did you mean region_code or region_name/
   );
   assert.doesNotMatch(await guess("t1d-ndr-by-region", "colour"), /Did you mean/);

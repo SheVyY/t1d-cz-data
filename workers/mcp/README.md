@@ -2,7 +2,7 @@
 
 Bezstavový Cloudflare Worker, který vystavuje read-only MCP rozhraní (`Streamable HTTP`, `MCP 2026-07-28` i starší verze od `2024-11-05`) nad publikovanými JSON výstupy z `https://data.sjednickou.cz/data/processed/`. Nevyžaduje přihlášení a neloguje uživatelské dotazy.
 
-**Provoz:** jen na bezplatném tarifu Workers Free, který dovoluje 10 ms CPU na požadavek. Pět největších tabulek proto Worker čte po jednotlivých letech z `data/processed/by-year/`. Tyto soubory vytváří `scripts/split-mcp-tables.ts` při každém nasazení GitHub Pages a v repozitáři nejsou. U tří tabulek pomůcek a u krajské tabulky NDR podle pohlaví musí dotaz obsahovat rok, u výdejů inzulinu se bez něj použije poslední úplný rok.
+**Provoz:** jen na bezplatném tarifu Workers Free, který dovoluje 10 ms CPU na požadavek. Pět největších tabulek proto Worker čte po jednotlivých letech z `data/processed/by-year/`. Tyto soubory vytváří `scripts/split-mcp-tables.ts` při každém nasazení GitHub Pages a v repozitáři nejsou. U tří tabulek pomůcek a u krajské tabulky NDR podle pohlaví musí dotaz obsahovat rok, u výdejů inzulinu se bez něj použije poslední úplný rok. Srovnání všech let výdeje čte součty ze souboru `totals.json`.
 
 ## Soubory
 

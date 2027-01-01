@@ -44,7 +44,7 @@ export function deviceRuleCaveats(rows: readonly RuleRow[]): string[] {
   }
   if (has("05.02.05.01")) {
     caveats.push(
-      "TWO YEARLY CAPS FOR rtCGM (group 05.02.05.01): annual_uhs_limit_czk shows 53,144 CZK, which applies to type 1 diabetes at any age and after a pancreas, islet or kidney transplant or pancreatectomy. The lower cap 38,959.84 CZK applies to people moving up from basic CGM, to children and pregnant women without type 1 diabetes, and to adults with type 2 diabetes. State which one you mean."
+      "TWO YEARLY CAPS FOR rtCGM (group 05.02.05.01): annual_uhs_limit_czk shows 53,144 CZK, which applies to type 1 diabetes at any age and after a pancreas, islet or kidney transplant or pancreatectomy. The lower cap 38,959.84 CZK applies to people moving up from basic CGM, to children and pregnant women without type 1 diabetes, and to adults with type 2 diabetes. State which one you mean. The lower cap is set by law (Act No. 288/2025 Sb.), so it is correct although no price row shows it. Basic CGM/FGM sensors (group 05.02.04.02) are a separate group with their own annual_uhs_limit_czk; that third amount does not contradict these two."
     );
   }
   if (has("05.02.04.02")) {
