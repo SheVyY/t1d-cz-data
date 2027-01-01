@@ -28,7 +28,7 @@ year,provisional,months_covered,region_code,region_name,device_category,age_grou
 2025,false,12,CZ032,Plzeňský kraj,pump_consumables,0-19,none,3,946,78.8,3106,4211858
 2025,false,12,CZ032,Plzeňský kraj,pump_consumables,20+,none,8,2418,201.5,10855,16803198
 2025,false,12,CZ032,Plzeňský kraj,cgm_sensor,0-19,none,6,1142,95.2,9954,12755433
-2025,false,12,CZ032,Plzeňský kraj,cgm_sensor,20+,none,26,5921,493.4,49055,66161598
+2025,false,12,CZ032,Plzeňský kraj,cgm_sensor,20+,none,25,5919,493.3,49045,66146028
 2025,false,12,CZ032,Plzeňský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
 2025,false,12,CZ032,Plzeňský kraj,cgm_transmitter_receiver,20+,none,15,661,55.1,662,1584274
 2025,false,12,CZ041,Karlovarský kraj,insulin_pump,0-19,primary,,,,,
@@ -36,7 +36,7 @@ year,provisional,months_covered,region_code,region_name,device_category,age_grou
 2025,false,12,CZ041,Karlovarský kraj,pump_consumables,0-19,primary,,,,,
 2025,false,12,CZ041,Karlovarský kraj,pump_consumables,20+,none,7,1059,88.3,3317,5187529
 2025,false,12,CZ041,Karlovarský kraj,cgm_sensor,0-19,none,6,528,44,4271,5734956
-2025,false,12,CZ041,Karlovarský kraj,cgm_sensor,20+,none,12,2488,207.3,19504,26700769
+2025,false,12,CZ041,Karlovarský kraj,cgm_sensor,20+,none,11,2422,201.8,19140,26134021
 2025,false,12,CZ041,Karlovarský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
 2025,false,12,CZ041,Karlovarský kraj,cgm_transmitter_receiver,20+,primary,,,,,
 2025,false,12,CZ042,Ústecký kraj,insulin_pump,0-19,primary,,,,,
@@ -84,9 +84,9 @@ year,provisional,months_covered,region_code,region_name,device_category,age_grou
 2025,false,12,CZ064,Jihomoravský kraj,pump_consumables,0-19,none,5,1991,165.9,6061,10616968
 2025,false,12,CZ064,Jihomoravský kraj,pump_consumables,20+,none,14,3688,307.3,13022,22199934
 2025,false,12,CZ064,Jihomoravský kraj,cgm_sensor,0-19,none,24,2364,197,19225,27822897
-2025,false,12,CZ064,Jihomoravský kraj,cgm_sensor,20+,none,50,12141,1011.8,84847,125051090
+2025,false,12,CZ064,Jihomoravský kraj,cgm_sensor,20+,none,49,11627,968.9,81985,120594956
 2025,false,12,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,0-19,none,7,770,64.2,776,1192963
-2025,false,12,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,20+,none,29,826,68.8,852,1711646
+2025,false,12,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,20+,none,28,821,68.4,847,1703976
 2025,false,12,CZ071,Olomoucký kraj,insulin_pump,0-19,primary,,,,,
 2025,false,12,CZ071,Olomoucký kraj,insulin_pump,20+,none,6,203,16.9,203,17574164
 2025,false,12,CZ071,Olomoucký kraj,pump_consumables,0-19,none,4,742,61.8,3319,5804592
@@ -124,7 +124,7 @@ year,provisional,months_covered,region_code,region_name,device_category,age_grou
 2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,pump_consumables,0-19,primary,,,,,
 2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,pump_consumables,20+,primary,,,,,
 2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_sensor,0-19,primary,,,,,
-2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_sensor,20+,none,8,188,15.7,1349,2067582
+2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_sensor,20+,none,11,770,64.2,4585,7106034
 2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_transmitter_receiver,0-19,primary,,,,,
 2025,false,12,unknown,Poskytovatel nenalezen v NRPZS,cgm_transmitter_receiver,20+,primary,,,,,
 2026,true,6,CZ010,Hlavní město Praha,insulin_pump,0-19,none,5,153,25.5,153,12948097
@@ -156,7 +156,7 @@ year,provisional,months_covered,region_code,region_name,device_category,age_grou
 2026,true,6,CZ032,Plzeňský kraj,pump_consumables,0-19,primary,,,,,
 2026,true,6,CZ032,Plzeňský kraj,pump_consumables,20+,none,7,1142,190.3,5511,8526458
 2026,true,6,CZ032,Plzeňský kraj,cgm_sensor,0-19,none,4,609,101.5,4689,6468966
-2026,true,6,CZ032,Plzeňský kraj,cgm_sensor,20+,none,27,3452,575.3,26578,35714090
+2026,true,6,CZ032,Plzeňský kraj,cgm_sensor,20+,none,26,3451,575.2,26574,35708022
 2026,true,6,CZ032,Plzeňský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
 2026,true,6,CZ032,Plzeňský kraj,cgm_transmitter_receiver,20+,none,12,277,46.2,277,790270
 2026,true,6,CZ041,Karlovarský kraj,insulin_pump,0-19,primary,,,,,
@@ -164,9 +164,9 @@ year,provisional,months_covered,region_code,region_name,device_category,age_grou
 2026,true,6,CZ041,Karlovarský kraj,pump_consumables,0-19,primary,,,,,
 2026,true,6,CZ041,Karlovarský kraj,pump_consumables,20+,none,7,567,94.5,1722,2726181
 2026,true,6,CZ041,Karlovarský kraj,cgm_sensor,0-19,primary,,,,,
-2026,true,6,CZ041,Karlovarský kraj,cgm_sensor,20+,none,12,1424,237.3,10857,14613256
+2026,true,6,CZ041,Karlovarský kraj,cgm_sensor,20+,none,11,1385,230.8,10623,14258974
 2026,true,6,CZ041,Karlovarský kraj,cgm_transmitter_receiver,0-19,primary,,,,,
-2026,true,6,CZ041,Karlovarský kraj,cgm_transmitter_receiver,20+,primary,,,,,
+2026,true,6,CZ041,Karlovarský kraj,cgm_transmitter_receiver,20+,none,6,53,8.8,53,212206
 2026,true,6,CZ042,Ústecký kraj,insulin_pump,0-19,primary,,,,,
 2026,true,6,CZ042,Ústecký kraj,insulin_pump,20+,none,4,71,11.8,71,6048347
 2026,true,6,CZ042,Ústecký kraj,pump_consumables,0-19,primary,,,,,
@@ -212,9 +212,9 @@ year,provisional,months_covered,region_code,region_name,device_category,age_grou
 2026,true,6,CZ064,Jihomoravský kraj,pump_consumables,0-19,none,4,1181,196.8,3673,6608180
 2026,true,6,CZ064,Jihomoravský kraj,pump_consumables,20+,none,15,1953,325.5,6774,11635370
 2026,true,6,CZ064,Jihomoravský kraj,cgm_sensor,0-19,none,17,1472,245.3,11279,16103133
-2026,true,6,CZ064,Jihomoravský kraj,cgm_sensor,20+,none,50,7055,1175.8,49255,69895837
+2026,true,6,CZ064,Jihomoravský kraj,cgm_sensor,20+,none,49,6832,1138.7,47924,67890630
 2026,true,6,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,0-19,none,4,412,68.7,417,626261
-2026,true,6,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,20+,none,25,425,70.8,445,830068
+2026,true,6,CZ064,Jihomoravský kraj,cgm_transmitter_receiver,20+,none,24,410,68.3,430,807058
 2026,true,6,CZ071,Olomoucký kraj,insulin_pump,0-19,primary,,,,,
 2026,true,6,CZ071,Olomoucký kraj,insulin_pump,20+,none,6,127,21.2,127,10881464
 2026,true,6,CZ071,Olomoucký kraj,pump_consumables,0-19,none,4,476,79.3,2323,4110435
@@ -247,5 +247,5 @@ year,provisional,months_covered,region_code,region_name,device_category,age_grou
 2026,true,6,multi,Poskytovatel s pracovišti ve více krajích,cgm_transmitter_receiver,20+,none,10,115,19.2,116,280370
 2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,insulin_pump,20+,primary,,,,,
 2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,pump_consumables,20+,primary,,,,,
-2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,cgm_sensor,20+,none,5,66,11,404,591300
-2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,cgm_transmitter_receiver,20+,primary,,,,,
+2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,cgm_sensor,20+,none,8,329,54.8,1973,2956857
+2026,true,6,unknown,Poskytovatel nenalezen v NRPZS,cgm_transmitter_receiver,20+,none,3,24,4,24,36430

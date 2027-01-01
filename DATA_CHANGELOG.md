@@ -4,11 +4,11 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 <!-- AUTO:LATEST_SNAPSHOT:START -->
 
-## Aktuální datový snímek (automaticky aktualizováno: 2026-12-17, otisk `001f5dbe`)
+## Aktuální datový snímek (automaticky aktualizováno: 2027-01-01, otisk `805a3ac4`)
 
 - **Rozsah dat:** **52 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **143,10 mil. vstupních řádků**, **55 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 20 listů), **35 vektorových SVG grafů** (35 CZ + 35 EN) a **275 souborů** v `data/SHA256SUMS`.
 - **Časové pokrytí registrů:** NDR `NR-18-01` 2010–2025, ČSÚ `OBY02D` 2010–2025, NRHOSP `NR-05-01` 1994–2024, 4znakové akutní `NR-04-40` 2010–2025, úhrady 7 pojišťoven `NR-04-30` 2021–2025, pomůcky `NR-04-82` 2024–2026.
-- **Poslední měsíční změna VZP sk. 05:** `v1151 → v1152` (+7 / -1 / ~1) (detail v [`reports/vzp-monthly-diff.md`](./reports/vzp-monthly-diff.md) a [`data/processed/vzp-reimbursement-changelog.csv`](./data/processed/vzp-reimbursement-changelog.csv)).
+- **Poslední měsíční změna VZP sk. 05:** `v1152 → v1153` (+2 / -3 / ~1) (detail v [`reports/vzp-monthly-diff.md`](./reports/vzp-monthly-diff.md) a [`data/processed/vzp-reimbursement-changelog.csv`](./data/processed/vzp-reimbursement-changelog.csv)).
 
 <!-- AUTO:LATEST_SNAPSHOT:END -->
 
@@ -18,6 +18,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 | Datum      | VZP sk. 05       | Tabulek | Vstupních řádků | Otisk zdrojů | Výstupy                      |
 | ---------- | ---------------- | ------: | --------------: | ------------ | ---------------------------- |
+| 2027-01-01 | v1153 (+2/-3/~1) |      52 |     143,10 mil. | `805a3ac4`   | 35 grafů, 275 SHA256 souborů |
 | 2026-12-17 | v1152 (+7/-1/~1) |      52 |     143,10 mil. | `001f5dbe`   | 35 grafů, 275 SHA256 souborů |
 | 2026-12-17 | v1152 (+7/-1/~1) |      51 |     140,66 mil. | `215d1961`   | 30 grafů, 270 SHA256 souborů |
 | 2026-12-17 | v1152 (+7/-1/~1) |      50 |     139,31 mil. | `08c1ecdb`   | 30 grafů, 265 SHA256 souborů |

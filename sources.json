@@ -312,7 +312,7 @@
       "cadence": "měsíčně (k 1. dni v měsíci)",
       "fetchPolicy": "monthly",
       "indexUrl": "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky",
-      "url": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx",
+      "url": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx",
       "t1dFilter": "úhradová skupina 05 (prostředky pro diabetiky: senzory, pumpy, vysílače, sety, proužky, jehly)"
     },
     {
@@ -324,8 +324,20 @@
       "cadence": "měsíčně (předchozí platná verze z archivu VZP)",
       "fetchPolicy": "monthly",
       "archiveIndexUrl": "https://www.vzp.cz/poskytovatele/ciselniky/zdravotnicke-prostredky/archiv",
-      "url": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1151p.xlsx",
+      "url": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx",
       "t1dFilter": "úhradová skupina 05 (referenční snímek pro měsíční diff VZP)"
+    },
+    {
+      "id": "vzp-pzt-2026",
+      "name": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152)",
+      "publisher": "Všeobecná zdravotní pojišťovna ČR (VZP ČR)",
+      "license": "Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.)",
+      "format": "xlsx",
+      "cadence": "roční historický referenční snímek (2026)",
+      "fetchPolicy": "immutable",
+      "sha256": "f77958f2a41f40764d8b3457934a51a4f47e9d438517fd07fda5bf5b59de6ecd",
+      "url": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx",
+      "t1dFilter": "úhradová skupina 05 (historický překlad vyřazených kódů v datech ÚZIS 2026)"
     },
     {
       "id": "vzp-pzt-2025",

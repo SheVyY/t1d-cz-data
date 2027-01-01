@@ -1,12 +1,12 @@
 region_code,region_name,district_code,district_name,total_sites,adult_diabetology_sites,paediatric_diabetology_sites,both_diabetology_sites,has_registered_paediatric_specialty
-CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,157,157,4,4,true
+CZ010,Hlavní město Praha,CZ0100,Hlavní město Praha,159,159,4,4,true
 CZ020,Středočeský kraj,CZ0201,Benešov,8,8,0,0,false
 CZ020,Středočeský kraj,CZ0202,Beroun,5,4,1,0,true
 CZ020,Středočeský kraj,CZ0203,Kladno,14,14,0,0,false
 CZ020,Středočeský kraj,CZ0204,Kolín,4,4,0,0,false
 CZ020,Středočeský kraj,CZ0205,Kutná Hora,4,4,0,0,false
 CZ020,Středočeský kraj,CZ0206,Mělník,12,12,0,0,false
-CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,8,6,2,0,true
+CZ020,Středočeský kraj,CZ0207,Mladá Boleslav,9,7,2,0,true
 CZ020,Středočeský kraj,CZ0208,Nymburk,6,6,0,0,false
 CZ020,Středočeský kraj,CZ0209,Praha-východ,8,8,0,0,false
 CZ020,Středočeský kraj,CZ020A,Praha-západ,8,8,0,0,false
@@ -14,12 +14,12 @@ CZ020,Středočeský kraj,CZ020B,Příbram,8,8,0,0,false
 CZ020,Středočeský kraj,CZ020C,Rakovník,4,4,0,0,false
 CZ031,Jihočeský kraj,CZ0311,České Budějovice,11,11,0,0,false
 CZ031,Jihočeský kraj,CZ0312,Český Krumlov,3,3,0,0,false
-CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,6,6,0,0,false
+CZ031,Jihočeský kraj,CZ0313,Jindřichův Hradec,5,5,0,0,false
 CZ031,Jihočeský kraj,CZ0314,Písek,4,4,0,0,false
 CZ031,Jihočeský kraj,CZ0315,Prachatice,1,1,0,0,false
 CZ031,Jihočeský kraj,CZ0316,Strakonice,5,5,0,0,false
 CZ031,Jihočeský kraj,CZ0317,Tábor,5,5,0,0,false
-CZ032,Plzeňský kraj,CZ0321,Domažlice,4,4,0,0,false
+CZ032,Plzeňský kraj,CZ0321,Domažlice,3,3,0,0,false
 CZ032,Plzeňský kraj,CZ0322,Klatovy,3,3,0,0,false
 CZ032,Plzeňský kraj,CZ0323,Plzeň-město,16,16,1,1,true
 CZ032,Plzeňský kraj,CZ0324,Plzeň-jih,6,6,0,0,false
@@ -31,7 +31,7 @@ CZ041,Karlovarský kraj,CZ0412,Karlovy Vary,10,10,0,0,false
 CZ041,Karlovarský kraj,CZ0413,Sokolov,5,5,0,0,false
 CZ042,Ústecký kraj,CZ0421,Děčín,10,10,0,0,false
 CZ042,Ústecký kraj,CZ0422,Chomutov,8,8,1,1,true
-CZ042,Ústecký kraj,CZ0423,Litoměřice,6,6,0,0,false
+CZ042,Ústecký kraj,CZ0423,Litoměřice,7,7,0,0,false
 CZ042,Ústecký kraj,CZ0424,Louny,6,6,0,0,false
 CZ042,Ústecký kraj,CZ0425,Most,8,8,0,0,false
 CZ042,Ústecký kraj,CZ0426,Teplice,10,10,0,0,false
@@ -55,7 +55,7 @@ CZ063,Kraj Vysočina,CZ0633,Pelhřimov,5,5,0,0,false
 CZ063,Kraj Vysočina,CZ0634,Třebíč,8,8,0,0,false
 CZ063,Kraj Vysočina,CZ0635,Žďár nad Sázavou,6,6,0,0,false
 CZ064,Jihomoravský kraj,CZ0641,Blansko,5,4,2,1,true
-CZ064,Jihomoravský kraj,CZ0642,Brno-město,32,32,1,1,true
+CZ064,Jihomoravský kraj,CZ0642,Brno-město,31,31,1,1,true
 CZ064,Jihomoravský kraj,CZ0643,Brno-venkov,10,10,0,0,false
 CZ064,Jihomoravský kraj,CZ0644,Břeclav,9,9,0,0,false
 CZ064,Jihomoravský kraj,CZ0645,Hodonín,11,11,0,0,false

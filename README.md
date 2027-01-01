@@ -9,7 +9,7 @@ Otevřený, reprodukovatelný přehled péče o **diabetes 1. typu (T1D)** v Če
 | **~35 000 osob**             | **98,6 %** _(2025)_                      | **52 tabulek · 35 grafů**      | **143,10 mil. vstupních řádků**            |
 | Přísná kohorta NDR: `34 294` | Hrazená pumpa: `55,7 %` (`n = 5 193`)    | CSV, Parquet, JSON, Excel, SVG | ÚZIS (16 sad z 5 registrů), ČSÚ, VZP, SÚKL |
 
-_Stav dat: prosinec 2026 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL · Data a grafy: [CC BY 4.0](./data/LICENSE.md) · Kód: [MIT](./LICENSE)_
+_Stav dat: leden 2027 · Automatická kontrola změn ÚZIS, ČSÚ, VZP a SÚKL · Data a grafy: [CC BY 4.0](./data/LICENSE.md) · Kód: [MIT](./LICENSE)_
 
 [Webový portál](https://data.sjednickou.cz/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [52 tabulek](./data/CATALOG.md) · [AI](#ai-asistenti) · [Metodika](./METHODOLOGY.md) · [Citace](#licence-a-citace)
 
@@ -40,7 +40,7 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 1. **Úhrady nejsou celá klinická realita:** chybí `HbA1c`, `TIR`, příspěvky z fondů prevence i recepty „hradí pacient“.
 2. **Diabetologický registr (`NR-18-01`) neodděluje typ 1 od typu 2:** pracuje se proto s lidmi léčenými **čistě inzulinem bez neinzulinových antidiabetik** (`ATC A10A` bez `A10B` vč. tablet a injekčních GLP-1 RA a bez `A10AE5*`). U dětí 0–19 let jde o těsný odhad T1D, u žen 20–39 let obsahuje část těhotenského diabetu (GDM) a od 40+ roste podíl T2D na inzulinu.
 3. **Dva pohledy na přechod do dospělosti (14–25 let):** průřez (2020–2024) srovnává různé ročníky, uzavřená kohorta (2018–2025) sleduje tytéž lidi v období rychlého rozmachu úhrad. Obojí má své zkreslení (registr neuvádí státní příslušnost ani důvody migrace), proto jsou uvedené vedle sebe.
-4. **Počet registrovaných pracovišť (814 celkem / 28 s dětskou diabetologií) není volná kapacita:** registr NRPZS vede část ze 48 dětských center [registru ČENDA](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (údaj z webu registru, bez data) pod obecnou pediatrií (0 v okrese neznamená chybějící péči).
+4. **Počet registrovaných pracovišť (815 celkem / 28 s dětskou diabetologií) není volná kapacita:** registr NRPZS vede část ze 48 dětských center [registru ČENDA](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (údaj z webu registru, bez data) pod obecnou pediatrií (0 v okrese neznamená chybějící péči).
 5. **Unikátní pacienty v tabulkách pomůcek, inzulinů, výkonů a odborností (`t1d-patients-by-specialty`) nikdy nesčítejte přes řádky** (jeden člověk během roku běžně změní senzor, kombinuje bazální a bolusový inzulin nebo navštíví více lékařských oborů). Naopak korunové úhrady v `t1d-devices-by-insurer` a `t1d-insulins-by-insurer` sčítat lze. Plná pravidla a ochrana malých skupin (`< 5`) jsou v [`METHODOLOGY.md`](./METHODOLOGY.md) a [`DATA_CARD.md`](./DATA_CARD.md).
 
 </details>
@@ -215,7 +215,7 @@ _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `docu
 | Pomůcky a léky                         | Počty lidí s `E10`, úhrady 7 pojišťoven, inzuliny a glukagon, výdej v lékárnách podle krajů                                                     |
 | Hospitalizace                          | Řada od roku 1994, ketoacidóza a komplikace, intenzivní péče, délka pobytu, těhotenské hospitalizace `O24`                                      |
 | Výkony a odbornosti                    | Vyšetření u diabetologa, laboratorní kódy, pacienti podle 30 odborností                                                                         |
-| Pracoviště                             | 814 registrovaných pracovišť (806 dospělých, 28 s dětskou diabetologií, 20 smíšených) a sítě ČDS (20 dospělých a 6 dětských center)             |
+| Pracoviště                             | 815 registrovaných pracovišť (807 dospělých, 28 s dětskou diabetologií, 20 smíšených) a sítě ČDS (20 dospělých a 6 dětských center)             |
 | Dojíždění za pomůckami                 | V roce 2025 bylo 40,3 % balení senzorů a 54,9 % pump předepsáno v jiném okrese, než kde pacient bydlí (podíl balení, ne lidí, všechny diagnózy) |
 | Úhrady VZP                             | Aktuální úhrady, doplatky a limity pomůcek skupiny 05 a měsíční historie změn                                                                   |
 
@@ -299,25 +299,25 @@ Autorská dokumentace, reporty, grafy a přidané klasifikace v `data/*` jsou po
 <details>
 <summary>Akademické citace (ČSN ISO 690, APA 7, Vancouver, BibTeX)</summary>
 
-- **ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Stav dat: prosinec 2026. 2026 [cit. RRRR-MM-DD]. Portál: https://data.sjednickou.cz/ (repozitář: https://github.com/SheVyY/t1d-cz-data). Zpracováno z otevřených dat ÚZIS ČR (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/38/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), ČSÚ (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT sk. 05) a SÚKL (eRecept výdej, DLP).
-- **APA 7:** Hozák, S. (2026). _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ (stav dat: prosinec 2026) [datová sada]. https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).
-- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Stav dat: prosinec 2026. 2026 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).
+- **ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Stav dat: leden 2027. 2027 [cit. RRRR-MM-DD]. Portál: https://data.sjednickou.cz/ (repozitář: https://github.com/SheVyY/t1d-cz-data). Zpracováno z otevřených dat ÚZIS ČR (NDR NR-18-01, NRHZS NR-04-82/80/79/77/78/68/46/40/38/30/09, NRHOSP NR-05-01, NRIP NR-23-01, NRPZS NR-01-06), ČSÚ (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT sk. 05) a SÚKL (eRecept výdej, DLP).
+- **APA 7:** Hozák, S. (2027). _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ (stav dat: leden 2027) [datová sada]. https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).
+- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Otevřená data o diabetu 1. typu v Česku [datová sada]. Stav dat: leden 2027. 2027 [cit. RRRR-MM-DD]. Dostupné z: https://data.sjednickou.cz/ (zpracováno z otevřených registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL; CC BY 4.0).
 
 _V odborné práci vždy uveďte také konkrétní primární sadu ÚZIS ČR, ČSÚ, VZP ČR nebo SÚKL včetně data změny z `data/processed/provenance.json`._
 
 ```bibtex
-@misc{hozak_t1d_cz_data_2026,
+@misc{hozak_t1d_cz_data_2027,
   author       = {Hozák, Sebastian},
   title        = {{t1d-cz-data}: Otevřená data o diabetu 1. typu v Česku},
-  year         = {2026},
+  year         = {2027},
   howpublished = {Datový portál: \url{https://data.sjednickou.cz/}, repozitář: \url{https://github.com/SheVyY/t1d-cz-data}},
-  note         = {Stav dat: prosinec 2026; zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-28, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
+  note         = {Stav dat: leden 2027; zpracováno z otevřených dat ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-28, NR-04-09, NR-05-01, NR-23-01, NR-01-06), ČSÚ (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT sk. 05) a SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 
 @dataset{hozak_t1d_cz_data_2026_biblatex,
   author       = {Hozák, Sebastian},
   title        = {t1d-cz-data: Otevřená data o diabetu 1. typu v Česku},
-  version      = {stav dat: prosinec 2026},
+  version      = {stav dat: leden 2027},
   date         = {2026},
   publisher    = {GitHub},
   url          = {https://data.sjednickou.cz/},

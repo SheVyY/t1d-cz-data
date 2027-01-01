@@ -1,4 +1,10 @@
 previous_version,current_version,effective_date,change_type,vzp_code,category,reimbursement_group,name,manufacturer_name,changed_field,before_value,after_value,reimbursement_czk,max_copay_czk,supplement,prescription_limit,approval_flag,pack_size,unit,quantity_limit,period_months,annual_uhs_limit_czk
+1152,1153,2027-01-01,added,5020383,pens_needles_lancets,05.03.05.02,Wellion Protect Pro 5mm,MedTrust (Wellion),record,,,190.4,0,"Jednorázové bezpečnostní jehly do pera, 100 ks",DIA,,100,ks,500,12,
+1152,1153,2027-01-01,added,5020384,pens_needles_lancets,05.03.05.02,Wellion Protect Pro 8 mm,MedTrust (Wellion),record,,,190.4,0,"Jednorázové bezpečnostní jehly do pera, 100 ks",DIA,,100,ks,500,12,
+1152,1153,2026-05-01,removed,5014448,cgm_sensor,05.02.04.02,SENZOR CT-202,POCTech,record,,,1012.04,0,PRO SYSTÉM KONTINUÁLNÍHO MONITORINGU GLYKÉMIE CT10,DIA,,1,ks,,,36433.84
+1152,1153,2020-12-01,removed,5012679,pump_consumables,05.03.05.07,MINIMED MIO 30,Medtronic,record,,,2434.78,0,"MIO 30, GREY, 13 MM, 23˝",DIA,,10,set,,,
+1152,1153,2020-12-01,removed,5012680,pump_consumables,05.03.05.07,MINIMED MIO 30,Medtronic,record,,,2434.78,0,"MIO 30, GREY, 13 MM, 43˝",DIA,,10,set,,,
+1152,1153,2027-01-01,changed,5003501,test_strips,05.02.02.01,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,name,TESTOVACÍ PROUŽKY - TD-4335,TESTOVACÍ PROUŽKY - TD-4302,292.32,0,"PROUŽKY DIAGNOSTICKÉ, PRO GLUKOMETR NEXT TD-4116, INZULÍNOVÝ REŽIM,2X25 PROUŽKŮ","DIA, INT, PRL",,50,ks,2500,12,
 1151,1152,2026-12-01,added,5020197,cgm_sensor,05.02.04.02,GS3-R CGM SENSOR KIT,Sibionics,record,,,1401.3,0,SYSTÉM PRO KONTINUÁLNÍ MĚŘENÍ GLUKÓZY - SENZOR 14 DENNÍ,DIA,,1,ks,,,36433.84
 1151,1152,2026-12-01,added,5020261,cgm_sensor,05.02.05.01,Instinct Sensor,Abbott,record,,,2214.8,0,Senzor pro kontinuální monitoraci glukózy,DIA,,1,ks,,,53144
 1151,1152,2026-12-01,added,5020093,pump_consumables,05.03.05.07,Infuzní sety myOrbit Soft 6 mm/60 cm,Ypsomed,record,,,3167.36,0,"SETY TEFLONOVÉ myOrbit Soft 6 MM/60 CM,10 KS/BAL",DIA,,10,set,,,

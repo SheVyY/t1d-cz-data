@@ -6,8 +6,8 @@
   "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (51 ze 52 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
   "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (51 of the 52 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
   "version": "1.0.0",
-  "created": "2026-12-17T14:55:39.000Z",
-  "snapshot_date": "2026-12-17",
+  "created": "2027-01-01T06:06:20.000Z",
+  "snapshot_date": "2027-01-01",
   "homepage": "https://data.sjednickou.cz",
   "contributors": [
     {
@@ -132,11 +132,11 @@
     },
     {
       "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
-      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
     },
     {
       "title": "VZP ČR: Předchozí měsíční verze Úhradového katalogu ZP (skupina 05, pro měsíční diff) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
-      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1151p.xlsx"
+      "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
     },
     {
       "title": "VZP ČR: Historický Úhradový katalog ZP (1. 1. 2025, v1116) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
@@ -192,9 +192,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 109377,
-      "rowCount": 465,
-      "hash": "sha256:7a620e892a025cfe76595f8639aad7bb632096232057eb05b09c8c914d75e7f8",
+      "bytes": 109257,
+      "rowCount": 464,
+      "hash": "sha256:ce7a7169b60d3acc7efb25694d4987fceddc3406aa0966467c093077383333c8",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -205,7 +205,7 @@
       "sources": [
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
-          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
         }
       ],
       "distributions": [
@@ -214,16 +214,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/vzp-diabetes-devices.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/vzp-diabetes-devices.parquet",
-          "bytes": 31681,
-          "hash": "sha256:6c68b5107cc564b24abe0f0dddb0ed11480e5046ee4211689c93c8391d75f8f5"
+          "bytes": 31592,
+          "hash": "sha256:b1a6147d485d62b10c4c413134f402708460950d134fe747743ee57de7d2d657"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/vzp-diabetes-devices.json",
           "url": "https://data.sjednickou.cz/data/processed/vzp-diabetes-devices.json",
-          "bytes": 434694,
-          "hash": "sha256:9c2f3b10f05fb38bd4a95fb2e0247dc41866d8c2c5ee1ccdcf67e50e005837bb"
+          "bytes": 433850,
+          "hash": "sha256:ea9d3c929585cf7f8f5c9b410a1cfc64b118154d158471f6afee965484005827"
         }
       ],
       "schema": {
@@ -416,9 +416,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 5207,
-      "rowCount": 24,
-      "hash": "sha256:a1de069ac9ba206b7a923cac5bfdd16cc5320752533d4931a882b99f059c5d43",
+      "bytes": 6386,
+      "rowCount": 30,
+      "hash": "sha256:8045c23c3110654275c2d10182a9bfe591f08fcfdcaa5036f81a262fbf9dd688",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -429,11 +429,11 @@
       "sources": [
         {
           "title": "VZP ČR: Předchozí měsíční verze Úhradového katalogu ZP (skupina 05, pro měsíční diff) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
-          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1151p.xlsx"
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
-          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
         }
       ],
       "distributions": [
@@ -442,16 +442,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/vzp-reimbursement-changelog.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/vzp-reimbursement-changelog.parquet",
-          "bytes": 6085,
-          "hash": "sha256:34eb4242c6bc83e1ffaadd4fc08345c1f438debe7e3a15e737c32ac512a554d0"
+          "bytes": 6676,
+          "hash": "sha256:561768e0a1c23dc9648e32aa3b81194a92710691ffcd723e9a0b84ac39e0f450"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/vzp-reimbursement-changelog.json",
           "url": "https://data.sjednickou.cz/data/processed/vzp-reimbursement-changelog.json",
-          "bytes": 19841,
-          "hash": "sha256:ea891357fbbdb0422dd857441e914a3968b51d85f34f94e4c7f9a5a89fae65d3"
+          "bytes": 24641,
+          "hash": "sha256:5116c6dc6c1eab5a0a3f9298ff7ee3edba89f3d9cf6fd6cd6cac1291d265bf28"
         }
       ],
       "schema": {
@@ -633,9 +633,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1143435,
+      "bytes": 1143560,
       "rowCount": 10935,
-      "hash": "sha256:1aa86ab3f0c0db06c50452451c98b3c895cec110fe4cad2b474304a70fc6c7f3",
+      "hash": "sha256:0d779ee59e6856bc515382beb7a5a592d5b06a43e0a8b81e8e2e0a830e32aaea",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -654,6 +654,10 @@
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
@@ -671,16 +675,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-devices-e10.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-e10.parquet",
-          "bytes": 107181,
-          "hash": "sha256:622100698398e0c75dd890684deea4980f6d24899e1bc87353075f9aff3e5575"
+          "bytes": 107342,
+          "hash": "sha256:22c886524b4e5dc31f998031542a8adb2575d034e3d80d49d52158efbfbc40b6"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-devices-e10.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-e10.json",
-          "bytes": 4049494,
-          "hash": "sha256:d98ffc1c1d1eaf3045896a51d1a2daffb0eded8029158c30cb0431eacee8b14d"
+          "bytes": 4049619,
+          "hash": "sha256:e99c7e7376194bb42f00fb9632d2ef95a8a34da6a7cbc635e86100263a720902"
         }
       ],
       "schema": {
@@ -804,9 +808,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 837972,
+      "bytes": 838143,
       "rowCount": 7605,
-      "hash": "sha256:4aaaf5f47db5a6283b62a218a5e92e2d9946086d9f950b485b9245740b64b967",
+      "hash": "sha256:dcf2b54894d8241b4073e2fc9fdaaedc0278b7134d9fdb7c33c562e256ad8f18",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -825,6 +829,10 @@
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
@@ -842,16 +850,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-devices-quarterly.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-quarterly.parquet",
-          "bytes": 33500,
-          "hash": "sha256:c3be99bd9b284ab88920e89434c3a775aba174d092c8ba89783def6d69f27c4b"
+          "bytes": 33603,
+          "hash": "sha256:130c8e38b375982b3e22f0b23c25ad8bf3c8ee0bd6e3f9eeeee78a4aeb495dc4"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-devices-quarterly.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-quarterly.json",
-          "bytes": 2852713,
-          "hash": "sha256:c88b116dc9338a0a1e8b46e46f623185592355105ad413e2eb91434c31dff441"
+          "bytes": 2852884,
+          "hash": "sha256:d7a1f3618facec49e504330880c7acc4a76e775d8f9763a9d0733a8256a1bcde"
         }
       ],
       "schema": {
@@ -975,9 +983,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 791008,
+      "bytes": 791068,
       "rowCount": 7137,
-      "hash": "sha256:e580565c395ae59b1caa964babd4f263ff13cf0c884cbdadf50af0f40e5b498a",
+      "hash": "sha256:477a2642839071df4a0f127575e5072ade598cdef6ec563cc24a2ab956992f7d",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -996,6 +1004,10 @@
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
@@ -1013,16 +1025,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-devices-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-age.parquet",
-          "bytes": 43304,
-          "hash": "sha256:e58e50a0b6275db9950a38f910fb3299f642e6f77a3b062775fe6691642a0914"
+          "bytes": 43408,
+          "hash": "sha256:a8a89e34ce93c2aa75072833284c8ff744062285c8ba4291c401186e55d35ff2"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-devices-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-by-age.json",
-          "bytes": 2710822,
-          "hash": "sha256:2cdec69ca11c1c3610d2a84e859dd0392417437b2033862bc0de958fa5284632"
+          "bytes": 2710882,
+          "hash": "sha256:30e22fd0963b01c57a10b00ff70b094399d7b4d91d527ffa26088fd0e8674348"
         }
       ],
       "schema": {
@@ -1162,6 +1174,10 @@
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
@@ -1187,8 +1203,8 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-devices-by-insurer.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-by-insurer.parquet",
-          "bytes": 8196,
-          "hash": "sha256:711013c30158ebe72b846780abd53120a990b0216b7ff91865f80d72b7d4c6ce"
+          "bytes": 8275,
+          "hash": "sha256:7544238896016fbb00a6f4bc9e18bf28342a5ea4985e851cedfe64b5c81ce380"
         },
         {
           "format": "json",
@@ -1196,7 +1212,7 @@
           "path": "processed/t1d-devices-by-insurer.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-by-insurer.json",
           "bytes": 91507,
-          "hash": "sha256:61efd6c6030de57deba803aa1272d66b65ed515fd560014f39cf295d29e3cb78"
+          "hash": "sha256:07208e10d613078d6a97613c46a10f6de5e59896ce5970de1ca0795f5796c69c"
         }
       ],
       "schema": {
@@ -1308,8 +1324,8 @@
       "path": "processed/t1d-devices-monthly.csv",
       "title": "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
       "title_en": "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)",
-      "description": "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (zejména lednový vrchol po obnovení ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně osoboměsíců s < 5 SDC). Dvě zřetelně oddělené řady (nikdy je nesčítejte dohromady): (1) source_scope = all_diagnoses_nr0430 pochází z ÚZIS NR-04-30 (2021–2025, všech 7 pojišťoven, všechny diagnózy sk. 05; roční součet měsíců přesně odpovídá t1d-devices-by-insurer; sloupec person_months je null); (2) source_scope = e10_nr0468 pochází z ÚZIS NR-04-68 (2025–2026, explicitní diagnóza E10 na dokladu či položce, 4 kategorie pump a CGM; person_months je součet pojištěnců v měsíci napříč kódy a pracovišti, nikoliv unikátní osoby za rok). OCHRANA SOUKROMÍ: u e10_nr0468 skrývá měsíce s < 5 pojištěnci u jednoho kódu nebo < 3 předepisujícími poskytovateli (IČO) i doplňkově v roční řadě proti dopočtu z t1d-device-prescribing-by-site-type.",
-      "description_en": "Monthly time series of Group 05 diabetes device packages and CZK reimbursements capturing seasonal patterns (January peaks after annual UHS cap resets and late-year declines) and legislative breaks (Act No. 288/2025 Sb.). Combines two separate series that must never be summed together: nationwide all-diagnosis claims across all 7 insurers from UZIS CR NR-04-30 (2021 to 2025) and explicit ICD-10 E10 pump and CGM claims from UZIS CR NR-04-68 (2025 to 2026) with < 5 patients / < 3 prescribing providers SDC.",
+      "description": "Měsíční časová řada objemu vykázaných balení a úhrad zdravotních pojišťoven v Kč (uhrada_ZP) pro pomůcky sk. 05 zachycující sezónnost (od roku 2023 zejména lednový vrchol po obnovení ročních limitů ÚHS a propad v listopadu a prosinci po jejich vyčerpání) a legislativní zlomy (např. zákon č. 288/2025 Sb. od ledna 2026). Kombinuje celostátní řadu všech 7 pojišťoven napříč diagnózami (source_scope = all_diagnoses_nr0430, 2021–2025) a řadu s explicitní diagnózou E10 pro pumpy a CGM (source_scope = e10_nr0468, 2025–2026, včetně osoboměsíců s < 5 SDC). Dvě zřetelně oddělené řady (nikdy je nesčítejte dohromady): (1) source_scope = all_diagnoses_nr0430 pochází z ÚZIS NR-04-30 (2021–2025, všech 7 pojišťoven, všechny diagnózy sk. 05; roční součet měsíců přesně odpovídá t1d-devices-by-insurer; sloupec person_months je null); (2) source_scope = e10_nr0468 pochází z ÚZIS NR-04-68 (2025–2026, explicitní diagnóza E10 na dokladu či položce, 4 kategorie pump a CGM; person_months je součet pojištěnců v měsíci napříč kódy a pracovišti, nikoliv unikátní osoby za rok). OCHRANA SOUKROMÍ: u e10_nr0468 skrývá měsíce s < 5 pojištěnci u jednoho kódu nebo < 3 předepisujícími poskytovateli (IČO) i doplňkově v roční řadě proti dopočtu z t1d-device-prescribing-by-site-type.",
+      "description_en": "Monthly time series of Group 05 diabetes device packages and CZK reimbursements capturing seasonal patterns (since 2023 January peaks after annual UHS cap resets and late-year declines) and legislative breaks (Act No. 288/2025 Sb.). Combines two separate series that must never be summed together: nationwide all-diagnosis claims across all 7 insurers from UZIS CR NR-04-30 (2021 to 2025) and explicit ICD-10 E10 pump and CGM claims from UZIS CR NR-04-68 (2025 to 2026) with < 5 patients / < 3 prescribing providers SDC.",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -1334,6 +1350,10 @@
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
@@ -1359,8 +1379,8 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-devices-monthly.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-devices-monthly.parquet",
-          "bytes": 11200,
-          "hash": "sha256:17d98ac3e271ebd4d238b03606660157509bf80941a52c3a6e56229aee8318b4"
+          "bytes": 11279,
+          "hash": "sha256:44ca3ca5e53a9df57592208f27f4a5d107aa0666a83cd58032c8360c01d134bf"
         },
         {
           "format": "json",
@@ -1368,7 +1388,7 @@
           "path": "processed/t1d-devices-monthly.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-devices-monthly.json",
           "bytes": 180789,
-          "hash": "sha256:96ea65b56acacd0df4d7ad10eb9aaa4543617710cf5cd1bb6e674b3cbf80759e"
+          "hash": "sha256:8cf96529b1e26c40f82856eedf35c45354ec9d6c2b5f881b9332f8a569b69a2c"
         }
       ],
       "schema": {
@@ -1504,7 +1524,7 @@
           "path": "parquet/t1d-insulins-e10.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-e10.parquet",
           "bytes": 9064,
-          "hash": "sha256:3d8440d9e2699d341e68f6e8446b4cc4304785d751c5e047780fd40c416724b2"
+          "hash": "sha256:3182740cb06814d3830a29b34e6eab893ab572ff315ac74c0dfb758b83956f9f"
         },
         {
           "format": "json",
@@ -1512,7 +1532,7 @@
           "path": "processed/t1d-insulins-e10.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-e10.json",
           "bytes": 344471,
-          "hash": "sha256:c6a5d1f233b7ba6b305861fac983ebf0dcc35d2798d66d39ba3418c7d2bf6450"
+          "hash": "sha256:be32b363ebdeb79a2d2602358f871ea4a0c3d4697791a6a89453f7c954630f5e"
         }
       ],
       "schema": {
@@ -1667,7 +1687,7 @@
           "path": "parquet/t1d-insulins-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-by-age.parquet",
           "bytes": 4621,
-          "hash": "sha256:b59646d246a8bc6a99f7192043b152bcda657a906059e647e74a633000b63789"
+          "hash": "sha256:456be9a458f3d4048a27bac34c110bac1852d84828ae72f2e1c7762b7060bd32"
         },
         {
           "format": "json",
@@ -1675,7 +1695,7 @@
           "path": "processed/t1d-insulins-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-age.json",
           "bytes": 125011,
-          "hash": "sha256:100dfdf576d1ab12a3fbc4f4064fe289700ad16ebd455ea2bdf6ca4a4a1bc56e"
+          "hash": "sha256:6e0f012ad0070b8ba69fd5c2d8e69590741e843e2de2e6a37efa7e5afa5af0b2"
         }
       ],
       "schema": {
@@ -1810,7 +1830,7 @@
           "path": "parquet/t1d-insulins-products-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-products-by-age.parquet",
           "bytes": 9858,
-          "hash": "sha256:6bea74dc08bb00242d770d030e7661ca1ec75a875137ccea9e3c4c8725f2eeb4"
+          "hash": "sha256:28c14f6962a54dc0d67164beae71f8d02209cd1f1d9ae337c1514cde3e50c559"
         },
         {
           "format": "json",
@@ -1818,7 +1838,7 @@
           "path": "processed/t1d-insulins-products-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-products-by-age.json",
           "bytes": 384441,
-          "hash": "sha256:b2a596a803a8ad1934d50b1e47241008bb99f82103e02b332392c6b3dc10c360"
+          "hash": "sha256:b9a055f10245849244f23576f329ec52047eb97560c9e91c1fec2ba81297e47c"
         }
       ],
       "schema": {
@@ -1936,9 +1956,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 689,
+      "bytes": 686,
       "rowCount": 14,
-      "hash": "sha256:4a1154491e52bf87fcde8480ce8f59fb9fc7b1edce18791e6262ecb26d34cebe",
+      "hash": "sha256:930637fd43eced79f11a0f4ce8a02e334b688f08af6ba2a4c467e932fd63c49c",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -1962,16 +1982,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-clinics-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet",
-          "bytes": 2475,
-          "hash": "sha256:3245fb4f93c395985d86f618da08f7301d3e8ff8edbd543e420dd6f0f3619dad"
+          "bytes": 2470,
+          "hash": "sha256:1d088feeaeb3a1997856ab078372d19d0ca85f436c38aaba45231049bfb71d8b"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-clinics-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json",
-          "bytes": 3912,
-          "hash": "sha256:f7d6c6a7e9aaa11a8218c1605337aad1ea1e3d1bcec1d1f06ca7fe67147b2080"
+          "bytes": 3909,
+          "hash": "sha256:64c4c9a433a455a9b91145a2ded80df241767154e71797f0b79663ee104a000b"
         }
       ],
       "schema": {
@@ -2058,7 +2078,7 @@
       "encoding": "utf-8",
       "bytes": 4521,
       "rowCount": 77,
-      "hash": "sha256:e2d87fe4fa0fc9076540b5c8951396a8c75f201c8332d3256f78051ea21f142e",
+      "hash": "sha256:abb7f45a5ec3ba2e36d645ea076567610f914b758e6705de26d8388f9a75d9fe",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -2078,8 +2098,8 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-clinics-by-district.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-district.parquet",
-          "bytes": 4248,
-          "hash": "sha256:255942b9ad81607444cd9091203079f2dbdc22193822ef1326eb1b78c1f7d33b"
+          "bytes": 4240,
+          "hash": "sha256:40d4a453c32451f8b16f4a7e3b1bd3df4f0aa1db1fe1c06f9452a5098f5e9ce6"
         },
         {
           "format": "json",
@@ -2087,7 +2107,7 @@
           "path": "processed/t1d-clinics-by-district.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-district.json",
           "bytes": 26932,
-          "hash": "sha256:18cc8bffa9b533a6758b1b468d6bbec7bc69c1f9d41f48de313ba2eb837a1ea6"
+          "hash": "sha256:e5d812e0a9991dc84f54f8b757762fefc03670a15d2d01bc8b642b7128fcb6dc"
         }
       ],
       "schema": {
@@ -2206,9 +2226,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 108460,
-      "rowCount": 593,
-      "hash": "sha256:1d4a9726bd0650402d0534d2296696b0f4f3ce06ec5921acdd744c3c558873c0",
+      "bytes": 109448,
+      "rowCount": 598,
+      "hash": "sha256:eff089e06509e9618679f748c1dbaae1e99a12e3afbd68b0033bbdecffd39812",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -2228,16 +2248,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-clinics-sites.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-sites.parquet",
-          "bytes": 43812,
-          "hash": "sha256:e8051ce2d3387a5392fa0e527e8b012cfaaa08958e5f0a8e4b2711dcc7a0c5fe"
+          "bytes": 44141,
+          "hash": "sha256:35896e3d5df68b2b8b9ec8bae953526436706d750b4dc72d3b3bba3a22d771a1"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-clinics-sites.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-sites.json",
-          "bytes": 296662,
-          "hash": "sha256:6758940389fdbdf5c142354a243ccc18343d1dd27db9a7b8e04a954a813d2836"
+          "bytes": 299223,
+          "hash": "sha256:d09e0def1e5fb4880eed396be4f32fca3e47ffed8c83c948be2b8847349fb53e"
         }
       ],
       "schema": {
@@ -2426,7 +2446,7 @@
           "path": "parquet/t1d-insulins-by-insurer.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-insulins-by-insurer.parquet",
           "bytes": 6837,
-          "hash": "sha256:53b2070d1168645471de98413c700b81bd51250690b675dc78dc32ed560c6b10"
+          "hash": "sha256:068e7e8f9a08e215a6227c85b24c60bdc59564d356bd79652acc2a9eda1bb633"
         },
         {
           "format": "json",
@@ -2434,7 +2454,7 @@
           "path": "processed/t1d-insulins-by-insurer.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-insulins-by-insurer.json",
           "bytes": 61599,
-          "hash": "sha256:dcd9e68a60e11719093653fb35a2344fda20ae78a51d03136be3ce958fe49e97"
+          "hash": "sha256:9d6937921f16b4c647fd588b11a6c5ec819e00d77661449c85f670b179a566f9"
         }
       ],
       "schema": {
@@ -2565,7 +2585,7 @@
           "path": "parquet/t1d-ndr-trends.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-trends.parquet",
           "bytes": 4971,
-          "hash": "sha256:f2473a304d4abe34d1f880a5737b73794ce905513955a72207147f37d14fa301"
+          "hash": "sha256:2822404c11511ef7a059871d015a132ab8161aeba5172db4f43fe50c7c3808ea"
         },
         {
           "format": "json",
@@ -2573,7 +2593,7 @@
           "path": "processed/t1d-ndr-trends.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-trends.json",
           "bytes": 24869,
-          "hash": "sha256:070ab01c037a368effcaa674a142de8112fc06625f28346004997405cd488a40"
+          "hash": "sha256:e729465ecac4f81cf609aae771ecc307aee90af80d105996f38d7a3696509365"
         }
       ],
       "schema": {
@@ -2700,7 +2720,7 @@
           "path": "parquet/t1d-ndr-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region.parquet",
           "bytes": 35145,
-          "hash": "sha256:bf2a2518ac855c9f7edd5d976e4ba212dc422eeddae172a01dfb4a779d0e3217"
+          "hash": "sha256:2043abba6860c4afa77edae3d4fcba408a5fbd43b6f78559a71e57837106d23d"
         },
         {
           "format": "json",
@@ -2708,7 +2728,7 @@
           "path": "processed/t1d-ndr-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-region.json",
           "bytes": 460731,
-          "hash": "sha256:b4b12558afc489aa9ecf5490d80f268488b91d60286a8f3ac60433d5f31ce9a1"
+          "hash": "sha256:3326f418a0c6e4b2ffd7d440e419ae84c4de000e7ccd06fb9e4b43507f767e1f"
         }
       ],
       "schema": {
@@ -2884,7 +2904,7 @@
           "path": "parquet/t1d-ndr-transition.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition.parquet",
           "bytes": 3894,
-          "hash": "sha256:3df2c252fc6b7df898c9ff258dd4ef9651d65aae6a5d19650e17032e27a35352"
+          "hash": "sha256:b5bb72cc9610882bcaad57de2064e19f9654cea05f20c61cdb6a4cec155c75e4"
         },
         {
           "format": "json",
@@ -2892,7 +2912,7 @@
           "path": "processed/t1d-ndr-transition.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition.json",
           "bytes": 14366,
-          "hash": "sha256:4e108c8252d067aad45950e76fe9706e045180cec89f0d0e49e7d6309ea8c713"
+          "hash": "sha256:1931b7dda574266c8a8370175318a42c9369440636acab6c0573b3c976892dcd"
         }
       ],
       "schema": {
@@ -3043,7 +3063,7 @@
           "path": "parquet/t1d-ndr-transition-cohort.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-transition-cohort.parquet",
           "bytes": 4882,
-          "hash": "sha256:34a23b6dba9a2e90ee2653194538baa3e922ba664f632c72267846d61547e639"
+          "hash": "sha256:143871d4d6682aaf79b6ac81b0d7921ef79f1567e3776665e84784dee61fa72f"
         },
         {
           "format": "json",
@@ -3051,7 +3071,7 @@
           "path": "processed/t1d-ndr-transition-cohort.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-transition-cohort.json",
           "bytes": 22552,
-          "hash": "sha256:d94559b738e8957dd72138b7432dcc968d935229baa6d9468bb9cc1cd50d5958"
+          "hash": "sha256:69d2fa0d7e541a24563c08aae1eae3f72b6ac0624a2a2753a21ba478a83e1cb5"
         }
       ],
       "schema": {
@@ -3218,7 +3238,7 @@
           "path": "parquet/t1d-ndr-by-district.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-district.parquet",
           "bytes": 10503,
-          "hash": "sha256:c8415e3be9018e0ff5c3366ac800f20b3c3abc63b2ccc815679b1c6b6fc8b731"
+          "hash": "sha256:68fb80d95f71b0243cfee4ce0d70f3c7f0316cf74606dd8d490cb782d3cc3d0c"
         },
         {
           "format": "json",
@@ -3226,7 +3246,7 @@
           "path": "processed/t1d-ndr-by-district.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-district.json",
           "bytes": 78819,
-          "hash": "sha256:69c0e9193a45ec607d3e5ff15bce0d5dcaec53d665532f9a4d57e3249a4ef6d9"
+          "hash": "sha256:0e19deeaa04acef19b8c7d4977251e56f8f501f0dc4d4bfcdfddb3c2a0c971e5"
         }
       ],
       "schema": {
@@ -3410,7 +3430,7 @@
           "path": "parquet/t1d-ndr-age-sex-tech.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-age-sex-tech.parquet",
           "bytes": 10964,
-          "hash": "sha256:01d367024aced4423b1f86297a21ab8a00ac5aff3d577954449260c774bc7172"
+          "hash": "sha256:96587ca93d5f573d0f88a19aaed223869fc721006b2302ee237089fb32ce07c2"
         },
         {
           "format": "json",
@@ -3418,7 +3438,7 @@
           "path": "processed/t1d-ndr-age-sex-tech.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-age-sex-tech.json",
           "bytes": 64128,
-          "hash": "sha256:e280cfd8372e17825ed52d21caa90409ab59d5e5f8536651c1697e79ec3061ef"
+          "hash": "sha256:312fecc08de9b3de9fb2b7b43741b039b3dfc54dc7582cd731477604b1604a06"
         }
       ],
       "schema": {
@@ -3576,7 +3596,7 @@
           "path": "parquet/t1d-ndr-pediatric-age-bands.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-pediatric-age-bands.parquet",
           "bytes": 8138,
-          "hash": "sha256:1eb255be844ac1087717ba15efbf096dae21a6cce9c0ff49650c6745c10a2734"
+          "hash": "sha256:c7c9ec671d5771df4e478cf6c07b7898c4bbb3182830a17341febb4b26b29521"
         },
         {
           "format": "json",
@@ -3584,7 +3604,7 @@
           "path": "processed/t1d-ndr-pediatric-age-bands.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-pediatric-age-bands.json",
           "bytes": 53779,
-          "hash": "sha256:003c958f7fa7ce7d1550cc348dd9dbbb2fd0a6bd25f868313921efb76cee0509"
+          "hash": "sha256:c10333c4bc0af3aea99366a041f8ac9d6d2aaca887695c638bada810ee6a93f3"
         }
       ],
       "schema": {
@@ -3736,7 +3756,7 @@
           "path": "parquet/t1d-ndr-onset-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-by-age.parquet",
           "bytes": 3946,
-          "hash": "sha256:126b92dfddfd50a2dc9b8c2342f955359a2ed185a0771bba984a5ec7f4906f18"
+          "hash": "sha256:3fce0378a96db96f25baf54533ed1c3f84d4116023bc3df29fb35afcafe8e52b"
         },
         {
           "format": "json",
@@ -3744,7 +3764,7 @@
           "path": "processed/t1d-ndr-onset-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-by-age.json",
           "bytes": 14071,
-          "hash": "sha256:28f445313c239f3433ae9a011760d81748213e35c1e4a26ce6815eb0a787b818"
+          "hash": "sha256:6c0a02a699f9e5aeb7d05dfba007e709ee588d466b7fc572a0b924fc6180efa6"
         }
       ],
       "schema": {
@@ -3878,7 +3898,7 @@
           "path": "parquet/t1d-ndr-onset-adoption.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption.parquet",
           "bytes": 3959,
-          "hash": "sha256:244a7678be9739b49d175275b91a5902121402720e02417aebc7ba8e1650eeeb"
+          "hash": "sha256:06ce129b6e87ef4e880a3b9a13714a6066f17ae3aa261e241996234e89571674"
         },
         {
           "format": "json",
@@ -3886,7 +3906,7 @@
           "path": "processed/t1d-ndr-onset-adoption.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-adoption.json",
           "bytes": 6559,
-          "hash": "sha256:eeaa72b97041bb4de1743e0a44ee0b611d8755466c1907b68ae3bdf68a375b6e"
+          "hash": "sha256:4d825c8e1612de88f106b679bc0cda71145029c2621c5ddd3989ab88eb097187"
         }
       ],
       "schema": {
@@ -4040,7 +4060,7 @@
           "path": "parquet/t1d-ndr-onset-rates-by-age-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-rates-by-age-sex.parquet",
           "bytes": 16139,
-          "hash": "sha256:143ef813305741574f2ad46f38d899f2ff890900eddf435b651fc932dfa7d50c"
+          "hash": "sha256:e30baf090ee721f55faaec5e73fd0547a4b3e574daccce0f4fa3e28528ddb842"
         },
         {
           "format": "json",
@@ -4048,7 +4068,7 @@
           "path": "processed/t1d-ndr-onset-rates-by-age-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-rates-by-age-sex.json",
           "bytes": 152421,
-          "hash": "sha256:de1f4631a794612782bcc415cab3b3ffce20f07dc3746cda07cc70d64cfbe3fc"
+          "hash": "sha256:2dcb0e97f2f1e32ae902da9a4b4f954449d325ef06c381657dc37f71c9547f9e"
         }
       ],
       "schema": {
@@ -4191,7 +4211,7 @@
           "path": "parquet/t1d-ndr-adjunct-therapy.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-adjunct-therapy.parquet",
           "bytes": 5971,
-          "hash": "sha256:3e49675fddfe422d4c756f7fc903d0050fed59aeee9dad49141ba5a667770511"
+          "hash": "sha256:f831dc8b23d2c474b763e4e550e84e25d23bdaa567832712aa96147975ae9245"
         },
         {
           "format": "json",
@@ -4199,7 +4219,7 @@
           "path": "processed/t1d-ndr-adjunct-therapy.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-adjunct-therapy.json",
           "bytes": 22368,
-          "hash": "sha256:54870c04726a7a46cb6f7c59c4fae6b5bbcfb0d7134ccad4229d505345c6c775"
+          "hash": "sha256:01edbb8dcfd32c638f1860eb5241ae2db439055a62ec784c980af99ec15fd50e"
         }
       ],
       "schema": {
@@ -4339,7 +4359,7 @@
           "path": "parquet/t1d-ndr-mortality-smr.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-mortality-smr.parquet",
           "bytes": 7163,
-          "hash": "sha256:fc2448d3e1c6a8185c4bb4c945934254aa6a756c35fbf72ce5bee0ba3d797dc0"
+          "hash": "sha256:3bb208cc82239d70504cd1992d6a2e9dfc694fdef18f2850c295d8e0566c47ba"
         },
         {
           "format": "json",
@@ -4347,7 +4367,7 @@
           "path": "processed/t1d-ndr-mortality-smr.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-mortality-smr.json",
           "bytes": 40915,
-          "hash": "sha256:fde8d0018e4a4fb4d18696f51d4280c522ac09d281b697e7d5473ec307263448"
+          "hash": "sha256:828cff0aa638b15d89722bb7cf506a829e696050bdf4bd787f4f9dd8ba4a7e41"
         }
       ],
       "schema": {
@@ -4478,7 +4498,7 @@
           "path": "parquet/t1d-ndr-device-persistence.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-device-persistence.parquet",
           "bytes": 5664,
-          "hash": "sha256:6232da76781a7bde4e49639297491012f45ce0d47d87ab2fef4844b5a2404395"
+          "hash": "sha256:33f7f786803a9c08c90b11c82653804f811299fd50fbd015200c31839d7ea3ce"
         },
         {
           "format": "json",
@@ -4486,7 +4506,7 @@
           "path": "processed/t1d-ndr-device-persistence.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-device-persistence.json",
           "bytes": 39256,
-          "hash": "sha256:0bf5886d9951a397160d79a8aad0e2ce30a291e3e48bae1e7cc52301afb65d98"
+          "hash": "sha256:204417a48468360dc10d595ba9675e2aff6877945f026385810a24ab35fff65d"
         }
       ],
       "schema": {
@@ -4622,7 +4642,7 @@
           "path": "parquet/t1d-ndr-strict-insulin-only.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-strict-insulin-only.parquet",
           "bytes": 7937,
-          "hash": "sha256:65bd65af85918f5cf41bd2c5b7880811b99c04aab5d1240dc8b3b5ee253e21ce"
+          "hash": "sha256:09b5015eec3fde07bba8ed4cb959b7c2ab503a0a877d00e506f3e2ae7ae2c15a"
         },
         {
           "format": "json",
@@ -4630,7 +4650,7 @@
           "path": "processed/t1d-ndr-strict-insulin-only.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-strict-insulin-only.json",
           "bytes": 66589,
-          "hash": "sha256:2623a0c4a4426fb63a993445a301d865c5ac0e7b29b90e270fac506b5758859d"
+          "hash": "sha256:c633db8d7216454dfa9444976e5b5f955d08635dd7c530ac951e53ea38e87410"
         }
       ],
       "schema": {
@@ -4749,7 +4769,7 @@
           "path": "parquet/t1d-ndr-trends-by-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-trends-by-sex.parquet",
           "bytes": 10536,
-          "hash": "sha256:34f8bcbe50940b877107acf46a783f50404c4b69684a0a34c71193e2ee779e8f"
+          "hash": "sha256:01fb854e876a07982190dead5d1c8ab8eaa06412db2dff994c460f877feef8fc"
         },
         {
           "format": "json",
@@ -4757,7 +4777,7 @@
           "path": "processed/t1d-ndr-trends-by-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-trends-by-sex.json",
           "bytes": 86965,
-          "hash": "sha256:ac33c13635af67aa1bde3f1646348aa01b4c065c5b4901010b2ac861b4af2d08"
+          "hash": "sha256:3b30784ae8b75058cac425bca4f01be9b74f21d32a8d009bf294ac667c181519"
         }
       ],
       "schema": {
@@ -4912,7 +4932,7 @@
           "path": "parquet/t1d-ndr-by-region-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-by-region-sex.parquet",
           "bytes": 90623,
-          "hash": "sha256:d916b3c0f028e8347adea8ce9f38583614bc0509b140c55eddf0d331f84f7708"
+          "hash": "sha256:4eea1295ba86eb5f572a883b596ae0a43849e3f68f2ce4410dac900cfb114fba"
         },
         {
           "format": "json",
@@ -4920,7 +4940,7 @@
           "path": "processed/t1d-ndr-by-region-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-by-region-sex.json",
           "bytes": 1442774,
-          "hash": "sha256:dd4cddc268740de99732607ac3580732bc8bccd5e1274fc5fb32dd39cd6fa8d9"
+          "hash": "sha256:fa43e3c7ec062cb783adac224e3c7f3c71b875d41194790c6b614bcf77635ecb"
         }
       ],
       "schema": {
@@ -5108,7 +5128,7 @@
           "path": "parquet/t1d-ndr-onset-adoption-by-sex.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-ndr-onset-adoption-by-sex.parquet",
           "bytes": 5362,
-          "hash": "sha256:ddd8e7d1b91db9834ec20b9f4510241ae810f4dba781e113a25c5469932950b5"
+          "hash": "sha256:2c57f49ce7fcffbb1d38971bf35c3abd6dcdefd981aa7a461686c3468031257d"
         },
         {
           "format": "json",
@@ -5116,7 +5136,7 @@
           "path": "processed/t1d-ndr-onset-adoption-by-sex.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-ndr-onset-adoption-by-sex.json",
           "bytes": 19629,
-          "hash": "sha256:c374b92c1a014fa52626e275d36e2a45c4a7184064464160839eb049ae26b6ab"
+          "hash": "sha256:db54f1665ca0b61c6de9feaee8f71b8ab9fac562cf84d3bf583160494e144eb9"
         }
       ],
       "schema": {
@@ -5289,7 +5309,7 @@
           "path": "parquet/t1d-hospitalizations-e10.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10.parquet",
           "bytes": 3777,
-          "hash": "sha256:afc4c030f9d179a907bdb24a0a27b8de123b75e9c248c7c12fe9946a0b1cea55"
+          "hash": "sha256:9bef6c71a890be3c99bdf01259d3aecccc9d779648ea62f5154670bfb381b23b"
         },
         {
           "format": "json",
@@ -5297,7 +5317,7 @@
           "path": "processed/t1d-hospitalizations-e10.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10.json",
           "bytes": 12381,
-          "hash": "sha256:a0efbd315b0b10c5178f755a3ae14b87ec7328b041a13ff31916ddd1cc0af9e5"
+          "hash": "sha256:d81117fe0ed244df0fe5a91f6d832f36a494c16b87f2b877d30175f61520df49"
         }
       ],
       "schema": {
@@ -5447,7 +5467,7 @@
           "path": "parquet/t1d-hospitalizations-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-region.parquet",
           "bytes": 6715,
-          "hash": "sha256:2f68f64d9d9504a3bc196d94f9e5745f4ae809381da8a540aa039d48d9d84b37"
+          "hash": "sha256:aeec039a71df341da24c150fa72bb6b97e0aa290232441a905959949ec17b21e"
         },
         {
           "format": "json",
@@ -5455,7 +5475,7 @@
           "path": "processed/t1d-hospitalizations-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-region.json",
           "bytes": 63918,
-          "hash": "sha256:34217a4ed3279434a3783a866a061e07900d5be2ad6df5adf391850d42baa66e"
+          "hash": "sha256:25906439a80dcafc3712ea90415d0b87de1795fc9474e208959fda6090ed673c"
         }
       ],
       "schema": {
@@ -5583,7 +5603,7 @@
           "path": "parquet/t1d-hospitalizations-by-age.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-by-age.parquet",
           "bytes": 5201,
-          "hash": "sha256:f3c84ed04488b23d17051d1a8e729fa910bb85bfbd4f6cd71145a12a9ce97a6c"
+          "hash": "sha256:a0bdf65f4cbb10d3815fe20db5c46b7c3c76c397fe4aa5611a00ac610a0fb525"
         },
         {
           "format": "json",
@@ -5591,7 +5611,7 @@
           "path": "processed/t1d-hospitalizations-by-age.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-by-age.json",
           "bytes": 39171,
-          "hash": "sha256:fcb3881cf1eeb091cbf11b82942bb772fbe793f20e02a292444021d8ad998a04"
+          "hash": "sha256:928ab798c94c62fd4516db1251479b62c8acd60cb1c1b993bad0aab44fb6cef2"
         }
       ],
       "schema": {
@@ -5710,7 +5730,7 @@
           "path": "parquet/t1d-hospitalizations-e10-subcodes.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-e10-subcodes.parquet",
           "bytes": 8515,
-          "hash": "sha256:94f0af1250833b589d8949fd239490db21f86837f634f59988e6065de1d58d00"
+          "hash": "sha256:717bac7eeb572cfed239f1400364db350a7b4cfbfe9e7b3b29e99ba11e40495d"
         },
         {
           "format": "json",
@@ -5718,7 +5738,7 @@
           "path": "processed/t1d-hospitalizations-e10-subcodes.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-e10-subcodes.json",
           "bytes": 76818,
-          "hash": "sha256:f37ea9fa2026c24d9bb2851f238edcfe1d673091d691c0c57b03709a36bf7020"
+          "hash": "sha256:1b6c8406c62a1b787d8c7bc9626c7cdcecf4dafb50cccf097088b68ac6781e09"
         }
       ],
       "schema": {
@@ -5866,7 +5886,7 @@
           "path": "parquet/t1d-hospitalizations-intensive-care.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-intensive-care.parquet",
           "bytes": 4494,
-          "hash": "sha256:e55ec7036add262410db186c34a7cf6dbc8de0e07e548619a16a2cdf770b778a"
+          "hash": "sha256:3e940052accf06e76cfceca19ff840c56d8696ae661ef23cc85945ffa4dc8036"
         },
         {
           "format": "json",
@@ -5874,7 +5894,7 @@
           "path": "processed/t1d-hospitalizations-intensive-care.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-intensive-care.json",
           "bytes": 9972,
-          "hash": "sha256:71cbb65e415100fefcf69ca9363e9f99b9001ada9bbc41ec18fdeae960d466bd"
+          "hash": "sha256:5e1a4ae426b29c77d8dc327a43931f8335cc35ec6116ab0c0b33ffcc05ad25eb"
         }
       ],
       "schema": {
@@ -6024,7 +6044,7 @@
           "path": "parquet/t1d-hospitalizations-length-of-stay.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-length-of-stay.parquet",
           "bytes": 6442,
-          "hash": "sha256:5f9d7cea8f54c6a0a4bfba55674ee9cfee3d0ea0ea1e9c7c9860c1c9b6732dbc"
+          "hash": "sha256:922a8bbaa230f3d59c203a7f329b4df98303e0da91562c75f6aed93fe27ec37b"
         },
         {
           "format": "json",
@@ -6032,7 +6052,7 @@
           "path": "processed/t1d-hospitalizations-length-of-stay.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-length-of-stay.json",
           "bytes": 30771,
-          "hash": "sha256:ee127b04480561c4b927559774feb2a0fd78057ee3db87904955f1bc6eb7a050"
+          "hash": "sha256:d9259500a874e33622893711921143438eb10d533c832047a16eea21ad5bb9b8"
         }
       ],
       "schema": {
@@ -6195,7 +6215,7 @@
           "path": "parquet/t1d-hospitalizations-commuting-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-hospitalizations-commuting-by-region.parquet",
           "bytes": 7505,
-          "hash": "sha256:a78783c995ae4b30cda55c0c1fdb48f55f4e36b71cd94e394603ef118cf24290"
+          "hash": "sha256:59014286c661eb6cbde1f6e1ee8f2dde3109caa494e3c8ae79eef7c56e239423"
         },
         {
           "format": "json",
@@ -6203,7 +6223,7 @@
           "path": "processed/t1d-hospitalizations-commuting-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-hospitalizations-commuting-by-region.json",
           "bytes": 59451,
-          "hash": "sha256:2368a74e74f44ddb9cdcb621b939e84410edbc2657a903ed52152a5ffdf78695"
+          "hash": "sha256:e415617e1427ab417a7cf87996a2312e724547c87f457c06937107c597899e0e"
         }
       ],
       "schema": {
@@ -6349,7 +6369,7 @@
           "path": "parquet/t1d-pregnancy-hospitalizations-o24.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-pregnancy-hospitalizations-o24.parquet",
           "bytes": 4171,
-          "hash": "sha256:e6d38eab21cc9765583ada6accb837118cae10885d96fd0e36fc0a6cc6eb1675"
+          "hash": "sha256:1ee3e3e57dacbf63d6a235d40dbfb85d14bae0ea0ad92c5e33e6e3a5811991ff"
         },
         {
           "format": "json",
@@ -6357,7 +6377,7 @@
           "path": "processed/t1d-pregnancy-hospitalizations-o24.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-pregnancy-hospitalizations-o24.json",
           "bytes": 42397,
-          "hash": "sha256:cabbb49b714a3fedd685aac31c0ddc9480ea6473f20e4fbb5db384e87f2567c7"
+          "hash": "sha256:238a718bc159b561b7e173830f2de581ea0c0f8e8ff2d30b98927d29f99a5c78"
         }
       ],
       "schema": {
@@ -6487,7 +6507,7 @@
           "path": "parquet/t1d-procedures-e10.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-procedures-e10.parquet",
           "bytes": 8897,
-          "hash": "sha256:b6881307eb3d74c4c56a8c3d3ef4f6146241e17e368d96effb68ea657841d848"
+          "hash": "sha256:d88ab88293d8a8777e036fa49feffd691da27c35a683b8750f7c4e0b2e09e5f6"
         },
         {
           "format": "json",
@@ -6495,7 +6515,7 @@
           "path": "processed/t1d-procedures-e10.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-procedures-e10.json",
           "bytes": 79484,
-          "hash": "sha256:5425d3e9789666b481c46bc8c574552b3dfed64d3844934223a525d52d65c0a9"
+          "hash": "sha256:2791de5fbfb4a41b83afde51f0296f6422e116224a72522afb7773eb521312d8"
         }
       ],
       "schema": {
@@ -6623,7 +6643,7 @@
           "path": "parquet/t1d-diabetes-types-overview.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-diabetes-types-overview.parquet",
           "bytes": 4083,
-          "hash": "sha256:dddf308358d9687c3f97fb25462f2b4ed36bd43c0bdbb172095ac115c3f97065"
+          "hash": "sha256:e0bb395d1dacdbd2fcfe7bd2742c2453f6b8ef35626ac1ee67fa3bc34dcd5443"
         },
         {
           "format": "json",
@@ -6631,7 +6651,7 @@
           "path": "processed/t1d-diabetes-types-overview.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-diabetes-types-overview.json",
           "bytes": 17029,
-          "hash": "sha256:f6b8127ac32a8c7db972203323bcdbf435b312ed0f9a40ac7545da2f8ebdf4be"
+          "hash": "sha256:dc982ecf31eb591ceb8b51f0a40eeb09c3ebc8d760871f79c0322252e23009f5"
         }
       ],
       "schema": {
@@ -6735,9 +6755,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 29971,
+      "bytes": 29970,
       "rowCount": 224,
-      "hash": "sha256:f0ffa0a671ba95f89ecc93a587ab957daa40a96e5fa93281ce12d2f53d2f593c",
+      "hash": "sha256:7a2cb421a90bfa5be89ba60cbaae4e9bf63a3446836aceec06be17459d05617f",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -6769,16 +6789,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-regional-rates-esp2013.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-regional-rates-esp2013.parquet",
-          "bytes": 20716,
-          "hash": "sha256:f7d46b90cee0d985d39368210bc96b70cfdb8db110eb4d4e434ad6588536a681"
+          "bytes": 20720,
+          "hash": "sha256:2dddbff1e34b1aaeb3dfd98b404d17bcc40e14c25b0b529e1f8c89a746f37211"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-regional-rates-esp2013.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-regional-rates-esp2013.json",
-          "bytes": 176321,
-          "hash": "sha256:1aa09976b31563a497dcb9ed4fdbb3e60aff5b4c2ef1353410a03497946a90e4"
+          "bytes": 176320,
+          "hash": "sha256:8ea42b8648e1d57db592a1d0a6dbf1245b7eaf97d8cc388a7186aa74e22faeeb"
         }
       ],
       "schema": {
@@ -6953,7 +6973,7 @@
       "encoding": "utf-8",
       "bytes": 8312,
       "rowCount": 77,
-      "hash": "sha256:2c75371aaa1407bdc418f1c359019a5ae8fdf7c8cc9e0532fdd2187d47657176",
+      "hash": "sha256:307766b9b6c1456ddb71bafaef4cca201c9208d60f0f612d0c96f4bc39e1f62e",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -6981,8 +7001,8 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-district-rates.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet",
-          "bytes": 8345,
-          "hash": "sha256:4ad1f8cba41ba5be15bf920b0fffb80019147f669843b291cee5c90719e0dbe7"
+          "bytes": 8347,
+          "hash": "sha256:1b1d4eb98c90380fd486b2daae91fac23ce2536a53e7f66b8de87cea949c6642"
         },
         {
           "format": "json",
@@ -6990,7 +7010,7 @@
           "path": "processed/t1d-district-rates.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-district-rates.json",
           "bytes": 41858,
-          "hash": "sha256:78292e740e00d77cb11599e67bf9772ac1e3fbb0b50c2ff467cbf9b76867643a"
+          "hash": "sha256:5a98e38c47549d69d26ac04d08c5b2d9aa4d06a9383992b4a01322cba307e342"
         }
       ],
       "schema": {
@@ -7153,7 +7173,7 @@
           "path": "parquet/t1d-deaths-underlying-cause.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-deaths-underlying-cause.parquet",
           "bytes": 3301,
-          "hash": "sha256:357769c1bb7c399769d858549d2cbc5953a68a819299ed2acc1b3eeeb2cf904a"
+          "hash": "sha256:4f55895eb9ffc08002fea9917a6a61c65d5978643df18d50aba95fcf001f25fc"
         },
         {
           "format": "json",
@@ -7161,7 +7181,7 @@
           "path": "processed/t1d-deaths-underlying-cause.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-deaths-underlying-cause.json",
           "bytes": 6494,
-          "hash": "sha256:04938321454f20d6de3997a0b5fc7e13a2d7d79c083f48ea49badd7168792481"
+          "hash": "sha256:908c3b0a56d731f55dd57a0337c7bd4bdc6713c92ebb740bcb0431046a651e0b"
         }
       ],
       "schema": {
@@ -7274,7 +7294,7 @@
           "path": "parquet/t1d-procedures-by-specialty.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-procedures-by-specialty.parquet",
           "bytes": 5379,
-          "hash": "sha256:2a0b995ab739ca5ec77c8d1dea124466b5010c63dcaabf43f25bc0d11575acd6"
+          "hash": "sha256:bb51241225f7b1333e798b6b79d1d96a6ba772d6f4e5b52530f2c7ba61a86e65"
         },
         {
           "format": "json",
@@ -7282,7 +7302,7 @@
           "path": "processed/t1d-procedures-by-specialty.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-procedures-by-specialty.json",
           "bytes": 27073,
-          "hash": "sha256:fbe67d9b081deb0b7a97cfbf3c4fda84e6c4ebaaf539fbfbdfe8487d365d5752"
+          "hash": "sha256:24eadf79665d7a51ed5e3d2ae20fa21abe8a971934f0645d09fdbc92511bfb20"
         }
       ],
       "schema": {
@@ -7429,7 +7449,7 @@
           "path": "parquet/t1d-patients-by-specialty.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-patients-by-specialty.parquet",
           "bytes": 8358,
-          "hash": "sha256:57b8e592ceabef0013bd44491082bc32112426fba9b927cac70a67d096c8d7cb"
+          "hash": "sha256:c21dd1b46cc8889d7ce254c56efca31170a058879425939f87e4f29de171894e"
         },
         {
           "format": "json",
@@ -7437,7 +7457,7 @@
           "path": "processed/t1d-patients-by-specialty.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-patients-by-specialty.json",
           "bytes": 127831,
-          "hash": "sha256:e048acd739b47f38d40affbe964ddf11d34684e6ab91713558815e2f80fc1cf8"
+          "hash": "sha256:bce4f6cdf483c7ed912cbd207b993b025a6327b6efb38e9177ef06292f08afce"
         }
       ],
       "schema": {
@@ -7540,6 +7560,10 @@
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
@@ -7565,8 +7589,8 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-device-commuting-by-district.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-device-commuting-by-district.parquet",
-          "bytes": 24516,
-          "hash": "sha256:590b57ff51a220a94d60f9a51616b8cb29ba231c172862c07959e49578eca9a8"
+          "bytes": 24595,
+          "hash": "sha256:1d5bdcf3051cb6802db372b0bad0f0c03f791800d7883009f5cd9a8ea1a23b43"
         },
         {
           "format": "json",
@@ -7574,7 +7598,7 @@
           "path": "processed/t1d-device-commuting-by-district.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-device-commuting-by-district.json",
           "bytes": 528867,
-          "hash": "sha256:6fca47209b51c5087222eaae9a3b71c940d744d900634715ea7d0e400662be06"
+          "hash": "sha256:4c3949ac4208aaa382c364dea77ac06df4d5a988c9606e26476a591c29af3102"
         }
       ],
       "schema": {
@@ -7740,9 +7764,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 21609,
+      "bytes": 21633,
       "rowCount": 250,
-      "hash": "sha256:58870c1ba46c443c857b9e09d0a0f0c18cfd0ed4d1247707550bc46e523c0e7f",
+      "hash": "sha256:d7ea85a56c5fffa36e2aae225e6c28d4493f473847c34ace78aa96a1db2be404",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -7761,6 +7785,10 @@
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
@@ -7786,16 +7814,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-device-prescribing-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-region.parquet",
-          "bytes": 8599,
-          "hash": "sha256:3a36da723e93deefc3363889c1aaa8db86419eabb545520e76e0e9cbcbb76f07"
+          "bytes": 8706,
+          "hash": "sha256:8a16287b98da7b19f057b549414ae425cdedb97939495edf99757bd474617f1a"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-device-prescribing-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.json",
-          "bytes": 106263,
-          "hash": "sha256:21a5b84dbb1df022ab2f8f83bb1ab9f421427b79662c8b0fc85d61e3d840fe5a"
+          "bytes": 106247,
+          "hash": "sha256:0b8e9fee2bda768b08867c347012c6e8a001d8f0a8da2b52482b1feea731712d"
         }
       ],
       "schema": {
@@ -7946,6 +7974,10 @@
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
+          "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
+        },
+        {
+          "title": "VZP ČR: Historický Úhradový katalog ZP (1. 12. 2026, v1152) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
           "path": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
         },
         {
@@ -7971,8 +8003,8 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-device-prescribing-by-site-type.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-site-type.parquet",
-          "bytes": 5217,
-          "hash": "sha256:964f56d062332f5830c05cf9edf3f6b4fb6dfb422bf592bdd1355037bb049c70"
+          "bytes": 5296,
+          "hash": "sha256:8cdac6f833c839f1a375c457fbfa8209a73a47d3331dbfc9b4c447c6b7cf1a82"
         },
         {
           "format": "json",
@@ -7980,7 +8012,7 @@
           "path": "processed/t1d-device-prescribing-by-site-type.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-site-type.json",
           "bytes": 22530,
-          "hash": "sha256:41d95d01d28854696125dfab89cb392055508fbf9cc08393b5c3abc10fc1a913"
+          "hash": "sha256:050259bbb25781d7b97963c85377c8beba4244923605c93c7dc1a677e8f3c15b"
         }
       ],
       "schema": {
@@ -8144,7 +8176,7 @@
           "path": "parquet/t1d-cds-networks-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-cds-networks-by-region.parquet",
           "bytes": 3609,
-          "hash": "sha256:ab0e4704aa393f5140166e8db133b73c6282d91b258ac993d29d481e83483c30"
+          "hash": "sha256:492cfd9a4a30a71594f68ccc13c95a6061da6328e5cee266ca847060f8a38873"
         },
         {
           "format": "json",
@@ -8152,7 +8184,7 @@
           "path": "processed/t1d-cds-networks-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-cds-networks-by-region.json",
           "bytes": 27322,
-          "hash": "sha256:9d06fbb54a101631451214b8cf1ea5f31955df691e54ee758234e5156176acb8"
+          "hash": "sha256:e2895ae8621f67c3c41ca37a44fe112d7f1ff09e189b371ad2d37504878e90ef"
         }
       ],
       "schema": {
@@ -8338,7 +8370,7 @@
         },
         {
           "title": "SÚKL: Databáze léčivých přípravků (DLP), číselník kódů SÚKL a ATC (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
-          "path": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
+          "path": "https://opendata.sukl.gov.cz/soubory/SOD20261223/DLP20261223.zip"
         },
         {
           "title": "ČSÚ DataStat OBY02D: Počet obyvatel podle pohlaví a pětiletých věkových skupin (2000–2025) (Český statistický úřad (ČSÚ), Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138))",
@@ -8352,7 +8384,7 @@
           "path": "parquet/sukl-insulin-dispensing-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/sukl-insulin-dispensing-by-region.parquet",
           "bytes": 60459,
-          "hash": "sha256:764b2be58310a52c9d86b8bb089f7a03c982160e0fe2b4cfd4e0d86c2154356a"
+          "hash": "sha256:3a0a188f9047a9daae73860c4dad9188ceca6318698bea3064d6f9e5b63d57f7"
         },
         {
           "format": "json",
@@ -8360,7 +8392,7 @@
           "path": "processed/sukl-insulin-dispensing-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/sukl-insulin-dispensing-by-region.json",
           "bytes": 4646759,
-          "hash": "sha256:72b2a63a36280b10ae7f696ee124521f72adbe8eef2f8d09827b64e7f33dbc09"
+          "hash": "sha256:1b2772b2bedea2c4cd4212e154f1b7771734ad775d6f29cb65cae414731a4ee1"
         }
       ],
       "schema": {
@@ -8513,7 +8545,7 @@
         },
         {
           "title": "SÚKL: Databáze léčivých přípravků (DLP), číselník kódů SÚKL a ATC (Státní ústav pro kontrolu léčiv (SÚKL), Otevřená data SÚKL: uvést zdroj a nezměnit význam dat)",
-          "path": "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
+          "path": "https://opendata.sukl.gov.cz/soubory/SOD20261223/DLP20261223.zip"
         },
         {
           "title": "ČSÚ DataStat OBY02D: Počet obyvatel podle pohlaví a pětiletých věkových skupin (2000–2025) (Český statistický úřad (ČSÚ), Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138))",
@@ -8527,7 +8559,7 @@
           "path": "parquet/sukl-glucagon-dispensing-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/sukl-glucagon-dispensing-by-region.parquet",
           "bytes": 4774,
-          "hash": "sha256:b485a47d0a940537536500de1cf476b7b6a28939f6c25dedf18aab33d35fb173"
+          "hash": "sha256:1db3cf8d965cf6d0b1d3caf04c3d52f8c249d59126514200c00ae6cab4d22b55"
         },
         {
           "format": "json",
@@ -8535,7 +8567,7 @@
           "path": "processed/sukl-glucagon-dispensing-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/sukl-glucagon-dispensing-by-region.json",
           "bytes": 59263,
-          "hash": "sha256:d91a64fd0eb48cfdfbb21ffc77a37f35fb67fa261600ce2693cd206a47ddd45a"
+          "hash": "sha256:5af56ea09567caf64a48660013563ab2d20d5abd10e5c11b63417458104b33f6"
         }
       ],
       "schema": {

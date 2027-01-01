@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
   "sources": [
     "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
@@ -12,7 +12,7 @@
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2024.zip",
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2025.zip",
     "https://opendata.sukl.gov.cz/soubory/ERECEPT_HISTORIE/erecept_vydej_2026.zip",
-    "https://opendata.sukl.gov.cz/soubory/SOD20261215/DLP20261215.zip"
+    "https://opendata.sukl.gov.cz/soubory/SOD20261223/DLP20261223.zip"
   ],
   "note": "Glukagon (ATC H04AA) podle kraje, roku a formy; months_covered ukazuje neúplný rok. Zdroj: SÚKL, otevřená data eRecept a číselník DLP. Počet vydaných balení, ne počet lidí. Součty 1 až 4 balení jsou skryté, včetně doplňkové ochrany. Počet obyvatel (pop_total): ČSÚ OBY02D, střední stav k 1. 7. stejného roku.",
   "monthsByYear": {

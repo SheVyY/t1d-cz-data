@@ -52,6 +52,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Číselník VZP za leden 2027 (Issue #164):** poslední číselník roku 2026 (v1152) je uložený jako archiv `vzp-pzt-2026`, takže vyřazené kódy mají název i v příštích měsících. Rok v citacích README a stránky pro lékaře se teď mění spolu s daty. Nezávislý přepočet nově ověřuje, že změny zapsané u nejnovějšího číselníku jsou opravdu rozdíly mezi posledními dvěma soubory VZP.
 - **Citace bez verze, která ještě nevyšla (Issue #19):** okno s citací, citace u tabulek, stránka pro lékaře, `docs/llms.txt`, `CITATION.cff` a odpovědi MCP serveru uváděly verzi 1.0.0. Nově uvádějí datum stavu dat. Test hlídá, že žádný z těchto souborů nedatuje verzi dřív, než vyjde.
 - **Ověření vyhlášky č. 134/1998 Sb. (Issue #157):** jedna stránka znění od 1. 7. 2027 přesáhla limit 5 MB a týdenní kontrola končila chybou. Limit je 16 MB. Zákony č. 372/2011 Sb. a č. 89/1995 Sb. i tato vyhláška mají od 1. 1. 2027 nové znění, citované paragrafy se v něm nemění.
 - **Ochrana malých počtů v krajských tabulkách NDR:** audit nově zahrnuje překryv lidí s CGM a FGM a rozdíly mezi širší a užší kohortou. V tabulkách `t1d-ndr-by-region` a `t1d-ndr-by-region-sex` je proto u několika ročníků a krajů skryto víc buněk (`null`). Názvy sloupců ani typy se nemění.

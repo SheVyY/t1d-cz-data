@@ -123,16 +123,18 @@ test("every table names each catalogue archive its register family needs", () =>
   for (const spec of DATASET_SCHEMAS) {
     assert.deepEqual(missingArchives(spec.sourceIds, ids), [], `${spec.name}: sourceIds`);
   }
-  // Next January's archives must make today's lists fail until they name them.
-  const future = [...ids, "uzis-nr-04-82-2025", "vzp-pzt-2026"];
+  // A new January archive must make today's lists fail until they name it. The year is far ahead,
+  // so the real catalogue does not reach it.
+  const future = [...ids, "uzis-nr-04-82-2031", "vzp-pzt-2031"];
   const nr82 = [
     "uzis-nr-04-82",
     "uzis-nr-04-82-2024",
     "vzp-pzt-poukaz",
     "vzp-pzt-2024",
     "vzp-pzt-2025",
+    "vzp-pzt-2026",
   ];
-  assert.deepEqual(missingArchives(nr82, future), ["uzis-nr-04-82-2025", "vzp-pzt-2026"]);
+  assert.deepEqual(missingArchives(nr82, future), ["uzis-nr-04-82-2031", "vzp-pzt-2031"]);
   assert.deepEqual(missingArchives(["uzis-nr-04-68"], [...ids, "uzis-nr-04-68-2024"]), [
     "uzis-nr-04-68-2024",
   ]);

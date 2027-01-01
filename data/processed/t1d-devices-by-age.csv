@@ -330,14 +330,14 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66050059,50-59,98
 2026,2,true,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66060069,60-69,35
 2026,2,true,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66070079,70-79,14
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66020029,20-29,52
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66030039,30-39,174
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66040049,40-49,362
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66050059,50-59,1022
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66060069,60-69,1906
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66070079,70-79,2909
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66080089,80-89,1419
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66090999,90+,123
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66020029,20-29,52
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66030039,30-39,174
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66040049,40-49,362
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66050059,50-59,1022
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66060069,60-69,1906
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66070079,70-79,2909
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66080089,80-89,1419
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66090999,90+,123
 2026,2,true,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66060069,60-69,2
 2026,2,true,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66070079,70-79,8
 2026,2,true,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66080089,80-89,9
@@ -1239,18 +1239,18 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66070079,70-79,179
 2026,2,true,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66080089,80-89,111
 2026,2,true,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66090999,90+,8
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66010019,10-19,2
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66020029,20-29,8
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66030039,30-39,12
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66040049,40-49,12
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66050059,50-59,7
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66060069,60-69,4
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66070079,70-79,4
-2026,2,true,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66010019,10-19,1
-2026,2,true,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66020029,20-29,2
-2026,2,true,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66030039,30-39,2
-2026,2,true,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66040049,40-49,2
-2026,2,true,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66050059,50-59,5
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66010019,10-19,2
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66020029,20-29,8
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66030039,30-39,12
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66040049,40-49,12
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66050059,50-59,7
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66060069,60-69,4
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66070079,70-79,4
+2026,2,true,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66010019,10-19,1
+2026,2,true,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66020029,20-29,2
+2026,2,true,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66030039,30-39,2
+2026,2,true,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66040049,40-49,2
+2026,2,true,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66050059,50-59,5
 2026,2,true,5012690,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66000009,0-9,2
 2026,2,true,5012690,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66010019,10-19,7
 2026,2,true,5012690,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66020029,20-29,2
@@ -1659,12 +1659,12 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66060069,60-69,6
 2026,2,true,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66070079,70-79,4
 2026,2,true,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66080089,80-89,3
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66010019,10-19,1
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66030039,30-39,4
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66040049,40-49,1
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66050059,50-59,5
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66060069,60-69,3
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66070079,70-79,3
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66010019,10-19,1
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66030039,30-39,4
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66040049,40-49,1
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66050059,50-59,5
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66060069,60-69,3
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66070079,70-79,3
 2026,2,true,5014464,glucometer,true,Multimonitorovací glukometr Accugence,LEIBI MEDICAL s.r.o.,66050059,50-59,2
 2026,2,true,5014464,glucometer,true,Multimonitorovací glukometr Accugence,LEIBI MEDICAL s.r.o.,66080089,80-89,1
 2026,2,true,5014465,test_strips,true,Testovací proužky na glykémii na bazi glucose dehydrogenázy (GDH-FAD),LEIBI MEDICAL s.r.o.,66030039,30-39,1
@@ -2587,15 +2587,15 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66050059,50-59,84
 2025,4,false,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66060069,60-69,32
 2025,4,false,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66070079,70-79,14
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66010019,10-19,4
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66020029,20-29,102
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66030039,30-39,284
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66040049,40-49,491
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66050059,50-59,1302
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66060069,60-69,2394
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66070079,70-79,3435
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66080089,80-89,1580
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66090999,90+,149
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66010019,10-19,4
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66020029,20-29,102
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66030039,30-39,284
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66040049,40-49,491
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66050059,50-59,1302
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66060069,60-69,2394
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66070079,70-79,3435
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66080089,80-89,1580
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66090999,90+,149
 2025,4,false,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66030039,30-39,1
 2025,4,false,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66050059,50-59,3
 2025,4,false,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66060069,60-69,6
@@ -3692,20 +3692,20 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66070079,70-79,283
 2025,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66080089,80-89,172
 2025,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66090999,90+,19
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66000009,0-9,1
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66010019,10-19,4
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66020029,20-29,15
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66030039,30-39,26
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66040049,40-49,13
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66050059,50-59,10
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66060069,60-69,8
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66070079,70-79,5
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66080089,80-89,1
-2025,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66010019,10-19,1
-2025,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66020029,20-29,4
-2025,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66030039,30-39,3
-2025,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66040049,40-49,1
-2025,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66050059,50-59,6
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66000009,0-9,1
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66010019,10-19,4
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66020029,20-29,15
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66030039,30-39,26
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66040049,40-49,13
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66050059,50-59,10
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66060069,60-69,8
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66070079,70-79,5
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66080089,80-89,1
+2025,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66010019,10-19,1
+2025,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66020029,20-29,4
+2025,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66030039,30-39,3
+2025,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66040049,40-49,1
+2025,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66050059,50-59,6
 2025,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66000009,0-9,15
 2025,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66010019,10-19,41
 2025,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66020029,20-29,8
@@ -4179,13 +4179,13 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66060069,60-69,9
 2025,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66070079,70-79,17
 2025,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66080089,80-89,5
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66010019,10-19,1
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66020029,20-29,4
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66030039,30-39,6
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66040049,40-49,2
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66050059,50-59,12
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66060069,60-69,8
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66070079,70-79,7
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66010019,10-19,1
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66020029,20-29,4
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66030039,30-39,6
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66040049,40-49,2
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66050059,50-59,12
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66060069,60-69,8
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66070079,70-79,7
 2025,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,66010019,10-19,1
 2025,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,66030039,30-39,2
 2025,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,66040049,40-49,2
@@ -5107,15 +5107,15 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66060069,60-69,20
 2024,4,false,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66070079,70-79,8
 2024,4,false,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,66080089,80-89,1
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66010019,10-19,2
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66020029,20-29,57
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66030039,30-39,204
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66040049,40-49,395
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66050059,50-59,1072
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66060069,60-69,2140
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66070079,70-79,2945
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66080089,80-89,1306
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,66090999,90+,136
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66010019,10-19,2
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66020029,20-29,57
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66030039,30-39,204
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66040049,40-49,395
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66050059,50-59,1072
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66060069,60-69,2140
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66070079,70-79,2945
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66080089,80-89,1306
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,66090999,90+,136
 2024,4,false,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66020029,20-29,1
 2024,4,false,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66050059,50-59,7
 2024,4,false,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,66060069,60-69,9
@@ -6297,20 +6297,20 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66070079,70-79,93
 2024,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66080089,80-89,45
 2024,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,66090999,90+,3
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66000009,0-9,2
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66010019,10-19,8
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66020029,20-29,25
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66030039,30-39,23
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66040049,40-49,22
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66050059,50-59,15
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66060069,60-69,5
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66070079,70-79,5
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,66080089,80-89,1
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66020029,20-29,5
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66030039,30-39,4
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66040049,40-49,2
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66050059,50-59,3
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,66070079,70-79,1
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66000009,0-9,2
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66010019,10-19,8
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66020029,20-29,25
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66030039,30-39,23
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66040049,40-49,22
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66050059,50-59,15
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66060069,60-69,5
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66070079,70-79,5
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,66080089,80-89,1
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66020029,20-29,5
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66030039,30-39,4
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66040049,40-49,2
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66050059,50-59,3
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,66070079,70-79,1
 2024,4,false,5012690,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66050059,50-59,1
 2024,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66000009,0-9,16
 2024,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,66010019,10-19,38
@@ -6819,13 +6819,13 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66060069,60-69,12
 2024,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66070079,70-79,16
 2024,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,66080089,80-89,5
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66010019,10-19,1
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66020029,20-29,13
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66030039,30-39,12
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66040049,40-49,8
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66050059,50-59,22
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66060069,60-69,15
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,66070079,70-79,11
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66010019,10-19,1
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66020029,20-29,13
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66030039,30-39,12
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66040049,40-49,8
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66050059,50-59,22
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66060069,60-69,15
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,66070079,70-79,11
 2024,4,false,5014449,cgm_transmitter_receiver,false,PŘIJÍMAČ CT-100BD,POCTech,66020029,20-29,1
 2024,4,false,5014449,cgm_transmitter_receiver,false,PŘIJÍMAČ CT-100BD,POCTech,66030039,30-39,1
 2024,4,false,5014449,cgm_transmitter_receiver,false,PŘIJÍMAČ CT-100BD,POCTech,66040049,40-49,2

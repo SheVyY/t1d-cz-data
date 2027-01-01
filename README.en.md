@@ -9,7 +9,7 @@ An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czech
 | **~35,000 people**          | **98.6%** _(2025)_                           | **52 tables · 35 charts**      | **143.10 million source rows**                            |
 | Strict NDR cohort: `34,294` | Reimbursed pump: `55.7%` (`n = 5,193`)       | CSV, Parquet, JSON, Excel, SVG | ÚZIS (16 open datasets from 5 registers), CZSO, VZP, SÚKL |
 
-_Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
+_Snapshot: January 2027 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
 
 [Web explorer](https://data.sjednickou.cz/docs/en/) · [Excel](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) · [52 tables](./data/CATALOG.md) · [AI](#ai-assistants) · [Methodology](./METHODOLOGY.md) · [Citation](#license-and-citation)
 
@@ -40,7 +40,7 @@ WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"
 1. **Claims do not equal full clinical reality:** open registers omit `HbA1c`, `TIR`, insurer prevention grants, and self-paid prescriptions.
 2. **The National Diabetes Register (`NR-18-01`) does not separate T1D from T2D:** the dataset anchors on insulin-only monotherapy (`ATC A10A` without `A10B` or fixed combinations `A10AE5*`). Ages 0–19 serve as a close T1D proxy, ages 20–39 in women include gestational diabetes (GDM), and ages 40+ increasingly include insulin-only T2D.
 3. **Two views of the pediatric-to-adult transition (ages 14–25):** the cross-section (2020–2024) compares different birth cohorts, while the closed cohort (2018–2025) follows the same people during rapid reimbursement expansion. Both carry distinct biases (the register does not record citizenship or migration reasons), so read them side by side.
-4. **Registered care sites (814 total / 28 with a dedicated pediatric diabetology specialty) are not staffing capacity (FTE):** `NRPZS` registers many of the 48 Czech pediatric T1D centers in the [ČENDA pediatric registry](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (figure from the registry's undated web page) under general pediatrics, so 0 in a district does not imply absent pediatric care.
+4. **Registered care sites (815 total / 28 with a dedicated pediatric diabetology specialty) are not staffing capacity (FTE):** `NRPZS` registers many of the 48 Czech pediatric T1D centers in the [ČENDA pediatric registry](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) (figure from the registry's undated web page) under general pediatrics, so 0 in a district does not imply absent pediatric care.
 5. **Never sum unique patients across rows** in device, insulin, procedure, or specialty (`t1d-patients-by-specialty`) tables (patients routinely switch sensors, combine basal and bolus insulins, or visit multiple clinical specialties within a year). CZK totals in `t1d-devices-by-insurer` and `t1d-insulins-by-insurer` are additive. Full rules and `< 5` privacy suppression live in [`METHODOLOGY.md`](./METHODOLOGY.md) and [`DATA_CARD.en.md`](./DATA_CARD.en.md).
 
 </details>
@@ -215,7 +215,7 @@ _CSV tip:_ prefer Apache Parquet (`data/parquet/`) to preserve column types and 
 | Devices and medicines                        | People with `E10`, spending by 7 insurers, insulins and glucagon, pharmacy dispensing by region                                                         |
 | Hospitalizations                             | Series since 1994, ketoacidosis and complications, intensive care, length of stay, pregnancy admissions `O24`                                           |
 | Procedures and specialties                   | Diabetologist visits, laboratory codes, patients across 30 specialties                                                                                  |
-| Care sites                                   | 814 registered sites (806 adult, 28 with a dedicated pediatric specialty, 20 both) and ČDS networks (20 adult & 6 pediatric centers)                    |
+| Care sites                                   | 815 registered sites (807 adult, 28 with a dedicated pediatric specialty, 20 both) and ČDS networks (20 adult & 6 pediatric centers)                    |
 | Travel for devices                           | In 2025, 40.3% of sensor packages and 54.9% of pumps were prescribed outside the patient's home district (share of packages, not people, all diagnoses) |
 | VZP reimbursement                            | Current reimbursement, copayments, and limits for Group 05 devices, with a monthly change history                                                       |
 
@@ -299,25 +299,25 @@ Original documentation, reports, charts, and added classifications in `data/*` a
 <details>
 <summary>Academic citations (APA 7, Vancouver, ČSN ISO 690, BibTeX)</summary>
 
-- **APA 7:** Hozák, S. (2026). _t1d-cz-data: Open Data on Type 1 Diabetes in Czechia_ (Snapshot: December 2026) [Data set]. https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
-- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes in Czechia [dataset]. Snapshot: December 2026. 2026 [cited YYYY Mon DD]. Available from: https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
-- **Czech ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Stav dat: prosinec 2026. 2026 [cit. RRRR-MM-DD]. Portál: https://data.sjednickou.cz/ (repozitář: https://github.com/SheVyY/t1d-cz-data). Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
+- **APA 7:** Hozák, S. (2027). _t1d-cz-data: Open Data on Type 1 Diabetes in Czechia_ (Snapshot: January 2027) [Data set]. https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
+- **Vancouver / ICMJE:** Hozák S. t1d-cz-data: Open Data on Type 1 Diabetes in Czechia [dataset]. Snapshot: January 2027. 2027 [cited YYYY Mon DD]. Available from: https://data.sjednickou.cz/ (derived from official ÚZIS ČR, CZSO, VZP ČR, and SÚKL open registers; CC BY 4.0).
+- **Czech ČSN ISO 690:** HOZÁK, Sebastian. _t1d-cz-data: Otevřená data o diabetu 1. typu v Česku_ [datová sada]. Stav dat: leden 2027. 2027 [cit. RRRR-MM-DD]. Portál: https://data.sjednickou.cz/ (repozitář: https://github.com/SheVyY/t1d-cz-data). Zpracováno z otevřených dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
 
 _For academic publications, also cite the primary ÚZIS ČR, CZSO, VZP ČR, or SÚKL source dataset(s) and their `lastModified` / `sha256` recorded in `data/processed/provenance.json`._
 
 ```bibtex
-@misc{hozak_t1d_cz_data_2026,
+@misc{hozak_t1d_cz_data_2027,
   author       = {Hozák, Sebastian},
   title        = {{t1d-cz-data}: Open Data on Type 1 Diabetes in Czechia},
-  year         = {2026},
+  year         = {2027},
   howpublished = {Data portal: \url{https://data.sjednickou.cz/}, repository: \url{https://github.com/SheVyY/t1d-cz-data}},
-  note         = {Snapshot: December 2026; derived from official public registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-28, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
+  note         = {Snapshot: January 2027; derived from official public registers of ÚZIS ČR (NR-18-01, NR-04-82, NR-04-80, NR-04-79, NR-04-77, NR-04-78, NR-04-68, NR-04-46, NR-04-40, NR-04-38, NR-04-30, NR-04-28, NR-04-09, NR-05-01, NR-23-01, NR-01-06), CZSO (OBY02D, OBY04BCR, OBY04PRIC05), VZP ČR (PZT Group 05), and SÚKL (eRecept/DLP). CC BY 4.0.}
 }
 
 @dataset{hozak_t1d_cz_data_2026_biblatex,
   author       = {Hozák, Sebastian},
   title        = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia},
-  version      = {snapshot: December 2026},
+  version      = {snapshot: January 2027},
   date         = {2026},
   publisher    = {GitHub},
   url          = {https://data.sjednickou.cz/},

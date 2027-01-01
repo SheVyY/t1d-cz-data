@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
   "note": "Jednotlivá diabetologická pracoviště právnických osob a nemocnic (poskytovatel_osoba_typ = právnická osoba bez akademických/lékařských titulů a bez mobilních čísel) dle shodného filtru NRPZS jako t1d-clinics-by-region. Soukromé ordinace OSVČ jsou zahrnuty pouze v krajských a okresních součtech; z důvodu možného výskytu jména zakladatele v obchodní firmě s.r.o. (SDEU Schecke) deklaruje DCAT-AP-CZ obsahuje-osobni-udaje dle čl. 6(1)(f) GDPR (viz LEGAL.md).",
-  "totalSitesAll": 814,
-  "publishedLegalEntitySites": 593,
-  "excludedNaturalPersonSites": 221,
+  "totalSitesAll": 815,
+  "publishedLegalEntitySites": 598,
+  "excludedNaturalPersonSites": 217,
   "rows": [
     {
       "site_id": "117874",
@@ -56,6 +56,23 @@
       "lon": 14.520622,
       "phone": "+420272917011",
       "web": "https://www.diabetologiepraha4.cz/"
+    },
+    {
+      "site_id": "119852",
+      "name": "Dopravní zdravotnictví a.s., Nemocnice s poliklinikou Praha Italská",
+      "facility_type": "Nemocnice",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 2",
+      "street": "Italská 560/37",
+      "postcode": "12000",
+      "lat": 50.080577,
+      "lon": 14.437987,
+      "phone": "+420221087405",
+      "web": "http://www.poliklinika.agel.cz"
     },
     {
       "site_id": "119914",
@@ -904,6 +921,23 @@
       "postcode": "11000",
       "lat": 50.08899,
       "lon": 14.431266,
+      "phone": "+420222300300",
+      "web": "http://canadian.cz"
+    },
+    {
+      "site_id": "191238",
+      "name": "Canadian Medical s.r.o., Apeiron",
+      "facility_type": "Poskytovatel amb. služeb (nad 5 oborů)",
+      "facility_kind": "polyclinic",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 8",
+      "street": "Sokolovská 192/79",
+      "postcode": "18600",
+      "lat": 50.093814,
+      "lon": 14.449787,
       "phone": "+420222300300",
       "web": "http://canadian.cz"
     },
@@ -2948,6 +2982,23 @@
       "web": null
     },
     {
+      "site_id": "262191",
+      "name": "MEDLING s.r.o.",
+      "facility_type": "Poskytovatel amb. služeb (do 5 oborů)",
+      "facility_kind": "polyclinic",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ020",
+      "district_code": "CZ0207",
+      "municipality": "Mladá Boleslav",
+      "street": "Laurinova 1568",
+      "postcode": "29301",
+      "lat": 50.415936,
+      "lon": 14.918825,
+      "phone": null,
+      "web": "http://www.medling.cz"
+    },
+    {
       "site_id": "147723",
       "name": "Nemocnice Nymburk s.r.o.,odborné ambulance",
       "facility_type": "Poskytovatel amb. služeb (nad 5 oborů)",
@@ -4444,6 +4495,23 @@
       "web": null
     },
     {
+      "site_id": "134983",
+      "name": "Nemocnice Ostrov s.r.o.",
+      "facility_type": "Nemocnice",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ041",
+      "district_code": "CZ0412",
+      "municipality": "Ostrov",
+      "street": "U Nemocnice 1161",
+      "postcode": "36301",
+      "lat": 50.312276,
+      "lon": 12.963838,
+      "phone": null,
+      "web": "https://www.pentahospitals.cz/nemocnice-ostrov/"
+    },
+    {
       "site_id": "134997",
       "name": "Endomedica spol. s r.o.",
       "facility_type": "Samostatná ordinace lékaře specialisty",
@@ -4527,23 +4595,6 @@
       "lon": 12.875292,
       "phone": "+420354225111",
       "web": "http://www.kkn.cz"
-    },
-    {
-      "site_id": "261621",
-      "name": "Dia-Va s.r.o.",
-      "facility_type": "Samostatná ordinace lékaře specialisty",
-      "facility_kind": "practice",
-      "adult": true,
-      "paediatric": false,
-      "region_code": "CZ041",
-      "district_code": "CZ0412",
-      "municipality": "Ostrov",
-      "street": "Hroznětínská 350",
-      "postcode": "36301",
-      "lat": 50.307771,
-      "lon": 12.937422,
-      "phone": null,
-      "web": null
     },
     {
       "site_id": "135000",
@@ -4646,6 +4697,23 @@
       "lon": 14.547584,
       "phone": "+420477114126",
       "web": "https://www.kzcr.eu"
+    },
+    {
+      "site_id": "262308",
+      "name": "DIA Rumburk s.r.o.",
+      "facility_type": "Samostatná ordinace lékaře specialisty",
+      "facility_kind": "practice",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ042",
+      "district_code": "CZ0421",
+      "municipality": "Rumburk",
+      "street": "Náměstí Dobrovského 495/22",
+      "postcode": "40801",
+      "lat": 50.952229,
+      "lon": 14.556416,
+      "phone": null,
+      "web": null
     },
     {
       "site_id": "98649",
@@ -4782,6 +4850,23 @@
       "lon": 14.130896,
       "phone": "+420416734206",
       "web": null
+    },
+    {
+      "site_id": "238725",
+      "name": "Krajská zdravotní, a.s. - Nemocnice Litoměřice, o.z.",
+      "facility_type": "Nemocnice",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ042",
+      "district_code": "CZ0423",
+      "municipality": "Litoměřice",
+      "street": "Žitenická 2084",
+      "postcode": "41201",
+      "lat": 50.540982,
+      "lon": 14.143311,
+      "phone": "+420477114126",
+      "web": "https://www.kzcr.eu"
     },
     {
       "site_id": "245611",
