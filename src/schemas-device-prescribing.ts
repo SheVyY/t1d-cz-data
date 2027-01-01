@@ -19,6 +19,7 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
     sourceIds: [
       "uzis-nr-04-46",
       "vzp-pzt-poukaz",
+      "vzp-pzt-2026",
       "vzp-pzt-2025",
       "vzp-pzt-2024",
       "vzp-pzt-2023",
@@ -161,6 +162,7 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
       "uzis-nr-04-68",
       "uzis-nr-01-06",
       "vzp-pzt-poukaz",
+      "vzp-pzt-2026",
       "vzp-pzt-2025",
       "vzp-pzt-2024",
       "vzp-pzt-2023",
@@ -269,6 +271,7 @@ export const DEVICE_PRESCRIBING_SCHEMAS: readonly DatasetSpec[] = [
       "uzis-nr-04-68",
       "uzis-nr-01-06",
       "vzp-pzt-poukaz",
+      "vzp-pzt-2026",
       "vzp-pzt-2025",
       "vzp-pzt-2024",
       "vzp-pzt-2023",

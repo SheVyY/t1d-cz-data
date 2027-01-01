@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
   "note": "Všech 77 okresů ČR (LAU-1): registrovaná pracoviště diabetologie v NRPZS (připojitelné 1:1 přes district_code na t1d-ndr-by-district). Hodnota 0 u dětské diabetologie neznamená chybějící péči (část center je v NRPZS zapsána pod pediatrií).",
   "districtsWithPaediatricSpecialty": 22,
@@ -10,8 +10,8 @@
       "region_name": "Hlavní město Praha",
       "district_code": "CZ0100",
       "district_name": "Hlavní město Praha",
-      "total_sites": 157,
-      "adult_diabetology_sites": 157,
+      "total_sites": 159,
+      "adult_diabetology_sites": 159,
       "paediatric_diabetology_sites": 4,
       "both_diabetology_sites": 4,
       "has_registered_paediatric_specialty": true
@@ -87,8 +87,8 @@
       "region_name": "Středočeský kraj",
       "district_code": "CZ0207",
       "district_name": "Mladá Boleslav",
-      "total_sites": 8,
-      "adult_diabetology_sites": 6,
+      "total_sites": 9,
+      "adult_diabetology_sites": 7,
       "paediatric_diabetology_sites": 2,
       "both_diabetology_sites": 0,
       "has_registered_paediatric_specialty": true
@@ -175,8 +175,8 @@
       "region_name": "Jihočeský kraj",
       "district_code": "CZ0313",
       "district_name": "Jindřichův Hradec",
-      "total_sites": 6,
-      "adult_diabetology_sites": 6,
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
       "paediatric_diabetology_sites": 0,
       "both_diabetology_sites": 0,
       "has_registered_paediatric_specialty": false
@@ -230,8 +230,8 @@
       "region_name": "Plzeňský kraj",
       "district_code": "CZ0321",
       "district_name": "Domažlice",
-      "total_sites": 4,
-      "adult_diabetology_sites": 4,
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
       "paediatric_diabetology_sites": 0,
       "both_diabetology_sites": 0,
       "has_registered_paediatric_specialty": false
@@ -362,8 +362,8 @@
       "region_name": "Ústecký kraj",
       "district_code": "CZ0423",
       "district_name": "Litoměřice",
-      "total_sites": 6,
-      "adult_diabetology_sites": 6,
+      "total_sites": 7,
+      "adult_diabetology_sites": 7,
       "paediatric_diabetology_sites": 0,
       "both_diabetology_sites": 0,
       "has_registered_paediatric_specialty": false
@@ -626,8 +626,8 @@
       "region_name": "Jihomoravský kraj",
       "district_code": "CZ0642",
       "district_name": "Brno-město",
-      "total_sites": 32,
-      "adult_diabetology_sites": 32,
+      "total_sites": 31,
+      "adult_diabetology_sites": 31,
       "paediatric_diabetology_sites": 1,
       "both_diabetology_sites": 1,
       "has_registered_paediatric_specialty": true

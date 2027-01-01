@@ -314,6 +314,20 @@ test("the snapshot month in README citations follows the data, like the header",
   );
 });
 
+test("the year in README citations changes with the data in January, other years stay", async () => {
+  const metrics = { ...(await savedMetrics()), generatedAt: "2027-01-01T06:05:59.000Z" };
+  const stale =
+    "Hozák, S. (2026). _t1d-cz-data_ · Stav dat: prosinec 2026. 2026 [cit. RRRR-MM-DD] · " +
+    "Snapshot: December 2026. 2026 [cited YYYY Mon DD] · @misc{hozak_t1d_cz_data_2026,\n" +
+    "  year         = {2026},\n · roky 2021 až 2026";
+  assert.equal(
+    syncInventoryText(stale, metrics),
+    "Hozák, S. (2027). _t1d-cz-data_ · Stav dat: leden 2027. 2027 [cit. RRRR-MM-DD] · " +
+      "Snapshot: January 2027. 2027 [cited YYYY Mon DD] · @misc{hozak_t1d_cz_data_2027,\n" +
+      "  year         = {2027},\n · roky 2021 až 2026"
+  );
+});
+
 test("DATA_CHANGELOG.md is checked only above its snapshot log; dated history is left alone", () => {
   const md = [
     "## Aktuální datový snímek",

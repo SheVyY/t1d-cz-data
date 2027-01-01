@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
   "note": "Okresní míry mládeže 0–19 let a diabetologických pracovišť na 100 000 obyvatel (77 okresů ČR, ČSÚ OBY02D + ÚZIS NDR/NRPZS) s 95% Byar CI a < 5 SDC.",
   "rows": [
@@ -17,7 +17,7 @@
       "youth_0_19_per_100k_ci_high": 221.57,
       "insulin_only_all_patients": 6124,
       "insulin_only_all_crude_per_100k": 437.84,
-      "clinics_per_100k": 11.22,
+      "clinics_per_100k": 11.37,
       "suppression_flag": "none"
     },
     {
@@ -136,7 +136,7 @@
       "youth_0_19_per_100k_ci_high": 261.23,
       "insulin_only_all_patients": 547,
       "insulin_only_all_crude_per_100k": 397.08,
-      "clinics_per_100k": 5.81,
+      "clinics_per_100k": 6.53,
       "suppression_flag": "none"
     },
     {
@@ -272,7 +272,7 @@
       "youth_0_19_per_100k_ci_high": 272.97,
       "insulin_only_all_patients": 650,
       "insulin_only_all_crude_per_100k": 726.66,
-      "clinics_per_100k": 6.71,
+      "clinics_per_100k": 5.59,
       "suppression_flag": "none"
     },
     {
@@ -357,7 +357,7 @@
       "youth_0_19_per_100k_ci_high": 381.71,
       "insulin_only_all_patients": 414,
       "insulin_only_all_crude_per_100k": 744.32,
-      "clinics_per_100k": 7.19,
+      "clinics_per_100k": 5.39,
       "suppression_flag": "none"
     },
     {
@@ -561,7 +561,7 @@
       "youth_0_19_per_100k_ci_high": 252.71,
       "insulin_only_all_patients": 704,
       "insulin_only_all_crude_per_100k": 591.94,
-      "clinics_per_100k": 5.04,
+      "clinics_per_100k": 5.89,
       "suppression_flag": "none"
     },
     {
@@ -969,7 +969,7 @@
       "youth_0_19_per_100k_ci_high": 258.16,
       "insulin_only_all_patients": 2237,
       "insulin_only_all_crude_per_100k": 556.73,
-      "clinics_per_100k": 7.96,
+      "clinics_per_100k": 7.72,
       "suppression_flag": "none"
     },
     {

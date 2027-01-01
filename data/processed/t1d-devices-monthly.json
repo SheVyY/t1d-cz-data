@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz",
   "sources": [
     "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-30/Otevrena-data-NR-04-30-zdravotnicke-prostredky-kod-mesic-pojistovna.csv.gz",
     "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz",
-    "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx"
+    "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
   ],
   "note": "Měsíční dynamika objemu balení a úhrad pomůcek sk. 05 (source_scope = all_diagnoses_nr0430: všech 7 pojišťoven 2021–2025 ze sady NR-04-30; source_scope = e10_nr0468: explicitní E10 pumpy a CGM 2025–2026 ze sady NR-04-68 s ochranou < 5 pojištěnců a < 3 IČO). Obě řady mají rozdílný rozsah diagnóz a nesčítají se.",
   "rows": [

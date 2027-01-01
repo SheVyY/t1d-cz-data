@@ -1,15 +1,15 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Registered diabetology care sites by Czech region (Dec 2026, n = 814)",
+    "text": "Registered diabetology care sites by Czech region (Jan 2027, n = 815)",
     "subtitle": [
-      "ÚZIS ČR, NRPZS (NR-01-06) · 786 adult-only, 20 mixed, 8 pediatric-only · CC BY 4.0",
+      "ÚZIS ČR, NRPZS (NR-01-06) · 787 adult-only, 20 mixed, 8 pediatric-only · CC BY 4.0",
       "0 pediatric = none under that specialty (some under general pediatrics) · No FTE data",
       "Not shown: the number of doctors, capacity, waiting times or who takes new patients."
     ],
     "anchor": "start"
   },
-  "description": "Registered diabetology care sites across all 14 Czech regions (Dec 2026, n = 814 after excluding GPs, long-term care, labs, and trial sites: 786 adult-only, 20 serving both, and 8 pediatric-only), with direct right-hand labels for total pediatric-specialty sites per region.",
+  "description": "Registered diabetology care sites across all 14 Czech regions (Jan 2027, n = 815 after excluding GPs, long-term care, labs, and trial sites: 787 adult-only, 20 serving both, and 8 pediatric-only), with direct right-hand labels for total pediatric-specialty sites per region.",
   "width": "container",
   "height": 370,
   "data": {

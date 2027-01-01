@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz",
   "sources": [
     "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz",
@@ -455,11 +455,11 @@
       "device_category": "cgm_sensor",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 26,
-      "person_months": 5921,
-      "mean_monthly_persons": 493.4,
-      "quantity": 49055,
-      "reimbursement_czk": 66161598
+      "prescribing_sites": 25,
+      "person_months": 5919,
+      "mean_monthly_persons": 493.3,
+      "quantity": 49045,
+      "reimbursement_czk": 66146028
     },
     {
       "year": 2025,
@@ -575,11 +575,11 @@
       "device_category": "cgm_sensor",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 12,
-      "person_months": 2488,
-      "mean_monthly_persons": 207.3,
-      "quantity": 19504,
-      "reimbursement_czk": 26700769
+      "prescribing_sites": 11,
+      "person_months": 2422,
+      "mean_monthly_persons": 201.8,
+      "quantity": 19140,
+      "reimbursement_czk": 26134021
     },
     {
       "year": 2025,
@@ -1295,11 +1295,11 @@
       "device_category": "cgm_sensor",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 50,
-      "person_months": 12141,
-      "mean_monthly_persons": 1011.8,
-      "quantity": 84847,
-      "reimbursement_czk": 125051090
+      "prescribing_sites": 49,
+      "person_months": 11627,
+      "mean_monthly_persons": 968.9,
+      "quantity": 81985,
+      "reimbursement_czk": 120594956
     },
     {
       "year": 2025,
@@ -1325,11 +1325,11 @@
       "device_category": "cgm_transmitter_receiver",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 29,
-      "person_months": 826,
-      "mean_monthly_persons": 68.8,
-      "quantity": 852,
-      "reimbursement_czk": 1711646
+      "prescribing_sites": 28,
+      "person_months": 821,
+      "mean_monthly_persons": 68.4,
+      "quantity": 847,
+      "reimbursement_czk": 1703976
     },
     {
       "year": 2025,
@@ -1895,11 +1895,11 @@
       "device_category": "cgm_sensor",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 8,
-      "person_months": 188,
-      "mean_monthly_persons": 15.7,
-      "quantity": 1349,
-      "reimbursement_czk": 2067582
+      "prescribing_sites": 11,
+      "person_months": 770,
+      "mean_monthly_persons": 64.2,
+      "quantity": 4585,
+      "reimbursement_czk": 7106034
     },
     {
       "year": 2025,
@@ -2375,11 +2375,11 @@
       "device_category": "cgm_sensor",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 27,
-      "person_months": 3452,
-      "mean_monthly_persons": 575.3,
-      "quantity": 26578,
-      "reimbursement_czk": 35714090
+      "prescribing_sites": 26,
+      "person_months": 3451,
+      "mean_monthly_persons": 575.2,
+      "quantity": 26574,
+      "reimbursement_czk": 35708022
     },
     {
       "year": 2026,
@@ -2495,11 +2495,11 @@
       "device_category": "cgm_sensor",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 12,
-      "person_months": 1424,
-      "mean_monthly_persons": 237.3,
-      "quantity": 10857,
-      "reimbursement_czk": 14613256
+      "prescribing_sites": 11,
+      "person_months": 1385,
+      "mean_monthly_persons": 230.8,
+      "quantity": 10623,
+      "reimbursement_czk": 14258974
     },
     {
       "year": 2026,
@@ -2524,12 +2524,12 @@
       "region_name": "Karlovarský kraj",
       "device_category": "cgm_transmitter_receiver",
       "age_group": "20+",
-      "suppression_flag": "primary",
-      "prescribing_sites": null,
-      "person_months": null,
-      "mean_monthly_persons": null,
-      "quantity": null,
-      "reimbursement_czk": null
+      "suppression_flag": "none",
+      "prescribing_sites": 6,
+      "person_months": 53,
+      "mean_monthly_persons": 8.8,
+      "quantity": 53,
+      "reimbursement_czk": 212206
     },
     {
       "year": 2026,
@@ -3215,11 +3215,11 @@
       "device_category": "cgm_sensor",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 50,
-      "person_months": 7055,
-      "mean_monthly_persons": 1175.8,
-      "quantity": 49255,
-      "reimbursement_czk": 69895837
+      "prescribing_sites": 49,
+      "person_months": 6832,
+      "mean_monthly_persons": 1138.7,
+      "quantity": 47924,
+      "reimbursement_czk": 67890630
     },
     {
       "year": 2026,
@@ -3245,11 +3245,11 @@
       "device_category": "cgm_transmitter_receiver",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 25,
-      "person_months": 425,
-      "mean_monthly_persons": 70.8,
-      "quantity": 445,
-      "reimbursement_czk": 830068
+      "prescribing_sites": 24,
+      "person_months": 410,
+      "mean_monthly_persons": 68.3,
+      "quantity": 430,
+      "reimbursement_czk": 807058
     },
     {
       "year": 2026,
@@ -3740,11 +3740,11 @@
       "device_category": "cgm_sensor",
       "age_group": "20+",
       "suppression_flag": "none",
-      "prescribing_sites": 5,
-      "person_months": 66,
-      "mean_monthly_persons": 11,
-      "quantity": 404,
-      "reimbursement_czk": 591300
+      "prescribing_sites": 8,
+      "person_months": 329,
+      "mean_monthly_persons": 54.8,
+      "quantity": 1973,
+      "reimbursement_czk": 2956857
     },
     {
       "year": 2026,
@@ -3754,12 +3754,12 @@
       "region_name": "Poskytovatel nenalezen v NRPZS",
       "device_category": "cgm_transmitter_receiver",
       "age_group": "20+",
-      "suppression_flag": "primary",
-      "prescribing_sites": null,
-      "person_months": null,
-      "mean_monthly_persons": null,
-      "quantity": null,
-      "reimbursement_czk": null
+      "suppression_flag": "none",
+      "prescribing_sites": 3,
+      "person_months": 24,
+      "mean_monthly_persons": 4,
+      "quantity": 24,
+      "reimbursement_czk": 36430
     }
   ]
 }

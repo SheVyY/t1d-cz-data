@@ -1,6 +1,6 @@
 # Diabetes 1. typu v Česku: přehled z otevřených dat
 
-Vygenerováno automaticky: **2026-12-17** · Licence zpracování: **CC BY 4.0** (primární zdroje: ÚZIS ČR, ČSÚ, VZP ČR a SÚKL) · [Pro lékaře](../docs/pro-lekare.md) · [Metodika](../METHODOLOGY.md).
+Vygenerováno automaticky: **2027-01-01** · Licence zpracování: **CC BY 4.0** (primární zdroje: ÚZIS ČR, ČSÚ, VZP ČR a SÚKL) · [Pro lékaře](../docs/pro-lekare.md) · [Metodika](../METHODOLOGY.md).
 
 Nezávislé komunitní zpracování z 143,10 mil. vstupních řádků veřejných dat ÚZIS ČR, ČSÚ, VZP ČR a SÚKL (52 tabulek, 1994–2026) bez záruky úplnosti a bezchybnosti; interpretace zatím neprošly formální odbornou recenzí klinického diabetologa ani epidemiologa a neslouží jako lékařská ani právní rada. Připomínky a opravy vítány v [GitHub Issues](https://github.com/SheVyY/t1d-cz-data/issues).
 
@@ -44,15 +44,15 @@ Nezávislé komunitní zpracování z 143,10 mil. vstupních řádků veřejnýc
 
 ## 1. Hrazené diabetologické pomůcky v ČR (VZP ČR, skupina 05)
 
-Aktuální Úhradový katalog VZP ČR eviduje **465** položek ve skupině 05 (z toho **443** diabetologických včetně **11** aktivně hrazených inzulinových pump s úhradou > 0 Kč a 9 signálních kódů, a **22** neinzulinových infuzních pomůcek CADD/IgG):
+Aktuální Úhradový katalog VZP ČR eviduje **464** položek ve skupině 05 (z toho **442** diabetologických včetně **11** aktivně hrazených inzulinových pump s úhradou > 0 Kč a 9 signálních kódů, a **22** neinzulinových infuzních pomůcek CADD/IgG):
 
 | Kategorie                                                 | Počet položek v číselníku VZP |
 | --------------------------------------------------------- | ----------------------------: |
-| Infuzní sety, kanyly a zásobníky k inzulinovým pumpám     |                           151 |
-| Inzulinová pera, jehly, stříkačky a lancety               |                           131 |
+| Infuzní sety, kanyly a zásobníky k inzulinovým pumpám     |                           149 |
+| Inzulinová pera, jehly, stříkačky a lancety               |                           133 |
 | Diagnostické proužky (glukóza / ketony)                   |                            53 |
 | Glukometry                                                |                            46 |
-| CGM / FGM senzory glukózy                                 |                            29 |
+| CGM / FGM senzory glukózy                                 |                            28 |
 | Neinzulinové infuzní pumpy a sety (CADD / imunoglobuliny) |                            22 |
 | Inzulinové pumpy (včetně náplasťových)                    |                            12 |
 | Vysílače a přijímače CGM                                  |                            12 |
@@ -290,22 +290,22 @@ _Pohled bez zkreslení 84,5 % chybějících diagnóz na eReceptech (`rok_nazev_
 
 ## 5. Diabetologická pracoviště v krajích ČR (ÚZIS NRPZS NR-01-06)
 
-Celkem **814** registrovaných diabetologických pracovišť (z toho **806** s oborem endokrinologie a diabetologie pro dospělé, **28** s přesným oborem dětská endokrinologie a diabetologie a **20** smíšených pracovišť s oběma obory současně; po přísném vyřazení praktiků, následné péče, lékáren, laboratoří, radiologií, lázní a center klinických studií). V okresním pohledu (`t1d-clinics-by-district.csv`, 77 okresů LAU-1 připojitelných 1:1 k `t1d-ndr-by-district.csv`) má přesný obor dětské diabetologie zapsán **22 okresů** a **55 okresů** vykazuje 0. Samostatný adresář `t1d-clinics-sites.csv` publikuje **593** pracovišť právnických osob a nemocnic (221 ordinací fyzických osob a pojmenovaných `s.r.o.` s lékařským titulem zůstává z důvodu minimalizace osobních údajů jen v součtech). Nejde o přepočtené úvazky (FTE) ani o seznam akreditovaných Diabetologických center oprávněných k indikaci inzulinových pump (dle seznamu ČDS 20 dospělých center typu 1 a 2 a 6 pediatrických Center vysoce specializované péče; v [registru ČENDA](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) je zapojeno 48 dětských pracovišť, stav 12/2026, z nichž část je v NRPZS vedena pod obecným dětským lékařstvím + diabetologií):
+Celkem **815** registrovaných diabetologických pracovišť (z toho **807** s oborem endokrinologie a diabetologie pro dospělé, **28** s přesným oborem dětská endokrinologie a diabetologie a **20** smíšených pracovišť s oběma obory současně; po přísném vyřazení praktiků, následné péče, lékáren, laboratoří, radiologií, lázní a center klinických studií). V okresním pohledu (`t1d-clinics-by-district.csv`, 77 okresů LAU-1 připojitelných 1:1 k `t1d-ndr-by-district.csv`) má přesný obor dětské diabetologie zapsán **22 okresů** a **55 okresů** vykazuje 0. Samostatný adresář `t1d-clinics-sites.csv` publikuje **598** pracovišť právnických osob a nemocnic (217 ordinací fyzických osob a pojmenovaných `s.r.o.` s lékařským titulem zůstává z důvodu minimalizace osobních údajů jen v součtech). Nejde o přepočtené úvazky (FTE) ani o seznam akreditovaných Diabetologických center oprávněných k indikaci inzulinových pump (dle seznamu ČDS 20 dospělých center typu 1 a 2 a 6 pediatrických Center vysoce specializované péče; v [registru ČENDA](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) je zapojeno 48 dětských pracovišť, stav 12/2026, z nichž část je v NRPZS vedena pod obecným dětským lékařstvím + diabetologií):
 
 | Kraj                 | Celkem unikátních pracovišť | Dospělá diabetologie | Dětská diabetologie | Smíšená (oba obory) |
 | -------------------- | --------------------------: | -------------------: | ------------------: | ------------------: |
-| Hlavní město Praha   |                         157 |                  157 |                   4 |                   4 |
+| Hlavní město Praha   |                         159 |                  159 |                   4 |                   4 |
 | Moravskoslezský kraj |                          94 |                   94 |                   3 |                   3 |
-| Středočeský kraj     |                          89 |                   86 |                   3 |                   0 |
-| Jihomoravský kraj    |                          77 |                   75 |                   4 |                   2 |
-| Ústecký kraj         |                          62 |                   62 |                   2 |                   2 |
+| Středočeský kraj     |                          90 |                   87 |                   3 |                   0 |
+| Jihomoravský kraj    |                          76 |                   74 |                   4 |                   2 |
+| Ústecký kraj         |                          63 |                   63 |                   2 |                   2 |
 | Zlínský kraj         |                          57 |                   57 |                   2 |                   2 |
 | Olomoucký kraj       |                          46 |                   45 |                   3 |                   2 |
-| Plzeňský kraj        |                          42 |                   42 |                   1 |                   1 |
+| Plzeňský kraj        |                          41 |                   41 |                   1 |                   1 |
 | Královéhradecký kraj |                          40 |                   39 |                   2 |                   1 |
 | Pardubický kraj      |                          36 |                   36 |                   1 |                   1 |
 | Kraj Vysočina        |                          36 |                   36 |                   0 |                   0 |
-| Jihočeský kraj       |                          35 |                   35 |                   0 |                   0 |
+| Jihočeský kraj       |                          34 |                   34 |                   0 |                   0 |
 | Liberecký kraj       |                          23 |                   22 |                   3 |                   2 |
 | Karlovarský kraj     |                          20 |                   20 |                   0 |                   0 |
 
@@ -318,19 +318,19 @@ Tabulky `t1d-device-prescribing-by-region` a `t1d-device-prescribing-by-site-typ
 | Hlavní město Praha                        |                466,2 |             1 990,8 |                 412,5 |              1 065,9 |
 | Středočeský kraj                          |                 48,7 |               424,6 |                  32,7 |                 74,6 |
 | Jihočeský kraj                            |                 86,4 |               382,2 |                  45,2 |                146,3 |
-| Plzeňský kraj                             |                 95,2 |               493,4 |                  78,8 |                201,5 |
-| Karlovarský kraj                          |                 44,0 |               207,3 |                skryto |                 88,3 |
+| Plzeňský kraj                             |                 95,2 |               493,3 |                  78,8 |                201,5 |
+| Karlovarský kraj                          |                 44,0 |               201,8 |                skryto |                 88,3 |
 | Ústecký kraj                              |                 95,4 |               450,3 |                skryto |                155,3 |
 | Liberecký kraj                            |                 64,2 |               260,1 |                  55,3 |                 71,8 |
 | Královéhradecký kraj                      |                 92,9 |               527,8 |                  57,3 |                164,1 |
 | Pardubický kraj                           |                 67,2 |               335,2 |                skryto |               skryto |
 | Kraj Vysočina                             |                 76,8 |               317,8 |                  36,5 |                 66,5 |
-| Jihomoravský kraj                         |                197,0 |             1 011,8 |                 165,9 |                307,3 |
+| Jihomoravský kraj                         |                197,0 |               968,9 |                 165,9 |                307,3 |
 | Olomoucký kraj                            |                 92,2 |               527,2 |                  61,8 |                320,3 |
 | Zlínský kraj                              |                 69,3 |               370,5 |                  43,1 |                 72,5 |
 | Moravskoslezský kraj                      |                183,8 |               822,9 |                 162,3 |                346,8 |
 | Poskytovatel s pracovišti ve více krajích |               skryto |               217,0 |                skryto |                 63,4 |
-| Poskytovatel nenalezen v NRPZS            |               skryto |                15,7 |                skryto |               skryto |
+| Poskytovatel nenalezen v NRPZS            |               skryto |                64,2 |                skryto |               skryto |
 
 Celostátně podle typu pracoviště (`cds_centre` = pracoviště poskytovatele, který provozuje centrum ČDS; jedno IČO může mít i další ambulance). Poslední dva sloupce jsou osoboměsíce u samotných inzulinových pump, tedy přibližně počet vydaných pump za rok:
 
@@ -695,19 +695,23 @@ Poznámka: data za rok **2026** jsou zatím předběžná (uzavřeno po Q2).
 | `uzis-nr-04-40`           | Wed, 04 Nov 2026 09:00:23 GMT | `b5547f8b77ad26cf` |
 | `uzis-nr-23-01`           | Wed, 04 Nov 2026 10:01:37 GMT | `258e455c4f9b101b` |
 | `uzis-nr-04-09`           | Mon, 09 Nov 2026 12:37:52 GMT | `ac43f8b242d91508` |
+| `uzis-nr-04-28`           | Wed, 18 Nov 2026 06:57:50 GMT | `36aae130c9090dad` |
 | `uzis-nr-04-30`           | Wed, 18 Nov 2026 06:59:46 GMT | `ab0ee4f92ae15a1c` |
 | `uzis-nr-04-77`           | Wed, 18 Nov 2026 07:06:16 GMT | `1595dcc656abab83` |
 | `uzis-nr-04-78`           | Wed, 18 Nov 2026 07:06:41 GMT | `6097d5524fc4a2ce` |
 | `uzis-nr-04-79`           | Wed, 18 Nov 2026 07:07:03 GMT | `52fcabde23cb06fb` |
 | `uzis-nr-04-79-2020`      | Mon, 16 Nov 2026 18:19:12 GMT | `7abea3e97525111a` |
 | `uzis-nr-04-79-2010-2019` | Tue, 11 Aug 2026 07:16:33 GMT | `c438c844fb5f7e02` |
+| `uzis-nr-04-38`           | Thu, 17 Dec 2026 14:55:39 GMT | `86cc0b235eaf0e2a` |
 | `uzis-nr-04-46`           | Wed, 18 Nov 2026 07:01:57 GMT | `e6c9b34b1821421b` |
 | `uzis-nr-04-68`           | Thu, 22 Oct 2026 06:24:09 GMT | `4cf63cb9f72896b3` |
-| `uzis-nr-01-06`           | Tue, 01 Dec 2026 06:05:59 GMT | `e13480083557c99a` |
+| `uzis-nr-01-06`           | Fri, 01 Jan 2027 06:06:20 GMT | `6103d21bd894b861` |
 | `csu-oby02d`              | Wed, 16 Sep 2026 04:01:44 GMT | `882200b3273c913e` |
 | `csu-oby04bcr`            | Tue, 27 Oct 2026 05:01:03 GMT | `b9534272718a1b02` |
-| `vzp-pzt-poukaz`          | Mon, 30 Nov 2026 11:12:09 GMT | `f77958f2a41f4076` |
-| `vzp-pzt-prev`            | Fri, 30 Oct 2026 11:02:12 GMT | `b2d9137eb6552040` |
+| `csu-oby04pric05`         | Fri, 09 Oct 2026 04:02:50 GMT | `a5a31584f43e746b` |
+| `vzp-pzt-poukaz`          | Thu, 31 Dec 2026 11:18:07 GMT | `60a604cdba0af6e2` |
+| `vzp-pzt-prev`            | Mon, 30 Nov 2026 11:12:09 GMT | `f77958f2a41f4076` |
+| `vzp-pzt-2026`            | Mon, 30 Nov 2026 11:12:09 GMT | `f77958f2a41f4076` |
 | `vzp-pzt-2025`            | Wed, 22 Jan 2025 12:18:07 GMT | `c726d74cc6bae68a` |
 | `vzp-pzt-2024`            | Mon, 15 Jan 2024 09:57:45 GMT | `695d618448579804` |
 | `vzp-pzt-2023`            | Tue, 31 Jan 2023 10:05:44 GMT | `1c4a463c9d673f77` |
@@ -721,7 +725,4 @@ Poznámka: data za rok **2026** jsou zatím předběžná (uzavřeno po Q2).
 | `sukl-erecept-vydej-2024` | Tue, 25 Aug 2026 10:56:34 GMT | `83368e86783ebf15` |
 | `sukl-erecept-vydej-2025` | Tue, 25 Aug 2026 10:56:34 GMT | `67e520b122373b8b` |
 | `sukl-erecept-vydej-2026` | Wed, 09 Dec 2026 18:32:34 GMT | `3ee7891021460e06` |
-| `sukl-dlp`                | Tue, 15 Dec 2026 14:14:31 GMT | `04b118143a4b645d` |
-| `uzis-nr-04-38`           | Thu, 17 Dec 2026 14:55:39 GMT | `86cc0b235eaf0e2a` |
-| `csu-oby04pric05`         | Fri, 09 Oct 2026 04:02:50 GMT | `a5a31584f43e746b` |
-| `uzis-nr-04-28`           | Wed, 18 Nov 2026 06:57:50 GMT | `36aae130c9090dad` |
+| `sukl-dlp`                | Wed, 23 Dec 2026 14:18:21 GMT | `8b4c1a6f2e031d87` |

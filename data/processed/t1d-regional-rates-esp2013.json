@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv",
   "note": "Krajské míry na 100 000 obyvatel (ČSÚ OBY02D střední stav k 1. 7.) a přímá věková standardizace ESP 2013 (18 pětiletých pásem) s 95% Byar/Fay-Feuer CI a < 5 SDC.",
   "rows": [
@@ -22,7 +22,7 @@
       "asr_esp2013_ci_low": 430.05,
       "asr_esp2013_ci_high": 452.45,
       "hosp_e10_per_100k": null,
-      "clinics_per_100k": 11.22,
+      "clinics_per_100k": 11.37,
       "paediatric_clinics_per_100k_youth": 1.38,
       "suppression_flag": "none"
     },
@@ -45,7 +45,7 @@
       "asr_esp2013_ci_low": 524.63,
       "asr_esp2013_ci_high": 549.16,
       "hosp_e10_per_100k": null,
-      "clinics_per_100k": 6.06,
+      "clinics_per_100k": 6.12,
       "paediatric_clinics_per_100k_youth": 0.88,
       "suppression_flag": "none"
     },
@@ -68,7 +68,7 @@
       "asr_esp2013_ci_low": 636.02,
       "asr_esp2013_ci_high": 675.37,
       "hosp_e10_per_100k": null,
-      "clinics_per_100k": 5.37,
+      "clinics_per_100k": 5.21,
       "paediatric_clinics_per_100k_youth": 0,
       "suppression_flag": "none"
     },
@@ -91,7 +91,7 @@
       "asr_esp2013_ci_low": 633.79,
       "asr_esp2013_ci_high": 674.69,
       "hosp_e10_per_100k": null,
-      "clinics_per_100k": 6.87,
+      "clinics_per_100k": 6.7,
       "paediatric_clinics_per_100k_youth": 0.79,
       "suppression_flag": "none"
     },
@@ -137,7 +137,7 @@
       "asr_esp2013_ci_low": 682.68,
       "asr_esp2013_ci_high": 719.82,
       "hosp_e10_per_100k": null,
-      "clinics_per_100k": 7.69,
+      "clinics_per_100k": 7.81,
       "paediatric_clinics_per_100k_youth": 1.19,
       "suppression_flag": "none"
     },
@@ -252,7 +252,7 @@
       "asr_esp2013_ci_low": 569.36,
       "asr_esp2013_ci_high": 596.48,
       "hosp_e10_per_100k": null,
-      "clinics_per_100k": 6.27,
+      "clinics_per_100k": 6.19,
       "paediatric_clinics_per_100k_youth": 1.54,
       "suppression_flag": "none"
     },

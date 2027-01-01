@@ -24,7 +24,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5002620,test_strips,true,WELLION VIVALDI CALLA GLUKÓZOVÉ DIAGNOSTICKÉ PROUŽKY,MedTrust (Wellion),13,E109,1081
 2026,2,true,5013324,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E109,1042
 2026,2,true,5002606,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E109,999
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E109,976
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E109,976
 2026,2,true,5002620,test_strips,true,WELLION VIVALDI CALLA GLUKÓZOVÉ DIAGNOSTICKÉ PROUŽKY,MedTrust (Wellion),13,E108,959
 2026,2,true,5018758,cgm_sensor,true,Systém pro okamžité monitorování glukózy FreeStyle Libre 2Plus,Abbott,13,E103,880
 2026,2,true,5015875,cgm_sensor,false,"SENZOR PRO OKAMŽITOU MONITORACI GLUKÓZY FGM, FREE STYLE LIBRE 2",Abbott,13,E106,875
@@ -100,7 +100,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5008194,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK PERFORMA 50,Roche (Accu-Chek),13,E107,275
 2026,2,true,5015875,cgm_sensor,false,"SENZOR PRO OKAMŽITOU MONITORACI GLUKÓZY FGM, FREE STYLE LIBRE 2",Abbott,13,E104,270
 2026,2,true,5010286,test_strips,true,PROUŽKY DIAGNOSTICKÉ CONTOUR PLUS(PRO ZP KÓD 0169666;0142409),Ascensia (Contour),13,E105,268
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E107,267
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E107,267
 2026,2,true,5016544,pump_consumables,true,"YPSOPUMP ORBIT MICRO 2.0 INFUSION SET 5,5 MM/60 CM",Ypsomed,13,E109,267
 2026,2,true,5018624,pens_needles_lancets,true,Lancety MEDSUN,Lorex Distribution s.r.o.,13,E109,267
 2026,2,true,5002999,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E108,264
@@ -135,7 +135,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5010796,test_strips,true,WELLION GALILEO VLTAVA GLUKÓZOVÉ DIAGNOSTICKÉ PROUŽKY,MedTrust (Wellion),13,E108,198
 2026,2,true,5015037,pens_needles_lancets,true,NovoPen Echo Plus,Novo Nordisk,13,E109,197
 2026,2,true,5015109,insulin_pump,true,mylife Loop-CamAPS FX,Ypsomed,13,E109,197
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E106,194
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E106,194
 2026,2,true,5002624,pens_needles_lancets,true,LANCETY WELLION,MedTrust (Wellion),13,E108,192
 2026,2,true,5008178,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK GUIDE 50,Roche (Accu-Chek),13,E108,191
 2026,2,true,5011688,test_strips,true,DIAPHAN PRO SEBETESTOVÁNÍ,Erba Lachema,13,E109,191
@@ -238,7 +238,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5006902,test_strips,true,PROUŽKY DIAGNOSTICKÉ RIGHTEST GS720 / MYLIFE UNIO,Bionime (Rightest),13,E109,82
 2026,2,true,5008191,pens_needles_lancets,true,LANCETY ACCU-CHEK FASTCLIX 24,Roche (Accu-Chek),13,E108,82
 2026,2,true,5001317,test_strips,true,GLUCOLAB AUTO-CODING,Infopia (GlucoLab),13,E109,81
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E108,81
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E108,81
 2026,2,true,5002620,test_strips,true,WELLION VIVALDI CALLA GLUKÓZOVÉ DIAGNOSTICKÉ PROUŽKY,MedTrust (Wellion),13,E103,80
 2026,2,true,5005269,test_strips,true,PROUŽKY DIAGNOSTICKÉ ELEMENT AUTO-CODING 50 (PRO ZP KÓD 0085746),Infopia (GlucoLab),13,E108,80
 2026,2,true,5018231,test_strips,true,Testovací proužky FORA Diamond (TD-4365) pro měření cukru v krvi,TaiDoc,13,E105,80
@@ -302,7 +302,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5013079,insulin_pump,true,MINIMED 780G INZULÍNOVÁ PUMPA,Medtronic,13,E106,60
 2026,2,true,5006271,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,Tandem Diabetes Care,13,E101,59
 2026,2,true,5008754,pens_needles_lancets,true,JEHLY NOVOFINE,Novo Nordisk,13,E105,59
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E105,58
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E105,58
 2026,2,true,5007958,pump_consumables,true,MEDTRONIC RESERVOIR PARADIGM,Medtronic,13,E103,58
 2026,2,true,5013325,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E109,58
 2026,2,true,5018789,cgm_sensor,true,Systém pro kontinuální monitoring glukózy FreeStyle Libre 3Plus senzor,Abbott,13,E107,58
@@ -440,7 +440,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5015109,insulin_pump,true,mylife Loop-CamAPS FX,Ypsomed,13,E106,32
 2026,2,true,5015109,insulin_pump,true,mylife Loop-CamAPS FX,Ypsomed,13,E108,32
 2026,2,true,5018810,non_group05_e10,true,Ortopedická obuv pro diabetiky dw active,Diawin s.r.o.,13,E109,32
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E103,31
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E103,31
 2026,2,true,5005065,pens_needles_lancets,true,LANCETY DROPLET,HTL-STREFA,13,E109,31
 2026,2,true,5005264,test_strips,true,PROUŽKY DIAGNOSTICKÉ GLUNEO(PRO ZP KÓD 0169404),Infopia (GlucoLab),13,E104,31
 2026,2,true,5005374,pens_needles_lancets,true,JEHLY QFINE PRO VŠECHNA INZULÍNOVÁ PERA,Pharmacorp CZ s.r.o. v likvidaci,13,E108,31
@@ -501,11 +501,11 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5006320,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E104,25
 2026,2,true,5006327,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E107,25
 2026,2,true,5012616,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E106,25
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E104,24
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E104,24
 2026,2,true,5003513,glucometer,true,TD-4116 NEXT,TaiDoc,13,E107,24
 2026,2,true,5005264,test_strips,true,PROUŽKY DIAGNOSTICKÉ GLUNEO(PRO ZP KÓD 0169404),Infopia (GlucoLab),13,E102,24
 2026,2,true,5011941,pens_needles_lancets,true,Easydrip jehly do inzulinového pera,Lorex Distribution s.r.o.,13,E109,24
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E109,24
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E109,24
 2026,2,true,5013324,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E101,24
 2026,2,true,5015038,pens_needles_lancets,true,NovoPen 6,Novo Nordisk,13,E108,24
 2026,2,true,5016090,cgm_transmitter_receiver,true,"PŘIJÍMAČ PRO FGM, FREE STYLE LIBRE 2",Abbott,13,E104,24
@@ -684,7 +684,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5000286,non_group05_e10,true,OBINADLO ELASTICKÉ FIXAČNÍ - MOLLELAST,"Lohmann & Rauscher, s.r.o.",13,E105,13
 2026,2,true,5000296,non_group05_e10,true,OBINADLO ELASTICKÉ LENKIDEAL,"Lohmann & Rauscher, s.r.o.",13,E105,13
 2026,2,true,5000392,non_group05_e10,true,GÁZA HYDROFILNÍ SKLÁDANÁ KOMPRESY,"Lohmann & Rauscher, s.r.o.",13,E105,13
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E102,13
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E102,13
 2026,2,true,5005065,pens_needles_lancets,true,LANCETY DROPLET,HTL-STREFA,13,E107,13
 2026,2,true,5005269,test_strips,true,PROUŽKY DIAGNOSTICKÉ ELEMENT AUTO-CODING 50 (PRO ZP KÓD 0085746),Infopia (GlucoLab),13,E103,13
 2026,2,true,5006271,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,Tandem Diabetes Care,13,E102,13
@@ -840,7 +840,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5009949,non_group05_e10,true,OBINADLO ELASTICKÉ FIXAČNÍ PEHA FIX,HARTMANN - RICO a.s.,13,E109,9
 2026,2,true,5010395,non_group05_e10,true,KRYTÍ BACTIGRAS,"PROMEDICA PRAHA GROUP, a.s.",13,E105,9
 2026,2,true,5010645,pens_needles_lancets,true,BD MICRO-FINE PLUS STERILNÍ INZULÍNOVÉ STŘÍKAČKY,Becton Dickinson,13,E101,9
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E108,9
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E108,9
 2026,2,true,5013327,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E108,9
 2026,2,true,5013525,pump_consumables,true,"YPSOPUMP ORBIT MICRO INFUSION SET 5,5 MM/45 CM",Ypsomed,13,E108,9
 2026,2,true,5013526,pump_consumables,true,"YPSOPUMP ORBIT MICRO INFUSION SET 5,5 MM/60 CM",Ypsomed,13,E103,9
@@ -944,12 +944,12 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5011916,glucometer,true,GLUKOMETR WELLION GALILEO COMPACT,MedTrust (Wellion),13,E107,7
 2026,2,true,5012597,pump_consumables,true,MINIMED SURE-T INFUSION SET,Medtronic,13,E106,7
 2026,2,true,5012613,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E108,7
-2026,2,true,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E109,7
+2026,2,true,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E109,7
 2026,2,true,5013528,pump_consumables,true,"YPSOPUMP ORBIT MICRO INFUSION SET 5,5 MM/80 CM",Ypsomed,13,E107,7
 2026,2,true,5013771,pens_needles_lancets,true,Jehla do inzulinového pera - Medoject fine,Foxmedica export s.r.o.,13,E105,7
 2026,2,true,5014171,cgm_sensor,true,Guardian 4 Sensor,Medtronic,13,E100,7
 2026,2,true,5014302,pump_consumables,true,Accu-Chek InsightFlex,Roche (Accu-Chek),13,E108,7
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E109,7
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E109,7
 2026,2,true,5015035,pens_needles_lancets,true,NovoFine Plus injekční jehly,Novo Nordisk,13,E108,7
 2026,2,true,5015037,pens_needles_lancets,true,NovoPen Echo Plus,Novo Nordisk,13,E107,7
 2026,2,true,5015536,non_group05_e10,true,IODOSORB OINTMENT kadexomerová mast s jódem,"PROMEDICA PRAHA GROUP, a.s.",13,E105,7
@@ -1103,7 +1103,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5012610,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E107,5
 2026,2,true,5012611,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E108,5
 2026,2,true,5012615,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E107,5
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E106,5
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E106,5
 2026,2,true,5012693,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E108,5
 2026,2,true,5012693,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E107,5
 2026,2,true,5013404,non_group05_e10,true,Ortéza fixační Ligastep FIX Walker U0800,Thuasne CR s.r.o.,13,E107,5
@@ -1171,7 +1171,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5002999,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E101,4
 2026,2,true,5002999,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E100,4
 2026,2,true,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,13,E102,4
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E100,4
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E100,4
 2026,2,true,5004824,non_group05_e10,true,PRONTOSAN WOUND IRRIGATION SOLUTION,B. Braun Medical s.r.o.,13,E107,4
 2026,2,true,5004824,non_group05_e10,true,PRONTOSAN WOUND IRRIGATION SOLUTION,B. Braun Medical s.r.o.,13,E105,4
 2026,2,true,5004960,non_group05_e10,true,OBUV PRO DIABETIKY PROFYLAKTICKÁ MEDI,"BAŤA, akciová společnost",13,E107,4
@@ -1220,7 +1220,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5012613,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E106,4
 2026,2,true,5012614,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E10,4
 2026,2,true,5012614,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E102,4
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E107,4
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E107,4
 2026,2,true,5012690,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E106,4
 2026,2,true,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E101,4
 2026,2,true,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E103,4
@@ -1245,7 +1245,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5014172,cgm_transmitter_receiver,true,Guardian 4 Transmitter KIT,Medtronic,13,E10,4
 2026,2,true,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E106,4
 2026,2,true,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E107,4
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E107,4
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E107,4
 2026,2,true,5014604,non_group05_e10,true,BERLE PODPAŽNÍ DURALOVÁ DPB 10 HANDICAP,Handicap trade s.r.o.,13,E109,4
 2026,2,true,5014627,non_group05_e10,true,B. Braun Adhesive Remover,B. Braun Medical s.r.o.,13,E109,4
 2026,2,true,5015035,pens_needles_lancets,true,NovoFine Plus injekční jehly,Novo Nordisk,13,E106,4
@@ -1415,7 +1415,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5012612,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E108,3
 2026,2,true,5012612,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E109,3
 2026,2,true,5012616,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E102,3
-2026,2,true,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E107,3
+2026,2,true,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E107,3
 2026,2,true,5013079,insulin_pump,true,MINIMED 780G INZULÍNOVÁ PUMPA,Medtronic,13,E102,3
 2026,2,true,5013324,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E105,3
 2026,2,true,5013326,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E105,3
@@ -1691,9 +1691,9 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5012629,non_group05_e10,true,L-MESITRAN FOAM,LERAM pharmaceuticals s.r.o.,13,E107,2
 2026,2,true,5012629,non_group05_e10,true,L-MESITRAN FOAM,LERAM pharmaceuticals s.r.o.,13,E105,2
 2026,2,true,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E108,2
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E103,2
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E104,2
-2026,2,true,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E106,2
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E103,2
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E104,2
+2026,2,true,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E106,2
 2026,2,true,5012690,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E108,2
 2026,2,true,5012694,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E109,2
 2026,2,true,5012694,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E108,2
@@ -1731,7 +1731,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5014348,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E109,2
 2026,2,true,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E108,2
 2026,2,true,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E109,2
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E108,2
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E108,2
 2026,2,true,5014466,cgm_transmitter_receiver,true,Vysílač A8 Nano TouchCare,Medtrum,13,E101,2
 2026,2,true,5014466,cgm_transmitter_receiver,true,Vysílač A8 Nano TouchCare,Medtrum,13,E102,2
 2026,2,true,5014469,insulin_pump,true,Inzulínová náplasťová pumpa A8 Nano TouchCare + veškeré příslušenství,Medtrum,13,E102,2
@@ -1846,8 +1846,8 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5013936,non_group05_e10,true,KRYTÍ ČISTÍCÍ AKTIVNÍ HYDROCLEAN,HARTMANN - RICO a.s.,13,E105,2
 2026,2,true,5014172,cgm_transmitter_receiver,true,Guardian 4 Transmitter KIT,Medtronic,13,E100,2
 2026,2,true,5014303,pump_consumables,true,Accu-Chek InsightFlex,Roche (Accu-Chek),13,E109,2
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E103,2
-2026,2,true,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E106,2
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E103,2
+2026,2,true,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E106,2
 2026,2,true,5014467,cgm_sensor,true,Senzor pro kontinuální monitoraci glykémie A8 Nano TouchCare,Medtrum,13,E105,2
 2026,2,true,5014604,non_group05_e10,true,BERLE PODPAŽNÍ DURALOVÁ DPB 10 HANDICAP,Handicap trade s.r.o.,13,E107,2
 2026,2,true,5015035,pens_needles_lancets,true,NovoFine Plus injekční jehly,Novo Nordisk,13,E102,2
@@ -2039,7 +2039,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5003408,pens_needles_lancets,true,CLICKFINE,Ypsomed,13,E107,1
 2026,2,true,5003410,pens_needles_lancets,true,CLICKFINE,Ypsomed,13,E109,1
 2026,2,true,5003453,non_group05_e10,true,ABENA LIGHT EXTRA PLUS 3A,UNTRACO s.r.o.,13,E102,1
-2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E10,1
+2026,2,true,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E10,1
 2026,2,true,5003511,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,13,E108,1
 2026,2,true,5003513,glucometer,true,TD-4116 NEXT,TaiDoc,13,E104,1
 2026,2,true,5003590,non_group05_e10,true,BERLE FRANCOUZSKÁ ECO 120 100.22,ORTOSERVIS s.r.o.,13,E108,1
@@ -2761,7 +2761,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2026,2,true,5012602,pump_consumables,true,MINIMED SILHOUETTE INFUSION SET,Medtronic,13,E104,1
 2026,2,true,5012610,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E104,1
 2026,2,true,5012629,non_group05_e10,true,L-MESITRAN FOAM,LERAM pharmaceuticals s.r.o.,13,E108,1
-2026,2,true,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E102,1
+2026,2,true,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E102,1
 2026,2,true,5012712,non_group05_e10,true,AT51036 CHODÍTKO ČTYŘKOLOVÉ,Ortgroup Medical s.r.o.,13,E109,1
 2026,2,true,5012773,non_group05_e10,true,ABSORPČNÍ PODLOŽKA,BLACK STORM s.r.o.,13,E108,1
 2026,2,true,5013076,cgm_transmitter_receiver,true,Guardian Link (3) BLE vysílač,Medtronic,13,E109,1
@@ -2972,7 +2972,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5009545,test_strips,true,FREESTYLE OPTIUM - TESTOVACÍ PROUŽKY PRO MĚŘENÍ GLYKÉMIE,Abbott,13,E108,1221
 2025,4,false,5014172,cgm_transmitter_receiver,true,Guardian 4 Transmitter KIT,Medtronic,13,E109,1186
 2025,4,false,5005269,test_strips,true,PROUŽKY DIAGNOSTICKÉ ELEMENT AUTO-CODING 50 (PRO ZP KÓD 0085746),Infopia (GlucoLab),13,E108,1139
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E109,1117
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E109,1117
 2025,4,false,5013324,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E109,1099
 2025,4,false,5008178,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK GUIDE 50,Roche (Accu-Chek),13,E109,1041
 2025,4,false,5006318,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E109,954
@@ -3081,7 +3081,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5002607,pens_needles_lancets,true,WELLION MEDFINE PLUS JEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E109,306
 2025,4,false,5006325,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E108,303
 2025,4,false,5009545,test_strips,true,FREESTYLE OPTIUM - TESTOVACÍ PROUŽKY PRO MĚŘENÍ GLYKÉMIE,Abbott,13,E104,301
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E107,300
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E107,300
 2025,4,false,5015038,pens_needles_lancets,true,NovoPen 6,Novo Nordisk,13,E109,300
 2025,4,false,5015162,pens_needles_lancets,true,Sterilance lancety Clever,Lorex Distribution s.r.o.,13,E109,300
 2025,4,false,5010282,pens_needles_lancets,true,LANCETA PRO ODBĚR KRVE,"PROMEDICA PRAHA GROUP, a.s.",13,E109,289
@@ -3104,7 +3104,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012616,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E109,241
 2025,4,false,5003000,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E108,240
 2025,4,false,5007058,pens_needles_lancets,true,JEHLY PRO INZULÍNOVÁ PERA,Arkray,13,E109,235
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E106,233
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E106,233
 2025,4,false,5014466,cgm_transmitter_receiver,true,Vysílač A8 Nano TouchCare,Medtrum,13,E109,232
 2025,4,false,5005264,test_strips,true,PROUŽKY DIAGNOSTICKÉ GLUNEO(PRO ZP KÓD 0169404),Infopia (GlucoLab),13,E107,229
 2025,4,false,5012614,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E109,229
@@ -3137,7 +3137,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5006947,test_strips,true,PROUŽKY DIAGNOSTICKÉ RIGHTEST GS550 / MYLIFE PURA,Bionime (Rightest),13,E107,179
 2025,4,false,5002998,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E109,178
 2025,4,false,5008753,pens_needles_lancets,true,JEHLY NOVOFINE,Novo Nordisk,13,E103,178
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E108,170
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E108,170
 2025,4,false,5010636,pens_needles_lancets,true,BD INZULÍNOVÉ JEHLY K JEDNORÁZOVÉMU POUŽITÍ,Becton Dickinson,13,E108,168
 2025,4,false,5003015,test_strips,false,TESTOVACÍ PROUŽEK NA MĚŘENÍ GLUKÓZY ACS044,ForaCare,13,E106,167
 2025,4,false,5007256,test_strips,true,"PROUŽKY DIAGNOSTICKÉ GLUCOCARD X-SENSOR(PRO ZP KÓD 0151631,0085402)",Arkray,13,E109,164
@@ -3368,7 +3368,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5000296,non_group05_e10,true,OBINADLO ELASTICKÉ LENKIDEAL,"Lohmann & Rauscher, s.r.o.",13,E105,52
 2025,4,false,5002607,pens_needles_lancets,true,WELLION MEDFINE PLUS JEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E106,52
 2025,4,false,5002622,glucometer,true,GLUKOMETR WELLION CALLA MINI,MedTrust (Wellion),13,E107,52
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E105,52
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E105,52
 2025,4,false,5005373,pens_needles_lancets,true,JEHLY QFINE PRO VŠECHNA INZULÍNOVÁ PERA,Pharmacorp CZ s.r.o. v likvidaci,13,E108,52
 2025,4,false,5011942,test_strips,true,BIOLAND G-427BS TESTOVACÍ PROUŽKY,Bioland,13,E107,52
 2025,4,false,5012616,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E106,52
@@ -3409,7 +3409,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E107,45
 2025,4,false,5013547,pump_consumables,true,INFUZNÍ SETY INSET 6MM/60 CM,Ypsomed,13,E106,45
 2025,4,false,5002998,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E106,44
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E103,44
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E103,44
 2025,4,false,5005264,test_strips,true,PROUŽKY DIAGNOSTICKÉ GLUNEO(PRO ZP KÓD 0169404),Infopia (GlucoLab),13,E102,44
 2025,4,false,5007490,test_strips,true,ONE TOUCH SELECT PLUS TESTOVACÍ PROUŽKY,LifeScan,13,E106,44
 2025,4,false,5011688,test_strips,true,DIAPHAN PRO SEBETESTOVÁNÍ,Erba Lachema,13,E106,44
@@ -3427,7 +3427,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5015039,pens_needles_lancets,true,NovoPen 6,Novo Nordisk,13,E107,42
 2025,4,false,5005065,pens_needles_lancets,true,LANCETY DROPLET,HTL-STREFA,13,E105,41
 2025,4,false,5007440,pens_needles_lancets,true,LANCETY ONE TOUCH DELICA PLUS,LifeScan,13,E109,41
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E109,41
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E109,41
 2025,4,false,5013545,pump_consumables,true,INFUZNÍ SETY INSET 9MM/60 CM,Ypsomed,13,E109,41
 2025,4,false,5016902,test_strips,true,GLUCODR. S TESTOVACÍ PROUŽKY DO GLUKOMETRU,GlucoPharma,13,E106,41
 2025,4,false,5002615,glucometer,true,GLUKOMETR WELLION CALLA LIGHT,MedTrust (Wellion),13,E106,40
@@ -3636,7 +3636,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5016980,non_group05_e10,true,Ortopedická obuv pro diabetiky dw comfort leather,980,13,E105,22
 2025,4,false,4100037,non_group05_e10,true,VÝMĚNA BATERIE K INZULINOVÉ PUMPĚ,,13,E102,21
 2025,4,false,5003012,glucometer,false,SYSTÉM PRO SLEDOVÁNÍ CUKRU V KRVI FORA DM10,ForaCare,13,E109,21
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E104,21
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E104,21
 2025,4,false,5002961,pump_consumables,false,INFUZNÍ SET EASY RELEASE,SOOIL (DANA),13,E109,21
 2025,4,false,5005374,pens_needles_lancets,true,JEHLY QFINE PRO VŠECHNA INZULÍNOVÁ PERA,Pharmacorp CZ s.r.o. v likvidaci,13,E106,21
 2025,4,false,5006397,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E109,21
@@ -3653,7 +3653,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,4000052,non_group05_e10,true,VLOŽKY ORTOPEDICKÉ SPECIÁLNÍ NA ZAKÁZKU,,13,E105,20
 2025,4,false,5000285,non_group05_e10,true,OBINADLO ELASTICKÉ FIXAČNÍ - MOLLELAST,"Lohmann & Rauscher, s.r.o.",13,E105,20
 2025,4,false,5002998,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E107,20
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E102,20
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E102,20
 2025,4,false,5005003,non_group05_e10,true,AQVITOX FLOWFIBER AG,"Aqvitox Technology s.r.o., organizační složka",13,E105,20
 2025,4,false,5006276,insulin_pump,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2,Tandem Diabetes Care,13,E101,20
 2025,4,false,5006327,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E108,20
@@ -3745,7 +3745,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012613,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E109,16
 2025,4,false,5013404,non_group05_e10,true,Ortéza fixační Ligastep FIX Walker U0800,Thuasne CR s.r.o.,13,E107,16
 2025,4,false,5013771,pens_needles_lancets,true,Jehla do inzulinového pera - Medoject fine,Foxmedica export s.r.o.,13,E103,16
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E109,16
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E109,16
 2025,4,false,5015036,pens_needles_lancets,true,NovoPen Echo Plus,Novo Nordisk,13,E107,16
 2025,4,false,5015039,pens_needles_lancets,true,NovoPen 6,Novo Nordisk,13,E103,16
 2025,4,false,5015762,non_group05_e10,true,Ortopedická obuv pro diabetiky dw active,Pharmeca a.s.,13,E103,16
@@ -3773,7 +3773,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5010636,pens_needles_lancets,true,BD INZULÍNOVÉ JEHLY K JEDNORÁZOVÉMU POUŽITÍ,Becton Dickinson,13,E104,15
 2025,4,false,5012385,non_group05_e10,true,Granudacyn Wound Gel,"Mölnlycke Health Care, s.r.o.",13,E105,15
 2025,4,false,5012483,test_strips,true,TESTOVACÍ PROUŽKY PRO GLUKOMETR MYLIFE AVEO,Ypsomed,13,E108,15
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E108,15
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E108,15
 2025,4,false,5013327,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E107,15
 2025,4,false,5013537,pump_consumables,true,YPSOPUMP ORBIT SOFT INFUSION SET 9 MM/60 CM,Ypsomed,13,E108,15
 2025,4,false,5013769,pens_needles_lancets,true,Jehla do inzulinového pera - Medoject fine,Foxmedica export s.r.o.,13,E108,15
@@ -3978,7 +3978,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5011940,pens_needles_lancets,true,Easydrip jehly do inzulinového pera,Lorex Distribution s.r.o.,13,E102,10
 2025,4,false,5012598,pump_consumables,true,MINIMED SURE-T INFUSION SET,Medtronic,13,E107,10
 2025,4,false,5012599,pump_consumables,true,MINIMED SURE-T INFUSION SET,Medtronic,13,E109,10
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E107,10
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E107,10
 2025,4,false,5013079,insulin_pump,true,MINIMED 780G INZULÍNOVÁ PUMPA,Medtronic,13,E102,10
 2025,4,false,5013324,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E102,10
 2025,4,false,5013526,pump_consumables,true,"YPSOPUMP ORBIT MICRO INFUSION SET 5,5 MM/60 CM",Ypsomed,13,E103,10
@@ -4091,7 +4091,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012611,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E108,8
 2025,4,false,5010796,test_strips,true,WELLION GALILEO VLTAVA GLUKÓZOVÉ DIAGNOSTICKÉ PROUŽKY,MedTrust (Wellion),13,E102,8
 2025,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E108,8
-2025,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E109,8
+2025,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E109,8
 2025,4,false,5013452,non_group05_e10,true,NAWAlution,"PHARMCARE CZ, s.r.o.",13,E105,8
 2025,4,false,5013528,pump_consumables,true,"YPSOPUMP ORBIT MICRO INFUSION SET 5,5 MM/80 CM",Ypsomed,13,E108,8
 2025,4,false,5013535,pump_consumables,true,YPSOPUMP ORBIT SOFT INFUSION SET 6 MM/80 CM,Ypsomed,13,E108,8
@@ -4363,8 +4363,8 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012598,pump_consumables,true,MINIMED SURE-T INFUSION SET,Medtronic,13,E108,5
 2025,4,false,5012604,pump_consumables,true,MINIMED SILHOUETTE INFUSION SET,Medtronic,13,E104,5
 2025,4,false,5012613,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E104,5
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E103,5
-2025,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E107,5
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E103,5
+2025,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E107,5
 2025,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E107,5
 2025,4,false,5012697,non_group05_e10,true,KRYTÍ POLYURETANOVÉ PERMAFOAM CLASSIC,HARTMANN - RICO a.s.,13,E105,5
 2025,4,false,5013324,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E105,5
@@ -4389,7 +4389,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5014344,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E109,5
 2025,4,false,5014345,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E106,5
 2025,4,false,5014348,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E109,5
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E107,5
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E107,5
 2025,4,false,5014467,cgm_sensor,true,Senzor pro kontinuální monitoraci glykémie A8 Nano TouchCare,Medtrum,13,E101,5
 2025,4,false,5013771,pens_needles_lancets,true,Jehla do inzulinového pera - Medoject fine,Foxmedica export s.r.o.,13,E101,5
 2025,4,false,5014077,glucometer,true,GLUKOMETR CONTOUR PLUS ELITE,Ascensia (Contour),13,E105,5
@@ -4557,7 +4557,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5014301,pump_consumables,true,Accu-Chek InsightFlex,Roche (Accu-Chek),13,E109,4
 2025,4,false,5014329,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E108,4
 2025,4,false,5014333,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E103,4
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E108,4
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E108,4
 2025,4,false,5014469,insulin_pump,true,Inzulínová náplasťová pumpa A8 Nano TouchCare + veškeré příslušenství,Medtrum,13,E101,4
 2025,4,false,5014604,non_group05_e10,true,BERLE PODPAŽNÍ DURALOVÁ DPB 10 HANDICAP,Handicap trade s.r.o.,13,E105,4
 2025,4,false,5013546,pump_consumables,true,INFUZNÍ SETY INSET 6MM/80 CM,Ypsomed,13,E107,4
@@ -4765,7 +4765,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012612,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E103,3
 2025,4,false,5012614,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E105,3
 2025,4,false,5012615,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E104,3
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E106,3
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E106,3
 2025,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E103,3
 2025,4,false,5012693,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E107,3
 2025,4,false,5013076,cgm_transmitter_receiver,true,Guardian Link (3) BLE vysílač,Medtronic,13,E109,3
@@ -4786,7 +4786,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5014329,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E109,3
 2025,4,false,5014334,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E108,3
 2025,4,false,5014334,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E107,3
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E103,3
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E103,3
 2025,4,false,5014528,non_group05_e10,true,ESENTA - UBROUSKY S NEPÁLIVÝM PŘÍPRAVKEM,ConvaTec Česká republika s.r.o.,13,E109,3
 2025,4,false,5014529,non_group05_e10,true,ESENTA - SPREJ S NEPÁLIVÝM PŘÍPRAVKEM,ConvaTec Česká republika s.r.o.,13,E101,3
 2025,4,false,5013453,non_group05_e10,true,NAWAlution,"PHARMCARE CZ, s.r.o.",13,E105,3
@@ -4803,7 +4803,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5014317,pump_consumables,true,Accu-Chek Insight Tender,Roche (Accu-Chek),13,E109,3
 2025,4,false,5014320,pump_consumables,true,Accu-Chek Insight Tender,Roche (Accu-Chek),13,E109,3
 2025,4,false,5014332,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E103,3
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E106,3
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E106,3
 2025,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,13,E109,3
 2025,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,13,E107,3
 2025,4,false,5015211,glucometer,true,Wellion NEWTON GDH-FAD (BTE),MedTrust (Wellion),13,E108,3
@@ -5118,8 +5118,8 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012616,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E100,2
 2025,4,false,5012629,non_group05_e10,true,L-MESITRAN FOAM,LERAM pharmaceuticals s.r.o.,13,E105,2
 2025,4,false,5012629,non_group05_e10,true,L-MESITRAN FOAM,LERAM pharmaceuticals s.r.o.,13,E107,2
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E102,2
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E104,2
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E102,2
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E104,2
 2025,4,false,5013065,non_group05_e10,true,KRYTÍ ABSORPČNÍ OBOUSTRANNÉ CUREA P1 DUO,QuadraCare CZ s.r.o.,13,E105,2
 2025,4,false,5013079,insulin_pump,true,MINIMED 780G INZULÍNOVÁ PUMPA,Medtronic,13,E101,2
 2025,4,false,5013079,insulin_pump,true,MINIMED 780G INZULÍNOVÁ PUMPA,Medtronic,13,E105,2
@@ -5154,7 +5154,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5014332,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E109,2
 2025,4,false,5014347,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E109,2
 2025,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E108,2
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E104,2
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E104,2
 2025,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,13,E108,2
 2025,4,false,5014466,cgm_transmitter_receiver,true,Vysílač A8 Nano TouchCare,Medtrum,13,E101,2
 2025,4,false,5014467,cgm_sensor,true,Senzor pro kontinuální monitoraci glykémie A8 Nano TouchCare,Medtrum,13,E105,2
@@ -5236,7 +5236,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5003012,glucometer,false,SYSTÉM PRO SLEDOVÁNÍ CUKRU V KRVI FORA DM10,ForaCare,13,E102,2
 2025,4,false,5002664,non_group05_e10,true,Avicenum PHLEBO 360 punčochy lýtkové,"ARIES, a.s.",13,E105,2
 2025,4,false,5003507,pens_needles_lancets,true,CLEVER CHEK TD,TaiDoc,13,E102,2
-2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E100,2
+2025,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E100,2
 2025,4,false,5003513,glucometer,true,TD-4116 NEXT,TaiDoc,13,E104,2
 2025,4,false,5004962,non_group05_e10,true,OBUV PRO DIABETIKY PROFYLAKTICKÁ MEDI,"BAŤA, akciová společnost",13,E108,2
 2025,4,false,5004962,non_group05_e10,true,OBUV PRO DIABETIKY PROFYLAKTICKÁ MEDI,"BAŤA, akciová společnost",13,E109,2
@@ -5561,7 +5561,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5001088,non_group05_e10,true,KRYTÍ S MASTÍ A STŘÍBREM ATRAUMAN AG,HARTMANN - RICO a.s.,13,E109,1
 2025,4,false,5001116,non_group05_e10,true,KRYTÍ S MASTÍ GRASSOLIND,HARTMANN - RICO a.s.,13,E108,1
 2025,4,false,5001321,glucometer,true,GLUCOLAB AUTO-CODING,Infopia (GlucoLab),13,E107,1
-2025,4,false,5001593,non_group05_e10,true,ACTION 1 R,SIVAK medical technology s.r.o.,13,E104,1
+2025,4,false,5001593,non_group05_e10,true,(JEN CIRKULACE) ACTION 1 R,SIVAK medical technology s.r.o.,13,E104,1
 2025,4,false,5003414,pump_consumables,true,MYLIFE YPSOPUMP RESERVOIR,Ypsomed,13,E105,1
 2025,4,false,5003453,non_group05_e10,true,ABENA LIGHT EXTRA PLUS 3A,UNTRACO s.r.o.,13,E102,1
 2025,4,false,5003541,non_group05_e10,true,BERLE FRANCOUZSKÁ MAGIC TWIN 103,ORTOSERVIS s.r.o.,13,E106,1
@@ -5919,7 +5919,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5011017,pens_needles_lancets,false,PRONTO DIGITEST SENSITIVE,A.IMPORT.CZ spol. s r.o.,13,E102,1
 2025,4,false,5011017,pens_needles_lancets,false,PRONTO DIGITEST SENSITIVE,A.IMPORT.CZ spol. s r.o.,13,E104,1
 2025,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E102,1
-2025,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E108,1
+2025,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E108,1
 2025,4,false,5013081,non_group05_e10,true,NÁPLAST HYPOALERGENNÍ COSMOPOR STERILNÍ,HARTMANN - RICO a.s.,13,E105,1
 2025,4,false,5011217,test_strips,true,IDIA TESTOVACÍ PROUŽKY NA MĚŘENÍ KREVNÍ GLUKÓZY,Foxmedica export s.r.o.,13,E107,1
 2025,4,false,5011217,test_strips,true,IDIA TESTOVACÍ PROUŽKY NA MĚŘENÍ KREVNÍ GLUKÓZY,Foxmedica export s.r.o.,13,E106,1
@@ -5985,7 +5985,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5012612,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E106,1
 2025,4,false,5014245,non_group05_e10,true,StomFoam Maxi,ALP ecology s.r.o.,13,E105,1
 2025,4,false,5012655,cgm_sensor,false,SENSOR PRO KONTINUÁLNÍ MONITORACI GLYKÉMIE A7+ TOUCHCARE,Medtrum,13,E109,1
-2025,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E105,1
+2025,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E105,1
 2025,4,false,5014257,pump_consumables,true,Accu-Chek FlexLink,Roche (Accu-Chek),13,E103,1
 2025,4,false,5014257,pump_consumables,true,Accu-Chek FlexLink,Roche (Accu-Chek),13,E107,1
 2025,4,false,5014260,pump_consumables,true,Accu-Chek FlexLink,Roche (Accu-Chek),13,E107,1
@@ -6039,7 +6039,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5015036,pens_needles_lancets,true,NovoPen Echo Plus,Novo Nordisk,13,E102,1
 2025,4,false,5015037,pens_needles_lancets,true,NovoPen Echo Plus,Novo Nordisk,13,E105,1
 2025,4,false,5015109,insulin_pump,true,mylife Loop-CamAPS FX,Ypsomed,13,E105,1
-2025,4,false,5015145,non_group05_e10,true,MEGO,SIV Kladno s.r.o.,13,E105,1
+2025,4,false,5015145,non_group05_e10,true,MEGO 2G,SIV Kladno s.r.o.,13,E105,1
 2025,4,false,5014256,pump_consumables,true,Accu-Chek FlexLink,Roche (Accu-Chek),13,E107,1
 2025,4,false,5014257,pump_consumables,true,Accu-Chek FlexLink,Roche (Accu-Chek),13,E108,1
 2025,4,false,5014260,pump_consumables,true,Accu-Chek FlexLink,Roche (Accu-Chek),13,E106,1
@@ -6067,7 +6067,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E104,1
 2025,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E102,1
 2025,4,false,5014446,non_group05_e10,true,SENI ACTIVE BASIC LARGE,TZMO Czech Republic s.r.o.,13,E109,1
-2025,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E105,1
+2025,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E105,1
 2025,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,13,E105,1
 2025,4,false,5014465,test_strips,true,Testovací proužky na glykémii na bazi glucose dehydrogenázy (GDH-FAD),LEIBI MEDICAL s.r.o.,13,E109,1
 2025,4,false,5015204,non_group05_e10,true,ABENA PANTS PREMIUM L3,UNTRACO s.r.o.,13,E107,1
@@ -6423,7 +6423,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5002532,non_group05_e10,true,PODLOŽKY ABSORPČNÍ ID PROTECT SUPER,"MePro Trading, s.r.o.",13,E107,1
 2025,4,false,5002591,non_group05_e10,true,ORTHOWEDGE,"ELEKTA, s.r.o.",13,E105,1
 2025,4,false,5002595,non_group05_e10,true,ORTHOWEDGE LIGHT,"ELEKTA, s.r.o.",13,E105,1
-2025,4,false,5002597,non_group05_e10,true,MED-SURG,"ELEKTA, s.r.o.",13,E105,1
+2025,4,false,5002597,non_group05_e10,false,MED-SURG,"ELEKTA, s.r.o.",13,E105,1
 2025,4,false,5002600,pens_needles_lancets,true,WELLION SAFETY LANCETS 23G,MedTrust (Wellion),13,E104,1
 2025,4,false,5002602,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E108,1
 2025,4,false,5002605,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E101,1
@@ -6435,7 +6435,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2025,4,false,5002500,non_group05_e10,true,KALHOTKY ABSORPČNÍ ID SLIP X-LARGE-SUPER,"MePro Trading, s.r.o.",13,E109,1
 2025,4,false,5002520,non_group05_e10,true,SENI CLASSIC EXTRA LARGE,TZMO Czech Republic s.r.o.,13,E107,1
 2025,4,false,5002525,non_group05_e10,true,SENI CLASSIC QUATRO LARGE,TZMO Czech Republic s.r.o.,13,E107,1
-2025,4,false,5002597,non_group05_e10,true,MED-SURG,"ELEKTA, s.r.o.",13,E107,1
+2025,4,false,5002597,non_group05_e10,false,MED-SURG,"ELEKTA, s.r.o.",13,E107,1
 2025,4,false,5002603,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E108,1
 2025,4,false,5002607,pens_needles_lancets,true,WELLION MEDFINE PLUS JEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E100,1
 2025,4,false,5002608,pens_needles_lancets,true,WELLION MEDFINE PLUS JEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E105,1
@@ -6895,7 +6895,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5002606,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E108,1261
 2024,4,false,5014172,cgm_transmitter_receiver,true,Guardian 4 Transmitter KIT,Medtronic,13,E109,1118
 2024,4,false,5008194,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK PERFORMA 50,Roche (Accu-Chek),13,E109,1105
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E109,993
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E109,993
 2024,4,false,5008178,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK GUIDE 50,Roche (Accu-Chek),13,E109,968
 2024,4,false,5008753,pens_needles_lancets,true,JEHLY NOVOFINE,Novo Nordisk,13,E108,952
 2024,4,false,5003015,test_strips,false,TESTOVACÍ PROUŽEK NA MĚŘENÍ GLUKÓZY ACS044,ForaCare,13,E108,950
@@ -7006,7 +7006,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5007465,test_strips,true,ONE TOUCH VERIO TESTOVACÍ PROUŽKY,LifeScan,13,E107,303
 2024,4,false,5008754,pens_needles_lancets,true,JEHLY NOVOFINE,Novo Nordisk,13,E108,301
 2024,4,false,5014172,cgm_transmitter_receiver,true,Guardian 4 Transmitter KIT,Medtronic,13,E108,300
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E107,288
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E107,288
 2024,4,false,5008178,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK GUIDE 50,Roche (Accu-Chek),13,E107,288
 2024,4,false,5013324,pump_consumables,true,MiniMed Mio Advance,ConvaTec / Unomedical,13,E108,288
 2024,4,false,5007058,pens_needles_lancets,true,JEHLY PRO INZULÍNOVÁ PERA,Arkray,13,E109,286
@@ -7051,7 +7051,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5013771,pens_needles_lancets,true,Jehla do inzulinového pera - Medoject fine,Foxmedica export s.r.o.,13,E109,202
 2024,4,false,5002624,pens_needles_lancets,true,LANCETY WELLION,MedTrust (Wellion),13,E106,201
 2024,4,false,5002605,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E109,200
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E106,200
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E106,200
 2024,4,false,5013771,pens_needles_lancets,true,Jehla do inzulinového pera - Medoject fine,Foxmedica export s.r.o.,13,E108,199
 2024,4,false,5003000,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E105,194
 2024,4,false,5016090,cgm_transmitter_receiver,true,"PŘIJÍMAČ PRO FGM, FREE STYLE LIBRE 2",Abbott,13,E106,190
@@ -7122,7 +7122,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5015875,cgm_sensor,false,"SENZOR PRO OKAMŽITOU MONITORACI GLUKÓZY FGM, FREE STYLE LIBRE 2",Abbott,13,E100,125
 2024,4,false,5008194,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK PERFORMA 50,Roche (Accu-Chek),13,E103,124
 2024,4,false,5006947,test_strips,true,PROUŽKY DIAGNOSTICKÉ RIGHTEST GS550 / MYLIFE PURA,Bionime (Rightest),13,E108,121
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E108,120
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E108,120
 2024,4,false,5005264,test_strips,true,PROUŽKY DIAGNOSTICKÉ GLUNEO(PRO ZP KÓD 0169404),Infopia (GlucoLab),13,E106,120
 2024,4,false,5006902,test_strips,true,PROUŽKY DIAGNOSTICKÉ RIGHTEST GS720 / MYLIFE UNIO,Bionime (Rightest),13,E108,119
 2024,4,false,5009964,non_group05_e10,true,VATA BUNIČITÁ DĚLENÁ PUR-ZELLIN,HARTMANN - RICO a.s.,13,E107,118
@@ -7314,9 +7314,9 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5013534,pump_consumables,true,YPSOPUMP ORBIT SOFT INFUSION SET 6 MM/45 CM,Ypsomed,13,E109,51
 2024,4,false,5015039,pens_needles_lancets,true,NovoPen 6,Novo Nordisk,13,E106,51
 2024,4,false,5000392,non_group05_e10,true,GÁZA HYDROFILNÍ SKLÁDANÁ KOMPRESY,"Lohmann & Rauscher, s.r.o.",13,E105,50
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E105,50
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E105,50
 2024,4,false,5008194,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK PERFORMA 50,Roche (Accu-Chek),13,E102,50
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E109,50
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E109,50
 2024,4,false,5006387,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E109,49
 2024,4,false,5006759,non_group05_e10,true,AQUACEL AG+ EXTRA,ConvaTec Česká republika s.r.o.,13,E105,49
 2024,4,false,5014174,cgm_transmitter_receiver,true,Guardian 4 System KIT,Medtronic,13,E109,49
@@ -7401,14 +7401,14 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5015036,pens_needles_lancets,true,NovoPen Echo Plus,Novo Nordisk,13,E108,36
 2024,4,false,5000285,non_group05_e10,true,OBINADLO ELASTICKÉ FIXAČNÍ - MOLLELAST,"Lohmann & Rauscher, s.r.o.",13,E105,35
 2024,4,false,5001319,test_strips,true,EASYGLUCO AUTO-CODING,Infopia (GlucoLab),13,E109,35
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E103,35
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E103,35
 2024,4,false,5004963,non_group05_e10,true,OBUV PRO DIABETIKY PROFYLAKTICKÁ MEDI,"BAŤA, akciová společnost",13,E107,35
 2024,4,false,5010284,glucometer,true,GLUKOMETR CONTOUR PLUS ONE,Ascensia (Contour),13,E109,35
 2024,4,false,5009162,pens_needles_lancets,false,JEHLY INPEN PRO VŠECHNA INZULÍNOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E107,35
 2024,4,false,5011688,test_strips,true,DIAPHAN PRO SEBETESTOVÁNÍ,Erba Lachema,13,E101,35
 2024,4,false,5012615,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E109,35
 2024,4,false,5013526,pump_consumables,true,"YPSOPUMP ORBIT MICRO INFUSION SET 5,5 MM/60 CM",Ypsomed,13,E108,35
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E109,35
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E109,35
 2024,4,false,5003000,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E103,34
 2024,4,false,5007058,pens_needles_lancets,true,JEHLY PRO INZULÍNOVÁ PERA,Arkray,13,E102,34
 2024,4,false,5007058,pens_needles_lancets,true,JEHLY PRO INZULÍNOVÁ PERA,Arkray,13,E104,34
@@ -7469,7 +7469,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5008196,test_strips,true,PROUŽKY DIAGNOSTICKÉ ACCU-CHEK INSTANT 50,Roche (Accu-Chek),13,E101,28
 2024,4,false,5010282,pens_needles_lancets,true,LANCETA PRO ODBĚR KRVE,"PROMEDICA PRAHA GROUP, a.s.",13,E105,28
 2024,4,false,5010796,test_strips,true,WELLION GALILEO VLTAVA GLUKÓZOVÉ DIAGNOSTICKÉ PROUŽKY,MedTrust (Wellion),13,E104,28
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E108,28
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E108,28
 2024,4,false,5013773,pens_needles_lancets,true,Jehla do inzulinového pera - Medoject fine,Foxmedica export s.r.o.,13,E107,28
 2024,4,false,5015036,pens_needles_lancets,true,NovoPen Echo Plus,Novo Nordisk,13,E101,28
 2024,4,false,5003000,pens_needles_lancets,true,INZULÍNOVÉ JEHLY VERIFINE,MTE spol. s r.o.,13,E102,27
@@ -7607,7 +7607,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5000073,test_strips,true,PROUŽKY DIAGNOSTICKÉ SD-CHECK GOLD (PRO ZP KÓD 0085482),SD Biosensor,13,E108,19
 2024,4,false,5002599,pens_needles_lancets,true,AUTOLANCETA WELLION PRO 2,MedTrust (Wellion),13,E108,19
 2024,4,false,5003409,pens_needles_lancets,true,CLICKFINE,Ypsomed,13,E104,19
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E104,19
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E104,19
 2024,4,false,5004967,non_group05_e10,true,OBUV PRO DIABETIKY-PROFYLAKTICKÁ-MEDI,"BAŤA, akciová společnost",13,E109,19
 2024,4,false,5005065,pens_needles_lancets,true,LANCETY DROPLET,HTL-STREFA,13,E105,19
 2024,4,false,5006321,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E108,19
@@ -7631,7 +7631,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5008665,cgm_sensor,true,GUARDIAN SENSOR (3),Medtronic,13,E108,18
 2024,4,false,5011217,test_strips,true,IDIA TESTOVACÍ PROUŽKY NA MĚŘENÍ KREVNÍ GLUKÓZY,Foxmedica export s.r.o.,13,E108,18
 2024,4,false,5011941,pens_needles_lancets,true,Easydrip jehly do inzulinového pera,Lorex Distribution s.r.o.,13,E106,18
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E107,18
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E107,18
 2024,4,false,5013537,pump_consumables,true,YPSOPUMP ORBIT SOFT INFUSION SET 9 MM/60 CM,Ypsomed,13,E106,18
 2024,4,false,5014173,cgm_sensor,true,Guardian 4 Sensor,Medtronic,13,E106,18
 2024,4,false,5014261,pump_consumables,true,Accu-Chek FlexLink,Roche (Accu-Chek),13,E109,18
@@ -7686,7 +7686,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5002622,glucometer,true,GLUKOMETR WELLION CALLA MINI,MedTrust (Wellion),13,E109,15
 2024,4,false,5003329,pens_needles_lancets,true,FREESTYLE LANCING DEVICE II,Abbott,13,E106,15
 2024,4,false,5003411,pens_needles_lancets,true,CLICKFINE,Ypsomed,13,E108,15
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E102,15
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E102,15
 2024,4,false,5006292,test_strips,false,PROUŽKY DIAGNOSTICKÉ VERI-Q BALANCE (PRO ZP KÓDY 0170787-8; 0142142),A.IMPORT.CZ spol. s r.o.,13,E104,15
 2024,4,false,5006292,test_strips,false,PROUŽKY DIAGNOSTICKÉ VERI-Q BALANCE (PRO ZP KÓDY 0170787-8; 0142142),A.IMPORT.CZ spol. s r.o.,13,E108,15
 2024,4,false,5006318,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E103,15
@@ -7771,7 +7771,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5013452,non_group05_e10,true,NAWAlution,"PHARMCARE CZ, s.r.o.",13,E105,13
 2024,4,false,5013546,pump_consumables,true,INFUZNÍ SETY INSET 6MM/80 CM,Ypsomed,13,E109,13
 2024,4,false,5014302,pump_consumables,true,Accu-Chek InsightFlex,Roche (Accu-Chek),13,E103,13
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E108,13
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E108,13
 2024,4,false,5015038,pens_needles_lancets,true,NovoPen 6,Novo Nordisk,13,E103,13
 2024,4,false,5016914,non_group05_e10,true,"Suprasorb Liquacel Ag, krytí s hydrovláknem a stříbrem","Lohmann & Rauscher, s.r.o.",13,E105,13
 2024,4,false,0163572,non_group05_e10,false,"(kód VZP 0163572 mimo sk. 05, sk. 44)",,03,E103,12
@@ -7894,7 +7894,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5013528,pump_consumables,true,"YPSOPUMP ORBIT MICRO INFUSION SET 5,5 MM/80 CM",Ypsomed,13,E108,10
 2024,4,false,5013534,pump_consumables,true,YPSOPUMP ORBIT SOFT INFUSION SET 6 MM/45 CM,Ypsomed,13,E108,10
 2024,4,false,5013545,pump_consumables,true,INFUZNÍ SETY INSET 9MM/60 CM,Ypsomed,13,E107,10
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E107,10
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E107,10
 2024,4,false,5010038,non_group05_e10,true,OBINADLO ELASTICKÉ IDEALTEX,HARTMANN - RICO a.s.,13,E105,10
 2024,4,false,5010284,glucometer,true,GLUKOMETR CONTOUR PLUS ONE,Ascensia (Contour),13,E106,10
 2024,4,false,5015210,test_strips,true,Wellion NEWTON testovací proužky,MedTrust (Wellion),13,E106,10
@@ -8020,7 +8020,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5014173,cgm_sensor,true,Guardian 4 Sensor,Medtronic,13,E104,8
 2024,4,false,5014292,pump_consumables,true,Accu-Chek InsightFlex,Roche (Accu-Chek),13,E106,8
 2024,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E107,8
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E103,8
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E103,8
 2024,4,false,5014466,cgm_transmitter_receiver,true,Vysílač A8 Nano TouchCare,Medtrum,13,E103,8
 2024,4,false,5014467,cgm_sensor,true,Senzor pro kontinuální monitoraci glykémie A8 Nano TouchCare,Medtrum,13,E104,8
 2024,4,false,5014531,non_group05_e10,true,ESENTA - SPREJ S NEPÁLIVÝM KOŽNÍM FILMEM,ConvaTec Česká republika s.r.o.,13,E109,8
@@ -8224,7 +8224,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5014329,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E106,6
 2024,4,false,5014344,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E109,6
 2024,4,false,5014345,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E106,6
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E106,6
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E106,6
 2024,4,false,5014449,cgm_transmitter_receiver,false,PŘIJÍMAČ CT-100BD,POCTech,13,E109,6
 2024,4,false,5014605,non_group05_e10,true,Krytí na rány CERDAK BASIC 7x7 cm,"PHARMCARE CZ, s.r.o.",13,E105,6
 2024,4,false,5015038,pens_needles_lancets,true,NovoPen 6,Novo Nordisk,13,E102,6
@@ -8240,7 +8240,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5017237,test_strips,true,SEJOY Testovací proužky pro měření hladiny glukózy v krvi,Sejoy,13,E108,6
 2024,4,false,5011960,insulin_pump,false,NÁPLASŤOVÁ INZULÍNOVÁ PUMPA EQUIL VČETNĚ PŘÍSLUŠENSTVÍ NA 1 ROK,,13,E109,6
 2024,4,false,5012384,non_group05_e10,true,Granudacyn Wound Irrigation Solution,"Mölnlycke Health Care, s.r.o.",13,E107,6
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E103,6
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E103,6
 2024,4,false,5014466,cgm_transmitter_receiver,true,Vysílač A8 Nano TouchCare,Medtrum,13,E104,6
 2024,4,false,0043751,non_group05_e10,false,"(kód VZP 0043751 mimo sk. 05, sk. 92)",,03,E107,6
 2024,4,false,0043772,non_group05_e10,false,"(kód VZP 0043772 mimo sk. 05, sk. 92)",,03,E107,6
@@ -8351,8 +8351,8 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5012607,pump_consumables,true,MINIMED SILHOUETTE INFUSION SET,Medtronic,13,E109,5
 2024,4,false,5012615,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E104,5
 2024,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E106,5
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E109,5
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E107,5
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E109,5
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E107,5
 2024,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E107,5
 2024,4,false,5012697,non_group05_e10,true,KRYTÍ POLYURETANOVÉ PERMAFOAM CLASSIC,HARTMANN - RICO a.s.,13,E105,5
 2024,4,false,5013249,non_group05_e10,true,LINOVERA EMULSION,B. Braun Medical s.r.o.,13,E105,5
@@ -8520,7 +8520,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5012604,pump_consumables,true,MINIMED SILHOUETTE INFUSION SET,Medtronic,13,E103,4
 2024,4,false,5012610,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E103,4
 2024,4,false,5012655,cgm_sensor,false,SENSOR PRO KONTINUÁLNÍ MONITORACI GLYKÉMIE A7+ TOUCHCARE,Medtrum,13,E108,4
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E104,4
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E104,4
 2024,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E101,4
 2024,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E103,4
 2024,4,false,5012691,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E104,4
@@ -8589,7 +8589,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5004962,non_group05_e10,true,OBUV PRO DIABETIKY PROFYLAKTICKÁ MEDI,"BAŤA, akciová společnost",13,E108,4
 2024,4,false,5008064,insulin_pump,true,SYSTÉM MIKROPUMPY ACCU-CHEK SOLO,Roche (Accu-Chek),13,E103,4
 2024,4,false,5009936,non_group05_e10,true,KOMPRESY MEDICOMP STERILNÍ,HARTMANN - RICO a.s.,13,E107,4
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E108,4
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E108,4
 2024,4,false,0051594,non_group05_e10,false,"(kód VZP 0051594 mimo sk. 05, sk. 67)",,03,E107,3
 2024,4,false,0052319,non_group05_e10,false,"(kód VZP 0052319 mimo sk. 05, sk. 77)",,03,E107,3
 2024,4,false,0053893,non_group05_e10,false,"(kód VZP 0053893 mimo sk. 05, sk. 67)",,03,E105,3
@@ -8774,7 +8774,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5012612,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E109,3
 2024,4,false,5012614,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E105,3
 2024,4,false,5012615,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E106,3
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E106,3
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E106,3
 2024,4,false,5012693,pump_consumables,true,INFUZNÍ SET DANA INSET II,ConvaTec / Unomedical,13,E107,3
 2024,4,false,5009887,non_group05_e10,true,MEPILEX XT,"Mölnlycke Health Care, s.r.o.",13,E105,3
 2024,4,false,5009904,non_group05_e10,true,OBINADLO ELASTICKÉ FIXAČNÍ PEHA FIX,HARTMANN - RICO a.s.,13,E105,3
@@ -8806,7 +8806,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5014348,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E108,3
 2024,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E108,3
 2024,4,false,5014413,insulin_pump,true,MiniMed 720G Insulin pump,Medtronic,13,E104,3
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E104,3
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E104,3
 2024,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,13,E106,3
 2024,4,false,5014450,cgm_transmitter_receiver,false,VYSÍLAČ CT-100C10,POCTech,13,E107,3
 2024,4,false,5014465,test_strips,true,Testovací proužky na glykémii na bazi glucose dehydrogenázy (GDH-FAD),LEIBI MEDICAL s.r.o.,13,E108,3
@@ -9018,7 +9018,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5006318,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E102,2
 2024,4,false,5006387,pump_consumables,true,PUMPA INZULÍNOVÁ TANDEM T:SLIM X2 - PŘÍSLUŠENSTVÍ,ConvaTec / Unomedical,13,E103,2
 2024,4,false,5006490,pump_consumables,true,MINIMED SURE-T,ConvaTec / Unomedical,13,E108,2
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E100,2
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E100,2
 2024,4,false,5006517,non_group05_e10,true,AQUACEL FOAM ADHEZIVNÍ,ConvaTec Česká republika s.r.o.,13,E105,2
 2024,4,false,5006639,non_group05_e10,true,220 CK,DMA Praha s.r.o.,13,E107,2
 2024,4,false,5003683,non_group05_e10,true,KRYTÍ NA RÁNY VSTŘEBATELNÉ TRAUMACEL BIODRESS,"BIOSTER, a.s.",13,E108,2
@@ -9270,7 +9270,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,0194619,non_group05_e10,false,"(kód VZP 0194619 mimo sk. 05, sk. 83)",,03,E107,2
 2024,4,false,5001085,non_group05_e10,true,KRYTÍ S MASTÍ A STŘÍBREM ATRAUMAN AG,HARTMANN - RICO a.s.,13,E106,2
 2024,4,false,5002595,non_group05_e10,true,ORTHOWEDGE LIGHT,"ELEKTA, s.r.o.",13,E109,2
-2024,4,false,5002597,non_group05_e10,true,MED-SURG,"ELEKTA, s.r.o.",13,E107,2
+2024,4,false,5002597,non_group05_e10,false,MED-SURG,"ELEKTA, s.r.o.",13,E107,2
 2024,4,false,5002617,test_strips,true,WELLION LUNA GLUKÓZOVÉ DIAGNOSTICKÉ PROUŽKY,MedTrust (Wellion),13,E102,2
 2024,4,false,5000163,non_group05_e10,true,NÁPLAST HYPOALERGENNÍ CURAPOR STERILNÍ,"Lohmann & Rauscher, s.r.o.",13,E108,2
 2024,4,false,5003513,glucometer,true,TD-4116 NEXT,TaiDoc,13,E104,2
@@ -9315,7 +9315,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5011918,non_group05_e10,true,Krytí na rány CERDAK AEROFILM 10X16 cm,"PHARMCARE CZ, s.r.o.",13,E105,2
 2024,4,false,5011964,cgm_sensor,true,GLYKEMICKÝ SENZOR GLUNOVO I3,Infinovo (Glunovo),13,E108,2
 2024,4,false,5012602,pump_consumables,true,MINIMED SILHOUETTE INFUSION SET,Medtronic,13,E108,2
-2024,4,false,5012756,non_group05_e10,true,"SUPRASORB C, KRYTÍ Z PŘÍRODNÍHO KOLAGENU","Lohmann & Rauscher, s.r.o.",13,E107,2
+2024,4,false,5012756,non_group05_e10,false,"SUPRASORB C, KRYTÍ Z PŘÍRODNÍHO KOLAGENU","Lohmann & Rauscher, s.r.o.",13,E107,2
 2024,4,false,5009160,pens_needles_lancets,false,JEHLY INPEN PRO VŠECHNA INZULÍNOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E103,2
 2024,4,false,5013453,non_group05_e10,true,NAWAlution,"PHARMCARE CZ, s.r.o.",13,E107,2
 2024,4,false,5013542,pump_consumables,true,INFUZNÍ SETY INSET 9MM/80 CM,Ypsomed,13,E107,2
@@ -9663,7 +9663,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5002415,non_group05_e10,true,VLOŽKY ABSORPČNÍ ID LIGHT EXTRA PLUS 5 KAPEK,"MePro Trading, s.r.o.",13,E107,1
 2024,4,false,5002418,non_group05_e10,true,VLOŽKY ABSORPČNÍ ID EXPERT LIGHT NORMAL 4 KAPKY,"MePro Trading, s.r.o.",13,E109,1
 2024,4,false,5005803,non_group05_e10,true,Avicenum PHLEBO 360 TRAVEL COTTON punčochy lýtkové,"ARIES, a.s.",13,E105,1
-2024,4,false,5002597,non_group05_e10,true,MED-SURG,"ELEKTA, s.r.o.",13,E108,1
+2024,4,false,5002597,non_group05_e10,false,MED-SURG,"ELEKTA, s.r.o.",13,E108,1
 2024,4,false,5002602,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E105,1
 2024,4,false,5002602,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E106,1
 2024,4,false,5002606,pens_needles_lancets,true,WELLION MEDFINE PLUS jEHLY PRO INZULÍNOVÁ PERA,MedTrust (Wellion),13,E10,1
@@ -9948,8 +9948,8 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5012602,pump_consumables,true,MINIMED SILHOUETTE INFUSION SET,Medtronic,13,E104,1
 2024,4,false,5012611,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E102,1
 2024,4,false,5012615,pump_consumables,true,MINIMED QUICK-SET INFUSION SET,Medtronic,13,E101,1
-2024,4,false,5012679,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E102,1
-2024,4,false,5012756,non_group05_e10,true,"SUPRASORB C, KRYTÍ Z PŘÍRODNÍHO KOLAGENU","Lohmann & Rauscher, s.r.o.",13,E105,1
+2024,4,false,5012679,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E102,1
+2024,4,false,5012756,non_group05_e10,false,"SUPRASORB C, KRYTÍ Z PŘÍRODNÍHO KOLAGENU","Lohmann & Rauscher, s.r.o.",13,E105,1
 2024,4,false,5009851,non_group05_e10,true,VLOŽKY ABSORPČNÍ MOLICARE PREMIUM LADY 4 KAPKY,HARTMANN - RICO a.s.,13,E108,1
 2024,4,false,5009862,non_group05_e10,true,KALHOTKY ZALEPOVACÍ MOLICARE PREMIUM ELASTIC 8 KAPEK XL,HARTMANN - RICO a.s.,13,E107,1
 2024,4,false,5009867,non_group05_e10,true,KALHOTKY ZALEPOVACÍ MOLICARE PREMIUM ELASTIC 9 KAPEK XL,HARTMANN - RICO a.s.,13,E109,1
@@ -10075,7 +10075,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5010838,non_group05_e10,false,PANEP BASIC - OBINADLO PRUŽNÉ,PANEP s.r.o.,13,E105,1
 2024,4,false,5016387,non_group05_e10,false,CUTIMED SORBION CARBON PLUS STERILE,Essity Czech Republic s.r.o.,13,E105,1
 2024,4,false,5016387,non_group05_e10,false,CUTIMED SORBION CARBON PLUS STERILE,Essity Czech Republic s.r.o.,13,E107,1
-2024,4,false,5016462,non_group05_e10,true,ACTION 1R S BRZDAMI PRO DOPROVOD,SIVAK medical technology s.r.o.,13,E104,1
+2024,4,false,5016462,non_group05_e10,true,(JEN CIRKULACE) ACTION 1R S BRZDAMI PRO DOPROVOD,SIVAK medical technology s.r.o.,13,E104,1
 2024,4,false,5016472,non_group05_e10,true,KADERMIN,A93,13,E107,1
 2024,4,false,5016478,non_group05_e10,true,"URGOSTART CONTACT KRYTÍ FLEXIBILNÍ, LIPOKOLOIDNÍ S NOSF FAKT",LERAM pharmaceuticals s.r.o.,13,E109,1
 2024,4,false,5016510,non_group05_e10,true,Pěnový silikonový obvaz Kliniderm,Aspironix s.r.o.,13,E105,1
@@ -10142,7 +10142,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E107,1
 2024,4,false,5012658,pens_needles_lancets,true,JEHLY INSUPEN PRO INZULINOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E108,1
 2024,4,false,0026975,non_group05_e10,false,"(kód VZP 0026975 mimo sk. 05, sk. 70)",,03,E105,1
-2024,4,false,5012680,pump_consumables,true,MINIMED MIO 30,Medtronic,13,E106,1
+2024,4,false,5012680,pump_consumables,false,MINIMED MIO 30,Medtronic,13,E106,1
 2024,4,false,5012712,non_group05_e10,true,AT51036 CHODÍTKO ČTYŘKOLOVÉ,Ortgroup Medical s.r.o.,13,E104,1
 2024,4,false,5012716,non_group05_e10,true,PÁS BŘIŠNÍ VERBA,HARTMANN - RICO a.s.,13,E104,1
 2024,4,false,5012775,non_group05_e10,true,MEPILEX BORDER FLEX,"Mölnlycke Health Care, s.r.o.",13,E107,1
@@ -10197,7 +10197,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5014347,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E108,1
 2024,4,false,5014351,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E106,1
 2024,4,false,0038462,non_group05_e10,false,"(kód VZP 0038462 mimo sk. 05, sk. 67)",,03,E109,1
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E100,1
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E100,1
 2024,4,false,5014465,test_strips,true,Testovací proužky na glykémii na bazi glucose dehydrogenázy (GDH-FAD),LEIBI MEDICAL s.r.o.,13,E107,1
 2024,4,false,5014467,cgm_sensor,true,Senzor pro kontinuální monitoraci glykémie A8 Nano TouchCare,Medtrum,13,E101,1
 2024,4,false,5014467,cgm_sensor,true,Senzor pro kontinuální monitoraci glykémie A8 Nano TouchCare,Medtrum,13,E102,1
@@ -10411,7 +10411,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5001103,non_group05_e10,true,KRYTÍ HYDROKOLOIDNÍ HYDROCOLL,HARTMANN - RICO a.s.,13,E108,1
 2024,4,false,5001112,non_group05_e10,true,KRYTÍ S MASTÍ ATRAUMAN,HARTMANN - RICO a.s.,13,E106,1
 2024,4,false,0194848,non_group05_e10,false,"(kód VZP 0194848 mimo sk. 05, sk. 83)",,03,E104,1
-2024,4,false,5001598,non_group05_e10,true,ACTION 4 NG/ACTION 4 NG HD,SIVAK medical technology s.r.o.,13,E107,1
+2024,4,false,5001598,non_group05_e10,true,(JEN CIRKULACE) ACTION 4 NG/ACTION 4 NG HD,SIVAK medical technology s.r.o.,13,E107,1
 2024,4,false,5002104,non_group05_e10,true,FLOTECH CONTOUR VISCO,SIVAK medical technology s.r.o.,13,E107,1
 2024,4,false,5002145,non_group05_e10,true,KRYTÍ PĚNOVÉ POLYMEM NEADHESIVNÍ 5044,QuadraCare CZ s.r.o.,13,E107,1
 2024,4,false,4000025,non_group05_e10,true,PROTÉZA PRO TRANSTIBIÁLNÍ AMPUTACI A NÍŽE NA ZAKÁZKU,,13,E107,1
@@ -10452,7 +10452,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5003541,non_group05_e10,true,BERLE FRANCOUZSKÁ MAGIC TWIN 103,ORTOSERVIS s.r.o.,13,E108,1
 2024,4,false,5003591,non_group05_e10,true,BERLE FRANCOUZSKÁ MAGIC SOFT 105,ORTOSERVIS s.r.o.,13,E107,1
 2024,4,false,5000394,non_group05_e10,true,GÁZA HYDROFILNÍ SKLÁDANÁ KOMPRESY NESTERILNÍ,"Lohmann & Rauscher, s.r.o.",13,E109,1
-2024,4,false,5003909,non_group05_e10,true,ACTION 3 NG,SIVAK medical technology s.r.o.,13,E107,1
+2024,4,false,5003909,non_group05_e10,true,(JEN CIRKULACE) ACTION 3 NG,SIVAK medical technology s.r.o.,13,E107,1
 2024,4,false,5004048,non_group05_e10,true,KRYTÍ ANTIMIKROBIÁLNÍ ZORFLEX,BIOXA Therapeutics (Czech) s.r.o.,13,E105,1
 2024,4,false,5000396,non_group05_e10,true,GÁZA HYDROFILNÍ SKLÁDANÁ KOMPRESY NESTERILNÍ,"Lohmann & Rauscher, s.r.o.",13,E102,1
 2024,4,false,5000401,non_group05_e10,false,KOMPRESY SOLVALINE NESTERILNÍ N,LOhmann & Rauscher s.r.o.,13,E107,1
@@ -10528,7 +10528,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5003408,pens_needles_lancets,true,CLICKFINE,Ypsomed,13,E105,1
 2024,4,false,5003409,pens_needles_lancets,true,CLICKFINE,Ypsomed,13,E101,1
 2024,4,false,5007311,pens_needles_lancets,true,JEHLY INSUPEN PRO VŠECHNA INZULÍNOVÁ PERA,A.IMPORT.CZ spol. s r.o.,13,E106,1
-2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4335,TaiDoc,13,E101,1
+2024,4,false,5003501,test_strips,true,TESTOVACÍ PROUŽKY - TD-4302,TaiDoc,13,E101,1
 2024,4,false,5003518,test_strips,true,URS-2K REAGENČNÍ PROUŽKY,LOREX MEDICAL s.r.o.,13,E106,1
 2024,4,false,5003661,non_group05_e10,false,3M TEGADERM TRANSPARENTNÍ FILMOVÉ KRYTÍ S APLIKAČNÍM RÁMEČKEM,"3M Česko, spol. s r.o.",13,E109,1
 2024,4,false,5007517,pens_needles_lancets,true,ODBĚROVÉ PERO ONE TOUCH DELICA,LifeScan,13,E102,1
@@ -10883,7 +10883,7 @@ year,max_quarter,provisional,vzp_code,category,active_in_current_vzp,vzp_name,ma
 2024,4,false,5014330,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E109,1
 2024,4,false,5014334,pump_consumables,true,Accu-Chek TenderLink,ConvaTec / Unomedical,13,E104,1
 2024,4,false,5014351,pump_consumables,true,Accu-Chek Insight Rapid,Roche (Accu-Chek),13,E103,1
-2024,4,false,5014448,cgm_sensor,true,SENZOR CT-202,POCTech,13,E105,1
+2024,4,false,5014448,cgm_sensor,false,SENZOR CT-202,POCTech,13,E105,1
 2024,4,false,5014465,test_strips,true,Testovací proužky na glykémii na bazi glucose dehydrogenázy (GDH-FAD),LEIBI MEDICAL s.r.o.,13,E109,1
 2024,4,false,5014471,non_group05_e10,true,TENA LADY SLIM EXTRA PLUS,Essity Czech Republic s.r.o.,13,E109,1
 2024,4,false,5014473,non_group05_e10,true,KALHOTKY ABSORPČNÍ ID PANTS FOR MEN LEVEL 4 SUPER MEDIUM 7 KAPEK,"MePro Trading, s.r.o.",13,E107,1

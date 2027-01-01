@@ -153,8 +153,26 @@ def catalogue(path):
             "reimbursement_tier2_czk": positive(rec["UHR2"]), "max_copay_czk": copay,
             "unit_reimbursement_czk": paid / (pack or 1) if paid else None,
             "unit_max_copay_czk": copay / (pack or 1) if copay is not None else None,
-            "quantity_limit": positive(rec["UDOKS"]), "period_months": positive(rec["UDO"])}
+            "quantity_limit": positive(rec["UDOKS"]), "period_months": positive(rec["UDO"]),
+            "raw": rec}
     return out
+
+
+# Catalogue columns behind the text fields that a "changed" row can name.
+RAW_COLUMN = {"name": "NAZ", "manufacturer": "VYR", "supplement": "DOP"}
+
+
+def changed_between(row, before, now):
+    """Whether this change is the one between the two kept editions, read from the files themselves."""
+    old, new = before.get(row["vzp_code"]), now.get(row["vzp_code"])
+    if row["change_type"] != "changed" or not (old and new):
+        return bool(new and not old) if row["change_type"] == "added" else bool(
+            row["change_type"] == "removed" and old and not new)
+    field = row["changed_field"]
+    column = RAW_COLUMN.get(field)
+    if column:
+        return squeeze(old["raw"][column]) != squeeze(new["raw"][column])
+    return old[field] != new[field] if field in old else old["raw"] != new["raw"]
 
 
 MONEY = {"unit_reimbursement_czk": 0.00501, "unit_max_copay_czk": 0.00501}
@@ -187,7 +205,7 @@ def vzp(a, raw):
     a.same(table, "vzp_code", "all", {r["vzp_code"] for r in a.rows(table)}, set(now))
     for r in a.rows(table):
         if r["vzp_code"] in now:
-            compare_item(a, table, r, now[r["vzp_code"]], now[r["vzp_code"]])
+            compare_item(a, table, r, now[r["vzp_code"]], [f for f in now[r["vzp_code"]] if f != "raw"])
             yearly_limit(a, table, r)
 
     table = "vzp-reimbursement-changelog"
@@ -195,10 +213,15 @@ def vzp(a, raw):
     editions = json.loads((a.processed / f"{table}.json").read_text())["editions"]
     newest = max(e["version"] for e in editions)
     compared = {e["version"] for e in editions if e["compared"]}
+    in_newest = {(r["vzp_code"], r["change_type"], r["changed_field"]) for r in rows
+                 if r["current_version"] == newest}
     for r in rows:
         a.cell(table, "previous_version", r["vzp_code"], r["previous_version"], r["current_version"] - 1)
-        # Older editions stay in the list, so any compared edition is a valid one.
-        a.same(table, "current_version", r["vzp_code"], r["current_version"] in compared, True)
+        # A wrong number can still be the number of another edition, so the newest one must be given
+        # exactly to the changes found between the two kept files.
+        key = (r["vzp_code"], r["change_type"], r["changed_field"])
+        right = (key in in_newest) == changed_between(r, before, now)
+        a.same(table, "current_version", r["vzp_code"], right and r["current_version"] in compared, True)
     latest = [r for r in rows if r["current_version"] == newest]
     watched = {r["vzp_code"] for r in latest}
     for kind, codes in (("added", set(now) - set(before)), ("removed", set(before) - set(now))):

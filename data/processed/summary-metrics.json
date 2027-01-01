@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:55:39.000Z",
+  "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
     "datasetsCount": 52,
@@ -15,7 +15,7 @@
       "csuDeathsRowsScanned": 1342440,
       "csuPopulationRowsScanned": 1286897,
       "suklEreceptRowsScanned": 34333823,
-      "uzisClinicsRowsScanned": 41199,
+      "uzisClinicsRowsScanned": 40981,
       "uzisCommutingRowsScanned": 3134027,
       "uzisDevicesInsurerRowsScanned": 2631627,
       "uzisDevicesRowsScanned": 5011782,
@@ -32,7 +32,7 @@
       "uzisSpecialtyPatientsRowsScanned": 1457101,
       "uzisSpecialtyProcRowsScanned": 9376447
     },
-    "totalSourceRows": 143101112,
+    "totalSourceRows": 143100894,
     "totalSourceRowsMillionsCs": "143,10 mil.",
     "totalSourceRowsMillionsEn": "143.10M"
   },
@@ -49,7 +49,7 @@
     "youthPatients": 5193,
     "youthSensorPct": 98.63,
     "youthPumpPct": 55.71,
-    "clinicsTotal": 814,
+    "clinicsTotal": 815,
     "clinicsPediatric": 28,
     "insurersTotalBlnCzk": 2.68,
     "dkaLatestCount": 971
@@ -552,7 +552,7 @@
       "titleCs": "VZP ČR: Hrazené diabetologické pomůcky (skupina 05)",
       "titleEn": "VZP CR: Reimbursed Diabetes Medical Devices (Group 05)",
       "descriptionEn": "Current VZP CR (General Health Insurance Company) Group 05 medical device reimbursement catalog on voucher, deterministically classified by 4-level statutory reimbursement groups (UHS). Includes pack size, tier-1 and tier-2 reimbursement, maximum statutory copayment (MFC minus UHR1, incl. 12% VAT), insurer medical-reviewer prior authorization (LIM1 = Z), statutory replacement cycle (UDO), and combined annual statutory reimbursement caps (UHS under Act No. 288/2025 Sb.). Non-diabetes infusion items (UHS 05.03.04.* and 05.03.05.08-12) are flagged as non_diabetes_infusion.",
-      "rowCount": 465,
+      "rowCount": 464,
       "timeRange": "měsíčně (aktuální)",
       "timeRangeEn": "monthly (current)",
       "sdcModeCs": "Katalog VZP (bez os. údajů)",
@@ -567,7 +567,7 @@
       "titleCs": "VZP ČR: Kumulativní historie měsíčních změn úhrad (skupina 05)",
       "titleEn": "VZP CR: Cumulative Monthly Reimbursement Changelog (Group 05)",
       "descriptionEn": "Idempotent append-only history of monthly additions, removals, and field-level updates to watched Group 05 diabetes medical devices (CGM sensors, transmitters, insulin pumps, consumables, test strips, meters, pens, needles, and lancets) in the VZP CR PZT catalog, including prescribing limits, insurer medical-reviewer prior authorization (LIM1 = Z), pack sizes, and combined annual statutory reimbursement caps (UHS).",
-      "rowCount": 24,
+      "rowCount": 30,
       "timeRange": "kumulativně (měsíčně)",
       "timeRangeEn": "cumulative (monthly)",
       "sdcModeCs": "Katalog VZP (bez os. údajů)",
@@ -590,6 +590,7 @@
       "sourceIds": [
         "uzis-nr-04-30",
         "vzp-pzt-poukaz",
+        "vzp-pzt-2026",
         "vzp-pzt-2025",
         "vzp-pzt-2024",
         "vzp-pzt-2023",
@@ -611,6 +612,7 @@
         "uzis-nr-04-82",
         "uzis-nr-04-82-2024",
         "vzp-pzt-poukaz",
+        "vzp-pzt-2026",
         "vzp-pzt-2025",
         "vzp-pzt-2024"
       ]
@@ -630,6 +632,7 @@
         "uzis-nr-04-82",
         "uzis-nr-04-82-2024",
         "vzp-pzt-poukaz",
+        "vzp-pzt-2026",
         "vzp-pzt-2025",
         "vzp-pzt-2024"
       ]
@@ -649,6 +652,7 @@
         "uzis-nr-04-82",
         "uzis-nr-04-82-2024",
         "vzp-pzt-poukaz",
+        "vzp-pzt-2026",
         "vzp-pzt-2025",
         "vzp-pzt-2024"
       ]
@@ -668,6 +672,7 @@
         "uzis-nr-04-30",
         "uzis-nr-04-68",
         "vzp-pzt-poukaz",
+        "vzp-pzt-2026",
         "vzp-pzt-2025",
         "vzp-pzt-2024",
         "vzp-pzt-2023",
@@ -775,7 +780,7 @@
       "titleCs": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
       "descriptionEn": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
-      "rowCount": 593,
+      "rowCount": 598,
       "timeRange": "aktuální stav",
       "timeRangeEn": "current snapshot",
       "sdcModeCs": "Institucionální (GDPR čl. 6/1f)",
@@ -797,6 +802,7 @@
       "sourceIds": [
         "uzis-nr-04-46",
         "vzp-pzt-poukaz",
+        "vzp-pzt-2026",
         "vzp-pzt-2025",
         "vzp-pzt-2024",
         "vzp-pzt-2023",
@@ -818,6 +824,7 @@
         "uzis-nr-04-68",
         "uzis-nr-01-06",
         "vzp-pzt-poukaz",
+        "vzp-pzt-2026",
         "vzp-pzt-2025",
         "vzp-pzt-2024",
         "vzp-pzt-2023",
@@ -839,6 +846,7 @@
         "uzis-nr-04-68",
         "uzis-nr-01-06",
         "vzp-pzt-poukaz",
+        "vzp-pzt-2026",
         "vzp-pzt-2025",
         "vzp-pzt-2024",
         "vzp-pzt-2023",

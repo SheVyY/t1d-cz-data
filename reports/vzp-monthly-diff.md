@@ -1,44 +1,41 @@
 # Měsíční hlídač změn VZP ČR (skupina 05: pomůcky pro diabetiky)
 
-Vygenerováno automaticky: **2026-12-15** · Porovnání: **v1151 → v1152** (všechny ceny a úhrady vč. 12 % DPH)
+Vygenerováno automaticky: **2027-01-01** · Porovnání: **v1152 → v1153** (všechny ceny a úhrady vč. 12 % DPH)
 
 > **Nezávislý komunitní přehled (neoficiální výstup VZP ČR):** orientační srovnání bez záruky bezchybnosti; nenahrazuje stanovisko zdravotní pojišťovny ani lékařskou radu.
 
-- Předchozí číselník: `https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1151p.xlsx`
-- Aktuální číselník: `https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx`
+- Předchozí číselník: `https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1152p.xlsx`
+- Aktuální číselník: `https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx`
 - Sledované kategorie moderních T1D technologií: CGM / FGM senzory glukózy, Vysílače a přijímače CGM, Signální kódy schválení CGM / FGM, Inzulinové pumpy (včetně náplasťových), Infuzní sety, kanyly a zásobníky k inzulinovým pumpám, Diagnostické proužky (glukóza / ketony), Glukometry, Inzulinová pera, jehly, stříkačky a lancety.
 
 ## Souhrn změn
 
 | Metrika                                          |      Hodnota |
 | ------------------------------------------------ | -----------: |
-| Položek ve sledovaných kategoriích (v1151)       |          437 |
 | Položek ve sledovaných kategoriích (v1152)       |          443 |
-| Nově zařazené položky                            |        **7** |
-| Vyřazené položky                                 |        **1** |
+| Položek ve sledovaných kategoriích (v1153)       |          442 |
+| Nově zařazené položky                            |        **2** |
+| Vyřazené položky                                 |        **3** |
 | Upravené položky (jakékoli sledované pole)       |        **1** |
-| Celá diabetologická sk. 05 (vč. proužků a jehel) | +7 / −1 / ~1 |
+| Celá diabetologická sk. 05 (vč. proužků a jehel) | +2 / −3 / ~1 |
 
 ## 1. Nově zařazené položky
 
-| Kód VZP   | ÚHS           | Kategorie                                             | Název                                | Doplněk                                                 | Omezení | MJ  | Distributor / výrobce       |  Úhrada VZP | Max. doplatek |
-| --------- | ------------- | ----------------------------------------------------- | ------------------------------------ | ------------------------------------------------------- | ------- | --- | --------------------------- | ----------: | ------------: |
-| `5020197` | `05.02.04.02` | CGM / FGM senzory glukózy                             | GS3-R CGM SENSOR KIT                 | SYSTÉM PRO KONTINUÁLNÍ MĚŘENÍ GLUKÓZY - SENZOR 14 DENNÍ | DIA     | ks  | DENTIMED s.r.o.             |  1 401,3 Kč |          0 Kč |
-| `5020261` | `05.02.05.01` | CGM / FGM senzory glukózy                             | Instinct Sensor                      | Senzor pro kontinuální monitoraci glukózy               | DIA     | ks  | Medtronic Czechia s.r.o.    |  2 214,8 Kč |          0 Kč |
-| `5020093` | `05.03.05.07` | Infuzní sety, kanyly a zásobníky k inzulinovým pumpám | Infuzní sety myOrbit Soft 6 mm/60 cm | SETY TEFLONOVÉ myOrbit Soft 6 MM/60 CM,10 KS/BAL        | DIA     | set | mylife Diabetes Care s.r.o. | 3 167,36 Kč |          0 Kč |
-| `5020094` | `05.03.05.07` | Infuzní sety, kanyly a zásobníky k inzulinovým pumpám | Infuzní sety myOrbit Soft 6 mm/45 cm | SETY TEFLONOVÉ myOrbit Soft 6 MM/45 CM, 10 KS/BAL       | DIA     | set | mylife Diabetes Care s.r.o. | 3 167,36 Kč |          0 Kč |
-| `5020095` | `05.03.05.07` | Infuzní sety, kanyly a zásobníky k inzulinovým pumpám | Infuzní sety myOrbit Soft 6 mm/80 cm | SETY TEFLONOVÉ myOrbit Soft 6 MM/80 CM,10 KS/BAL        | DIA     | set | mylife Diabetes Care s.r.o. | 3 167,36 Kč |          0 Kč |
-| `5020096` | `05.03.05.07` | Infuzní sety, kanyly a zásobníky k inzulinovým pumpám | Infuzní sety myOrbit Soft 9 mm/60 cm | SETY TEFLONOVÉ myOrbit Soft 9 MM/60 CM,10 KS/BAL        | DIA     | set | mylife Diabetes Care s.r.o. | 3 167,36 Kč |          0 Kč |
-| `5020097` | `05.03.05.07` | Infuzní sety, kanyly a zásobníky k inzulinovým pumpám | Infuzní sety myOrbit Soft 9 mm/80 cm | SETY TEFLONOVÉ myOrbit Soft 9 MM/80 CM,10 KS/BAL        | DIA     | set | mylife Diabetes Care s.r.o. | 3 167,36 Kč |          0 Kč |
+| Kód VZP   | ÚHS           | Kategorie                                   | Název                    | Doplněk                                        | Omezení | MJ  | Distributor / výrobce | Úhrada VZP | Max. doplatek |
+| --------- | ------------- | ------------------------------------------- | ------------------------ | ---------------------------------------------- | ------- | --- | --------------------- | ---------: | ------------: |
+| `5020383` | `05.03.05.02` | Inzulinová pera, jehly, stříkačky a lancety | Wellion Protect Pro 5mm  | Jednorázové bezpečnostní jehly do pera, 100 ks | DIA     | ks  | ELEKTA, s.r.o.        |   190,4 Kč |          0 Kč |
+| `5020384` | `05.03.05.02` | Inzulinová pera, jehly, stříkačky a lancety | Wellion Protect Pro 8 mm | Jednorázové bezpečnostní jehly do pera, 100 ks | DIA     | ks  | ELEKTA, s.r.o.        |   190,4 Kč |          0 Kč |
 
 ## 2. Vyřazené položky
 
-| Kód VZP   | Kategorie                               | Název                        | Doplněk                     | Výrobce | Původní úhrada VZP |
-| --------- | --------------------------------------- | ---------------------------- | --------------------------- | ------- | -----------------: |
-| `5008963` | Diagnostické proužky (glukóza / ketony) | DIAGNOSTICKÉ PROUŽKY GLUCODR | PRO GLUKOMETR GLUCODR, 50KS | ALM     |          292,32 Kč |
+| Kód VZP   | Kategorie                                             | Název          | Doplněk                                            | Výrobce | Původní úhrada VZP |
+| --------- | ----------------------------------------------------- | -------------- | -------------------------------------------------- | ------- | -----------------: |
+| `5014448` | CGM / FGM senzory glukózy                             | SENZOR CT-202  | PRO SYSTÉM KONTINUÁLNÍHO MONITORINGU GLYKÉMIE CT10 | A51     |        1 012,04 Kč |
+| `5012679` | Infuzní sety, kanyly a zásobníky k inzulinovým pumpám | MINIMED MIO 30 | MIO 30, GREY, 13 MM, 23˝                           | MNM     |        2 434,78 Kč |
+| `5012680` | Infuzní sety, kanyly a zásobníky k inzulinovým pumpám | MINIMED MIO 30 | MIO 30, GREY, 13 MM, 43˝                           | MNM     |        2 434,78 Kč |
 
 ## 3. Změny u stávajících položek
 
-| Kód VZP   | Kategorie                                   | Název                                     | Změny              |
-| --------- | ------------------------------------------- | ----------------------------------------- | ------------------ |
-| `5007311` | Inzulinová pera, jehly, stříkačky a lancety | JEHLY INSUPEN PRO VŠECHNA INZULÍNOVÁ PERA | výrobce: ART → 930 |
+| Kód VZP   | Kategorie                               | Název                       | Změny                                                            |
+| --------- | --------------------------------------- | --------------------------- | ---------------------------------------------------------------- |
+| `5003501` | Diagnostické proužky (glukóza / ketony) | TESTOVACÍ PROUŽKY - TD-4302 | název: TESTOVACÍ PROUŽKY - TD-4335 → TESTOVACÍ PROUŽKY - TD-4302 |

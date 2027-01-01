@@ -103,6 +103,7 @@ const overviewKb = (m: SummaryMetrics) =>
 const rowsCs = (m: SummaryMetrics) =>
   m.inventory.totalSourceRowsMillionsCs.replace(/\s+mil\.$/, "");
 const rowsEn = (m: SummaryMetrics) => m.inventory.totalSourceRowsMillionsEn.replace(/M$/, "");
+const snapshotYear = (m: SummaryMetrics) => m.generatedAt?.slice(0, 4) ?? null;
 const clinicsTotal = (m: SummaryMetrics) =>
   m.kpis?.clinicsTotal != null ? String(m.kpis.clinicsTotal) : null;
 const clinicsPediatric = (m: SummaryMetrics) =>
@@ -244,6 +245,23 @@ export const INVENTORY_RULES: readonly InventoryRule[] = [
     id: "snapshot-citation-en",
     re: /([Ss]napshot:\s+)([A-Z][a-z]+\s+\d{4})([).;}])/gu,
     expected: (m) => snapshotMonth(m.generatedAt, "en"),
+  },
+  // The publication year in the same citations follows the data, so January data never carry last year.
+  {
+    id: "citation-year",
+    re: /((?:[Ss]tav dat|[Ss]napshot):\s+\p{L}+\s+\d{4}\.\s+)(\d{4})(\s+\[cit)/gu,
+    expected: snapshotYear,
+  },
+  {
+    id: "citation-year-apa",
+    re: /(Hozák, S\. \()(\d{4})(\)\. _t1d-cz-data)/gu,
+    expected: snapshotYear,
+  },
+  { id: "citation-year-bibtex", re: /(\byear\s+= \{)(\d{4})(\})/gu, expected: snapshotYear },
+  {
+    id: "citation-key-bibtex",
+    re: /(\{hozak_t1d_cz_data_)(\d{4})(,)/gu,
+    expected: snapshotYear,
   },
   // Registered diabetology care sites (NRPZS KPI).
   {

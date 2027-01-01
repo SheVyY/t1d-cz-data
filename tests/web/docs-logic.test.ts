@@ -159,7 +159,16 @@ test("calculateAnnualCgmBudget accurately models Czech 2026 shared UHS caps on r
     assert.ok(found, `expected VZP code ${code} in vzp-diabetes-devices.json`);
     return found;
   };
-  assert.equal(inferSensorWearDays(requireDevice("5014448")), 10);
+  // CT-202 left the catalogue in January 2027 (v1153), so its wear-day rule is checked on a fixed row.
+  assert.equal(
+    inferSensorWearDays({
+      ...libre2Plus,
+      vzp_code: "5014448",
+      name: "SENZOR CT-202",
+      supplement: null,
+    }),
+    10
+  );
   assert.equal(inferSensorWearDays(requireDevice("5017592")), 15);
   const instinct = requireDevice("5020261");
   assert.equal(inferSensorWearDays(instinct), 15);
