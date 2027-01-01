@@ -315,22 +315,22 @@ Tabulky `t1d-device-prescribing-by-region` a `t1d-device-prescribing-by-site-typ
 
 | Kraj předepisujícího                      | CGM/FGM senzory 0–19 | CGM/FGM senzory 20+ | Sety a zásobníky 0–19 | Sety a zásobníky 20+ |
 | ----------------------------------------- | -------------------: | ------------------: | --------------------: | -------------------: |
-| Hlavní město Praha                        |                466,2 |             1 990,8 |                 412,5 |              1 065,9 |
+| Hlavní město Praha                        |                466,2 |             1 991,4 |                 412,5 |              1 065,9 |
 | Středočeský kraj                          |                 48,7 |               424,6 |                  32,7 |                 74,6 |
 | Jihočeský kraj                            |                 86,4 |               382,2 |                  45,2 |                146,3 |
-| Plzeňský kraj                             |                 95,2 |               493,3 |                  78,8 |                201,5 |
-| Karlovarský kraj                          |                 44,0 |               201,8 |                skryto |                 88,3 |
+| Plzeňský kraj                             |                 95,2 |               493,4 |                  78,8 |                201,5 |
+| Karlovarský kraj                          |                 44,0 |               210,7 |                skryto |                 89,8 |
 | Ústecký kraj                              |                 95,4 |               450,3 |                skryto |                155,3 |
 | Liberecký kraj                            |                 64,2 |               260,1 |                  55,3 |                 71,8 |
 | Královéhradecký kraj                      |                 92,9 |               527,8 |                  57,3 |                164,1 |
 | Pardubický kraj                           |                 67,2 |               335,2 |                skryto |               skryto |
 | Kraj Vysočina                             |                 76,8 |               317,8 |                  36,5 |                 66,5 |
-| Jihomoravský kraj                         |                197,0 |               968,9 |                 165,9 |                307,3 |
+| Jihomoravský kraj                         |                197,0 |             1 011,8 |                 165,9 |                307,3 |
 | Olomoucký kraj                            |                 92,2 |               527,2 |                  61,8 |                320,3 |
 | Zlínský kraj                              |                 69,3 |               370,5 |                  43,1 |                 72,5 |
 | Moravskoslezský kraj                      |                183,8 |               822,9 |                 162,3 |                346,8 |
 | Poskytovatel s pracovišti ve více krajích |               skryto |               217,0 |                skryto |                 63,4 |
-| Poskytovatel nenalezen v NRPZS            |               skryto |                64,2 |                skryto |               skryto |
+| Poskytovatel nenalezen v NRPZS            |               skryto |                11,7 |                skryto |               skryto |
 
 Celostátně podle typu pracoviště (`cds_centre` = pracoviště poskytovatele, který provozuje centrum ČDS; jedno IČO může mít i další ambulance). Poslední dva sloupce jsou osoboměsíce u samotných inzulinových pump, tedy přibližně počet vydaných pump za rok:
 
@@ -706,6 +706,8 @@ Poznámka: data za rok **2026** jsou zatím předběžná (uzavřeno po Q2).
 | `uzis-nr-04-46`           | Wed, 18 Nov 2026 07:01:57 GMT | `e6c9b34b1821421b` |
 | `uzis-nr-04-68`           | Thu, 22 Oct 2026 06:24:09 GMT | `4cf63cb9f72896b3` |
 | `uzis-nr-01-06`           | Fri, 01 Jan 2027 06:06:20 GMT | `6103d21bd894b861` |
+| `uzis-nr-01-06-2025`      | Mon, 03 Nov 2025 06:46:11 GMT | `6430b3a969814288` |
+| `uzis-nr-01-06-2026`      | Tue, 01 Dec 2026 06:05:59 GMT | `e13480083557c99a` |
 | `csu-oby02d`              | Wed, 16 Sep 2026 04:01:44 GMT | `882200b3273c913e` |
 | `csu-oby04bcr`            | Tue, 27 Oct 2026 05:01:03 GMT | `b9534272718a1b02` |
 | `csu-oby04pric05`         | Fri, 09 Oct 2026 04:02:50 GMT | `a5a31584f43e746b` |

@@ -7,7 +7,7 @@ Statický česko-anglický web publikovaný na GitHub Pages (`https://data.sjedn
 | Česká stránka     | Anglická verze          | Obsah                                                                           |
 | ----------------- | ----------------------- | ------------------------------------------------------------------------------- |
 | `index.html`      | `en/index.html`         | Hlavní přehled, interaktivní Vega-Lite v6 grafy, klíčová čísla a katalog sad    |
-| `pomucky.html`    | `en/devices.html`       | Průzkumník katalogu VZP sk. 05, doplatky a kalkulačka ročního limitu ÚHS 2026   |
+| `pomucky.html`    | `en/devices.html`       | Průzkumník katalogu VZP sk. 05, doplatky a kalkulačka ročního limitu ÚHS        |
 | `okresy.html`     | `en/districts.html`     | Mapa a přehled všech 77 okresů ČR s 95% Wilsonovými CI a předepsáním mimo okres |
 | `mcp.html`        | `en/mcp.html`           | Postup připojení AI asistenta, příklady otázek a přehled nástrojů MCP serveru   |
 | `metodika.html`   | `en/methodology.html`   | Metodika registrů, `< 5` SDC, právní rámec a citace                             |

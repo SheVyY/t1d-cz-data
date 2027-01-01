@@ -46,7 +46,7 @@ export type VzpDeviceRow = {
   category: DeviceCategory;
 };
 
-// Official 2026 Czech shared annual reimbursement limits for CGM/FGM UHS groups under
+// Official Czech shared annual reimbursement limits for CGM/FGM UHS groups under
 // Act No. 288/2025 Sb. (Annex Table 1), unified to 12% VAT-inclusive CZK:
 // - 05.02.04.02: 32,530.21 CZK excl. VAT = 36,433.84 CZK incl. 12% VAT (shared sensors + receiver)
 // - 05.02.05.01: 47,450.00 CZK excl. VAT = 53,144.00 CZK incl. 12% VAT for standard DM1 (incl. DM1

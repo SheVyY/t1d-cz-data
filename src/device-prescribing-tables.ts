@@ -184,13 +184,13 @@ export function buildDevicePrescribingTables(agg: PrescribingAggregate): {
 /** Runs the NR-04-68 step of the build: region index, streaming aggregation and both tables. */
 export async function buildDevicePrescribing(
   nr68Paths: string | readonly string[],
-  nrpzsPath: string,
+  nrpzsPaths: string | readonly string[],
   codeToCategory: ReadonlyMap<string, DeviceCategory>
 ) {
   const agg = await aggregateUzisDevicePrescribing(
     nr68Paths,
     codeToCategory,
-    await loadProviderRegions(nrpzsPath)
+    await loadProviderRegions(nrpzsPaths)
   );
   const tables = buildDevicePrescribingTables(agg);
   assertMinimumRows(tables.regionRows.length, 20, "ÚZIS NR-04-68 kraje");

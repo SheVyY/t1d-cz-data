@@ -1,4 +1,4 @@
-// 2026 shared UHS annual CGM limit calculator: fills its fields, keeps them in the address and
+// Shared UHS annual CGM limit calculator: fills its fields, keeps them in the address and
 // copies the signal code and the link.
 import { renderCalculatorResult } from "./cgm-calculator-result.mjs";
 import { parseWearDays } from "./calculator-input.mjs";

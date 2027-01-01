@@ -75,7 +75,7 @@ export const METHODOLOGY_TOPICS: readonly MethodologyTopic[] = [
     id: "reimbursement_of_devices",
     title: "Reimbursement and co-pays of devices",
     text: "Reimbursement groups and limits are set by law and are the same for all public health insurers. The table comes from the VZP codebook, which takes them over. max_copay_czk is the highest legal co-pay for one pack; a pharmacy can charge less. The yearly limit is shared by sensors, transmitters and receivers. Insurers differ in the contributions from their prevention funds and in how they approve requests; those are not in this table.",
-    chapter: "Roční limity ÚHS 2026, proužky při CGM a 4letý vs. roční cyklus pump",
+    chapter: "Roční limity ÚHS, proužky při CGM a 4letý vs. roční cyklus pump",
     tables: /^(?:vzp|t1d-devices|t1d-device-)/,
   },
   {

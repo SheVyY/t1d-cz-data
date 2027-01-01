@@ -142,7 +142,7 @@ export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
     what_is_missing:
       "Prevention-fund grants are NOT exposed as a live queryable MCP table in this snapshot (rules change every January and must be confirmed directly with each insurer). Do NOT cite outdated grant amounts from memory.",
     what_is_available_instead:
-      "A manually verified reference snapshot exists in the repository at data/prevention-funds/2026.json; statutory device caps are in vzp-diabetes-devices.",
+      "A manually verified reference snapshot exists in the repository at data/prevention-funds/2026.json. It holds the 2026 terms, so for 2027 people should check with their insurer. Statutory device caps are in vzp-diabetes-devices.",
   },
   {
     id: "pharmacy_drug_copays",

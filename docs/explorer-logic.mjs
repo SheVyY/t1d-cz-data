@@ -1,7 +1,7 @@
 // Pure, DOM-free client logic for the t1d-cz-data static web explorer (docs/).
 // Exported as a native ES module so both browsers (via docs/app.js) and Node tests
 // (tests/docs-logic.test.ts) execute the exact same allowlist, filtering, sorting,
-// and Czech 2026 UHS annual CGM limit calculator code without a bundler.
+// and Czech UHS annual CGM limit calculator code without a bundler.
 
 export const ALLOWED_SOURCE_HOSTS = new Set([
   "datanzis.uzis.gov.cz",
@@ -13,10 +13,11 @@ export const ALLOWED_SOURCE_HOSTS = new Set([
   "opendata.sukl.gov.cz",
 ]);
 
-// Statutory 2026 annual CGM/FGM caps (CZK incl. 12% VAT, Act No. 288/2025 Sb., Annex Table 1).
+// Statutory annual CGM/FGM caps (CZK incl. 12% VAT, Act No. 288/2025 Sb., Annex Table 1), valid
+// from 2026. Each January check them before moving the year on the devices page.
 // The lower 05.02.05.01 tier (rows 11-14: 34,785.57 CZK excl. VAT = 38,959.84 CZK incl. 12% VAT)
 // comes directly from statute rather than a separate column in the VZP PZT catalog.
-export const UHS_ANNUAL_LIMITS_2026 = {
+export const UHS_ANNUAL_LIMITS = {
   "05.02.04.02": 36433.84,
   "05.02.05.01": 53144.0,
   "05.02.05.01_lower": 38959.84,
@@ -476,11 +477,11 @@ export function inferSensorWearDays(row) {
 export function resolveAnnualUhsLimit(sensor, indicationTier = "standard") {
   const uhs = String(sensor?.reimbursement_group || "");
   if (uhs === "05.02.05.01" && indicationTier === "lower_11_14") {
-    return UHS_ANNUAL_LIMITS_2026["05.02.05.01_lower"];
+    return UHS_ANNUAL_LIMITS["05.02.05.01_lower"];
   }
   const dataLimit = Number(sensor?.annual_uhs_limit_czk || 0);
   if (dataLimit > 0) return dataLimit;
-  return Number(UHS_ANNUAL_LIMITS_2026[uhs] || 0);
+  return Number(UHS_ANNUAL_LIMITS[uhs] || 0);
 }
 
 /**

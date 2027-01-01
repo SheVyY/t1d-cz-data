@@ -28,7 +28,7 @@ import {
   serializeSafeCsv,
   translateProvenanceField,
   translateRegionName,
-  UHS_ANNUAL_LIMITS_2026,
+  UHS_ANNUAL_LIMITS,
   type ClinicDistrictRow,
   type DistrictCommutingRow,
   type DistrictRateRow,
@@ -410,24 +410,15 @@ test("enrichDistrictRows joins all 4 published district tables and preserves < 5
   assert.ok((brnoVenkov.rates?.youth_0_19_per_100k ?? 0) > 200);
 });
 
-test("VZP catalog annual UHS limits match UHS_ANNUAL_LIMITS_2026 and src/vzp.ts annualUhsLimitCzk (G3-09)", async () => {
+test("VZP catalog annual UHS limits match UHS_ANNUAL_LIMITS and src/vzp.ts annualUhsLimitCzk (G3-09)", async () => {
   const vzp = JSON.parse(
     await readFile(path.join(ROOT, "data", "processed", "vzp-diabetes-devices.json"), "utf8")
   ) as { rows: VzpDeviceRow[] };
 
-  assert.equal(
-    UHS_ANNUAL_LIMITS_2026["05.02.04.02"],
-    annualUhsLimitCzk("05.02.04.02", "cgm_sensor")
-  );
-  assert.equal(
-    UHS_ANNUAL_LIMITS_2026["05.02.05.01"],
-    annualUhsLimitCzk("05.02.05.01", "cgm_sensor")
-  );
+  assert.equal(UHS_ANNUAL_LIMITS["05.02.04.02"], annualUhsLimitCzk("05.02.04.02", "cgm_sensor"));
+  assert.equal(UHS_ANNUAL_LIMITS["05.02.05.01"], annualUhsLimitCzk("05.02.05.01", "cgm_sensor"));
   // Statutory lower tier (Act No. 288/2025 Sb., Annex Table 1, rows 11-14): 34,785.57 CZK excl. VAT * 1.12
-  assert.equal(
-    UHS_ANNUAL_LIMITS_2026["05.02.05.01_lower"],
-    Math.round(34785.57 * 1.12 * 100) / 100
-  );
+  assert.equal(UHS_ANNUAL_LIMITS["05.02.05.01_lower"], Math.round(34785.57 * 1.12 * 100) / 100);
 
   let checkedCgm = 0;
   for (const row of vzp.rows) {
@@ -445,8 +436,8 @@ test("VZP catalog annual UHS limits match UHS_ANNUAL_LIMITS_2026 and src/vzp.ts 
       checkedCgm += 1;
       assert.equal(
         row.annual_uhs_limit_czk,
-        UHS_ANNUAL_LIMITS_2026[uhs],
-        `${row.vzp_code}: catalog annual_uhs_limit_czk drifted from UHS_ANNUAL_LIMITS_2026`
+        UHS_ANNUAL_LIMITS[uhs],
+        `${row.vzp_code}: catalog annual_uhs_limit_czk drifted from UHS_ANNUAL_LIMITS`
       );
     }
   }

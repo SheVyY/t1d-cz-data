@@ -339,7 +339,8 @@ async function main() {
     nr68Files.length > 0
       ? await buildDevicePrescribing(
           nr68Files,
-          path.join(RAW_DIR, "uzis-nr-01-06.csv"),
+          // Newest first: a provider that left the register keeps the region it had there last.
+          await withArchives("uzis-nr-01-06", "uzis-nr-01-06.csv", true),
           codeToCategory
         )
       : null;

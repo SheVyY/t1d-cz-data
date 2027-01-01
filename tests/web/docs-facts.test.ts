@@ -335,3 +335,22 @@ test("chart tab counts, JSON-LD table count, and SUKL provenance allowlist match
   assert.equal(formatVzpChangelogEntry(stripRow, "en").categoryLabel, "Test strips");
   assert.equal(formatVzpChangelogEntry(stripRow, "cs").categoryLabel, "Testovací proužky");
 });
+
+test("devices page names the year its VZP catalogue is valid for", async () => {
+  // A failure in January means: check the annual caps in the law first, then move the year.
+  const changelog = JSON.parse(
+    await readFile(path.join(OUT_DIR, "vzp-reimbursement-changelog.json"), "utf8")
+  ) as { rows: { effective_date: string }[] };
+  const year = changelog.rows
+    .map((r) => r.effective_date)
+    .sort()
+    .at(-1)!
+    .slice(0, 4);
+  for (const page of ["docs/pomucky.html", "docs/en/devices.html"]) {
+    const html = await readFile(path.join(ROOT, page), "utf8");
+    for (const tag of ["title", "h1"]) {
+      const text = new RegExp(`<${tag}>([^<]+)</${tag}>`).exec(html)?.[1] ?? "";
+      assert.ok(text.includes(`(${year})`), `${page} <${tag}> must name ${year}: ${text}`);
+    }
+  }
+});

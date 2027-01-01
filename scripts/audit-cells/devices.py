@@ -80,11 +80,14 @@ FIELD_OF_CARE = {"103": "diabetolog", "104": "endokrinolog|diabetolog",
 
 
 def provider_regions(con):
+    # A provider that left the register keeps the region from the newest register that lists it.
     everywhere, by_field = {}, {}
-    for ico, region, field in con.execute("select poskytovatel_ICO,ZZ_kraj_kod,ZZ_obor_pece from prov").fetchall():
-        if not ico or not region or not region.startswith("CZ0") or region == "CZ099":
-            continue
-        ico = re.sub(r"\D", "", ico).zfill(8)
+    con.execute("""create table sites as select *,min(age) over(partition by ico) newest from (
+      select lpad(regexp_replace(poskytovatel_ICO,'\\D','','g'),8,'0') ico,ZZ_kraj_kod region,ZZ_obor_pece field,age
+      from (select *,0 age from prov union all by name select *,1 age from prov26
+        union all by name select *,2 age from prov25)
+      where regexp_matches(poskytovatel_ICO,'\\d') and ZZ_kraj_kod like 'CZ0%' and ZZ_kraj_kod<>'CZ099')""")
+    for ico, region, field in con.execute("select ico,region,field from sites where age=newest").fetchall():
         everywhere.setdefault(ico, set()).add(region)
         for specialty, pattern in FIELD_OF_CARE.items():
             if re.search(pattern, plain(field)):

@@ -359,7 +359,7 @@ export function initDevicesPaneSwitcher({ isEn = false, announceStatus } = {}) {
       announceStatus(
         safe === "calculator"
           ? isEn
-            ? "Showing 2026 annual CGM cap calculator."
+            ? "Showing annual CGM cap calculator."
             : "Zobrazena kalkulačka ročního limitu CGM."
           : isEn
             ? "Showing VZP device catalog."

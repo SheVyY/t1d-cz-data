@@ -1,5 +1,5 @@
 export const ALLOWED_SOURCE_HOSTS: Set<string>;
-export const UHS_ANNUAL_LIMITS_2026: {
+export const UHS_ANNUAL_LIMITS: {
   "05.02.04.02": number;
   "05.02.05.01": number;
   "05.02.05.01_lower": number;

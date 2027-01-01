@@ -264,8 +264,8 @@ export async function writeExtendedBuildOutputs(p: BuildExportPayload): Promise<
       source: srcUrl("uzis-nr-04-68"),
       sources: [
         ...familyUrls(p.sourceIds, "uzis-nr-04-68", srcUrl, true),
-        srcUrl("uzis-nr-01-06"),
-      ].filter(Boolean),
+        ...familyUrls(p.sourceIds, "uzis-nr-01-06", srcUrl, true),
+      ],
       note,
       monthsByYear: p.devicePrescribing.monthsByYear,
     };

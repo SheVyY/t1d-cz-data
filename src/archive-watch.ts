@@ -17,7 +17,7 @@ const LISTING_HOST = "datanzis.uzis.gov.cz";
 const ARCHIVE_FOLDER = "Archiv/";
 
 // Files that are never a dataset: per-file metadata, and the monthly snapshots NR-01-06 keeps of
-// its provider register (the live file is always newer, so they never need a catalogue entry).
+// its provider register (only a few are catalogued, to place providers that left the register).
 const IGNORED = [/-metadata\.json$/, /-\d{4}-\d{2}\.csv(?:\.gz)?$/];
 
 /** `.github/archive-watch.json`: upstream files we know about and chose not to use. */

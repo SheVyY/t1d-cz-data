@@ -7,7 +7,7 @@ import {
   fmtCzk,
   formatVzpChangelogEntry,
   formatVzpTableDisplay,
-  UHS_ANNUAL_LIMITS_2026,
+  UHS_ANNUAL_LIMITS,
 } from "./explorer-logic.mjs";
 
 export const MAX_COMPARE_DEVICES = 3;
@@ -296,8 +296,8 @@ function describeCapAndStrips(row, isEn) {
   const group = row.reimbursement_group || "";
   if (row.category === "cgm_sensor" || row.category === "cgm_transmitter_receiver") {
     if (group === "05.02.05.01") {
-      const cap = fmtCzk(UHS_ANNUAL_LIMITS_2026["05.02.05.01"], locale);
-      const lower = fmtCzk(UHS_ANNUAL_LIMITS_2026["05.02.05.01_lower"], locale);
+      const cap = fmtCzk(UHS_ANNUAL_LIMITS["05.02.05.01"], locale);
+      const lower = fmtCzk(UHS_ANNUAL_LIMITS["05.02.05.01_lower"], locale);
       return isEn
         ? cap +
             "/yr incl. VAT (T1D, rows 7–10; " +
@@ -309,7 +309,7 @@ function describeCapAndStrips(row, isEn) {
             " mimo T1D, ř. 11–14); bez krácení testovacích proužků pro T1D (1 500 dosp. / 2 500 děti ks/rok; zákon č. 288/2025 Sb.)";
     }
     if (group === "05.02.04.02") {
-      const cap = fmtCzk(UHS_ANNUAL_LIMITS_2026["05.02.04.02"], locale);
+      const cap = fmtCzk(UHS_ANNUAL_LIMITS["05.02.04.02"], locale);
       return isEn
         ? cap +
             "/yr incl. VAT (shared cap); reduces T1D test strips to 100/yr (adults 19+) and 300/yr (children up to 18; Act No. 288/2025 Sb.)"
