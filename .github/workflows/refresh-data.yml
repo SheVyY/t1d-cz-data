@@ -274,11 +274,13 @@ jobs:
             docs/pomucky.html
             docs/okresy.html
             docs/metodika.html
+            docs/mcp.html
             docs/og.png
             docs/en/index.html
             docs/en/devices.html
             docs/en/districts.html
             docs/en/methodology.html
+            docs/en/mcp.html
             docs/en/og.png
             docs/pro-lekare.md
             docs/en/for-clinicians.md
@@ -385,7 +387,7 @@ jobs:
             PR_BODY=$(printf "%s\n\nTyto soubory mají na větvi ruční úpravy, proto zůstaly beze změny. Nová čísla do nich dostane až lokální \`pnpm build:data\`:\n\n%b" "$PR_BODY" "$KEPT_FILES")
           fi
 
-          git add data/ reports/ visualizations/svg/ visualizations/en/ visualizations/data/ visualizations/README.md README.md README.en.md SOURCES.md METHODOLOGY.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md CHANGELOG.md AGENTS.md CONTRIBUTING.md CONTRIBUTING.en.md .zenodo.json CITATION.cff docs/README.md docs/index.html docs/pomucky.html docs/okresy.html docs/metodika.html docs/og.png docs/en/index.html docs/en/devices.html docs/en/districts.html docs/en/methodology.html docs/en/og.png docs/pro-lekare.md docs/en/for-clinicians.md docs/pro-novinare.md docs/en/for-journalists.md docs/llms.txt docs/vzp-feed.xml docs/catalog-previews.json docs/mobile-shell.mjs
+          git add data/ reports/ visualizations/svg/ visualizations/en/ visualizations/data/ visualizations/README.md README.md README.en.md SOURCES.md METHODOLOGY.md LEGAL.md LEGAL.en.md GLOSSARY.md GLOSSARY.en.md DATA_CARD.md DATA_CARD.en.md DATA_CHANGELOG.md CHANGELOG.md AGENTS.md CONTRIBUTING.md CONTRIBUTING.en.md .zenodo.json CITATION.cff docs/README.md docs/index.html docs/pomucky.html docs/okresy.html docs/metodika.html docs/mcp.html docs/og.png docs/en/index.html docs/en/devices.html docs/en/districts.html docs/en/methodology.html docs/en/mcp.html docs/en/og.png docs/pro-lekare.md docs/en/for-clinicians.md docs/pro-novinare.md docs/en/for-journalists.md docs/llms.txt docs/vzp-feed.xml docs/catalog-previews.json docs/mobile-shell.mjs
           if git diff --cached --quiet; then
             echo "Žádné změny k zapsání do commitu."
             exit 0

@@ -19,7 +19,9 @@ export type KnownDataGap = {
 /** Someone asks what to do with their own treatment, not what the registers say. */
 const ADVICE = new RegExp(
   [
-    String.raw`\b(?:nej(?:lepsi|horsi|kvalitn|spolehliv)\w*|best|worst|doporuc\w*|recommend\w*)\b|\bkolik (?:inzulinu|jednotek)\b|\bdavk\w+ in[sz]ulin|\b(?:bolus\w* (?:correction|dose|kalkul\w*|davk\w*)|(?:bazal\w*|basal) (?:davk\w*|rate|dose)|korekc\w* (?:faktor|dav)|correction (?:factor|dose)|sacharidov\w* pomer|carb ratio)|\b(?:pichnout|pichnu|inject)\b|\bmoje? (?:glykemi|cukr|davk)|\bmy (?:glucose|blood sugar|dose)`,
+    // "How much insulin" is about a dose unless being dispensed or sold follows right after it. A
+    // pharmacy mentioned later in the question must not switch the warning off.
+    String.raw`\b(?:nej(?:lepsi|horsi|kvalitn|spolehliv)\w*|best|worst|doporuc\w*|recommend\w*)\b|\bkolik (?:inzulinu|jednotek)\b(?!(?: (?:se|ve? \w+|rocne|\d{4}|lekarn\w*)){0,4} (?:vyda|proda))|\bdavk\w+ in[sz]ulin|\b(?:bolus\w* (?:correction|dose|kalkul\w*|davk\w*)|(?:bazal\w*|basal) (?:davk\w*|rate|dose)|korekc\w* (?:faktor|dav)|correction (?:factor|dose)|sacharidov\w* pomer|carb ratio)|\b(?:pichnout|pichnu|inject)\b|\bmoje? (?:glykemi|cukr|davk)|\bmy (?:glucose|blood sugar|dose)`,
     // "Should we switch to a pump" counts only next to a word about treatment, and help with
     // reading or comparing the figures is what the server is for.
     String.raw`^(?!.*\b(?:cist|precist|rozumet|porovnat|citovat|tabul\w*|metodik\w*|read|understand|compare|cite|tables?|methodology)\b)(?=.*\b(?:pump|sen[sz]or|cgm|in[sz]ulin|ba[sz]al|bolus|davk|dose|glyk|gluco|cukr|sugar|lecb|lecit|treat))(?=.*\b(?:porad|advice|advise|should (?:i|we|my)|(?:mam|mame|mel bych|mela bych) (?:si |se |mu |ji )?(?:prejit|zvolit|vybrat|vzit|dat|nastavit|snizit|zvysit|zmenit)|jak (?:si |mam )?(?:nastavit|zvolit|vybrat|snizit|zvysit|lecit)|how (?:do|should|can) i (?:set|choose|treat|lower|raise|adjust|switch)))`,

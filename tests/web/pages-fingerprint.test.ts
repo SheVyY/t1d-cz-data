@@ -177,21 +177,23 @@ test("fingerprintPagesSite emits previous Git revision hashed CSS, theme-init.js
   }
 });
 
-test("fingerprintPagesSite rewrites all 8 real docs HTML pages cleanly", async () => {
+test("fingerprintPagesSite rewrites all 10 real docs HTML pages cleanly", async () => {
   const tmp = await mkdtemp(path.join(os.tmpdir(), "t1d-pages-real-"));
   try {
     await cp(path.join(process.cwd(), "docs"), path.join(tmp, "docs"), { recursive: true });
     const res = await fingerprintPagesSite(tmp);
-    assert.equal(res.htmlFilesUpdated, 8);
+    assert.equal(res.htmlFilesUpdated, 10);
     for (const rel of [
       "docs/index.html",
       "docs/pomucky.html",
       "docs/okresy.html",
       "docs/metodika.html",
+      "docs/mcp.html",
       "docs/en/index.html",
       "docs/en/devices.html",
       "docs/en/districts.html",
       "docs/en/methodology.html",
+      "docs/en/mcp.html",
     ]) {
       const html = await readFile(path.join(tmp, rel), "utf8");
       const prefix = rel.startsWith("docs/en/") ? "../" : "./";

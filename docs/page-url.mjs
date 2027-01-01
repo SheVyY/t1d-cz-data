@@ -13,11 +13,13 @@ const ALLOWED_LANG_TARGETS = new Map([
   ["./en/index.html", "./en/"],
   ["./en/devices.html", "./en/devices.html"],
   ["./en/districts.html", "./en/districts.html"],
+  ["./en/mcp.html", "./en/mcp.html"],
   ["./en/methodology.html", "./en/methodology.html"],
   ["../", "../"],
   ["../index.html", "../"],
   ["../pomucky.html", "../pomucky.html"],
   ["../okresy.html", "../okresy.html"],
+  ["../mcp.html", "../mcp.html"],
   ["../metodika.html", "../metodika.html"],
 ]);
 

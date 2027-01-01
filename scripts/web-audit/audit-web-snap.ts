@@ -3,7 +3,7 @@
 export type PageTarget = {
   label: string;
   lang: "cs" | "en";
-  kind: "charts" | "devices" | "districts" | "methodology";
+  kind: "charts" | "devices" | "districts" | "methodology" | "mcp";
   path: string;
 };
 

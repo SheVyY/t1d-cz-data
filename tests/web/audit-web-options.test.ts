@@ -8,16 +8,19 @@ import {
   siteChecksRun,
 } from "../../scripts/web-audit/audit-web-options.ts";
 
+// Five pages, each in Czech and English.
+const PAGES = 10;
+
 const names = (browser: "chromium" | "webkit", argv: string[]) =>
   planAudit(browser, parseAuditOptions(argv)).map((c) => `${c.target.label}@${c.vp.suffix}`);
 
 test("no flags plan the full matrix in the original order", () => {
   const chromium = names("chromium", []);
   const webkit = names("webkit", []);
-  // 8 pages x 9 light widths + 8 pages dark 375 + 2 index pages dark 1440
-  assert.equal(chromium.length, 8 * 9 + 8 + 2);
-  // 8 pages x 4 light widths + 2 index pages dark 375
-  assert.equal(webkit.length, 8 * 4 + 2);
+  // every page x 9 light widths + every page dark 375 + 2 index pages dark 1440
+  assert.equal(chromium.length, PAGES * 9 + PAGES + 2);
+  // every page x 4 light widths + 2 index pages dark 375
+  assert.equal(webkit.length, PAGES * 4 + 2);
   assert.equal(chromium[0], "cs/index@1440");
   assert.equal(chromium.at(-1), "en/index@1440-dark");
   assert.equal(webkit.at(-1), "en/index@375x635-dark");
@@ -27,7 +30,7 @@ test("no flags plan the full matrix in the original order", () => {
 test("pr preset: Chromium all widths, WebKit 375 and 820, dark only at 375", () => {
   const chromium = names("chromium", ["--preset", "pr"]);
   const webkit = names("webkit", ["--preset=pr"]);
-  assert.equal(chromium.length, 8 * 9 + 8);
+  assert.equal(chromium.length, PAGES * 9 + PAGES);
   assert.ok(!chromium.some((n) => n.endsWith("1440-dark")));
   assert.deepEqual([...new Set(webkit.map((n) => n.split("@")[1]))].sort(), [
     "375x635",
@@ -49,7 +52,7 @@ test("filters pick one page, browser and width and skip site-wide checks", () =>
 test("--site-checks splits the run into cases only and site checks only", () => {
   const pages = parseAuditOptions(["--preset", "pr", "--site-checks", "skip"]);
   assert.equal(siteChecksRun(pages), false);
-  assert.equal(planAudit("chromium", pages).length, 8 * 9 + 8);
+  assert.equal(planAudit("chromium", pages).length, PAGES * 9 + PAGES);
   const site = parseAuditOptions(["--site-checks=only"]);
   assert.equal(siteChecksRun(site), true);
   assert.deepEqual([planAudit("chromium", site), planAudit("webkit", site)], [[], []]);
@@ -70,7 +73,7 @@ test("--site-checks splits the run into cases only and site checks only", () => 
 
 test("an explicit width overrides the preset's narrower WebKit set", () => {
   const argv = ["--preset", "pr", "--widths", "390", "--schemes", "light"];
-  assert.equal(names("webkit", argv).length, 8);
+  assert.equal(names("webkit", argv).length, PAGES);
 });
 
 test("unknown values and empty selections fail with a clear message", () => {
@@ -95,7 +98,7 @@ test("unknown values and empty selections fail with a clear message", () => {
 });
 
 test("the matrix keeps the page and viewport lists the tests above assume", () => {
-  assert.equal(AUDIT_TARGETS.length, 8);
+  assert.equal(AUDIT_TARGETS.length, PAGES);
   assert.equal(AUDIT_MATRIX.chromium.light.length, 9);
   assert.equal(AUDIT_MATRIX.webkit.light.length, 4);
 });

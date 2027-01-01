@@ -16,10 +16,12 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const PAGES = [
   "docs/index.html",
   "docs/metodika.html",
+  "docs/mcp.html",
   "docs/okresy.html",
   "docs/pomucky.html",
   "docs/en/index.html",
   "docs/en/methodology.html",
+  "docs/en/mcp.html",
   "docs/en/districts.html",
   "docs/en/devices.html",
 ];

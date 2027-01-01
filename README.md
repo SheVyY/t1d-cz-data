@@ -182,7 +182,7 @@ Všech **35 vektorových grafů** (`.svg` + Vega-Lite `.vl.json`) najdete v [`vi
 
 Pro jazykové modely je připravený strojový souhrn **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), publikovaný na `https://data.sjednickou.cz/llms.txt`): všech 52 tabulek, ověřená hlavní čísla, metodická pravidla a přímé odkazy na Parquet, JSON, DCAT a `SHA256SUMS`.
 
-Veřejný MCP server pro AI asistenty vznikne, pokud o něj bude zájem. Stačí se ozvat v [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
+AI asistenti (Claude, ChatGPT a další) čtou tyto tabulky přes MCP server `https://mcp.data.sjednickou.cz/mcp`. Je v beta verzi, jen pro čtení, bez přihlášení a neradí s léčbou. [Jak ho připojit](https://data.sjednickou.cz/docs/mcp.html).
 
 ## Repozitář, 52 tabulek a dokumentace
 
@@ -192,7 +192,7 @@ Veřejný MCP server pro AI asistenty vznikne, pokud o něj bude zájem. Stačí
 | [`reports/`](./reports/README.md)                                                           | Textový souhrn (`cz-t1d-overview.md`) a měsíční změny VZP                                                                                         | Čtenáři bez programování  |
 | [`visualizations/`](./visualizations/README.md)                                             | Všech 35 vektorových grafů `.svg` a specifikací Vega-Lite                                                                                         | Články, prezentace, tisk  |
 | [`data/parquet/`](./data/README.md) a [`examples/`](./examples/README.md)                   | 52 tabulek v Apache Parquet / CSV + skripty pro DuckDB, Python a R                                                                                | Datoví analytici a výzkum |
-| [`docs/`](./docs/README.md)                                                                 | Zdrojové soubory 4stránkového [webového portálu](https://data.sjednickou.cz/) a [`llms.txt`](./docs/llms.txt)                                     | Úpravy webu a AI agenti   |
+| [`docs/`](./docs/README.md)                                                                 | Zdrojové soubory [webového portálu](https://data.sjednickou.cz/) a [`llms.txt`](./docs/llms.txt)                                                  | Úpravy webu a AI agenti   |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Streamovací zpracování v Node 26 a sada automatických testů rozdělená podle oblastí                                                               | Vývojáři                  |
 
 _Tip k CSV:_ pro zachování datových typů a úvodních nul (`vzp_code`, `document_type`, `procedure_code`) použijte výchozí formát Apache Parquet, nebo tyto sloupce v CSV načtěte jako text.

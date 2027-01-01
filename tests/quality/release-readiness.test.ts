@@ -30,10 +30,12 @@ test("docs/robots.txt, all 8 HTML web pages, and pages.yml agree on search index
   const htmlPages = [
     "docs/index.html",
     "docs/metodika.html",
+    "docs/mcp.html",
     "docs/okresy.html",
     "docs/pomucky.html",
     "docs/en/index.html",
     "docs/en/methodology.html",
+    "docs/en/mcp.html",
     "docs/en/districts.html",
     "docs/en/devices.html",
   ];

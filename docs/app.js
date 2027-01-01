@@ -9,6 +9,7 @@ import { initChartPngButtons } from "./chart-png.mjs";
 import { initChartTables } from "./chart-table.mjs";
 import { initChartZoom } from "./chart-zoom.mjs";
 import { initCitationModal } from "./cite-modal.mjs";
+import { initCopyButtons } from "./copy-buttons.mjs";
 import { initCustomSelects } from "./custom-select.mjs";
 import { initDistrictExplorer } from "./district-explorer.mjs";
 import { initMobileShell } from "./mobile-shell.mjs";
@@ -80,3 +81,5 @@ catalogExplorer = initCatalogExplorer({
   isEn: IS_EN,
   announceStatus,
 });
+
+initCopyButtons({ isEn: IS_EN, announceStatus });

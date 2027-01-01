@@ -49,7 +49,7 @@ test("docs/llms.txt matches deterministic generator and carries verified figures
   );
   assert.ok(llmsHosts.has("data.sjednickou.cz"), "expected canonical portal URL host");
   assert.ok(!committed.includes("\u2014"), "zero em-dashes in llms.txt");
-  assert.ok(!llmsHosts.has("mcp.data.sjednickou.cz"), "must not advertise undeployed Worker yet");
+  assert.ok(llmsHosts.has("mcp.data.sjednickou.cz"), "expected the public MCP server");
 
   // Also cover null-strict branch for full coverage of renderLlmsTxt.
   const withoutStrict = renderLlmsTxt(metrics, null);

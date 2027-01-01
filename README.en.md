@@ -182,7 +182,7 @@ All **35 vector SVGs** ([`visualizations/README.md`](./visualizations/README.md)
 
 Language models get a machine-readable summary, **`llms.txt`** ([`docs/llms.txt`](./docs/llms.txt), published at `https://data.sjednickou.cz/llms.txt`): all 52 tables, verified headline counts, methodology rules, and direct links to Parquet, JSON, DCAT, and `SHA256SUMS`.
 
-A public MCP server for AI assistants will follow if there is interest. Say so in [#17](https://github.com/SheVyY/t1d-cz-data/issues/17).
+AI assistants (Claude, ChatGPT and others) read these tables through the MCP server at `https://mcp.data.sjednickou.cz/mcp`. It is a beta, read-only, needs no sign-in and gives no treatment advice. [How to connect it](https://data.sjednickou.cz/docs/en/mcp.html).
 
 ## Repository map, 52 tables, and documentation
 
@@ -192,7 +192,7 @@ A public MCP server for AI assistants will follow if there is interest. Say so i
 | [`reports/`](./reports/README.md)                                                           | Generated Markdown summaries (`cz-t1d-overview.md` + monthly VZP diff)                                                                                                                                  | Readers & media                   |
 | [`visualizations/`](./visualizations/README.md)                                             | All 35 publication-ready `.svg` charts and Vega-Lite specs                                                                                                                                              | Articles, talks, reports          |
 | [`data/parquet/`](./data/README.md) & [`examples/`](./examples/README.md)                   | 52 typed Apache Parquet/CSV tables + DuckDB, Python, and R scripts                                                                                                                                      | Data analysts & researchers       |
-| [`docs/`](./docs/README.md)                                                                 | 4-page static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt)                                                                                           | Web contributors & AI agents      |
+| [`docs/`](./docs/README.md)                                                                 | Static bilingual [web explorer](https://data.sjednickou.cz/docs/en/) and [`llms.txt`](./docs/llms.txt)                                                                                                  | Web contributors & AI agents      |
 | [`src/`](./src/README.md), [`scripts/`](./scripts/README.md), [`tests/`](./tests/README.md) | Node 26 streaming pipeline and domain-organized automated test suite                                                                                                                                    | Software developers               |
 
 _CSV tip:_ prefer Apache Parquet (`data/parquet/`) to preserve column types and leading zeros (`vzp_code`, `document_type`, `procedure_code`), or import those CSV columns as text.

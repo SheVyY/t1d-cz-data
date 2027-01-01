@@ -98,7 +98,7 @@ export function timeRangeFor(entry, isEn) {
   return isEn ? entry.timeRangeEn || entry.timeRange || "" : entry.timeRange || "";
 }
 
-function copyText(text, btn, isEn, announceStatus, statusMsg) {
+export function copyText(text, btn, isEn, announceStatus, statusMsg) {
   const orig = btn.getAttribute("data-orig-label") || btn.textContent;
   btn.setAttribute("data-orig-label", orig || "");
   const done = () => {

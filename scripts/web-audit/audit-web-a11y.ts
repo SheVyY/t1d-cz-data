@@ -169,6 +169,8 @@ export async function waitForTargetReady(
     );
     return;
   }
+  // Plain HTML with nothing loaded later.
+  if (target.kind === "mcp") return;
   if (target.kind === "devices") {
     const needCards = vp.width < 768;
     await page.waitForFunction(

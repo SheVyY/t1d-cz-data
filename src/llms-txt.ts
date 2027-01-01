@@ -129,6 +129,7 @@ export function renderLlmsTxt(
     "",
     "## Quickstart",
     `- Query Apache Parquet directly over HTTPS with DuckDB: \`duckdb -c "SELECT year, patients, pct_any_sensor, pct_pump FROM read_parquet('${DATA_PORTAL_URL}/data/parquet/t1d-ndr-trends.parquet') WHERE cohort = 'youth_0_19_insulin_only' ORDER BY year DESC LIMIT 5;"\``,
+    "- Public read-only MCP server (Streamable HTTP, no sign-in, beta): https://mcp.data.sjednickou.cz/mcp",
     `- Local read-only MCP server (STDIO, offline after clone): \`git clone ${DATA_REPO_URL}.git && cd t1d-cz-data && pnpm install && pnpm mcp:stdio\``,
     "- Plain-language explanation of type 1 diabetes in Czechia for lay readers and families (Czech): https://sjednickou.cz/",
     "",
@@ -152,6 +153,7 @@ export function renderLlmsTxt(
     `- Overview & ${inv.chartsCount} interactive charts (EN): ${DATA_PORTAL_URL}/docs/en/index.html`,
     `- Devices & reimbursement calculator (CS/EN): ${DATA_PORTAL_URL}/docs/pomucky.html | ${DATA_PORTAL_URL}/docs/en/devices.html`,
     `- 77 districts explorer (CS/EN): ${DATA_PORTAL_URL}/docs/okresy.html | ${DATA_PORTAL_URL}/docs/en/districts.html`,
+    `- How to connect an AI assistant (CS/EN): ${DATA_PORTAL_URL}/docs/mcp.html | ${DATA_PORTAL_URL}/docs/en/mcp.html`,
     `- Methodology, press & corrections (CS/EN): ${DATA_PORTAL_URL}/docs/metodika.html#pro-media | ${DATA_PORTAL_URL}/docs/en/methodology.html#press`,
     "",
     `## Published datasets (${metrics.datasets.length} tables)`
