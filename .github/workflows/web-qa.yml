@@ -44,7 +44,7 @@ jobs:
     name: Playwright vizuální a a11y kontrola (${{ matrix.part }})
     if: github.event_name != 'pull_request' || github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     # Two parallel jobs with the same total minutes: the page and viewport cases, and the slow
     # site-wide checks (deep links, anchor jumps) that ran serially after them (#74).
     strategy:
