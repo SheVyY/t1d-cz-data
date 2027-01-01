@@ -1,6 +1,7 @@
 // VZP reimbursement, SUKL pharmacy dispensing, and NRPZS clinic MCP tool handlers.
 import { dataGapById, gapNotices } from "./mcp-data-gaps.ts";
 import { deviceRuleCaveats } from "./mcp-device-rules.ts";
+import { compareDispensing } from "./mcp-dispensing-compare.ts";
 import { searchDevices, type DeviceRow } from "./mcp-device-search.ts";
 import { isRegionCityAlias } from "./mcp-geo.ts";
 import {
@@ -272,6 +273,7 @@ export async function toolGetSuklDispensing(
     "container",
     "month",
     "form",
+    "group_by",
     "limit",
     "offset",
   ]);
@@ -279,7 +281,8 @@ export async function toolGetSuklDispensing(
   if (!kind) {
     return errorResult("Required parameter 'kind' is missing. Pass 'insulin' or 'glucagon'.");
   }
-  const region = optString(args, "region") ?? "CZ";
+  const askedRegion = optString(args, "region");
+  const region = askedRegion ?? "CZ";
   const year = optInt(args, "year", 2018, 2035);
   const insulinGroup = optEnum(args, "insulin_group", SUKL_INSULIN_GROUPS);
   const container = optEnum(args, "container", SUKL_CONTAINERS);
@@ -300,6 +303,19 @@ export async function toolGetSuklDispensing(
 
   const dataset =
     kind === "insulin" ? "sukl-insulin-dispensing-by-region" : "sukl-glucagon-dispensing-by-region";
+  const by = optEnum(args, "group_by", ["year", "region"] as const);
+  if (by) {
+    return compareDispensing(loader, {
+      kind,
+      dataset,
+      by,
+      region: askedRegion,
+      year,
+      only: { insulin_group: insulinGroup, container, month, form },
+      limit,
+      offset,
+    });
+  }
   const doc = await loadTable<{
     monthsByYear?: Record<string, number>;
     rows: Array<

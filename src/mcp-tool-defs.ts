@@ -322,7 +322,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "t1d_get_sukl_dispensing",
     title: "Get regional SUKL eRecept insulin & glucagon dispensing",
     description:
-      "Query pharmacy dispensing packages reported by SUKL eRecept by Czech NUTS-3 region or nationwide ('CZ'/'Czechia') for insulins (monthly, numerically sorted 1..12) or rescue glucagon (yearly, injection vs. nasal). For brand-level patient counts (Fiasp, Baqsimi, GlucaGen), use t1d_query_dataset on 't1d-insulins-products-by-age'.",
+      "Query pharmacy dispensing packages reported by SUKL eRecept by Czech NUTS-3 region or nationwide ('CZ'/'Czechia') for insulins (monthly, numerically sorted 1..12) or rescue glucagon (yearly, injection vs. nasal). To compare regions or follow the trend over years, pass group_by once instead of calling per region or year. For brand-level patient counts (Fiasp, Baqsimi, GlucaGen), use t1d_query_dataset on 't1d-insulins-products-by-age'.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -369,6 +369,12 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
           description:
             "Optional glucagon form filter when kind='glucagon' ('injection' or 'nasal').",
         },
+        group_by: {
+          type: "string",
+          enum: ["year", "region"],
+          description:
+            "One row of totals per year ('year': the trend in one region or nationwide) or per region ('region': all 14 regions in one year), with packages per 1,000 residents.",
+        },
         ...pageParams(150, 40, 5000),
       },
     },
@@ -382,6 +388,8 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
       months_by_year: { type: "object" },
       matched_packages_total: { type: ["integer", "null"] },
       packages_by_group: { type: "array", items: { type: "object" } },
+      group_by: { type: "string" },
+      nationwide: { type: "object" },
       matched_rows_suppressed: { type: "integer" },
     }),
     annotations: readOnlyAnnotations("Get regional SUKL eRecept dispensing"),

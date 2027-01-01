@@ -40,6 +40,13 @@ const PEOPLE_WORD = /^(?:lid[ieé]|osob\w*|pacient\w*|people|persons?|patients?)
 const GROWTH_WORD = /^p(?:ribyv|ribyl|rirust)/;
 const DEVICE_WORD = /^(?:pump|sen[sz]or|snimac|cgm$|fgm$|in[sz]ulin|glu[ck]agon|prouz)/;
 
+// "Vydalo v lékárnách". "Vydaje" (spending) is another topic.
+const DISPENSED_WORD = /^(?:vydej|vydal|vydan|vydav|lekarn|dispens|pharmac|erecept)/;
+const NOT_DISPENSED_WORD = /^(?:pump|sen[sz]or|snimac|cgm$|fgm$|prouz|strip)/;
+
+// "2018 onwards" holds 2025 as well, so a year in a title must not decide between tables.
+const YEAR_WORD = /^20\d\d$/;
+
 // "Die Pumpe" is not about people who die.
 const GERMAN_WORD = /^(?:wie|viele?|und|der|das|den|mit|kinder|haben|nutzen|welche\w?)$/;
 
@@ -89,6 +96,9 @@ const TOPICS: ReadonlyArray<readonly [asked: RegExp, written: readonly string[]]
   [/^(?:pump)/, ["pump"]],
   [/^(?:sen[sz]or|snimac|cgm$|fgm$)/, ["cgm", "senzor", "sensor"]],
   [/^(?:pomuck|device)/, ["device", "pomuck"]],
+  // What pharmacies hand out. Sensors and pumps are not handed out on these prescriptions, so a
+  // question about them skips this word (see readQuestion).
+  [DISPENSED_WORD, ["dispensed"]],
   [/^in[sz]ulin/, ["insulin", "inzulin"]],
   [/^(?:glu[ck]agon|baqsimi|glucagen)/, ["glucagon", "glukagon"]],
   [/^(?:zen[ay]?$|women|female|muz|men$|male|pohlav|sex|gender)/, ["by sex", "sex", "pohlav"]],
@@ -126,8 +136,13 @@ function readQuestion(query: string): AskedWord[] {
   ];
   // "Kolik lidí má cukrovku" has only common words, but it is a fair question about people.
   const aboutDevice = useful.some((word) => DEVICE_WORD.test(word));
+  const notDispensed = useful.some((word) => NOT_DISPENSED_WORD.test(word));
   const topics = useful.filter(
-    (word) => !PEOPLE_WORD.test(word) && !(aboutDevice && GROWTH_WORD.test(word))
+    (word) =>
+      !PEOPLE_WORD.test(word) &&
+      !YEAR_WORD.test(word) &&
+      !(aboutDevice && GROWTH_WORD.test(word)) &&
+      !(notDispensed && DISPENSED_WORD.test(word))
   );
   const asked =
     topics.length > 0 ? topics : useful.length > 0 ? useful : words.length > 0 ? ["people"] : [];

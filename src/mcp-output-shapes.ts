@@ -20,6 +20,7 @@ export const BASE_OUTPUT_PROPS = {
   sources_note: { type: "string" },
   all_sources_url: { type: "string" },
   cite_as: { type: "string" },
+  cite_as_cs: { type: "string" },
   who_is_counted: { type: "string" },
   purpose: { type: "string" },
   server_status: { type: "string" },

@@ -85,9 +85,8 @@ export async function answerProof(loader: McpDataLoader, input: ProofInput) {
   const sourceUrl = portalUrl(input.page);
   const generatedAt = extractDataGeneratedAt(...input.docs);
   const names = [...new Set((files ?? []).map(shortName))];
-  const version = generatedAt
-    ? `${DATA_VERSION}, data of ${generatedAt.slice(0, 10)}`
-    : DATA_VERSION;
+  const cite = (processedBy: string, dataOf: string): string =>
+    `${names.length > 0 ? `${names.join(", ")}. ${processedBy} ` : ""}t1d-cz-data (${DATA_VERSION}${generatedAt ? `, ${dataOf} ${generatedAt.slice(0, 10)}` : ""}), ${MCP_LICENSE}. ${sourceUrl}`;
   return {
     license: MCP_LICENSE,
     source_url: sourceUrl,
@@ -104,7 +103,8 @@ export async function answerProof(loader: McpDataLoader, input: ProofInput) {
       ? {}
       : { sources_note: "The list of official files could not be read now. See all_sources_url." }),
     all_sources_url: portalUrl(`data/processed/${PROVENANCE_FILE}`),
-    cite_as: `${names.length > 0 ? `${names.join(", ")}. Processed by ` : ""}t1d-cz-data (${version}), ${MCP_LICENSE}. ${sourceUrl}`,
+    cite_as: cite("Processed by", "data of"),
+    cite_as_cs: cite("Zpracoval projekt", "data z"),
     ...(counted ? { who_is_counted: counted } : {}),
     purpose: SERVER_PURPOSE,
     server_status: SERVER_STATUS,

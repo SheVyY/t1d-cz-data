@@ -31,6 +31,7 @@ on:
       - "src/pages-fingerprint.ts"
       - "scripts/fingerprint-pages.ts"
       - "src/mcp-year-split.ts"
+      - "src/mcp-dispensing-totals.ts"
       - "scripts/split-mcp-tables.ts"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

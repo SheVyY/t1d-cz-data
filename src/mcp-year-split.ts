@@ -18,12 +18,12 @@ export type YearSplitHeader = Record<string, unknown> & {
 
 type TableDocument = Record<string, unknown> & { rows: Array<Record<string, unknown>> };
 
-export function yearPartPath(dataset: string, part: number | "index"): string {
+export function yearPartPath(dataset: string, part: number | "index" | "totals"): string {
   return `by-year/${dataset}/${part}.json`;
 }
 
 export function isYearPartPath(filename: string): boolean {
-  const match = /^by-year\/([a-z0-9-]+)\/(?:index|20\d{2})\.json$/.exec(filename);
+  const match = /^by-year\/([a-z0-9-]+)\/(?:index|totals|20\d{2})\.json$/.exec(filename);
   return match?.[1] !== undefined && MCP_YEAR_SPLIT_TABLES.has(match[1]);
 }
 

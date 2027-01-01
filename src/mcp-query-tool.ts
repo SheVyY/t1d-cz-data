@@ -40,6 +40,18 @@ function periodWithYear(periods: readonly string[], value: string): string | und
   });
 }
 
+/** "region" is the most common wrong name of a column, and it can mean only one thing in a table. */
+function plainColumn(
+  asked: string,
+  columns: readonly string[],
+  value?: unknown
+): string | undefined {
+  if (columns.includes(asked)) return asked;
+  if (asked !== "region" && asked !== "district") return undefined;
+  const byCode = typeof value === "string" && /^CZ[0-9A-Z]{0,4}$/i.test(value.trim());
+  return [`${asked}_${byCode ? "code" : "name"}`].find((column) => columns.includes(column));
+}
+
 export async function toolQueryDataset(
   args: Record<string, unknown>,
   loader: McpDataLoader
@@ -69,11 +81,21 @@ export async function toolQueryDataset(
 
   const rawFilters = args["filters"];
   const filters: Record<string, string | number | boolean> = {};
+  const readAs: string[] = [];
   if (rawFilters !== undefined && rawFilters !== null) {
     if (typeof rawFilters !== "object" || Array.isArray(rawFilters)) {
       return errorResult("Parameter 'filters' must be an object of { column: value } pairs.");
     }
-    for (const [col, val] of Object.entries(rawFilters as Record<string, unknown>)) {
+    for (const [asked, val] of Object.entries(rawFilters as Record<string, unknown>)) {
+      const col = plainColumn(asked, validCols, val) ?? asked;
+      if (col !== asked) {
+        if (Object.hasOwn(rawFilters, col)) {
+          return errorResult(
+            `Filters "${asked}" and "${col}" mean the same column. Pass only one.`
+          );
+        }
+        readAs.push(`Filter "${asked}" was read as ${col}.`);
+      }
       const field = fieldByName.get(col);
       if (!field) {
         const periodCol = col === "year" ? validCols.find((c) => PERIOD_COLUMNS.has(c)) : undefined;
@@ -144,7 +166,13 @@ export async function toolQueryDataset(
     }
   }
 
-  const sortBy = optString(args, "sort_by");
+  const askedSort = optString(args, "sort_by");
+  // Periods such as "2021-2025" sort by time like years do.
+  const sortBy =
+    askedSort === "year" && !fieldByName.has("year")
+      ? (validCols.find((c) => PERIOD_COLUMNS.has(c)) ?? askedSort)
+      : askedSort && (plainColumn(askedSort, validCols) ?? askedSort);
+  if (sortBy && sortBy !== askedSort) readAs.push(`sort_by "${askedSort}" was read as ${sortBy}.`);
   if (sortBy && !fieldByName.has(sortBy)) {
     return errorResult(
       `Unknown sort_by column "${clip(sortBy, 40)}" for ${dataset}. Available columns: ${validCols.join(", ")}.`
@@ -391,6 +419,7 @@ export async function toolQueryDataset(
     columns: validCols,
     ...(allYears.length > 0 ? { available_years: allYears } : {}),
     caveats: [
+      ...readAs,
       ...buildRowNotes({ matched, shown: safeRows, truncated: page.meta.truncated, filters }),
       ...buildClinicalCaveats(dataset, spec.methodologyNoteCs, safeRows, validCols, doc),
       ...exactNarrowingCaveats,
