@@ -315,6 +315,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     },
     outputSchema: pagedOutput("changes", ["editions"], {
       editions: { type: "array", items: { type: "object" } },
+      counts_by_change_type: { type: "object" },
     }),
     annotations: readOnlyAnnotations("Get monthly VZP Group 05 reimbursement changes"),
   },
@@ -390,6 +391,10 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
       packages_by_group: { type: "array", items: { type: "object" } },
       group_by: { type: "string" },
       nationwide: { type: "object" },
+      insulin_group: { type: "string" },
+      container: { type: "string" },
+      month: { type: "integer" },
+      form: { type: "string" },
       matched_rows_suppressed: { type: "integer" },
     }),
     annotations: readOnlyAnnotations("Get regional SUKL eRecept dispensing"),
@@ -428,6 +433,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     },
     outputSchema: pagedOutput("clinics", ["portal_url", "excluded_natural_person_sites_national"], {
       portal_url: { type: "string" },
+      sites_by_type: { type: "object" },
       excluded_natural_person_sites_national: { type: "integer" },
       excluded_natural_person_sites_local: { type: ["integer", "null"] },
       nearest_paediatric_sites: { type: "array", items: { type: "object" } },

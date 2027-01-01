@@ -83,6 +83,7 @@ export async function toolGetMethodology(
         ...(await answerProof(loader, { tables: [], page: METHODOLOGY_PAGE, docs: [] })),
         caveats: [
           "This is a summary. The full chapters are in Czech; the linked chapter takes precedence.",
+          "Retell it in plain words for a person outside statistics. Leave out file names, column names and register codes unless they ask for them.",
         ],
         topics: topics.map(describeTopic),
         links,

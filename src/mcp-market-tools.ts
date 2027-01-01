@@ -1,5 +1,6 @@
 // VZP reimbursement, SUKL pharmacy dispensing, and NRPZS clinic MCP tool handlers.
 import { dataGapById, gapNotices } from "./mcp-data-gaps.ts";
+import { FIRST_ERECEPT_YEAR_NOTE } from "./mcp-clinical-caveats.ts";
 import { deviceRuleCaveats } from "./mcp-device-rules.ts";
 import { compareDispensing } from "./mcp-dispensing-compare.ts";
 import { searchDevices, type DeviceRow } from "./mcp-device-search.ts";
@@ -7,6 +8,7 @@ import { isRegionCityAlias } from "./mcp-geo.ts";
 import {
   assertAllowedKeys,
   clip,
+  countBy,
   errorResult,
   loadAllowedJson,
   loadTable,
@@ -220,13 +222,14 @@ export async function toolGetVzpChangelog(
     .filter((e) => e["compared"] === false)
     .map((e) => `${String(e["version"])} (${String(e["effective_date"])})`);
 
-  const matched = doc.rows.filter((r) => {
+  const ofAnyType = doc.rows.filter((r) => {
     if (edition !== undefined && r.current_version !== edition) return false;
     if (category && r.category !== category) return false;
-    if (changeType && r.change_type !== changeType) return false;
     if (vzpCode && r.vzp_code !== vzpCode) return false;
     return true;
   });
+  const matched = changeType ? ofAnyType.filter((r) => r.change_type === changeType) : ofAnyType;
+  const countsByType = countBy(ofAnyType, (r) => r.change_type);
 
   const page = paginate(
     matched,
@@ -248,6 +251,9 @@ export async function toolGetVzpChangelog(
         matched.length === 0
           ? "COMPARED, NOTHING FITS: the editions listed as compared=true were checked and no change fits these filters. For them this is a real answer, not missing data."
           : "",
+        changeType && ofAnyType.length > matched.length
+          ? `OTHER CHANGES TOO: only '${changeType}' rows are listed, but counts_by_change_type shows more changes. Never say that these are the only ones.`
+          : "",
         schemaNote("vzp-reimbursement-changelog"),
         "Check editions[] for the exact VZP codebook release dates compared; a change happened with the edition in current_version. The effective_date of a removed or changed row is the older date of the item itself, so do not give it as the date of the change.",
         edition === undefined && uncompared.length > 0
@@ -255,6 +261,7 @@ export async function toolGetVzpChangelog(
           : "",
       ].filter(Boolean),
       editions: doc.editions ?? [],
+      counts_by_change_type: countsByType,
       ...page.meta,
       changes: page.slice,
     }
@@ -450,6 +457,7 @@ export async function toolGetSuklDispensing(
               `PROVISIONAL DATA PRESENT: ${targetYear !== undefined && typeof monthsCovered === "number" ? `Year ${targetYear} covers months 1..${monthsCovered} of 12` : "Returned rows include an incomplete year (months_covered < 12)"}; never compare provisional totals directly against full 12-month years without restricting both years to the same months.`,
             ]
           : []),
+        ...(rows.some((r) => r.year === 2018) ? [FIRST_ERECEPT_YEAR_NOTE] : []),
         "Counts represent pharmacy-dispensed packages (not unique patients, all diabetes types including T2D) attributed to the region of the dispensing health facility (mostly a pharmacy). For brand-level patient counts (Fiasp, Baqsimi, GlucaGen), query 't1d-insulins-products-by-age' via t1d_query_dataset.",
         ...(targetYear !== undefined
           ? [

@@ -27,7 +27,7 @@ test("the page and the command give the address the server is deployed on", asyn
     const command = /<code id="mcp-claude-code"\s*>([^<]+)<\/code/.exec(html)?.[1];
     assert.equal(
       command?.trim().replace(/\s+/g, " "),
-      `claude mcp add --transport http t1d-cz-data https://${host}/mcp`
+      `claude mcp add --scope user --transport http t1d-cz-data https://${host}/mcp`
     );
   }
 });
@@ -35,7 +35,7 @@ test("the page and the command give the address the server is deployed on", asyn
 test("every copy button points at a text on the page", async () => {
   for (const html of await pages()) {
     const targets = [...html.matchAll(/data-copy-from="([^"]+)"/g)].map((match) => match[1]!);
-    assert.deepEqual(targets.slice(0, 3), ["mcp-address", "mcp-claude-code", "mcp-gemini"]);
+    assert.deepEqual(targets.slice(0, 3), ["mcp-address", "mcp-claude-code", "mcp-antigravity"]);
     assert.equal(new Set(targets).size, targets.length);
     for (const id of targets) assert.ok(html.includes(`id="${id}"`), id);
     // Every example question can be copied, so nobody has to retype it.
@@ -44,11 +44,11 @@ test("every copy button points at a text on the page", async () => {
   }
 });
 
-test("the settings for Gemini CLI are valid JSON with the server address", async () => {
+test("the settings for Antigravity are valid JSON with the server address", async () => {
   for (const html of await pages()) {
-    const shown = /<code id="mcp-gemini"\s*>([^<]+)<\/code/.exec(html)?.[1] ?? "";
+    const shown = /<code id="mcp-antigravity"\s*>([^<]+)<\/code/.exec(html)?.[1] ?? "";
     const address = /<code id="mcp-address">([^<]+)</.exec(html)?.[1];
-    assert.deepEqual(JSON.parse(shown), { mcpServers: { "t1d-cz-data": { httpUrl: address } } });
+    assert.deepEqual(JSON.parse(shown), { mcpServers: { "t1d-cz-data": { serverUrl: address } } });
   }
 });
 

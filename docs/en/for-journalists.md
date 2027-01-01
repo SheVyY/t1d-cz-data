@@ -14,7 +14,7 @@ A single-screen reference sheet for articles, graphics, and broadcasts citing [`
 ## Where to get current numbers and credit
 
 - **Ready-made overviews (no code required):** [`reports/cz-t1d-overview.md`](../../reports/cz-t1d-overview.md), Excel [`data/excel/t1d-cz-prehled.xlsx`](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx), and publication SVGs in [`visualizations/svg/en/`](../../visualizations/svg/en/).
-- **AI-assisted querying without hallucinated counts:** machine-readable [`docs/llms.txt`](../llms.txt) with methodology rules and source links.
+- **Questions through an AI assistant:** [how to connect](https://data.sjednickou.cz/docs/en/mcp.html) and the machine-readable [`docs/llms.txt`](../llms.txt) with methodology rules. An assistant can be wrong, so check every figure in the cited source before publishing.
 - **Snapshot dates and source hashes:** exact upstream modification dates for every ÚZIS ČR, CZSO, VZP ČR, and SÚKL file live in [`data/processed/provenance.json`](../../data/processed/provenance.json).
 - **Short media credit (CC BY 4.0):**
   `Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (data.sjednickou.cz), CC BY 4.0. Registers see insurer-paid care only, not treatment results.`

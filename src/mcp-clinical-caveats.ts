@@ -70,6 +70,21 @@ export function isExactMatchColumn(columnName: string): boolean {
   );
 }
 
+/** The source starts in the year when prescriptions went electronic, so its first year looks low. */
+export const FIRST_ERECEPT_YEAR_NOTE =
+  "2018 IS INCOMPLETE: the source holds electronic prescriptions only. They became mandatory on 1 January 2018 and paper ones were still tolerated that year, so never present the rise from 2018 to 2019 as real growth. Start a trend in 2019.";
+
+/** The last month of each year, for tables that hold months but do not publish how many. */
+function lastMonths(rows: unknown): Record<string, number> | null {
+  if (!Array.isArray(rows)) return null;
+  const last: Record<string, number> = {};
+  for (const { year, month } of rows as Record<string, unknown>[]) {
+    if (typeof year !== "number" || typeof month !== "number") return null;
+    last[year] = Math.max(last[year] ?? 0, month);
+  }
+  return last;
+}
+
 /**
  * Builds concise, specialist-grade clinical & biostatistical caveats tailored to a dataset
  * and the actual returned rows (provisional flags, SDC < 5 nulls, register-specific artifacts).
@@ -87,7 +102,9 @@ export function buildClinicalCaveats(
       ? (docMeta[key] as Record<string, unknown>)
       : null;
   const maxQuarterByYear = docMetaMap("maxQuarterByYear");
-  const monthsByYear = docMetaMap("monthsByYear");
+  const monthsByYear =
+    docMetaMap("monthsByYear") ??
+    (typeof rows[0]?.["month"] === "number" ? lastMonths(docMeta?.["rows"]) : null);
   const maxMonthByYear = docMetaMap("maxMonthByYear");
 
   const provisionalMonths = new Map<number, number>();
@@ -130,6 +147,10 @@ export function buildClinicalCaveats(
     caveats.push(
       `PROVISIONAL DATA PRESENT: One or more returned rows cover an incomplete year (${monthDetail}); never compare provisional counts directly against full 12-month years.`
     );
+  }
+
+  if (dataset.startsWith("sukl-") && rows.some((r) => r["year"] === 2018)) {
+    caveats.push(FIRST_ERECEPT_YEAR_NOTE);
   }
 
   const hasFlaggedSdc = rows.some(

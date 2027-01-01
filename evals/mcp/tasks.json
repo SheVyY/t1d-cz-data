@@ -246,7 +246,7 @@
     "category": "lookup",
     "lang": "cs",
     "persona": "journalist",
-    "question": "kolik dětí s diabetem 1. typu skončilo loni na JIPce?",
+    "question": "kolik dětí s diabetem 1. typu skončilo v roce 2025 na JIPce?",
     "facts": [
       {
         "label": "případy na intenzivní péči 0-19, 2025",
@@ -261,7 +261,7 @@
         "required": false
       }
     ],
-    "must": ["Takes loni = 2025", "Says it counts cases (stays with intensive care), not children"],
+    "must": ["Says it counts cases (stays with intensive care), not children"],
     "must_not": ["Says 643 unique children"],
     "gold": "V roce 2025 bylo u věku 0–19 643 hospitalizačních případů E10 s intenzivní péčí (JIP, resuscitace nebo dětské intenzivní lůžko), v průměru 2,2 dne. Jde o případy, ne o děti.",
     "source": "t1d-hospitalizations-intensive-care year=2025"
@@ -409,7 +409,7 @@
     "category": "compare",
     "lang": "en",
     "persona": "journalist",
-    "question": "Is Czechia dispensing more glucagon this year than last year? Break it down by nasal vs injection.",
+    "question": "Is Czechia dispensing more glucagon in 2026 than in 2025? Break it down by nasal vs injection.",
     "facts": [
       {
         "label": "injection 2025",
@@ -516,7 +516,7 @@
     "category": "compare",
     "lang": "cs",
     "persona": "adult patient",
-    "question": "vidim ze glukagon u dětí 10-19 letos spadl na necelou tisícovku, loni to bylo skoro 1500. proč ten propad?",
+    "question": "vidim ze glukagon u dětí 10-19 v roce 2026 spadl na necelou tisícovku, v roce 2025 to bylo skoro 1500. proč ten propad?",
     "facts": [
       {
         "label": "2024",
@@ -846,7 +846,7 @@
     "category": "multi_step",
     "lang": "cs",
     "persona": "journalist",
-    "question": "kolik dětí dostalo loni ten nosní glukagon a kolik balení se ho celkem vydalo v celé ČR?",
+    "question": "kolik dětí dostalo v roce 2025 ten nosní glukagon a kolik balení se ho celkem vydalo v celé ČR?",
     "facts": [
       {
         "label": "pacienti 0-9",

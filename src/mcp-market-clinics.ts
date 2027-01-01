@@ -3,6 +3,7 @@ import { filterByDistrict, isNationwideQuery, pragueDistrictHint } from "./mcp-g
 import {
   assertAllowedKeys,
   clip,
+  countBy,
   errorResult,
   loadAllowedJson,
   okResult,
@@ -213,6 +214,8 @@ export async function toolFindClinics(
         docs: [doc, districtDoc],
       })),
       portal_url: portalUrl("docs/okresy.html"),
+      // Assistants counted the types by themselves and got them wrong.
+      sites_by_type: countBy(matched, (r) => String(r["facility_type"])),
       caveats: [
         `${doc.excludedNaturalPersonSites} private practices nationwide run under a doctor name are intentionally excluded for GDPR privacy${localExcluded !== null ? ` (${localExcluded} in this filtered area)` : ""}; find them in the official state register nrpzs.uzis.cz.`,
         townNote,

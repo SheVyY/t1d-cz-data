@@ -13,7 +13,7 @@ Připravujeme se na základní úroveň odznaku [OpenSSF Best Practices](https:/
 ## Jak nahlásit bezpečnostní nebo soukromí problém
 
 - **Bezpečnostní zranitelnost v repozitáři nebo podezření na re-identifikaci (GDPR / SDC):** nahlaste soukromě přes [GitHub Security Advisories](https://github.com/SheVyY/t1d-cz-data/security/advisories/new). Potvrzení přijetí obdržíte zpravidla do 5 pracovních dnů; před zveřejněním prosím vyčkejte na potvrzení opravy.
-- **Rozsah odpovědnosti:** bezpečnostní hlášení přijímáme pro zdrojový kód, automatizované zpracování, CI a publikované agregace repozitáře `t1d-cz-data`. Zranitelnosti nebo chyby samotných serverů či surových zdrojových souborů ÚZIS ČR, MZČR, ČSÚ, SÚKL a VZP ČR nahlašujte přímo příslušnému správci (`uzis.cz`, `csu.gov.cz`, `sukl.gov.cz`, `vzp.cz`).
+- **Rozsah odpovědnosti:** bezpečnostní hlášení přijímáme pro zdrojový kód, automatizované zpracování, CI, publikované agregace repozitáře `t1d-cz-data` a veřejný MCP server `mcp.data.sjednickou.cz` (prosíme bez zátěžových testů). Zranitelnosti nebo chyby samotných serverů či surových zdrojových souborů ÚZIS ČR, MZČR, ČSÚ, SÚKL a VZP ČR nahlašujte přímo příslušnému správci (`uzis.cz`, `csu.gov.cz`, `sukl.gov.cz`, `vzp.cz`).
 - **Metodická chyba nebo nesrovnalost v datech:** založte GitHub Issue pomocí šablony _Chyba v datech nebo metodice_ s názvem datové sady (např. `NR-18-01`, `NR-04-82` nebo `VZP-PZT`), konkrétním kódem či sloupcem a odkazem na primární úřední zdroj.
 
 ---

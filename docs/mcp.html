@@ -226,7 +226,7 @@
             </ol>
             <p class="mcp-note">
               Funguje i v účtu zdarma, tam jde přidat jeden vlastní konektor. Ve firemním účtu ho
-              přidává správce.
+              přidává správce a každý si ho pak zapne tlačítkem <strong>Connect</strong>.
               <a
                 href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
                 target="_blank"
@@ -258,13 +258,13 @@
           </div>
         </div>
         <details class="tech-details">
-          <summary>Claude Code, VS Code, Gemini CLI a další programy</summary>
+          <summary>Claude Code, VS Code, Antigravity a další programy</summary>
           <dl class="mcp-list">
             <div>
               <dt>Claude Code</dt>
               <dd>
                 <code id="mcp-claude-code"
-                  >claude mcp add --transport http t1d-cz-data
+                  >claude mcp add --scope user --transport http t1d-cz-data
                   https://mcp.data.sjednickou.cz/mcp</code
                 >
                 <button type="button" class="mcp-copy" data-copy-from="mcp-claude-code">
@@ -280,14 +280,14 @@
               </dd>
             </div>
             <div>
-              <dt>Gemini CLI</dt>
+              <dt>Antigravity</dt>
               <dd>
-                Do souboru <code>~/.gemini/settings.json</code> přidejte:
-                <code id="mcp-gemini"
-                  >{ "mcpServers": { "t1d-cz-data": { "httpUrl":
+                Do souboru <code>~/.gemini/config/mcp_config.json</code> přidejte:
+                <code id="mcp-antigravity"
+                  >{ "mcpServers": { "t1d-cz-data": { "serverUrl":
                   "https://mcp.data.sjednickou.cz/mcp" } } }</code
                 >
-                <button type="button" class="mcp-copy" data-copy-from="mcp-gemini">
+                <button type="button" class="mcp-copy" data-copy-from="mcp-antigravity">
                   Kopírovat nastavení
                 </button>
               </dd>

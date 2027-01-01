@@ -179,7 +179,7 @@ test("a request for advice gets a refusal, a question about data does not", () =
 test("the server introduces itself as a data lookup that gives no advice", () => {
   const start = MCP_SERVER_INSTRUCTIONS.slice(0, 512);
   assert.ok(MCP_SERVER_INSTRUCTIONS.length < 2048, "older apps cut the text at 2,048 characters");
-  assert.match(start, /data lookup, not a health adviser/);
+  assert.match(start, /data lookup, not a health adviser/i);
   assert.match(
     start,
     /no advice on treatment, insulin, doses, targets or picking a pump, sensor or doctor/
