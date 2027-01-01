@@ -19,7 +19,7 @@ const diskLoader: McpDataLoader = async (filename: string) =>
 test("MCP server instructions enforce zero medical/dosing advice and zero product/clinic rankings", () => {
   assert.match(MCP_SERVER_INSTRUCTIONS, /no advice on treatment, insulin, doses/);
   assert.match(MCP_SERVER_INSTRUCTIONS, /no best or worst pump, sensor, insurer, clinic/);
-  assert.match(MCP_SERVER_INSTRUCTIONS, /null count is hidden for privacy/);
+  assert.match(MCP_SERVER_INSTRUCTIONS, /null count is hidden to protect privacy/);
   assert.equal(isExactMatchColumn("sex"), true);
   assert.equal(isExactMatchColumn("cohort"), true);
   assert.equal(isExactMatchColumn("region_code"), true);
@@ -112,7 +112,7 @@ test("specialist clinical caveats trigger automatically for provisional years, p
     [
       "t1d-ndr-by-district",
       { district_code: "CZ0201", cohort: "youth_0_19_insulin_only" },
-      /SUPPRESSED CELLS PRESENT/,
+      /HIDDEN FOR PRIVACY/,
     ],
     [
       "t1d-ndr-by-district",
@@ -342,6 +342,6 @@ test("VZP search handles codebook spacing quirks (Libre 2 Plus / 3 Plus / multi-
   );
   assert.equal(benesov.isError, undefined);
   const caveats = (benesov.structuredContent?.["caveats"] as string[]).join(" ");
-  assert.match(caveats, /does NOT mean fewer than 5/);
-  assert.match(caveats, /complementary suppression/);
+  assert.match(caveats, /Large counts are hidden as well as small ones/);
+  assert.doesNotMatch(caveats, /fewer than 5|< 5/);
 });

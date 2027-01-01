@@ -9,12 +9,13 @@ import {
   SCHEMA_BY_NAME,
   type McpDataLoader,
 } from "./mcp-helpers.ts";
+import { whoIsCounted } from "./mcp-who-counted.ts";
 import { DATA_VERSION } from "./portal-constants.ts";
 
 export const PROVENANCE_FILE = "provenance.json";
 
 export const SERVER_STATUS =
-  "beta: this server is still being tested and refined. Before you publish or decide anything, check the figures against official_sources.";
+  "beta: this server is tested and improved continuously. Its figures come from the published tables, but the answer is written by the AI model you use, and models differ, so complete accuracy cannot be guaranteed. Before you publish or decide anything, check the figures against official_sources.";
 
 /** Stands in every answer, so the limit holds even in an app that ignores the server instructions. */
 export const SERVER_PURPOSE =
@@ -67,9 +68,15 @@ type ProofInput = {
   page: string;
   docs: readonly unknown[];
   rows?: readonly Record<string, unknown>[];
+  /** Groups of people in the answer, when they are not in `rows`. */
+  cohorts?: readonly string[];
 };
 
 export async function answerProof(loader: McpDataLoader, input: ProofInput) {
+  const counted =
+    input.tables.length > 0
+      ? whoIsCounted(input.tables[0]!, input.cohorts ?? input.rows?.map((row) => row["cohort"]))
+      : null;
   const years = [...new Set((input.rows ?? []).map((row) => row["year"]))].filter(
     (year) => typeof year === "number"
   );
@@ -98,6 +105,7 @@ export async function answerProof(loader: McpDataLoader, input: ProofInput) {
       : { sources_note: "The list of official files could not be read now. See all_sources_url." }),
     all_sources_url: portalUrl(`data/processed/${PROVENANCE_FILE}`),
     cite_as: `${names.length > 0 ? `${names.join(", ")}. Processed by ` : ""}t1d-cz-data (${version}), ${MCP_LICENSE}. ${sourceUrl}`,
+    ...(counted ? { who_is_counted: counted } : {}),
     purpose: SERVER_PURPOSE,
     server_status: SERVER_STATUS,
   };

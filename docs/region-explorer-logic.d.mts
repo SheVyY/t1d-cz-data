@@ -144,6 +144,7 @@ export function writeExplorerUrlState(
 ): void;
 export function shortRegionName(name: string): string;
 export function explorerSourceLine(metric: ExplorerMetricDef, locale?: "cs" | "en"): string;
+export function explorerLimitLine(metric: ExplorerMetricDef, locale?: "cs" | "en"): string;
 export function explorerExportFilename(
   metricId: string,
   view: "line" | "map" | "table",

@@ -659,7 +659,7 @@
       "excelSheetName": "3.7 Pomůcky měsíčně",
       "titleCs": "ÚZIS NR-04-30 + NR-04-68: Měsíční dynamika objemu balení a úhrad diabetologických pomůcek (2021–2026)",
       "titleEn": "UZIS NR-04-30 + NR-04-68: Monthly Diabetes Medical Device Packages & CZK Reimbursements (2021–2026)",
-      "descriptionEn": "Monthly time series of Group 05 diabetes device packages and CZK reimbursements capturing seasonal patterns (January peaks after annual UHS cap resets and late-year declines) and legislative breaks (Act No. 288/2025 Sb.). Combines two separate series that must never be summed together: nationwide all-diagnosis claims across all 7 insurers from UZIS CR NR-04-30 (2021 to 2025) and explicit ICD-10 E10 pump and CGM claims from UZIS CR NR-04-68 (2025 to 2026) with < 5 patients / < 3 prescribing providers SDC.",
+      "descriptionEn": "Monthly time series of Group 05 diabetes device packages and CZK reimbursements capturing seasonal patterns (since 2023 January peaks after annual UHS cap resets and late-year declines) and legislative breaks (Act No. 288/2025 Sb.). Combines two separate series that must never be summed together: nationwide all-diagnosis claims across all 7 insurers from UZIS CR NR-04-30 (2021 to 2025) and explicit ICD-10 E10 pump and CGM claims from UZIS CR NR-04-68 (2025 to 2026) with < 5 patients / < 3 prescribing providers SDC.",
       "rowCount": 503,
       "timeRange": "2021–2026",
       "timeRangeEn": "2021–2026",

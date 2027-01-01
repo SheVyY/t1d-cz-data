@@ -130,6 +130,8 @@ export function propagateBounds(
       tighten(key, lo, hi);
     }
   }
+  // Bounds cut off early are too wide, and a narrowed cell would pass unnoticed.
+  if (head < queue.length) throw new Error("Výpočet mezí skrytých buněk se nedokončil");
   return bounds;
 }
 

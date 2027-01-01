@@ -41,7 +41,7 @@
     <meta name="twitter:title" content="All 77 Czech LAU-1 Districts (NDR 2025) · t1d-cz-data" />
     <meta
       name="twitter:description"
-      content="CGM sensor shares, insulin pump adoption, 95% Wilson CIs, and diabetology clinics across all 77 Czech LAU-1 districts (2025)."
+      content="Share of people with a reimbursed sensor or pump, 95% Wilson CIs, and diabetology clinics across all 77 Czech LAU-1 districts (2025)."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/en/og.png" />
     <meta name="twitter:image:alt" content="t1d-cz-data: All 77 Czech LAU-1 Districts (NDR 2025)" />
@@ -171,8 +171,8 @@
       <div class="wrap">
         <h1>All 77 Czech LAU-1 Districts (2025)</h1>
         <p class="lead">
-          Look up any Czech district or region to compare youth (0–19) CGM sensor and insulin pump
-          adoption alongside registered diabetology clinics nearby.
+          Look up any Czech district or region to compare the share of youth (0–19) with a
+          reimbursed sensor or pump alongside registered diabetology clinics nearby.
         </p>
         <p class="meta-strip">
           <span id="meta-date">Data snapshot: 2026-12-17</span> · Download:
@@ -370,11 +370,13 @@
                   </th>
                   <th scope="col" class="num" aria-sort="none">
                     <button type="button" class="sort-btn" data-sort="pct_any_sensor">
-                      Sensor share (CGM/FGM)
+                      Reimbursed sensor (CGM/FGM)
                     </button>
                   </th>
                   <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="pct_pump">Pump share</button>
+                    <button type="button" class="sort-btn" data-sort="pct_pump">
+                      Reimbursed pump
+                    </button>
                   </th>
                   <th
                     scope="col"
@@ -431,48 +433,46 @@
           <div class="footer-about">
             <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
             <p>
-              Independent open-data publication on Czech type 1 diabetes care with zero commercial
-              sponsorship. Every figure can be recomputed from official ÚZIS ČR, CZSO, VZP ČR, and
-              SÚKL registers.
-            </p>
-            <p class="footer-review-note">
-              Feedback from clinicians and biostatisticians is welcome via
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub Issues&nbsp;↗</a
-              >
-              or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+              Independent open data on type 1 diabetes care in Czechia, with no commercial
+              sponsorship. Every figure can be traced and recomputed from ÚZIS ČR, CZSO, VZP ČR and
+              SÚKL sources.
             </p>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Portal</h3>
-            <ul class="footer-col-list" aria-label="Portal pages">
-              <li><a href="./">Overview &amp; Charts</a></li>
-              <li><a href="./devices.html">Devices &amp; Copays</a></li>
-              <li><a href="./districts.html">District Comparison</a></li>
-              <li><a href="./methodology.html">Methodology &amp; Data</a></li>
+            <h3 class="footer-col-title">Working with the data</h3>
+            <ul class="footer-col-list" aria-label="Working with the data">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Cite dataset
+                </button>
+              </li>
+              <li><a href="./mcp.html">Connect an AI assistant</a></li>
+              <li><a href="./methodology.html#glossary">Glossary</a></li>
+              <li><a href="./methodology.html#press">Press</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >For clinicians&nbsp;↗</a
+                >
+              </li>
             </ul>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Documentation</h3>
-            <ul class="footer-col-list" aria-label="Documentation and standards">
+            <h3 class="footer-col-title">Contact and rules</h3>
+            <ul class="footer-col-list" aria-label="Contact and rules">
+              <li><a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a></li>
               <li>
                 <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  href="https://github.com/SheVyY/t1d-cz-data/issues"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Methodology (GitHub)&nbsp;↗</a
+                  >Report an error&nbsp;↗</a
                 >
               </li>
               <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Data Card&nbsp;↗</a
-                >
+                <a href="./methodology.html#privacy-and-accessibility">Privacy and accessibility</a>
               </li>
               <li>
                 <a
@@ -482,38 +482,10 @@
                   >Legal framework&nbsp;↗</a
                 >
               </li>
-              <li><a href="./methodology.html#glossary">Glossary</a></li>
-              <li>
-                <a href="./methodology.html#privacy-and-accessibility"
-                  >Privacy &amp; accessibility</a
-                >
-              </li>
-              <li><a href="./mcp.html">Connect an AI Assistant</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Project</h3>
-            <ul class="footer-col-list" aria-label="Citations and related sites">
-              <li>
-                <button type="button" class="footer-cite-btn" data-cite-modal-open>
-                  Cite dataset
-                </button>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >For clinicians&nbsp;↗</a
-                >
-              </li>
-              <li><a href="./methodology.html#press">Press</a></li>
-              <li><a href="../okresy.html" lang="cs" hreflang="cs">Česká verze</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-legal">
-          <p>Sources: ÚZIS ČR, CZSO, VZP ČR, SÚKL · Small-cell suppression &lt;&nbsp;5 SDC</p>
           <p>
             Data:
             <a
@@ -522,8 +494,9 @@
               rel="noopener noreferrer"
               >CC BY 4.0</a
             >
-            · Code: MIT · Not medical or reimbursement advice.
+            · Code: MIT
           </p>
+          <p>Not medical or reimbursement advice.</p>
         </div>
       </div>
     </footer>

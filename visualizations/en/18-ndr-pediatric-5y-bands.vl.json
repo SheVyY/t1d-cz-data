@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Pediatric 5-year bands: preschoolers lead in pumps (2015–2025)",
+    "text": "Reimbursed pumps and sensors in children by 5-year age band (2015–2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01) · Insulin-only youth 0–19 (2025: n = 5,193) · CC BY 4.0",
-      "In 2025, 73.7% of ages 0–4 used a pump vs. 50.5% of adolescents aged 15–19"
+      "In 2025, 73.7% of ages 0–4 had a reimbursed pump vs. 50.5% of adolescents aged 15–19",
+      "Not shown: the same children over time or treatment results (HbA1c, time in range)."
     ],
     "anchor": "start"
   },

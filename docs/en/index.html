@@ -50,7 +50,7 @@
     />
     <meta
       property="og:description"
-      content="52 processed tables from 143.10M public register rows (ÚZIS ČR, CZSO, VZP ČR, SÚKL, 1994–2026): 98.6% CGM/FGM in youth 0–19, 4-character E10.1 DKA series, 7-insurer device reimbursements (2.68B CZK), live 2026 VZP copay explorer & 77 Czech districts. CC BY 4.0."
+      content="52 processed tables from 143.10M public register rows (ÚZIS ČR, CZSO, VZP ČR, SÚKL, 1994–2026): 98.6% of youth 0–19 on insulin only had a reimbursed sensor in 2025, device reimbursements for all diabetes types (2.68B CZK), live 2026 VZP copay explorer & 77 Czech districts. CC BY 4.0."
     />
     <meta property="og:url" content="https://data.sjednickou.cz/docs/en/" />
     <meta property="og:image" content="https://data.sjednickou.cz/docs/en/og.png" />
@@ -314,14 +314,16 @@
           <div class="plate-body">
             <dl class="plate-grid">
               <div class="plate-cell">
-                <dt>Youth CGM/FGM (0–19)</dt>
+                <dt>Reimbursed sensor, 0–19</dt>
                 <dd class="plate-val">98.6%</dd>
-                <dd class="plate-sub">n = 5,193 insulin-only in 2025 (2015: 11.6%)</dd>
+                <dd class="plate-sub">
+                  of 5,193 on insulin only, at least one in 2025 (2015: 11.6%)
+                </dd>
               </div>
               <div class="plate-cell">
-                <dt>Youth pumps (0–19)</dt>
+                <dt>Reimbursed pump, 0–19</dt>
                 <dd class="plate-val">55.7%</dd>
-                <dd class="plate-sub">regions 40–70% (2015: 24.3%)</dd>
+                <dd class="plate-sub">of 5,193 on insulin only, regions 40–70% (2015: 24.3%)</dd>
               </div>
               <div class="plate-cell">
                 <dt>Strict T1D estimate</dt>
@@ -340,7 +342,9 @@
                 role="img"
                 aria-label="Share of insulin-only youth aged 0 to 19 using CGM/FGM sensors (0% to 98.6%) and insulin pumps (25.8% to 55.7%) in Czechia, 2010 to 2025"
               >
-                <title>Youth 0–19 CGM/FGM and insulin pump adoption (NDR, 2010–2025)</title>
+                <title>
+                  Reimbursed sensors and pumps, ages 0–19 on insulin only (NDR, 2010–2025)
+                </title>
                 <line class="spark-grid" x1="30" y1="10" x2="304" y2="10" />
                 <line class="spark-grid" x1="30" y1="40" x2="304" y2="40" />
                 <line class="spark-axis" x1="30" y1="70" x2="304" y2="70" />
@@ -369,8 +373,8 @@
                 <text class="spark-end-pump" x="310" y="40" text-anchor="start">55.7%</text>
               </svg>
               <figcaption>
-                Insulin-only youth 0–19 (NDR, 2010–2025): solid CGM/FGM sensors, dashed pumps; 2019
-                = statutory CGM/FGM reimbursement expansion.
+                Ages 0–19 on insulin only, share with at least one insurer claim a year (NDR,
+                2010–2025): solid sensors, dashed pumps; 2019 = sensor reimbursement expansion.
               </figcaption>
             </figure>
           </div>
@@ -430,7 +434,7 @@
               </span>
             </li>
             <li>
-              <span class="router-who">Downloads</span>
+              <span class="router-who">Using the data</span>
               <span class="router-links">
                 <span class="router-dl"
                   ><a href="../../data/excel/t1d-cz-prehled.xlsx" download
@@ -442,6 +446,7 @@
                   <span class="router-note">every table, for your own analysis</span></span
                 >
                 <a href="./methodology.html#data-catalog">Catalog of 52 tables (CSV, Parquet)</a>
+                <a href="./mcp.html">Ask the data through an AI assistant</a>
               </span>
             </li>
           </ul>
@@ -570,18 +575,21 @@
           >
             <div class="story-stat">
               <span class="story-stat-main">98.6%</span>
-              <span class="story-stat-sub">up from 11.6% in 2015</span>
+              <span class="story-stat-sub"
+                >of ages 0–19 on insulin only had a reimbursed sensor in 2025</span
+              >
             </div>
             <div class="story-copy">
               <h3>
-                After the 2019 CGM/FGM reimbursement expansion, nearly all youth have a reimbursed
-                sensor
+                After the 2019 reimbursement expansion, nearly all youth on insulin only have a
+                reimbursed sensor
               </h3>
               <p>
-                CGM/FGM uptake in insulin-only youth aged 0–19 climbed from 11.6% in 2015 to
-                <strong>98.6%</strong> in 2025. Total 7-insurer device spending rose 48% nominally
-                to 2.68B CZK, yet in constant 2025 CZK (adjusted by CZSO CPI) real growth was only
-                <strong>+11%</strong>.
+                The share of youth 0–19 on insulin only with at least one reimbursed sensor a year
+                rose from 11.6% in 2015 to
+                <strong>98.6%</strong> in 2025. Spending by all 7 insurers on devices for all
+                diabetes types and ages rose 48% nominally since 2021 to 2.68B CZK, yet in constant
+                2025 CZK (adjusted by CZSO CPI) real growth was only <strong>+11%</strong>.
               </p>
               <a class="finding-jump" href="#sekce-trendy">Open 16-year trend ↓</a>
             </div>
@@ -596,19 +604,22 @@
           >
             <div class="story-stat">
               <span class="story-stat-main">94.7% · 85.6%</span>
-              <span class="story-stat-sub">women · men at age 21</span>
+              <span class="story-stat-sub"
+                >women · men at age 21 with a reimbursed sensor (325 people)</span
+              >
             </div>
             <div class="story-copy">
               <h3>
-                In the closed cohort, 94.7% of women and 85.6% of men still hold a sensor at age 21
+                Of 325 people followed from age 14, 94.7% of women and 85.6% of men had a reimbursed
+                sensor at 21
               </h3>
               <p>
                 Cross-sectional sensor shares appear to fall to 72% in young adult men because new
                 adult-onset patients dilute the denominator. Following the same closed cohort (<code
                   >n = 325</code
                 >
-                from age 14 to 21) shows <strong>94.7% of women and 85.6% of men</strong> keep their
-                sensors at age 21 while pump use keeps climbing.
+                from age 14 to 21) shows <strong>94.7% of women and 85.6% of men</strong> have a
+                reimbursed sensor at age 21 while pump use keeps climbing.
               </p>
               <a class="finding-jump" href="#prechod-kohorta">Open closed-cohort chart ↓</a>
             </div>
@@ -623,7 +634,9 @@
           >
             <div class="story-stat">
               <span class="story-stat-main">40–70%</span>
-              <span class="story-stat-sub">youth pumps across regions</span>
+              <span class="story-stat-sub"
+                >of youth 0–19 on insulin only have a reimbursed pump, by region</span
+              >
             </div>
             <div class="story-copy">
               <h3>Youth prevalence is similar across regions; pump adoption varies widely</h3>
@@ -950,12 +963,15 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/25-t1d-prevalence-definitions-2025.svg"
                   width="796"
-                  height="426"
+                  height="442"
                   loading="lazy"
                   decoding="async"
                   alt="Comparison of four main Czech type 1 diabetes and E10 patient count definitions in 2025: 68,109 down to 34,294"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the exact number of people with type 1: open data do not contain it.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1062,24 +1078,25 @@
           <article class="chart-article">
             <h2>16 years of glucose sensors and insulin pumps</h2>
             <p class="chart-deck">
-              Following the 2019 Czech CGM/FGM reimbursement expansion, sensors became nearly
-              universal in insulin-only youth aged 0–19 and insulin pump uptake more than doubled.
+              Following the 2019 Czech CGM/FGM reimbursement expansion, nearly all youth aged 0–19
+              on insulin only had a reimbursed sensor, and the share with a reimbursed pump more
+              than doubled.
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Sensors in youth (0–19)</span>
+                <span class="chart-stat-kicker">Reimbursed sensor, ages 0–19 on insulin only</span>
                 <span class="chart-stat-val">98.6%</span>
-                <span class="chart-stat-label">in 2025 (up from 11.6% in 2015)</span>
+                <span class="chart-stat-label">at least one in 2025 (2015: 11.6%)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Pumps in youth (0–19)</span>
+                <span class="chart-stat-kicker">Reimbursed pump, ages 0–19 on insulin only</span>
                 <span class="chart-stat-val">55.7%</span>
-                <span class="chart-stat-label">in 2025 (up from 24.3% in 2015)</span>
+                <span class="chart-stat-label">in 2025 (2015: 24.3%)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Broader 0–39 group (15,980 people)</span>
+                <span class="chart-stat-kicker">Ages 0–39 on insulin only (15,980 people)</span>
                 <span class="chart-stat-val">87.2% / 41.7%</span>
-                <span class="chart-stat-label">sensor / insulin pump in 2025</span>
+                <span class="chart-stat-label">reimbursed sensor / reimbursed pump in 2025</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -1129,13 +1146,17 @@
                 <img
                   class="chart-fallback"
                   src="../../visualizations/svg/en/01-ndr-tech-adoption-15y.svg"
-                  width="823"
-                  height="524"
+                  width="814"
+                  height="558"
                   loading="lazy"
                   decoding="async"
                   alt="CGM/FGM sensor and insulin pump uptake in Czech insulin-only youth aged 0–19 (2010–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: treatment results (HbA1c, time in range), daily wear or sensors people
+                buy themselves.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1242,19 +1263,22 @@
               Transfer to adult diabetology around ages 18–19 coincides with a rising share of young
               men with no reimbursed sensor the next year. Yet public sensor coverage continues
               uninterrupted past age 18 (the drop from 95% to 72% compares different birth cohorts
-              across 2020–2024; following the same 14-year-olds to age 21, 89.8% retain a sensor).
+              across 2020–2024; following the same 14-year-olds to age 21, 89.8% have a reimbursed
+              sensor).
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Male sensor share (age 14 vs. 25)</span>
+                <span class="chart-stat-kicker">Reimbursed sensor, men (age 14 vs. 25)</span>
                 <span class="chart-stat-val">95.1% → 71.9%</span>
-                <span class="chart-stat-label">pooled 2020–2024 annual records</span>
+                <span class="chart-stat-label"
+                  >different birth years, not the same people (2020–2024)</span
+                >
               </li>
               <li>
-                <span class="chart-stat-kicker">Female sensor share (age 14 vs. 25)</span>
+                <span class="chart-stat-kicker">Reimbursed sensor, women (age 14 vs. 25)</span>
                 <span class="chart-stat-val">96.0% → 76.9%</span>
                 <span class="chart-stat-label"
-                  >next yr without sensor 0.88% → 2.19%; ages 20–29 in 2025: 87.5%</span
+                  >different birth years, not the same people; ages 20–29 in 2025: 87.5%</span
                 >
               </li>
               <li>
@@ -1265,7 +1289,7 @@
               <li>
                 <span class="chart-stat-kicker">Men aged 20–29 in 2025</span>
                 <span class="chart-stat-val">87.8%</span>
-                <span class="chart-stat-label">current sensor share in 2025 alone</span>
+                <span class="chart-stat-label">with a reimbursed sensor, insulin only</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -1316,12 +1340,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/06-transition-14-25.svg"
                   width="796"
-                  height="777"
+                  height="829"
                   loading="lazy"
                   decoding="async"
                   alt="Pediatric-to-adult transition ages 14–25 for insulin-only women and men (2020–2024)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: why someone has no reimbursed sensor, or whether they stopped wearing it
+                or pay for it themselves.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1422,19 +1450,19 @@
             <p class="chart-deck">
               Tracking a fixed cohort of 325 individuals by anonymized patient ID from age 14
               through age 21 removes adult-onset and gestational diabetes dilution. Pump uptake
-              grows steadily past age 18, while young men show slightly lower sensor retention at
-              age 21 than young women.
+              grows steadily past age 18, while young men have a slightly lower share with a
+              reimbursed sensor at age 21 than young women.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker"
-                  >Sensor share at age 21 (of initial cohort, 2025)</span
+                  >Reimbursed sensor at age 21 (of initial cohort, 2025)</span
                 >
                 <span class="chart-stat-val">94.7% vs. 85.6%</span>
                 <span class="chart-stat-label">women (n = 151) vs. men (n = 174)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Insulin pump share age 14 → 21</span>
+                <span class="chart-stat-kicker">Reimbursed pump, age 14 → 21</span>
                 <span class="chart-stat-val">26.2% → 47.4%</span>
                 <span class="chart-stat-label">women 53.0%, men 42.5% at age 21</span>
               </li>
@@ -1486,13 +1514,17 @@
                 <img
                   class="chart-fallback"
                   src="../../visualizations/svg/en/19-ndr-transition-closed-cohort.svg"
-                  width="786"
-                  height="646"
+                  width="778"
+                  height="698"
                   loading="lazy"
                   decoding="async"
                   alt="Closed longitudinal transition cohort followed from age 14 to 21 (2018–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: reasons: a year without reimbursement does not mean the person gave up
+                the device.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1638,12 +1670,15 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/24-ndr-women-men-by-age-2025.svg"
                   width="824"
-                  height="507"
+                  height="523"
                   loading="lazy"
                   decoding="async"
                   alt="Number of women and men with type 1 diabetes (estimate) in 4 age bands in 2025"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: confirmed type 1 diagnoses, only an estimate from reimbursed medicines.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1733,23 +1768,23 @@
           <article class="chart-article">
             <h2>AID proxy (pump + rtCGM), FGM vs. rtCGM &amp; sex gap (2025)</h2>
             <p class="chart-deck">
-              In youth (0–19), a majority already use real-time CGM and both a pump and rtCGM in the
-              same year (54.4% orientational AID proxy), compared with 38.7% in young adults
-              (20–29). Women use pump + rtCGM more often than men in every age band under 60. Open
-              data cannot show how much of the gap at ages 20–39 relates to pregnancy.
+              In 2025, 54.4% of youth 0–19 on insulin only had both a reimbursed pump and rtCGM,
+              compared with 38.7% of ages 20–29. The data do not show whether they run as a closed
+              loop. Women have both more often than men in every age band under 60. The role of
+              pregnancy at ages 20–39 is not known.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker"
-                  >Pump + rtCGM in same year (orientational AID proxy)</span
+                  >Reimbursed pump and rtCGM in the same year (AID proxy)</span
                 >
                 <span class="chart-stat-val">54.4% / 38.7%</span>
-                <span class="chart-stat-label">youth 0–19 vs. young adults 20–29</span>
+                <span class="chart-stat-label">ages 0–19 vs. 20–29, insulin only</span>
               </li>
               <li>
                 <span class="chart-stat-kicker">Sex gap at ages 20–29</span>
                 <span class="chart-stat-val">45.2% vs. 33.4%</span>
-                <span class="chart-stat-label">pump + rtCGM in women vs. men</span>
+                <span class="chart-stat-label">reimbursed pump and rtCGM, women vs. men</span>
               </li>
               <li>
                 <span class="chart-stat-kicker">Sensor crossover at ages 30–39</span>
@@ -1811,12 +1846,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/07-ndr-age-sex-aid-2025.svg"
                   width="708"
-                  height="722"
+                  height="754"
                   loading="lazy"
                   decoding="async"
                   alt="rtCGM, FGM, and Pump + rtCGM AID proxy by age band and sex in 2025"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: type 1 alone: from age 40 more people have type 2. The register cannot
+                see if pump and sensor are linked.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1912,25 +1951,24 @@
           <article class="chart-article">
             <h2>Speed of sensor &amp; pump onboarding at first record (2013–2025)</h2>
             <p class="chart-deck">
-              Almost every newly recorded child receives a glucose sensor within their first
-              calendar year, and one in four receives an insulin pump during that same first
-              calendar year.
+              In 2025, 95% of youth 0–19 on insulin only had a reimbursed sensor in the calendar
+              year of their first register record, and one in four had a reimbursed pump.
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Sensor in year of first record (Y0)</span>
+                <span class="chart-stat-kicker">Reimbursed sensor in the year of first record</span>
                 <span class="chart-stat-val">95.0%</span>
-                <span class="chart-stat-label">in 2025 (up from 1.7% in 2015)</span>
+                <span class="chart-stat-label">ages 0–19 in 2025 (2015: 1.7%)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Pump in year of first record (Y0)</span>
+                <span class="chart-stat-kicker">Reimbursed pump in the year of first record</span>
                 <span class="chart-stat-val">25.9%</span>
                 <span class="chart-stat-label">incl. 24.4% paired with rtCGM (2025 ITT)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">One year after onset (2024 cohort, Y+1)</span>
+                <span class="chart-stat-kicker">One year after first record (2024 cohort)</span>
                 <span class="chart-stat-val">98.5% / 41.6%</span>
-                <span class="chart-stat-label">sensor / insulin pump (per-protocol)</span>
+                <span class="chart-stat-label">reimbursed sensor / reimbursed pump</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -1981,12 +2019,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/08-ndr-onset-speed-13y.svg"
                   width="733"
-                  height="560"
+                  height="592"
                   loading="lazy"
                   decoding="async"
                   alt="First-year sensor and pump adoption speed in newly recorded youth 0–19 (2013–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: how soon after diagnosis a child got a sensor: the register knows only
+                the year.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2146,12 +2188,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/33-device-persistence-by-age.svg"
                   width="833"
-                  height="712"
+                  height="744"
                   loading="lazy"
                   decoding="async"
                   alt="Dots with confidence intervals in two panels: share of people without a reimbursed pump and without a reimbursed sensor in years 1, 2 and 3 after the first reimbursement, by age. In year 3 for pumps 2.6%, 6.6% and 9.9%, for sensors 2.6%, 5.9% and 4.4%."
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: how many people gave up a pump or sensor: they may still wear it or pay
+                for it themselves.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2307,12 +2353,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/10-onset-age-distribution.svg"
                   width="734"
-                  height="515"
+                  height="547"
                   loading="lazy"
                   decoding="async"
                   alt="Age distribution at first persistent insulin-only record (2015–2024, ages 0–59)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: age at diagnosis: a record can come later, and from age 40 other types
+                are more common.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2414,22 +2464,26 @@
 
         <section id="detska-pasma" class="chart-section" data-chart-group="ndr">
           <article class="chart-article">
-            <h2>Pediatric 5-year age bands: preschoolers lead in pumps (2015–2025)</h2>
+            <h2>Pediatric 5-year age bands: reimbursed pumps and sensors (2015–2025)</h2>
             <p class="chart-deck">
-              In 2015, preschoolers aged 0–4 had half the insulin pump share of teenagers. In 2025,
-              nearly three-quarters of preschoolers use a pump compared with half of
-              15–19-year-olds. These data do not show the cause.
+              In 2015, preschoolers aged 0–4 had half the reimbursed pump share of teenagers. In
+              2025, nearly three-quarters of children aged 0–4 on insulin only had a reimbursed
+              pump, compared with half of those aged 15–19. These data do not show the cause.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Preschoolers 0–4 yrs (2025)</span>
                 <span class="chart-stat-val">73.7% / 78.0%</span>
-                <span class="chart-stat-label">insulin pump / rtCGM (n = 209)</span>
+                <span class="chart-stat-label"
+                  >reimbursed pump / rtCGM, of 209 on insulin only</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">Adolescents 15–19 yrs (2025)</span>
                 <span class="chart-stat-val">50.5% / 64.4%</span>
-                <span class="chart-stat-label">insulin pump / rtCGM (n = 2,409)</span>
+                <span class="chart-stat-label"
+                  >reimbursed pump / rtCGM, of 2,409 on insulin only</span
+                >
               </li>
             </ul>
             <div class="chart-stage">
@@ -2479,13 +2533,16 @@
                 <img
                   class="chart-fallback"
                   src="../../visualizations/svg/en/18-ndr-pediatric-5y-bands.svg"
-                  width="787"
-                  height="726"
+                  width="815"
+                  height="762"
                   loading="lazy"
                   decoding="async"
                   alt="Pediatric 5-year age bands 0–4, 5–9, 10–14, and 15–19: insulin pumps and rtCGM (2015–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the same children over time or treatment results (HbA1c, time in range).
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2562,16 +2619,18 @@
           <article class="chart-article">
             <h2>Regional differences in pediatric insulin pump share (2025)</h2>
             <p class="chart-deck">
-              While youth sensor coverage is 98.6% nationwide, regional insulin pump shares span
-              nearly 30 percentage points across the 13 published Czech regions. These data do not
-              measure quality of care; differences may reflect center locations as well as family
-              choices.
+              While 98.6% of youth 0–19 on insulin only have a reimbursed sensor nationwide,
+              reimbursed pump shares span nearly 30 percentage points across the 13 published Czech
+              regions. These data do not measure quality of care; differences may reflect center
+              locations as well as family choices.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Lowest published region (South Bohemia)</span>
                 <span class="chart-stat-val">40.0%</span>
-                <span class="chart-stat-label">youth 0–19 on an insulin pump (2025)</span>
+                <span class="chart-stat-label"
+                  >ages 0–19 on insulin only, reimbursed pump (2025)</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">National youth average</span>
@@ -2581,7 +2640,7 @@
               <li>
                 <span class="chart-stat-kicker">Highest published regions</span>
                 <span class="chart-stat-val">69.8% / 66.8%</span>
-                <span class="chart-stat-label">Ústí nad Labem / Prague</span>
+                <span class="chart-stat-label">Ústí nad Labem / Prague, not a ranking</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -2632,12 +2691,15 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/02-ndr-regional-equity-2025.svg"
                   width="762"
-                  height="587"
+                  height="603"
                   loading="lazy"
                   decoding="async"
                   alt="Regional differences in insulin pump share among Czech youth 0–19 (2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: why regions differ or how good the care is. It is not a ranking.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2805,12 +2867,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/14-cz-map-youth-prevalence.svg"
                   width="812"
-                  height="837"
+                  height="869"
                   loading="lazy"
                   decoding="async"
                   alt="Czechia 14-region choropleth map: youth 0–19 (T1D proxy) vs. ESP 2013 age-standardized rate (2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: type 1 alone: the all-ages map includes older people with type 2. The
+                data do not say why regions differ.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2910,7 +2976,10 @@
               <li>
                 <span class="chart-stat-kicker">Whole estimate (2025)</span
                 ><span class="chart-stat-val">1.60</span
-                ><span class="chart-stat-label">95% interval 1.48–1.72</span>
+                ><span class="chart-stat-label"
+                  >deaths vs. people of the same age in Czechia; the group is an estimate (95%
+                  interval 1.48–1.72)</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">Ages 0–39</span
@@ -2971,12 +3040,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/29-mortality-smr-by-age-2025.svg"
                   width="768"
-                  height="482"
+                  height="514"
                   loading="lazy"
                   decoding="async"
                   alt="Mortality ratio (SMR) with 95% intervals for women and men in 3 age bands in 2025. It is closest to 1 at ages 60+, and the intervals are widest under 40."
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the risk of any one person or the cause of death. The group is only an
+                estimate of type 1.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3089,7 +3162,9 @@
               <li>
                 <span class="chart-stat-kicker">Total 7-insurer spend (2025)</span>
                 <span class="chart-stat-val">2.68B CZK</span>
-                <span class="chart-stat-label">+48.3% nominal from 1.81B CZK in 2021</span>
+                <span class="chart-stat-label"
+                  >all diabetes types, +48.3% since 2021, not adjusted for inflation</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">CGM/FGM sensors</span>
@@ -3150,12 +3225,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/13-insurers-device-spend-5y.svg"
                   width="833"
-                  height="599"
+                  height="631"
                   loading="lazy"
                   decoding="async"
                   alt="Annual CZK reimbursements across all 7 Czech health insurers for Group 05 diabetes devices (2021–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: spending on type 1: the data do not separate types. Copays are not
+                included.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3301,12 +3380,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/03-cgm-migration-youth.svg"
                   width="842"
-                  height="618"
+                  height="650"
                   loading="lazy"
                   decoding="async"
                   alt="CGM sensor generation migration in Czech adolescents aged 10–19 (2024–2026)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: sensor quality or market share. One person can appear under several codes
+                in a year.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3454,12 +3537,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/09-insulin-pumps-by-age.svg"
                   width="799"
-                  height="788"
+                  height="820"
                   loading="lazy"
                   decoding="async"
                   alt="Insulin pump models in ages 10–19 vs. 40–49 (2024–2026)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: how many people wear a pump or which is better: only whose pump was
+                reimbursed that year.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3601,12 +3688,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/11-insulins-and-glucagon-by-age.svg"
                   width="826"
-                  height="749"
+                  height="781"
                   loading="lazy"
                   decoding="async"
                   alt="Modern basal/bolus insulins and reimbursed rescue glucagon by age group (0–39, 2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: doses or how many people use insulin in total: each bar is one product
+                name.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3786,12 +3877,15 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/31-insulin-spend-5y.svg"
                   width="824"
-                  height="579"
+                  height="595"
                   loading="lazy"
                   decoding="async"
                   alt="Stacked columns: annual spending of all insurers on insulin from 2021 to 2025 by insulin group. In total CZK 2.95 billion in 2021 and CZK 2.94 billion in 2025, with long-acting insulins the largest part."
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: spending on type 1 or how much people pay themselves.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3955,12 +4049,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/34-insulin-dispensing-by-region.svg"
                   width="762"
-                  height="601"
+                  height="617"
                   loading="lazy"
                   decoding="async"
                   alt="Sorted bars: insulin packages dispensed per 1,000 inhabitants by region of dispensing in 2025, from 170.6 in Central Bohemia to 264.4 in the Moravian-Silesian region, Czechia overall 228.7"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: use by people with type 1 or doses: people with type 2 use insulin too
+                and pack sizes differ.
+              </p>
             </div>
             <div class="chart-footer">
               <span
@@ -4134,12 +4232,15 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/35-glucagon-dispensing-by-region.svg"
                   width="762"
-                  height="617"
+                  height="631"
                   loading="lazy"
                   decoding="async"
                   alt="Sorted bars: glucagon packages dispensed per 100,000 inhabitants by region of dispensing in 2025, from 20.9 in Karlovy Vary to 125.1 in Prague, Czechia overall 59.0"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: how many people have glucagon at home or how many used it.
+              </p>
             </div>
             <div class="chart-footer">
               <span
@@ -4303,12 +4404,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/04-hospitalizations-e10-30y.svg"
                   width="751"
-                  height="592"
+                  height="624"
                   loading="lazy"
                   decoding="async"
                   alt="31-year trend of primary ICD-10 E10 hospitalization episodes in Czechia (1994–2024)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the number of people or whether severe cases fell: diagnosis coding
+                changed too.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -4466,13 +4571,17 @@
                 <img
                   class="chart-fallback"
                   src="../../visualizations/svg/en/26-hospitalizations-by-region.svg"
-                  width="763"
-                  height="601"
+                  width="824"
+                  height="617"
                   loading="lazy"
                   decoding="async"
                   alt="Sorted bars: E10 hospitalizations per 1,000 insulin-only patients by region in 2024, from 32.0 in Zlín to 64.8 in Prague, Czechia overall 51.8"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the risk of one person or quality of care. It is not a ranking of
+                regions.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -4641,13 +4750,16 @@
                 <img
                   class="chart-fallback"
                   src="../../visualizations/svg/en/32-hospitalizations-outside-region.svg"
-                  width="763"
-                  height="668"
+                  width="805"
+                  height="684"
                   loading="lazy"
                   decoding="async"
                   alt="Two dots per region: share of E10 hospital episodes in another region at ages 0–19 and 20 and over in 2021 to 2025. Czechia overall 23.0% and 16.9%, Central Bohemia 75.9% and 40.8%."
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: why a person was in hospital elsewhere or quality of care in the region.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -4812,12 +4924,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/30-hospitalizations-by-age.svg"
                   width="768"
-                  height="673"
+                  height="705"
                   loading="lazy"
                   decoding="async"
                   alt="Stacked bars: E10 hospitalizations by 5-year age band in 2024, emergency, planned and other admissions. Most episodes are at ages 10–14, and the emergency share is highest at ages 20–24."
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: risk by age: age groups differ in size and one person can count more than
+                once.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -4987,12 +5103,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/12-dka-and-complications-16y.svg"
                   width="755"
-                  height="606"
+                  height="638"
                   loading="lazy"
                   decoding="async"
                   alt="16-year trend of 4-character acute E10 hospitalizations in Czechia (2010–2025): DKA E10.1, coma E10.0, multiple complications E10.7, and uncomplicated E10.9"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the number of people or whose diabetes was new. Falls may also reflect
+                coding changes.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5160,12 +5280,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/27-hospitalizations-intensive-care.svg"
                   width="796"
-                  height="626"
+                  height="658"
                   loading="lazy"
                   decoding="async"
                   alt="E10 hospitalizations with a stay in ICU or ARO by 4 age bands (2011–2025): episodes on top, mean days in ICU and ARO below. Youth aged 0–19 have the most episodes, seniors 60+ stay the longest."
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the number of people or the reason for the stay. One person can count
+                more than once.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5333,12 +5457,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/28-hospitalizations-length-of-stay.svg"
                   width="667"
-                  height="488"
+                  height="520"
                   loading="lazy"
                   decoding="async"
                   alt="Mean length of acute E10 hospital stays in 4 age bands (2011–2025). Stays got shorter in every band, and seniors 60+ stay the longest."
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the reason for a stay or how severe it was. A shorter stay is not better
+                or worse care.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5508,12 +5636,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/21-pregnancy-hospitalizations-o24.svg"
                   width="778"
-                  height="710"
+                  height="742"
                   loading="lazy"
                   decoding="async"
                   alt="Acute pregnancy hospitalizations: pre-existing insulin-treated diabetes O24.0 vs. gestational diabetes O24.4 (2010–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: how many pregnant women have diabetes: outpatient care is missing and one
+                woman can count more than once.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5675,12 +5807,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/17-preventive-care-and-education-e10.svg"
                   width="775"
-                  height="755"
+                  height="787"
                   loading="lazy"
                   decoding="async"
                   alt="Preventive complication screening and education in primary E10 (2021–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: how many people missed a check: some care is billed under another code or
+                diagnosis.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5831,12 +5967,15 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/05-clinics-by-region.svg"
                   width="824"
-                  height="608"
+                  height="624"
                   loading="lazy"
                   decoding="async"
                   alt="Registered adult and pediatric diabetology care sites across Czech regions"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: the number of doctors, capacity, waiting times or who takes new patients.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6005,12 +6144,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/20-procedures-by-specialty-e10.svg"
                   width="813"
-                  height="572"
+                  height="604"
                   loading="lazy"
                   decoding="async"
                   alt="Clinical specialties caring for primary diagnosis E10 in Czechia in 2025"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: all patients of a specialty, only those with its most common procedure.
+                E10 includes some people with type 2.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6169,13 +6312,16 @@
                 <img
                   class="chart-fallback"
                   src="../../visualizations/svg/en/23-e10-patients-by-specialty.svg"
-                  width="671"
-                  height="862"
+                  width="733"
+                  height="878"
                   loading="lazy"
                   decoding="async"
                   alt="16 years of multidisciplinary E10 care by medical specialty in Czechia (2010–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: type 1 alone: some people with type 2 are also billed under E10.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6353,12 +6499,15 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/15-device-commuting-by-district.svg"
                   width="787"
-                  height="608"
+                  height="644"
                   loading="lazy"
                   decoding="async"
                   alt="CGM sensor and insulin pump packages prescribed outside the district of residence (top 15 Czech districts, 2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: why people travel or whether care is missing in their district.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6523,12 +6672,15 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/16-device-prescribers-by-site-type.svg"
                   width="861"
-                  height="540"
+                  height="556"
                   loading="lazy"
                   decoding="async"
                   alt="Who prescribes sensors and pumps: share of person-months by type of prescribing site, children 0–19 and adults 20+ (2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: quality of care or how many patients each site has.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6688,12 +6840,16 @@
                   class="chart-fallback"
                   src="../../visualizations/svg/en/22-cds-specialized-networks-by-region.svg"
                   width="787"
-                  height="611"
+                  height="643"
                   loading="lazy"
                   decoding="async"
                   alt="Matrix of all six guaranteed care networks of the Czech Diabetes Society across the 14 regions of Czechia"
                 />
               </div>
+              <p class="chart-limit">
+                Not shown: that care is missing in a region: psychologists and dietitians also work
+                outside these networks.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6789,48 +6945,46 @@
           <div class="footer-about">
             <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
             <p>
-              Independent open-data publication on Czech type 1 diabetes care with zero commercial
-              sponsorship. Every figure can be recomputed from official ÚZIS ČR, CZSO, VZP ČR, and
-              SÚKL registers.
-            </p>
-            <p class="footer-review-note">
-              Feedback from clinicians and biostatisticians is welcome via
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub Issues&nbsp;↗</a
-              >
-              or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+              Independent open data on type 1 diabetes care in Czechia, with no commercial
+              sponsorship. Every figure can be traced and recomputed from ÚZIS ČR, CZSO, VZP ČR and
+              SÚKL sources.
             </p>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Portal</h3>
-            <ul class="footer-col-list" aria-label="Portal pages">
-              <li><a href="./">Overview &amp; Charts</a></li>
-              <li><a href="./devices.html">Devices &amp; Copays</a></li>
-              <li><a href="./districts.html">District Comparison</a></li>
-              <li><a href="./methodology.html">Methodology &amp; Data</a></li>
+            <h3 class="footer-col-title">Working with the data</h3>
+            <ul class="footer-col-list" aria-label="Working with the data">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Cite dataset
+                </button>
+              </li>
+              <li><a href="./mcp.html">Connect an AI assistant</a></li>
+              <li><a href="./methodology.html#glossary">Glossary</a></li>
+              <li><a href="./methodology.html#press">Press</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >For clinicians&nbsp;↗</a
+                >
+              </li>
             </ul>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Documentation</h3>
-            <ul class="footer-col-list" aria-label="Documentation and standards">
+            <h3 class="footer-col-title">Contact and rules</h3>
+            <ul class="footer-col-list" aria-label="Contact and rules">
+              <li><a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a></li>
               <li>
                 <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  href="https://github.com/SheVyY/t1d-cz-data/issues"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Methodology (GitHub)&nbsp;↗</a
+                  >Report an error&nbsp;↗</a
                 >
               </li>
               <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Data Card&nbsp;↗</a
-                >
+                <a href="./methodology.html#privacy-and-accessibility">Privacy and accessibility</a>
               </li>
               <li>
                 <a
@@ -6840,38 +6994,10 @@
                   >Legal framework&nbsp;↗</a
                 >
               </li>
-              <li><a href="./methodology.html#glossary">Glossary</a></li>
-              <li>
-                <a href="./methodology.html#privacy-and-accessibility"
-                  >Privacy &amp; accessibility</a
-                >
-              </li>
-              <li><a href="./mcp.html">Connect an AI Assistant</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Project</h3>
-            <ul class="footer-col-list" aria-label="Citations and related sites">
-              <li>
-                <button type="button" class="footer-cite-btn" data-cite-modal-open>
-                  Cite dataset
-                </button>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >For clinicians&nbsp;↗</a
-                >
-              </li>
-              <li><a href="./methodology.html#press">Press</a></li>
-              <li><a href="../" lang="cs" hreflang="cs">Česká verze</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-legal">
-          <p>Sources: ÚZIS ČR, CZSO, VZP ČR, SÚKL · Small-cell suppression &lt;&nbsp;5 SDC</p>
           <p>
             Data:
             <a
@@ -6880,8 +7006,9 @@
               rel="noopener noreferrer"
               >CC BY 4.0</a
             >
-            · Code: MIT · Not medical or reimbursement advice.
+            · Code: MIT
           </p>
+          <p>Not medical or reimbursement advice.</p>
         </div>
       </div>
     </footer>

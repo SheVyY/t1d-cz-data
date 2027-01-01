@@ -2,13 +2,14 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "description": "Horizontal 100% stacked bars of the share of person-months with a reimbursed CGM sensor or insulin pump in 2025 by type of prescribing site (provider running a ČDS center, other diabetology, pediatrics, other), for children 0-19 and adults 20+ (ÚZIS NR-04-68). Suppressed cells are not shown and not imputed.",
   "title": {
-    "text": "Who prescribes sensors and pumps (2025)",
+    "text": "Who prescribes reimbursed sensors and pumps (2025)",
     "subtitle": [
       "ÚZIS ČR, NRHZS (NR-04-68), processed by t1d-cz-data · 12 months of 2025 · CC BY 4.0",
       "Share of person-months (one insured person with a prescription in a month counts once)",
       "ČDS center = site of a provider running a ČDS center (prescriber's site, not residence)",
       "Suppressed cells (fewer than 5 people or 3 providers) are not shown; shares are of the",
-      "sites shown, and a bar with a single visible site type is left out"
+      "sites shown, and a bar with a single visible site type is left out",
+      "Not shown: quality of care or how many patients each site has."
     ],
     "anchor": "start"
   },

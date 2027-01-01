@@ -1,11 +1,12 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Modely inzulinových pump: 10–19 let vs. 40–49 let (2024–2026)",
+    "text": "Hrazené modely inzulinových pump: 10–19 let vs. 40–49 let (2024–2026)",
     "subtitle": [
       "ÚZIS NR-04-82 + VZP 2024–2026 · Všichni pojištěnci · CC BY 4.0",
       "Hadičkové: 1×/48 měs. (nové/obnovené kusy) · 2026 jen Q1–Q2",
-      "*Medtrum A8 Nano: roční úhrada UHR1/2 pod 1 kódem (nesrovnávat 1:1)"
+      "*Medtrum A8 Nano: roční úhrada UHR1/2 pod 1 kódem (nesrovnávat 1:1)",
+      "Graf neukazuje, kolik lidí pumpu nosí, ani která je lepší: jen komu ji pojišťovna v daném roce uhradila."
     ],
     "anchor": "start"
   },

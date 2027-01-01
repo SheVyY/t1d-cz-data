@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Výdaje 7 pojišťoven za pomůcky vzrostly za 4 roky (2021–2025) o 48 % na 2,68 mld. Kč",
+    "text": "Pomůcky pro všechny typy diabetu stály pojišťovny 2,68 mld. Kč: od roku 2021 +48 %, po odečtení inflace +11 %",
     "subtitle": [
       "ÚZIS ČR, NRHZS (NR-04-30, Vysoudil M. a kol.) + VZP PZT + ČSÚ CPI (2025 = 100) · CC BY 4.0",
-      "Nominálně +48 % (senzory +84 %); reálně ve stálých cenách 2025 jen +11 % (2,42 → 2,68 mld. Kč)"
+      "Nominálně +48 % (senzory +84 %); reálně ve stálých cenách 2025 jen +11 % (2,42 → 2,68 mld. Kč)",
+      "Graf neukazuje výdaje na 1. typ: data typ cukrovky nerozlišují. Doplatky lidí v nich nejsou."
     ],
     "anchor": "start"
   },

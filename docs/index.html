@@ -50,7 +50,7 @@
     />
     <meta
       property="og:description"
-      content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR ze 16 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL (143,10 mil. řádků, 52 tabulek): 98,6 % mládeže 0–19 let se senzorem, mapa ESP 2013, 4znaková DKA E10.1, úhrady 7 pojišťoven (2,68 mld. Kč) a všech 77 okresů. CC BY 4.0."
+      content="Otevřený přehled péče o lidi s diabetem 1. typu v ČR ze 16 veřejných sad ÚZIS ČR, ČSÚ OBY02D, katalogu VZP ČR a výdeje SÚKL (143,10 mil. řádků, 52 tabulek): hrazený senzor mělo v roce 2025 98,6 % mladých do 19 let léčených jen inzulinem, úhrady pomůcek pro všechny typy diabetu 2,68 mld. Kč a všech 77 okresů. CC BY 4.0."
     />
     <meta property="og:url" content="https://data.sjednickou.cz/docs/" />
     <meta property="og:image" content="https://data.sjednickou.cz/docs/og.png" />
@@ -314,16 +314,18 @@
           <div class="plate-body">
             <dl class="plate-grid">
               <div class="plate-cell">
-                <dt>Senzory, mládež 0–19</dt>
+                <dt>Hrazený senzor, 0–19 let</dt>
                 <dd class="plate-val">98,6&nbsp;%</dd>
                 <dd class="plate-sub">
-                  n = 5&nbsp;193 jen na inzulinu v roce 2025 (2015: 11,6&nbsp;%)
+                  z 5&nbsp;193 léčených jen inzulinem, aspoň 1 za rok 2025 (2015: 11,6&nbsp;%)
                 </dd>
               </div>
               <div class="plate-cell">
-                <dt>Pumpy, mládež 0–19</dt>
+                <dt>Hrazená pumpa, 0–19 let</dt>
                 <dd class="plate-val">55,7&nbsp;%</dd>
-                <dd class="plate-sub">kraje 40–70&nbsp;% (2015: 24,3&nbsp;%)</dd>
+                <dd class="plate-sub">
+                  z 5&nbsp;193 léčených jen inzulinem, kraje 40–70&nbsp;% (2015: 24,3&nbsp;%)
+                </dd>
               </div>
               <div class="plate-cell">
                 <dt>Přísný odhad DM1</dt>
@@ -340,9 +342,11 @@
               <svg
                 viewBox="0 0 360 88"
                 role="img"
-                aria-label="Vývoj podílu senzorů CGM/FGM (z 0 % na 98,6 %) a inzulinových pump (z 25,8 % na 55,7 %) u mládeže 0–19 let čistě na inzulinu v letech 2010–2025"
+                aria-label="Vývoj podílu hrazených senzorů CGM/FGM (z 0 % na 98,6 %) a hrazených inzulinových pump (z 25,8 % na 55,7 %) u mládeže 0–19 let čistě na inzulinu v letech 2010–2025"
               >
-                <title>Senzory a pumpy u mládeže 0–19 let (NDR, 2010–2025)</title>
+                <title>
+                  Hrazené senzory a pumpy u mladých 0–19 let jen na inzulinu (NDR, 2010–2025)
+                </title>
                 <line class="spark-grid" x1="30" y1="10" x2="304" y2="10" />
                 <line class="spark-grid" x1="30" y1="40" x2="304" y2="40" />
                 <line class="spark-axis" x1="30" y1="70" x2="304" y2="70" />
@@ -371,8 +375,8 @@
                 <text class="spark-end-pump" x="310" y="40" text-anchor="start">55,7 %</text>
               </svg>
               <figcaption>
-                Mládež 0–19 let (NDR, 2010–2025): plná křivka senzory CGM/FGM, přerušovaná pumpy;
-                2019 = rozšíření úhrady senzorů CGM/FGM.
+                Mladí 0–19 let léčení jen inzulinem, podíl s aspoň jednou úhradou za rok (NDR,
+                2010–2025): plná křivka senzory, přerušovaná pumpy; 2019 = rozšíření úhrady senzorů.
               </figcaption>
             </figure>
           </div>
@@ -432,7 +436,7 @@
               </span>
             </li>
             <li>
-              <span class="router-who">Ke stažení</span>
+              <span class="router-who">Práce s daty</span>
               <span class="router-links">
                 <span class="router-dl"
                   ><a href="../data/excel/t1d-cz-prehled.xlsx" download>Excel přehled (20 listů)</a
@@ -443,6 +447,7 @@
                   <span class="router-note">všechny tabulky pro vlastní výpočty</span></span
                 >
                 <a href="./metodika.html#katalog-dat">Katalog 52 tabulek (CSV, Parquet)</a>
+                <a href="./mcp.html">Ptát se dat přes AI asistenta</a>
               </span>
             </li>
           </ul>
@@ -572,17 +577,23 @@
           >
             <div class="story-stat">
               <span class="story-stat-main">98,6&nbsp;%</span>
-              <span class="story-stat-sub">z 11,6&nbsp;% v roce 2015</span>
+              <span class="story-stat-sub"
+                >mladých 0–19 let léčených jen inzulinem mělo v roce 2025 hrazený senzor</span
+              >
             </div>
             <div class="story-copy">
               <h3>
-                Po rozšíření úhrady senzorů CGM/FGM v roce 2019 má hrazený senzor téměř každé dítě
+                Po rozšíření úhrady v roce 2019 má hrazený senzor téměř každé dítě léčené jen
+                inzulinem
               </h3>
               <p>
-                U mládeže 0–19 let čistě na inzulinu vyskočil podíl senzorů CGM/FGM z 11,6 % v roce
-                2015 na <strong>98,6 %</strong> v roce 2025. Výdaje 7 pojišťoven za pomůcky vzrostly
-                nominálně o 48 % na 2,68 mld. Kč, ale ve stálých cenách roku 2025 (po očištění o
-                inflaci ČSÚ) jde o reálný růst jen <strong>+11 %</strong>.
+                U mládeže 0–19 let čistě na inzulinu stoupl podíl těch, kdo měli za rok aspoň jeden
+                hrazený senzor, z 11,6 % v roce 2015 na <strong>98,6 %</strong> v roce 2025.
+              </p>
+              <p>
+                Výdaje 7 pojišťoven za pomůcky pro všechny typy diabetu a všechny věky vzrostly od
+                roku 2021 nominálně o 48 % na 2,68 mld. Kč, ale ve stálých cenách roku 2025 (po
+                očištění o inflaci ČSÚ) jde o reálný růst jen <strong>+11 %</strong>.
               </p>
               <a class="finding-jump" href="#sekce-trendy">Otevřít 16letý vývoj ↓</a>
             </div>
@@ -597,10 +608,15 @@
           >
             <div class="story-stat">
               <span class="story-stat-main">94,7&nbsp;% · 85,6&nbsp;%</span>
-              <span class="story-stat-sub">ženy · muži ve 21 letech</span>
+              <span class="story-stat-sub"
+                >ženy · muži ve 21 letech s hrazeným senzorem (325 lidí)</span
+              >
             </div>
             <div class="story-copy">
-              <h3>V uzavřené kohortě si ve 21 letech drží senzor 94,7 % žen a 85,6 % mužů</h3>
+              <h3>
+                Z 325 lidí sledovaných od 14 let mělo ve 21 letech hrazený senzor 94,7 % žen a 85,6
+                % mužů
+              </h3>
               <p>
                 V průřezovém pohledu podíl senzorů po 18. roce zdánlivě padá na 72 %, protože mezi
                 mladé dospělé přibývají noví pacienti bez dětské historie. Sledování téže uzavřené
@@ -620,7 +636,9 @@
           >
             <div class="story-stat">
               <span class="story-stat-main">40–70&nbsp;%</span>
-              <span class="story-stat-sub">dětské pumpy podle kraje</span>
+              <span class="story-stat-sub"
+                >mladých 0–19 let jen na inzulinu má hrazenou pumpu, podle kraje</span
+              >
             </div>
             <div class="story-copy">
               <h3>Prevalence u mladých je napříč kraji podobná, liší se hlavně podíl pump</h3>
@@ -870,7 +888,7 @@
           data-featured="true"
         >
           <article class="chart-article">
-            <h2>66 tisíc nebo 34 tisíc? Kolik lidí má v Česku skutečně diabetes 1. typu</h2>
+            <h2>66 tisíc nebo 34 tisíc? Odhad, kolik lidí má v Česku diabetes 1. typu</h2>
             <p class="chart-deck">
               V médiích a prezentacích často koluje číslo přes 60 tisíc, ale podle souhrnu, který
               zveřejnil ÚZIS, má 53,7 % pacientů pod kódem <code>E10</code> u diabetologů vykázanou
@@ -948,12 +966,15 @@
                   class="chart-fallback"
                   src="../visualizations/svg/25-t1d-prevalence-definitions-2025.svg"
                   width="754"
-                  height="432"
+                  height="448"
                   loading="lazy"
                   decoding="async"
                   alt="Srovnání čtyř hlavních definic počtu lidí s diabetem 1. typu a diagnózou E10 v Česku v roce 2025: 68 109 až 34 294"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje přesný počet lidí s 1. typem: ten v otevřených datech není.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1061,25 +1082,25 @@
           <article class="chart-article">
             <h2>16 let glukózových senzorů a inzulinových pump</h2>
             <p class="chart-deck">
-              Po rozšíření úhrady senzorů CGM/FGM v roce 2019 se senzory u mládeže 0–19 let čistě na
-              inzulinu staly prakticky běžným standardem a výrazně vzrostl i podíl inzulinových
-              pump.
+              Po rozšíření úhrady senzorů CGM/FGM v roce 2019 dostal hrazený senzor téměř každý z
+              mladých do 19 let léčených jen inzulinem a výrazně přibylo i těch s hrazenou
+              inzulinovou pumpou.
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Senzory u dětí 0–19 let</span>
+                <span class="chart-stat-kicker">Hrazený senzor, 0–19 let jen na inzulinu</span>
                 <span class="chart-stat-val">98,6 %</span>
-                <span class="chart-stat-label">v roce 2025 (v roce 2015 jen 11,6 %)</span>
+                <span class="chart-stat-label">aspoň jeden v roce 2025 (2015: 11,6 %)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Pumpy u dětí 0–19 let</span>
+                <span class="chart-stat-kicker">Hrazená pumpa, 0–19 let jen na inzulinu</span>
                 <span class="chart-stat-val">55,7 %</span>
-                <span class="chart-stat-label">v roce 2025 (v roce 2015 jen 24,3 %)</span>
+                <span class="chart-stat-label">v roce 2025 (2015: 24,3 %)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Celá skupina 0–39 let (15 980 osob)</span>
+                <span class="chart-stat-kicker">Věk 0–39 let jen na inzulinu (15 980 osob)</span>
                 <span class="chart-stat-val">87,2 % / 41,7 %</span>
-                <span class="chart-stat-label">senzor / inzulinová pumpa v roce 2025</span>
+                <span class="chart-stat-label">hrazený senzor / hrazená pumpa v roce 2025</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -1129,13 +1150,17 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/01-ndr-tech-adoption-15y.svg"
-                  width="842"
-                  height="524"
+                  width="832"
+                  height="558"
                   loading="lazy"
                   decoding="async"
                   alt="16letý nástup glukózových senzorů (CGM/FGM) a inzulinových pump u mládeže 0–19 let čistě na inzulinu (2010–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje výsledky léčby (HbA1c, čas v cílovém rozmezí), každodenní nošení ani
+                senzory koupené za vlastní.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1242,19 +1267,19 @@
               Kolem 18.–19. roku přecházejí pacienti k dospělému diabetologovi a u mladých mužů
               roste podíl případů s rokem bez hrazeného senzoru. Pojišťovny přitom úhradu v 18
               letech neukončují (pokles z 95 % na 72 % porovnává různé ročníky v období 2020–2024;
-              při sledování týchž 14letých do 21 let má senzor 89,8 % z nich).
+              při sledování týchž 14letých do 21 let má hrazený senzor 89,8 % z nich).
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Senzory u mužů (14 vs. 25 let)</span>
+                <span class="chart-stat-kicker">Hrazený senzor, muži (14 vs. 25 let)</span>
                 <span class="chart-stat-val">95,1 % → 71,9 %</span>
-                <span class="chart-stat-label">souhrn let 2020–2024 (každý rok zvlášť)</span>
+                <span class="chart-stat-label">různé ročníky, ne titíž lidé (2020–2024)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Senzory u žen (14 vs. 25 let)</span>
+                <span class="chart-stat-kicker">Hrazený senzor, ženy (14 vs. 25 let)</span>
                 <span class="chart-stat-val">96,0 % → 76,9 %</span>
                 <span class="chart-stat-label"
-                  >rok bez senzoru 0,88 % → 2,19 %; v 2025 (20–29 let): 87,5 %</span
+                  >různé ročníky, ne titíž lidé; ve 20–29 letech v roce 2025: 87,5 %</span
                 >
               </li>
               <li>
@@ -1267,7 +1292,7 @@
               <li>
                 <span class="chart-stat-kicker">Muži 20–29 let v roce 2025</span>
                 <span class="chart-stat-val">87,8 %</span>
-                <span class="chart-stat-label">aktuální podíl se senzorem</span>
+                <span class="chart-stat-label">s hrazeným senzorem, jen na inzulinu</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -1318,12 +1343,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/06-transition-14-25.svg"
                   width="732"
-                  height="703"
+                  height="755"
                   loading="lazy"
                   decoding="async"
                   alt="Přechod z dětské do dospělé péče (14–25 let, ženy a muži čistě na inzulinu)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, proč někdo hrazený senzor nemá, ani zda ho přestal nosit, nebo si ho
+                platí sám.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1425,19 +1454,19 @@
             <p class="chart-deck">
               Sledování fixní skupiny 325 osob po anonymním identifikátoru pacienta od 14 do 21 let
               eliminuje zkreslení nově zachycenými dospělými i těhotenským diabetem. Podíl pump
-              roste plynule i po 18. roce věku, zatímco u mladých mužů po 20. roce mírně klesá
-              udržení senzoru.
+              roste plynule i po 18. roce věku, zatímco u mladých mužů po 20. roce mírně klesá podíl
+              s hrazeným senzorem.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker"
-                  >Senzory ve věku 21 let (z výchozí skupiny, 2025)</span
+                  >Hrazený senzor ve 21 letech (z výchozí skupiny, 2025)</span
                 >
                 <span class="chart-stat-val">94,7 % vs. 85,6 %</span>
                 <span class="chart-stat-label">ženy (n = 151) vs. muži (n = 174)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Inzulinové pumpy 14 → 21 let</span>
+                <span class="chart-stat-kicker">Hrazená pumpa 14 → 21 let</span>
                 <span class="chart-stat-val">26,2 % → 47,4 %</span>
                 <span class="chart-stat-label">ženy 53,0 %, muži 42,5 % ve 21 letech</span>
               </li>
@@ -1489,13 +1518,17 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/19-ndr-transition-closed-cohort.svg"
-                  width="692"
-                  height="743"
+                  width="825"
+                  height="759"
                   loading="lazy"
                   decoding="async"
                   alt="Uzavřená longitudinální kohorta přechodu do dospělosti od 14 do 21 let (2018–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje důvody: rok bez úhrady neznamená, že člověk senzor nebo pumpu
+                odložil.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1642,12 +1675,15 @@
                   class="chart-fallback"
                   src="../visualizations/svg/24-ndr-women-men-by-age-2025.svg"
                   width="833"
-                  height="491"
+                  height="507"
                   loading="lazy"
                   decoding="async"
                   alt="Počet žen a mužů s diabetem 1. typu (odhad) ve 4 věkových pásmech v roce 2025"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje počet potvrzených diagnóz 1. typu, jen odhad podle hrazených léků.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1737,23 +1773,23 @@
           <article class="chart-article">
             <h2>Uzavřené smyčky (AID), rtCGM vs. FGM a rozdíl žen a mužů</h2>
             <p class="chart-deck">
-              U dětí 0–19 let už většina používá průběžné senzory (rtCGM) a pumpu s rtCGM ve stejném
-              roce (orientační odhad uzavřené smyčky AID: 54,4 %), u dvacátníků 38,7 %. Ve všech
-              pásmech do 60 let mají pumpu se senzorem častěji ženy. Jakou část rozdílu ve 20–39
-              letech vysvětluje těhotenství, z otevřených dat určit nelze.
+              Hrazenou pumpu i senzor rtCGM ve stejném roce mělo 54,4 % mladých 0–19 let léčených
+              jen inzulinem a 38,7 % lidí ve věku 20–29 let. Zda je mají propojené do uzavřené
+              smyčky, data neukazují. Ve všech pásmech do 60 let mají obojí častěji ženy. Jakou část
+              rozdílu ve 20–39 letech vysvětluje těhotenství, z otevřených dat určit nelze.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker"
-                  >Pumpa a rtCGM ve stejném roce (orientační odhad AID)</span
+                  >Hrazená pumpa i rtCGM ve stejném roce (odhad AID)</span
                 >
                 <span class="chart-stat-val">54,4 % / 38,7 %</span>
-                <span class="chart-stat-label">děti 0–19 let vs. mladí dospělí 20–29 let</span>
+                <span class="chart-stat-label">0–19 let vs. 20–29 let, jen na inzulinu</span>
               </li>
               <li>
                 <span class="chart-stat-kicker">Rozdíl žen a mužů (20–29 let)</span>
                 <span class="chart-stat-val">45,2 % vs. 33,4 %</span>
-                <span class="chart-stat-label">pumpa + rtCGM u žen vs. u mužů</span>
+                <span class="chart-stat-label">hrazená pumpa i rtCGM, ženy vs. muži</span>
               </li>
               <li>
                 <span class="chart-stat-kicker">Zlom typu senzoru (30–39 let)</span>
@@ -1815,12 +1851,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/07-ndr-age-sex-aid-2025.svg"
                   width="715"
-                  height="722"
+                  height="754"
                   loading="lazy"
                   decoding="async"
                   alt="Technologie (rtCGM, FGM, pumpa + rtCGM, odhad AID) podle věkových pásem a pohlaví v roce 2025"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje jen 1. typ: od 40 let přibývá lidí s 2. typem. Zda je pumpa se
+                senzorem propojená, registr nevidí.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -1917,24 +1957,24 @@
           <article class="chart-article">
             <h2>Jak rychle dostávají nově zachycené děti senzor a pumpu</h2>
             <p class="chart-deck">
-              Dnes dostane glukózový senzor ještě v kalendářním roce prvního záznamu téměř každé
-              nově zachycené dítě a čtvrtina získá v témže roce i inzulinovou pumpu.
+              V roce 2025 mělo hrazený senzor už v kalendářním roce prvního záznamu v registru 95 %
+              mladých 0–19 let léčených jen inzulinem, hrazenou pumpu čtvrtina.
             </p>
             <ul class="chart-stats">
               <li>
-                <span class="chart-stat-kicker">Senzor už v 1. roce záchytu</span>
+                <span class="chart-stat-kicker">Hrazený senzor v roce prvního záznamu</span>
                 <span class="chart-stat-val">95,0 %</span>
-                <span class="chart-stat-label">v roce 2025 (v roce 2015 jen 1,7 %)</span>
+                <span class="chart-stat-label">0–19 let v roce 2025 (2015: 1,7 %)</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Pumpa už v 1. roce záchytu</span>
+                <span class="chart-stat-kicker">Hrazená pumpa v roce prvního záznamu</span>
                 <span class="chart-stat-val">25,9 %</span>
                 <span class="chart-stat-label">z toho 24,4 % rovnou s rtCGM</span>
               </li>
               <li>
-                <span class="chart-stat-kicker">Rok po záchytu (ročník 2024)</span>
+                <span class="chart-stat-kicker">Rok po prvním záznamu (ročník 2024)</span>
                 <span class="chart-stat-val">98,5 % / 41,6 %</span>
-                <span class="chart-stat-label">senzor / inzulinová pumpa</span>
+                <span class="chart-stat-label">hrazený senzor / hrazená pumpa</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -1984,13 +2024,16 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/08-ndr-onset-speed-13y.svg"
-                  width="796"
-                  height="545"
+                  width="805"
+                  height="561"
                   loading="lazy"
                   decoding="async"
                   alt="Rychlost nasazení senzoru a pumpy v 1. roce záchytu mládeže 0–19 let (2013–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, za jak dlouho po diagnóze dítě senzor dostalo: registr zná jen rok.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2148,12 +2191,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/33-device-persistence-by-age.svg"
                   width="686"
-                  height="712"
+                  height="744"
                   loading="lazy"
                   decoding="async"
                   alt="Body s intervalem spolehlivosti ve dvou panelech: podíl lidí bez hrazené pumpy a bez hrazeného senzoru v 1., 2. a 3. roce po první úhradě podle věku. Ve 3. roce u pumpy 2,6 %, 6,6 % a 9,9 %, u senzoru 2,6 %, 5,9 % a 4,4 %."
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, kolik lidí pumpu nebo senzor odložilo: mohou je dál nosit nebo si je
+                platit sami.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2308,12 +2355,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/10-onset-age-distribution.svg"
                   width="738"
-                  height="531"
+                  height="563"
                   loading="lazy"
                   decoding="async"
                   alt="Věk při prvním záznamu v NDR čistě na inzulinu: děti i dospělí (2015–2024)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje věk při diagnóze: záznam může přijít později a od 40 let přibývá
+                jiných typů.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2416,22 +2467,24 @@
 
         <section id="detska-pasma" class="chart-section" data-chart-group="ndr">
           <article class="chart-article">
-            <h2>Dětská 5letá věková pásma: předškoláci vedou v pumpách (2015–2025)</h2>
+            <h2>Dětská 5letá věková pásma: hrazené pumpy a senzory (2015–2025)</h2>
             <p class="chart-deck">
-              V roce 2015 měly nejmenší děti 0–4 let poloviční podíl inzulinových pump oproti
-              dospívajícím. V roce 2025 má pumpu téměř tři čtvrtiny předškoláků oproti polovině
-              středoškoláků. Příčinu tato data neukazují.
+              V roce 2015 měly nejmenší děti 0–4 let poloviční podíl hrazených pump oproti
+              dospívajícím. V roce 2025 mělo hrazenou pumpu téměř tři čtvrtiny dětí 0–4 let léčených
+              jen inzulinem, ve věku 15–19 let polovina. Příčinu tato data neukazují.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Předškolní děti 0–4 let (2025)</span>
                 <span class="chart-stat-val">73,7 % / 78,0 %</span>
-                <span class="chart-stat-label">inzulinová pumpa / rtCGM (n = 209)</span>
+                <span class="chart-stat-label"
+                  >hrazená pumpa / rtCGM, z 209 dětí jen na inzulinu</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">Dospívající 15–19 let (2025)</span>
                 <span class="chart-stat-val">50,5 % / 64,4 %</span>
-                <span class="chart-stat-label">inzulinová pumpa / rtCGM (n = 2 409)</span>
+                <span class="chart-stat-label">hrazená pumpa / rtCGM, z 2 409 jen na inzulinu</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -2481,13 +2534,16 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/18-ndr-pediatric-5y-bands.svg"
-                  width="779"
-                  height="749"
+                  width="797"
+                  height="801"
                   loading="lazy"
                   decoding="async"
                   alt="Dětská 5letá věková pásma 0–4, 5–9, 10–14 a 15–19 let: inzulinové pumpy a rtCGM (2015–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje vývoj týchž dětí ani výsledky léčby (HbA1c, čas v cílovém rozmezí).
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2564,15 +2620,15 @@
           <article class="chart-article">
             <h2>Krajské rozdíly u dětských inzulinových pump</h2>
             <p class="chart-deck">
-              Zatímco senzory jsou celostátně na 98,6 %, podíl inzulinových pump u dětí se mezi
-              kraji liší téměř o 30 procentních bodů. Tato data kvalitu péče neměří; rozdíl může
-              odrážet rozložení center i volbu rodin.
+              Hrazený senzor má celostátně 98,6 % mladých 0–19 let léčených jen inzulinem, podíl s
+              hrazenou pumpou se mezi kraji liší téměř o 30 procentních bodů. Tato data kvalitu péče
+              neměří; rozdíl může odrážet rozložení center i volbu rodin.
             </p>
             <ul class="chart-stats">
               <li>
                 <span class="chart-stat-kicker">Nejnižší podíl (Jihočeský kraj)</span>
                 <span class="chart-stat-val">40,0 %</span>
-                <span class="chart-stat-label">děti 0–19 let s pumpou (2025)</span>
+                <span class="chart-stat-label">0–19 let jen na inzulinu, hrazená pumpa (2025)</span>
               </li>
               <li>
                 <span class="chart-stat-kicker">Celostátní průměr</span>
@@ -2582,7 +2638,7 @@
               <li>
                 <span class="chart-stat-kicker">Nejvyšší podíl pump</span>
                 <span class="chart-stat-val">69,8 % / 66,8 %</span>
-                <span class="chart-stat-label">Ústecký kraj / Praha</span>
+                <span class="chart-stat-label">Ústecký kraj / Praha, nejde o žebříček</span>
               </li>
             </ul>
             <div class="chart-stage">
@@ -2633,12 +2689,15 @@
                   class="chart-fallback"
                   src="../visualizations/svg/02-ndr-regional-equity-2025.svg"
                   width="789"
-                  height="587"
+                  height="603"
                   loading="lazy"
                   decoding="async"
                   alt="Krajské rozdíly v podílu inzulinových pump u mládeže 0–19 let (2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, proč se kraje liší, ani kvalitu tamní péče. Nejde o pořadí krajů.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2811,12 +2870,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/14-cz-map-youth-prevalence.svg"
                   width="792"
-                  height="837"
+                  height="869"
                   loading="lazy"
                   decoding="async"
                   alt="Mapa 14 krajů ČR: mládež 0–19 let (DM1) vs. věkově standardizovaná míra ESP 2013 (2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje jen 1. typ: mapa všech věků zahrnuje i starší lidi s 2. typem. Důvod
+                rozdílů data neříkají.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -2916,7 +2979,10 @@
               <li>
                 <span class="chart-stat-kicker">Celý odhad (2025)</span
                 ><span class="chart-stat-val">1,60</span
-                ><span class="chart-stat-label">95% interval 1,48–1,72</span>
+                ><span class="chart-stat-label"
+                  >úmrtí proti stejně starým lidem v ČR; skupina je odhad (95% interval
+                  1,48–1,72)</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">Věk 0–39 let</span
@@ -2977,12 +3043,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/29-mortality-smr-by-age-2025.svg"
                   width="778"
-                  height="482"
+                  height="514"
                   loading="lazy"
                   decoding="async"
                   alt="Poměr úmrtnosti (SMR) s 95% intervaly u žen a mužů ve 3 věkových pásmech v roce 2025. Ve věku 60+ je nejblíž hodnotě 1, do 40 let jsou intervaly nejširší."
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje riziko konkrétního člověka ani příčinu úmrtí. Skupina je jen odhad 1.
+                typu.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3093,7 +3163,9 @@
               <li>
                 <span class="chart-stat-kicker">Celkové výdaje 7 pojišťoven (2025)</span>
                 <span class="chart-stat-val">2,68 mld. Kč</span>
-                <span class="chart-stat-label">+48,3 % nominálně od roku 2021</span>
+                <span class="chart-stat-label"
+                  >všechny typy diabetu, +48,3 % od roku 2021 bez očištění o inflaci</span
+                >
               </li>
               <li>
                 <span class="chart-stat-kicker">Z toho CGM/FGM senzory</span>
@@ -3154,12 +3226,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/13-insurers-device-spend-5y.svg"
                   width="784"
-                  height="615"
+                  height="647"
                   loading="lazy"
                   decoding="async"
                   alt="Roční úhrady 7 pojišťoven za diabetologické pomůcky sk. 05 (2021–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje výdaje na 1. typ: data typ cukrovky nerozlišují. Doplatky lidí v nich
+                nejsou.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3305,12 +3381,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/03-cgm-migration-youth.svg"
                   width="834"
-                  height="598"
+                  height="630"
                   loading="lazy"
                   decoding="async"
                   alt="Přechod generací CGM senzorů ve věku 10–19 let (2024–2026)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje kvalitu senzorů ani podíly na trhu. Jeden člověk může být v jednom
+                roce u více kódů.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3466,12 +3546,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/09-insulin-pumps-by-age.svg"
                   width="826"
-                  height="768"
+                  height="820"
                   loading="lazy"
                   decoding="async"
                   alt="Modely inzulinových pump: 10–19 let vs. 40–49 let (2024–2026)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, kolik lidí pumpu nosí, ani která je lepší: jen komu ji pojišťovna v
+                daném roce uhradila.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3623,12 +3707,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/11-insulins-and-glucagon-by-age.svg"
                   width="826"
-                  height="749"
+                  height="781"
                   loading="lazy"
                   decoding="async"
                   alt="Inzulinová analoga a hrazený glukagon podle věku (0–39 let, 2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje dávky ani kolik lidí má inzulin celkem: každý pruh je jen jeden název
+                přípravku.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3808,12 +3896,13 @@
                   class="chart-fallback"
                   src="../visualizations/svg/31-insulin-spend-5y.svg"
                   width="704"
-                  height="579"
+                  height="595"
                   loading="lazy"
                   decoding="async"
                   alt="Skládané sloupce: roční úhrady všech pojišťoven za inzuliny v letech 2021 až 2025 podle skupiny inzulinu. Celkem 2,95 mld. Kč v roce 2021 a 2,94 mld. Kč v roce 2025, největší část tvoří dlouhodobé inzuliny."
                 />
               </div>
+              <p class="chart-limit">Graf neukazuje výdaje na 1. typ ani kolik lidé doplácejí.</p>
             </div>
             <div class="chart-footer">
               <span>
@@ -3975,12 +4064,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/34-insulin-dispensing-by-region.svg"
                   width="789"
-                  height="585"
+                  height="617"
                   loading="lazy"
                   decoding="async"
                   alt="Seřazené pruhy: vydaná balení inzulinu na 1 000 obyvatel podle kraje výdeje v roce 2025, od 170,6 ve Středočeském kraji po 264,4 v Moravskoslezském, celá ČR 228,7"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje spotřebu lidí s 1. typem ani dávky: inzulin mají i lidé s 2. typem a
+                balení jsou různě velká.
+              </p>
             </div>
             <div class="chart-footer">
               <span
@@ -4153,12 +4246,15 @@
                   class="chart-fallback"
                   src="../visualizations/svg/35-glucagon-dispensing-by-region.svg"
                   width="789"
-                  height="601"
+                  height="631"
                   loading="lazy"
                   decoding="async"
                   alt="Seřazené pruhy: vydaná balení glukagonu na 100 000 obyvatel podle kraje výdeje v roce 2025, od 20,9 v Karlovarském kraji po 125,1 v Praze, celá ČR 59,0"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, kolik lidí má glukagon doma, ani kolik ho použilo.
+              </p>
             </div>
             <div class="chart-footer">
               <span
@@ -4321,12 +4417,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/04-hospitalizations-e10-30y.svg"
                   width="824"
-                  height="556"
+                  height="588"
                   loading="lazy"
                   decoding="async"
                   alt="31letý vývoj hospitalizací s hlavní diagnózou E10 v ČR (1994–2024)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje počet lidí ani to, zda ubylo vážných případů: měnilo se i kódování
+                diagnóz.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -4487,13 +4587,16 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/26-hospitalizations-by-region.svg"
-                  width="790"
-                  height="601"
+                  width="796"
+                  height="617"
                   loading="lazy"
                   decoding="async"
                   alt="Seřazené pruhy: hospitalizace E10 na 1 000 pacientů čistě na inzulinu podle krajů v roce 2024, od 32,0 ve Zlínském kraji po 64,8 v Praze, celá ČR 51,8"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje riziko jednotlivého člověka ani kvalitu péče. Nejde o pořadí krajů.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -4661,12 +4764,15 @@
                   class="chart-fallback"
                   src="../visualizations/svg/32-hospitalizations-outside-region.svg"
                   width="824"
-                  height="668"
+                  height="684"
                   loading="lazy"
                   decoding="async"
                   alt="Dva body na kraj: podíl hospitalizací E10 v jiném kraji u lidí do 19 let a starších v letech 2021 až 2025. Celá ČR 23,0 % a 16,9 %, Středočeský kraj 75,9 % a 40,8 %."
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, proč byl člověk v nemocnici jinde, ani kvalitu péče v kraji.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -4830,12 +4936,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/30-hospitalizations-by-age.svg"
                   width="722"
-                  height="673"
+                  height="705"
                   loading="lazy"
                   decoding="async"
                   alt="Skládané pruhy: hospitalizace E10 podle 5letých věkových pásem v roce 2024, neodkladná, plánovaná a ostatní přijetí. Nejvíc případů je ve věku 10–14 let, podíl neodkladných je nejvyšší ve věku 20–24 let."
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje riziko podle věku: věkové skupiny jsou různě velké a jeden člověk
+                může být započten vícekrát.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5005,12 +5115,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/12-dka-and-complications-16y.svg"
                   width="762"
-                  height="586"
+                  height="618"
                   loading="lazy"
                   decoding="async"
                   alt="16letý vývoj 4znakových akutních hospitalizací E10 v ČR (2010–2025): DKA E10.1, kóma E10.0, mnohočetné komplikace E10.7 a nekomplikovaná přijetí E10.9"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje počet lidí ani u koho šlo o první projev cukrovky. Pokles může být i
+                změnou kódování.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5175,13 +5289,16 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/27-hospitalizations-intensive-care.svg"
-                  width="759"
-                  height="626"
+                  width="814"
+                  height="642"
                   loading="lazy"
                   decoding="async"
                   alt="Hospitalizace E10 s pobytem na JIP nebo ARO podle 4 věkových pásem (2011–2025): nahoře počet případů, dole průměrné dny na JIP a ARO. Nejvíc případů mají děti a mladí 0–19 let, nejdéle tam zůstávají senioři 60+."
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje počet lidí ani důvod pobytu. Jeden člověk může být započten vícekrát.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5349,12 +5466,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/28-hospitalizations-length-of-stay.svg"
                   width="702"
-                  height="488"
+                  height="520"
                   loading="lazy"
                   decoding="async"
                   alt="Průměrná délka akutní hospitalizace E10 ve 4 věkových pásmech (2011–2025). Ve všech pásmech se zkrátila, nejdéle v nemocnici zůstávají senioři 60+."
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje důvod ani závažnost pobytu. Kratší pobyt neznamená lepší ani horší
+                péči.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5523,12 +5644,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/21-pregnancy-hospitalizations-o24.svg"
                   width="778"
-                  height="701"
+                  height="733"
                   loading="lazy"
                   decoding="async"
                   alt="Akutní hospitalizace v těhotenství: pregestační diabetes léčený inzulinem O24.0 vs. gestační diabetes O24.4 (2010–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, kolik těhotných má cukrovku: chybí ambulantní péče a jedna žena může
+                být započtena vícekrát.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5689,12 +5814,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/17-preventive-care-and-education-e10.svg"
                   width="760"
-                  height="773"
+                  height="805"
                   loading="lazy"
                   decoding="async"
                   alt="Preventivní screening komplikací a edukace u hlavní diagnózy E10 (2021–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, kolik lidí vyšetření nemělo: část péče se vykazuje pod jiným kódem
+                nebo diagnózou.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -5844,12 +5973,15 @@
                   class="chart-fallback"
                   src="../visualizations/svg/05-clinics-by-region.svg"
                   width="859"
-                  height="604"
+                  height="620"
                   loading="lazy"
                   decoding="async"
                   alt="Diabetologická pracoviště v krajích ČR (dospělá vs. dětská péče)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje počet lékařů, kapacitu, čekací doby ani to, kdo bere nové pacienty.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6021,12 +6153,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/20-procedures-by-specialty-e10.svg"
                   width="858"
-                  height="572"
+                  height="604"
                   loading="lazy"
                   decoding="async"
                   alt="Klinické odbornosti pečující o pacienty s hlavní diagnózou E10 v roce 2025"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje všechny pacienty oboru, jen ty u nejčastějšího výkonu. Pod E10 jsou i
+                lidé s 2. typem.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6182,13 +6318,16 @@
                 <img
                   class="chart-fallback"
                   src="../visualizations/svg/23-e10-patients-by-specialty.svg"
-                  width="727"
-                  height="840"
+                  width="797"
+                  height="856"
                   loading="lazy"
                   decoding="async"
                   alt="16 let mezioborové péče o hlavní diagnózu E10 podle smluvní odbornosti (2010–2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje jen lidi s 1. typem: diagnózu E10 mají vykázanou i lidé s 2. typem.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6362,12 +6501,15 @@
                   class="chart-fallback"
                   src="../visualizations/svg/15-device-commuting-by-district.svg"
                   width="814"
-                  height="608"
+                  height="644"
                   loading="lazy"
                   decoding="async"
                   alt="Balení CGM a inzulinových pump předepsaná mimo okres bydliště (top 15 okresů ČR, 2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, proč lidé jezdí jinam, ani zda v jejich okrese péče chybí.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6530,12 +6672,15 @@
                   class="chart-fallback"
                   src="../visualizations/svg/16-device-prescribers-by-site-type.svg"
                   width="814"
-                  height="540"
+                  height="556"
                   loading="lazy"
                   decoding="async"
                   alt="Kdo předepisuje senzory a pumpy: podíl osoboměsíců podle typu pracoviště, děti 0–19 let a dospělí 20+ (2025)"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje kvalitu péče ani kolik pacientů které pracoviště má.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6696,12 +6841,16 @@
                   class="chart-fallback"
                   src="../visualizations/svg/22-cds-specialized-networks-by-region.svg"
                   width="795"
-                  height="647"
+                  height="659"
                   loading="lazy"
                   decoding="async"
                   alt="Maticový přehled 6 garantovaných sítí České diabetologické společnosti napříč 14 kraji ČR"
                 />
               </div>
+              <p class="chart-limit">
+                Graf neukazuje, že péče v kraji chybí: psycholog nebo nutriční terapeut může
+                pracovat i mimo tyto sítě.
+              </p>
             </div>
             <div class="chart-footer">
               <span>
@@ -6797,71 +6946,21 @@
           <div class="footer-about">
             <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
             <p>
-              Nezávislá otevřená analýza péče o diabetes 1. typu v ČR bez komerčního sponzorství.
-              Každé číslo lze reprodukovat ze zdrojových sad ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
-            </p>
-            <p class="footer-review-note">
-              Připomínky lékařů a statistiků přijímáme přes
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub Issues&nbsp;↗</a
-              >
-              nebo na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+              Nezávislá otevřená data o péči o diabetes 1. typu v Česku, bez komerčního sponzorství.
+              Každé číslo lze dohledat a přepočítat ze zdrojů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
             </p>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Portál</h3>
-            <ul class="footer-col-list" aria-label="Stránky portálu">
-              <li><a href="./">Přehled a grafy</a></li>
-              <li><a href="./pomucky.html">Pomůcky a doplatky</a></li>
-              <li><a href="./okresy.html">Srovnání okresů</a></li>
-              <li><a href="./metodika.html">Metodika a data</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Dokumentace</h3>
-            <ul class="footer-col-list" aria-label="Dokumentace a standardy">
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Metodika (GitHub)&nbsp;↗</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Datová karta&nbsp;↗</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Právní rámec&nbsp;↗</a
-                >
-              </li>
-              <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
-              <li>
-                <a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a>
-              </li>
-              <li><a href="./mcp.html">Připojení k AI asistentovi</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Projekt</h3>
-            <ul class="footer-col-list" aria-label="Citace a související odkazy">
+            <h3 class="footer-col-title">Práce s daty</h3>
+            <ul class="footer-col-list" aria-label="Práce s daty">
               <li>
                 <button type="button" class="footer-cite-btn" data-cite-modal-open>
                   Citovat data
                 </button>
               </li>
+              <li><a href="./mcp.html">Připojit AI asistenta</a></li>
+              <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
+              <li><a href="./metodika.html#pro-media">Pro média</a></li>
               <li>
                 <a
                   href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
@@ -6870,13 +6969,33 @@
                   >Pro lékaře&nbsp;↗</a
                 >
               </li>
-              <li><a href="./metodika.html#pro-media">Pro média</a></li>
-              <li><a href="./en/" lang="en" hreflang="en">English version</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Kontakt a pravidla</h3>
+            <ul class="footer-col-list" aria-label="Kontakt a pravidla">
+              <li><a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nahlásit chybu&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Právní rámec&nbsp;↗</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="footer-legal">
-          <p>Zdroje: ÚZIS ČR, ČSÚ, VZP ČR, SÚKL · Ochrana malých buněk &lt;&nbsp;5 SDC</p>
           <p>
             Data:
             <a
@@ -6885,8 +7004,9 @@
               rel="noopener noreferrer"
               >CC BY 4.0</a
             >
-            · Kód: MIT · Nenahrazuje lékařskou ani právní radu.
+            · Kód: MIT
           </p>
+          <p>Nenahrazuje lékařskou ani právní radu.</p>
         </div>
       </div>
     </footer>

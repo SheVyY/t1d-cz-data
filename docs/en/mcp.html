@@ -175,7 +175,7 @@
         <p class="meta-strip">Free · No sign-in · Read-only</p>
         <nav class="subpage-jump-nav" aria-label="Page sections">
           <a href="#pripojit">How to connect</a>
-          <a href="#priklady">What to ask</a>
+          <a href="#vyzkouset">First question</a><a href="#priklady">What to ask</a>
           <a href="#k-cemu">What it covers</a>
           <a href="#nastroje">For developers</a>
           <a href="#omezeni">Limits and privacy</a>
@@ -186,104 +186,257 @@
     <main id="main" class="wrap">
       <section id="pripojit" aria-labelledby="pripojit-heading">
         <h2 id="pripojit-heading">How to connect</h2>
-        <p class="section-intro">Copy the address and paste it into your assistant.</p>
+        <p class="section-intro">
+          Copy the server address and paste it into your assistant. You only do this once.
+        </p>
         <p class="mcp-address">
           <code id="mcp-address">https://mcp.data.sjednickou.cz/mcp</code>
           <button type="button" class="btn-secondary" data-copy-from="mcp-address">
             Copy address
           </button>
         </p>
-        <dl class="mcp-list">
+        <div class="mcp-clients">
           <div>
-            <dt>Claude</dt>
-            <dd>
-              <p>
-                On claude.ai, open Customize, Connectors and choose Add custom connector. Paste the
-                address and pick No sign-in. In a conversation, turn the connector on with the plus
-                button at the bottom left.
-              </p>
-              <p>
-                It works on the free plan too, which allows one custom connector. In a company
-                account, an owner adds it.
+            <h3>Claude</h3>
+            <ol class="mcp-steps">
+              <li>
+                On the web, open
                 <a
-                  href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+                  href="https://claude.ai/customize/connectors"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Claude guide&nbsp;↗</a
-                >
-              </p>
-            </dd>
+                  >connector settings&nbsp;↗</a
+                >.
+              </li>
+              <li>Click <strong>Add</strong> and <strong>Add custom connector</strong>.</li>
+              <li>Paste the address and click <strong>Continue</strong>.</li>
+              <li>
+                For the sign-in method pick <strong>No sign-in</strong>, then <strong>Add</strong>.
+              </li>
+              <li>
+                In a conversation, click the plus at the bottom left, then
+                <strong>Connectors</strong>, and turn the server on.
+              </li>
+            </ol>
+            <p class="mcp-note">
+              It works on the free plan too, which allows one custom connector. In a company
+              account, an owner adds it.
+              <a
+                href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Claude guide&nbsp;↗</a
+              >
+            </p>
           </div>
           <div>
-            <dt>Claude Code</dt>
-            <dd>
-              <code id="mcp-claude-code"
-                >claude mcp add --transport http t1d-cz-data
-                https://mcp.data.sjednickou.cz/mcp</code
+            <h3>ChatGPT</h3>
+            <ol class="mcp-steps">
+              <li>
+                On the web, open <strong>Plugins</strong>, click the plus and
+                <strong>Add custom MCP server</strong>.
+              </li>
+              <li>Enter a name, set <strong>Connection</strong> to URL and paste the address.</li>
+              <li>Accept the notice and click <strong>Create as a plugin</strong>.</li>
+              <li>
+                In a conversation, type @ and pick the server. This applies to one message at a
+                time.
+              </li>
+            </ol>
+            <p class="mcp-note">
+              Only Business, Enterprise and Edu accounts. In Business, an admin adds it.
+              <a
+                href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ChatGPT guide&nbsp;↗</a
               >
-              <button type="button" class="inline-cite-btn" data-copy-from="mcp-claude-code">
-                Copy command
+            </p>
+          </div>
+        </div>
+        <details class="tech-details">
+          <summary>Claude Code, VS Code, Gemini CLI and other programs</summary>
+          <dl class="mcp-list">
+            <div>
+              <dt>Claude Code</dt>
+              <dd>
+                <code id="mcp-claude-code"
+                  >claude mcp add --transport http t1d-cz-data
+                  https://mcp.data.sjednickou.cz/mcp</code
+                >
+                <button type="button" class="mcp-copy" data-copy-from="mcp-claude-code">
+                  Copy command
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>VS Code</dt>
+              <dd>
+                Run <strong>MCP: Add Server</strong> from the Command Palette, choose HTTP and paste
+                the address.
+              </dd>
+            </div>
+            <div>
+              <dt>Gemini CLI</dt>
+              <dd>
+                Add this to <code>~/.gemini/settings.json</code>:
+                <code id="mcp-gemini"
+                  >{ "mcpServers": { "t1d-cz-data": { "httpUrl":
+                  "https://mcp.data.sjednickou.cz/mcp" } } }</code
+                >
+                <button type="button" class="mcp-copy" data-copy-from="mcp-gemini">
+                  Copy settings
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Another program</dt>
+              <dd>Streamable HTTP transport, no sign-in and no key.</dd>
+            </div>
+          </dl>
+        </details>
+      </section>
+
+      <section id="vyzkouset" aria-labelledby="vyzkouset-heading">
+        <h2 id="vyzkouset-heading">Try a first question</h2>
+        <p class="section-intro">
+          It shows that the connection works. The assistant may ask whether it can use the tool. The
+          server only reads data and changes nothing.
+        </p>
+        <dl class="mcp-list">
+          <div>
+            <dt>Ask</dt>
+            <dd>
+              <span id="mcp-q-test"
+                >How many children and adolescents up to 19 had a pump in Czechia in 2025? Give the
+                source.</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-test">
+                Copy question
               </button>
             </dd>
           </div>
           <div>
-            <dt>ChatGPT</dt>
+            <dt>The answer should have</dt>
             <dd>
-              <p>
-                Only for Business, Enterprise and Edu accounts, and only on the web: Plugins, the
-                plus button, Add custom MCP server, then paste the address. In a conversation, pick
-                it with @.
-                <a
-                  href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >ChatGPT guide&nbsp;↗</a
-                >
-              </p>
+              <span id="mcp-expected">2,893 of 5,193, or 55.7%</span>, a note that these are
+              children and adolescents treated with insulin only, and a link to the ÚZIS register.
             </dd>
           </div>
           <div>
-            <dt>Another program</dt>
+            <dt>If there is no source</dt>
             <dd>
-              Streamable HTTP transport, no sign-in and no key. The source code is on
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub&nbsp;↗</a
-              >.
+              The assistant probably answered from memory. Turn the server on in the conversation
+              and add: “Use <span class="mcp-name">t1d-cz-data</span>.”
             </dd>
           </div>
         </dl>
+        <details class="tech-details">
+          <summary>If it does not work</summary>
+          <dl class="mcp-list">
+            <div>
+              <dt>The assistant cannot see the server</dt>
+              <dd>
+                Check that it is turned on in the conversation. Starting a new conversation helps
+                too.
+              </dd>
+            </div>
+            <div>
+              <dt>The connector already exists</dt>
+              <dd>The address is already added, just turn it on in the conversation.</dd>
+            </div>
+            <div>
+              <dt>It cannot be added</dt>
+              <dd>
+                Check that the address ends with <code>/mcp</code>. In a company account, ask an
+                owner to add it.
+              </dd>
+            </div>
+            <div>
+              <dt>The server does not respond</dt>
+              <dd>
+                Try again in a minute, queries per minute are limited. If it goes on, write to
+                <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+              </dd>
+            </div>
+          </dl>
+        </details>
       </section>
 
       <section id="priklady" aria-labelledby="priklady-heading">
-        <h2 id="priklady-heading">What you can ask then</h2>
-        <p class="section-intro">Write to the assistant in plain words, for example like this.</p>
+        <h2 id="priklady-heading">What you can ask</h2>
+        <p class="section-intro">
+          Use plain words. It works best when you say who, where and which year you mean.
+        </p>
         <dl class="mcp-list">
           <div>
             <dt>For parents</dt>
             <dd>
-              “Where are pediatric diabetology clinics in the South Moravian Region? List the
-              addresses.”
+              <span id="mcp-q-parents"
+                >Where are pediatric diabetology clinics in the South Moravian Region? List the
+                addresses.</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-parents">
+                Copy question
+              </button>
             </dd>
           </div>
           <div>
             <dt>For a clinic</dt>
-            <dd>“Which sensors have no copay now, and what is their annual limit?”</dd>
+            <dd>
+              <span id="mcp-q-clinic"
+                >Which sensors does VZP reimburse, and what is their annual limit?</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-clinic">
+                Copy question
+              </button>
+            </dd>
           </div>
           <div>
             <dt>For an article</dt>
             <dd>
-              “How has the share of children with a pump changed since 2015? Make a table and give
-              the source.”
+              <span id="mcp-q-article"
+                >How has the share of children with a pump changed since 2015? Make a table and give
+                the source.</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-article">
+                Copy question
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt>For a talk</dt>
+            <dd>
+              <span id="mcp-q-hospital"
+                >How many hospital stays for ketoacidosis did children and adolescents with type 1
+                diabetes have in 2025?</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-hospital">
+                Copy question
+              </button>
             </dd>
           </div>
           <div>
             <dt>For a school paper</dt>
-            <dd>“How is it counted who has a pump? Add a citation of the source.”</dd>
+            <dd>
+              <span id="mcp-q-school"
+                >How is it counted who has a pump? Add a citation of the source.</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-school">
+                Copy question
+              </button>
+            </dd>
           </div>
         </dl>
+        <h3 class="mcp-subhead">Before you use a figure</h3>
+        <ul class="mcp-limits">
+          <li>Open the source link and compare the figure with it.</li>
+          <li>
+            Read who it is about. Children treated with insulin only and all children in the
+            register are two different groups.
+          </li>
+          <li>When the assistant says a figure does not exist, do not ask it for an estimate.</li>
+        </ul>
       </section>
 
       <section id="k-cemu" aria-labelledby="k-cemu-heading">
@@ -443,48 +596,46 @@
           <div class="footer-about">
             <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
             <p>
-              Independent open-data publication on Czech type 1 diabetes care with zero commercial
-              sponsorship. Every figure can be recomputed from official ÚZIS ČR, CZSO, VZP ČR, and
-              SÚKL registers.
-            </p>
-            <p class="footer-review-note">
-              Feedback from clinicians and biostatisticians is welcome via
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub Issues&nbsp;↗</a
-              >
-              or <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+              Independent open data on type 1 diabetes care in Czechia, with no commercial
+              sponsorship. Every figure can be traced and recomputed from ÚZIS ČR, CZSO, VZP ČR and
+              SÚKL sources.
             </p>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Portal</h3>
-            <ul class="footer-col-list" aria-label="Portal pages">
-              <li><a href="./">Overview &amp; Charts</a></li>
-              <li><a href="./devices.html">Devices &amp; Copays</a></li>
-              <li><a href="./districts.html">District Comparison</a></li>
-              <li><a href="./methodology.html">Methodology &amp; Data</a></li>
+            <h3 class="footer-col-title">Working with the data</h3>
+            <ul class="footer-col-list" aria-label="Working with the data">
+              <li>
+                <button type="button" class="footer-cite-btn" data-cite-modal-open>
+                  Cite dataset
+                </button>
+              </li>
+              <li><a href="./mcp.html">Connect an AI assistant</a></li>
+              <li><a href="./methodology.html#glossary">Glossary</a></li>
+              <li><a href="./methodology.html#press">Press</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >For clinicians&nbsp;↗</a
+                >
+              </li>
             </ul>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Documentation</h3>
-            <ul class="footer-col-list" aria-label="Documentation and standards">
+            <h3 class="footer-col-title">Contact and rules</h3>
+            <ul class="footer-col-list" aria-label="Contact and rules">
+              <li><a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a></li>
               <li>
                 <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
+                  href="https://github.com/SheVyY/t1d-cz-data/issues"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Methodology (GitHub)&nbsp;↗</a
+                  >Report an error&nbsp;↗</a
                 >
               </li>
               <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.en.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Data Card&nbsp;↗</a
-                >
+                <a href="./methodology.html#privacy-and-accessibility">Privacy and accessibility</a>
               </li>
               <li>
                 <a
@@ -494,38 +645,10 @@
                   >Legal framework&nbsp;↗</a
                 >
               </li>
-              <li><a href="./methodology.html#glossary">Glossary</a></li>
-              <li>
-                <a href="./methodology.html#privacy-and-accessibility"
-                  >Privacy &amp; accessibility</a
-                >
-              </li>
-              <li><a href="./mcp.html">Connect an AI Assistant</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Project</h3>
-            <ul class="footer-col-list" aria-label="Citations and related sites">
-              <li>
-                <button type="button" class="footer-cite-btn" data-cite-modal-open>
-                  Cite dataset
-                </button>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/en/for-clinicians.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >For clinicians&nbsp;↗</a
-                >
-              </li>
-              <li><a href="./methodology.html#press">Press</a></li>
-              <li><a href="../mcp.html" lang="cs" hreflang="cs">Česká verze</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-legal">
-          <p>Sources: ÚZIS ČR, CZSO, VZP ČR, SÚKL · Small-cell suppression &lt;&nbsp;5 SDC</p>
           <p>
             Data:
             <a
@@ -534,8 +657,9 @@
               rel="noopener noreferrer"
               >CC BY 4.0</a
             >
-            · Code: MIT · Not medical or reimbursement advice.
+            · Code: MIT
           </p>
+          <p>Not medical or reimbursement advice.</p>
         </div>
       </div>
     </footer>

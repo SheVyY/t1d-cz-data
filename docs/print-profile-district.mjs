@@ -175,7 +175,9 @@ export function buildDistrictPrintModel({
 
   const metrics = [
     {
-      label: isEn ? "Youth 0–19 CGM/FGM sensors" : "Senzory CGM/FGM (mládež 0–19 let)",
+      label: isEn
+        ? "Reimbursed sensor (0–19, insulin only)"
+        : "Hrazený senzor (0–19 let, jen na inzulinu)",
       value: youthCgm.value,
       suppressed: youthCgm.suppressed,
       detail: [
@@ -187,7 +189,9 @@ export function buildDistrictPrintModel({
         .join(" · "),
     },
     {
-      label: isEn ? "Youth 0–19 insulin pumps" : "Inzulinové pumpy (mládež 0–19 let)",
+      label: isEn
+        ? "Reimbursed pump (0–19, insulin only)"
+        : "Hrazená pumpa (0–19 let, jen na inzulinu)",
       value: youthPump.value,
       suppressed: youthPump.suppressed,
       detail: [
@@ -288,12 +292,12 @@ export function buildDistrictPrintModel({
 
   const caveats = isEn
     ? [
-        "Not a district ranking: 95% Wilson confidence intervals overlap across small districts, and 1 to 2 youth shift shares by several percentage points. Data reflect patient residence (NR-18-01), not quality of care.",
+        "Not a district ranking: 95% Wilson confidence intervals overlap across small districts, and 1 to 2 youth shift shares by several percentage points. Data reflect patient residence (NR-18-01) and insurer-paid care only, not HbA1c, time in range, quality of care or people who pay themselves.",
         "Disclosure control: Suppressed (SDC) marks primary small cells (1–4 patients) and complementary/secondary cells protecting small totals. Never interpret suppressed cells as zero.",
         "Privacy & clinics: Registered natural-person private practices are reported strictly as an aggregate count (no individual physician names). Zero standalone pediatric-specialty sites in NRPZS does not imply absent care (ČENDA clinics may be listed under general pediatrics or nearby centers).",
       ]
     : [
-        "Nejde o žebříček okresů: 95% Wilsonovy intervaly spolehlivosti se u menších okresů překrývají a 1 až 2 děti posunou podíl o několik procentních bodů. Údaje odpovídají bydlišti pacienta (NR-18-01), neměří kvalitu péče.",
+        "Nejde o žebříček okresů: 95% Wilsonovy intervaly spolehlivosti se u menších okresů překrývají a 1 až 2 děti posunou podíl o několik procentních bodů. Údaje odpovídají bydlišti pacienta (NR-18-01) a ukazují jen hrazenou péči, ne HbA1c, čas v cílovém rozmezí, kvalitu péče ani lidi, kteří si pomůcky platí sami.",
         "Ochrana důvěrnosti: Skryto (SDC) označuje primárně malé buňky (1–4 osoby) i doplňkové/sekundární potlačení. Skrytou hodnotu nikdy nelze číst jako nulu.",
         "Soukromí a ambulance: Soukromé praxe fyzických osob jsou uvedeny pouze jako souhrnný počet bez jmen lékařů. Nula u samostatného dětského oboru v NRPZS neznamená chybějící péči (část pracovišť ČENDA je vedena pod obecnou pediatrií nebo v sousedním centru).",
       ];

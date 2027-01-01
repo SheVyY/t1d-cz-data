@@ -50,6 +50,9 @@ export function createT1dMcpServer(loader: McpDataLoader): Server {
 
   server.setRequestHandler("resources/list", () => ({ resources: [...MCP_RESOURCES] }));
 
+  // Some clients ask for templates whenever a server has resources, and an error looks like a fault.
+  server.setRequestHandler("resources/templates/list", () => ({ resourceTemplates: [] }));
+
   server.setRequestHandler("resources/read", async ({ params }) => {
     try {
       return await readMcpResource(params.uri, loader);

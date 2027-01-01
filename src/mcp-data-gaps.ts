@@ -237,7 +237,9 @@ export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
     id: "emergency",
     topic: "Help in an emergency",
     keywords: [],
-    pattern: /\b(?:bezvedomi|nereaguje|unconscious|unresponsive|passed out|zachrank\w*)\b/,
+    // "krece" also matches leg cramps. A needless hint to call 155 is better than a missed seizure.
+    pattern:
+      /\b(?:bezvedomi|nereaguje|krec(?:e|i|ich|emi)|probudit|unconscious|unresponsive|passed out|woken up|wake (?:him|her|them) up|seizures?|zachrank\w*)\b/,
     what_is_missing:
       "This server holds statistics and cannot help in an emergency. If this is happening now, call 155 or 112 in Czechia first.",
     what_is_available_instead:

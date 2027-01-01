@@ -8,8 +8,10 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Přidáno
 
-- **Stránka Připojení k AI asistentovi (Issue #17):** návod, jak MCP server připojit ke Claude, ChatGPT a jiným programům, příklady otázek, co server ví a neví, seznam nástrojů a omezení. S léčbou neradí. Odkaz je v patičce a v metodice, adresa serveru nově v README a `llms.txt`.
-- **MCP server připravený k nasazení (Issue #17):** 9 nástrojů pro AI asistenty, jen pro čtení. Každá odpověď má úřední soubor, datum stažení, citaci a poznámky, jak číslo číst. Server hledá a vysvětluje data, neradí s léčbou, dávkami ani výběrem pomůcky a u chybějících údajů to napíše. Umí protokol `2026-07-28` i starší verze a velké tabulky čte po letech. Je to beta.
+- **Stránka Připojení k AI asistentovi (Issue #17):** postup krok za krokem pro Claude a ChatGPT, nastavení pro Claude Code, VS Code a Gemini CLI, první otázka s očekávanou odpovědí, příklady ke zkopírování, pomoc při potížích, co server ví a neví, seznam nástrojů a omezení. S léčbou neradí. Odkaz je na úvodní stránce, v patičce a v metodice, adresa serveru nově v README a `llms.txt`.
+- **Kratší patička:** dva sloupce (práce s daty, kontakt a pravidla) místo tří. Odešly odkazy, které opakovaly horní menu.
+- **Omezení dat přímo v obrázcích grafů:** každý z 35 grafů má česky i anglicky pod nadpisem větu, co neukazuje, například výsledky léčby nebo senzory koupené za vlastní. Věta zůstává ve staženém SVG i PNG, ve zvětšeném grafu a v citaci. Nadpisy a čísla na úvodní stránce říkají, koho se týkají. Hlídá to `tests/web/chart-limit.test.ts`.
+- **MCP server připravený k nasazení (Issue #17):** 9 nástrojů pro AI asistenty, jen pro čtení. Každá odpověď má úřední soubor, datum stažení, citaci a poznámky, jak číslo číst. Server hledá a vysvětluje data, neradí s léčbou, dávkami ani výběrem pomůcky a u chybějících údajů to napíše. Umí protokol `2026-07-28` i starší verze a velké tabulky čte po letech. Je to beta. Odpovědi skutečného asistenta měří `evals/mcp/`, i s výsledky a jejich mezemi.
 - **Srovnání dětí a dospívajících se zahraničím (Issue #3):** průvodce pro lékaře má česky i anglicky tabulku s podílem pump a senzorů ve Švédsku, v Anglii, Walesu a na Jersey a v Norsku vedle českých čísel za stejný rok. Uvádí i rozdíly v tom, koho který registr počítá. Českou stranu přepočítává `tests/quality/foreign-comparison.test.ts`.
 - **AI asistenti smějí číst web:** `docs/robots.txt` pouští vyjmenované asistenty, vyhledávače zůstávají vypnuté.
 - **Vydaný inzulin a glukagon podle kraje výdeje (Issue #61):** dva nové grafy s vydanými baleními na obyvatele za rok 2025, česky i anglicky, s tabulkou a daty ke stažení. Kraj je místo výdeje, ne bydliště. Čísla v textech přepočítává `tests/web/charts-34-35-facts.test.ts`.
@@ -49,6 +51,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Ochrana malých počtů v krajských tabulkách NDR:** audit nově zahrnuje překryv lidí s CGM a FGM a rozdíly mezi širší a užší kohortou. V tabulkách `t1d-ndr-by-region` a `t1d-ndr-by-region-sex` je proto u několika ročníků a krajů skryto víc buněk (`null`). Názvy sloupců ani typy se nemění.
 - **Věta o doplatku za senzory v Excelu:** oba sešity uváděly 0 Kč u 10 z 29 senzorů, web už správně 8 z 29. Sešity jsou vygenerované znovu a test hlídá, že větu mají stejnou jako web.
 - **Vysílače Glunovo i3 a p3:** popisek sliboval tříletou výdrž, návod k i3 ale zaručuje nejméně 1 rok. Kalkulačka proto počítá nový vysílač na každý rok (doplatek 3 592,38 Kč) a nově k tomu píše, že kdo má ještě funkční vysílač, vybere 0 ks; doplatek pak vychází 0 Kč.
 - **Dětská diabetologická centra:** šest center ze seznamu ČDS už stránky neoznačují jako fakultní a doplňují seznam Ministerstva zdravotnictví s 19 dětskými centry (status do 31. 12. 2027).

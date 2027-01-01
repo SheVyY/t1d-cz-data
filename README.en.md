@@ -4,10 +4,10 @@
 
 An open, reproducible dataset on **type 1 diabetes (T1D / ICD-10 `E10`) in Czechia**, compiled from four public authorities (**ÚZIS ČR**, **CZSO**, **VZP ČR**, and **SÚKL**) into **52 processed tables** (1994-2026; **275 checksummed output files**). No patient-level personal data is published, and every figure traces back to its primary file via `SHA-256`.
 
-| Estimated T1D in Czechia    | Youth 0–19 with sensor      | Published scope                | Source volume                                             |
-| --------------------------- | --------------------------- | ------------------------------ | --------------------------------------------------------- |
-| **~35,000 people**          | **98.6%** _(2025)_          | **52 tables · 35 charts**      | **143.10 million source rows**                            |
-| Strict NDR cohort: `34,294` | Pump: `55.7%` (`n = 5,193`) | CSV, Parquet, JSON, Excel, SVG | ÚZIS (16 open datasets from 5 registers), CZSO, VZP, SÚKL |
+| Estimated T1D in Czechia    | Reimbursed sensor, ages 0–19 on insulin only | Published scope                | Source volume                                             |
+| --------------------------- | -------------------------------------------- | ------------------------------ | --------------------------------------------------------- |
+| **~35,000 people**          | **98.6%** _(2025)_                           | **52 tables · 35 charts**      | **143.10 million source rows**                            |
+| Strict NDR cohort: `34,294` | Reimbursed pump: `55.7%` (`n = 5,193`)       | CSV, Parquet, JSON, Excel, SVG | ÚZIS (16 open datasets from 5 registers), CZSO, VZP, SÚKL |
 
 _Snapshot: December 2026 · Automated ÚZIS, CZSO, VZP & SÚKL change monitoring · Data & charts: [CC BY 4.0](./data/LICENSE.md) · Code: [MIT](./LICENSE)_
 
@@ -88,7 +88,7 @@ _Denominator note:_ An NDR flag means at least one reimbursed voucher in the cal
 
 In the insulin-only NDR cohort (`NR-18-01`, 2020–2024 window with 2021–2025 follow-up), the share of sensor users who remain in the register but have a next year without a reimbursed sensor is higher in young men after age 18; the data do not show the cause and do not capture self-paid sensors. **Insurers do not terminate sensor coverage at age 18.**
 
-- **Men (ages 14–25):** averaged over 2020–2024, **95.1%** of 14-year-old and **71.9%** of 25-year-old men had a sensor (in 2025 alone **87.8%** of men aged 20–29 had one). The lower share at 25 mainly reflects older birth cohorts that started without sensors.
+- **Men (ages 14–25):** averaged over 2020–2024, **95.1%** of 14-year-old and **71.9%** of 25-year-old men had a reimbursed sensor (in 2025 alone **87.8%** of men aged 20–29 had one). The lower share at 25 mainly reflects older birth cohorts that started without sensors.
   - **A year without a reimbursed sensor:** the share of sensor users remaining in the NDR who spend the next year without a reimbursed sensor rises from **0.6%** at age 14 through **2.6%** at 18 to **4.4%** at 25 (self-paid sensors are outside the data and the cause cannot be inferred from the register).
 - **Women (ages 14–25):** pump use is higher (**34.2–40.2%** vs. 26.4–32.2% in men), sensor share is higher (96.0% at age 14; 76.9% at age 25), and the share with a next year without a reimbursed sensor is lower (**1.9–3.2%** at ages 19–25). Higher overall NDR exit around ages 23–25 likely reflects post-delivery resolution of gestational diabetes (see `METHODOLOGY.md`).
 - **Closed longitudinal cohort of the same individuals (2018–2025):** tracking 14-year-olds from 2018 (`cohort_2018_age14`, n = 325) by anonymized `id_pacient` with a fixed starting denominator in `t1d-ndr-transition-cohort`, pump share climbs from **26.2%** to **47.4%** by age 21. Sensors reach **93.2%** at age 20 and **89.8%** at age 21 (men 85.6%, women 94.7%).
@@ -294,7 +294,7 @@ The website [`data.sjednickou.cz`](https://data.sjednickou.cz/docs/en/) aims for
 
 Original documentation, reports, charts, and added classifications in `data/*` are licensed under **[CC BY 4.0](./data/LICENSE.md)**; code (`src/`, `scripts/`, `tests/`, `examples/`, `docs/`) under **[MIT](./LICENSE)**. Raw public statistics from ÚZIS ČR and VZP ČR / State Institute for Drug Control (`SÚKL`) remain public facts (details in [`LEGAL.en.md`](./LEGAL.en.md)). Machine-readable citation files: [`CITATION.cff`](./CITATION.cff) and [`.zenodo.json`](./.zenodo.json).
 
-- **Short media credit:** `Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (data.sjednickou.cz), CC BY 4.0.`
+- **Short media credit:** `Source: ÚZIS ČR / CZSO / VZP ČR / SÚKL, processed by t1d-cz-data (data.sjednickou.cz), CC BY 4.0. Registers see insurer-paid care only, not treatment results.`
 
 <details>
 <summary>Academic citations (APA 7, Vancouver, ČSN ISO 690, BibTeX)</summary>

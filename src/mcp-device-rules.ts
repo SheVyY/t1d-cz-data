@@ -1,13 +1,47 @@
 // Rules a single price row cannot show: who gets which yearly limit. Sources and row numbers of the
 // act are in METHODOLOGY.md, "Sdružené kalendářní limity CGM/FGM" (Act No. 288/2025 Sb., Annex, Table 1).
 
-type RuleRow = { category: string; reimbursement_group?: unknown };
+type RuleRow = {
+  category: string;
+  reimbursement_group?: unknown;
+  prescription_limit?: unknown;
+  prescription_limit_tier2?: unknown;
+  reimbursement_tier2_czk?: unknown;
+};
+
+/** The same meanings as codelists.csv (vzp_prescription_limit); a test compares the two. */
+export const PRESCRIBERS: Readonly<Record<string, string>> = {
+  DIA: "diabetologist",
+  INT: "internal medicine",
+  PRL: "general practitioner for adults",
+  J4: "paediatric endocrinology and diabetology, or a paediatrician with that qualification",
+  ALG: "allergology and clinical immunology",
+  HEM: "haematology",
+  ONK: "clinical oncology",
+  KAR: "cardiology",
+};
 
 /** Adds only the rules that concern the returned rows, so a needle search stays short. */
 export function deviceRuleCaveats(rows: readonly RuleRow[]): string[] {
   const groups = new Set(rows.map((row) => String(row.reimbursement_group ?? "")));
   const has = (group: string): boolean => groups.has(group);
   const caveats: string[] = [];
+  const codes = new Set(
+    rows.flatMap((row) =>
+      `${row.prescription_limit ?? ""},${row.prescription_limit_tier2 ?? ""}`.split(/[,\s]+/)
+    )
+  );
+  const known = [...codes].filter((code) => Object.hasOwn(PRESCRIBERS, code));
+  if (known.length > 0) {
+    caveats.push(
+      `WHO MAY PRESCRIBE (prescription_limit): ${known.map((code) => `${code} = ${PRESCRIBERS[code]}`).join("; ")}.`
+    );
+  }
+  if (rows.some((row) => row.category === "insulin_pump" && row.reimbursement_tier2_czk)) {
+    caveats.push(
+      "PATCH PUMPS ARE PAID EVERY YEAR: reimbursement_czk is for the first year and reimbursement_tier2_czk for each of years 2 to 4. Give both."
+    );
+  }
   if (has("05.02.05.01")) {
     caveats.push(
       "TWO YEARLY CAPS FOR rtCGM (group 05.02.05.01): annual_uhs_limit_czk shows 53,144 CZK, which applies to type 1 diabetes at any age and after a pancreas, islet or kidney transplant or pancreatectomy. The lower cap 38,959.84 CZK applies to people moving up from basic CGM, to children and pregnant women without type 1 diabetes, and to adults with type 2 diabetes. State which one you mean."

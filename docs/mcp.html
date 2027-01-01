@@ -170,7 +170,7 @@
     <header class="subpage-header">
       <div class="wrap">
         <p class="hero-kicker">
-          <span class="mcp-beta">Beta</span> Server průběžně testujeme a zpřesňujeme ·
+          <span class="mcp-beta">Beta</span> Server se stále testuje a zpřesňuje ·
           <span id="meta-date">Data k: 2026-12-17</span>
         </p>
         <h1>Připojení k AI asistentovi</h1>
@@ -181,7 +181,7 @@
         <p class="meta-strip">Zdarma · Bez přihlášení · Jen pro čtení</p>
         <nav class="subpage-jump-nav" aria-label="Sekce stránky">
           <a href="#pripojit">Jak připojit</a>
-          <a href="#priklady">Na co se ptát</a>
+          <a href="#vyzkouset">První otázka</a><a href="#priklady">Na co se ptát</a>
           <a href="#k-cemu">Co server ví a neví</a>
           <a href="#nastroje">Pro vývojáře</a>
           <a href="#omezeni">Omezení a soukromí</a>
@@ -192,97 +192,248 @@
     <main id="main" class="wrap">
       <section id="pripojit" aria-labelledby="pripojit-heading">
         <h2 id="pripojit-heading">Jak připojit</h2>
-        <p class="section-intro">Zkopírujte adresu a vložte ji do svého asistenta.</p>
+        <p class="section-intro">
+          Zkopírujte adresu serveru a vložte ji do svého asistenta. Stačí to udělat jednou.
+        </p>
         <p class="mcp-address">
           <code id="mcp-address">https://mcp.data.sjednickou.cz/mcp</code>
           <button type="button" class="btn-secondary" data-copy-from="mcp-address">
             Kopírovat adresu
           </button>
         </p>
-        <dl class="mcp-list">
+        <div class="mcp-clients">
           <div>
-            <dt>Claude</dt>
-            <dd>
-              <p>
-                Na webu claude.ai otevřete Customize, Connectors a zvolte Add custom connector.
-                Vložte adresu a u přihlášení vyberte No sign-in. V&nbsp;rozhovoru konektor zapnete
-                tlačítkem plus vlevo dole.
-              </p>
-              <p>
-                Funguje i zdarma, tam jde přidat jeden vlastní konektor. Ve firemním účtu ho přidává
-                správce.
+            <h3>Claude</h3>
+            <ol class="mcp-steps">
+              <li>
+                Na webu otevřete
                 <a
-                  href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+                  href="https://claude.ai/customize/connectors"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Návod Claude&nbsp;↗</a
-                >
-              </p>
-            </dd>
+                  >nastavení konektorů&nbsp;↗</a
+                >.
+              </li>
+              <li>Klikněte na <strong>Add</strong> a <strong>Add custom connector</strong>.</li>
+              <li>Vložte adresu a klikněte na <strong>Continue</strong>.</li>
+              <li>
+                U přihlášení vyberte <strong>No sign-in</strong> a potvrďte <strong>Add</strong>.
+              </li>
+              <li>
+                V rozhovoru klikněte vlevo dole na plus, na <strong>Connectors</strong> a server
+                zapněte.
+              </li>
+            </ol>
+            <p class="mcp-note">
+              Funguje i v účtu zdarma, tam jde přidat jeden vlastní konektor. Ve firemním účtu ho
+              přidává správce.
+              <a
+                href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Návod Claude&nbsp;↗</a
+              >
+            </p>
           </div>
           <div>
-            <dt>Claude Code</dt>
-            <dd>
-              <code id="mcp-claude-code"
-                >claude mcp add --transport http t1d-cz-data
-                https://mcp.data.sjednickou.cz/mcp</code
+            <h3>ChatGPT</h3>
+            <ol class="mcp-steps">
+              <li>
+                Na webu otevřete <strong>Plugins</strong>, klikněte na plus a
+                <strong>Add custom MCP server</strong>.
+              </li>
+              <li>Napište název, u <strong>Connection</strong> zvolte URL a vložte adresu.</li>
+              <li>Potvrďte upozornění a klikněte na <strong>Create as a plugin</strong>.</li>
+              <li>V rozhovoru napište @ a server vyberte. Platí to vždy jen pro jednu zprávu.</li>
+            </ol>
+            <p class="mcp-note">
+              Jen účty Business, Enterprise a Edu. V Business ho přidává správce.
+              <a
+                href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Návod ChatGPT&nbsp;↗</a
               >
-              <button type="button" class="inline-cite-btn" data-copy-from="mcp-claude-code">
-                Kopírovat příkaz
+            </p>
+          </div>
+        </div>
+        <details class="tech-details">
+          <summary>Claude Code, VS Code, Gemini CLI a další programy</summary>
+          <dl class="mcp-list">
+            <div>
+              <dt>Claude Code</dt>
+              <dd>
+                <code id="mcp-claude-code"
+                  >claude mcp add --transport http t1d-cz-data
+                  https://mcp.data.sjednickou.cz/mcp</code
+                >
+                <button type="button" class="mcp-copy" data-copy-from="mcp-claude-code">
+                  Kopírovat příkaz
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>VS Code</dt>
+              <dd>
+                V paletě příkazů spusťte <strong>MCP: Add Server</strong>, zvolte HTTP a vložte
+                adresu.
+              </dd>
+            </div>
+            <div>
+              <dt>Gemini CLI</dt>
+              <dd>
+                Do souboru <code>~/.gemini/settings.json</code> přidejte:
+                <code id="mcp-gemini"
+                  >{ "mcpServers": { "t1d-cz-data": { "httpUrl":
+                  "https://mcp.data.sjednickou.cz/mcp" } } }</code
+                >
+                <button type="button" class="mcp-copy" data-copy-from="mcp-gemini">
+                  Kopírovat nastavení
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Jiný program</dt>
+              <dd>Přenos Streamable HTTP, bez přihlášení a bez klíče.</dd>
+            </div>
+          </dl>
+        </details>
+      </section>
+
+      <section id="vyzkouset" aria-labelledby="vyzkouset-heading">
+        <h2 id="vyzkouset-heading">Vyzkoušejte první otázku</h2>
+        <p class="section-intro">
+          Podle ní poznáte, že spojení funguje. Asistent se může zeptat, jestli smí nástroj použít.
+          Server data jen čte, nic nemění.
+        </p>
+        <dl class="mcp-list">
+          <div>
+            <dt>Zeptejte se</dt>
+            <dd>
+              <span id="mcp-q-test"
+                >Kolik dětí a dospívajících do 19 let mělo v roce 2025 v Česku pumpu? Uveď
+                zdroj.</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-test">
+                Kopírovat otázku
               </button>
             </dd>
           </div>
           <div>
-            <dt>ChatGPT</dt>
+            <dt>V odpovědi má být</dt>
             <dd>
-              <p>
-                Jen pro účty Business, Enterprise a Edu a jen na webu: Plugins, tlačítko plus, Add
-                custom MCP server a vložit adresu. V&nbsp;rozhovoru ho pak vyberete přes @.
-                <a
-                  href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-connectors"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Návod ChatGPT&nbsp;↗</a
-                >
-              </p>
+              <span id="mcp-expected">2 893 z 5 193, tedy 55,7 %</span>, poznámka, že jde o děti a
+              dospívající léčené jen inzulinem, a odkaz na registr ÚZIS.
             </dd>
           </div>
           <div>
-            <dt>Jiný program</dt>
+            <dt>Když zdroj chybí</dt>
             <dd>
-              Přenos Streamable HTTP, bez přihlášení a bez klíče. Zdrojový kód je na
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHubu&nbsp;↗</a
-              >.
+              Asistent nejspíš odpověděl z paměti. Zapněte server v rozhovoru a připište: „Použij
+              <span class="mcp-name">t1d-cz-data</span>.“
             </dd>
           </div>
         </dl>
+        <details class="tech-details">
+          <summary>Když to nefunguje</summary>
+          <dl class="mcp-list">
+            <div>
+              <dt>Asistent server nevidí</dt>
+              <dd>Zkontrolujte, že je v rozhovoru zapnutý. Pomáhá i nový rozhovor.</dd>
+            </div>
+            <div>
+              <dt>Konektor už existuje</dt>
+              <dd>Adresu máte přidanou, stačí ji v rozhovoru zapnout.</dd>
+            </div>
+            <div>
+              <dt>Nejde přidat</dt>
+              <dd>
+                Zkontrolujte, že adresa končí na <code>/mcp</code>. Ve firemním účtu o přidání
+                požádejte správce.
+              </dd>
+            </div>
+            <div>
+              <dt>Server neodpovídá</dt>
+              <dd>
+                Zkuste to za minutu znovu, počet dotazů za minutu je omezený. Když to trvá, napište
+                na
+                <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+              </dd>
+            </div>
+          </dl>
+        </details>
       </section>
 
       <section id="priklady" aria-labelledby="priklady-heading">
-        <h2 id="priklady-heading">Na co se pak můžete ptát</h2>
-        <p class="section-intro">Pište asistentovi běžnými slovy, třeba takhle.</p>
+        <h2 id="priklady-heading">Na co se můžete ptát</h2>
+        <p class="section-intro">
+          Pište běžnými slovy. Nejlépe funguje, když řeknete koho, kde a za jaký rok se to týká.
+        </p>
         <dl class="mcp-list">
           <div>
             <dt>Pro rodiče</dt>
-            <dd>„Kde je v Jihomoravském kraji dětská diabetologie? Napiš adresy.“</dd>
+            <dd>
+              <span id="mcp-q-parents"
+                >Kde je v Jihomoravském kraji dětská diabetologie? Napiš adresy.</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-parents">
+                Kopírovat otázku
+              </button>
+            </dd>
           </div>
           <div>
             <dt>Do ambulance</dt>
-            <dd>„Které senzory jsou teď bez doplatku a jaký mají roční limit?“</dd>
+            <dd>
+              <span id="mcp-q-clinic">Které senzory hradí VZP a jaký mají roční limit?</span>
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-clinic">
+                Kopírovat otázku
+              </button>
+            </dd>
           </div>
           <div>
             <dt>Do článku</dt>
-            <dd>„Jak se od roku 2015 měnil podíl dětí s pumpou? Udělej tabulku a uveď zdroj.“</dd>
+            <dd>
+              <span id="mcp-q-article"
+                >Jak se od roku 2015 měnil podíl dětí s pumpou? Udělej tabulku a uveď zdroj.</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-article">
+                Kopírovat otázku
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt>Do přednášky</dt>
+            <dd>
+              <span id="mcp-q-hospital"
+                >Kolik hospitalizací kvůli ketoacidóze měly v roce 2025 děti a dospívající s
+                diabetem 1. typu?</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-hospital">
+                Kopírovat otázku
+              </button>
+            </dd>
           </div>
           <div>
             <dt>Do školní práce</dt>
-            <dd>„Podle čeho se počítá, kdo má pumpu? Přidej citaci zdroje.“</dd>
+            <dd>
+              <span id="mcp-q-school"
+                >Podle čeho se počítá, kdo má pumpu? Přidej citaci zdroje.</span
+              >
+              <button type="button" class="mcp-copy" data-copy-from="mcp-q-school">
+                Kopírovat otázku
+              </button>
+            </dd>
           </div>
         </dl>
+        <h3 class="mcp-subhead">Než číslo použijete</h3>
+        <ul class="mcp-limits">
+          <li>Otevřete odkaz na zdroj a číslo s ním porovnejte.</li>
+          <li>
+            Přečtěte si, koho se týká. Děti léčené jen inzulinem a všechny děti v registru jsou dvě
+            různé skupiny.
+          </li>
+          <li>Když asistent napíše, že údaj není, nechtějte po něm odhad.</li>
+        </ul>
       </section>
 
       <section id="k-cemu" aria-labelledby="k-cemu-heading">
@@ -440,71 +591,21 @@
           <div class="footer-about">
             <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
             <p>
-              Nezávislá otevřená analýza péče o diabetes 1. typu v ČR bez komerčního sponzorství.
-              Každé číslo lze reprodukovat ze zdrojových sad ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
-            </p>
-            <p class="footer-review-note">
-              Připomínky lékařů a statistiků přijímáme přes
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub Issues&nbsp;↗</a
-              >
-              nebo na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+              Nezávislá otevřená data o péči o diabetes 1. typu v Česku, bez komerčního sponzorství.
+              Každé číslo lze dohledat a přepočítat ze zdrojů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
             </p>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Portál</h3>
-            <ul class="footer-col-list" aria-label="Stránky portálu">
-              <li><a href="./">Přehled a grafy</a></li>
-              <li><a href="./pomucky.html">Pomůcky a doplatky</a></li>
-              <li><a href="./okresy.html">Srovnání okresů</a></li>
-              <li><a href="./metodika.html">Metodika a data</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Dokumentace</h3>
-            <ul class="footer-col-list" aria-label="Dokumentace a standardy">
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Metodika (GitHub)&nbsp;↗</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Datová karta&nbsp;↗</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Právní rámec&nbsp;↗</a
-                >
-              </li>
-              <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
-              <li>
-                <a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a>
-              </li>
-              <li><a href="./mcp.html">Připojení k AI asistentovi</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Projekt</h3>
-            <ul class="footer-col-list" aria-label="Citace a související odkazy">
+            <h3 class="footer-col-title">Práce s daty</h3>
+            <ul class="footer-col-list" aria-label="Práce s daty">
               <li>
                 <button type="button" class="footer-cite-btn" data-cite-modal-open>
                   Citovat data
                 </button>
               </li>
+              <li><a href="./mcp.html">Připojit AI asistenta</a></li>
+              <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
+              <li><a href="./metodika.html#pro-media">Pro média</a></li>
               <li>
                 <a
                   href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
@@ -513,13 +614,33 @@
                   >Pro lékaře&nbsp;↗</a
                 >
               </li>
-              <li><a href="./metodika.html#pro-media">Pro média</a></li>
-              <li><a href="./en/mcp.html" lang="en" hreflang="en">English version</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Kontakt a pravidla</h3>
+            <ul class="footer-col-list" aria-label="Kontakt a pravidla">
+              <li><a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nahlásit chybu&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Právní rámec&nbsp;↗</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="footer-legal">
-          <p>Zdroje: ÚZIS ČR, ČSÚ, VZP ČR, SÚKL · Ochrana malých buněk &lt;&nbsp;5 SDC</p>
           <p>
             Data:
             <a
@@ -528,8 +649,9 @@
               rel="noopener noreferrer"
               >CC BY 4.0</a
             >
-            · Kód: MIT · Nenahrazuje lékařskou ani právní radu.
+            · Kód: MIT
           </p>
+          <p>Nenahrazuje lékařskou ani právní radu.</p>
         </div>
       </div>
     </footer>

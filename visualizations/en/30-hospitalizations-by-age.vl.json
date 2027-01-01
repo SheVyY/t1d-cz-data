@@ -4,7 +4,8 @@
     "text": "E10 hospitalizations by age and admission type (2024)",
     "subtitle": [
       "ÚZIS ČR, NRHOSP (NR-05-01) · Principal diagnosis E10 · Episodes, not people · CC BY 4.0",
-      "Number after each bar = share of emergency admissions · Counts, not risk by age"
+      "Number after each bar = share of emergency admissions · Counts, not risk by age",
+      "Not shown: risk by age: age groups differ in size and one person can count more than once."
     ],
     "anchor": "start"
   },

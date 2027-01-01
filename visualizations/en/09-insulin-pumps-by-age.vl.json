@@ -1,11 +1,12 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Insulin pump issuances by model: ages 10–19 vs. 40–49 (2024–2026)",
+    "text": "Reimbursed insulin pump models: ages 10–19 vs. 40–49 (2024–2026)",
     "subtitle": [
       "ÚZIS NR-04-82 + VZP 2024–2026 · All insured · CC BY 4.0",
       "Tubed pumps: 1×/48 mo. (new & 4-yr renewals only) · 2026 Q1–Q2 only",
-      "*Medtrum A8 Nano: billed annually under 1 code via UHR1/2 (do not compare 1:1)"
+      "*Medtrum A8 Nano: billed annually under 1 code via UHR1/2 (do not compare 1:1)",
+      "Not shown: how many people wear a pump or which is better: only whose pump was reimbursed that year."
     ],
     "anchor": "start"
   },

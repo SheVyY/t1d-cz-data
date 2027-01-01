@@ -35,9 +35,37 @@ test("the page and the command give the address the server is deployed on", asyn
 test("every copy button points at a text on the page", async () => {
   for (const html of await pages()) {
     const targets = [...html.matchAll(/data-copy-from="([^"]+)"/g)].map((match) => match[1]!);
-    assert.deepEqual(targets, ["mcp-address", "mcp-claude-code"]);
+    assert.deepEqual(targets.slice(0, 3), ["mcp-address", "mcp-claude-code", "mcp-gemini"]);
+    assert.equal(new Set(targets).size, targets.length);
     for (const id of targets) assert.ok(html.includes(`id="${id}"`), id);
+    // Every example question can be copied, so nobody has to retype it.
+    const questions = [...html.matchAll(/id="(mcp-q-\w+)"/g)].map((match) => match[1]!);
+    assert.deepEqual(targets.slice(3), questions);
   }
+});
+
+test("the settings for Gemini CLI are valid JSON with the server address", async () => {
+  for (const html of await pages()) {
+    const shown = /<code id="mcp-gemini"\s*>([^<]+)<\/code/.exec(html)?.[1] ?? "";
+    const address = /<code id="mcp-address">([^<]+)</.exec(html)?.[1];
+    assert.deepEqual(JSON.parse(shown), { mcpServers: { "t1d-cz-data": { httpUrl: address } } });
+  }
+});
+
+test("the expected answer to the first question matches the published table", async () => {
+  type Row = { year: number; cohort: string; patients: number; with_pump: number };
+  const { rows } = JSON.parse(await read("data/processed/t1d-ndr-trends.json")) as { rows: Row[] };
+  const row = rows.find((r) => r.year === 2025 && r.cohort === "youth_0_19_insulin_only");
+  assert.ok(row);
+  const shown = (await pages()).map((html) =>
+    /id="mcp-expected"\s*>([^<]+)</.exec(html)?.[1]?.replace(/&nbsp;|\s+/g, " ")
+  );
+  const share = ((100 * row.with_pump) / row.patients).toFixed(1);
+  const group = (n: number, mark: string) => String(n).replace(/\B(?=(\d{3})+$)/g, mark);
+  assert.deepEqual(shown, [
+    `${group(row.with_pump, " ")} z ${group(row.patients, " ")}, tedy ${share.replace(".", ",")} %`,
+    `${group(row.with_pump, ",")} of ${group(row.patients, ",")}, or ${share}%`,
+  ]);
 });
 
 test("both pages say it is a beta with data only and no medical advice", async () => {

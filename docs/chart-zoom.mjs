@@ -326,11 +326,13 @@ export function initChartZoom(root, { isEn = false, render, fetchJson = defaultF
     scroll.appendChild(canvas);
     const tableWrap = make("div", "chart-zoom-table");
     tableWrap.hidden = true;
-    stage.append(toolbar, hint, status, scroll, tableWrap);
+    const limit = make("p", "chart-limit");
+    stage.append(toolbar, hint, status, scroll, tableWrap, limit);
     surface.append(header, stage);
     dialog.appendChild(surface);
     ui = {
       title,
+      limit,
       stage,
       toolbar,
       viewSwitch,
@@ -378,6 +380,7 @@ export function initChartZoom(root, { isEn = false, render, fetchJson = defaultF
     if (fig) ui.title.appendChild(make("span", "chart-zoom-fig", fig));
     ui.title.appendChild(document.createTextNode(fig ? ` ${currentName}` : currentName));
     ui.scroll.setAttribute("aria-label", currentName ? `${t.region}: ${currentName}` : t.region);
+    ui.limit.textContent = stageEl?.querySelector(".chart-limit")?.textContent || "";
     configureToolbar(section);
     moveTooltip(dialog);
     dialog.showModal();

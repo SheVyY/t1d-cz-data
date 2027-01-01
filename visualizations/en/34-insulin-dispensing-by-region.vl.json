@@ -4,7 +4,8 @@
     "text": "Insulin packages dispensed per 1,000 inhabitants by region of dispensing (2025)",
     "subtitle": [
       "SÚKL eRecept (ATC A10A) and CZSO (OBY02D) · Packages, not people · All types of diabetes · CC BY 4.0",
-      "Region = where it was dispensed, not residence · Not adjusted for age"
+      "Region = where it was dispensed, not residence · Not adjusted for age",
+      "Not shown: use by people with type 1 or doses: people with type 2 use insulin too and pack sizes differ."
     ],
     "anchor": "start"
   },

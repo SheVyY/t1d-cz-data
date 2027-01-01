@@ -126,7 +126,7 @@ export function buildClinicalCaveats(
             .sort((a, b) => a[0] - b[0])
             .map(([y, m]) => `year ${y} covers months 1..${m} only`)
             .join("; ")
-        : "max_quarter < 4 or max_month/months_covered < 12";
+        : "its last quarters or months are not published yet";
     caveats.push(
       `PROVISIONAL DATA PRESENT: One or more returned rows cover an incomplete year (${monthDetail}); never compare provisional counts directly against full 12-month years.`
     );
@@ -139,7 +139,19 @@ export function buildClinicalCaveats(
     IMPLICIT_SDC_TABLES.has(dataset) && rows.some((r) => Object.values(r).some((v) => v === null));
   if (hasFlaggedSdc || hasImplicitSdcNull) {
     caveats.push(
-      "SUPPRESSED CELLS PRESENT (SDC < 5): A null count does NOT mean the count itself is < 5; suppression also hides complementary cells (when total - count is 1-4, e.g. nearly all patients have a sensor) and secondary cross-table cells. Never claim a null means < 5 patients or 0; report only that it is suppressed for privacy."
+      "HIDDEN FOR PRIVACY: an empty count here is not published. Large counts are hidden as well as small ones, so it says nothing about the size. Tell the user only that the number is not published to protect privacy; never call it zero, small or under some limit."
+    );
+  }
+
+  if (columns.includes("cgm_share_ci_low")) {
+    caveats.push(
+      "INTERVAL NAMES: cgm_share_ci_low and cgm_share_ci_high are the 95% interval of pct_any_sensor (CGM and FGM together), not of the CGM column."
+    );
+  }
+
+  if (rows.some((r) => r["active_in_current_vzp"] === false)) {
+    caveats.push(
+      "active_in_current_vzp=false means the code is no longer in the current VZP codebook. People did use it in the period shown."
     );
   }
 
@@ -157,11 +169,30 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-devices-by-insurer") {
     caveats.push(
-      "ALL DIABETES TYPES (INCLUDES T2D): NR-04-30 Group 05 spending covers all diagnoses including T2D test strips, meters, and part of CGM; never divide total CZK by T1D patient count."
+      "ALL DIABETES TYPES (INCLUDES T2D): NR-04-30 Group 05 spending covers all diagnoses including T2D test strips, meters, and part of CGM; never divide total CZK by T1D patient count.",
+      "PEOPLE BY INSURER ARE NOT PUBLISHED: when asked at which insurer most people have a device, or what share of its members, say this first and give no table of insurers in its place. insurer_share_of_category_czk_pct is a share of money for all types of diabetes and mostly shows how many members an insurer has. Call no insurer first, best or more generous."
     );
   } else if (dataset.startsWith("t1d-devices-")) {
     caveats.push(
       "48-MONTH VS 12-MONTH PUMP DISTORTION: In NR-04-82, tubed pumps renew every 48 months whereas patch pumps re-bill annually via UHR2 (~4x flow distortion); never compare single-year patient counts directly across pump architectures."
+    );
+  }
+
+  if (/^t1d-devices-(?:e10|by-age|quarterly)$/.test(dataset)) {
+    caveats.push(
+      "BILLED IN THE PERIOD, NOT EVERYONE WHO HAS ONE: unique_patients counts people whose insurer was billed for that code in the period. Someone who got a pump in an earlier year is missing, so say 'was billed for', not 'has' or 'uses'."
+    );
+  }
+
+  // Questions about one table are often answered by its neighbour, which nobody finds by name.
+  if (dataset === "t1d-ndr-device-persistence") {
+    caveats.push(
+      "BY SINGLE YEAR OF AGE: for people aged 14 to 25, for example around 18 or 19, use t1d-ndr-transition."
+    );
+  }
+  if (dataset === "t1d-pregnancy-hospitalizations-o24") {
+    caveats.push(
+      "HOSPITAL STAYS ONLY: people with diabetes in pregnancy who had pump care billed are in t1d-diabetes-types-overview (icd10_code=O24)."
     );
   }
 
@@ -175,9 +206,15 @@ export function buildClinicalCaveats(
     );
   }
 
+  if (dataset === "t1d-insulins-products-by-age") {
+    caveats.push(
+      "ONE PRODUCT PER ROW: a person with two products is in two rows. For the number of people per medicine (for example all glucagon) use t1d-insulins-by-age."
+    );
+  }
+
   if (dataset.startsWith("sukl-")) {
     caveats.push(
-      "SUKL eRecept DISPENSING SCOPE: SUKL eRecept counts pharmacy-dispensed packages (not unique patients; covers all diabetes types including T2D) attributed to the region of the dispensing health facility (mostly a pharmacy), and small-cell (< 5) plus complementary suppression is applied by t1d-cz-data."
+      "SUKL eRecept DISPENSING SCOPE: SUKL eRecept counts pharmacy-dispensed packages (not unique patients; covers all ages and all diabetes types including T2D) attributed to the region of the dispensing health facility (mostly a pharmacy), and small-cell (< 5) plus complementary suppression is applied by t1d-cz-data."
     );
   }
 
@@ -198,7 +235,7 @@ export function buildClinicalCaveats(
     dataset === "t1d-hospitalizations-length-of-stay"
   ) {
     caveats.push(
-      "ICU AND LENGTH OF STAY SCOPE: intensive-care (NRIP NR-23-01) counts only E10 episodes with at least 1 day in ICU (JIP) or ARO, not all E10 admissions; length-of-stay (NRHZS NR-04-09) counts all acute E10 episodes and differs from t1d-hospitalizations-e10 (NR-05-01) by register coverage. ICU days match exactly between the two tables. Day counts follow the < 5 rule, and 2010 age bands are hidden because a small number (< 5) of cases have unknown age. Both count episodes, not patients."
+      "ICU AND LENGTH OF STAY SCOPE: intensive-care (NRIP NR-23-01) counts only E10 episodes with at least 1 day in ICU (JIP) or ARO, not all E10 admissions; length-of-stay (NRHZS NR-04-09) counts all acute E10 episodes and differs from t1d-hospitalizations-e10 (NR-05-01) by register coverage. The two tables name days differently: icu_days in length-of-stay is ICU plus ARO and equals intensive_days in intensive-care, where icu_days is ICU alone. Day counts follow the < 5 rule, and 2010 age bands are hidden because a small number (< 5) of cases have unknown age. Both count episodes, not patients."
     );
   }
 
@@ -210,7 +247,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-ndr-adjunct-therapy") {
     caveats.push(
-      "ADJUNCT THERAPY & T1D/T2D BOUNDARY: Tracks insulin-treated patients who initially started on pure insulin monotherapy (within 1 year of first NR-18-01 record, zero non-insulin drugs in/before first insulin year). Drug classes overlap (a patient can take metformin + SGLT2i in the same year) and include pre-2017 WHO ATC codes (A10BX04/07/10/09/11/12) and fixed combinations (A10BD*, A10AE5*). Because NR-18-01 lacks a clinical T1D/T2D split, ages 40-59 and 60+ also include insulin-initiated T2D; ages 0-19 and 20-39 provide the cleanest T1D adjunct-therapy signal."
+      "ADJUNCT THERAPY & T1D/T2D BOUNDARY: The table counts people who take these medicines in addition to insulin; it says nothing about whether anyone should. Tracks insulin-treated patients who initially started on pure insulin monotherapy (within 1 year of first NR-18-01 record, zero non-insulin drugs in/before first insulin year). Drug classes overlap (a patient can take metformin + SGLT2i in the same year) and include pre-2017 WHO ATC codes (A10BX04/07/10/09/11/12) and fixed combinations (A10BD*, A10AE5*). Because NR-18-01 lacks a clinical T1D/T2D split, ages 40-59 and 60+ also include insulin-initiated T2D; ages 0-19 and 20-39 provide the cleanest T1D adjunct-therapy signal."
     );
   }
 
@@ -222,7 +259,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-devices-monthly") {
     caveats.push(
-      "TWO DISTINCT MONTHLY SCOPES (DO NOT SUM TOGETHER): source_scope='all_diagnoses_nr0430' covers all 7 insurers and all diagnoses across Group 05 (2021-2025; person_months is null), while source_scope='e10_nr0468' covers explicit E10 pumps and CGM only (2025-2026; person_months counts monthly insured-person sums, not annual unique people)."
+      "TWO DISTINCT MONTHLY SCOPES (DO NOT SUM TOGETHER): source_scope='all_diagnoses_nr0430' covers all 7 insurers and all diagnoses across Group 05 (2021-2025; person_months is null), while source_scope='e10_nr0468' covers explicit E10 pumps and CGM only (2025-2026; person_months counts monthly insured-person sums, not annual unique people). January is not the highest month in every year, so check the rows before naming a peak."
     );
   }
 
@@ -234,22 +271,27 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-pregnancy-hospitalizations-o24") {
     caveats.push(
-      "PREGNANCY O24 SCOPE: Over 85% of O24 admissions are gestational diabetes (O24.4), NOT pre-existing insulin-dependent diabetes (O24.0, which covers T1D plus part of insulin-treated T2D); always filter by exact icd10_code. Rows count acute hospital episodes with primary O24 (not total births/pregnancies, usually billed under O80-O84); with_surgery_cases is a general surgery flag without procedure codes (in obstetrics typically operative delivery such as C-section, not verifiable from open data); share_of_year_pct is null across all years because rare O24 subcodes are SDC-suppressed."
+      "PREGNANCY O24 SCOPE: Most O24 admissions are gestational diabetes (O24.4), NOT pre-existing insulin-dependent diabetes (O24.0, which covers T1D plus part of insulin-treated T2D); always filter by exact icd10_code. Rows count acute hospital episodes with primary O24 (not total births/pregnancies, usually billed under O80-O84); with_surgery_cases is a general surgery flag without procedure codes (in obstetrics typically operative delivery such as C-section, not verifiable from open data); share_of_year_pct is null across all years because rare O24 subcodes are SDC-suppressed."
     );
   }
 
   if (dataset.startsWith("t1d-hospitalizations-")) {
     caveats.push(
-      "CODING SHIFT & EPISODE SCOPE: Rows count hospital episodes (by discharge year, not unique patients) across 3 admission types (urgent, planned, other/transfers; so 100% minus urgent is NOT planned). The decline after 2010 is concentrated in seniors 60+ and likely reflects E10->E11 recoding, not a 72% drop in T1D morbidity; the 2020-2021 break coincides with COVID-19 and the CZ-DRG transition, and open data do not show its cause; ages 40+ still include legacy T2D. In by-region, CZ099 hosp_per_1000_ndr is a cross-register artifact."
+      "CODING SHIFT & EPISODE SCOPE: Rows count hospital episodes by main diagnosis (by discharge year, not unique patients) across 3 admission types (urgent, planned, other/transfers; so 100% minus urgent is NOT planned). The decline after 2010 is concentrated in seniors 60+ and likely reflects E10->E11 recoding, not a 72% drop in T1D morbidity; the 2020-2021 break coincides with COVID-19 and the CZ-DRG transition, and open data do not show its cause; ages 40+ still include legacy T2D. In by-region, CZ099 hosp_per_1000_ndr is a cross-register artifact."
     );
   }
 
   if (dataset === "t1d-ndr-onset-adoption" || dataset === "t1d-ndr-onset-adoption-by-sex") {
     caveats.push(
-      "ONSET METHODOLOGY & 2022 SPIKE: Uses a 3-year washout (2010-2012); late-year diagnoses (Oct-Dec) often start pump therapy in Y+1 (2025 Y+1 is right-censored null; pct_*_y1 uses observed_y1 denominator). Year 2022 (n = 754) likely includes children newly entering Czech public health insurance that year, but NDR records neither reason nor nationality so this cannot be verified from register data; never present 2022 as a pure jump in new diagnoses."
+      "ONSET METHODOLOGY & 2022 SPIKE: Children and youth 0-19 on insulin only, a register proxy for new type 1 diabetes, not a confirmed diagnosis. The change of a share between two years is in percentage points. Uses a 3-year washout (2010-2012); late-year diagnoses (Oct-Dec) often start pump therapy in Y+1 (2025 Y+1 is right-censored null; pct_*_y1 uses observed_y1 denominator). Year 2022 (n = 754) likely includes children newly entering Czech public health insurance that year, but NDR records neither reason nor nationality so this cannot be verified from register data; never present 2022 as a pure jump in new diagnoses."
     );
   }
 
+  if (dataset === "t1d-ndr-onset-adoption") {
+    caveats.push(
+      "BY AGE: the first year with a pump or sensor for younger and older children, all years together, is in t1d-ndr-onset-by-age."
+    );
+  }
   if (dataset === "t1d-ndr-onset-by-age" || dataset === "t1d-ndr-onset-rates-by-age-sex") {
     caveats.push(
       "WASHOUT, DENOMINATOR & GDM SCOPE: Uses a 5-year washout (2010-2014) over 2015-2024; rates per 100,000 in t1d-ndr-onset-rates-by-age-sex divide annual counts by CZSO OBY02D July 1 mid-year Czech population for the exact year, 5-year age band, and sex (proxy incidence by therapy, not a lab-confirmed T1D registry). In women aged 20-39, new_patients_y0 is heavily inflated by transient gestational diabetes; use persistent_y0_y1 for chronic insulin-only onset."
@@ -270,7 +312,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-ndr-age-sex-tech" || dataset === "t1d-ndr-pediatric-age-bands") {
     caveats.push(
-      "AGE/TECH BOUNDARIES: Annual prevalence snapshots cannot be summed across years; pct_cgm + pct_fgm can exceed 100% when patients switch sensors within a year. Ages 40+ and especially 60+ contain heavy insulin-treated T2D contamination."
+      "AGE/TECH BOUNDARIES: Covers people treated with insulin only, a register proxy for type 1 diabetes, not everyone with diabetes. Annual prevalence snapshots cannot be summed across years; pct_cgm + pct_fgm can exceed 100% when patients switch sensors within a year. Ages 40+ and especially 60+ contain heavy insulin-treated T2D contamination."
     );
   }
 
@@ -294,7 +336,7 @@ export function buildClinicalCaveats(
 
   if (dataset === "t1d-procedures-by-specialty") {
     caveats.push(
-      "SPECIALTY PROCEDURES SCOPE: max_unique_patients_single_code is only a lower bound on total specialty patients; specialty code 302 is pediatric neurology (not pediatric diabetology)."
+      "SPECIALTY PROCEDURES SCOPE: max_unique_patients_single_code counts people with the most frequent procedure of the specialty, not all its patients. For how many people a specialty saw use t1d-patients-by-specialty. The two sets count differently (laboratories and eye care come out higher here), so do not mix them; specialty code 302 is pediatric neurology (not pediatric diabetology)."
     );
   }
 
@@ -318,7 +360,7 @@ export function buildClinicalCaveats(
 
   if (dataset.startsWith("t1d-ndr-trends")) {
     caveats.push(
-      `NDR TRENDS SCOPE: Annual period prevalence (>= 1 reimbursed voucher/year != continuous 365-day wear); 2019 marks a major CGM/FGM reimbursement expansion; with_cgm + with_fgm can exceed with_any_sensor; deaths_in_year is all-cause mortality only. youth_0_19 includes non-insulin coding artifacts (prefer youth_0_19_insulin_only); insulin_only_all includes 60+ T2D (Simpson paradox risk). Strict 2025 all-age T1D estimate is 34,294 vs. ${ADMINISTRATIVE_E10_WORDING}.`
+      `NDR TRENDS SCOPE: Annual period prevalence (>= 1 reimbursed voucher/year != continuous 365-day wear); 2019 marks a major CGM/FGM reimbursement expansion; with_cgm + with_fgm can exceed with_any_sensor; deaths_in_year is all-cause mortality only. youth_0_19 includes non-insulin coding artifacts (prefer youth_0_19_insulin_only); insulin_only_all includes 60+ T2D (Simpson paradox risk). Strict 2025 all-age T1D estimate is 34,294 vs. ${ADMINISTRATIVE_E10_WORDING}, and 53,353 people with E10 seen in adult diabetology in 2025 (t1d-patients-by-specialty). All three are correct answers to different questions, so say which one you use.`
     );
   }
 

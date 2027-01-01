@@ -2,6 +2,7 @@
 // Anthropic tool-design best practices.
 import { METHODOLOGY_TOPICS } from "./mcp-methodology-topics.ts";
 import { BASE_OUTPUT_PROPS, pagedOutput } from "./mcp-output-shapes.ts";
+import { MCP_YEAR_SPLIT_TABLES } from "./mcp-year-split.ts";
 import { DATASET_SCHEMAS } from "./schemas.ts";
 
 export type McpToolAnnotations = {
@@ -105,7 +106,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
   {
     name: "t1d_list_datasets",
     title: "List published Czech T1D open datasets",
-    description: `Discover all ${DATASET_COUNT} published tables in t1d-cz-data with row counts, time ranges, SDC mode, and Parquet URLs, and detect documented Czech public-register data gaps (HbA1c/TIR, waiting times, AID algorithms, prevention funds, drug co-pays, international data). The starting point when it is not clear which table covers a question.`,
+    description: `Discover all ${DATASET_COUNT} published tables in t1d-cz-data with row counts, time ranges, SDC mode, and Parquet URLs, and detect documented Czech public-register data gaps (HbA1c/TIR, waiting times, AID algorithms, prevention funds, drug co-pays, international data). The starting point when it is not clear which table covers a question. It also finds single procedures, medical specialties and complications (matching_rows). Search one topic at a time in Czech or English; it finds tables, not figures.`,
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -149,6 +150,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         do_not_fabricate: { type: "boolean" },
         known_data_gaps: { type: "array", items: { type: "object" } },
         parquet_url_pattern: { type: "string" },
+        matching_rows: { type: "array", items: { type: "object" } },
         total_matched: { type: "integer" },
         datasets: { type: "array", items: { type: "object" } },
       },
@@ -159,7 +161,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "t1d_get_trends",
     title: "Get Czech national T1D sensor & pump trends (NDR)",
     description:
-      "Return annual Czech National Diabetes Register (UZIS NR-18-01) trends for CGM/FGM sensors and insulin pumps, optionally split by sex, plus the strict all-age T1D estimate from therapy history. Cohorts cover children and youth, everyone on insulin only, and all people with diabetes (all_dm). Insulin-only cohorts are a register proxy, not laboratory-confirmed T1D.",
+      "Return annual Czech National Diabetes Register (UZIS NR-18-01) trends for CGM/FGM sensors and insulin pumps, optionally split by sex, plus the strict all-age T1D estimate from therapy history. Cohorts cover children and youth, everyone on insulin only, and all people with diabetes (all_dm). Insulin-only cohorts are a register proxy, not laboratory-confirmed T1D. National figures only. Other questions have their own table in t1d_query_dataset: deaths of people with type 1 diabetes (t1d-ndr-mortality-smr), new cases per year (t1d-ndr-onset-rates-by-age-sex), children by 5-year age (t1d-ndr-pediatric-age-bands), regions (t1d-ndr-by-region).",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -411,7 +413,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         paediatric_only: {
           type: "boolean",
           description:
-            "When true, return only sites with standalone paediatric diabetology specialty (28 nationally, 27 institutional listed here; see CENDA caveat).",
+            "When true, return only sites with standalone paediatric diabetology specialty (28 nationally, 27 institutional listed here; see CENDA caveat). When the area has none, the closest ones are in nearest_paediatric_sites.",
         },
         ...pageParams(50, 20, 1000),
       },
@@ -420,6 +422,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
       portal_url: { type: "string" },
       excluded_natural_person_sites_national: { type: "integer" },
       excluded_natural_person_sites_local: { type: ["integer", "null"] },
+      nearest_paediatric_sites: { type: "array", items: { type: "object" } },
     }),
     annotations: readOnlyAnnotations("Find institutional Czech diabetology clinics"),
   },
@@ -473,7 +476,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
   {
     name: "t1d_query_dataset",
     title: `Query any of the ${DATASET_COUNT} published Czech T1D datasets`,
-    description: `Schema-validated query tool covering all ${DATASET_COUNT} tables in t1d-cz-data (7-insurer spending t1d-devices-by-insurer, DKA hospitalizations t1d-hospitalizations-e10-subcodes, 14-25 transition cohorts, onset age, pediatric age bands, Baqsimi/Fiasp products, CDS networks, specialties). The device catalog has its own tool, t1d_search_vzp_devices.`,
+    description: `Schema-validated query tool covering all ${DATASET_COUNT} tables in t1d-cz-data (7-insurer spending t1d-devices-by-insurer, DKA hospitalizations t1d-hospitalizations-e10-subcodes, 14-25 transition cohorts, onset age, pediatric age bands, Baqsimi/Fiasp products, CDS networks, specialties). The device catalog has its own tool, t1d_search_vzp_devices. Many tables start with the oldest year, so filter by year or sort by it for the current figure. These tables are large and need a year filter: ${[...MCP_YEAR_SPLIT_TABLES].join(", ")}.`,
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -534,7 +537,7 @@ export const MCP_RESOURCES: readonly McpResourceDefinition[] = [
     uri: "t1d://methodology-rules",
     name: "methodology-rules",
     title: "Non-negotiable Czech T1D data interpretation & SDC rules",
-    description: "Cohort boundaries, SDC < 5 disclosure rules, and citation format.",
+    description: "Cohort boundaries, rules for hidden numbers, and citation format.",
     mimeType: "text/plain",
   },
   {

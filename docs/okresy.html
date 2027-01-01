@@ -41,7 +41,7 @@
     <meta name="twitter:title" content="Přehled všech 77 okresů ČR (NDR 2025) · t1d-cz-data" />
     <meta
       name="twitter:description"
-      content="Podíl senzorů CGM, inzulinových pump a diabetologických ambulancí napříč všemi 77 okresy ČR (NDR 2025)."
+      content="Podíl lidí s hrazeným senzorem a pumpou a počet diabetologických ambulancí ve všech 77 okresech ČR (NDR 2025)."
     />
     <meta name="twitter:image" content="https://data.sjednickou.cz/docs/og.png" />
     <meta name="twitter:image:alt" content="t1d-cz-data: Přehled všech 77 okresů ČR (NDR 2025)" />
@@ -171,8 +171,9 @@
       <div class="wrap">
         <h1>Přehled všech 77 okresů ČR (2025)</h1>
         <p class="lead">
-          Vyhledejte svůj okres nebo kraj a porovnejte podíl dětí a dospívajících (0–19 let) se
-          senzory a inzulinovou pumpou i počet registrovaných diabetologických ambulancí v okolí.
+          Vyhledejte svůj okres nebo kraj a porovnejte podíl dětí a dospívajících (0–19 let) s
+          hrazeným senzorem a hrazenou pumpou i počet registrovaných diabetologických ambulancí v
+          okolí.
         </p>
         <p class="meta-strip">
           <span id="meta-date">Data k: 2026-12-17</span> · Přímé stažení:
@@ -367,11 +368,13 @@
                   </th>
                   <th scope="col" class="num" aria-sort="none">
                     <button type="button" class="sort-btn" data-sort="pct_any_sensor">
-                      Podíl senzorů (CGM/FGM)
+                      Hrazený senzor (CGM/FGM)
                     </button>
                   </th>
                   <th scope="col" class="num" aria-sort="none">
-                    <button type="button" class="sort-btn" data-sort="pct_pump">Podíl pump</button>
+                    <button type="button" class="sort-btn" data-sort="pct_pump">
+                      Hrazená pumpa
+                    </button>
                   </th>
                   <th
                     scope="col"
@@ -432,71 +435,21 @@
           <div class="footer-about">
             <p class="footer-brand"><strong>t1d-cz-data</strong> · Sebastian Hozák</p>
             <p>
-              Nezávislá otevřená analýza péče o diabetes 1. typu v ČR bez komerčního sponzorství.
-              Každé číslo lze reprodukovat ze zdrojových sad ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
-            </p>
-            <p class="footer-review-note">
-              Připomínky lékařů a statistiků přijímáme přes
-              <a
-                href="https://github.com/SheVyY/t1d-cz-data/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub Issues&nbsp;↗</a
-              >
-              nebo na <a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a>.
+              Nezávislá otevřená data o péči o diabetes 1. typu v Česku, bez komerčního sponzorství.
+              Každé číslo lze dohledat a přepočítat ze zdrojů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL.
             </p>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Portál</h3>
-            <ul class="footer-col-list" aria-label="Stránky portálu">
-              <li><a href="./">Přehled a grafy</a></li>
-              <li><a href="./pomucky.html">Pomůcky a doplatky</a></li>
-              <li><a href="./okresy.html">Srovnání okresů</a></li>
-              <li><a href="./metodika.html">Metodika a data</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Dokumentace</h3>
-            <ul class="footer-col-list" aria-label="Dokumentace a standardy">
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Metodika (GitHub)&nbsp;↗</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/DATA_CARD.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Datová karta&nbsp;↗</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Právní rámec&nbsp;↗</a
-                >
-              </li>
-              <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
-              <li>
-                <a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a>
-              </li>
-              <li><a href="./mcp.html">Připojení k AI asistentovi</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3 class="footer-col-title">Projekt</h3>
-            <ul class="footer-col-list" aria-label="Citace a související odkazy">
+            <h3 class="footer-col-title">Práce s daty</h3>
+            <ul class="footer-col-list" aria-label="Práce s daty">
               <li>
                 <button type="button" class="footer-cite-btn" data-cite-modal-open>
                   Citovat data
                 </button>
               </li>
+              <li><a href="./mcp.html">Připojit AI asistenta</a></li>
+              <li><a href="./metodika.html#slovnicek">Slovníček pojmů</a></li>
+              <li><a href="./metodika.html#pro-media">Pro média</a></li>
               <li>
                 <a
                   href="https://github.com/SheVyY/t1d-cz-data/blob/main/docs/pro-lekare.md"
@@ -505,13 +458,33 @@
                   >Pro lékaře&nbsp;↗</a
                 >
               </li>
-              <li><a href="./metodika.html#pro-media">Pro média</a></li>
-              <li><a href="./en/districts.html" lang="en" hreflang="en">English version</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Kontakt a pravidla</h3>
+            <ul class="footer-col-list" aria-label="Kontakt a pravidla">
+              <li><a href="mailto:data@sjednickou.cz">data@sjednickou.cz</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Nahlásit chybu&nbsp;↗</a
+                >
+              </li>
+              <li><a href="./metodika.html#soukromi-a-pristupnost">Soukromí a přístupnost</a></li>
+              <li>
+                <a
+                  href="https://github.com/SheVyY/t1d-cz-data/blob/main/LEGAL.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Právní rámec&nbsp;↗</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="footer-legal">
-          <p>Zdroje: ÚZIS ČR, ČSÚ, VZP ČR, SÚKL · Ochrana malých buněk &lt;&nbsp;5 SDC</p>
           <p>
             Data:
             <a
@@ -520,8 +493,9 @@
               rel="noopener noreferrer"
               >CC BY 4.0</a
             >
-            · Kód: MIT · Nenahrazuje lékařskou ani právní radu.
+            · Kód: MIT
           </p>
+          <p>Nenahrazuje lékařskou ani právní radu.</p>
         </div>
       </div>
     </footer>

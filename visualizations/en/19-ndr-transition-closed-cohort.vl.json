@@ -1,10 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Closed transition cohort: same youth aged 14 to 21 (2018–2025)",
+    "text": "Reimbursed sensors and pumps in the same young people from age 14 to 21 (2018–2025)",
     "subtitle": [
       "ÚZIS ČR, NDR (NR-18-01, fixed ITT cohort n = 325: 151 women, 174 men) · CC BY 4.0",
-      "Followed by patient ID without adult-onset dilution · Both panels: 95% Wilson CI"
+      "Followed by patient ID without adult-onset dilution · Both panels: 95% Wilson CI",
+      "Not shown: reasons: a year without reimbursement does not mean the person gave up the device."
     ],
     "anchor": "start"
   },

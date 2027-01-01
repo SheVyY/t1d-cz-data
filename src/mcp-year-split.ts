@@ -8,6 +8,7 @@ export const MCP_YEAR_SPLIT_TABLES: ReadonlySet<string> = new Set([
   "t1d-devices-e10",
   "t1d-devices-quarterly",
   "t1d-devices-by-age",
+  "t1d-ndr-by-region-sex",
 ]);
 
 export type YearSplitHeader = Record<string, unknown> & {

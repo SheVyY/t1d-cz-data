@@ -1,3 +1,4 @@
+import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/server/validators/cf-worker";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -192,36 +193,16 @@ test("t1d_query_dataset queries any published table with schema validation and N
   );
 });
 
-function matchesJsonType(value: unknown, expected: string | readonly string[]): boolean {
-  const allowed = Array.isArray(expected) ? expected : [expected];
-  return allowed.some((t) => {
-    if (t === "null") return value === null;
-    if (t === "array") return Array.isArray(value);
-    if (t === "object") return value !== null && typeof value === "object" && !Array.isArray(value);
-    if (t === "integer") return typeof value === "number" && Number.isInteger(value);
-    return typeof value === t;
-  });
-}
+const validators = new CfWorkerJsonSchemaValidator();
 
 function assertMatchesOutputSchema(toolName: string, structured: Record<string, unknown>): void {
   const tool = MCP_TOOLS.find((t) => t.name === toolName);
   assert.ok(tool, `Unknown tool ${toolName}`);
-  const schema = tool.outputSchema as {
-    required?: string[];
-    properties?: Record<string, { type: string | string[] }>;
-  };
-  for (const req of schema.required ?? []) {
-    assert.ok(req in structured, `${toolName} missing required outputSchema field "${req}"`);
-  }
-  const props = schema.properties ?? {};
-  for (const [key, val] of Object.entries(structured)) {
-    const def = props[key];
-    assert.ok(def, `${toolName} emitted undeclared structuredContent field "${key}"`);
-    assert.ok(
-      matchesJsonType(val, def.type),
-      `${toolName}.${key} failed type check: expected ${JSON.stringify(def.type)}, got ${typeof val}`
-    );
-  }
+  const checked = validators.getValidator(tool.outputSchema)(structured);
+  assert.ok(checked.valid, `${toolName}: ${checked.errorMessage}`);
+  const declared = Object.keys((tool.outputSchema["properties"] ?? {}) as object);
+  const extra = Object.keys(structured).filter((key) => !declared.includes(key));
+  assert.deepEqual(extra, [], `${toolName} sends fields its outputSchema does not declare`);
 }
 
 test("all 8 tools conform strictly to outputSchema and every dataset queries cleanly in t1d_query_dataset", async () => {
@@ -349,5 +330,26 @@ test("all 8 tools conform strictly to outputSchema and every dataset queries cle
       "caveats"
     ] as string[]
   ).join(" ");
-  assert.match(chgCaveats, /original VZP catalog effective date/);
+  assert.match(chgCaveats, /older date of the item itself/);
+});
+
+test("a question about centres gets their real number, not the number of all practices", async () => {
+  const region = await executeMcpTool("t1d_find_clinics", { region: "CZ064" }, diskLoader);
+  assert.match(
+    JSON.stringify(region.structuredContent?.["caveats"]),
+    /Jihomoravský kraj has 2 adult and 1 paediatric/
+  );
+  const nationwide = await executeMcpTool("t1d_find_clinics", {}, diskLoader);
+  const caveats = JSON.stringify(nationwide.structuredContent?.["caveats"]);
+  assert.match(caveats, /ASKED FOR CENTRES/);
+  assert.doesNotMatch(caveats, /Jihomoravský kraj has/);
+});
+
+test("a reimbursement period comes in years too", async () => {
+  const pumps = await executeMcpTool(
+    "t1d_search_vzp_devices",
+    { category: "insulin_pump" },
+    diskLoader
+  );
+  assert.match(JSON.stringify(pumps.structuredContent?.["caveats"]), /48 months = 4 years/);
 });
