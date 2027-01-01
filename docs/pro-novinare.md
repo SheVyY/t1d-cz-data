@@ -14,7 +14,7 @@ Stručný tahák na jednu obrazovku pro články, infografiky a rozhlasové či 
 ## Kde vzít čerstvá čísla a citaci
 
 - **Aktuální přehled bez programování:** [`reports/cz-t1d-overview.md`](../reports/cz-t1d-overview.md), Excel [`data/excel/t1d-cz-prehled.xlsx`](https://raw.githubusercontent.com/SheVyY/t1d-cz-data/main/data/excel/t1d-cz-prehled.xlsx) a hotové grafy ve [`visualizations/svg/`](../visualizations/svg/).
-- **Práce přes AI asistenty bez halucinací:** strojový přehled [`docs/llms.txt`](./llms.txt) s metodickými pravidly a odkazy na zdroje.
+- **Dotazy přes AI asistenta:** [postup připojení](https://data.sjednickou.cz/docs/mcp.html) a strojový přehled [`docs/llms.txt`](./llms.txt) s metodickými pravidly. Asistent se může splést, proto každé číslo před vydáním ověřte v citovaném zdroji.
 - **Veřejná data a datum poslední aktualizace:** přesné datum změny každého primárního zdroje ÚZIS ČR, ČSÚ, VZP ČR a SÚKL je v [`data/processed/provenance.json`](../data/processed/provenance.json).
 - **Krátká citace pod graf nebo do textu (CC BY 4.0):**
   `Zdroj: ÚZIS ČR / ČSÚ / VZP ČR / SÚKL, zpracování t1d-cz-data (data.sjednickou.cz), CC BY 4.0. Registry vidí jen péči hrazenou pojišťovnou, ne výsledky léčby.`

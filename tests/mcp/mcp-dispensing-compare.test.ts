@@ -116,3 +116,49 @@ test("glucagon compares too, and filters that do not fit are explained", async (
     assert.match(result.content[0]!.text, message);
   }
 });
+
+test("an answer limited to a part of the packages says so in the title and the notes", async () => {
+  const filters = { year: 2025, month: 3, insulin_group: "fast_acting", container: "vial" };
+  const result = await call({ group_by: "region", ...filters });
+  assert.match(
+    result.content[0]!.text,
+    /only insulin_group=fast_acting, container=vial, month=3, most/
+  );
+  const answer = result.structuredContent as unknown as Answer & Record<string, unknown>;
+  assert.match(answer.caveats.join("\n"), /PART OF THE PACKAGES ONLY/);
+  for (const [name, value] of Object.entries(filters)) assert.equal(answer[name], value, name);
+  // One month next to "12 months covered" read as a whole year.
+  for (const row of [...answer.rows, answer.nationwide!]) assert.ok(!("months_covered" in row));
+  const whole = await ask({ group_by: "region", year: 2025 });
+  assert.doesNotMatch(whole.caveats.join("\n"), /PART OF THE PACKAGES/);
+});
+
+test("months and years that are not published are named", async () => {
+  const last = Math.max(...published.map((row) => row.year));
+  const december = await call({ group_by: "region", year: last, month: 12 });
+  const finished = published.some((row) => row.year === last && row["month"] === 12);
+  assert.equal(december.isError, finished ? undefined : true);
+  if (!finished) assert.match(december.content[0]!.text, /covers months 1\.\.\d+ only/);
+  const future = await ask({ group_by: "year", year: 2035 });
+  assert.match(future.caveats[0]!, /2035 is NOT PUBLISHED/);
+  // The nasal spray came in 2020: 2018 is a published year, only this form is missing.
+  const nasal = await ask({ kind: "glucagon", group_by: "year", form: "nasal", year: 2018 });
+  assert.match(nasal.caveats[0]!, /2018 has no rows for form=nasal/);
+});
+
+test("the first year of mandatory ePrescriptions is never shown as growth", async () => {
+  const note = /2018 IS INCOMPLETE/;
+  assert.match((await ask({ group_by: "year" })).caveats.join("\n"), note);
+  assert.match((await ask({ year: 2018 })).caveats.join("\n"), note);
+  assert.doesNotMatch((await ask({ year: 2025 })).caveats.join("\n"), note);
+  assert.doesNotMatch((await ask({ group_by: "region" })).caveats.join("\n"), note);
+});
+
+test("the whole country can be named in words, and a trend cites every yearly file", async () => {
+  for (const region of ["Česko", "Czechia", "Česká republika", "CZ"]) {
+    assert.equal((await ask({ group_by: "region", region })).rows.length, 14, region);
+  }
+  const trend = (await ask({ group_by: "year" })) as Answer & { official_sources: unknown[] };
+  const cited = JSON.stringify(trend.official_sources);
+  for (const { year } of trend.rows) assert.match(cited, new RegExp(String(year)));
+});

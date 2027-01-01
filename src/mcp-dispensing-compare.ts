@@ -1,5 +1,6 @@
 // Compares dispensed packages between years or regions in one answer. Without it an assistant called
 // the server up to 16 times to find out where the most insulin was dispensed.
+import { FIRST_ERECEPT_YEAR_NOTE } from "./mcp-clinical-caveats.ts";
 import {
   DISPENSING_TOTALS_TABLE,
   dispensingTotals,
@@ -17,6 +18,7 @@ import {
   type McpDataLoader,
   type McpToolResult,
 } from "./mcp-helpers.ts";
+import { isNationwideQuery } from "./mcp-geo.ts";
 import { answerProof } from "./mcp-provenance.ts";
 import { yearPartPath } from "./mcp-year-split.ts";
 
@@ -65,6 +67,16 @@ async function readTotals(
   return { header: doc, totals: dispensingTotals(rows) };
 }
 
+/**
+ * Names every filter in the title and the notes. Without it one month of one container read as all
+ * insulin of the year.
+ */
+function filterWords(applied: CompareInput["only"]): string {
+  return Object.entries(applied)
+    .map(([column, value]) => `${column}=${value}`)
+    .join(", ");
+}
+
 function joinGroups(parts: readonly DispensingTotal[], months: number | undefined): Compared {
   const { year, region_code, region_name, residents } = parts[0]!;
   const known = parts.flatMap((part) => (part.packages === null ? [] : [part.packages]));
@@ -94,7 +106,7 @@ export async function compareDispensing(
       "group_by='year' works with insulin_group or form, not with month or container. Omit them, or omit group_by and ask for one year."
     );
   }
-  if (by === "region" && input.region !== undefined && input.region.toUpperCase() !== "CZ") {
+  if (by === "region" && input.region !== undefined && !isNationwideQuery(input.region)) {
     return errorResult(
       "group_by='region' returns all 14 regions at once. Omit 'region', or use group_by='year' for one region over time."
     );
@@ -106,18 +118,27 @@ export async function compareDispensing(
   );
   const months = header.monthsByYear ?? {};
   const years = [...new Set(totals.map((t) => t.year))].sort((a, b) => a - b);
+  const month = only["month"];
   const year =
     input.year ?? years.findLast((y) => (months[String(y)] ?? 12) === 12) ?? years.at(-1);
+  const published = input.year === undefined ? undefined : months[String(input.year)];
+  if (by === "region" && typeof month === "number" && published && month > published) {
+    return errorResult(
+      `Month ${month} of ${input.year} is not published (year ${input.year} covers months 1..${published} only). Do NOT extrapolate or invent figures for unpublished months.`
+    );
+  }
+  const applied = Object.fromEntries(Object.entries(only).filter(([, v]) => v !== undefined));
+  const filters = filterWords(applied);
   if (by === "region" && (year === undefined || !years.includes(year))) {
     return errorResult(
-      `No SUKL ${kind} dispensing is published for year ${year ?? "asked"} with these filters. Do NOT extrapolate or invent figures for unpublished years.`
+      `No SUKL ${kind} dispensing rows fit ${[input.year === undefined ? "" : `year=${input.year}`, filters].filter(Boolean).join(", ")}. The combination or the year is not published, which is not a zero. Do NOT extrapolate or invent figures.`
     );
   }
 
   const regions = new Map(totals.map((t) => [t.region_code, t.region_name]));
   const place = resolveRegionOrError(
     regions,
-    input.region ?? "CZ",
+    input.region === undefined || isNationwideQuery(input.region) ? "CZ" : input.region,
     "SUKL region",
     'Use "CZ" ("Czechia") for nationwide totals or a Czech region code or name like "CZ064" ("South Moravia").'
   );
@@ -127,7 +148,8 @@ export async function compareDispensing(
     by === "year" ? t.region_code === place.code : t.year === year
   );
   const all = [...Map.groupBy(wanted, (t) => `${t.year}|${t.region_code}`).values()].map((parts) =>
-    joinGroups(parts, months[String(parts[0]!.year)])
+    // One month is whole even in an unfinished year, and "12 months" next to it would be wrong.
+    joinGroups(parts, month === undefined ? months[String(parts[0]!.year)] : undefined)
   );
   const nationwide = by === "region" ? all.find((row) => row.region_code === "CZ") : undefined;
   const compared = all
@@ -135,11 +157,12 @@ export async function compareDispensing(
     .sort((a, b) => (by === "year" ? a.year - b.year : (b.packages ?? -1) - (a.packages ?? -1)));
   const page = paginate(compared, input.offset, input.limit, "Pass offset=next_offset.", 5000);
   const provisional = compared.some((row) => (row.months_covered ?? 12) < 12);
+  const scope = filters ? `, only ${filters}` : "";
 
   return okResult(
     by === "year"
-      ? `SUKL ${kind} dispensing in ${place.code} (${place.name}) by year.`
-      : `SUKL ${kind} dispensing in ${year} by region, most packages first.`,
+      ? `SUKL ${kind} dispensing in ${place.code} (${place.name}) by year${scope}.`
+      : `SUKL ${kind} dispensing in ${year} by region${scope}, most packages first.`,
     {
       dataset,
       ...(await answerProof(loader, {
@@ -150,7 +173,26 @@ export async function compareDispensing(
       })),
       caveats: [
         ...(by === "year" && input.year !== undefined
-          ? [`All years are listed, not only ${input.year}, because group_by is 'year'.`]
+          ? [
+              years.includes(input.year)
+                ? `All years are listed, not only ${input.year}, because group_by is 'year'.`
+                : published
+                  ? `Year ${input.year} has no rows for ${filters}, which is not a zero. The years with rows are listed.`
+                  : `Year ${input.year} is NOT PUBLISHED. The published years are listed; never extrapolate to ${input.year}.`,
+            ]
+          : []),
+        ...(filters
+          ? [
+              `PART OF THE PACKAGES ONLY: every figure here is limited to ${filters}. Say so with the number and never call it all ${kind} of the year.`,
+            ]
+          : []),
+        ...(compared.some((row) => row.year === 2018) ? [FIRST_ERECEPT_YEAR_NOTE] : []),
+        ...(compared.some(
+          (row) => row.packages !== null && row.packages_per_1000_residents === null
+        )
+          ? [
+              "NO POPULATION YET: where packages_per_1000_residents is null, the number of residents of that year is not published. Use the last complete year to compare regions.",
+            ]
           : []),
         ...(provisional
           ? [
@@ -171,6 +213,7 @@ export async function compareDispensing(
       region: place.code,
       resolved_region_name: place.name,
       ...(by === "region" ? { year } : {}),
+      ...applied,
       provisional,
       ...(nationwide ? { nationwide } : {}),
       ...page.meta,

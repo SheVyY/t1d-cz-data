@@ -120,6 +120,16 @@ export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
       "Annual CZK spending and package counts for Group 05 devices across all 7 Czech insurers (t1d-devices-by-insurer), the same for insulins of all diabetes types without diagnosis (t1d-insulins-by-insurer), and statutory RL flags (approval_flag in vzp-diabetes-devices).",
   },
   {
+    id: "school_support",
+    topic: "Children with diabetes at school: teaching assistants and support",
+    keywords: [],
+    pattern: /\b(?:asistent\w* (?:pedagoga|ve skol\w*)|(?:teaching|school) assistants?)\b/,
+    what_is_missing:
+      "No table says how many children with type 1 diabetes have a teaching assistant or other support at school. Health registers do not record it.",
+    what_is_available_instead:
+      "How many children and young people have type 1 diabetes by age: t1d_get_trends and t1d-ndr-age-bands.",
+  },
+  {
     id: "prevention_funds",
     topic: "Health insurer prevention-fund grants (fondy prevence)",
     keywords: [
@@ -241,7 +251,7 @@ export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
     pattern:
       /\b(?:bezvedomi|nereaguje|krec(?:e|i|ich|emi)|probudit|unconscious|unresponsive|passed out|woken up|wake (?:him|her|them) up|seizures?|zachrank\w*)\b/,
     what_is_missing:
-      "This server holds statistics and cannot help in an emergency. If this is happening now, call 155 or 112 in Czechia first.",
+      "This server holds statistics and cannot help in an emergency. If this is happening now, call 155 or 112 in Czechia, the dispatcher will tell you what to do.",
     what_is_available_instead:
       "Yearly counts of hospital stays for ketoacidosis and diabetic coma via t1d_query_dataset, once nobody is in danger.",
   },

@@ -240,6 +240,11 @@ export function withoutEmpty(row: Record<string, unknown>): Record<string, unkno
   return Object.fromEntries(Object.entries(row).filter(([, v]) => v !== null && v !== ""));
 }
 
+/** Counts ready to quote: an assistant that counts rows by itself often gets it wrong. */
+export function countBy<T>(rows: readonly T[], key: (row: T) => string): Record<string, number> {
+  return Object.fromEntries([...Map.groupBy(rows, key)].map(([name, list]) => [name, list.length]));
+}
+
 export function schemaNote(datasetName: string): string {
   return SCHEMA_BY_NAME.get(datasetName)?.methodologyNoteCs ?? "";
 }

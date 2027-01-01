@@ -21,8 +21,11 @@ export const SERVER_STATUS =
 export const SERVER_PURPOSE =
   "Data lookup only. The figures are register statistics and public reimbursement terms, with help on how to read them. They are not advice on treatment, insulin, doses, pumps or sensors, which belongs to a diabetologist, and they do not rank products, clinics or districts.";
 
-/** An answer names the files it stands on, not the whole archive of older codebooks. */
-const MAX_SOURCES = 5;
+/**
+ * An answer names the files it stands on. The most is the trend of dispensed medicines: one file a
+ * year, the list of medicines and the population. A lower limit left out the newest years.
+ */
+const MAX_SOURCES = 16;
 
 export type SourceFile = {
   sourceId: string;

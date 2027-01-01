@@ -169,7 +169,7 @@ function searchText(
   read: DeviceQuery,
   options: DeviceSearchOptions
 ): DeviceSearch {
-  const { category: wanted, query, activeOnly, activeOnlyExplicit } = options;
+  const { category: wanted, query, activeOnly } = options;
   const notes = [...read.notes];
   const detected = !wanted || wanted === read.category;
   const category = wanted ?? read.category;
@@ -221,7 +221,7 @@ function searchText(
   };
 
   // Signal codes are billed at 0 CZK by design, so the default filter would hide all of them.
-  const active = activeOnly && !(category === "cgm_signal_code" && !activeOnlyExplicit);
+  const active = activeOnly && category !== "cgm_signal_code";
   let matched = find(category, active, false);
   let usedCategory = category;
   if (matched.length === 0 && !wanted && category && words.length > 0) {
