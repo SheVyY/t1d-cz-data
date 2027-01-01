@@ -3,7 +3,9 @@
   "source": "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz",
   "sources": [
     "https://datanzis.uzis.gov.cz/data/NR-04-NRHZS/NR-04-68/Otevrena-data-NR-04-68-zdravotnicke-prostredky-kod-mesic-icp-predpis-icz-vydej.csv.gz",
-    "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
+    "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2026-12.csv",
+    "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2025-11.csv"
   ],
   "note": "Osoboměsíce u diagnózy E10 (ÚZIS NR-04-68): součet pojištěnců za každý měsíc, nikoliv počet lidí za rok. Řádky pod 5 pojištěnci u jednoho kódu v nejsilnějším měsíci nebo pod 3 předepisujícími poskytovateli jsou skryty, včetně doplňkové ochrany.",
   "monthsByYear": {

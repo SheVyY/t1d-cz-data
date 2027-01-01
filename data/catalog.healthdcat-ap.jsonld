@@ -7439,7 +7439,7 @@
         },
         {
           "@language": "cs",
-          "@value": "Osoboměsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště."
+          "@value": "Osoboměsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. Poskytovatel, který už v aktuálním registru není, zůstává v kraji z nejnovějšího archivu registru, kde je uveden. IČO, které není v žádném z nich, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště."
         }
       ],
       "dct:modified": "2027-01-01",
@@ -7519,7 +7519,7 @@
           "dct:title": "Czech VZP PZT Group 05"
         }
       ],
-      "healthdcatap:numberOfRecords": 250,
+      "healthdcatap:numberOfRecords": 248,
       "healthdcatap:minTypicalAge": 0,
       "dpv:hasPersonalData": {
         "@id": "dpv:NonPersonalData",
@@ -7531,6 +7531,12 @@
         },
         {
           "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+        },
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2026-12.csv"
+        },
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2025-11.csv"
         },
         {
           "@id": "https://media.vzpstatic.cz/media/Default/dokumenty/ciselniky/zp/pzt1153p.xlsx"
@@ -7561,11 +7567,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 21633,
+          "dcat:byteSize": 21437,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "d7ea85a56c5fffa36e2aae225e6c28d4493f473847c34ace78aa96a1db2be404"
+            "spdx:checksumValue": "4c544714f13db905b456a03fb231e1a81a4b32614f3ffa4367c61e3855d285fb"
           }
         },
         {
@@ -7577,11 +7583,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 8706,
+          "dcat:byteSize": 9190,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "8a16287b98da7b19f057b549414ae425cdedb97939495edf99757bd474617f1a"
+            "spdx:checksumValue": "16e4e836ce16068d302ab48118e57e30b508344f43bbe66d91a63baaefb3666c"
           }
         },
         {
@@ -7593,11 +7599,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 106247,
+          "dcat:byteSize": 105683,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "0b8e9fee2bda768b08867c347012c6e8a001d8f0a8da2b52482b1feea731712d"
+            "spdx:checksumValue": "2b487b25900038bdc0e2979c0737fea4fa379466993f5905504fddd171838e69"
           }
         }
       ]
@@ -7772,11 +7778,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-site-type.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 22530,
+          "dcat:byteSize": 22824,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "050259bbb25781d7b97963c85377c8beba4244923605c93c7dc1a677e8f3c15b"
+            "spdx:checksumValue": "6b1425f311ce12ebdf9c58a76878a82420a8c428eab2114c816c659fb064712a"
           }
         }
       ]

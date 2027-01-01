@@ -33,6 +33,8 @@ TABLES = [
     ("life", "csu-oby04bcr.csv", "true"),
     ("causes", "csu-oby04pric05.csv", "regexp_matches(PRICSMRTE,'^E1[0-4]$')"),
     ("prov", "uzis-nr-01-06.csv", "true"),
+    ("prov26", "uzis-nr-01-06-2026.csv", "true"),
+    ("prov25", "uzis-nr-01-06-2025.csv", "true"),
 ]
 
 

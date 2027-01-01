@@ -46,7 +46,7 @@ test("Czech pages print brand, heading, address, licence, print date and page la
 test("English pages print English labels and an English date", () => {
   const props = buildPrintChrome({
     lang: "en",
-    title: "VZP Devices, Copays & Annual CGM Cap (2026)",
+    title: "VZP Devices, Copays & Annual CGM Cap (2027)",
     url: "https://data.sjednickou.cz/docs/en/devices.html",
     printedAt: PRINTED_AT,
   });

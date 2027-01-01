@@ -120,8 +120,14 @@ test("every table names each catalogue archive its register family needs", () =>
     sources: Array<{ id: string }>;
   };
   const ids = catalogue.sources.map((s) => s.id);
+  // Older provider registers only place prescribers that have left, so clinic tables do not use them.
+  const register = "uzis-nr-01-06";
+  const withoutOldRegisters = ids.filter((id) => !archiveIds(ids, register).includes(id));
   for (const spec of DATASET_SCHEMAS) {
-    assert.deepEqual(missingArchives(spec.sourceIds, ids), [], `${spec.name}: sourceIds`);
+    const usesOld = spec.name === "t1d-device-prescribing-by-region";
+    const needed = usesOld ? ids : withoutOldRegisters;
+    assert.deepEqual(missingArchives(spec.sourceIds, needed), [], `${spec.name}: sourceIds`);
+    assert.equal(archiveIds(spec.sourceIds, register).length > 0, usesOld, spec.name);
   }
   // A new January archive must make today's lists fail until they name it. The year is far ahead,
   // so the real catalogue does not reach it.

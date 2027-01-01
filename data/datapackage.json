@@ -119,6 +119,14 @@
       "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
     },
     {
+      "title": "ÚZIS NRPZS NR-01-06 (Archiv listopad 2025): Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2025-11.csv"
+    },
+    {
+      "title": "ÚZIS NRPZS NR-01-06 (Archiv prosinec 2026): Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+      "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2026-12.csv"
+    },
+    {
       "title": "ČSÚ DataStat OBY02D: Počet obyvatel podle pohlaví a pětiletých věkových skupin (2000–2025) (Český statistický úřad (ČSÚ), Volný přístup / HVD (data.csu.gov.cz, zák. 106/1999 Sb. § 5b, nařízení EU 2023/138))",
       "path": "https://data.csu.gov.cz/opendata/sady/OBY02D/distribuce/csv"
     },
@@ -7759,14 +7767,14 @@
       "path": "processed/t1d-device-prescribing-by-region.csv",
       "title": "ÚZIS NR-04-68: Preskripce inzulinových pump a CGM u diagnózy E10 podle kraje předepisujícího (od 2025)",
       "title_en": "UZIS NR-04-68: Insulin Pump and CGM Prescribing for ICD-10 E10 by Region of the Prescriber (2025 onwards)",
-      "description": "Osoboměsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. IČO, které v NRPZS není, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
+      "description": "Osoboměsíce, množství a úhrada inzulinových pump, setů a zásobníků, CGM/FGM senzorů a vysílačů u diagnózy E10 podle kraje předepisujícího poskytovatele a věkové skupiny 0-19 / 20+. Kraj předepisujícího se určuje z NRPZS (NR-01-06) přes IČO poskytovatele: poskytovatel se všemi pracovišti v jednom kraji dostane tento kraj; u poskytovatele s pracovišti ve více krajích rozhoduje kraj jeho pracovišť registrovaných pro odbornost předpisu, a pokud ani ty neleží v jednom kraji, řádek dostane region_code multi. Poskytovatel, který už v aktuálním registru není, zůstává v kraji z nejnovějšího archivu registru, kde je uveden. IČO, které není v žádném z nich, dostane unknown. Kraj je kraj předepisujícího, ne kraj bydliště pacienta. Pojištěnci (pocet_UOP) se v ÚZIS NR-04-68 počítají za jeden měsíc, jednoho předepisujícího a jeden kód; součet přes měsíce je proto v osoboměsících a nelze ho převést na počet lidí za rok. Filtr E10: diagnóza dokladu nebo diagnóza položky začíná E10. Rok s provisional = true ještě není úplný; porovnávejte mean_monthly_persons, ne součty. OCHRANA SOUKROMÍ: řádek se zveřejní, jen když má v nejsilnějším měsíci alespoň 5 pojištěnců a stojí nejméně na 3 předepisujících poskytovatelích (různá IČO); jinak se skryjí všechny míry. Doplňková ochrana skrývá další řádky tak, aby skrytou hodnotu nešlo dopočítat z celostátního součtu, který obě tabulky preskripce sdílejí. Žádný soubor neobsahuje IČP, IČZ, IČO ani název pracoviště.",
       "description_en": "Insured person-months, package volumes, and CZK reimbursements for insulin pumps, pump consumables, CGM/FGM sensors, and transmitters billed under ICD-10 E10 by Czech NUTS-3 region of the prescribing provider (mapped via NRPZS ICO) and age group (0-19 vs. 20+) from UZIS CR NR-04-68 (2025 onwards). Region reflects prescriber location rather than patient residence; compare mean_monthly_persons for provisional partial years and note < 5 peak-month patients / < 3 prescribing providers ICO SDC.",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 21633,
-      "rowCount": 250,
-      "hash": "sha256:d7ea85a56c5fffa36e2aae225e6c28d4493f473847c34ace78aa96a1db2be404",
+      "bytes": 21437,
+      "rowCount": 248,
+      "hash": "sha256:4c544714f13db905b456a03fb231e1a81a4b32614f3ffa4367c61e3855d285fb",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -7782,6 +7790,14 @@
         {
           "title": "ÚZIS NRPZS NR-01-06: Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
           "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+        },
+        {
+          "title": "ÚZIS NRPZS NR-01-06 (Archiv prosinec 2026): Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2026-12.csv"
+        },
+        {
+          "title": "ÚZIS NRPZS NR-01-06 (Archiv listopad 2025): Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2025-11.csv"
         },
         {
           "title": "VZP ČR: Úhradový katalog ZP předepisovaných na poukaz (skupina 05) (Všeobecná zdravotní pojišťovna ČR (VZP ČR), Veřejný provozní úhradový katalog (povinný subjekt dle § 2 odst. 1 a § 14c zák. 106/1999 Sb.; úhradová data ze zákonného Seznamu ZP SÚKL dle § 39t zák. 48/1997 Sb. a zák. 288/2025 Sb.))",
@@ -7814,16 +7830,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-device-prescribing-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-device-prescribing-by-region.parquet",
-          "bytes": 8706,
-          "hash": "sha256:8a16287b98da7b19f057b549414ae425cdedb97939495edf99757bd474617f1a"
+          "bytes": 9190,
+          "hash": "sha256:16e4e836ce16068d302ab48118e57e30b508344f43bbe66d91a63baaefb3666c"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-device-prescribing-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-region.json",
-          "bytes": 106247,
-          "hash": "sha256:0b8e9fee2bda768b08867c347012c6e8a001d8f0a8da2b52482b1feea731712d"
+          "bytes": 105683,
+          "hash": "sha256:2b487b25900038bdc0e2979c0737fea4fa379466993f5905504fddd171838e69"
         }
       ],
       "schema": {
@@ -8011,8 +8027,8 @@
           "mediatype": "application/json",
           "path": "processed/t1d-device-prescribing-by-site-type.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-device-prescribing-by-site-type.json",
-          "bytes": 22530,
-          "hash": "sha256:050259bbb25781d7b97963c85377c8beba4244923605c93c7dc1a677e8f3c15b"
+          "bytes": 22824,
+          "hash": "sha256:6b1425f311ce12ebdf9c58a76878a82420a8c428eab2114c816c659fb064712a"
         }
       ],
       "schema": {

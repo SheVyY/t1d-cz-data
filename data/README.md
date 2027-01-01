@@ -22,6 +22,8 @@ Všechny tabulky v této složce jsou předpočítané z veřejných registrů �
 
 [`prevention-funds/2026.json`](./prevention-funds/2026.json) shrnuje příspěvky všech 7 pojišťoven pro lidi s diabetem v roce 2026: na co jsou, do jaké částky, pro jaký věk a do kdy o ně požádat. Každý řádek odkazuje na stránku pojišťovny.
 
+**Jde o podmínky pro rok 2026. Podmínky pro rok 2027 si ověřte přímo u své pojišťovny.** Přehled pro rok 2027 vznikne, až je zveřejní všech 7 pojišťoven.
+
 - **Co v něm je:** jen příspěvky, které pojišťovna výslovně váže na diabetes nebo ho jmenuje v seznamu toho, na co příspěvek jde. Obecné příspěvky pro všechny pojištěnce v něm nejsou.
 - **Nárok není jistý:** pojišťovna platí z fondu prevence, dokud má na daný rok peníze, a nabídku může změnit i během roku. Rozhoduje vždy její stránka.
 - **Není tabulka:** proto ho nepopisuje `datapackage.json`. Kontrolní součet má v `SHA256SUMS` jako ostatní soubory, tvar hlídá schéma v [`src/prevention-funds.ts`](../src/prevention-funds.ts) a test `tests/registers/prevention-funds.test.ts`.

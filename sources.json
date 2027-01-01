@@ -271,6 +271,32 @@
       "t1dFilter": "přesné obory endokrinologie a diabetologie / dětská endokrinologie a diabetologie (bez lékáren, samostatných laboratoří, lázní, psychiatrických nemocnic, LDN a fyzioterapií)"
     },
     {
+      "id": "uzis-nr-01-06-2025",
+      "name": "ÚZIS NRPZS NR-01-06 (Archiv listopad 2025): Místa poskytování zdravotních služeb",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
+      "licenseUrl": "https://data.gov.cz/podmínky-užití/volný-přístup/",
+      "format": "csv",
+      "cadence": "měsíční archiv (listopad 2025)",
+      "fetchPolicy": "immutable",
+      "sha256": "6430b3a969814288431c44dbee45f50452561755287322449ba41c8b03217ec3",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2025-11.csv",
+      "t1dFilter": "jen kraj poskytovatelů, kteří předepsali pumpu nebo CGM a v novějším registru už nejsou"
+    },
+    {
+      "id": "uzis-nr-01-06-2026",
+      "name": "ÚZIS NRPZS NR-01-06 (Archiv prosinec 2026): Místa poskytování zdravotních služeb",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
+      "licenseUrl": "https://data.gov.cz/podmínky-užití/volný-přístup/",
+      "format": "csv",
+      "cadence": "měsíční archiv (prosinec 2026)",
+      "fetchPolicy": "immutable",
+      "sha256": "e13480083557c99add4ec5289dcefd372e5267a343cf466eddcf1143527600c0",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2026-12.csv",
+      "t1dFilter": "jen kraj poskytovatelů, kteří předepsali pumpu nebo CGM a v novějším registru už nejsou"
+    },
+    {
       "id": "csu-oby02d",
       "name": "ČSÚ DataStat OBY02D: Počet obyvatel podle pohlaví a pětiletých věkových skupin (2000–2025)",
       "publisher": "Český statistický úřad (ČSÚ)",

@@ -96,6 +96,35 @@ test("loadProviderRegions indexes NRPZS sites per provider and per prescribing s
   }
 });
 
+test("loadProviderRegions keeps a departed provider in its last region and never mixes registers", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "nrpzs-archive-"));
+  const write = async (name: string, rows: string[]) => {
+    const file = path.join(dir, name);
+    await writeFile(file, ['"poskytovatel_ICO","ZZ_kraj_kod","ZZ_obor_pece"', ...rows].join("\n"));
+    return file;
+  };
+  try {
+    const live = await write("live.csv", ['11111111,"CZ010","diabetologie"']);
+    const newer = await write("2026.csv", [
+      '11111111,"CZ064","diabetologie"',
+      '22222222,"CZ032","diabetologie"',
+    ]);
+    const older = await write("2025.csv", [
+      '22222222,"CZ041","dětské lékařství"',
+      '33333333,"CZ064","diabetologie"',
+      '33333333,"CZ063","dětské lékařství"',
+    ]);
+    const idx = await loadProviderRegions([live, newer, older]);
+    assert.equal(resolvePrescriberRegion(idx, "11111111", "103"), "CZ010");
+    assert.equal(resolvePrescriberRegion(idx, "22222222", "103"), "CZ032");
+    assert.equal(idx.bySpecialty.has("22222222|301"), false);
+    assert.equal(resolvePrescriberRegion(idx, "33333333", "301"), "CZ063");
+    assert.equal(resolvePrescriberRegion(idx, "44444444", "103"), "unknown");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test("ČDS centre codelist: 20 adult + 6 paediatric centres, dated, matched to 21 provider IČOs", () => {
   assert.equal(CDS_CENTRES.length, 26);
   assert.equal(CDS_CENTRES.filter((c) => c.group === "adult").length, 20);

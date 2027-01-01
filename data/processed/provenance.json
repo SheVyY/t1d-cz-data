@@ -228,22 +228,22 @@
       "2026": 6
     },
     "uzisPrescribingDeviceRowsByRegion": {
-      "CZ010": 44728,
+      "CZ010": 44745,
       "CZ020": 9442,
       "CZ031": 8698,
-      "CZ032": 9683,
-      "CZ041": 4693,
+      "CZ032": 9686,
+      "CZ041": 4894,
       "CZ042": 9502,
       "CZ051": 5965,
       "CZ052": 12104,
       "CZ053": 7119,
       "CZ063": 6445,
-      "CZ064": 17397,
+      "CZ064": 17663,
       "CZ071": 11766,
       "CZ072": 7489,
       "CZ080": 21977,
       "multi": 4877,
-      "unknown": 646
+      "unknown": 159
     },
     "uzisPrescribingSuppressedCells": {
       "primary": 58,
@@ -532,6 +532,34 @@
       "lastModified": "Fri, 01 Jan 2027 06:06:20 GMT",
       "etag": "\"1b14138-663fbf05707df\"",
       "fetchedAt": "2027-01-01T19:32:58.433Z"
+    },
+    "uzis-nr-01-06-2025": {
+      "sourceId": "uzis-nr-01-06-2025",
+      "name": "ÚZIS NRPZS NR-01-06 (Archiv listopad 2025): Místa poskytování zdravotních služeb",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
+      "filename": "uzis-nr-01-06-2025.csv",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2025-11.csv",
+      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2025-11.csv",
+      "bytes": 27905935,
+      "sha256": "6430b3a969814288431c44dbee45f50452561755287322449ba41c8b03217ec3",
+      "lastModified": "Mon, 03 Nov 2025 06:46:11 GMT",
+      "etag": "\"1a9cf8f-642ab122a91a0\"",
+      "fetchedAt": "2027-01-01T20:45:37.271Z"
+    },
+    "uzis-nr-01-06-2026": {
+      "sourceId": "uzis-nr-01-06-2026",
+      "name": "ÚZIS NRPZS NR-01-06 (Archiv prosinec 2026): Místa poskytování zdravotních služeb",
+      "publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR)",
+      "license": "Volný přístup (data.gov.cz, zák. 106/1999 Sb.)",
+      "filename": "uzis-nr-01-06-2026.csv",
+      "url": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2026-12.csv",
+      "finalUrl": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Archiv/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb-2026-12.csv",
+      "bytes": 28533995,
+      "sha256": "e13480083557c99add4ec5289dcefd372e5267a343cf466eddcf1143527600c0",
+      "lastModified": "Tue, 01 Dec 2026 06:05:59 GMT",
+      "etag": "\"1b364eb-6618c5203aa4d\"",
+      "fetchedAt": "2027-01-01T20:45:40.532Z"
     },
     "csu-oby02d": {
       "sourceId": "csu-oby02d",

@@ -337,7 +337,8 @@ test("3. cross-table national sum reconciliation holds for NR-04-68, NR-04-46, a
     if (rSup === 0 && sSup === 0) exactPresc += 1;
     else if (rSup === 0 || sSup === 0) boundedPresc += 1;
   }
-  assert.ok(exactPresc >= 1 && boundedPresc >= 10);
+  // Which groups have no hidden row changes with the data, so only the number of compared groups is fixed.
+  assert.ok(exactPresc + boundedPresc >= 12, `${exactPresc} exact + ${boundedPresc} bounded`);
 
   // 3B. NR-04-46: 77-district package totals vs national_out_of_district_prescribing_pct.
   const commMap = groupBy(comm.rows, (r) => `${r.year}|${r.category}`);
