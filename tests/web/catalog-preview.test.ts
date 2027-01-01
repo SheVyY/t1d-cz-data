@@ -147,24 +147,23 @@ test("buildTableCitations hydrates APA 7 and BibTeX dynamically from provenance 
   const cs = buildTableCitations(DISTRICT_ENTRY, {
     isEn: false,
     snapshotDate: "2027-04-15",
-    version: "1.2.0",
     accessDate,
   });
   assert.ok(cs.apa.includes("Hozák, S. (2027)."));
-  assert.ok(cs.apa.includes("verze 1.2.0, stav dat 2027-04-15"));
+  assert.ok(cs.apa.includes("stav dat 2027-04-15"));
   assert.ok(cs.apa.includes("uzis-nr-18-01"));
   assert.equal(extractHttpsUrl(cs.apa).pathname, "/data/processed/t1d-ndr-by-district.csv");
   assert.ok(cs.bibtex.startsWith("@dataset{hozak_t1d_ndr_by_district_2027,"));
   assert.ok(cs.bibtex.includes("date      = {2027-04-15}"));
-  assert.ok(cs.bibtex.includes("version   = {1.2.0}"));
+  assert.doesNotMatch(cs.apa + cs.bibtex, /verze|version/i);
   assert.ok(cs.bibtex.includes("urldate   = {2027-04-20}"));
   assert.equal(extractHttpsUrl(cs.bibtex).pathname, "/data/processed/t1d-ndr-by-district.csv");
 
   const en = buildTableCitations(
     { ...DISTRICT_ENTRY, titleEn: "District {Adoption} Test", sourceIds: [] },
-    { isEn: true, snapshotDate: null, version: null, accessDate }
+    { isEn: true, snapshotDate: null, accessDate }
   );
-  assert.ok(en.apa.includes("Version 1.0.0, snapshot 2027-04-20"));
+  assert.ok(en.apa.includes("data snapshot 2027-04-20"));
   assert.ok(en.apa.includes("[Data set]. Retrieved"));
   assert.ok(en.bibtex.includes("title     = {t1d-cz-data: District Adoption Test}"));
   assert.ok(!en.bibtex.includes("{{Adoption}}"), "BibTeX must strip stray braces from titles");

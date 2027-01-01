@@ -10,7 +10,6 @@ import {
   type McpDataLoader,
 } from "./mcp-helpers.ts";
 import { whoIsCounted } from "./mcp-who-counted.ts";
-import { DATA_VERSION } from "./portal-constants.ts";
 
 export const PROVENANCE_FILE = "provenance.json";
 
@@ -89,7 +88,7 @@ export async function answerProof(loader: McpDataLoader, input: ProofInput) {
   const generatedAt = extractDataGeneratedAt(...input.docs);
   const names = [...new Set((files ?? []).map(shortName))];
   const cite = (processedBy: string, dataOf: string): string =>
-    `${names.length > 0 ? `${names.join(", ")}. ${processedBy} ` : ""}t1d-cz-data (${DATA_VERSION}${generatedAt ? `, ${dataOf} ${generatedAt.slice(0, 10)}` : ""}), ${MCP_LICENSE}. ${sourceUrl}`;
+    `${names.length > 0 ? `${names.join(", ")}. ${processedBy} ` : ""}t1d-cz-data${generatedAt ? ` (${dataOf} ${generatedAt.slice(0, 10)})` : ""}, ${MCP_LICENSE}. ${sourceUrl}`;
   return {
     license: MCP_LICENSE,
     source_url: sourceUrl,

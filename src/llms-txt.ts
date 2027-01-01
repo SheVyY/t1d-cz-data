@@ -1,12 +1,7 @@
 // Deterministic generator for docs/llms.txt (published at https://data.sjednickou.cz/llms.txt).
 // Driven strictly from summary-metrics.json + strict NDR estimate so AI agents and search crawlers
 // always read verified numbers, exact denominators, and SDC < 5 caveats from a single source of truth.
-import {
-  DATA_CONTACT_EMAIL,
-  DATA_PORTAL_URL,
-  DATA_REPO_URL,
-  DATA_VERSION,
-} from "./portal-constants.ts";
+import { DATA_CONTACT_EMAIL, DATA_PORTAL_URL, DATA_REPO_URL } from "./portal-constants.ts";
 import { ADMINISTRATIVE_E10_WORDING, STRICT_ESTIMATE_RANGE } from "./t1d-estimate.ts";
 
 export type LlmsSummaryInput = {
@@ -142,7 +137,6 @@ export function renderLlmsTxt(
     "  title   = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},",
     `  year    = {${generatedYear}},`,
     `  date    = {${generatedDay}},`,
-    `  version = {${DATA_VERSION}},`,
     `  url     = {${DATA_PORTAL_URL}/},`,
     "  note    = {Derived from official UZIS CR, CZSO, VZP CR, and SUKL open registers; CC BY 4.0}",
     "}",

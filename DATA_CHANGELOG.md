@@ -61,12 +61,12 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 - **Číselník `nzis_age_group` (`codelists.csv`):** kódy neuvedeného věku `70001000` a `70002000` nahrazují kód `99`, který se ve zdrojích nevyskytuje.
 - **Jen popisy:** `deaths_in_year`, `region_code` u tabulek SÚKL, neznámý kraj a okres a další sloupce v `codebook.csv`, CSVW metadatech, DCAT, `datapackage.json`, Parquet a Excelu. Hodnoty ostatních tabulek se nemění.
 
-## [1.0.0] - 2026-12-08: Veřejné vydání 1.0.0 (ženy a muži v NDR)
+## 2026-12-08: Ženy a muži v NDR (příprava verze 1.0.0)
 
 - **Nové tabulky:** `t1d-ndr-trends-by-sex`, `t1d-ndr-by-region-sex` a `t1d-ndr-onset-adoption-by-sex` se sloupcem `sex` (`all`, `male`, `female`). Řádky `all` se shodují s `t1d-ndr-trends`, `t1d-ndr-by-region` a `t1d-ndr-onset-adoption`; tyto tabulky se nemění.
 - **Změněná čísla v `t1d-ndr-pediatric-age-bands`, rok 2023:** `with_pump_and_cgm` a `pct_pump_and_cgm` pro ženy a muže ve věku 0–4 let jsou nově vyplněné, ve věku 10–14 let nově skryté (`null`, `suppression_flag` `partial`). Ostatní roky a sloupce se nemění. Důvod je v `CHANGELOG.md` (Opraveno).
 
-### Původní základ vydání 1.0.0 (2026-11-30: 58,83 mil. řádků ÚZIS + VZP 2021–2026)
+### Původní základ připravované verze 1.0.0 (2026-11-30: 58,83 mil. řádků ÚZIS + VZP 2021–2026)
 
 - **Zpracované datové sady (27 tabulek + doplňkový měsíční přehled změn VZP `vzp-monthly-diff.json`):**
   - `t1d-ndr-trends` a `t1d-ndr-by-region`: 16 ročníků Národního diabetologického registru (`NR-18-01`, 2010–2025, 16,03 mil. paciento-roků), včetně primární dětské kohorty `youth_0_19_insulin_only`.

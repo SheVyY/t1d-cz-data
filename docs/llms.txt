@@ -49,7 +49,6 @@
   title   = {t1d-cz-data: Open Data on Type 1 Diabetes in Czechia (ICD-10 E10)},
   year    = {2026},
   date    = {2026-12-17},
-  version = {1.0.0},
   url     = {https://data.sjednickou.cz/},
   note    = {Derived from official UZIS CR, CZSO, VZP CR, and SUKL open registers; CC BY 4.0}
 }

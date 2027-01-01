@@ -498,8 +498,8 @@ test("rendered SVGs, Excel/SHA256SUMS inventory counts, overview report sections
   );
   assert.ok(
     changelogMd.includes("## [Unreleased]") &&
-      /## \[1\.0\.0\] - \d{4}-\d{2}-\d{2}/.test(changelogMd),
-    "CHANGELOG.md must keep Keep a Changelog [Unreleased] and dated [1.0.0] sections"
+      /## \[1\.0\.0\] - (?:\d{4}-\d{2}-\d{2}|zatím nevydáno)/.test(changelogMd),
+    "CHANGELOG.md must keep Keep a Changelog [Unreleased] and [1.0.0] sections"
   );
 
   // Rendered SVG title/subtitle freshness parity against Vega-Lite specs (catches forgotten pnpm render:charts).

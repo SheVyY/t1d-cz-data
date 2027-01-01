@@ -64,22 +64,23 @@ test("release metadata (package.json, DATA_VERSION, CITATION.cff, .zenodo.json, 
   const cffVersion = cffRaw.match(/^version:\s*"([^"]+)"/m)?.[1];
   const cffDate = cffRaw.match(/^date-released:\s*"(\d{4}-\d{2}-\d{2})"/m)?.[1];
   const zenodo = JSON.parse(zenodoRaw) as { version?: string; publication_date?: string };
-  const changelogDate = changelogRaw.match(/^## \[1\.0\.0\] - (\d{4}-\d{2}-\d{2})/m)?.[1];
+  const changelogHead = changelogRaw.match(/^## \[1\.0\.0\] - (.+)$/m)?.[1];
 
   assert.equal(DATA_VERSION, pkg.version, "DATA_VERSION must match package.json version");
-  assert.equal(cffVersion, pkg.version, "CITATION.cff version must match package.json version");
   assert.equal(zenodo.version, pkg.version, ".zenodo.json version must match package.json version");
-  assert.ok(cffDate, "CITATION.cff must declare date-released");
-  assert.equal(
-    zenodo.publication_date,
-    cffDate,
-    ".zenodo.json publication_date must match CITATION.cff date-released"
-  );
-  assert.equal(
-    changelogDate,
-    cffDate,
-    "CHANGELOG.md [1.0.0] date must match CITATION.cff date-released"
-  );
+
+  const releasing = process.env["GITHUB_REF"]?.startsWith("refs/tags/v") === true;
+  if (!releasing && changelogHead === "zatím nevydáno") {
+    // Nobody can download the version yet, so no file may say that it was released.
+    assert.equal(cffVersion, undefined, "CITATION.cff must not name an unreleased version");
+    assert.equal(cffDate, undefined, "CITATION.cff must not date an unreleased version");
+    assert.equal(zenodo.publication_date, undefined, ".zenodo.json must not date it either");
+  } else {
+    assert.equal(cffVersion, pkg.version, "CITATION.cff version must match package.json version");
+    assert.ok(cffDate, "CITATION.cff must declare date-released");
+    assert.equal(zenodo.publication_date, cffDate, ".zenodo.json date must match CITATION.cff");
+    assert.equal(changelogHead, cffDate, "CHANGELOG.md [1.0.0] date must match CITATION.cff");
+  }
 
   for (const doc of [
     "CONTRIBUTING.md",

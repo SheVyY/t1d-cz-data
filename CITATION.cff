@@ -2,8 +2,6 @@ cff-version: 1.2.0
 message: "If you use these processed Czech type 1 diabetes datasets, documentation, or visualizations (CC BY 4.0; pipeline code MIT) in reporting, research, or a thesis, please cite this repository and the primary UZIS, CZSO, VZP and SUKL sources."
 title: "t1d-cz-data: Otevřená data o diabetu 1. typu v Česku"
 type: dataset
-version: "1.0.0"
-date-released: "2026-12-08"
 authors:
   - family-names: "Hozák"
     given-names: "Sebastian"

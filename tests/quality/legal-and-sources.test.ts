@@ -492,6 +492,14 @@ test("safeReadBoundedText retries transient 5xx/network errors with backoff and 
     /Response exceeded 4 bytes/
   );
   assert.equal(calls, 1);
+
+  // 7. The default cap lets through the largest real page (Decree 134/1998, 5.2 MiB).
+  const large = "x".repeat(6 * 1024 * 1024);
+  const { body: largeBody } = await safeReadBoundedText(url, "*/*", {
+    userAgent: "test-agent",
+    fetchImpl: async () => new Response(large, { status: 200 }),
+  });
+  assert.equal(largeBody.length, large.length);
 });
 
 test("renderVerifyWarningsIssue renders a deterministic Czech checklist and sanitizes upstream text", () => {
