@@ -4,9 +4,9 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 <!-- AUTO:LATEST_SNAPSHOT:START -->
 
-## Aktuální datový snímek (automaticky aktualizováno: 2027-01-01, otisk `b54bc8f7`)
+## Aktuální datový snímek (automaticky aktualizováno: 2027-01-01, otisk `1c7b75ec`)
 
-- **Rozsah dat:** **52 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **143,10 mil. vstupních řádků**, **55 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 20 listů), **35 vektorových SVG grafů** (35 CZ + 35 EN) a **275 souborů** v `data/SHA256SUMS`.
+- **Rozsah dat:** **53 tabulek** (přehled v [`data/CATALOG.md`](./data/CATALOG.md)), **143,10 mil. vstupních řádků**, **56 listů** v kompletním Excelu (`t1d-cz-data.xlsx`, přehled 20 listů), **35 vektorových SVG grafů** (35 CZ + 35 EN) a **280 souborů** v `data/SHA256SUMS`.
 - **Časové pokrytí registrů:** NDR `NR-18-01` 2010–2025, ČSÚ `OBY02D` 2010–2025, NRHOSP `NR-05-01` 1994–2024, 4znakové akutní `NR-04-40` 2010–2025, úhrady 7 pojišťoven `NR-04-30` 2021–2025, pomůcky `NR-04-82` 2024–2026.
 - **Poslední měsíční změna VZP sk. 05:** `v1152 → v1153` (+2 / -3 / ~1) (detail v [`reports/vzp-monthly-diff.md`](./reports/vzp-monthly-diff.md) a [`data/processed/vzp-reimbursement-changelog.csv`](./data/processed/vzp-reimbursement-changelog.csv)).
 
@@ -18,6 +18,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 | Datum      | VZP sk. 05       | Tabulek | Vstupních řádků | Otisk zdrojů | Výstupy                      |
 | ---------- | ---------------- | ------: | --------------: | ------------ | ---------------------------- |
+| 2027-01-01 | v1153 (+2/-3/~1) |      53 |     143,10 mil. | `1c7b75ec`   | 35 grafů, 280 SHA256 souborů |
 | 2027-01-01 | v1153 (+2/-3/~1) |      52 |     143,10 mil. | `b54bc8f7`   | 35 grafů, 275 SHA256 souborů |
 | 2027-01-01 | v1153 (+2/-3/~1) |      52 |     143,10 mil. | `805a3ac4`   | 35 grafů, 275 SHA256 souborů |
 | 2026-12-17 | v1152 (+7/-1/~1) |      52 |     143,10 mil. | `001f5dbe`   | 35 grafů, 275 SHA256 souborů |
@@ -50,6 +51,7 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 ## 2027-01-02: Pracoviště ověřená na vlastním webu
 
 - **Změněná čísla v `t1d-clinics-by-region` a `t1d-clinics-by-district`:** 832 pracovišť místo 815 (824 dospělých místo 807, dětských 28 a smíšených 20 beze změny). Přibylo 17 pracovišť, která filtr podle druhu a názvu vyřazoval, ačkoli diabetologii uvádí jejich web. Zdroj je stejný snímek `NR-01-06`, síť ordinací se nezměnila. Seznam je v `src/clinics-reviewed.ts`, postup v `METHODOLOGY.md`.
+- **Nová tabulka `t1d-clinics-by-municipality`:** počty těchto 832 pracovišť podle obcí. 217 ordinací vedených pod jménem lékaře je v ní jen v počtu (`unlisted_sites`), bez jména a adresy.
 - **Změněná čísla v `t1d-clinics-sites`:** 615 řádků místo 598. Ústřední vojenská nemocnice, Všeobecná fakultní nemocnice a Fakultní nemocnice Hradec Králové mají `lat` a `lon` podle RÚIAN, dřív `null`.
 - **Přepočtené míry:** `clinics_per_1000_ndr` a sloupce s počtem pracovišť v `t1d-district-rates` a `t1d-regional-rates-esp2013`.
 

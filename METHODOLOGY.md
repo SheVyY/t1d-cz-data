@@ -95,7 +95,7 @@ Z měsíčního registru NRPZS (`NR-01-06`) filtrujeme výhradně pracoviště, 
 
 **Doplněná poloha:** registr nemá souřadnice u 3 velkých nemocnic (Ústřední vojenská nemocnice, Všeobecná fakultní nemocnice, Fakultní nemocnice Hradec Králové). Polohu bereme z jejich adresy v RÚIAN (ČÚZK, licence CC BY 4.0). Když ji registr doplní, platí registr.
 
-Platí přesná inkluzivně-exkluzivní identita: `adult_diabetology_sites + paediatric_diabetology_sites - both_diabetology_sites = total_sites`. Kromě krajského přehledu (`t1d-clinics-by-region`) publikujeme i kompletní 77okresní přehled (`t1d-clinics-by-district`, připojitelný 1:1 přes `district_code` na `t1d-ndr-by-district`).
+Platí přesná inkluzivně-exkluzivní identita: `adult_diabetology_sites + paediatric_diabetology_sites - both_diabetology_sites = total_sites`. Kromě krajského přehledu (`t1d-clinics-by-region`) publikujeme i kompletní 77okresní přehled (`t1d-clinics-by-district`, připojitelný 1:1 přes `district_code` na `t1d-ndr-by-district`). Tabulka `t1d-clinics-by-municipality` uvádí počty podle obcí i s ordinacemi vedenými pod jménem lékaře, které jmenovitě nezveřejňujeme. Obec je místo poskytování péče, v Praze městský obvod nebo část.
 
 **Důležitá omezení:**
 

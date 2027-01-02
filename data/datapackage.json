@@ -3,8 +3,8 @@
   "name": "t1d-cz-data",
   "title": "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
   "title_en": "Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR, and SUKL)",
-  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (51 ze 52 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
-  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (51 of the 52 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
+  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (52 ze 53 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (52 of the 53 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
   "version": "1.0.0",
   "created": "2027-01-01T06:06:20.000Z",
   "snapshot_date": "2027-01-01",
@@ -2224,13 +2224,166 @@
       }
     },
     {
+      "name": "t1d-clinics-by-municipality",
+      "type": "table",
+      "path": "processed/t1d-clinics-by-municipality.csv",
+      "title": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí",
+      "title_en": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality",
+      "description": "Počty registrovaných diabetologických pracovišť v každé obci, kde je aspoň jedno. Zahrnuje i ordinace vedené pod jménem lékaře, které v t1d-clinics-sites nejsou: tady jsou jen v počtu, bez jména a adresy. Stejný výběr pracovišť jako t1d-clinics-by-district. Obec je místo poskytování péče (ZZ_obec), v Praze městský obvod nebo část. Názvy obcí se opakují, klíčem je proto okres a název. Konkrétní ordinaci najdete ve veřejném registru na nrpzs.uzis.cz.",
+      "description_en": "Counts of registered diabetology care sites in every municipality that has at least one. Includes practices registered under a physician's own name, which t1d-clinics-sites leaves out: here they appear only as a count, without name or address.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 9443,
+      "rowCount": 268,
+      "hash": "sha256:2a18f1b81ab40a75155074628a8afab89c7f54aa2be5eaa02197def9b785819e",
+      "licenses": [
+        {
+          "name": "cz-volny-pristup",
+          "title": "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+          "path": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ÚZIS NRPZS NR-01-06: Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-clinics-by-municipality.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-municipality.parquet",
+          "bytes": 6606,
+          "hash": "sha256:7e25d29392656f12211c835cd38ca16c05e2bc4981ec04f2a94ebe86064ac140"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-clinics-by-municipality.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.json",
+          "bytes": 71460,
+          "hash": "sha256:729b452274b03e1895a82a113f8d9f5130f82c2f821055a642368fe7a0d57503"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "district_code",
+          "municipality"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "region_code"
+            ],
+            "reference": {
+              "resource": "t1d-clinics-by-region",
+              "fields": [
+                "region_code"
+              ]
+            }
+          },
+          {
+            "fields": [
+              "district_code"
+            ],
+            "reference": {
+              "resource": "t1d-clinics-by-district",
+              "fields": [
+                "district_code"
+              ]
+            }
+          }
+        ],
+        "fields": [
+          {
+            "name": "region_code",
+            "type": "string",
+            "description": "NUTS-3 kód kraje (CZ010–CZ080)",
+            "description_en": "Czech NUTS-3 region code (CZ010 to CZ080; CZ099 = unknown or outside Czechia).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "district_code",
+            "type": "string",
+            "description": "LAU-1 kód okresu (CZ0100–CZ0806)",
+            "description_en": "Czech LAU-1 district code (CZ0100 to CZ0806, 77 districts).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "municipality",
+            "type": "string",
+            "description": "Obec místa poskytování (ZZ_obec)",
+            "description_en": "Municipality of the care site (ZZ_obec); in Prague the city district. Names repeat, so join by district_code and municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "total_sites",
+            "type": "integer",
+            "description": "Celkem registrovaných míst s oborem diabetologie v obci",
+            "description_en": "Total registered care sites offering diabetology in the municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "adult_diabetology_sites",
+            "type": "integer",
+            "description": "Místa s oborem endokrinologie a diabetologie v obci",
+            "description_en": "Registered care sites offering adult endocrinology and diabetology in the municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "paediatric_diabetology_sites",
+            "type": "integer",
+            "description": "Místa s přesným oborem dětská endokrinologie a diabetologie v obci",
+            "description_en": "Registered care sites with standalone pediatric endocrinology and diabetology in the municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "listed_sites",
+            "type": "integer",
+            "description": "Z toho místa, která mají vlastní řádek v t1d-clinics-sites",
+            "description_en": "Of these, care sites with their own row in t1d-clinics-sites.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "unlisted_sites",
+            "type": "integer",
+            "description": "Z toho ordinace vedené pod jménem lékaře, uvedené jen v počtu",
+            "description_en": "Of these, practices registered under a physician's own name, given only as a count.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "t1d-clinics-sites",
       "type": "table",
       "path": "processed/t1d-clinics-sites.csv",
       "title": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
       "title_en": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
-      "description": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 velkým nemocnicím bez GPS v NRPZS je poloha doplněna podle adresy v RÚIAN. Navíc obsahuje pracoviště, která filtr druhu a názvu vyřadí, ale diabetologii uvádí jejich vlastní web (src/clinics-reviewed.ts).",
-      "description_en": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
+      "description": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v součtech za kraj, okres a obec; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 velkým nemocnicím bez GPS v NRPZS je poloha doplněna podle adresy v RÚIAN. Navíc obsahuje pracoviště, která filtr druhu a názvu vyřadí, ale diabetologii uvádí jejich vlastní web (src/clinics-reviewed.ts).",
+      "description_en": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional, district and municipality counts; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -2264,8 +2417,8 @@
           "mediatype": "application/json",
           "path": "processed/t1d-clinics-sites.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-sites.json",
-          "bytes": 307923,
-          "hash": "sha256:266022f1641cb0847ba838b4961570d1327614b06df3cc5174a4601005d68c89"
+          "bytes": 307921,
+          "hash": "sha256:614596ae220d49ec3bc76914d75a4af332dc070c76ea97e2a60975418287ca5f"
         }
       ],
       "schema": {

@@ -144,6 +144,7 @@ export const CLASSIFICATION: Readonly<Record<string, TableClass>> = {
   "vzp-reimbursement-changelog": noPeople("differences between two catalogue editions"),
   "t1d-clinics-by-region": noPeople("counts of care sites from the provider register"),
   "t1d-clinics-by-district": noPeople("counts of care sites from the provider register"),
+  "t1d-clinics-by-municipality": noPeople("counts of care sites from the provider register"),
   "t1d-clinics-sites": noPeople("list of care sites run by legal entities"),
   "t1d-cds-networks-by-region": noPeople("counts of specialised ČDS care sites by region"),
   "t1d-ndr-onset-rates-by-age-sex": own(NDR, {

@@ -76,7 +76,7 @@
         "@type": "DataCatalog",
         "@id": "https://data.sjednickou.cz/docs/metodika.html#catalog",
         "name": "t1d-cz-data: Katalog otevřených dat o diabetu 1. typu v Česku",
-        "description": "Katalog 52 zpracovaných otevřených tabulek o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL, se strojovými katalogy DCAT-AP-CZ, HealthDCAT-AP a Frictionless Data Package.",
+        "description": "Katalog 53 zpracovaných otevřených tabulek o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních registrů ÚZIS ČR, ČSÚ, VZP ČR a SÚKL, se strojovými katalogy DCAT-AP-CZ, HealthDCAT-AP a Frictionless Data Package.",
         "url": "https://data.sjednickou.cz/docs/metodika.html",
         "inLanguage": ["cs", "en"],
         "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -409,6 +409,31 @@
                 "@type": "DataDownload",
                 "encodingFormat": "application/json",
                 "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-district.json"
+              }
+            ]
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-municipality.jsonld",
+            "identifier": "t1d-clinics-by-municipality",
+            "name": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí",
+            "url": "https://data.sjednickou.cz/docs/metodika.html?tabulka=t1d-clinics-by-municipality",
+            "license": "https://data.gov.cz/podmínky-užití/volný-přístup/",
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/vnd.apache.parquet",
+                "contentUrl": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-municipality.parquet"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.json"
               }
             ]
           },
@@ -1553,7 +1578,7 @@
           <button type="button" class="btn-secondary" data-cite-modal-open>Citovat data</button>
         </div>
         <nav class="subpage-jump-nav" aria-label="Sekce stránky metodika">
-          <a href="#katalog-dat">52 tabulek</a>
+          <a href="#katalog-dat">53 tabulek</a>
           <a href="#github-archiv">Archiv GitHub</a>
           <a href="#pravidla">Pravidla čtení</a>
           <a href="#pro-media">Pro média</a>
@@ -1567,16 +1592,16 @@
 
     <main id="main" class="wrap">
       <section id="katalog-dat" class="catalog-section" aria-labelledby="katalog-heading">
-        <h2 id="katalog-heading">Interaktivní katalog všech 52 tabulek</h2>
+        <h2 id="katalog-heading">Interaktivní katalog všech 53 tabulek</h2>
         <p class="section-intro">
-          Vyhledávejte ve všech 52 publikovaných tabulkách z 6 tematických okruhů, zobrazte náhled
+          Vyhledávejte ve všech 53 publikovaných tabulkách z 6 tematických okruhů, zobrazte náhled
           prvních řádků přímo v prohlížeči, otevřete data v Datasette Lite nebo DuckDB a kopírujte
           kód (SQL, Python, R, curl) i citaci APA 7 a BibTeX.
         </p>
         <div
           class="filter-bar catalog-filter-bar"
           role="search"
-          aria-label="Hledat v katalogu 52 tabulek"
+          aria-label="Hledat v katalogu 53 tabulek"
         >
           <label class="sr-only" for="catalog-search">Hledat tabulku podle názvu nebo kódu</label>
           <input
@@ -2309,7 +2334,7 @@
       <section id="pro-analytiky" aria-labelledby="pro-analytiky-heading">
         <h2 id="pro-analytiky-heading">Ke stažení, datové standardy a SQL pro analytiky</h2>
         <p class="section-intro">
-          Všech 52 zpracovaných tabulek (ze 143,10 mil. vstupních řádků) je k dispozici v Excelu,
+          Všech 53 zpracovaných tabulek (ze 143,10 mil. vstupních řádků) je k dispozici v Excelu,
           UTF-8 CSV, JSON a Apache Parquet. Skripty pro
           <a href="../examples/duckdb_queries.sql"><code>DuckDB</code></a
           >, <a href="../examples/analyze_python.py"><code>Python</code></a> a
@@ -2329,7 +2354,7 @@
             Excel přehled (20 listů)
           </a>
           <a class="dl-link" href="../data/excel/t1d-cz-data.xlsx" download>
-            Kompletní Excel (55 listů)
+            Kompletní Excel (56 listů)
           </a>
           <a
             class="dl-link"
@@ -2420,7 +2445,7 @@ ORDER BY age;</code></pre>
                 <div>
                   <strong>Otevřené standardy (Parquet, DCAT)</strong>
                   <p>
-                    52 tabulek v CSV, JSON, Apache Parquet a Excelu (20 / 55 listů), Frictionless
+                    53 tabulek v CSV, JSON, Apache Parquet a Excelu (20 / 56 listů), Frictionless
                     v2, W3C CSVW, NKOD DCAT-AP-CZ a 35 grafů (70 SVG).
                   </p>
                 </div>
@@ -2628,7 +2653,7 @@ ORDER BY age;</code></pre>
 
                   <text x="751" y="248" font-weight="700">Lékaři, novináři a rodiny</text>
                   <text x="751" y="266" fill="#4b5563" font-size="11.5">
-                    Excel (.xlsx): Přehled (20 listů) + Komplet (55 listů)
+                    Excel (.xlsx): Přehled (20 listů) + Komplet (56 listů)
                   </text>
                   <text x="751" y="282" fill="#4b5563" font-size="11.5">
                     Souhrnný přehled + měsíční přehled změn VZP

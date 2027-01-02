@@ -2,6 +2,23 @@
 import { z } from "zod";
 import { pctSchema, safeNonSmallCount, SuppressionFlagSchema } from "./contracts-shared.ts";
 
+const siteCount = z.number().int().nonnegative();
+export const MunicipalityClinicSummarySchema = z
+  .strictObject({
+    region_code: z.string().regex(/^CZ\d{3}$/),
+    district_code: z.string().regex(/^CZ\d{3}[0-9A-Z]$/),
+    municipality: z.string().min(1),
+    total_sites: siteCount.min(1),
+    adult_diabetology_sites: siteCount,
+    paediatric_diabetology_sites: siteCount,
+    listed_sites: siteCount,
+    unlisted_sites: siteCount,
+  })
+  .refine((row) => row.district_code.startsWith(row.region_code), "district is not in the region")
+  .refine((row) => row.listed_sites + row.unlisted_sites === row.total_sites, {
+    message: "listed + unlisted must equal total_sites",
+  });
+
 export const DistrictClinicSummarySchema = z
   .strictObject({
     region_code: z.string().regex(/^CZ\d{3}$/),

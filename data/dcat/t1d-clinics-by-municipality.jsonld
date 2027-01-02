@@ -1,0 +1,128 @@
+{
+  "@context": "https://ofn.gov.cz/dcat-ap-cz-otevřená-data/2026-09-23/datová-sada/kontext.jsonld",
+  "iri": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-municipality.jsonld",
+  "typ": "Datová sada",
+  "název": {
+    "cs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí",
+    "en": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality"
+  },
+  "popis": {
+    "cs": "Počty registrovaných diabetologických pracovišť v každé obci, kde je aspoň jedno. Zahrnuje i ordinace vedené pod jménem lékaře, které v t1d-clinics-sites nejsou: tady jsou jen v počtu, bez jména a adresy. Stejný výběr pracovišť jako t1d-clinics-by-district. Obec je místo poskytování péče (ZZ_obec), v Praze městský obvod nebo část. Názvy obcí se opakují, klíčem je proto okres a název. Konkrétní ordinaci najdete ve veřejném registru na nrpzs.uzis.cz.",
+    "en": "Counts of registered diabetology care sites in every municipality that has at least one. Includes practices registered under a physician's own name, which t1d-clinics-sites leaves out: here they appear only as a count, without name or address. (Open data derived from UZIS CR.)"
+  },
+  "poskytovatel": "https://data.sjednickou.cz/data/publisher.jsonld#agent",
+  "kontaktní_bod": {
+    "typ": "Organizace",
+    "jméno": {
+      "cs": "Sebastian Hozák (t1d-cz-data)",
+      "en": "Sebastian Hozák (t1d-cz-data)"
+    },
+    "e-mail": "mailto:data@sjednickou.cz"
+  },
+  "prvek_rúian": [
+    "https://linked.cuzk.cz/resource/ruian/stat/1"
+  ],
+  "časové_pokrytí": {
+    "typ": "Časový interval",
+    "začátek": "2027-01-01",
+    "konec": "2027-01-01"
+  },
+  "téma": [
+    "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+  ],
+  "koncept_euroVoc": [
+    "http://eurovoc.europa.eu/5720",
+    "http://eurovoc.europa.eu/5894"
+  ],
+  "klíčové_slovo": {
+    "cs": [
+      "diabetes 1. typu",
+      "otevřená data",
+      "ÚZIS",
+      "NRPZS",
+      "diabetologie"
+    ],
+    "en": [
+      "type 1 diabetes",
+      "Czechia",
+      "open health data",
+      "UZIS",
+      "diabetology clinics"
+    ]
+  },
+  "periodicita_aktualizace": "http://publications.europa.eu/resource/authority/frequency/MONTHLY",
+  "dokumentace": "https://github.com/SheVyY/t1d-cz-data/blob/main/METHODOLOGY.md",
+  "vstupní_stránka": "https://data.sjednickou.cz/docs/metodika.html?tabulka=t1d-clinics-by-municipality",
+  "právní_předpis": [
+    "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+  ],
+  "distribuce": [
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-municipality.jsonld#dist-csv",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí (CSV UTF-8)",
+        "en": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality (CSV UTF-8)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.csv",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.csv",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/CSV",
+      "typ_média": "http://www.iana.org/assignments/media-types/text/csv",
+      "schéma": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.csv-metadata.json",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-municipality.jsonld#dist-parquet",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí (Apache Parquet)",
+        "en": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality (Apache Parquet)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-municipality.parquet",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-municipality.parquet",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/PARQUET",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/vnd.apache.parquet",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    },
+    {
+      "iri": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-municipality.jsonld#dist-json",
+      "typ": "Distribuce",
+      "název": {
+        "cs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí (JSON)",
+        "en": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality (JSON)"
+      },
+      "přístupové_url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.json",
+      "soubor_ke_stažení": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.json",
+      "formát": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "typ_média": "http://www.iana.org/assignments/media-types/application/json",
+      "právní_předpis": [
+        "https://www.e-sbirka.cz/eli/cz/sb/1999/106/2025-08-19"
+      ],
+      "podmínky_užití": {
+        "typ": "Specifikace podmínek užití",
+        "autorské_dílo": "https://data.gov.cz/podmínky-užití/neobsahuje-autorská-díla/",
+        "databáze_jako_autorské_dílo": "https://data.gov.cz/podmínky-užití/není-autorskoprávně-chráněnou-databází/",
+        "databáze_chráněná_zvláštními_právy": "https://data.gov.cz/podmínky-užití/není-chráněna-zvláštním-právem-pořizovatele-databáze/",
+        "osobní_údaje": "https://data.gov.cz/podmínky-užití/neobsahuje-osobní-údaje/"
+      }
+    }
+  ]
+}

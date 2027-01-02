@@ -26,7 +26,7 @@ test("every contracted file keeps its header keys, field types and nullability o
     rows += file.rows?.length ?? 0;
     problems.push(...contractProblems(contract, file, read));
   }
-  assert.equal(CONTRACT.length, 27, "the contract covers 27 published files");
+  assert.equal(CONTRACT.length, 28, "the contract covers 28 published files");
   assert.ok(rows >= 10_000, `expected >= 10 000 rows checked, got ${rows}`);
   assert.deepEqual(problems.slice(0, 25), [], `${problems.length} contract problems`);
 });

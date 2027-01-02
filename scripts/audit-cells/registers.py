@@ -74,7 +74,28 @@ def clinics(a, sites):
     for r in a.rows("t1d-clinics-by-region"):
         a.cell("t1d-clinics-by-region", "clinics_per_1000_ndr", r["region_code"], r["clinics_per_1000_ndr"],
                1000 * counts[r["region_code"]]["total_sites"] / latest[r["region_code"]]["patients"])
+    municipality_rows(a, sites, not_clinic)
     site_rows(a, public)
+
+
+def municipality_rows(a, sites, not_clinic):
+    table = "t1d-clinics-by-municipality"
+    counts = collections.defaultdict(collections.Counter)
+    for s in sites.values():
+        kind = clinic_kind(s, a.rules, not_clinic)
+        if kind is None:
+            continue
+        listed = is_institution(s)
+        counts[s["zz_okres_kod"].upper(), s["zz_obec"]].update(
+            total_sites=1, adult_diabetology_sites=kind[0], paediatric_diabetology_sites=kind[1],
+            listed_sites=listed, unlisted_sites=not listed)
+    rows = {(r["district_code"], r["municipality"]): r for r in a.rows(table)}
+    a.same(table, "municipality", "all", set(rows), set(counts))
+    for key, r in rows.items():
+        a.same(table, "region_code", key, r["region_code"], key[0][:5])
+        for f in ("total_sites", "adult_diabetology_sites", "paediatric_diabetology_sites",
+                  "listed_sites", "unlisted_sites"):
+            a.cell(table, f, key, r[f], counts[key][f])
 
 
 def site_rows(a, public):

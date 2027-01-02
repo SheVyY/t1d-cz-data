@@ -514,6 +514,10 @@ const TABLE_KEYWORDS = new Map([
     "pracoviste klinika kliniky clinic clinics ambulance diabetologie lekar lekari okres district deti pediatric",
   ],
   [
+    "t1d-clinics-by-municipality",
+    "pracoviste clinic clinics ambulance ordinace diabetologie lekar obec obce mesto municipality town",
+  ],
+  [
     "t1d-clinics-sites",
     "pracoviste klinika kliniky clinic clinics ambulance diabetologie lekar lekari nemocnice hospital seznam adresy",
   ],

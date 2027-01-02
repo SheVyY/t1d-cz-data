@@ -1,6 +1,11 @@
 // Filters Czech diabetology & paediatric diabetology care sites from UZIS NRPZS (NR-01-06)
-// and aggregates regional, district, and legal-entity site tables, matching exact specialty tokens
+// and aggregates regional, district, municipality and legal-entity site tables, matching exact specialty tokens
 // and excluding non-clinic types (pharmacies, standalone laboratories, spas, psychiatric hospitals, LDN).
+import {
+  countByMunicipality,
+  type MunicipalityClinicSummary,
+  type MunicipalitySite,
+} from "./clinics-municipalities.ts";
 import { normalizeText } from "./classify.ts";
 import { CZ_DISTRICTS, districtName } from "./districts.ts";
 import { regionName } from "./regions.ts";
@@ -255,6 +260,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
   excludedNaturalPersonSites: number;
   byRegion: RegionClinicSummary[];
   byDistrict: DistrictClinicSummary[];
+  byMunicipality: MunicipalityClinicSummary[];
   sites: ClinicSiteRow[];
 }> {
   const seenSites = new Set<string>();
@@ -264,6 +270,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
     Omit<DistrictClinicSummary, "has_registered_paediatric_specialty">
   >();
   const sites: ClinicSiteRow[] = [];
+  const municipalitySites: MunicipalitySite[] = [];
   let totalSites = 0;
   let adultSites = 0;
   let paediatricSites = 0;
@@ -341,16 +348,29 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
       // (`právnická osoba` without personal physician titles in the name, keeping OSVČ and
       // named physician s.r.o. in regional/district aggregates under GDPR data minimization).
       const personType = normalizeText(cellStr(row, h.get("poskytovatel_osoba_typ")));
-      if (personType !== "pravnicka osoba" || hasPersonalPhysicianTitle(name)) {
+      const listed = personType === "pravnicka osoba" && !hasPersonalPhysicianTitle(name);
+      const districtKnown = /^CZ\d{3}[0-9A-Z]$/.test(distCode);
+      const municipality =
+        cellStr(row, h.get("zz_obec") ?? h.get("obec")) || districtName(distCode);
+      if (districtKnown) {
+        municipalitySites.push({
+          regionCode,
+          districtCode: distCode,
+          municipality,
+          adult: check.adult,
+          paediatric: check.paediatric,
+          listed,
+        });
+      }
+      if (!listed) {
         excludedNaturalPersonSites += 1;
         return;
       }
-      if (!/^CZ\d{3}[0-9A-Z]$/.test(distCode)) return;
+      if (!districtKnown) return;
 
       const registered = parseNrpzsGps(cellStr(row, h.get("zz_gps")));
       const { lat, lon } =
         registered.lat === null ? (RUIAN_POSITIONS.get(siteId) ?? registered) : registered;
-      const municipality = cellStr(row, h.get("zz_obec") ?? h.get("obec"));
       const street = formatNrpzsStreet(
         cellStr(row, h.get("zz_ulice")),
         cellStr(row, h.get("zz_cislo_domovni_orientacni"))
@@ -368,7 +388,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
         paediatric: check.paediatric,
         region_code: regionCode,
         district_code: distCode,
-        municipality: municipality || districtName(distCode),
+        municipality,
         street,
         postcode: postcodeRaw || null,
         lat,
@@ -411,6 +431,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
     excludedNaturalPersonSites,
     byRegion,
     byDistrict,
+    byMunicipality: countByMunicipality(municipalitySites),
     sites,
   };
 }

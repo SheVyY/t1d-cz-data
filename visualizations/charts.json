@@ -466,6 +466,11 @@
       "reason": "Pár čísel nebo prostá tabulka: kolik pacientů a hospitalizací připadá na každý typ diabetu."
     },
     {
+      "resource": "t1d-clinics-by-municipality",
+      "status": "planned",
+      "reason": "Patří do stejné mapy pracovišť jako t1d-clinics-sites, obec s ordinacemi bez jména jako bod."
+    },
+    {
       "resource": "t1d-clinics-sites",
       "status": "planned",
       "reason": "Mapa diabetologických pracovišť, aby šlo najít to nejbližší."

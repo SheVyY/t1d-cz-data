@@ -50,6 +50,7 @@ const NON_PATIENT_CATALOG_TABLES = new Set([
   "vzp-reimbursement-changelog",
   "t1d-clinics-by-region",
   "t1d-clinics-by-district",
+  "t1d-clinics-by-municipality",
   "t1d-cds-networks-by-region",
 ]);
 

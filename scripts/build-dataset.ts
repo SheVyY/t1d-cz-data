@@ -24,6 +24,7 @@ import {
   HospE10SubcodeRowSchema,
   HospPregnancyO24RowSchema,
   InsulinProductAgeRowSchema,
+  MunicipalityClinicSummarySchema,
   NdrAgeSexTechRowSchema,
   NdrDistrictRowSchema,
   NdrDevicePersistenceRowSchema,
@@ -133,6 +134,7 @@ async function main() {
   ]);
   assertMinimumRows(clinics.sites.length, 1, "ÚZIS NRPZS NR-01-06 právnické osoby");
   for (const r of clinics.byDistrict) DistrictClinicSummarySchema.parse(r);
+  for (const r of clinics.byMunicipality) MunicipalityClinicSummarySchema.parse(r);
   for (const r of clinics.sites) ClinicSiteRowSchema.parse(r);
   for (const r of cdsNetworks.rows) CdsRegionNetworkRowSchema.parse(r);
   console.log(

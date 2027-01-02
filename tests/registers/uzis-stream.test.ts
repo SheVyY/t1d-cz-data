@@ -270,6 +270,11 @@ test("aggregateUzisClinics handles CRLF, quoted specialties, duplicate site IDs,
     assert.equal(res.bothSites, 1);
     assert.equal(res.sites.length, 1);
     assert.equal(res.sites[0]!.site_id, "101");
+    // The practice without a row in the list still counts in its municipality, without a name.
+    const sum = (key: "total_sites" | "listed_sites" | "unlisted_sites") =>
+      res.byMunicipality.reduce((n, row) => n + row[key], 0);
+    assert.deepEqual([sum("total_sites"), sum("listed_sites"), sum("unlisted_sites")], [2, 1, 1]);
+    assert.ok(res.byMunicipality.every((row) => !("name" in row)));
 
     // Blank ZZ_druh_nazev on an included diabetology site must fail loudly
     const blankTypePath = path.join(dir, "nrpzs-blank-type.csv");
