@@ -37,6 +37,7 @@ export function buildSqliteTableMap(
     "t1d-insulins-products-by-age": insulins.byProductAge,
     "t1d-clinics-by-region": clinics.byRegionEnriched,
     "t1d-clinics-by-district": clinics.byDistrict,
+    "t1d-clinics-by-municipality": clinics.byMunicipality,
     "t1d-clinics-sites": clinics.sites,
     "t1d-ndr-trends": ndr.byYearCohort,
     "t1d-ndr-by-region": ndr.byRegionYearCohort,

@@ -1,0 +1,269 @@
+region_code,district_code,municipality,total_sites,adult_diabetology_sites,paediatric_diabetology_sites,listed_sites,unlisted_sites
+CZ010,CZ0100,Praha 1,15,15,0,13,2
+CZ010,CZ0100,Praha 10,11,11,1,9,2
+CZ010,CZ0100,Praha 11,12,12,0,8,4
+CZ010,CZ0100,Praha 12,2,2,0,1,1
+CZ010,CZ0100,Praha 13,4,4,0,3,1
+CZ010,CZ0100,Praha 14,4,4,0,4,0
+CZ010,CZ0100,Praha 15,2,2,0,2,0
+CZ010,CZ0100,Praha 16,2,2,0,0,2
+CZ010,CZ0100,Praha 17,4,4,0,4,0
+CZ010,CZ0100,Praha 2,13,13,0,10,3
+CZ010,CZ0100,Praha 20,1,1,0,1,0
+CZ010,CZ0100,Praha 22,1,1,0,1,0
+CZ010,CZ0100,Praha 3,7,7,0,7,0
+CZ010,CZ0100,Praha 4,20,20,0,18,2
+CZ010,CZ0100,Praha 5,25,25,1,22,3
+CZ010,CZ0100,Praha 6,12,12,1,10,2
+CZ010,CZ0100,Praha 7,6,6,0,6,0
+CZ010,CZ0100,Praha 8,11,11,1,9,2
+CZ010,CZ0100,Praha 9,10,10,0,9,1
+CZ020,CZ0201,Benešov,5,5,0,4,1
+CZ020,CZ0201,Vlašim,2,2,0,1,1
+CZ020,CZ0201,Votice,1,1,0,1,0
+CZ020,CZ0202,Beroun,3,2,1,3,0
+CZ020,CZ0202,Hořovice,3,3,0,2,1
+CZ020,CZ0203,Braškov,1,1,0,1,0
+CZ020,CZ0203,Kladno,10,10,0,9,1
+CZ020,CZ0203,Slaný,3,3,0,2,1
+CZ020,CZ0204,Český Brod,1,1,0,1,0
+CZ020,CZ0204,Kolín,3,3,0,3,0
+CZ020,CZ0205,Čáslav,2,2,0,2,0
+CZ020,CZ0205,Kutná Hora,2,2,0,2,0
+CZ020,CZ0206,Kralupy nad Vltavou,5,5,0,3,2
+CZ020,CZ0206,Mělník,4,4,0,2,2
+CZ020,CZ0206,Neratovice,3,3,0,0,3
+CZ020,CZ0207,Benátky nad Jizerou,1,1,0,1,0
+CZ020,CZ0207,Mladá Boleslav,7,5,2,5,2
+CZ020,CZ0207,Mnichovo Hradiště,1,1,0,1,0
+CZ020,CZ0208,Městec Králové,2,2,0,1,1
+CZ020,CZ0208,Nymburk,2,2,0,2,0
+CZ020,CZ0208,Poděbrady,2,2,0,1,1
+CZ020,CZ0209,Brandýs nad Labem-Stará Boleslav,4,4,0,4,0
+CZ020,CZ0209,Říčany,4,4,0,3,1
+CZ020,CZ020A,Dolní Břežany,1,1,0,1,0
+CZ020,CZ020A,Hostivice,2,2,0,2,0
+CZ020,CZ020A,Jeneč,1,1,0,0,1
+CZ020,CZ020A,Jesenice,1,1,0,1,0
+CZ020,CZ020A,Jílové u Prahy,1,1,0,1,0
+CZ020,CZ020A,Průhonice,1,1,0,1,0
+CZ020,CZ020A,Řevnice,1,1,0,0,1
+CZ020,CZ020A,Velké Přílepy,1,1,0,1,0
+CZ020,CZ020B,Dobříš,2,2,0,2,0
+CZ020,CZ020B,Nová Ves pod Pleší,1,1,0,1,0
+CZ020,CZ020B,Příbram,3,3,0,3,0
+CZ020,CZ020B,Sedlčany,3,3,0,3,0
+CZ020,CZ020C,Nové Strašecí,2,2,0,2,0
+CZ020,CZ020C,Rakovník,3,3,0,2,1
+CZ031,CZ0311,České Budějovice,11,11,0,6,5
+CZ031,CZ0312,Český Krumlov,2,2,0,2,0
+CZ031,CZ0312,Kaplice,1,1,0,1,0
+CZ031,CZ0313,Dačice,1,1,0,1,0
+CZ031,CZ0313,Jindřichův Hradec,2,2,0,2,0
+CZ031,CZ0313,Studená,1,1,0,1,0
+CZ031,CZ0313,Třeboň,1,1,0,0,1
+CZ031,CZ0314,Milevsko,1,1,0,1,0
+CZ031,CZ0314,Písek,3,3,0,3,0
+CZ031,CZ0315,Prachatice,1,1,0,0,1
+CZ031,CZ0315,Vimperk,1,1,0,1,0
+CZ031,CZ0316,Blatná,1,1,0,1,0
+CZ031,CZ0316,Strakonice,3,3,0,2,1
+CZ031,CZ0316,Vodňany,1,1,0,1,0
+CZ031,CZ0317,Soběslav,1,1,0,1,0
+CZ031,CZ0317,Tábor,4,4,0,3,1
+CZ032,CZ0321,Domažlice,2,2,0,2,0
+CZ032,CZ0321,Horšovský Týn,1,1,0,1,0
+CZ032,CZ0322,Klatovy,2,2,0,2,0
+CZ032,CZ0322,Sušice,1,1,0,1,0
+CZ032,CZ0323,Plzeň,16,16,1,13,3
+CZ032,CZ0324,Blovice,1,1,0,1,0
+CZ032,CZ0324,Dobřany,1,1,0,1,0
+CZ032,CZ0324,Nepomuk,2,2,0,2,0
+CZ032,CZ0324,Přeštice,1,1,0,1,0
+CZ032,CZ0324,Stod,1,1,0,1,0
+CZ032,CZ0325,Horní Bříza,1,1,0,0,1
+CZ032,CZ0325,Kralovice,1,1,0,1,0
+CZ032,CZ0325,Nýřany,1,1,0,1,0
+CZ032,CZ0325,Plasy,3,3,0,1,2
+CZ032,CZ0325,Třemošná,2,2,0,1,1
+CZ032,CZ0326,Mirošov,1,1,0,0,1
+CZ032,CZ0326,Radnice,1,1,0,1,0
+CZ032,CZ0326,Rokycany,2,2,0,1,1
+CZ032,CZ0327,Stříbro,1,1,0,1,0
+CZ041,CZ0411,Cheb,3,3,0,2,1
+CZ041,CZ0411,Mariánské Lázně,2,2,0,1,1
+CZ041,CZ0412,Karlovy Vary,9,9,0,5,4
+CZ041,CZ0412,Ostrov,1,1,0,1,0
+CZ041,CZ0413,Sokolov,5,5,0,4,1
+CZ042,CZ0421,Česká Kamenice,1,1,0,0,1
+CZ042,CZ0421,Děčín,4,4,0,2,2
+CZ042,CZ0421,Rumburk,3,3,0,2,1
+CZ042,CZ0421,Šluknov,1,1,0,0,1
+CZ042,CZ0421,Varnsdorf,1,1,0,0,1
+CZ042,CZ0422,Chomutov,5,5,1,4,1
+CZ042,CZ0422,Kadaň,2,2,0,1,1
+CZ042,CZ0422,Klášterec nad Ohří,1,1,0,0,1
+CZ042,CZ0423,Litoměřice,5,5,0,5,0
+CZ042,CZ0423,Roudnice nad Labem,1,1,0,1,0
+CZ042,CZ0423,Štětí,1,1,0,1,0
+CZ042,CZ0423,Třebušín,1,1,0,0,1
+CZ042,CZ0424,Louny,2,2,0,1,1
+CZ042,CZ0424,Podbořany,2,2,0,2,0
+CZ042,CZ0424,Žatec,2,2,0,1,1
+CZ042,CZ0425,Horní Jiřetín,1,1,0,1,0
+CZ042,CZ0425,Litvínov,2,2,0,2,0
+CZ042,CZ0425,Most,5,5,0,3,2
+CZ042,CZ0426,Bílina,3,3,0,1,2
+CZ042,CZ0426,Duchcov,2,2,0,1,1
+CZ042,CZ0426,Teplice,6,6,0,3,3
+CZ042,CZ0427,Ústí nad Labem,14,14,1,12,2
+CZ051,CZ0511,Česká Lípa,3,2,1,2,1
+CZ051,CZ0511,Doksy,1,1,0,0,1
+CZ051,CZ0511,Krompach,1,1,0,1,0
+CZ051,CZ0512,Jablonec nad Nisou,2,2,1,2,0
+CZ051,CZ0512,Tanvald,1,1,0,1,0
+CZ051,CZ0512,Železný Brod,1,1,0,1,0
+CZ051,CZ0513,Chrastava,1,1,0,1,0
+CZ051,CZ0513,Jablonné v Podještědí,2,2,0,1,1
+CZ051,CZ0513,Liberec,7,7,1,5,2
+CZ051,CZ0514,Jilemnice,2,2,0,2,0
+CZ051,CZ0514,Turnov,2,2,0,1,1
+CZ052,CZ0521,Hradec Králové,10,10,1,9,1
+CZ052,CZ0521,Nový Bydžov,2,2,0,2,0
+CZ052,CZ0522,Hořice,1,1,0,1,0
+CZ052,CZ0522,Jičín,2,2,0,1,1
+CZ052,CZ0522,Nová Paka,1,1,0,0,1
+CZ052,CZ0523,Broumov,1,1,0,1,0
+CZ052,CZ0523,Hronov,1,1,0,1,0
+CZ052,CZ0523,Jaroměř,2,2,0,2,0
+CZ052,CZ0523,Meziměstí,1,1,0,1,0
+CZ052,CZ0523,Náchod,3,2,1,3,0
+CZ052,CZ0523,Police nad Metují,1,1,0,1,0
+CZ052,CZ0524,Dobruška,1,1,0,0,1
+CZ052,CZ0524,Kostelec nad Orlicí,1,1,0,1,0
+CZ052,CZ0524,Opočno,1,1,0,1,0
+CZ052,CZ0524,Rychnov nad Kněžnou,3,3,0,1,2
+CZ052,CZ0524,Týniště nad Orlicí,1,1,0,0,1
+CZ052,CZ0525,Dvůr Králové nad Labem,2,2,0,2,0
+CZ052,CZ0525,Hostinné,1,1,0,0,1
+CZ052,CZ0525,Trutnov,3,3,0,3,0
+CZ052,CZ0525,Úpice,1,1,0,1,0
+CZ052,CZ0525,Vrchlabí,2,2,0,1,1
+CZ053,CZ0531,Heřmanův Městec,1,1,0,1,0
+CZ053,CZ0531,Hlinsko,2,2,0,1,1
+CZ053,CZ0531,Chrudim,4,4,0,3,1
+CZ053,CZ0531,Seč,1,1,0,1,0
+CZ053,CZ0532,Holice,1,1,0,1,0
+CZ053,CZ0532,Pardubice,9,9,0,8,1
+CZ053,CZ0532,Přelouč,2,2,0,2,0
+CZ053,CZ0533,Bystré,1,1,0,0,1
+CZ053,CZ0533,Jevíčko,1,1,0,1,0
+CZ053,CZ0533,Litomyšl,1,1,0,1,0
+CZ053,CZ0533,Moravská Třebová,1,1,0,1,0
+CZ053,CZ0533,Svitavy,2,2,1,1,1
+CZ053,CZ0534,Červená Voda,1,1,0,1,0
+CZ053,CZ0534,Česká Třebová,1,1,0,1,0
+CZ053,CZ0534,Choceň,1,1,0,1,0
+CZ053,CZ0534,Jablonné nad Orlicí,1,1,0,1,0
+CZ053,CZ0534,Lanškroun,1,1,0,0,1
+CZ053,CZ0534,Letohrad,1,1,0,1,0
+CZ053,CZ0534,Ústí nad Orlicí,3,3,0,2,1
+CZ053,CZ0534,Vysoké Mýto,2,2,0,1,1
+CZ053,CZ0534,Žamberk,1,1,0,1,0
+CZ063,CZ0631,Havlíčkův Brod,3,3,0,2,1
+CZ063,CZ0631,Chotěboř,3,3,0,2,1
+CZ063,CZ0631,Ledeč nad Sázavou,2,2,0,0,2
+CZ063,CZ0632,Jihlava,7,7,0,3,4
+CZ063,CZ0632,Telč,1,1,0,1,0
+CZ063,CZ0632,Třešť,1,1,0,0,1
+CZ063,CZ0633,Humpolec,2,2,0,1,1
+CZ063,CZ0633,Kamenice nad Lipou,1,1,0,1,0
+CZ063,CZ0633,Pelhřimov,2,2,0,2,0
+CZ063,CZ0634,Moravské Budějovice,2,2,0,1,1
+CZ063,CZ0634,Náměšť nad Oslavou,1,1,0,0,1
+CZ063,CZ0634,Třebíč,5,5,0,4,1
+CZ063,CZ0635,Nové Město na Moravě,1,1,0,1,0
+CZ063,CZ0635,Velké Meziříčí,2,2,0,2,0
+CZ063,CZ0635,Žďár nad Sázavou,3,3,0,1,2
+CZ064,CZ0641,Blansko,2,1,1,2,0
+CZ064,CZ0641,Boskovice,3,3,1,1,2
+CZ064,CZ0642,Brno,32,32,1,26,6
+CZ064,CZ0643,Ivančice,1,1,0,0,1
+CZ064,CZ0643,Kuřim,2,2,0,2,0
+CZ064,CZ0643,Pohořelice,1,1,0,1,0
+CZ064,CZ0643,Rosice,1,1,0,0,1
+CZ064,CZ0643,Šlapanice,1,1,0,1,0
+CZ064,CZ0643,Tišnov,1,1,0,1,0
+CZ064,CZ0643,Újezd u Brna,1,1,0,0,1
+CZ064,CZ0643,Zastávka,1,1,0,0,1
+CZ064,CZ0643,Židlochovice,1,1,0,0,1
+CZ064,CZ0644,Břeclav,4,4,0,2,2
+CZ064,CZ0644,Hustopeče,2,2,0,2,0
+CZ064,CZ0644,Klobouky u Brna,1,1,0,1,0
+CZ064,CZ0644,Mikulov,2,2,0,1,1
+CZ064,CZ0645,Čejč,1,1,0,0,1
+CZ064,CZ0645,Dubňany,1,1,0,1,0
+CZ064,CZ0645,Hodonín,5,5,0,4,1
+CZ064,CZ0645,Kyjov,2,2,0,1,1
+CZ064,CZ0645,Veselí nad Moravou,2,2,0,1,1
+CZ064,CZ0646,Bučovice,1,0,1,0,1
+CZ064,CZ0646,Slavkov u Brna,1,1,0,0,1
+CZ064,CZ0646,Vyškov,2,2,0,1,1
+CZ064,CZ0647,Hrušovany nad Jevišovkou,1,1,0,0,1
+CZ064,CZ0647,Moravský Krumlov,1,1,0,0,1
+CZ064,CZ0647,Znojmo,4,4,0,1,3
+CZ071,CZ0711,Jeseník,4,4,0,2,2
+CZ071,CZ0712,Bohuňovice,1,1,0,1,0
+CZ071,CZ0712,Litovel,2,2,0,1,1
+CZ071,CZ0712,Olomouc,15,15,1,13,2
+CZ071,CZ0712,Šternberk,2,2,0,1,1
+CZ071,CZ0713,Němčice nad Hanou,1,1,0,0,1
+CZ071,CZ0713,Prostějov,5,5,0,4,1
+CZ071,CZ0714,Hranice,3,3,0,3,0
+CZ071,CZ0714,Kojetín,1,1,0,0,1
+CZ071,CZ0714,Lipník nad Bečvou,1,1,0,1,0
+CZ071,CZ0714,Přerov,5,5,0,4,1
+CZ071,CZ0715,Mohelnice,1,1,0,0,1
+CZ071,CZ0715,Šumperk,3,3,1,2,1
+CZ071,CZ0715,Zábřeh,2,1,1,2,0
+CZ072,CZ0721,Bystřice pod Hostýnem,1,1,0,1,0
+CZ072,CZ0721,Holešov,2,2,0,2,0
+CZ072,CZ0721,Hulín,1,1,0,1,0
+CZ072,CZ0721,Kroměříž,7,7,1,4,3
+CZ072,CZ0722,Bojkovice,1,1,0,0,1
+CZ072,CZ0722,Hluk,1,1,0,1,0
+CZ072,CZ0722,Uherské Hradiště,8,8,1,7,1
+CZ072,CZ0722,Uherský Brod,4,4,0,4,0
+CZ072,CZ0723,Rožnov pod Radhoštěm,2,2,0,0,2
+CZ072,CZ0723,Valašské Meziříčí,2,2,0,1,1
+CZ072,CZ0723,Vsetín,6,6,0,5,1
+CZ072,CZ0724,Brumov-Bylnice,2,2,0,0,2
+CZ072,CZ0724,Napajedla,1,1,0,1,0
+CZ072,CZ0724,Otrokovice,4,4,0,4,0
+CZ072,CZ0724,Slavičín,1,1,0,1,0
+CZ072,CZ0724,Valašské Klobouky,2,2,0,0,2
+CZ072,CZ0724,Zlín,13,13,0,9,4
+CZ080,CZ0801,Bruntál,3,3,0,1,2
+CZ080,CZ0801,Krnov,2,2,0,2,0
+CZ080,CZ0801,Rýmařov,1,1,0,1,0
+CZ080,CZ0801,Vrbno pod Pradědem,1,1,0,0,1
+CZ080,CZ0802,Frýdek-Místek,6,6,0,4,2
+CZ080,CZ0802,Frýdlant nad Ostravicí,2,2,0,1,1
+CZ080,CZ0802,Jablunkov,2,2,0,1,1
+CZ080,CZ0802,Třinec,4,4,0,4,0
+CZ080,CZ0803,Bohumín,2,2,0,2,0
+CZ080,CZ0803,Český Těšín,2,2,0,2,0
+CZ080,CZ0803,Havířov,10,10,0,6,4
+CZ080,CZ0803,Karviná,4,4,0,3,1
+CZ080,CZ0803,Orlová,3,3,0,3,0
+CZ080,CZ0804,Frenštát pod Radhoštěm,1,1,0,1,0
+CZ080,CZ0804,Kopřivnice,2,2,0,2,0
+CZ080,CZ0804,Nový Jičín,3,3,1,2,1
+CZ080,CZ0804,Odry,1,1,0,1,0
+CZ080,CZ0804,Studénka,1,1,0,0,1
+CZ080,CZ0805,Hlučín,5,5,0,3,2
+CZ080,CZ0805,Hrabyně,1,1,0,1,0
+CZ080,CZ0805,Kravaře,1,1,0,0,1
+CZ080,CZ0805,Opava,6,6,1,5,1
+CZ080,CZ0805,Vítkov,1,1,0,0,1
+CZ080,CZ0806,Ostrava,32,32,1,21,11

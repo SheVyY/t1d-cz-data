@@ -244,13 +244,26 @@ export async function exportBuildOutputs(p: BuildExportPayload): Promise<void> {
       clinics.byDistrict
     );
   }
+  if (clinics.byMunicipality.length > 0) {
+    await write(
+      "t1d-clinics-by-municipality",
+      {
+        generatedAt,
+        source: srcUrl("uzis-nr-01-06"),
+        note: "Počty diabetologických pracovišť v obcích, kde je aspoň jedno. Pracoviště vedená pod jménem lékaře (unlisted_sites) jsou jen v počtu, bez jména a adresy. Obec bez řádku nemá v registru žádné pracoviště s oborem diabetologie.",
+        totalSites: clinics.totalSites,
+        unlistedSites: clinics.excludedNaturalPersonSites,
+      },
+      clinics.byMunicipality
+    );
+  }
   if (clinics.sites.length > 0) {
     await write(
       "t1d-clinics-sites",
       {
         generatedAt,
         source: srcUrl("uzis-nr-01-06"),
-        note: "Jednotlivá diabetologická pracoviště právnických osob a nemocnic (poskytovatel_osoba_typ = právnická osoba bez akademických/lékařských titulů a bez mobilních čísel) dle shodného filtru NRPZS jako t1d-clinics-by-region. Soukromé ordinace OSVČ jsou zahrnuty pouze v krajských a okresních součtech; z důvodu možného výskytu jména zakladatele v obchodní firmě s.r.o. (SDEU Schecke) deklaruje DCAT-AP-CZ obsahuje-osobni-udaje dle čl. 6(1)(f) GDPR (viz LEGAL.md).",
+        note: "Jednotlivá diabetologická pracoviště právnických osob a nemocnic (poskytovatel_osoba_typ = právnická osoba bez akademických/lékařských titulů a bez mobilních čísel) dle shodného filtru NRPZS jako t1d-clinics-by-region. Soukromé ordinace OSVČ jsou zahrnuty pouze v součtech za kraj, okres a obec; z důvodu možného výskytu jména zakladatele v obchodní firmě s.r.o. (SDEU Schecke) deklaruje DCAT-AP-CZ obsahuje-osobni-udaje dle čl. 6(1)(f) GDPR (viz LEGAL.md).",
         totalSitesAll: clinics.totalSites,
         publishedLegalEntitySites: clinics.sites.length,
         excludedNaturalPersonSites: clinics.excludedNaturalPersonSites,

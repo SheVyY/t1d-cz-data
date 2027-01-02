@@ -1,15 +1,15 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Diabetologická pracoviště v krajích ČR (stav 1/2027, n = 815)",
+    "text": "Diabetologická pracoviště v krajích ČR (stav 1/2027, n = 832)",
     "subtitle": [
-      "ÚZIS ČR, NRPZS (NR-01-06) · 787 jen dospělých, 20 smíšených, 8 jen dětských · CC BY 4.0",
+      "ÚZIS ČR, NRPZS (NR-01-06) · 804 jen dospělých, 20 smíšených, 8 jen dětských · CC BY 4.0",
       "0 u dětské neznamená chybějící péči (část center je vedena pod pediatrií) · Bez úvazků FTE",
       "Graf neukazuje počet lékařů, kapacitu, čekací doby ani to, kdo bere nové pacienty."
     ],
     "anchor": "start"
   },
-  "description": "Počty registrovaných diabetologických pracovišť ve 14 krajích ČR (stav 1/2027, celkem n = 815 pracovišť po přísném vyloučení praktiků, následné péče, laboratoří a studií: 787 pouze dospělá diabetologie, 20 smíšených a 8 pouze dětská endokrinologie a diabetologie; vpravo u každého kraje je přímý popisek počtu pracovišť s dětskou diabetologií včetně 0 v krajích Vysočina, Jihočeský a Karlovarský).",
+  "description": "Počty registrovaných diabetologických pracovišť ve 14 krajích ČR (stav 1/2027, celkem n = 832 pracovišť po vyloučení praktiků, následné péče, laboratoří a studií, kromě 17 ověřených na jejich webu: 804 pouze dospělá diabetologie, 20 smíšených a 8 pouze dětská endokrinologie a diabetologie; vpravo u každého kraje je přímý popisek počtu pracovišť s dětskou diabetologií včetně 0 v krajích Vysočina, Jihočeský a Karlovarský).",
   "width": "container",
   "height": 370,
   "data": {

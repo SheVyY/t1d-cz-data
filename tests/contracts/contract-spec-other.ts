@@ -235,6 +235,32 @@ export const CONTRACT_OTHER: readonly FileContract[] = [
     requires: [exactly(77, "77 okresů (LAU-1)")],
   },
   {
+    file: "t1d-clinics-by-municipality",
+    header: { totalSites: "integer", unlistedSites: "integer" },
+    fields: {
+      region_code: "string",
+      district_code: "string",
+      municipality: "string",
+      total_sites: "integer",
+      adult_diabetology_sites: "integer",
+      paediatric_diabetology_sites: "integer",
+      listed_sites: "integer",
+      unlisted_sites: "integer",
+    },
+    requires: [
+      {
+        cs: "`listed_sites + unlisted_sites = total_sites` a součty odpovídají `t1d-clinics-sites`",
+        problem: (file, read) => {
+          const sum = (key: string) => rowsOf(file).reduce((n, row) => n + Number(row[key]), 0);
+          const sites = read("t1d-clinics-sites");
+          if (sum("listed_sites") !== sites.publishedLegalEntitySites) return "listed_sites differ";
+          if (sum("unlisted_sites") !== sites.excludedNaturalPersonSites) return "unlisted differ";
+          return sum("total_sites") === sites.totalSitesAll ? null : "total_sites differ";
+        },
+      },
+    ],
+  },
+  {
     file: "t1d-cds-networks-by-region",
     header: {
       generatedAt: "timestamp",

@@ -2,13 +2,13 @@
   "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-18-NDR/NR-18-01/Otevrena-data-NR-18-01-diabetes-mellitus.csv.gz",
   "inventory": {
-    "datasetsCount": 52,
+    "datasetsCount": 53,
     "excelOverviewSheets": 20,
     "excelOverviewKb": 284,
-    "excelFullSheets": 55,
+    "excelFullSheets": 56,
     "chartsCount": 35,
     "svgCount": 70,
-    "sha256FilesCount": 275,
+    "sha256FilesCount": 280,
     "uzisOpenDatasets": 16,
     "uzisRegisters": 5,
     "sourceRowsByCounter": {
@@ -49,7 +49,7 @@
     "youthPatients": 5193,
     "youthSensorPct": 98.63,
     "youthPumpPct": 55.71,
-    "clinicsTotal": 815,
+    "clinicsTotal": 832,
     "clinicsPediatric": 28,
     "insurersTotalBlnCzk": 2.68,
     "dkaLatestCount": 971
@@ -779,8 +779,8 @@
       "excelSheetName": "5.3 Seznam pracovišť",
       "titleCs": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
-      "descriptionEn": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
-      "rowCount": 598,
+      "descriptionEn": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional, district and municipality counts; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
+      "rowCount": 615,
       "timeRange": "aktuální stav",
       "timeRangeEn": "current snapshot",
       "sdcModeCs": "Institucionální (GDPR čl. 6/1f)",
@@ -866,6 +866,21 @@
       "timeRange": "aktuální stav",
       "timeRangeEn": "current snapshot",
       "sdcModeCs": "Součty pracovišť NRPZS + ČDS",
+      "sourceIds": [
+        "uzis-nr-01-06"
+      ]
+    },
+    {
+      "name": "t1d-clinics-by-municipality",
+      "section": "5",
+      "excelSheetName": "5.8 Pracoviště podle obcí",
+      "titleCs": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí",
+      "titleEn": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality",
+      "descriptionEn": "Counts of registered diabetology care sites in every municipality that has at least one. Includes practices registered under a physician's own name, which t1d-clinics-sites leaves out: here they appear only as a count, without name or address.",
+      "rowCount": 268,
+      "timeRange": "aktuální stav",
+      "timeRangeEn": "current snapshot",
+      "sdcModeCs": "Součty pracovišť NRPZS",
       "sourceIds": [
         "uzis-nr-01-06"
       ]

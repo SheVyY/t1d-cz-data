@@ -93,6 +93,7 @@ export type BuildExportPayload = {
     excludedNaturalPersonSites: number;
     byRegionEnriched: TableRow[];
     byDistrict: Array<TableRow & { has_registered_paediatric_specialty: boolean }>;
+    byMunicipality: TableRow[];
     sites: TableRow[];
   };
   ndr: {

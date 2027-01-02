@@ -92,6 +92,18 @@ export const DATASET_COLUMN_EN: Readonly<Record<string, Readonly<Record<string, 
     total_sites:
       "Total unique registered care sites offering adult or pediatric diabetology in the district (NRPZS site count).",
   },
+  "t1d-clinics-by-municipality": {
+    municipality:
+      "Municipality of the care site (ZZ_obec); in Prague the city district. Names repeat, so join by district_code and municipality.",
+    total_sites: "Total registered care sites offering diabetology in the municipality.",
+    adult_diabetology_sites:
+      "Registered care sites offering adult endocrinology and diabetology in the municipality.",
+    paediatric_diabetology_sites:
+      "Registered care sites with standalone pediatric endocrinology and diabetology in the municipality.",
+    listed_sites: "Of these, care sites with their own row in t1d-clinics-sites.",
+    unlisted_sites:
+      "Of these, practices registered under a physician's own name, given only as a count.",
+  },
   "t1d-clinics-sites": {
     name: "Registered care site name from UZIS NRPZS (ZZ_nazev).",
   },

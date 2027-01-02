@@ -62,14 +62,14 @@ const CHART_HEADERS_EN: Record<string, ChartHeaderEn> = {
       "31-year trend of discharged inpatient episodes with primary ICD-10 diagnosis E10 in Czechia (1994–2024): all E10 episodes plus overlapping subsets for emergency admissions and youth aged 0–19. Structural breaks: post-2010 recoding of seniors 60+ to E11, and 2020–2021 COVID-19 + CZ-DRG transition.",
   },
   "05-clinics-by-region.vl.json": {
-    text: "Registered diabetology care sites by Czech region (Jan 2027, n = 815)",
+    text: "Registered diabetology care sites by Czech region (Jan 2027, n = 832)",
     subtitle: [
-      "ÚZIS ČR, NRPZS (NR-01-06) · 787 adult-only, 20 mixed, 8 pediatric-only · CC BY 4.0",
+      "ÚZIS ČR, NRPZS (NR-01-06) · 804 adult-only, 20 mixed, 8 pediatric-only · CC BY 4.0",
       "0 pediatric = none under that specialty (some under general pediatrics) · No FTE data",
       "Not shown: the number of doctors, capacity, waiting times or who takes new patients.",
     ],
     description:
-      "Registered diabetology care sites across all 14 Czech regions (Jan 2027, n = 815 after excluding GPs, long-term care, labs, and trial sites: 787 adult-only, 20 serving both, and 8 pediatric-only), with direct right-hand labels for total pediatric-specialty sites per region.",
+      "Registered diabetology care sites across all 14 Czech regions (Jan 2027, n = 832 after excluding GPs, long-term care, labs, and trial sites, except 17 checked on their own websites: 804 adult-only, 20 serving both, and 8 pediatric-only), with direct right-hand labels for total pediatric-specialty sites per region.",
   },
   "06-transition-14-25.vl.json": {
     text: "Reimbursed sensors and pumps in the move to adult care (ages 14–25, women and men)",

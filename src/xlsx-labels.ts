@@ -322,6 +322,8 @@ export const FIELD_LABELS_CS: Record<string, string> = {
   mean_monthly_persons: "Průměrně lidí za měsíc",
   site_type: "Typ pracoviště",
 
+  listed_sites: "Z toho v seznamu",
+  unlisted_sites: "Z toho bez jména",
   // Czech Diabetes Society networks
   adult_centres: "Centra pro dospělé",
   paediatric_centres: "Dětská centra",

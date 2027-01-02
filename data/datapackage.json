@@ -3,8 +3,8 @@
   "name": "t1d-cz-data",
   "title": "Otevřená data o diabetu 1. typu v Česku (ÚZIS ČR, ČSÚ, VZP ČR a SÚKL)",
   "title_en": "Open Data on Type 1 Diabetes in Czechia (UZIS CR, CZSO, VZP CR, and SUKL)",
-  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (51 ze 52 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
-  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (51 of the 52 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
+  "description": "Reprodukovatelný datový balíček o diabetu 1. typu (MKN-10 E10) v České republice z oficiálních otevřených registrů ÚZIS ČR (NDR, NRHZS, NRHOSP, NRPZS), ČSÚ (OBY02D), VZP ČR (skupina 05) a SÚKL (eRecept, DLP). Bez osobních údajů pacientů (52 ze 53 tabulek bez osobních údajů; t1d-clinics-sites viz LEGAL.md).",
+  "description_en": "Reproducible open data package on type 1 diabetes (ICD-10 E10) in the Czech Republic compiled from official UZIS CR (NDR, NRHZS, NRHOSP, NRPZS), CZSO (OBY02D), VZP CR (Group 05), and SUKL (eRecept, DLP) registers. No patient personal data (52 of the 53 tables contain no personal data; for t1d-clinics-sites see LEGAL.en.md).",
   "version": "1.0.0",
   "created": "2027-01-01T06:06:20.000Z",
   "snapshot_date": "2027-01-01",
@@ -1964,9 +1964,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 686,
+      "bytes": 689,
       "rowCount": 14,
-      "hash": "sha256:930637fd43eced79f11a0f4ce8a02e334b688f08af6ba2a4c467e932fd63c49c",
+      "hash": "sha256:2e785d518c77cd78afa333134bc622e137f125e89b8ddec5ba64edc4a62e3bfa",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -1990,16 +1990,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-clinics-by-region.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet",
-          "bytes": 2470,
-          "hash": "sha256:1d088feeaeb3a1997856ab078372d19d0ca85f436c38aaba45231049bfb71d8b"
+          "bytes": 2468,
+          "hash": "sha256:f6edea412d1ed7998f85ebf421d5a6dbb7060cce7f087a721bcaca6b9f51e49a"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-clinics-by-region.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json",
-          "bytes": 3909,
-          "hash": "sha256:64c4c9a433a455a9b91145a2ded80df241767154e71797f0b79663ee104a000b"
+          "bytes": 3912,
+          "hash": "sha256:d02df4f02871797b338a7bf547af411ee6d74ffe2f8d6f55d6db473d735ef1d3"
         }
       ],
       "schema": {
@@ -2086,7 +2086,7 @@
       "encoding": "utf-8",
       "bytes": 4521,
       "rowCount": 77,
-      "hash": "sha256:abb7f45a5ec3ba2e36d645ea076567610f914b758e6705de26d8388f9a75d9fe",
+      "hash": "sha256:a9ee3fb020d251580dad57036562aee08d3d8b4bca7214ea6eb5eac48b8fc2ac",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -2106,8 +2106,8 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-clinics-by-district.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-district.parquet",
-          "bytes": 4240,
-          "hash": "sha256:40d4a453c32451f8b16f4a7e3b1bd3df4f0aa1db1fe1c06f9452a5098f5e9ce6"
+          "bytes": 4248,
+          "hash": "sha256:9773c686ade4e27fb8cc58fda3d2fb4ffda281ae6092b8bb49f8b386837c97bb"
         },
         {
           "format": "json",
@@ -2115,7 +2115,7 @@
           "path": "processed/t1d-clinics-by-district.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-district.json",
           "bytes": 26932,
-          "hash": "sha256:e5d812e0a9991dc84f54f8b757762fefc03670a15d2d01bc8b642b7128fcb6dc"
+          "hash": "sha256:2a957f26f21c6d55829e34d701ab5e2b38611fc0e10f2ee57ee2f19d940c90b8"
         }
       ],
       "schema": {
@@ -2224,19 +2224,172 @@
       }
     },
     {
+      "name": "t1d-clinics-by-municipality",
+      "type": "table",
+      "path": "processed/t1d-clinics-by-municipality.csv",
+      "title": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí",
+      "title_en": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality",
+      "description": "Počty registrovaných diabetologických pracovišť v každé obci, kde je aspoň jedno. Zahrnuje i ordinace vedené pod jménem lékaře, které v t1d-clinics-sites nejsou: tady jsou jen v počtu, bez jména a adresy. Stejný výběr pracovišť jako t1d-clinics-by-district. Obec je místo poskytování péče (ZZ_obec), v Praze městský obvod nebo část. Názvy obcí se opakují, klíčem je proto okres a název. Konkrétní ordinaci najdete ve veřejném registru na nrpzs.uzis.cz.",
+      "description_en": "Counts of registered diabetology care sites in every municipality that has at least one. Includes practices registered under a physician's own name, which t1d-clinics-sites leaves out: here they appear only as a count, without name or address.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 9443,
+      "rowCount": 268,
+      "hash": "sha256:2a18f1b81ab40a75155074628a8afab89c7f54aa2be5eaa02197def9b785819e",
+      "licenses": [
+        {
+          "name": "cz-volny-pristup",
+          "title": "Volný přístup (primary UZIS/CZSO/VZP facts free of copyright stacking; added schema/classification under CC BY 4.0 in data/LICENSE.md)",
+          "path": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ÚZIS NRPZS NR-01-06: Místa poskytování zdravotních služeb (Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR), Volný přístup (data.gov.cz, zák. 106/1999 Sb.))",
+          "path": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+        }
+      ],
+      "distributions": [
+        {
+          "format": "parquet",
+          "mediatype": "application/vnd.apache.parquet",
+          "path": "parquet/t1d-clinics-by-municipality.parquet",
+          "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-municipality.parquet",
+          "bytes": 6606,
+          "hash": "sha256:7e25d29392656f12211c835cd38ca16c05e2bc4981ec04f2a94ebe86064ac140"
+        },
+        {
+          "format": "json",
+          "mediatype": "application/json",
+          "path": "processed/t1d-clinics-by-municipality.json",
+          "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.json",
+          "bytes": 71460,
+          "hash": "sha256:729b452274b03e1895a82a113f8d9f5130f82c2f821055a642368fe7a0d57503"
+        }
+      ],
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "district_code",
+          "municipality"
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "region_code"
+            ],
+            "reference": {
+              "resource": "t1d-clinics-by-region",
+              "fields": [
+                "region_code"
+              ]
+            }
+          },
+          {
+            "fields": [
+              "district_code"
+            ],
+            "reference": {
+              "resource": "t1d-clinics-by-district",
+              "fields": [
+                "district_code"
+              ]
+            }
+          }
+        ],
+        "fields": [
+          {
+            "name": "region_code",
+            "type": "string",
+            "description": "NUTS-3 kód kraje (CZ010–CZ080)",
+            "description_en": "Czech NUTS-3 region code (CZ010 to CZ080; CZ099 = unknown or outside Czechia).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "district_code",
+            "type": "string",
+            "description": "LAU-1 kód okresu (CZ0100–CZ0806)",
+            "description_en": "Czech LAU-1 district code (CZ0100 to CZ0806, 77 districts).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "municipality",
+            "type": "string",
+            "description": "Obec místa poskytování (ZZ_obec)",
+            "description_en": "Municipality of the care site (ZZ_obec); in Prague the city district. Names repeat, so join by district_code and municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "total_sites",
+            "type": "integer",
+            "description": "Celkem registrovaných míst s oborem diabetologie v obci",
+            "description_en": "Total registered care sites offering diabetology in the municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "adult_diabetology_sites",
+            "type": "integer",
+            "description": "Místa s oborem endokrinologie a diabetologie v obci",
+            "description_en": "Registered care sites offering adult endocrinology and diabetology in the municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "paediatric_diabetology_sites",
+            "type": "integer",
+            "description": "Místa s přesným oborem dětská endokrinologie a diabetologie v obci",
+            "description_en": "Registered care sites with standalone pediatric endocrinology and diabetology in the municipality.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "listed_sites",
+            "type": "integer",
+            "description": "Z toho místa, která mají vlastní řádek v t1d-clinics-sites",
+            "description_en": "Of these, care sites with their own row in t1d-clinics-sites.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "unlisted_sites",
+            "type": "integer",
+            "description": "Z toho ordinace vedené pod jménem lékaře, uvedené jen v počtu",
+            "description_en": "Of these, practices registered under a physician's own name, given only as a count.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "t1d-clinics-sites",
       "type": "table",
       "path": "processed/t1d-clinics-sites.csv",
       "title": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
       "title_en": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
-      "description": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
-      "description_en": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
+      "description": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v součtech za kraj, okres a obec; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 velkým nemocnicím bez GPS v NRPZS je poloha doplněna podle adresy v RÚIAN. Navíc obsahuje pracoviště, která filtr druhu a názvu vyřadí, ale diabetologii uvádí jejich vlastní web (src/clinics-reviewed.ts).",
+      "description_en": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional, district and municipality counts; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 109448,
-      "rowCount": 598,
-      "hash": "sha256:eff089e06509e9618679f748c1dbaae1e99a12e3afbd68b0033bbdecffd39812",
+      "bytes": 112813,
+      "rowCount": 615,
+      "hash": "sha256:cc27cfcff6d4641afecc2f0ec71cd29159d92c324be5f5eb4612cf8732e175f4",
       "licenses": [
         {
           "name": "cz-volny-pristup",
@@ -2256,16 +2409,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-clinics-sites.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-clinics-sites.parquet",
-          "bytes": 44141,
-          "hash": "sha256:35896e3d5df68b2b8b9ec8bae953526436706d750b4dc72d3b3bba3a22d771a1"
+          "bytes": 45775,
+          "hash": "sha256:5d5e3ec945023d0c684900fe1892be7e7e1a3544533f32878df1c01bf6b7fdd7"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-clinics-sites.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-clinics-sites.json",
-          "bytes": 299223,
-          "hash": "sha256:d09e0def1e5fb4880eed396be4f32fca3e47ffed8c83c948be2b8847349fb53e"
+          "bytes": 307921,
+          "hash": "sha256:614596ae220d49ec3bc76914d75a4af332dc070c76ea97e2a60975418287ca5f"
         }
       ],
       "schema": {
@@ -2396,14 +2549,14 @@
           {
             "name": "lat",
             "type": "number",
-            "description": "Zeměpisná šířka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)",
-            "description_en": "WGS-84 latitude from UZIS NRPZS (ZZ_GPS; null for university hospitals lacking GPS coordinates in the source register)."
+            "description": "Zeměpisná šířka WGS-84 z ZZ_GPS; kde registr polohu nemá, podle adresy v RÚIAN",
+            "description_en": "WGS-84 latitude from UZIS NRPZS (ZZ_GPS), or from the RUIAN address register where the source has none."
           },
           {
             "name": "lon",
             "type": "number",
-            "description": "Zeměpisná délka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)",
-            "description_en": "WGS-84 longitude from UZIS NRPZS (ZZ_GPS; null for university hospitals lacking GPS coordinates in the source register)."
+            "description": "Zeměpisná délka WGS-84 z ZZ_GPS; kde registr polohu nemá, podle adresy v RÚIAN",
+            "description_en": "WGS-84 longitude from UZIS NRPZS (ZZ_GPS), or from the RUIAN address register where the source has none."
           },
           {
             "name": "phone",
@@ -6763,9 +6916,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 29970,
+      "bytes": 29969,
       "rowCount": 224,
-      "hash": "sha256:7a2cb421a90bfa5be89ba60cbaae4e9bf63a3446836aceec06be17459d05617f",
+      "hash": "sha256:7295e483a951107b69cf40365917f0d91de4aaee59459d796195ff8d4f2f9df0",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -6797,16 +6950,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-regional-rates-esp2013.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-regional-rates-esp2013.parquet",
-          "bytes": 20720,
-          "hash": "sha256:2dddbff1e34b1aaeb3dfd98b404d17bcc40e14c25b0b529e1f8c89a746f37211"
+          "bytes": 20712,
+          "hash": "sha256:7c97d54b27e9441ec5d0c32da817a55334b67e3057afb59062cfb7ddcbed69ed"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-regional-rates-esp2013.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-regional-rates-esp2013.json",
-          "bytes": 176320,
-          "hash": "sha256:8ea42b8648e1d57db592a1d0a6dbf1245b7eaf97d8cc388a7186aa74e22faeeb"
+          "bytes": 176319,
+          "hash": "sha256:1b7653793e353c3e310d0776ee3defb7f8fc3106016efa0079914137dfef5654"
         }
       ],
       "schema": {
@@ -6979,9 +7132,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 8312,
+      "bytes": 8313,
       "rowCount": 77,
-      "hash": "sha256:307766b9b6c1456ddb71bafaef4cca201c9208d60f0f612d0c96f4bc39e1f62e",
+      "hash": "sha256:31f0243572db130b922c86428beae003d844d3b0923bdd9c2244390c66cab753",
       "licenses": [
         {
           "name": "CC-BY-4.0",
@@ -7009,16 +7162,16 @@
           "mediatype": "application/vnd.apache.parquet",
           "path": "parquet/t1d-district-rates.parquet",
           "url": "https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet",
-          "bytes": 8347,
-          "hash": "sha256:1b1d4eb98c90380fd486b2daae91fac23ce2536a53e7f66b8de87cea949c6642"
+          "bytes": 8362,
+          "hash": "sha256:cbdfd682c1985a7839493d97155b1a0ebb9e7489346a56eed31fc365ef19215e"
         },
         {
           "format": "json",
           "mediatype": "application/json",
           "path": "processed/t1d-district-rates.json",
           "url": "https://data.sjednickou.cz/data/processed/t1d-district-rates.json",
-          "bytes": 41858,
-          "hash": "sha256:5a98e38c47549d69d26ac04d08c5b2d9aa4d06a9383992b4a01322cba307e342"
+          "bytes": 41859,
+          "hash": "sha256:0dc9568805cd28496cfaae0b5bdca432034cc55a9ef24ca8ae827e1c49820e1e"
         }
       ],
       "schema": {

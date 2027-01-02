@@ -1,9 +1,15 @@
 // Filters Czech diabetology & paediatric diabetology care sites from UZIS NRPZS (NR-01-06)
-// and aggregates regional, district, and legal-entity site tables, matching exact specialty tokens
+// and aggregates regional, district, municipality and legal-entity site tables, matching exact specialty tokens
 // and excluding non-clinic types (pharmacies, standalone laboratories, spas, psychiatric hospitals, LDN).
+import {
+  countByMunicipality,
+  type MunicipalityClinicSummary,
+  type MunicipalitySite,
+} from "./clinics-municipalities.ts";
 import { normalizeText } from "./classify.ts";
 import { CZ_DISTRICTS, districtName } from "./districts.ts";
 import { regionName } from "./regions.ts";
+import { REVIEWED_CLINICS, RUIAN_POSITIONS } from "./clinics-reviewed.ts";
 import { streamCsvRows } from "./uzis-stream.ts";
 
 export type ClinicFacilityKind = "hospital" | "polyclinic" | "practice";
@@ -150,12 +156,14 @@ export function formatNrpzsStreet(street: string, houseNumber: string): string |
 /**
  * Classifies one UZIS NRPZS (NR-01-06) site as adult and/or paediatric diabetology.
  * Uses the strict facility-type allowlist + non-clinic name filter (#107) while preserving
- * university hospitals without GPS coordinates and genuine multi-unit diabetology/podiatry sites.
+ * university hospitals and genuine multi-unit diabetology/podiatry sites.
+ * A site in `REVIEWED_CLINICS` skips both filters, never the specialty test.
  */
 export function classifyNrpzsSite(
   fieldOfCare: string,
   facilityName: string,
-  facilityType = ""
+  facilityType = "",
+  siteId = ""
 ): { include: boolean; adult: boolean; paediatric: boolean } {
   const tokens = normalizeText(fieldOfCare)
     .split(/[,;]+/)
@@ -170,6 +178,8 @@ export function classifyNrpzsSite(
   if (!adult && !paediatric) {
     return { include: false, adult: false, paediatric: false };
   }
+
+  if (REVIEWED_CLINICS.has(siteId)) return { include: true, adult, paediatric };
 
   const normalizedType = normalizeText(facilityType);
   if (normalizedType && !ALLOWED_FACILITY_TYPES.has(normalizedType)) {
@@ -250,6 +260,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
   excludedNaturalPersonSites: number;
   byRegion: RegionClinicSummary[];
   byDistrict: DistrictClinicSummary[];
+  byMunicipality: MunicipalityClinicSummary[];
   sites: ClinicSiteRow[];
 }> {
   const seenSites = new Set<string>();
@@ -259,6 +270,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
     Omit<DistrictClinicSummary, "has_registered_paediatric_specialty">
   >();
   const sites: ClinicSiteRow[] = [];
+  const municipalitySites: MunicipalitySite[] = [];
   let totalSites = 0;
   let adultSites = 0;
   let paediatricSites = 0;
@@ -271,7 +283,8 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
       const field = cellStr(row, h.get("zz_obor_pece") ?? h.get("oborpece"));
       const name = cellStr(row, h.get("zz_nazev") ?? h.get("nazevzarizeni"));
       const facilityType = cellStr(row, h.get("zz_druh_nazev") ?? h.get("druhzarizeni"));
-      const check = classifyNrpzsSite(field, name, facilityType);
+      const placeId = cellStr(row, h.get("zz_misto_poskytovani_id") ?? h.get("mistoposkytovaniid"));
+      const check = classifyNrpzsSite(field, name, facilityType, placeId);
       if (!check.include) return;
       if (!facilityType) {
         throw new Error(
@@ -280,7 +293,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
       }
 
       const siteId =
-        cellStr(row, h.get("zz_misto_poskytovani_id") ?? h.get("mistoposkytovaniid")) ||
+        placeId ||
         `${cellStr(row, h.get("zz_kod") ?? h.get("icz"))}|${name}|${cellStr(row, h.get("zz_obec") ?? h.get("obec"))}`;
       if (seenSites.has(siteId)) return;
       seenSites.add(siteId);
@@ -335,14 +348,29 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
       // (`právnická osoba` without personal physician titles in the name, keeping OSVČ and
       // named physician s.r.o. in regional/district aggregates under GDPR data minimization).
       const personType = normalizeText(cellStr(row, h.get("poskytovatel_osoba_typ")));
-      if (personType !== "pravnicka osoba" || hasPersonalPhysicianTitle(name)) {
+      const listed = personType === "pravnicka osoba" && !hasPersonalPhysicianTitle(name);
+      const districtKnown = /^CZ\d{3}[0-9A-Z]$/.test(distCode);
+      const municipality =
+        cellStr(row, h.get("zz_obec") ?? h.get("obec")) || districtName(distCode);
+      if (districtKnown) {
+        municipalitySites.push({
+          regionCode,
+          districtCode: distCode,
+          municipality,
+          adult: check.adult,
+          paediatric: check.paediatric,
+          listed,
+        });
+      }
+      if (!listed) {
         excludedNaturalPersonSites += 1;
         return;
       }
-      if (!/^CZ\d{3}[0-9A-Z]$/.test(distCode)) return;
+      if (!districtKnown) return;
 
-      const { lat, lon } = parseNrpzsGps(cellStr(row, h.get("zz_gps")));
-      const municipality = cellStr(row, h.get("zz_obec") ?? h.get("obec"));
+      const registered = parseNrpzsGps(cellStr(row, h.get("zz_gps")));
+      const { lat, lon } =
+        registered.lat === null ? (RUIAN_POSITIONS.get(siteId) ?? registered) : registered;
       const street = formatNrpzsStreet(
         cellStr(row, h.get("zz_ulice")),
         cellStr(row, h.get("zz_cislo_domovni_orientacni"))
@@ -360,7 +388,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
         paediatric: check.paediatric,
         region_code: regionCode,
         district_code: distCode,
-        municipality: municipality || districtName(distCode),
+        municipality,
         street,
         postcode: postcodeRaw || null,
         lat,
@@ -403,6 +431,7 @@ export async function aggregateUzisClinics(filePath: string): Promise<{
     excludedNaturalPersonSites,
     byRegion,
     byDistrict,
+    byMunicipality: countByMunicipality(municipalitySites),
     sites,
   };
 }

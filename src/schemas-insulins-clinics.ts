@@ -242,6 +242,60 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
     ],
   },
   {
+    name: "t1d-clinics-by-municipality",
+    excelSheetName: "5.8 Pracoviště podle obcí",
+    titleCs: "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí",
+    titleEn: "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality",
+    descriptionCs:
+      "Počty registrovaných diabetologických pracovišť v každé obci, kde je aspoň jedno. Zahrnuje i ordinace vedené pod jménem lékaře, které v t1d-clinics-sites nejsou: tady jsou jen v počtu, bez jména a adresy.",
+    descriptionEn:
+      "Counts of registered diabetology care sites in every municipality that has at least one. Includes practices registered under a physician's own name, which t1d-clinics-sites leaves out: here they appear only as a count, without name or address.",
+    methodologyNoteCs:
+      "Stejný výběr pracovišť jako t1d-clinics-by-district. Obec je místo poskytování péče (ZZ_obec), v Praze městský obvod nebo část. Názvy obcí se opakují, klíčem je proto okres a název. Konkrétní ordinaci najdete ve veřejném registru na nrpzs.uzis.cz.",
+    sourceIds: ["uzis-nr-01-06"],
+    primaryKey: ["district_code", "municipality"],
+    foreignKeys: [
+      {
+        fields: ["region_code"],
+        reference: { resource: "t1d-clinics-by-region", fields: ["region_code"] },
+      },
+      {
+        fields: ["district_code"],
+        reference: { resource: "t1d-clinics-by-district", fields: ["district_code"] },
+      },
+    ],
+    fields: [
+      { name: "region_code", type: "string", descriptionCs: "NUTS-3 kód kraje (CZ010–CZ080)" },
+      { name: "district_code", type: "string", descriptionCs: "LAU-1 kód okresu (CZ0100–CZ0806)" },
+      { name: "municipality", type: "string", descriptionCs: "Obec místa poskytování (ZZ_obec)" },
+      {
+        name: "total_sites",
+        type: "integer",
+        descriptionCs: "Celkem registrovaných míst s oborem diabetologie v obci",
+      },
+      {
+        name: "adult_diabetology_sites",
+        type: "integer",
+        descriptionCs: "Místa s oborem endokrinologie a diabetologie v obci",
+      },
+      {
+        name: "paediatric_diabetology_sites",
+        type: "integer",
+        descriptionCs: "Místa s přesným oborem dětská endokrinologie a diabetologie v obci",
+      },
+      {
+        name: "listed_sites",
+        type: "integer",
+        descriptionCs: "Z toho místa, která mají vlastní řádek v t1d-clinics-sites",
+      },
+      {
+        name: "unlisted_sites",
+        type: "integer",
+        descriptionCs: "Z toho ordinace vedené pod jménem lékaře, uvedené jen v počtu",
+      },
+    ],
+  },
+  {
     name: "t1d-clinics-sites",
     excelSheetName: "5.3 Seznam pracovišť",
     titleCs:
@@ -249,11 +303,11 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
     titleEn:
       "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
     descriptionCs:
-      "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR.",
+      "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v součtech za kraj, okres a obec; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR.",
     descriptionEn:
-      "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
+      "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional, district and municipality counts; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
     methodologyNoteCs:
-      "Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
+      "Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 velkým nemocnicím bez GPS v NRPZS je poloha doplněna podle adresy v RÚIAN. Navíc obsahuje pracoviště, která filtr druhu a názvu vyřadí, ale diabetologii uvádí jejich vlastní web (src/clinics-reviewed.ts).",
     sourceIds: ["uzis-nr-01-06"],
     primaryKey: ["site_id"],
     foreignKeys: [
@@ -317,7 +371,8 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
         nullable: true,
         unit: "degrees_north",
         missingSemantics: "upstream_missing",
-        descriptionCs: "Zeměpisná šířka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)",
+        descriptionCs:
+          "Zeměpisná šířka WGS-84 z ZZ_GPS; kde registr polohu nemá, podle adresy v RÚIAN",
       },
       {
         name: "lon",
@@ -325,7 +380,8 @@ export const INSULIN_CLINIC_SCHEMAS: readonly DatasetSpec[] = [
         nullable: true,
         unit: "degrees_east",
         missingSemantics: "upstream_missing",
-        descriptionCs: "Zeměpisná délka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)",
+        descriptionCs:
+          "Zeměpisná délka WGS-84 z ZZ_GPS; kde registr polohu nemá, podle adresy v RÚIAN",
       },
       {
         name: "phone",

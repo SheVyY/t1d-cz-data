@@ -1,0 +1,190 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "cs"
+    }
+  ],
+  "url": "t1d-clinics-by-municipality.csv",
+  "dialect": {
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "header": true,
+    "quoteChar": "\""
+  },
+  "dc:title": [
+    {
+      "@value": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí",
+      "@language": "cs"
+    },
+    {
+      "@value": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality",
+      "@language": "en"
+    }
+  ],
+  "dc:description": [
+    {
+      "@value": "Počty registrovaných diabetologických pracovišť v každé obci, kde je aspoň jedno. Zahrnuje i ordinace vedené pod jménem lékaře, které v t1d-clinics-sites nejsou: tady jsou jen v počtu, bez jména a adresy. Stejný výběr pracovišť jako t1d-clinics-by-district. Obec je místo poskytování péče (ZZ_obec), v Praze městský obvod nebo část. Názvy obcí se opakují, klíčem je proto okres a název. Konkrétní ordinaci najdete ve veřejném registru na nrpzs.uzis.cz.",
+      "@language": "cs"
+    },
+    {
+      "@value": "Counts of registered diabetology care sites in every municipality that has at least one. Includes practices registered under a physician's own name, which t1d-clinics-sites leaves out: here they appear only as a count, without name or address.",
+      "@language": "en"
+    }
+  ],
+  "dc:source": [
+    {
+      "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+    }
+  ],
+  "dc:publisher": {
+    "schema:name": "t1d-cz-data (z veřejných dat ÚZIS ČR)",
+    "schema:url": {
+      "@id": "https://github.com/SheVyY/t1d-cz-data"
+    }
+  },
+  "dc:license": {
+    "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+  },
+  "dc:rights": "Primární statistické/úhradové údaje bez autorskoprávního zamykání (volný přístup); přidaná klasifikace, schémata a dokumentace pod CC BY 4.0 (https://github.com/SheVyY/t1d-cz-data/blob/main/data/LICENSE.md).",
+  "dc:modified": {
+    "@value": "2027-01-01T06:06:20.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "tableSchema": {
+    "primaryKey": [
+      "district_code",
+      "municipality"
+    ],
+    "columns": [
+      {
+        "name": "region_code",
+        "titles": "region_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "NUTS-3 kód kraje (CZ010–CZ080)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech NUTS-3 region code (CZ010 to CZ080; CZ099 = unknown or outside Czechia).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "district_code",
+        "titles": "district_code",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "LAU-1 kód okresu (CZ0100–CZ0806)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Czech LAU-1 district code (CZ0100 to CZ0806, 77 districts).",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "municipality",
+        "titles": "municipality",
+        "datatype": "string",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Obec místa poskytování (ZZ_obec)",
+            "@language": "cs"
+          },
+          {
+            "@value": "Municipality of the care site (ZZ_obec); in Prague the city district. Names repeat, so join by district_code and municipality.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "total_sites",
+        "titles": "total_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Celkem registrovaných míst s oborem diabetologie v obci",
+            "@language": "cs"
+          },
+          {
+            "@value": "Total registered care sites offering diabetology in the municipality.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "adult_diabetology_sites",
+        "titles": "adult_diabetology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Místa s oborem endokrinologie a diabetologie v obci",
+            "@language": "cs"
+          },
+          {
+            "@value": "Registered care sites offering adult endocrinology and diabetology in the municipality.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "paediatric_diabetology_sites",
+        "titles": "paediatric_diabetology_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Místa s přesným oborem dětská endokrinologie a diabetologie v obci",
+            "@language": "cs"
+          },
+          {
+            "@value": "Registered care sites with standalone pediatric endocrinology and diabetology in the municipality.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "listed_sites",
+        "titles": "listed_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Z toho místa, která mají vlastní řádek v t1d-clinics-sites",
+            "@language": "cs"
+          },
+          {
+            "@value": "Of these, care sites with their own row in t1d-clinics-sites.",
+            "@language": "en"
+          }
+        ]
+      },
+      {
+        "name": "unlisted_sites",
+        "titles": "unlisted_sites",
+        "datatype": "integer",
+        "required": true,
+        "dc:description": [
+          {
+            "@value": "Z toho ordinace vedené pod jménem lékaře, uvedené jen v počtu",
+            "@language": "cs"
+          },
+          {
+            "@value": "Of these, practices registered under a physician's own name, given only as a count.",
+            "@language": "en"
+          }
+        ]
+      }
+    ]
+  }
+}

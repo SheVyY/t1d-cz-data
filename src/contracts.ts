@@ -465,6 +465,7 @@ export {
   HospPregnancyO24RowSchema,
   InsulinInsurerRowSchema,
   InsulinProductAgeRowSchema,
+  MunicipalityClinicSummarySchema,
   NdrDevicePersistenceRowSchema,
   NdrStrictInsulinOnlyRowSchema,
   NdrTransitionCohortRowSchema,

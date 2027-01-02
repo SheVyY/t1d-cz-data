@@ -1,0 +1,2689 @@
+{
+  "generatedAt": "2027-01-01T06:06:20.000Z",
+  "source": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
+  "note": "Počty diabetologických pracovišť v obcích, kde je aspoň jedno. Pracoviště vedená pod jménem lékaře (unlisted_sites) jsou jen v počtu, bez jména a adresy. Obec bez řádku nemá v registru žádné pracoviště s oborem diabetologie.",
+  "totalSites": 832,
+  "unlistedSites": 217,
+  "rows": [
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 1",
+      "total_sites": 15,
+      "adult_diabetology_sites": 15,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 13,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 10",
+      "total_sites": 11,
+      "adult_diabetology_sites": 11,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 9,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 11",
+      "total_sites": 12,
+      "adult_diabetology_sites": 12,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 8,
+      "unlisted_sites": 4
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 12",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 13",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 14",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 15",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 16",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 17",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 2",
+      "total_sites": 13,
+      "adult_diabetology_sites": 13,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 10,
+      "unlisted_sites": 3
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 20",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 22",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 3",
+      "total_sites": 7,
+      "adult_diabetology_sites": 7,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 7,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 4",
+      "total_sites": 20,
+      "adult_diabetology_sites": 20,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 18,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 5",
+      "total_sites": 25,
+      "adult_diabetology_sites": 25,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 22,
+      "unlisted_sites": 3
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 6",
+      "total_sites": 12,
+      "adult_diabetology_sites": 12,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 10,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 7",
+      "total_sites": 6,
+      "adult_diabetology_sites": 6,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 6,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 8",
+      "total_sites": 11,
+      "adult_diabetology_sites": 11,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 9,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 9",
+      "total_sites": 10,
+      "adult_diabetology_sites": 10,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 9,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0201",
+      "municipality": "Benešov",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0201",
+      "municipality": "Vlašim",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0201",
+      "municipality": "Votice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0202",
+      "municipality": "Beroun",
+      "total_sites": 3,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0202",
+      "municipality": "Hořovice",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0203",
+      "municipality": "Braškov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0203",
+      "municipality": "Kladno",
+      "total_sites": 10,
+      "adult_diabetology_sites": 10,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 9,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0203",
+      "municipality": "Slaný",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0204",
+      "municipality": "Český Brod",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0204",
+      "municipality": "Kolín",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0205",
+      "municipality": "Čáslav",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0205",
+      "municipality": "Kutná Hora",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0206",
+      "municipality": "Kralupy nad Vltavou",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0206",
+      "municipality": "Mělník",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0206",
+      "municipality": "Neratovice",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 3
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0207",
+      "municipality": "Benátky nad Jizerou",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0207",
+      "municipality": "Mladá Boleslav",
+      "total_sites": 7,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 2,
+      "listed_sites": 5,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0207",
+      "municipality": "Mnichovo Hradiště",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0208",
+      "municipality": "Městec Králové",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0208",
+      "municipality": "Nymburk",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0208",
+      "municipality": "Poděbrady",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0209",
+      "municipality": "Brandýs nad Labem-Stará Boleslav",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ0209",
+      "municipality": "Říčany",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Dolní Břežany",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Hostivice",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Jeneč",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Jesenice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Jílové u Prahy",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Průhonice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Řevnice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Velké Přílepy",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020B",
+      "municipality": "Dobříš",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020B",
+      "municipality": "Nová Ves pod Pleší",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020B",
+      "municipality": "Příbram",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020B",
+      "municipality": "Sedlčany",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020C",
+      "municipality": "Nové Strašecí",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ020",
+      "district_code": "CZ020C",
+      "municipality": "Rakovník",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0311",
+      "municipality": "České Budějovice",
+      "total_sites": 11,
+      "adult_diabetology_sites": 11,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 6,
+      "unlisted_sites": 5
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0312",
+      "municipality": "Český Krumlov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0312",
+      "municipality": "Kaplice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0313",
+      "municipality": "Dačice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0313",
+      "municipality": "Jindřichův Hradec",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0313",
+      "municipality": "Studená",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0313",
+      "municipality": "Třeboň",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0314",
+      "municipality": "Milevsko",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0314",
+      "municipality": "Písek",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0315",
+      "municipality": "Prachatice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0315",
+      "municipality": "Vimperk",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0316",
+      "municipality": "Blatná",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0316",
+      "municipality": "Strakonice",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0316",
+      "municipality": "Vodňany",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0317",
+      "municipality": "Soběslav",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ031",
+      "district_code": "CZ0317",
+      "municipality": "Tábor",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0321",
+      "municipality": "Domažlice",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0321",
+      "municipality": "Horšovský Týn",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0322",
+      "municipality": "Klatovy",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0322",
+      "municipality": "Sušice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0323",
+      "municipality": "Plzeň",
+      "total_sites": 16,
+      "adult_diabetology_sites": 16,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 13,
+      "unlisted_sites": 3
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0324",
+      "municipality": "Blovice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0324",
+      "municipality": "Dobřany",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0324",
+      "municipality": "Nepomuk",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0324",
+      "municipality": "Přeštice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0324",
+      "municipality": "Stod",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0325",
+      "municipality": "Horní Bříza",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0325",
+      "municipality": "Kralovice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0325",
+      "municipality": "Nýřany",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0325",
+      "municipality": "Plasy",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0325",
+      "municipality": "Třemošná",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0326",
+      "municipality": "Mirošov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0326",
+      "municipality": "Radnice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0326",
+      "municipality": "Rokycany",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ032",
+      "district_code": "CZ0327",
+      "municipality": "Stříbro",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ041",
+      "district_code": "CZ0411",
+      "municipality": "Cheb",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ041",
+      "district_code": "CZ0411",
+      "municipality": "Mariánské Lázně",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ041",
+      "district_code": "CZ0412",
+      "municipality": "Karlovy Vary",
+      "total_sites": 9,
+      "adult_diabetology_sites": 9,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 5,
+      "unlisted_sites": 4
+    },
+    {
+      "region_code": "CZ041",
+      "district_code": "CZ0412",
+      "municipality": "Ostrov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ041",
+      "district_code": "CZ0413",
+      "municipality": "Sokolov",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0421",
+      "municipality": "Česká Kamenice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0421",
+      "municipality": "Děčín",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0421",
+      "municipality": "Rumburk",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0421",
+      "municipality": "Šluknov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0421",
+      "municipality": "Varnsdorf",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0422",
+      "municipality": "Chomutov",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 4,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0422",
+      "municipality": "Kadaň",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0422",
+      "municipality": "Klášterec nad Ohří",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0423",
+      "municipality": "Litoměřice",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 5,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0423",
+      "municipality": "Roudnice nad Labem",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0423",
+      "municipality": "Štětí",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0423",
+      "municipality": "Třebušín",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0424",
+      "municipality": "Louny",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0424",
+      "municipality": "Podbořany",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0424",
+      "municipality": "Žatec",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0425",
+      "municipality": "Horní Jiřetín",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0425",
+      "municipality": "Litvínov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0425",
+      "municipality": "Most",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0426",
+      "municipality": "Bílina",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0426",
+      "municipality": "Duchcov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0426",
+      "municipality": "Teplice",
+      "total_sites": 6,
+      "adult_diabetology_sites": 6,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 3
+    },
+    {
+      "region_code": "CZ042",
+      "district_code": "CZ0427",
+      "municipality": "Ústí nad Labem",
+      "total_sites": 14,
+      "adult_diabetology_sites": 14,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 12,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0511",
+      "municipality": "Česká Lípa",
+      "total_sites": 3,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0511",
+      "municipality": "Doksy",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0511",
+      "municipality": "Krompach",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0512",
+      "municipality": "Jablonec nad Nisou",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0512",
+      "municipality": "Tanvald",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0512",
+      "municipality": "Železný Brod",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0513",
+      "municipality": "Chrastava",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0513",
+      "municipality": "Jablonné v Podještědí",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0513",
+      "municipality": "Liberec",
+      "total_sites": 7,
+      "adult_diabetology_sites": 7,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 5,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0514",
+      "municipality": "Jilemnice",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ051",
+      "district_code": "CZ0514",
+      "municipality": "Turnov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0521",
+      "municipality": "Hradec Králové",
+      "total_sites": 10,
+      "adult_diabetology_sites": 10,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 9,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0521",
+      "municipality": "Nový Bydžov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0522",
+      "municipality": "Hořice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0522",
+      "municipality": "Jičín",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0522",
+      "municipality": "Nová Paka",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0523",
+      "municipality": "Broumov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0523",
+      "municipality": "Hronov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0523",
+      "municipality": "Jaroměř",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0523",
+      "municipality": "Meziměstí",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0523",
+      "municipality": "Náchod",
+      "total_sites": 3,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0523",
+      "municipality": "Police nad Metují",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0524",
+      "municipality": "Dobruška",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0524",
+      "municipality": "Kostelec nad Orlicí",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0524",
+      "municipality": "Opočno",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0524",
+      "municipality": "Rychnov nad Kněžnou",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0524",
+      "municipality": "Týniště nad Orlicí",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0525",
+      "municipality": "Dvůr Králové nad Labem",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0525",
+      "municipality": "Hostinné",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0525",
+      "municipality": "Trutnov",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0525",
+      "municipality": "Úpice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ052",
+      "district_code": "CZ0525",
+      "municipality": "Vrchlabí",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0531",
+      "municipality": "Heřmanův Městec",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0531",
+      "municipality": "Hlinsko",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0531",
+      "municipality": "Chrudim",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0531",
+      "municipality": "Seč",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0532",
+      "municipality": "Holice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0532",
+      "municipality": "Pardubice",
+      "total_sites": 9,
+      "adult_diabetology_sites": 9,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 8,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0532",
+      "municipality": "Přelouč",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0533",
+      "municipality": "Bystré",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0533",
+      "municipality": "Jevíčko",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0533",
+      "municipality": "Litomyšl",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0533",
+      "municipality": "Moravská Třebová",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0533",
+      "municipality": "Svitavy",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Červená Voda",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Česká Třebová",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Choceň",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Jablonné nad Orlicí",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Lanškroun",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Letohrad",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Ústí nad Orlicí",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Vysoké Mýto",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Žamberk",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0631",
+      "municipality": "Havlíčkův Brod",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0631",
+      "municipality": "Chotěboř",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0631",
+      "municipality": "Ledeč nad Sázavou",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0632",
+      "municipality": "Jihlava",
+      "total_sites": 7,
+      "adult_diabetology_sites": 7,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 4
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0632",
+      "municipality": "Telč",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0632",
+      "municipality": "Třešť",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0633",
+      "municipality": "Humpolec",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0633",
+      "municipality": "Kamenice nad Lipou",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0633",
+      "municipality": "Pelhřimov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0634",
+      "municipality": "Moravské Budějovice",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0634",
+      "municipality": "Náměšť nad Oslavou",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0634",
+      "municipality": "Třebíč",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0635",
+      "municipality": "Nové Město na Moravě",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0635",
+      "municipality": "Velké Meziříčí",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ063",
+      "district_code": "CZ0635",
+      "municipality": "Žďár nad Sázavou",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0641",
+      "municipality": "Blansko",
+      "total_sites": 2,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0641",
+      "municipality": "Boskovice",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 1,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0642",
+      "municipality": "Brno",
+      "total_sites": 32,
+      "adult_diabetology_sites": 32,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 26,
+      "unlisted_sites": 6
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Ivančice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Kuřim",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Pohořelice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Rosice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Šlapanice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Tišnov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Újezd u Brna",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Zastávka",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0643",
+      "municipality": "Židlochovice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0644",
+      "municipality": "Břeclav",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0644",
+      "municipality": "Hustopeče",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0644",
+      "municipality": "Klobouky u Brna",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0644",
+      "municipality": "Mikulov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0645",
+      "municipality": "Čejč",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0645",
+      "municipality": "Dubňany",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0645",
+      "municipality": "Hodonín",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0645",
+      "municipality": "Kyjov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0645",
+      "municipality": "Veselí nad Moravou",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0646",
+      "municipality": "Bučovice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 0,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0646",
+      "municipality": "Slavkov u Brna",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0646",
+      "municipality": "Vyškov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0647",
+      "municipality": "Hrušovany nad Jevišovkou",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0647",
+      "municipality": "Moravský Krumlov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ064",
+      "district_code": "CZ0647",
+      "municipality": "Znojmo",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 3
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0711",
+      "municipality": "Jeseník",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0712",
+      "municipality": "Bohuňovice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0712",
+      "municipality": "Litovel",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0712",
+      "municipality": "Olomouc",
+      "total_sites": 15,
+      "adult_diabetology_sites": 15,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 13,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0712",
+      "municipality": "Šternberk",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0713",
+      "municipality": "Němčice nad Hanou",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0713",
+      "municipality": "Prostějov",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0714",
+      "municipality": "Hranice",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0714",
+      "municipality": "Kojetín",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0714",
+      "municipality": "Lipník nad Bečvou",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0714",
+      "municipality": "Přerov",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0715",
+      "municipality": "Mohelnice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0715",
+      "municipality": "Šumperk",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ071",
+      "district_code": "CZ0715",
+      "municipality": "Zábřeh",
+      "total_sites": 2,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0721",
+      "municipality": "Bystřice pod Hostýnem",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0721",
+      "municipality": "Holešov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0721",
+      "municipality": "Hulín",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0721",
+      "municipality": "Kroměříž",
+      "total_sites": 7,
+      "adult_diabetology_sites": 7,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 4,
+      "unlisted_sites": 3
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0722",
+      "municipality": "Bojkovice",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0722",
+      "municipality": "Hluk",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0722",
+      "municipality": "Uherské Hradiště",
+      "total_sites": 8,
+      "adult_diabetology_sites": 8,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 7,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0722",
+      "municipality": "Uherský Brod",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0723",
+      "municipality": "Rožnov pod Radhoštěm",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0723",
+      "municipality": "Valašské Meziříčí",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0723",
+      "municipality": "Vsetín",
+      "total_sites": 6,
+      "adult_diabetology_sites": 6,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 5,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0724",
+      "municipality": "Brumov-Bylnice",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0724",
+      "municipality": "Napajedla",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0724",
+      "municipality": "Otrokovice",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0724",
+      "municipality": "Slavičín",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0724",
+      "municipality": "Valašské Klobouky",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ072",
+      "district_code": "CZ0724",
+      "municipality": "Zlín",
+      "total_sites": 13,
+      "adult_diabetology_sites": 13,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 9,
+      "unlisted_sites": 4
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0801",
+      "municipality": "Bruntál",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0801",
+      "municipality": "Krnov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0801",
+      "municipality": "Rýmařov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0801",
+      "municipality": "Vrbno pod Pradědem",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0802",
+      "municipality": "Frýdek-Místek",
+      "total_sites": 6,
+      "adult_diabetology_sites": 6,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0802",
+      "municipality": "Frýdlant nad Ostravicí",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0802",
+      "municipality": "Jablunkov",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0802",
+      "municipality": "Třinec",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 4,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0803",
+      "municipality": "Bohumín",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0803",
+      "municipality": "Český Těšín",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0803",
+      "municipality": "Havířov",
+      "total_sites": 10,
+      "adult_diabetology_sites": 10,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 6,
+      "unlisted_sites": 4
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0803",
+      "municipality": "Karviná",
+      "total_sites": 4,
+      "adult_diabetology_sites": 4,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0803",
+      "municipality": "Orlová",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0804",
+      "municipality": "Frenštát pod Radhoštěm",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0804",
+      "municipality": "Kopřivnice",
+      "total_sites": 2,
+      "adult_diabetology_sites": 2,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 2,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0804",
+      "municipality": "Nový Jičín",
+      "total_sites": 3,
+      "adult_diabetology_sites": 3,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 2,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0804",
+      "municipality": "Odry",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0804",
+      "municipality": "Studénka",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0805",
+      "municipality": "Hlučín",
+      "total_sites": 5,
+      "adult_diabetology_sites": 5,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 3,
+      "unlisted_sites": 2
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0805",
+      "municipality": "Hrabyně",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 1,
+      "unlisted_sites": 0
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0805",
+      "municipality": "Kravaře",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0805",
+      "municipality": "Opava",
+      "total_sites": 6,
+      "adult_diabetology_sites": 6,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 5,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0805",
+      "municipality": "Vítkov",
+      "total_sites": 1,
+      "adult_diabetology_sites": 1,
+      "paediatric_diabetology_sites": 0,
+      "listed_sites": 0,
+      "unlisted_sites": 1
+    },
+    {
+      "region_code": "CZ080",
+      "district_code": "CZ0806",
+      "municipality": "Ostrava",
+      "total_sites": 32,
+      "adult_diabetology_sites": 32,
+      "paediatric_diabetology_sites": 1,
+      "listed_sites": 21,
+      "unlisted_sites": 11
+    }
+  ]
+}

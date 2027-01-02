@@ -1757,11 +1757,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 686,
+          "dcat:byteSize": 689,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "930637fd43eced79f11a0f4ce8a02e334b688f08af6ba2a4c467e932fd63c49c"
+            "spdx:checksumValue": "2e785d518c77cd78afa333134bc622e137f125e89b8ddec5ba64edc4a62e3bfa"
           }
         },
         {
@@ -1773,11 +1773,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-region.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 2470,
+          "dcat:byteSize": 2468,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "1d088feeaeb3a1997856ab078372d19d0ca85f436c38aaba45231049bfb71d8b"
+            "spdx:checksumValue": "f6edea412d1ed7998f85ebf421d5a6dbb7060cce7f087a721bcaca6b9f51e49a"
           }
         },
         {
@@ -1789,11 +1789,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-region.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 3909,
+          "dcat:byteSize": 3912,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "64c4c9a433a455a9b91145a2ded80df241767154e71797f0b79663ee104a000b"
+            "spdx:checksumValue": "d02df4f02871797b338a7bf547af411ee6d74ffe2f8d6f55d6db473d735ef1d3"
           }
         }
       ]
@@ -1910,7 +1910,7 @@
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "abb7f45a5ec3ba2e36d645ea076567610f914b758e6705de26d8388f9a75d9fe"
+            "spdx:checksumValue": "a9ee3fb020d251580dad57036562aee08d3d8b4bca7214ea6eb5eac48b8fc2ac"
           }
         },
         {
@@ -1922,11 +1922,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-district.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 4240,
+          "dcat:byteSize": 4248,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "40d4a453c32451f8b16f4a7e3b1bd3df4f0aa1db1fe1c06f9452a5098f5e9ce6"
+            "spdx:checksumValue": "9773c686ade4e27fb8cc58fda3d2fb4ffda281ae6092b8bb49f8b386837c97bb"
           }
         },
         {
@@ -1942,7 +1942,156 @@
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "e5d812e0a9991dc84f54f8b757762fefc03670a15d2d01bc8b642b7128fcb6dc"
+            "spdx:checksumValue": "2a957f26f21c6d55829e34d701ab5e2b38611fc0e10f2ee57ee2f19d940c90b8"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://data.sjednickou.cz/data/dcat/t1d-clinics-by-municipality.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "t1d-clinics-by-municipality",
+      "dct:title": [
+        {
+          "@language": "en",
+          "@value": "UZIS NRPZS NR-01-06: Diabetology Care Sites by Municipality"
+        },
+        {
+          "@language": "cs",
+          "@value": "ÚZIS NRPZS NR-01-06: Diabetologická pracoviště podle obcí"
+        }
+      ],
+      "dct:description": [
+        {
+          "@language": "en",
+          "@value": "Counts of registered diabetology care sites in every municipality that has at least one. Includes practices registered under a physician's own name, which t1d-clinics-sites leaves out: here they appear only as a count, without name or address. (Open data derived from UZIS CR.)"
+        },
+        {
+          "@language": "cs",
+          "@value": "Počty registrovaných diabetologických pracovišť v každé obci, kde je aspoň jedno. Zahrnuje i ordinace vedené pod jménem lékaře, které v t1d-clinics-sites nejsou: tady jsou jen v počtu, bez jména a adresy. Stejný výběr pracovišť jako t1d-clinics-by-district. Obec je místo poskytování péče (ZZ_obec), v Praze městský obvod nebo část. Názvy obcí se opakují, klíčem je proto okres a název. Konkrétní ordinaci najdete ve veřejném registru na nrpzs.uzis.cz."
+        }
+      ],
+      "dct:modified": "2027-01-01",
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/CZE"
+      },
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/MONTHLY"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2027-01-01",
+        "dcat:endDate": "2027-01-01"
+      },
+      "dct:accessRights": {
+        "@id": "http://publications.europa.eu/resource/authority/access-right/PUBLIC"
+      },
+      "dcat:version": "1.0.0",
+      "dcat:landingPage": {
+        "@id": "https://data.sjednickou.cz/docs/en/methodology.html?tabulka=t1d-clinics-by-municipality"
+      },
+      "dct:license": {
+        "@id": "https://data.gov.cz/podmínky-užití/volný-přístup/"
+      },
+      "dcat:contactPoint": {
+        "@type": "vcard:Organization",
+        "vcard:fn": "t1d-cz-data (Sebastian Hozák)",
+        "vcard:hasEmail": {
+          "@id": "mailto:data@sjednickou.cz"
+        }
+      },
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "healthdcatap:healthCategory": [
+        {
+          "@id": "https://hdeu-dcat.data.health.europa.eu/resource/authority/healthcategories/NRPE"
+        }
+      ],
+      "healthdcatap:healthTheme": "Type 1 Diabetes Mellitus (ICD-10 E10)",
+      "healthdcatap:populationCoverage": [
+        {
+          "@language": "en",
+          "@value": "Registered adult and pediatric diabetology care sites across Czechia (14 NUTS-3 regions, 77 LAU-1 districts)."
+        },
+        {
+          "@language": "cs",
+          "@value": "Registrovaná pracoviště diabetologie a dětské diabetologie v České republice (14 krajů NUTS-3, 77 okresů LAU-1)."
+        }
+      ],
+      "healthdcatap:codingSystem": [
+        "Eurostat NUTS 2021 (NUTS-3)",
+        "Eurostat LAU-1"
+      ],
+      "dct:conformsTo": [
+        {
+          "@id": "http://data.europa.eu/nuts",
+          "dct:title": "Eurostat NUTS 2021 (NUTS-3)"
+        },
+        {
+          "@id": "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units",
+          "dct:title": "Eurostat LAU-1"
+        }
+      ],
+      "healthdcatap:numberOfRecords": 268,
+      "dpv:hasPersonalData": {
+        "@id": "dpv:NonPersonalData",
+        "dct:description": "Non-personal public reimbursement catalog or regional/district care-site count aggregates."
+      },
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv"
+        }
+      ],
+      "dcat:distribution": [
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.csv"
+          },
+          "dcat:mediaType": "text/csv",
+          "dcat:byteSize": 9443,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "2a18f1b81ab40a75155074628a8afab89c7f54aa2be5eaa02197def9b785819e"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-municipality.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/parquet/t1d-clinics-by-municipality.parquet"
+          },
+          "dcat:mediaType": "application/vnd.apache.parquet",
+          "dcat:byteSize": 6606,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "7e25d29392656f12211c835cd38ca16c05e2bc4981ec04f2a94ebe86064ac140"
+          }
+        },
+        {
+          "@type": "dcat:Distribution",
+          "dcat:accessURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.json"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://data.sjednickou.cz/data/processed/t1d-clinics-by-municipality.json"
+          },
+          "dcat:mediaType": "application/json",
+          "dcat:byteSize": 71460,
+          "spdx:checksum": {
+            "@type": "spdx:Checksum",
+            "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+            "spdx:checksumValue": "729b452274b03e1895a82a113f8d9f5130f82c2f821055a642368fe7a0d57503"
           }
         }
       ]
@@ -1964,11 +2113,11 @@
       "dct:description": [
         {
           "@language": "en",
-          "@value": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md). (Open data derived from UZIS CR.)"
+          "@value": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional, district and municipality counts; published under GDPR Art. 6(1)(f) (see LEGAL.en.md). (Open data derived from UZIS CR.)"
         },
         {
           "@language": "cs",
-          "@value": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null)."
+          "@value": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v součtech za kraj, okres a obec; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 velkým nemocnicím bez GPS v NRPZS je poloha doplněna podle adresy v RÚIAN. Navíc obsahuje pracoviště, která filtr druhu a názvu vyřadí, ale diabetologii uvádí jejich vlastní web (src/clinics-reviewed.ts)."
         }
       ],
       "dct:modified": "2027-01-01",
@@ -2035,7 +2184,7 @@
           "dct:title": "Eurostat LAU-1"
         }
       ],
-      "healthdcatap:numberOfRecords": 598,
+      "healthdcatap:numberOfRecords": 615,
       "dpv:hasPersonalData": {
         "@id": "dpv:PersonalData",
         "dct:description": "Institutional legal-entity directory under Art. 6(1)(f) GDPR (natural-person private practices, physician titles, and mobile numbers excluded; some legal-entity names include a founder surname; see LEGAL.md)."
@@ -2055,11 +2204,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-clinics-sites.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 109448,
+          "dcat:byteSize": 112813,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "eff089e06509e9618679f748c1dbaae1e99a12e3afbd68b0033bbdecffd39812"
+            "spdx:checksumValue": "cc27cfcff6d4641afecc2f0ec71cd29159d92c324be5f5eb4612cf8732e175f4"
           }
         },
         {
@@ -2071,11 +2220,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-clinics-sites.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 44141,
+          "dcat:byteSize": 45775,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "35896e3d5df68b2b8b9ec8bae953526436706d750b4dc72d3b3bba3a22d771a1"
+            "spdx:checksumValue": "5d5e3ec945023d0c684900fe1892be7e7e1a3544533f32878df1c01bf6b7fdd7"
           }
         },
         {
@@ -2087,11 +2236,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-clinics-sites.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 299223,
+          "dcat:byteSize": 307921,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "d09e0def1e5fb4880eed396be4f32fca3e47ffed8c83c948be2b8847349fb53e"
+            "spdx:checksumValue": "614596ae220d49ec3bc76914d75a4af332dc070c76ea97e2a60975418287ca5f"
           }
         }
       ]
@@ -6565,11 +6714,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-regional-rates-esp2013.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 29970,
+          "dcat:byteSize": 29969,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "7a2cb421a90bfa5be89ba60cbaae4e9bf63a3446836aceec06be17459d05617f"
+            "spdx:checksumValue": "7295e483a951107b69cf40365917f0d91de4aaee59459d796195ff8d4f2f9df0"
           }
         },
         {
@@ -6581,11 +6730,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-regional-rates-esp2013.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 20720,
+          "dcat:byteSize": 20712,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "2dddbff1e34b1aaeb3dfd98b404d17bcc40e14c25b0b529e1f8c89a746f37211"
+            "spdx:checksumValue": "7c97d54b27e9441ec5d0c32da817a55334b67e3057afb59062cfb7ddcbed69ed"
           }
         },
         {
@@ -6597,11 +6746,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-regional-rates-esp2013.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 176320,
+          "dcat:byteSize": 176319,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "8ea42b8648e1d57db592a1d0a6dbf1245b7eaf97d8cc388a7186aa74e22faeeb"
+            "spdx:checksumValue": "1b7653793e353c3e310d0776ee3defb7f8fc3106016efa0079914137dfef5654"
           }
         }
       ]
@@ -6734,11 +6883,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-district-rates.csv"
           },
           "dcat:mediaType": "text/csv",
-          "dcat:byteSize": 8312,
+          "dcat:byteSize": 8313,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "307766b9b6c1456ddb71bafaef4cca201c9208d60f0f612d0c96f4bc39e1f62e"
+            "spdx:checksumValue": "31f0243572db130b922c86428beae003d844d3b0923bdd9c2244390c66cab753"
           }
         },
         {
@@ -6750,11 +6899,11 @@
             "@id": "https://data.sjednickou.cz/data/parquet/t1d-district-rates.parquet"
           },
           "dcat:mediaType": "application/vnd.apache.parquet",
-          "dcat:byteSize": 8347,
+          "dcat:byteSize": 8362,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "1b1d4eb98c90380fd486b2daae91fac23ce2536a53e7f66b8de87cea949c6642"
+            "spdx:checksumValue": "cbdfd682c1985a7839493d97155b1a0ebb9e7489346a56eed31fc365ef19215e"
           }
         },
         {
@@ -6766,11 +6915,11 @@
             "@id": "https://data.sjednickou.cz/data/processed/t1d-district-rates.json"
           },
           "dcat:mediaType": "application/json",
-          "dcat:byteSize": 41858,
+          "dcat:byteSize": 41859,
           "spdx:checksum": {
             "@type": "spdx:Checksum",
             "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
-            "spdx:checksumValue": "5a98e38c47549d69d26ac04d08c5b2d9aa4d06a9383992b4a01322cba307e342"
+            "spdx:checksumValue": "0dc9568805cd28496cfaae0b5bdca432034cc55a9ef24ca8ae827e1c49820e1e"
           }
         }
       ]

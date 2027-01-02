@@ -1,8 +1,8 @@
-# Katalog všech 52 datových sad (`data/CATALOG.md`)
+# Katalog všech 53 datových sad (`data/CATALOG.md`)
 
-Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **52 tabulek**, **55 listů** v kompletním Excelu, **275 souborů** v `SHA256SUMS`, ze **143,10 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
+Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data` (celkem **53 tabulek**, **56 listů** v kompletním Excelu, **280 souborů** v `SHA256SUMS`, ze **143,10 mil.** vstupních řádků). Neupravujte ručně; obnovuje se příkazem `pnpm sync:docs`.
 
-- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (20 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (55 listů)
+- **Pro Excel bez programování:** [`excel/t1d-cz-prehled.xlsx`](./excel/t1d-cz-prehled.xlsx) (20 listů) · [`excel/t1d-cz-data.xlsx`](./excel/t1d-cz-data.xlsx) (56 listů)
 - **Popisy všech sloupců a číselníků:** [`processed/codebook.csv`](./processed/codebook.csv) · [`processed/codelists.csv`](./processed/codelists.csv) · [`processed/summary-metrics.json`](./processed/summary-metrics.json)
 
 ## 1. Epidemiologie, technologie a demografie (NDR + ČSÚ)
@@ -74,11 +74,12 @@ Automaticky generovaný rozcestník všech zpracovaných tabulek v `t1d-cz-data`
 | -------------------------------- | ------------------------------------- | ------------- | ----: | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `5.1 Pracoviště podle krajů`     | `t1d-clinics-by-region`               | aktuální stav |    14 | Součty pracovišť NRPZS          | [CSV](./processed/t1d-clinics-by-region.csv) · [Parquet](./parquet/t1d-clinics-by-region.parquet) · [CSVW](./processed/t1d-clinics-by-region.csv-metadata.json)                                           |
 | `5.2 Pracoviště podle okresů`    | `t1d-clinics-by-district`             | aktuální stav |    77 | Součty pracovišť NRPZS          | [CSV](./processed/t1d-clinics-by-district.csv) · [Parquet](./parquet/t1d-clinics-by-district.parquet) · [CSVW](./processed/t1d-clinics-by-district.csv-metadata.json)                                     |
-| `5.3 Seznam pracovišť`           | `t1d-clinics-sites`                   | aktuální stav |   598 | Institucionální (GDPR čl. 6/1f) | [CSV](./processed/t1d-clinics-sites.csv) · [Parquet](./parquet/t1d-clinics-sites.parquet) · [CSVW](./processed/t1d-clinics-sites.csv-metadata.json)                                                       |
+| `5.3 Seznam pracovišť`           | `t1d-clinics-sites`                   | aktuální stav |   615 | Institucionální (GDPR čl. 6/1f) | [CSV](./processed/t1d-clinics-sites.csv) · [Parquet](./parquet/t1d-clinics-sites.parquet) · [CSVW](./processed/t1d-clinics-sites.csv-metadata.json)                                                       |
 | `5.4 Dojíždění, okresy`          | `t1d-device-commuting-by-district`    | 2021–2025     |   770 | Vlastní agregace (< 5 SDC)      | [CSV](./processed/t1d-device-commuting-by-district.csv) · [Parquet](./parquet/t1d-device-commuting-by-district.parquet) · [CSVW](./processed/t1d-device-commuting-by-district.csv-metadata.json)          |
 | `5.5 Preskripce podle krajů`     | `t1d-device-prescribing-by-region`    | 2025–2026     |   248 | Vlastní agregace (< 5 SDC)      | [CSV](./processed/t1d-device-prescribing-by-region.csv) · [Parquet](./parquet/t1d-device-prescribing-by-region.parquet) · [CSVW](./processed/t1d-device-prescribing-by-region.csv-metadata.json)          |
 | `5.6 Preskripce podle pracovišť` | `t1d-device-prescribing-by-site-type` | 2025–2026     |    57 | Vlastní agregace (< 5 SDC)      | [CSV](./processed/t1d-device-prescribing-by-site-type.csv) · [Parquet](./parquet/t1d-device-prescribing-by-site-type.parquet) · [CSVW](./processed/t1d-device-prescribing-by-site-type.csv-metadata.json) |
 | `5.7 Sítě ČDS podle krajů`       | `t1d-cds-networks-by-region`          | aktuální stav |    14 | Součty pracovišť NRPZS + ČDS    | [CSV](./processed/t1d-cds-networks-by-region.csv) · [Parquet](./parquet/t1d-cds-networks-by-region.parquet) · [CSVW](./processed/t1d-cds-networks-by-region.csv-metadata.json)                            |
+| `5.8 Pracoviště podle obcí`      | `t1d-clinics-by-municipality`         | aktuální stav |   268 | Součty pracovišť NRPZS          | [CSV](./processed/t1d-clinics-by-municipality.csv) · [Parquet](./parquet/t1d-clinics-by-municipality.parquet) · [CSVW](./processed/t1d-clinics-by-municipality.csv-metadata.json)                         |
 
 ## 6. Výdej léčiv v lékárnách (SÚKL eRecept + DLP)
 

@@ -71,7 +71,7 @@ export const KNOWN_DATA_GAPS: readonly KnownDataGap[] = [
     what_is_missing:
       "UZIS NRPZS (NR-01-06) lists registered care sites only; it does NOT contain waiting times, doctor FTE, open capacity for new patients, or physician age.",
     what_is_available_instead:
-      "Site counts by region/district (t1d-clinics-by-district), institutional site addresses (t1d-clinics-sites), and out-of-district device commuting shares (t1d-device-commuting-by-district).",
+      "Site counts by region/district (t1d-clinics-by-district) and municipality (t1d-clinics-by-municipality), institutional site addresses (t1d-clinics-sites), and out-of-district device commuting shares (t1d-device-commuting-by-district).",
   },
   {
     id: "aid_algorithms",
