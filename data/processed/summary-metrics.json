@@ -49,7 +49,7 @@
     "youthPatients": 5193,
     "youthSensorPct": 98.63,
     "youthPumpPct": 55.71,
-    "clinicsTotal": 815,
+    "clinicsTotal": 832,
     "clinicsPediatric": 28,
     "insurersTotalBlnCzk": 2.68,
     "dkaLatestCount": 971
@@ -780,7 +780,7 @@
       "titleCs": "ÚZIS NRPZS NR-01-06: Seznam diabetologických pracovišť právnických osob a nemocnic v ČR",
       "titleEn": "UZIS NRPZS NR-01-06: Diabetology Care Sites Operated by Legal Entities & Hospitals in Czechia",
       "descriptionEn": "Institutional directory of individual adult and pediatric diabetology care sites (ZZ_misto_poskytovani_ID) operated by legal entities and hospitals in Czechia from UZIS CR NRPZS (NR-01-06). Natural-person private practices, personal physician academic titles, mobile numbers, and personal physician domains are excluded and remain only in regional and district aggregates; published under GDPR Art. 6(1)(f) (see LEGAL.en.md).",
-      "rowCount": 598,
+      "rowCount": 615,
       "timeRange": "aktuální stav",
       "timeRangeEn": "current snapshot",
       "sdcModeCs": "Institucionální (GDPR čl. 6/1f)",

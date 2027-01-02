@@ -52,6 +52,7 @@ Významné změny zpracování dat, validací, standardů a infrastruktury repoz
 
 ### Opraveno
 
+- **Pracoviště, která filtr vyřazoval neprávem:** přehled má nově 832 diabetologických pracovišť místo 815. Přibylo 17 ambulancí v nemocnicích následné péče, u praktických lékařů s diabetologií a na klinikách se zavádějícím názvem. U každé jsme diabetologii ověřili na jejím webu. Tři velké nemocnice bez polohy v registru mají polohu podle adresy v RÚIAN, takže ji má každé pracoviště v seznamu.
 - **Kraj u poskytovatelů, kteří skončili:** předpisy pump a CGM od poskytovatelů, kteří už nejsou v registru NRPZS, zůstávají v kraji, kde byli vedeni naposledy. Dřív přešly mezi neznámé i zpětně, hlavně v Karlovarském a Jihomoravském kraji. Bez kraje je teď 0,1 % osoboměsíců místo 0,4 %, celostátní součty se nezměnily. Používají se k tomu dva archivy registru, `uzis-nr-01-06-2025` a `uzis-nr-01-06-2026`.
 - **Rok 2027 u pomůcek:** stránka Pomůcky a kalkulačka ročního limitu CGM mají v názvu rok 2027, limity zůstávají stejné. Test hlídá, aby rok odpovídal platnému číselníku VZP. U přehledu fondů prevence je napsáno, že platí pro rok 2026 a podmínky pro rok 2027 je potřeba ověřit u pojišťovny.
 - **Číselník VZP za leden 2027 (Issue #164):** poslední číselník roku 2026 (v1152) je uložený jako archiv `vzp-pzt-2026`, takže vyřazené kódy mají název i v příštích měsících. Rok v citacích README a stránky pro lékaře se teď mění spolu s daty. Nezávislý přepočet nově ověřuje, že změny zapsané u nejnovějšího číselníku jsou opravdu rozdíly mezi posledními dvěma soubory VZP.

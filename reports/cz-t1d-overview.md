@@ -290,22 +290,22 @@ _Pohled bez zkreslení 84,5 % chybějících diagnóz na eReceptech (`rok_nazev_
 
 ## 5. Diabetologická pracoviště v krajích ČR (ÚZIS NRPZS NR-01-06)
 
-Celkem **815** registrovaných diabetologických pracovišť (z toho **807** s oborem endokrinologie a diabetologie pro dospělé, **28** s přesným oborem dětská endokrinologie a diabetologie a **20** smíšených pracovišť s oběma obory současně; po přísném vyřazení praktiků, následné péče, lékáren, laboratoří, radiologií, lázní a center klinických studií). V okresním pohledu (`t1d-clinics-by-district.csv`, 77 okresů LAU-1 připojitelných 1:1 k `t1d-ndr-by-district.csv`) má přesný obor dětské diabetologie zapsán **22 okresů** a **55 okresů** vykazuje 0. Samostatný adresář `t1d-clinics-sites.csv` publikuje **598** pracovišť právnických osob a nemocnic (217 ordinací fyzických osob a pojmenovaných `s.r.o.` s lékařským titulem zůstává z důvodu minimalizace osobních údajů jen v součtech). Nejde o přepočtené úvazky (FTE) ani o seznam akreditovaných Diabetologických center oprávněných k indikaci inzulinových pump (dle seznamu ČDS 20 dospělých center typu 1 a 2 a 6 pediatrických Center vysoce specializované péče; v [registru ČENDA](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) je zapojeno 48 dětských pracovišť, stav 12/2026, z nichž část je v NRPZS vedena pod obecným dětským lékařstvím + diabetologií):
+Celkem **832** registrovaných diabetologických pracovišť (z toho **824** s oborem endokrinologie a diabetologie pro dospělé, **28** s přesným oborem dětská endokrinologie a diabetologie a **20** smíšených pracovišť s oběma obory současně; po přísném vyřazení praktiků, následné péče, lékáren, laboratoří, radiologií, lázní a center klinických studií, kromě pracovišť ručně ověřených na jejich webu). V okresním pohledu (`t1d-clinics-by-district.csv`, 77 okresů LAU-1 připojitelných 1:1 k `t1d-ndr-by-district.csv`) má přesný obor dětské diabetologie zapsán **22 okresů** a **55 okresů** vykazuje 0. Samostatný adresář `t1d-clinics-sites.csv` publikuje **615** pracovišť právnických osob a nemocnic (217 ordinací fyzických osob a pojmenovaných `s.r.o.` s lékařským titulem zůstává z důvodu minimalizace osobních údajů jen v součtech). Nejde o přepočtené úvazky (FTE) ani o seznam akreditovaných Diabetologických center oprávněných k indikaci inzulinových pump (dle seznamu ČDS 20 dospělých center typu 1 a 2 a 6 pediatrických Center vysoce specializované péče; v [registru ČENDA](https://www.detskydiabetes.cz/registr-detskeho-diabetu-cenda) je zapojeno 48 dětských pracovišť, stav 12/2026, z nichž část je v NRPZS vedena pod obecným dětským lékařstvím + diabetologií):
 
 | Kraj                 | Celkem unikátních pracovišť | Dospělá diabetologie | Dětská diabetologie | Smíšená (oba obory) |
 | -------------------- | --------------------------: | -------------------: | ------------------: | ------------------: |
-| Hlavní město Praha   |                         159 |                  159 |                   4 |                   4 |
-| Moravskoslezský kraj |                          94 |                   94 |                   3 |                   3 |
-| Středočeský kraj     |                          90 |                   87 |                   3 |                   0 |
-| Jihomoravský kraj    |                          76 |                   74 |                   4 |                   2 |
-| Ústecký kraj         |                          63 |                   63 |                   2 |                   2 |
-| Zlínský kraj         |                          57 |                   57 |                   2 |                   2 |
+| Hlavní město Praha   |                         162 |                  162 |                   4 |                   4 |
+| Moravskoslezský kraj |                          96 |                   96 |                   3 |                   3 |
+| Středočeský kraj     |                          94 |                   91 |                   3 |                   0 |
+| Jihomoravský kraj    |                          77 |                   75 |                   4 |                   2 |
+| Ústecký kraj         |                          65 |                   65 |                   2 |                   2 |
+| Zlínský kraj         |                          58 |                   58 |                   2 |                   2 |
 | Olomoucký kraj       |                          46 |                   45 |                   3 |                   2 |
 | Plzeňský kraj        |                          41 |                   41 |                   1 |                   1 |
-| Královéhradecký kraj |                          40 |                   39 |                   2 |                   1 |
-| Pardubický kraj      |                          36 |                   36 |                   1 |                   1 |
+| Královéhradecký kraj |                          41 |                   40 |                   2 |                   1 |
+| Pardubický kraj      |                          38 |                   38 |                   1 |                   1 |
 | Kraj Vysočina        |                          36 |                   36 |                   0 |                   0 |
-| Jihočeský kraj       |                          34 |                   34 |                   0 |                   0 |
+| Jihočeský kraj       |                          35 |                   35 |                   0 |                   0 |
 | Liberecký kraj       |                          23 |                   22 |                   3 |                   2 |
 | Karlovarský kraj     |                          20 |                   20 |                   0 |                   0 |
 

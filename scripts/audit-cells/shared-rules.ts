@@ -6,6 +6,7 @@ import path from "node:path";
 import { CDS_CENTRES, CDS_PROVIDER_ICOS } from "../../src/cds-centres.ts";
 import { CDS_CENTRE_SITE_MAP, CDS_SPECIALIZED_RECORDS } from "../../src/cds-networks-data.ts";
 import { classifyDiabetesDevice } from "../../src/classify.ts";
+import { REVIEWED_CLINICS, RUIAN_POSITIONS } from "../../src/clinics-reviewed.ts";
 import { ALLOWED_FACILITY_TYPES, NOT_A_CLINIC_HARD } from "../../src/clinics.ts";
 import { loadVzpCatalogueWithHistory } from "../../src/vzp.ts";
 
@@ -28,5 +29,7 @@ const rules = {
   networkRecords: CDS_SPECIALIZED_RECORDS,
   clinicTypes: [...ALLOWED_FACILITY_TYPES],
   notAClinic: NOT_A_CLINIC_HARD.source,
+  reviewedClinics: [...REVIEWED_CLINICS.keys()],
+  positions: Object.fromEntries(RUIAN_POSITIONS),
 };
 await writeFile(outFile, JSON.stringify(rules));

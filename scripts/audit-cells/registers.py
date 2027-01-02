@@ -30,7 +30,11 @@ def clinic_kind(site, rules, not_clinic):
     child = any("detsk" in t and "diabetolog" in t for t in fields)
     adult = any("diabetolog" in t and "detsk" not in t for t in fields)
     name = plain(site["zz_nazev"])
-    if not (adult or child) or plain(site["zz_druh_nazev"]) not in rules["clinicTypes"]:
+    if not (adult or child):
+        return None
+    if site["zz_misto_poskytovani_id"] in rules["reviewedClinics"]:
+        return adult, child
+    if plain(site["zz_druh_nazev"]) not in rules["clinicTypes"]:
         return None
     if not name or not_clinic.search(name):
         return None
@@ -84,8 +88,9 @@ def site_rows(a, public):
             continue
         s, adult, child = public[r["site_id"]]
         gps = re.fullmatch(r"POINT\(\s*([\d.+-]+)\s+([\d.+-]+)\s*\)", s["zz_gps"], re.I)
+        filled = a.rules["positions"].get(r["site_id"], {})
         for f, i in (("lat", 1), ("lon", 2)):
-            a.cell(table, f, r["site_id"], r[f], float(gps[i]) if gps else None, 0.0000011)
+            a.cell(table, f, r["site_id"], r[f], float(gps[i]) if gps else filled.get(f), 0.0000011)
         for f, value in (("name", s["zz_nazev"]), ("adult", adult), ("paediatric", child),
                          ("region_code", s["zz_kraj_kod"]), ("district_code", s["zz_okres_kod"].upper()),
                          ("facility_type", s["zz_druh_nazev"]), ("postcode", s["zz_psc"].replace(" ", "") or None)):

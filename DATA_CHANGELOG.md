@@ -47,6 +47,12 @@ Tento soubor odděluje změny ve zveřejněných číslech, zdrojích a schémat
 
 ---
 
+## 2027-01-02: Pracoviště ověřená na vlastním webu
+
+- **Změněná čísla v `t1d-clinics-by-region` a `t1d-clinics-by-district`:** 832 pracovišť místo 815 (824 dospělých místo 807, dětských 28 a smíšených 20 beze změny). Přibylo 17 pracovišť, která filtr podle druhu a názvu vyřazoval, ačkoli diabetologii uvádí jejich web. Zdroj je stejný snímek `NR-01-06`, síť ordinací se nezměnila. Seznam je v `src/clinics-reviewed.ts`, postup v `METHODOLOGY.md`.
+- **Změněná čísla v `t1d-clinics-sites`:** 615 řádků místo 598. Ústřední vojenská nemocnice, Všeobecná fakultní nemocnice a Fakultní nemocnice Hradec Králové mají `lat` a `lon` podle RÚIAN, dřív `null`.
+- **Přepočtené míry:** `clinics_per_1000_ndr` a sloupce s počtem pracovišť v `t1d-district-rates` a `t1d-regional-rates-esp2013`.
+
 ## 2026-12-10: Nadúmrtnost, intenzivní péče a délka pobytu
 
 - **Nová tabulka `t1d-ndr-mortality-smr` (2015–2025):** standardizovaný poměr úmrtnosti (SMR) přísné kohorty z `NR-18-01` vůči úmrtnostním tabulkám ČSÚ `OBY04BCR`, s 95% CI. Postup je v `METHODOLOGY.md`.

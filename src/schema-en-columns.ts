@@ -163,8 +163,8 @@ export const COMMON_COLUMN_EN: Readonly<Record<string, string>> = {
     "Total intensive-care bed days across ICU and ARO units (OD_ARO_JIP; empty when suppressed under < 5 SDC).",
   is_key_diabetology:
     "Whether the procedure code belongs to the 29 key diabetology procedures (19 specialty 103 codes, 3 nursing specialty 911 codes, and 7 VZP-specific codes 13111-13114, 13117-13119); false for routine top-20 or always-retained screening codes (81675, 81449, 09543, 01445).",
-  lat: "WGS-84 latitude from UZIS NRPZS (ZZ_GPS; null for university hospitals lacking GPS coordinates in the source register).",
-  lon: "WGS-84 longitude from UZIS NRPZS (ZZ_GPS; null for university hospitals lacking GPS coordinates in the source register).",
+  lat: "WGS-84 latitude from UZIS NRPZS (ZZ_GPS), or from the RUIAN address register where the source has none.",
+  lon: "WGS-84 longitude from UZIS NRPZS (ZZ_GPS), or from the RUIAN address register where the source has none.",
   male_cases:
     "Hospitalization episodes among men (pohlavi = 1; empty when suppressed under < 5 SDC).",
   manufacturer:

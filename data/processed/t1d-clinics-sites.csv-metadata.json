@@ -24,7 +24,7 @@
   ],
   "dc:description": [
     {
-      "@value": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 fakultní nemocnice mají v NRPZS prázdné GPS (lat/lon = null).",
+      "@value": "Jednotlivá místa poskytování dospělé a dětské diabetologie (ZZ_misto_poskytovani_ID) provozovaná právnickými osobami a nemocnicemi v ČR, určená pro mapové odběratele. Soukromé ordinace fyzických osob a pojmenovaná s.r.o. s akademickým titulem lékaře zůstávají pouze v krajských a okresních součtech; v DCAT-AP-CZ vedeno pod obsahuje-osobní-údaje/ dle čl. 6 odst. 1 písm. f) GDPR. Filtrováno shodně s t1d-clinics-by-region a t1d-clinics-by-district (stejný výběr druhů zařízení, bez pracovišť, která nejsou ambulancí), zúženo na poskytovatel_osoba_typ = právnická osoba bez akademických titulů lékařů (MUDr., doc., prof. aj.). Mobilní telefonní čísla a osobní mudr domény jsou odstraněny, adresy bez protokolu doplněny o https:// (ponechané pevné linky a weby nejsou jinak ověřovány); 3 velkým nemocnicím bez GPS v NRPZS je poloha doplněna podle adresy v RÚIAN. Navíc obsahuje pracoviště, která filtr druhu a názvu vyřadí, ale diabetologii uvádí jejich vlastní web (src/clinics-reviewed.ts).",
       "@language": "cs"
     },
     {
@@ -239,11 +239,11 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Zeměpisná šířka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)",
+            "@value": "Zeměpisná šířka WGS-84 z ZZ_GPS; kde registr polohu nemá, podle adresy v RÚIAN",
             "@language": "cs"
           },
           {
-            "@value": "WGS-84 latitude from UZIS NRPZS (ZZ_GPS; null for university hospitals lacking GPS coordinates in the source register).",
+            "@value": "WGS-84 latitude from UZIS NRPZS (ZZ_GPS), or from the RUIAN address register where the source has none.",
             "@language": "en"
           }
         ]
@@ -255,11 +255,11 @@
         "required": false,
         "dc:description": [
           {
-            "@value": "Zeměpisná délka WGS-84 z ZZ_GPS (prázdné u fakultních nemocnic bez GPS)",
+            "@value": "Zeměpisná délka WGS-84 z ZZ_GPS; kde registr polohu nemá, podle adresy v RÚIAN",
             "@language": "cs"
           },
           {
-            "@value": "WGS-84 longitude from UZIS NRPZS (ZZ_GPS; null for university hospitals lacking GPS coordinates in the source register).",
+            "@value": "WGS-84 longitude from UZIS NRPZS (ZZ_GPS), or from the RUIAN address register where the source has none.",
             "@language": "en"
           }
         ]

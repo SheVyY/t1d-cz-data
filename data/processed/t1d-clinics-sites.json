@@ -2,8 +2,8 @@
   "generatedAt": "2027-01-01T06:06:20.000Z",
   "source": "https://datanzis.uzis.gov.cz/data/NR-01-NRPZS/NR-01-06/Otevrena-data-NR-01-06-nrpzs-mista-poskytovani-zdravotnich-sluzeb.csv",
   "note": "Jednotlivá diabetologická pracoviště právnických osob a nemocnic (poskytovatel_osoba_typ = právnická osoba bez akademických/lékařských titulů a bez mobilních čísel) dle shodného filtru NRPZS jako t1d-clinics-by-region. Soukromé ordinace OSVČ jsou zahrnuty pouze v krajských a okresních součtech; z důvodu možného výskytu jména zakladatele v obchodní firmě s.r.o. (SDEU Schecke) deklaruje DCAT-AP-CZ obsahuje-osobni-udaje dle čl. 6(1)(f) GDPR (viz LEGAL.md).",
-  "totalSitesAll": 815,
-  "publishedLegalEntitySites": 598,
+  "totalSitesAll": 832,
+  "publishedLegalEntitySites": 615,
   "excludedNaturalPersonSites": 217,
   "rows": [
     {
@@ -245,6 +245,23 @@
       "web": "http://www.medisark.cz"
     },
     {
+      "site_id": "120969",
+      "name": "Všeobecná fakultní nemocnice v Praze, Klinika dětského lékařství, Ústav soud. lékařství, ÚLBLD",
+      "facility_type": "Fakultní nemocnice",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 2",
+      "street": "Ke Karlovu 455/2",
+      "postcode": "12000",
+      "lat": 50.069834,
+      "lon": 14.428617,
+      "phone": "+420224961111",
+      "web": "https://www.vfn.cz/"
+    },
+    {
       "site_id": "121119",
       "name": "Endokrinologický ústav",
       "facility_type": "Poskytovatel amb. služeb (nad 5 oborů)",
@@ -426,8 +443,8 @@
       "municipality": "Praha 2",
       "street": "U nemocnice 504/1",
       "postcode": "12800",
-      "lat": null,
-      "lon": null,
+      "lat": 50.073652,
+      "lon": 14.420984,
       "phone": "+420224961111",
       "web": "https://www.vfn.cz/"
     },
@@ -1197,6 +1214,23 @@
       "web": "http://www.comfortcare.cz"
     },
     {
+      "site_id": "207452",
+      "name": "Poliklinika Prosek a.s.",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 9",
+      "street": "Lovosická 440/40",
+      "postcode": "19000",
+      "lat": 50.128868,
+      "lon": 14.49019,
+      "phone": "+420266010111",
+      "web": "http://www.poliklinikaprosek.cz"
+    },
+    {
       "site_id": "208650",
       "name": "Václav Zamrazil s.r.o.",
       "facility_type": "Samostatná ordinace lékaře specialisty",
@@ -1314,6 +1348,23 @@
       "lon": 14.666132,
       "phone": null,
       "web": null
+    },
+    {
+      "site_id": "211405",
+      "name": "Affidea Nefromed s.r.o.",
+      "facility_type": "Poskytovatel amb. služeb (do 5 oborů)",
+      "facility_kind": "polyclinic",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ010",
+      "district_code": "CZ0100",
+      "municipality": "Praha 6",
+      "street": "Africká 687/36",
+      "postcode": "16000",
+      "lat": 50.096527,
+      "lon": 14.354699,
+      "phone": "+420212243142",
+      "web": "https://www.nefromed.cz/"
     },
     {
       "site_id": "222225",
@@ -2279,8 +2330,8 @@
       "municipality": "Praha 6",
       "street": "U vojenské nemocnice 1200/1",
       "postcode": "16200",
-      "lat": null,
-      "lon": null,
+      "lat": 50.09109,
+      "lon": 14.36324,
       "phone": "+420973208333",
       "web": "http://www.uvn.cz"
     },
@@ -2385,6 +2436,23 @@
       "lon": 14.641063,
       "phone": null,
       "web": "http://www.innera.cz"
+    },
+    {
+      "site_id": "147662",
+      "name": "JESSENIA a.s., Rehabilitační nemocnice Beroun",
+      "facility_type": "Specializovaná nemocnice",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ020",
+      "district_code": "CZ0202",
+      "municipality": "Beroun",
+      "street": "Prof. Veselého 493",
+      "postcode": "26601",
+      "lat": 49.964776,
+      "lon": 14.095601,
+      "phone": "+420311745000",
+      "web": "http://nemocnice-beroun.cz"
     },
     {
       "site_id": "147664",
@@ -3220,6 +3288,23 @@
       "web": "https://diabetologie-kralupy.cz"
     },
     {
+      "site_id": "239295",
+      "name": "PRAKTIK PRŮHONICE s.r.o.",
+      "facility_type": "Samost. ordinace všeob. prakt. lékaře",
+      "facility_kind": "polyclinic",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ020",
+      "district_code": "CZ020A",
+      "municipality": "Průhonice",
+      "street": "Květnové náměstí 7",
+      "postcode": "25243",
+      "lat": 50.001524,
+      "lon": 14.561387,
+      "phone": null,
+      "web": "https://www.praktikpruhonice.cz"
+    },
+    {
       "site_id": "240711",
       "name": "Medica CZ, a.s",
       "facility_type": "Poskytovatel amb. služeb (do 5 oborů)",
@@ -3337,6 +3422,23 @@
       "lon": 14.01045,
       "phone": "+420318641123",
       "web": "http://nemocnicepribram.cz"
+    },
+    {
+      "site_id": "148005",
+      "name": "MEDITERRA - Sedlčany, s.r.o.",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ020",
+      "district_code": "CZ020B",
+      "municipality": "Sedlčany",
+      "street": "Tyršova 161",
+      "postcode": "26401",
+      "lat": 49.658645,
+      "lon": 14.426333,
+      "phone": "+420318841500",
+      "web": "http://www.nemocnice-sedlcany.cz"
     },
     {
       "site_id": "192947",
@@ -3471,6 +3573,23 @@
       "postcode": "27101",
       "lat": 50.149924,
       "lon": 13.903776,
+      "phone": null,
+      "web": null
+    },
+    {
+      "site_id": "261214",
+      "name": "Med KHM s.r.o.",
+      "facility_type": "Samost. ordinace všeob. prakt. lékaře",
+      "facility_kind": "polyclinic",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ020",
+      "district_code": "CZ020C",
+      "municipality": "Rakovník",
+      "street": "Husovo náměstí 2347",
+      "postcode": "26901",
+      "lat": 50.104267,
+      "lon": 13.731439,
       "phone": null,
       "web": null
     },
@@ -3762,6 +3881,23 @@
       "lon": 14.147761,
       "phone": null,
       "web": null
+    },
+    {
+      "site_id": "125888",
+      "name": "BH - Nemocnice Vimperk a.s.",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ031",
+      "district_code": "CZ0315",
+      "municipality": "Vimperk",
+      "street": "Pivovarská 158/26",
+      "postcode": "38501",
+      "lat": 49.056721,
+      "lon": 13.764684,
+      "phone": "+420388400100",
+      "web": "http://www.nemocnicevimperk.cz"
     },
     {
       "site_id": "124824",
@@ -4852,6 +4988,23 @@
       "web": null
     },
     {
+      "site_id": "211252",
+      "name": "Dia-Praktik s.r.o.",
+      "facility_type": "Samost. ordinace všeob. prakt. lékaře",
+      "facility_kind": "polyclinic",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ042",
+      "district_code": "CZ0423",
+      "municipality": "Štětí",
+      "street": "Školní 562",
+      "postcode": "41108",
+      "lat": 50.453327,
+      "lon": 14.379102,
+      "phone": "+420417532363",
+      "web": null
+    },
+    {
       "site_id": "238725",
       "name": "Krajská zdravotní, a.s. - Nemocnice Litoměřice, o.z.",
       "facility_type": "Nemocnice",
@@ -5088,6 +5241,23 @@
       "lon": 13.627345,
       "phone": "+420477114126",
       "web": "https://www.kzcr.eu"
+    },
+    {
+      "site_id": "151280",
+      "name": "Hornická nemocnice s poliklinikou spol. s r.o.",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ042",
+      "district_code": "CZ0426",
+      "municipality": "Bílina",
+      "street": "Pražská 206/95",
+      "postcode": "41801",
+      "lat": 50.541115,
+      "lon": 13.784334,
+      "phone": "+420417777301",
+      "web": "http://www.hnsp.cz"
     },
     {
       "site_id": "151700",
@@ -5730,8 +5900,8 @@
       "municipality": "Hradec Králové",
       "street": "Sokolská 581",
       "postcode": "50005",
-      "lat": null,
-      "lon": null,
+      "lat": 50.2004,
+      "lon": 15.82694,
       "phone": "+420495831111",
       "web": "http://www.fnhk.cz"
     },
@@ -5870,6 +6040,23 @@
       "lon": 15.639804,
       "phone": null,
       "web": null
+    },
+    {
+      "site_id": "133060",
+      "name": "Oblastní nemocnice Náchod a.s., Nemocnice následné péče a LDN Jaroměř",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ052",
+      "district_code": "CZ0523",
+      "municipality": "Jaroměř",
+      "street": "Národní 84",
+      "postcode": "55101",
+      "lat": 50.357216,
+      "lon": 15.906453,
+      "phone": "+420491601111",
+      "web": "http://www.nemocnicenachod.cz"
     },
     {
       "site_id": "133062",
@@ -6467,6 +6654,23 @@
       "web": null
     },
     {
+      "site_id": "143322",
+      "name": "Nemocnice následné péče Moravská Třebová",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ053",
+      "district_code": "CZ0533",
+      "municipality": "Moravská Třebová",
+      "street": "Svitavská 480/25",
+      "postcode": "57101",
+      "lat": 49.757169,
+      "lon": 16.655004,
+      "phone": null,
+      "web": "http://NEMOCNICEMTR.CZ"
+    },
+    {
       "site_id": "191909",
       "name": "Nemocnice Pardubického kraje, a.s., Litomyšlská nemocnice",
       "facility_type": "Nemocnice",
@@ -6516,6 +6720,23 @@
       "lon": 16.711016,
       "phone": null,
       "web": "http://www.ordiza.cz"
+    },
+    {
+      "site_id": "142985",
+      "name": "Vysokomýtská nemocnice",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ053",
+      "district_code": "CZ0534",
+      "municipality": "Vysoké Mýto",
+      "street": "Hradecká 167",
+      "postcode": "56601",
+      "lat": 49.955287,
+      "lon": 16.151496,
+      "phone": "+420465467297",
+      "web": "http://www.vmnemocnice.cz"
     },
     {
       "site_id": "143366",
@@ -7264,6 +7485,23 @@
       "lon": 16.601511,
       "phone": null,
       "web": "http://endomunteanu.cz"
+    },
+    {
+      "site_id": "191343",
+      "name": "DiaPraB s.r.o.",
+      "facility_type": "Samost. ordinace všeob. prakt. lékaře",
+      "facility_kind": "polyclinic",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ064",
+      "district_code": "CZ0642",
+      "municipality": "Brno",
+      "street": "Palackého třída 2522/137",
+      "postcode": "61200",
+      "lat": 49.23149,
+      "lon": 16.588903,
+      "phone": null,
+      "web": null
     },
     {
       "site_id": "192145",
@@ -8847,6 +9085,23 @@
       "web": null
     },
     {
+      "site_id": "155881",
+      "name": "Městská nemocnice Slavičín, příspěvková organizace",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ072",
+      "district_code": "CZ0724",
+      "municipality": "Slavičín",
+      "street": "Komenského 1",
+      "postcode": "76321",
+      "lat": 49.090208,
+      "lon": 17.873571,
+      "phone": "+420577311617",
+      "web": "http://mesto-slavicin.cz"
+    },
+    {
       "site_id": "156405",
       "name": "EUC Klinika Zlín a.s.",
       "facility_type": "Nemocnice",
@@ -9612,6 +9867,23 @@
       "web": null
     },
     {
+      "site_id": "159550",
+      "name": "THERÁPON 98, a.s.",
+      "facility_type": "Nemocnice následné péče",
+      "facility_kind": "hospital",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ080",
+      "district_code": "CZ0804",
+      "municipality": "Kopřivnice",
+      "street": "Štefánikova 1301/4",
+      "postcode": "74221",
+      "lat": 49.595566,
+      "lon": 18.145608,
+      "phone": "+420556870111",
+      "web": "http://www.therapon98.cz"
+    },
+    {
       "site_id": "178318",
       "name": "Michaela Menzlová s.r.o.",
       "facility_type": "Samostatná ordinace lékaře specialisty",
@@ -9966,6 +10238,23 @@
       "lat": 49.846062,
       "lon": 18.285345,
       "phone": "+420596113494",
+      "web": null
+    },
+    {
+      "site_id": "244026",
+      "name": "Hi-dent, s.r.o.",
+      "facility_type": "Samostatná ordinace lékaře specialisty",
+      "facility_kind": "practice",
+      "adult": true,
+      "paediatric": false,
+      "region_code": "CZ080",
+      "district_code": "CZ0806",
+      "municipality": "Ostrava",
+      "street": "Milíčova 1386/8",
+      "postcode": "70200",
+      "lat": 49.837244,
+      "lon": 18.288854,
+      "phone": null,
       "web": null
     },
     {
